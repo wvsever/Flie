@@ -20,9 +20,23 @@ export default [
     path: 'travel-days',
     loadComponent: () => import('./travel-days').then((m) => m.TravelDays),
   },
+  // Hours with a sector supplement and own tools, as company choices (BC35, ADR 0118).
+  {
+    path: 'supplement-hours',
+    loadComponent: () => import('./supplement-hours').then((m) => m.SupplementHoursPage),
+  },
+  {
+    path: 'own-tools',
+    loadComponent: () => import('./own-tools').then((m) => m.OwnToolsPage),
+  },
   // The month's hours lost to weather stops (BC6, ADR 0091).
   {
     path: 'weather-stops',
     loadComponent: () => import('./weather-month').then((m) => m.WeatherMonth),
+  },
+  // Who worked as a team on site, confirmed by the office (BC51, ADR 0125).
+  {
+    path: 'team-work',
+    loadComponent: () => import('./team-work').then((m) => m.TeamWork),
   },
 ] satisfies Routes;

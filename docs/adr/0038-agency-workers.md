@@ -115,3 +115,11 @@ An AI reading of the saved copies `pc124-agency-work-binding-2015-10-26` and `pc
 - **Two limits added to the list above.** Art. 12, second paragraph: after a collective dismissal the company may not use agency workers for 6 months. Art. 13: a construction company may not employ as an agency worker someone it dismissed in the 12 months before the request. Proposed, not built: both as advice lines on an agency engagement. Flie does not record collective dismissals and does not link an agency worker to an earlier engagement, so it shows them as reminders, not checks.
 - **Two experience windows.** Art. 3 of this agreement exempts an agency worker from the safety passport with at least 5 years' experience in construction "in de laatste 15 jaar". The basic-safety agreement, art. 6, accepts 5 years in the last 10 years since 15 April 2023, and also accepts "the conditions of art. 3 of the agency-work agreement" ([ADR 0039](0039-safety-qualifications.md)). Read literally, an agency worker may then still qualify on the 15-year window through art. 3. No text read reconciles the two; Flie names both and decides nothing.
 
+## Amendment: reminders before asking for agency workers (24 December 2026)
+
+Accepted by the agent on 24 December 2026, within the guidance accepted under [D-3387ca1a-0698-488e-9ad2-d585cd0c9594](../decisions-details.md#d-3387ca1a-0698-488e-9ad2-d585cd0c9594). Text only: no migration, no request.
+
+- **Agency invoices** shows a fixed list: no agency workers for the work of the company's own workers on temporary unemployment (Act of 24 July 1987, art. 1, § 2, 1°; agreement of 4 December 2014, art. 12), none for 6 months after a collective dismissal (art. 12), nobody the company dismissed in the last 12 months (art. 13), no one-day contracts, the 6-month and 10% limits (arts. 10 and 11), and the user company's duties during the work (Act, art. 19).
+- **Economic unemployment** repeats the first line, because that is where the office plans such days.
+- **Reminders, not checks.** Flie records neither the reason for an assignment nor a collective dismissal, and does not link an agency worker to an earlier engagement.
+- **Unknown:** whether the agreement was changed or ended after 2015. The page says so. Not validated by a specialist.

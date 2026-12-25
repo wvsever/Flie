@@ -1,0 +1,693 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-782848d3a41f11c669a86aac",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "53460f639680da9e84d6d81d45dc589f2e31ae83",
+  "startedAt": "2026-12-24T22:13:22Z",
+  "completedAt": "2026-12-24T22:31:34Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    }
+  ],
+  "assigned": [
+    "lk-801c2377-6d63-4efb-9f8c-f2e54f28f2f7",
+    "lk-8748ce22-93c8-4aee-b9c3-362b725f28fc",
+    "lk-93e64d05-e69e-4eab-bc84-10c85051a9be",
+    "lk-9d3139a2-6af2-41df-b9e0-57b037c4f972",
+    "lk-a2bb5489-4344-4934-9ac8-a2b8017c3d3b",
+    "lk-ace5999d-44cf-4e16-ad51-dc7825ef03ab"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-801c2377-6d63-4efb-9f8c-f2e54f28f2f7",
+      "inputSha256": "8c32fb65434f9cba45903f88840a35be111f40a7a235d9af48e0bf66d35d86dd",
+      "outputSha256": "f4b768773a605b5293835601db7f9965e2bbc6eaeceecd8cec4a57ea86a40731",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] Art. 11.1.8 §§1 and 1/1 specifies the six-year period per expressly documented permit phase to which the EPB unit belongs and under which works on that unit first commenced. A generic 'per-phase computation' is insufficient to identify the operative phase and permit conditions; the historical 2006 cohort has its own occupation-based twelve-month trigger.",
+          "proposedCorrection": "Specify the qualifying indefinite-duration planning permit or environmental permit, express phasing, unit and first-started phase, and preserve the separate historical 2006 rule. Do not equate application date with grant date.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e5", "e6", "e8"],
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted against art. 11.1.8, § 1, third paragraph and § 1/1, second paragraph (p-b2ed84fcd3c122ab99417df9): the successors lk-48d73861-73f9-4685-834d-f7e6d4c94a41 and lk-2b598193-1e4f-402e-8e75-3547e942dff1 now state the qualifying permit (planning permit of indefinite duration under VCRO art. 4.2.21 or environmental permit for urban-planning acts under art. 80 of the decree of 25 April 2014), the express mention of phases, and the per-unit count per phase to which the unit belongs and under which its works first started; they keep the starting moment within a phase UNKNOWN, which the text does not give. The outer limit is stated as running from the grant of the permit, not from the application. The 2006 cohort is a separate successor lk-ef961a23-febd-4beb-85a0-25a771461ead with its occupation-only twelve-month trigger.",
+          "resolutionEvidence": ["p-b2ed84fcd3c122ab99417df9", "e5", "e6", "e8"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f2] Art. 11.1.5 empowers the Flemish Government to permit departures from the Art. 11.1.8 §1 filing period in the innovative building concepts/technologies context. The six-year outer deadline cannot be presented as unconditionally applicable.",
+          "proposedCorrection": "Add the enabling derogation and check the actual implementing provision and applicable version before operationalizing the deadline; retain distinct new-build and other-buildings triggers.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e4", "e7"],
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 11.1.5, second paragraph (p-e4ac82810b81b45132459c17) lets the Flemish Government allow derogations from the art. 11.1.8, § 1 filing period for innovative building concepts, and the implementing Energiebesluit art. 9.1.30, § 4 (version from 20 July 2026, p-9c0a48dea3c8b4e60ca5f684) lets the minister derogate from that filing period when setting the general art. 9.1.29 derogations. Both are an exception in lk-48d73861-73f9-4685-834d-f7e6d4c94a41; whether the minister used the power was not checked and is said so. lk-2b598193-1e4f-402e-8e75-3547e942dff1 says these powers name only § 1.",
+          "resolutionEvidence": ["p-e4ac82810b81b45132459c17", "p-9c0a48dea3c8b4e60ca5f684"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e4", "e5", "e6", "e7", "e8"],
+          "explanation": "[Opus claude-w25-rev-a f1] The record states three separate deadline rules from art. 11.1.8 (version 1540858 from 1 March 2026): § 1 for new buildings (twelve months from the first of occupation or completion of works, six-year outer limit, per-phase computation for expressly phased permits), § 1/1 for other buildings subject to EPB requirements (six years after permit or notification, with its own phasing rule), and the transitional rule for buildings whose planning permit was applied for in 2006. Each has its own building category and trigger, so the record holds more than one rule.",
+          "proposedCorrection": "Split into (a) art. 11.1.8 § 1 new-build deadline with its six-year cap and phased-permit computation, (b) art. 11.1.8 § 1/1 six-year deadline for other EPB buildings with its phasing rule, and (c) the 2006 permit-application cohort rule as a separate transitional record, marked as historical in practice.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the text supports it: § 1 (new buildings, twelve months from occupation or completion, six-year cap, phasing), § 1/1 (other EPB buildings, six years, phasing) and the fourth paragraph of § 1 (permits applied for in 2006) have their own building category and trigger (p-b2ed84fcd3c122ab99417df9). Split into lk-48d73861-73f9-4685-834d-f7e6d4c94a41, lk-2b598193-1e4f-402e-8e75-3547e942dff1 and lk-ef961a23-febd-4beb-85a0-25a771461ead; the original is marked SPLIT with these successorIds and each successor carries SPLIT_FROM.",
+          "resolutionEvidence": ["p-b2ed84fcd3c122ab99417df9", "e1", "e4", "e6", "e7"]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e6"],
+          "explanation": "[Opus claude-w25-rev-a f2] The 2006 permit-application cohort rule is still in the consolidated text, but its six-year outer limit after the permit was granted has in practice run out for most such files. The record presents it alongside current deadlines without saying so.",
+          "proposedCorrection": "In the split transitional record, say that the rule covers only planning permits applied for in 2006 and is in practice historical.",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted with a narrower wording: lk-ef961a23-febd-4beb-85a0-25a771461ead says the rule covers only buildings whose planning permit was applied for in 2006 and that, because the outer limit is six years after the grant, it can still bear on a file only where such a permit was granted less than six years before; the archived text gives no grant dates, so 'historical in practice' is stated as a question of fact, not as law.",
+          "resolutionEvidence": ["p-b2ed84fcd3c122ab99417df9", "e6"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f3] The limitation about verifying commencement 'including 1 September 2026 for article 11.2/2.1' concerns a different article and does not bear on art. 11.1.8.",
+          "proposedCorrection": "Remove or move the art. 11.2/2.1 commencement note.",
+          "rootCause": "STALE_NOTE",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the 1 September 2026 note concerns art. 11.2/2.1, not art. 11.1.8; it is not carried over to the successors, and the original's split line says so (the original keeps its historical text).",
+          "resolutionEvidence": ["p-b2ed84fcd3c122ab99417df9"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 11.1.8 is archived only in Codex version 1540858 from 1 March 2026; the earlier wording and any transitional rule of the amending decree are not archived, so the deadline for permits or notifications granted before 1 March 2026 is not established. The limitation's reference to 1 September 2026 for art. 11.2/2.1 does not concern art. 11.1.8.",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "State that the version in force before 1 March 2026 and any transitional provision of the amending decree are UNKNOWN (not archived); drop or explain the unrelated art. 11.2/2.1 commencement note.",
+          "rootCause": "STALE_NOTE",
+          "id": "f6",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Accepted: only Codex version 1540858 (from 1 March 2026) of art. 11.1.8 is archived; each successor now says that the earlier wording and any transitional rule of the amending decree are not archived, so the wording that governs a permit granted or a notification filed before 1 March 2026 is UNKNOWN. The unrelated art. 11.2/2.1 note is dropped from the successors.",
+          "resolutionEvidence": ["p-b2ed84fcd3c122ab99417df9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2ed84fcd3c122ab99417df9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5316a914f85d802719b99a05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44a619b4a2c3fb9d46eefa4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4ac82810b81b45132459c17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c0a48dea3c8b4e60ca5f684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-48d73861-73f9-4685-834d-f7e6d4c94a41",
+        "lk-2b598193-1e4f-402e-8e75-3547e942dff1",
+        "lk-ef961a23-febd-4beb-85a0-25a771461ead"
+      ],
+      "unreadSources": [
+        "Energy Decree art. 11.1.8 before Codex version 1540858 (in force from 1 March 2026) and the amending decree with any transitional rule: not archived.",
+        "Ministerial decrees setting general derogations under Energiebesluit art. 9.1.29 and 9.1.30, § 4: not searched."
+      ]
+    },
+    {
+      "propositionId": "lk-8748ce22-93c8-4aee-b9c3-362b725f28fc",
+      "inputSha256": "c3aa5c2c54b861db48e9a71f28062c682fd8fc98519800d300629f9efd2453ed",
+      "outputSha256": "09e06dc7a8076cce4b431b86c86104ec74c39fb031d622063c9fbe5cb2485404",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] Art. 13.4.7/1 §1 references natural persons in art. 1.1.3, 127° where the reporter is a legal person. The archived later definition 1547365 only defines reporter as natural or legal person, and does not enumerate those individuals; it is unsafe to supply an assumed responsible director or employee.",
+          "proposedCorrection": "Check the exact contemporaneous definition and amendment/recognition regime, and preserve the unresolved cross-reference if the applicable text does not identify individuals. Add exact art. 11.1.6/1 §1 second paragraph independence/incompatibility conditions rather than generic prohibited activity.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2", "e3"],
+          "id": "f1",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Accepted: art. 1.1.3, 127° (version 1547365, the only archived version, p-ce289a8c65f644aa07002043) defines the reporter as a natural or legal person and lists no natural persons; the actor now says who the natural persons of art. 13.4.7/1, § 1, third paragraph are is UNKNOWN and supplies no assumed director or employee, and a limitation says earlier wordings and the amendment history are not archived. The exact art. 11.1.6/1, § 1, second paragraph independence and incompatibility conditions are now stated as a condition (e5).",
+          "resolutionEvidence": [
+            "p-ce289a8c65f644aa07002043",
+            "p-5ab220046569b68baec21c40",
+            "e3",
+            "e5",
+            "e9"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f2] Art. 13.4.7/1 §2 provides an appeal within 30 days of service by registered letter with acknowledgement of receipt, optional hearing, ministerial decision within 30 days of receipt, and deemed success if not notified in time. This material procedural safeguard is absent from the broad recognition-sanctions reference.",
+          "proposedCorrection": "Link or separately model the appeal procedure with its distinct triggers and deemed-success rule; preserve discretion to order examination, suspension or withdrawal and mandatory suspension after failing the examination deadline.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the § 2 appeal is added as timing with its own evidence (e6 to e8): appeal to the minister within thirty days after service by registered letter with acknowledgement of receipt, request to be heard, decision within thirty days from receipt, deemed granted if not served in time. The action keeps VEKA's discretion to require an examination, suspend or withdraw, and the suspension after failing the examination in the set period.",
+          "resolutionEvidence": ["p-9c18a48977803fd916414ca1", "e6", "e7", "e8", "e1", "e2"]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e3"],
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 13.4.7/1 § 1 third paragraph refers to 'de natuurlijke personen, vermeld in artikel 1.1.3, 127°', but art. 1.1.3, 127° (version 1547365) only defines 'verslaggever' as a natural or legal person and lists no natural persons. 'Specified natural persons' therefore has no identified content in the archived text.",
+          "proposedCorrection": "State that the cross-referenced definition (art. 1.1.3, 127°) does not list the natural persons concerned, and keep who they are as unknown.",
+          "id": "f3",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Accepted; same correction as the GPT-6.2 f1: the natural persons named through art. 1.1.3, 127° are UNKNOWN (definition quoted as e9).",
+          "resolutionEvidence": ["p-ce289a8c65f644aa07002043", "e9"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f2] The appeal route in the same article (§ 2: appeal to the minister within thirty days of notification, decision within thirty days, appeal deemed granted if no decision is notified in time) is not mentioned.",
+          "proposedCorrection": "Add a short mention or a link to a separate record for the art. 13.4.7/1 § 2 appeal.",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the art. 13.4.7/1, § 2 appeal is added as timing (e6 to e8).",
+          "resolutionEvidence": ["p-9c18a48977803fd916414ca1", "e6", "e7", "e8"]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 13.4.7/1 §1 third paragraph refers to 'the natural persons mentioned in art. 1.1.3, 127°', but the current definition 127° (version 1547365 from 13 August 2026) only defines 'verslaggever' and lists no natural persons; the designated individuals cannot be identified from the archived text.",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State that the natural persons referred to via art. 1.1.3, 127° are not identifiable in the current definition (UNKNOWN; possible stale cross-reference).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f5",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Accepted; the actor says the natural persons cannot be identified from the archived definition (UNKNOWN; possible stale cross-reference noted in the limitation on the amendment history).",
+          "resolutionEvidence": ["p-ce289a8c65f644aa07002043", "e9"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f2] §2 of the same article gives the reporter a 30-day appeal to the minister by registered letter, with a deemed grant if the minister does not notify a decision within 30 days; worth a limitation pointer.",
+          "proposedCorrection": "Add a limitation pointing to the art. 13.4.7/1 §2 appeal.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f6",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted, and done in the record itself rather than as a pointer: the § 2 appeal is stated as timing (e6 to e8).",
+          "resolutionEvidence": ["p-9c18a48977803fd916414ca1", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c18a48977803fd916414ca1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab220046569b68baec21c40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce289a8c65f644aa07002043",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Earlier versions of Energy Decree art. 1.1.3, 127° and the amendment history of the cross-reference in art. 13.4.7/1, § 1: not archived.",
+        "Energiebesluit recognition conditions for EPB reporters: not read."
+      ]
+    },
+    {
+      "propositionId": "lk-93e64d05-e69e-4eab-bc84-10c85051a9be",
+      "inputSha256": "a95b80e3d7166ccdf006096ce4bf70e53fb1a0f1a982e95d405f0c55cd28a167",
+      "outputSha256": "85947f6a436845c70b5d281db1a8e21a41c993964af0e664eeedf7c8c79caaed",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261212 f1] The sanction's statutory predicate is an actual duty under art. 11.2.1 §1 first paragraph; that provision delegates scope and includes owners, real-right holders or users, while §2 sanction specifically names owner or user. A merely expired or absent certificate is not a universal infringement. The repeated sanction requires VEKA to have set a new deadline and continued default.",
+          "proposedCorrection": "Encode actual applicable possession duty, hearing/summons, discretionary first new deadline and required repeat sanction conditional on expiry. Distinguish statutory actor from contractual contractor or EPC expert. Link existing operative EPC obligations by category and date; retain explicit unknown if not established.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the conditions now state that the fine requires an actual duty under art. 11.2.1, § 1, first paragraph, which only empowers the Government to impose a certificate duty on owners, real-right holders or users (e4), that § 2 fines only the owner or user, and that the person must have been heard or duly summoned (e1). The action already said the first new deadline is discretionary ('kan') and the repeat fine and new deadline mandatory on continued default (e2, e3). A limitation says the fine targets the owner or user, not a contractor or energy expert; the implementing Energiebesluit duties by building type were not read and stay outside the record.",
+          "resolutionEvidence": [
+            "p-60fe4db55083fa2bcfd7bdaf",
+            "p-447b7af81a86b2a8b60d5abe",
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261212 f2] Non-cumulation is absent: §3 transfer sanction cannot be combined with §2; §3/1 advertising sanction cannot be combined with §2 or §3 for owner/user (not a blanket exemption for agents); §3/1/1 minimum-label sanction cannot be combined with §2. Article 13.4.10 §4 applies article 13.4.8 procedure.",
+          "proposedCorrection": "Add exact evidence from the adjacent §3, §3/1, §3/1/1 and §4 passages, structured exception links and procedure references. Keep distinct fine regimes and repeat deadlines; avoid double counting in retrieval and any downstream estimation.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the exception now states the non-cumulation rules from §§ 3, 3/1 and 3/1/1 with exact quotations (e5 to e7), including that the § 3/1 bar applies to the owner or user only; timing states the § 4 procedure of art. 13.4.8 (e8, e9) and a limitation points to the payment, enforcement and limitation rules (lk-0b7217f0).",
+          "resolutionEvidence": [
+            "p-98d31684e3ee09b60910b22c",
+            "p-11dcd52568b9b8585b8b35a9",
+            "p-99e5af68e6edc6cf584259e7",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 13.4.10 says that the fines in § 3 and § 3/1 (for the owner or user) and § 3/1/1 cannot be combined with the § 2 sanction, and § 4 makes the art. 13.4.8 procedure apply. The record leaves out these non-cumulation and procedure links.",
+          "proposedCorrection": "Add that the § 2 fine cannot be combined with the § 3, § 3/1 (owner or user) and § 3/1/1 fines, and that the art. 13.4.8 procedure applies (§ 4).",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; non-cumulation added as an exception (e5 to e7) and the art. 13.4.8 procedure as timing (e8, e9).",
+          "resolutionEvidence": [
+            "p-98d31684e3ee09b60910b22c",
+            "p-11dcd52568b9b8585b8b35a9",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 13.4.10 bars cumulation of the §3, §3/1 (for owner/user) and §3/1/1 fines with the §2 fine, and §4 applies the art. 13.4.8 procedure (registered notice, 30-day counter-arguments, 60-day payment, 5-year limitation). These interactions are not mentioned.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: §2 fine cannot be cumulated with §3, §3/1 (owner/user) or §3/1/1 fines; procedure of art. 13.4.8 applies (§4).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; non-cumulation added as an exception (e5 to e7), the art. 13.4.8 counter-argument procedure as timing (e8, e9) and the payment, enforcement and five-year limitation as a limitation.",
+          "resolutionEvidence": [
+            "p-98d31684e3ee09b60910b22c",
+            "p-11dcd52568b9b8585b8b35a9",
+            "p-99e5af68e6edc6cf584259e7",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33f28e5774e123ef79c2683d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e5af68e6edc6cf584259e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c97ca3c283912f4ee4719c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d326a5954229dc86cf02802",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96a32c9eafa2c468cc641349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit rules imposing the energy performance certificate duty by building type (implementing art. 11.2.1, § 1): not read for this record."
+      ]
+    },
+    {
+      "propositionId": "lk-9d3139a2-6af2-41df-b9e0-57b037c4f972",
+      "inputSha256": "dd56a19ed55724c062cc50323150fefcbee2241c5a2567252d9797683e55cfb0",
+      "outputSha256": "559c48a01edddcec0e6d4d30c16fde1f0741ac9e7d88413d8f1e869ee2e1fd00",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] The April 2026 initial deadline predates the archived implementing version effective 16 April 2026. A later consolidation is not proof of the obligation at the earlier deadline. Public-sector ownership scope also includes sole emphyteutic or superficies holders, not merely owners.",
+          "proposedCorrection": "Verify the contemporaneous versions and transitional amendments; make all three exclusive public right-holder categories explicit before asserting historical compliance.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e6", "e9", "e10"],
+          "id": "f1",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Accepted: Energiebesluit arts. 6.7.3 and 6.7.8 are archived only in the versions from 16 April 2026 (the Codex 7 January 2027 consolidation shows the same start date), so the version in force on 1 April 2026 is not archived; lk-07983445-3234-4059-8f52-dec13f724d77 and lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa now say this is UNKNOWN and that the records must not be used to judge compliance before 16 April 2026. lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa states that the duty rests on the public organisation that is the sole owner, emphyteutic lessee or holder of a building right (art. 6.7.8, § 1, seventh paragraph, and art. 6.7.6).",
+          "resolutionEvidence": [
+            "p-715b52d951325de4ee08a2e6",
+            "p-35c601bef69a7465d227c02c",
+            "p-a154499f549e6c2870b58841"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"],
+          "explanation": "[Opus claude-w25-rev-a f1] The record combines the Energy Decree art. 7.7.3 § 1 enabling power and statutory thresholds with two separate operative deadline rules of the Energiebesluit: art. 6.7.3 § 1 (general, >1 GWh, version 1536384) and art. 6.7.8 § 1 (sole public-organisation owners, >250 MWh and >100 MWh from 2026, version 1536390). These rules have different instruments, addressees and deadlines.",
+          "proposedCorrection": "Keep this record to art. 7.7.3 § 1 (enabling power, general >1 GWh and public 500/250/100 MWh statutory thresholds). Move the art. 6.7.3 § 1 general deadlines and the art. 6.7.8 § 1 public-organisation deadlines into separate records, each with its own 10% average-consumption exemption and joint-liability rules.",
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both Opus reviewers agree and the text supports them: Energy Decree art. 7.7.3, § 1 is an enabling power of the Government, while Energiebesluit art. 6.7.3, § 1 and art. 6.7.8, § 1 are separate operative deadline rules with different addressees, thresholds, exemptions and joint-liability rules. Split into lk-10885ed8-e295-4d8f-9338-c00a6656ca4d (art. 7.7.3, § 1), lk-07983445-3234-4059-8f52-dec13f724d77 (art. 6.7.3, § 1) and lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa (art. 6.7.8, § 1), each with its own exemption and in solidum rule; the original is marked SPLIT.",
+          "resolutionEvidence": [
+            "p-3684105e16f48011aa3ed40a",
+            "p-715b52d951325de4ee08a2e6",
+            "p-35c601bef69a7465d227c02c"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "explanation": "[Opus claude-w25-rev-a f2] 'Do not restart an existing deadline when a lower threshold begins' is not stated in art. 6.7.8 § 1. How the 100 MWh cohort from 2026 interacts with offtake points already above 250 MWh is an interpretation the text does not settle.",
+          "proposedCorrection": "Restate it as an open point (UNKNOWN), not a rule.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the sentence has no basis in art. 6.7.8, § 1; lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa states the interaction of the 250 MWh and 100 MWh cohorts as UNKNOWN, and the original's split line says it is not carried over.",
+          "resolutionEvidence": ["p-35c601bef69a7465d227c02c"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The record combines three distinct rules with different actors and sources: the Energy Decree art. 7.7.3 §1 enabling power of the Flemish Government (action), the Energiebesluit art. 6.7.3 §1 operative deadlines for owners/lessees/superficiaries at withdrawal points above 1 GWh, and the separate Energiebesluit art. 6.7.8 §1 deadlines for public organisations that are sole owner (250 MWh and 100 MWh cohorts); the actor (building owner) does not match the action (government power), and each implementing article has its own exemptions, joint-liability and insolvency rules.",
+          "evidenceIds": ["e1", "e6", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Split into (a) art. 7.7.3 §1 enabling power and statutory thresholds (e1-e5), (b) Energiebesluit art. 6.7.3 §1 first paragraph general deadlines (e6-e7), and (c) art. 6.7.8 §1 first paragraph public-organisation deadlines (e8-e10), each with its own actor, exemptions (10% average-consumption rule, no-consumption caveat) and in solidum liability.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same split as for claude-w25-rev-a f1: lk-10885ed8-e295-4d8f-9338-c00a6656ca4d, lk-07983445-3234-4059-8f52-dec13f724d77 and lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa.",
+          "resolutionEvidence": [
+            "p-3684105e16f48011aa3ed40a",
+            "p-715b52d951325de4ee08a2e6",
+            "p-35c601bef69a7465d227c02c"
+          ]
+        },
+        {
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f2] 'Do not restart an existing deadline when a lower threshold begins' has no basis in the text of art. 6.7.8 §1; the interaction of the 250 MWh and 100 MWh cohorts is not regulated expressly.",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "proposedCorrection": "Replace with: the interaction between the 250 MWh and 100 MWh cohorts is not stated in the text (UNKNOWN).",
+          "rootCause": "OVERGENERALISED",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: replaced in lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa by 'not stated in the text and UNKNOWN'.",
+          "resolutionEvidence": ["p-35c601bef69a7465d227c02c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3684105e16f48011aa3ed40a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-715b52d951325de4ee08a2e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4564493775c1c64a44f3c9fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35c601bef69a7465d227c02c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2a82d8e0bbec70cb039787d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a154499f549e6c2870b58841",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-10885ed8-e295-4d8f-9338-c00a6656ca4d",
+        "lk-07983445-3234-4059-8f52-dec13f724d77",
+        "lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa"
+      ],
+      "unreadSources": [
+        "Energiebesluit arts. 6.7.3 and 6.7.8 in the versions in force before 16 April 2026 (including on 1 April 2026): not archived.",
+        "The amending decree behind Energy Decree art. 7.7.3 version 1540854: not archived separately."
+      ]
+    },
+    {
+      "propositionId": "lk-a2bb5489-4344-4934-9ac8-a2b8017c3d3b",
+      "inputSha256": "244e468e7b34bce23026db9e4b8ab1dcfc7a0f3139400d2dc9f26ec73b9f483c",
+      "outputSha256": "fd13d3a47423fc168f3167e3b58874c8bb20ca0b28fcba1ef851080bb3101c1f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 7.1.1 § 2 (version 1490020) contains several distinct rules, and the record merges them: the entitlement of the owner or designee for post-2012 installations, the art. 11.1.3 exclusion for the PV production needed to meet the EPB renewable-energy minimum, the support duration (depreciation period), the certificate count (1 x banding factor per 1,000 kWh), and the separate power of the Flemish Government to limit awards by full-load hours or cap them. The actor mixes the beneficiary and the Government.",
+          "proposedCorrection": "Split into (a) the post-2012 entitlement with duration and count, (b) the art. 11.1.3 PV exclusion (relevant to new-build EPB compliance), and (c) the Flemish Government's limiting and capping powers, recorded as delegated powers rather than exceptions.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted in part, following the text: the Flemish Government's limiting and capping powers (fifth paragraph of § 2) have a different actor and are split into lk-da12d64c-c1c1-4a54-842e-73fbc65bcd76; the entitlement, duration and count (first, third and fourth paragraphs) stay together in lk-dcf99cc7-bdd1-4287-8618-990ab9fbf4f0. The art. 11.1.3 PV carve-out is kept in lk-dcf99cc7-bdd1-4287-8618-990ab9fbf4f0 as an exception, not split off, because the text makes it an express derogation from the first paragraph ('In afwijking van het eerste lid') with the same beneficiary and the same consequence; lk-dcf99cc7-bdd1-4287-8618-990ab9fbf4f0 explains this non-split. The original is marked SPLIT.",
+          "resolutionEvidence": ["p-825cb6ff052f0bb67672f56b", "e1", "e2", "e5"]
+        },
+        {
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e5"],
+          "explanation": "[Opus claude-w25-rev-a f2] The Government's power to limit or cap certificates is an enabling power, not an exception that applies by itself. It works only through implementing rules.",
+          "proposedCorrection": "Describe it as a delegated power whose effect depends on implementing rules in the Energiebesluit.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: lk-da12d64c-c1c1-4a54-842e-73fbc65bcd76 records the fifth paragraph as a delegated power whose effect depends on implementing rules that were not read (UNKNOWN).",
+          "resolutionEvidence": ["p-825cb6ff052f0bb67672f56b", "e5"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The 'exceptions' entry lists government enabling powers (full-load-hour limits and caps), while the operative exception (no certificates for PV output needed to meet the art. 11.1.3 renewable minimum) sits in the action; art. 7.1.1 §4 (power to exclude production during negative-price periods, implemented in Energiebesluit art. 6.1.3/2) is not mentioned.",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Move the art. 11.1.3 carve-out into exceptions, describe the government powers as such, and add a limitation pointing to art. 7.1.1 §4 / Energiebesluit art. 6.1.3/2.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the art. 11.1.3 carve-out is an exception in lk-dcf99cc7-bdd1-4287-8618-990ab9fbf4f0 (with art. 11.1.3 quoted, p-95fcd55aa066ad48c1b4f0ac), the Government powers are lk-da12d64c-c1c1-4a54-842e-73fbc65bcd76, and a limitation in lk-dcf99cc7-bdd1-4287-8618-990ab9fbf4f0 points to § 4 (negative prices) and Energiebesluit art. 6.1.3/2 without stating them as claims.",
+          "resolutionEvidence": [
+            "p-825cb6ff052f0bb67672f56b",
+            "p-95fcd55aa066ad48c1b4f0ac",
+            "p-d54157b112d0dc647eec92f4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-825cb6ff052f0bb67672f56b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73726890726178f5fbbe549b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d54157b112d0dc647eec92f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95fcd55aa066ad48c1b4f0ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-dcf99cc7-bdd1-4287-8618-990ab9fbf4f0",
+        "lk-da12d64c-c1c1-4a54-842e-73fbc65bcd76"
+      ],
+      "unreadSources": [
+        "Energiebesluit implementing rules on full-load-hour limits, certificate caps, banding factors and the EPB renewable-energy minimum: not read for this record."
+      ]
+    },
+    {
+      "propositionId": "lk-ace5999d-44cf-4e16-ad51-dc7825ef03ab",
+      "inputSha256": "6bd6500e692583fbd13d3e9fba9336b00ae0540a56a1db196cb1a73a4a1c352a",
+      "outputSha256": "b68bd5ab0991693e873fe5e4e72832ea6c507fe4c03a057367556c4f1daea2f7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e6"],
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 7.1.1 § 1, sixth paragraph, says that an installation that applies for the fourth-paragraph extension without first applying under the third paragraph loses all rights to the third-paragraph extension. This consequence is quoted in e6 but appears in no action, condition or timing field, while the record describes how to apply. A reader would miss a forfeiture of rights.",
+          "proposedCorrection": "State the forfeiture expressly (or in a separate linked record): applying under the fourth paragraph without an earlier third-paragraph application forfeits the third-paragraph extension rights.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the forfeiture of the sixth paragraph is stated as a condition in lk-003a09e8-9209-43c0-9849-2c79fbee8326 with its own quotation: an application under the fourth paragraph without an earlier third-paragraph application loses all third-paragraph extension rights.",
+          "resolutionEvidence": ["p-ac7b6205303a0c239b869569", "e6"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e5", "e6"],
+          "explanation": "[Opus claude-w25-rev-a f2] The record merges the supplementary five-year support entitlement and its banding-factor basis (fourth paragraph), the certificate count, banding-factor caps and the one-time second period (fifth paragraph), the application deadlines of the owner or designee (fifth paragraph), and VEKA's assessment and the applicant's duty to provide evidence and information (sixth paragraph). These rules have different actors and triggers.",
+          "proposedCorrection": "Split into (a) the supplementary-support entitlement and its calculation (fourth paragraph and the fifth-paragraph count and caps), (b) the application deadlines for the first and second five-year periods, and (c) VEKA assessment, evidence duties and forfeiture (sixth paragraph). Link the €4,000 fee of § 1/1 (lk-f0c75c64).",
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted in part, following the text: the entitlement and calculation (fourth paragraph and the count, caps and one-time extension of the fifth) are lk-cfb4d51b-66a1-4064-9ebd-be1dc230189e; the owner's application deadlines (last two sentences of the fifth paragraph), VEKA's assessment, the evidence duties and the forfeiture (sixth paragraph) are lk-003a09e8-9209-43c0-9849-2c79fbee8326. VEKA's assessment and the evidence duties are kept with the applications rather than in a third record, because the same sentences also govern the third-paragraph application held in lk-56143df6-ea03-4c15-8497-a063fcaeabde; lk-003a09e8-9209-43c0-9849-2c79fbee8326 explains this and links the EUR 4,000 fee (lk-f0c75c64). The original is marked SPLIT.",
+          "resolutionEvidence": ["p-ac7b6205303a0c239b869569", "e1", "e5", "e6"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 7.1.1 §1 sixth paragraph adds that an owner who applies for the fourth-paragraph extension without first applying under the third paragraph loses all extension rights under the third paragraph; this consequence is not stated.",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add the forfeiture of third-paragraph extension rights as a condition/limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the forfeiture is a condition of lk-003a09e8-9209-43c0-9849-2c79fbee8326.",
+          "resolutionEvidence": ["p-ac7b6205303a0c239b869569", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac7b6205303a0c239b869569",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-825cb6ff052f0bb67672f56b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-cfb4d51b-66a1-4064-9ebd-be1dc230189e",
+        "lk-003a09e8-9209-43c0-9849-2c79fbee8326"
+      ],
+      "unreadSources": [
+        "Constitutional Court judgment no. 8/2014 of 23 January 2014: not archived; the annulment of point a) is taken from the Codex text.",
+        "Energiebesluit arts. 6.2/1.8 and 12.3.2 on these extension periods: seen only in passing in the 7 January 2027 consolidation, not read in full."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9803 propositions, worktree at main 53460f639680 with the six corrections and 10 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9803 records, 4043 edges, 0 errors, 0 dependency cycles, 56 warnings; the 8 new warnings are DEPENDENCY_ON_INACTIVE on unassigned records with EXCEPTION_TO or DEPENDS_ON edges to the split lk-9d3139a2"
+    },
+    {
+      "command": "Factory validate.proposition fr-b41c687b-c519-4a15-a5c8-71b3ceddf9c2 and validate.history fr-4f08c06c-e0fa-4be2-bcb1-a593432dc609",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 16 records at main 7ed1b8e75755, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the six starting digests, the 10 successors are new records"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-782848d3a41f11c669a86aac, fence 2353 (scope improvement:lp-ade25fb89094ce3583c34134), routed by improvement.plan fr-6de6adcd-3c4b-497e-8b40-bdcbef6e64de. Findings handled: the published results named in the plan (Opus claude-w25-rev-a and claude-w25-rev-b; GPT-6.2 chatgpt-p1-011-20261212 and chatgpt-p1-011-20261214-review); all 27 findings resolved or bounded, none dismissed or left open. Splits: lk-801c2377 into lk-48d73861, lk-2b598193, lk-ef961a23; lk-9d3139a2 into lk-10885ed8, lk-07983445, lk-3d38da12; lk-a2bb5489 into lk-dcf99cc7, lk-da12d64c; lk-ace5999d into lk-cfb4d51b, lk-003a09e8 (review null, no secondOpinions). lk-8748ce22 and lk-93e64d05 corrected. Typed edges to a split record (unassigned, not edited): EXCEPTION_TO lk-9d3139a2 from lk-0446d765, lk-1e651c7a, lk-52f6d41f, lk-5a1a15dc, lk-9a597d82, lk-9de95774; DEPENDS_ON lk-9d3139a2 from lk-8c0658f8 and lk-bfc7f4a5; most should point to lk-07983445 (art. 6.7.3). No typed edge points to lk-801c2377, lk-a2bb5489 or lk-ace5999d."
+}

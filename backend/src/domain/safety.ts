@@ -17,6 +17,15 @@ export const SAFETY_KINDS = [
   'forklift',
   'crane',
   'first-aid',
+  // The training for work with diisocyanates (PU foam, glue, coating), BC49, ADR 0114.
+  'diisocyanate-training',
+  // Placing road signs; contracts on SB250 ask proof of at most five years (BC87, ADR 0151).
+  'road-signs',
+  // Removing asbestos (Code of well-being at work, arts. VI.3-67 and VI.3-68; BC48, ADR 0198): the
+  // basic training, the shorter one for simple operations only, and the yearly refresher.
+  'asbestos-training',
+  'asbestos-simple-training',
+  'asbestos-refresher',
   'other',
 ] as const;
 export type SafetyKind = (typeof SAFETY_KINDS)[number];
@@ -44,6 +53,18 @@ export type ExemptionGround = (typeof EXEMPTION_GROUNDS)[number];
 export const isExemptionGround = (value: unknown): value is ExemptionGround =>
   typeof value === 'string' && (EXEMPTION_GROUNDS as readonly string[]).includes(value);
 
+/** The level a certificate of diisocyanate training names; which one a task needs, the office decides. */
+export const TRAINING_LEVELS = ['general', 'intermediate', 'advanced'] as const;
+export type TrainingLevel = (typeof TRAINING_LEVELS)[number];
+
+/** Trainings a text asks of everyone who does the work, without an exemption Flie read. */
+const NO_EXEMPTION: readonly SafetyKind[] = [
+  'diisocyanate-training',
+  'asbestos-training',
+  'asbestos-simple-training',
+  'asbestos-refresher',
+];
+
 /** Current (not withdrawn) records per worker. */
 export const QUALIFICATIONS_PER_WORKER = 30;
 
@@ -62,6 +83,8 @@ export interface SafetyQualification {
   readonly exemptionReason: string | null;
   /** For an exemption from basic safety training: the ground the company picked, if any. */
   readonly exemptionGround: ExemptionGround | null;
+  /** For a diisocyanate training: the level its certificate names, if recorded. */
+  readonly trainingLevel: TrainingLevel | null;
   readonly withdrawnOn: LocalDate | null;
   readonly version: number;
 }
@@ -76,6 +99,7 @@ export type QualificationFields = Pick<
   | 'validUntil'
   | 'exemptionReason'
   | 'exemptionGround'
+  | 'trainingLevel'
   | 'withdrawnOn'
 >;
 
@@ -151,6 +175,22 @@ export function readQualification(
   if (ground !== null && (exemption.value === null || kind !== 'basic-safety'))
     return bad('exemptionGround', 'not-allowed');
 
+  // Flie records no exemption from the diisocyanate and asbestos trainings; a level belongs to the
+  // first only.
+  const diisocyanates = kind === 'diisocyanate-training';
+  if (NO_EXEMPTION.includes(kind) && exemption.value !== null)
+    return bad('exemptionReason', 'not-allowed');
+  const rawLevel =
+    body['trainingLevel'] === undefined
+      ? diisocyanates
+        ? (current?.trainingLevel ?? null)
+        : null
+      : body['trainingLevel'];
+  const level = TRAINING_LEVELS.find((known) => known === rawLevel) ?? null;
+  if (rawLevel !== null && rawLevel !== '' && level === null)
+    return bad('trainingLevel', 'unknown-level');
+  if (level !== null && !diisocyanates) return bad('trainingLevel', 'not-allowed');
+
   const obtained = date('obtainedOn');
   if (!obtained.valid || obtained.value === null) return bad('obtainedOn', 'date');
   const until = date('validUntil');
@@ -170,21 +210,25 @@ export function readQualification(
       validUntil: until.value,
       exemptionReason: exemption.value,
       exemptionGround: ground,
+      trainingLevel: level,
       withdrawnOn: withdrawn.value,
     },
   };
 }
 
+const UNREQUIRABLE: readonly SafetyKind[] = [...NO_EXEMPTION, 'other'];
+
 /**
  * Reads the kinds a company requires on a site: a list of known kinds without repeats, returned
- * in the fixed order. 'other' cannot be required: it has no meaning the plan could check.
+ * in the fixed order. 'other' cannot be required: it has no meaning the plan could check. Nor can the
+ * diisocyanate training or an asbestos one: the site's products and work orders say whether it matters.
  */
 export function readRequiredKinds(
   raw: unknown,
 ): { readonly ok: true; readonly kinds: SafetyKind[] } | ({ readonly ok: false } & Problem) {
   if (!Array.isArray(raw)) return { ok: false, field: 'kinds', reason: 'list' };
   const values: unknown[] = raw;
-  if (values.some((value) => !isSafetyKind(value) || value === 'other'))
+  if (values.some((value) => !isSafetyKind(value) || UNREQUIRABLE.includes(value)))
     return { ok: false, field: 'kinds', reason: 'unknown-kind' };
   if (new Set(values).size !== values.length)
     return { ok: false, field: 'kinds', reason: 'repeated' };

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f0402c2e-533e-4109-a2af-d1e3b6380764",
   "kind": "obligation",
   "title": "Ghent general conditions for public-space occupations (not law), 2.3-2.4: the applicant is responsible for all damage due to the occupation and pays its repair, reporting damage to the Dienst Wegen, Bruggen en Waterlopen for repair; ground anchors in the road and soiling or damage of paving are not allowed, and street furniture and signs are not moved on one's own initiative; special incidents or changes are reported immediately to the Afdeling Innames Publieke Ruimte, and costs of the city's intervention when the holder fails to correct signalling are charged to the holder",
@@ -66,7 +66,8 @@
   "quantities": [],
   "limitations": [
     "Source: City of Ghent, 'Algemene voorwaarden Innames Publieke Ruimte' of the Dienst Wegen, Bruggen en Waterlopen, Afdeling Innames Publieke Ruimte, PDF archived with SHA-256 50fa39d0…6ec36006, registered as INSTRUCTION: the city's general conditions attached to occupation permits, not a regulation; they bind a permit holder through the permit, and a specific permit may deviate. The copy carries no date or version.",
-    "Research only, not legal advice. Flie never says whether a job needs a permit and never blocks a plan; dates the office types stay the company's own records."
+    "Research only, not legal advice. Flie never says whether a job needs a permit and never blocks a plan; dates the office types stay the company's own records.",
+    "LR5 improvement 2026-12-24: split into lk-36d8ed7d-2579-45f9-9942-d6b8276ca883 (damage liability and reporting), lk-1ef1351b-c8d4-4f2b-8ad9-8504a439c97e (ground anchors and paving), lk-f2179501-bd91-4434-9622-a287a3278508 (street furniture and signs), lk-601ce02f-7a5f-4d15-965c-a604b69afb69 (signalling corrections and ex officio costs) and lk-ad9fe821-fc63-4fa9-85ec-1660c164819d (immediate report of incidents or changes) after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-2dd140a354661d36fff441e5) found this record compound (ATOMICITY, MAJOR). This record is kept unchanged as history; its successors carry the corrections."
   ],
   "secondOpinions": [
     {
@@ -76,5 +77,16 @@
       "report": "docs/legal-knowledge/research-results/p1-123-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining five independently amendable conditions of 2.3 and 2.4 (damage liability and reporting; ground anchors and paving; street furniture and signs; signalling corrections and ex officio costs; immediate report of incidents or changes), with the cost consequence filed as an exception. Two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-2dd140a354661d36fff441e5) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-36d8ed7d-2579-45f9-9942-d6b8276ca883",
+      "lk-1ef1351b-c8d4-4f2b-8ad9-8504a439c97e",
+      "lk-f2179501-bd91-4434-9622-a287a3278508",
+      "lk-601ce02f-7a5f-4d15-965c-a604b69afb69",
+      "lk-ad9fe821-fc63-4fa9-85ec-1660c164819d"
+    ]
+  }
 }

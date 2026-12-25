@@ -223,3 +223,7 @@ Built locally for [BC16](../belgian-construction-plan.md#ticket-bc16) (migration
 - **Data.** `GET /me/site-permits` now also gives each permit's site region, from which the phone picks the lines, also offline. It never gives the GIPOD fields. The audit trail holds none of them.
 
 Not built: the checklist with signal persons, the Ghent lines and the *works stopped by order* fact.
+
+## Amendment, 24 December 2026: the permit itself, and the checklist
+
+[ADR 0167](0167-permit-file-and-signal-checklist.md) replaces *The reference, never a copy*: an administrator may store the permit as one encrypted PDF, for the office and the site's supervisor. It also builds the checklist with signal persons that the amendment above leaves out. The authentic French text of the Walloon decree of 17 July 2025, *not saved* above, is saved since (`walloon-public-road-code-decree-2025-fr`).

@@ -31,6 +31,9 @@ describe('company choices', () => {
       workerFirstAid: false,
       workerDeliveries: false,
       workerVehiclePapers: false,
+      workerEnergyPhoto: false,
+      workerProductSheets: false,
+      workerServiceJobs: false,
       // No legal instrument defines the notice's working days: unknown until the company chooses.
       economicNoticeCount: null,
       economicNoticeAdvice: null,
@@ -43,9 +46,24 @@ describe('company choices', () => {
       equipmentRegister: false,
       accidentLog: false,
       accidentYears: 10,
+      installerNotices: false,
+      installerNoticeYears: 5,
+      neighbourPhotos: false,
+      neighbourPhotoYears: 5,
+      neighbourInteriors: false,
+      vehicleLetters: false,
+      vehicleLetterDays: 90,
+      vehicleLetterYears: 3,
       weatherListActivity: null,
       limosaSeen: false,
       weatherAbsences: false,
+      asbestosCheck: false,
+      paySpecialWork: false,
+      payShiftHours: false,
+      payOwnTools: false,
+      privacyLog: false,
+      privacyLogYears: 5,
+      wasteRegister: false,
       regionalWalloonSoil: false,
       regionalBrusselsSoil: false,
       regionalFlemishSoil: false,
@@ -54,9 +72,113 @@ describe('company choices', () => {
       federalAsbestos: false,
       federalElectricalCheck: false,
       regionalBrusselsWaste: false,
+      regionalFlemishWaste: false,
+      regionalWalloonWaste: false,
+      regionalFinds: false,
+      regionalFlemishAsbestos: false,
+      regionalFlemishDischarge: false,
+      regionalBrusselsHours: false,
+      regionalBrusselsDewatering: false,
       regionalEnergyPapers: false,
       chainCheck: false,
+      maintenanceRegister: false,
+      afterSales: false,
+      afterSalesYears: 10,
+      energyEvidence: false,
+      customerPayments: false,
+      bankruptcyFiles: false,
+      renovationLoans: false,
+      workerItems: false,
+      officeMail: false,
+      letterMails: false,
+      customerDefects: false,
+      sickPaySize: null,
+      sickPaySizeOn: null,
+      sickPayOffice: null,
+      sickPayOfficeUrl: null,
+      sickPaySender: null,
+      partTime: false,
+      partTimeNoticeDays: 7,
+      partTimeAgreement: null,
+      partTimeAppNotice: null,
+      teamWork: false,
+      sickPayList: false,
+      sickPayListYears: 2,
+      leaveBalance: false,
+      trainingRecords: false,
+      apprentices: false,
+      flexiJobs: false,
+      studentContracts: false,
+      workerRequests: false,
+      companySize: null,
+      paymentHolds: false,
+      paymentHoldYears: 5,
+      inspectionVisits: false,
+      inspectionVisitYears: 5,
+      pollutionLog: false,
+      signRounds: false,
+      signRoundYears: 5,
+      pumpingLog: false,
+      signalChecklist: false,
+      signedPaperPhotos: false,
+      asbestosRemoval: false,
+      publicSiteEvents: false,
+      workerCatchUp: false,
+      weatherReturn: false,
+      recoveryYearJuly: false,
     });
+  });
+
+  it('keeps the logs of a site off, and the years of the sign rounds with their switch', () => {
+    const added = ['pollutionLog', 'signRounds', 'signRoundYears', 'pumpingLog'];
+    const older = Object.fromEntries(
+      Object.entries(DEFAULT_CHOICES).filter(([field]) => !added.includes(field)),
+    );
+    const on = { ...DEFAULT_CHOICES, signRounds: true, signRoundYears: 3, pumpingLog: true };
+    expect(readChoiceValues(older, on)).toEqual({ ok: true, values: on });
+    for (const signRoundYears of [0, 11, 2.5, null, '5'])
+      expect(readChoiceValues({ ...DEFAULT_CHOICES, signRoundYears })).toEqual({
+        ok: false,
+        field: 'signRoundYears',
+      });
+    expect(changedCards(DEFAULT_CHOICES, on)).toEqual(['signRounds', 'pumpingLog']);
+    expect(changedCards(DEFAULT_CHOICES, { ...DEFAULT_CHOICES, pollutionLog: true })).toEqual([
+      'pollutionLog',
+    ]);
+  });
+
+  it('keeps the checklist, events on site and the April recovery year until chosen (ADRs 0167 and 0168)', () => {
+    const added = [
+      'signalChecklist',
+      'publicSiteEvents',
+      'workerCatchUp',
+      'weatherReturn',
+      'recoveryYearJuly',
+    ];
+    const older = Object.fromEntries(
+      Object.entries(DEFAULT_CHOICES).filter(([field]) => !added.includes(field)),
+    );
+    const on = {
+      ...DEFAULT_CHOICES,
+      signalChecklist: true,
+      publicSiteEvents: true,
+      workerCatchUp: true,
+      weatherReturn: true,
+      recoveryYearJuly: true,
+    };
+    expect(readChoiceValues(older, on)).toEqual({ ok: true, values: on });
+    for (const field of added)
+      expect(readChoiceValues({ ...DEFAULT_CHOICES, [field]: 'yes' })).toEqual({
+        ok: false,
+        field,
+      });
+    expect(changedCards(DEFAULT_CHOICES, on)).toEqual([
+      'signalChecklist',
+      'publicSiteEvents',
+      'workerCatchUp',
+      'weatherReturn',
+      'recoveryYear',
+    ]);
   });
 
   it('keeps the current diary tick list when a body leaves the choice out', () => {
@@ -96,6 +218,60 @@ describe('company choices', () => {
     ] as const)
       expect(readChoiceValues({ ...older, [field]: value })).toEqual({ ok: false, field });
     expect(changedCards(DEFAULT_CHOICES, on)).toEqual(['accidentLog']);
+  });
+
+  it('reads the choices of BC50, BC55 and BC51, each kept when a body leaves it out', () => {
+    const set = {
+      ...DEFAULT_CHOICES,
+      sickPaySize: 'below-20',
+      sickPaySizeOn: '2027-01-01',
+      sickPayOffice: 'Example PVD',
+      sickPayOfficeUrl: 'https://office.example.invalid/certificates',
+      sickPaySender: 'company',
+      partTime: true,
+      partTimeNoticeDays: 5,
+      partTimeAgreement: '999999/CO/124',
+      partTimeAppNotice: 'yes',
+      teamWork: true,
+    } as const;
+    const fields = [
+      'sickPaySize',
+      'sickPaySizeOn',
+      'sickPayOffice',
+      'sickPayOfficeUrl',
+      'sickPaySender',
+      'partTime',
+      'partTimeNoticeDays',
+      'partTimeAgreement',
+      'partTimeAppNotice',
+      'teamWork',
+    ];
+    const older = Object.fromEntries(
+      Object.entries(DEFAULT_CHOICES).filter(([field]) => !fields.includes(field)),
+    );
+    expect(readChoiceValues(older, set)).toEqual({ ok: true, values: set });
+    expect(changedCards(DEFAULT_CHOICES, set)).toEqual(['sickPay', 'partTime', 'teamWork']);
+    for (const [field, value] of [
+      ['sickPaySize', 'small'],
+      ['sickPaySizeOn', '2027-02-30'],
+      ['sickPayOffice', 'x'.repeat(121)],
+      ['sickPayOfficeUrl', 'http://office.example.invalid'],
+      ['sickPayOfficeUrl', 'javascript:alert(1)'],
+      ['sickPayOfficeUrl', 'https://user@office.example.invalid'],
+      ['sickPaySender', 'agency'],
+      ['partTime', 1],
+      ['partTimeNoticeDays', 2],
+      ['partTimeNoticeDays', 31],
+      ['partTimeAgreement', 5],
+      ['partTimeAppNotice', 'maybe'],
+      ['teamWork', null],
+    ] as const)
+      expect(readChoiceValues({ ...set, [field]: value })).toEqual({ ok: false, field });
+    // A day without a class says nothing, and an empty text is none.
+    expect(readChoiceValues({ ...set, sickPaySize: null, sickPayOffice: ' ' })).toMatchObject({
+      ok: true,
+      values: { sickPaySize: null, sickPaySizeOn: null, sickPayOffice: null },
+    });
   });
 
   it('keeps the equipment register as it is when a body leaves the choice out', () => {

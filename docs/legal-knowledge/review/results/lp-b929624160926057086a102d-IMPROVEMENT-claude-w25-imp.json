@@ -1,0 +1,451 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b929624160926057086a102d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "6bfa035cf070e822027c5e97fc2ff94e6ff63cf6",
+  "startedAt": "2026-12-24T01:25:10Z",
+  "completedAt": "2026-12-24T01:32:15Z",
+  "assigned": [
+    "lk-09652428-f5c6-47e2-b57a-d4736ac6834a",
+    "lk-0ba49559-a224-4ad7-bfef-a296e1abab4a",
+    "lk-17f651a4-b99a-4f3e-96dd-804b4736964d",
+    "lk-30789505-2d6e-4d0c-9ed6-b9e54abeb9af",
+    "lk-9feb0418-2635-4896-965a-944630c62943",
+    "lk-b8a611e8-91cb-4e70-ae26-b83a72c8a259",
+    "lk-cfd6b099-4e96-4303-bf79-23744fa820df",
+    "lk-d5dd9c55-20af-4175-8c8e-c850b9b2d0e9",
+    "lk-fb8be1db-520b-4a5b-8211-a62d4c7467e4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-09652428-f5c6-47e2-b57a-d4736ac6834a",
+      "inputSha256": "d040f2ab6fe9e9fd1a3af42084ef08f5f8f5425917eba203fa24753dac1d503c",
+      "outputSha256": "42431b0e4f8eb1a3e0ce0b94862f3b79f2d83907686994bd3a5f4cbf7dec113e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Section 5.2.4 (landfills) has its own scope article, art. 5.2.4.0.1: 'De afdeling is van toepassing op de inrichtingen, vermeld in rubriek 2.3.6 en rubriek 2.4.4 van de indelingslijst.' The record describes the scope only as acceptance of waste at landfills and does not cite this article. Not blocking: the stated rule is correct and the landfill context is explicit.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add art. 5.2.4.0.1 (section applies to installations of rubrics 2.3.6 and 2.4.4 of the classification list, p-e8b83401d97fa00c81dfe5af) as the scope condition.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 5.2.4.0.1 (version from 20 September 2013, open end in the archived table of contents), 'De afdeling is van toepassing op de inrichtingen, vermeld in rubriek 2.3.6 en rubriek 2.4.4 van de indelingslijst.', is quoted as e4 and e5 and added as a scope condition; the content of those rubrics is not stated. The stated rule is unchanged.",
+          "resolutionEvidence": ["e4", "e5", "p-e8b83401d97fa00c81dfe5af"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8b83401d97fa00c81dfe5af",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending the cited VLAREM II articles (only the Codex consolidation was read)"
+      ],
+      "notes": "Scope article 5.2.4.0.1 of section 5.2.4 added as a condition with quotation."
+    },
+    {
+      "propositionId": "lk-0ba49559-a224-4ad7-bfef-a296e1abab4a",
+      "inputSha256": "b2fb7c04a9ba35583da4eb1237292b701839810fac5c09654cd0cc37bb133a0a",
+      "outputSha256": "cfa650891651ca0635edd9ccd8cc78c969587b81a0363f3f9b3619050164998d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Subsection 5.17.4.3, under which this article sits, is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (storage of dangerous liquids in above-ground tanks/containers, fixed tanks and portable containers; underground tanks are governed by subsection 5.17.4.2). The record names subsection 5.17.4.3 but its title and actor describe the scope only as 'stores of dangerous liquids, section 5.17.4, rubric 17', which a reader could take to include underground stores. Not blocking because the subsection is named and the stated duty is otherwise correct.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add to the actor or a condition that subsection 5.17.4.3 covers storage of dangerous liquids in above-ground tanks and portable containers (heading of subsection 5.17.4.3).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The title now reads 'stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4' and the actor adds that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers ('bovengrondse houders'), quoting the subsection heading 'Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders' from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015) as e6; the table of contents heads subsection 5.17.4.2 'Opslag van gevaarlijke vloeistoffen in ondergrondse houders'. The stated duty is unchanged.",
+          "resolutionEvidence": ["e6", "p-1021c5afddf735c2b3b08030"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Subsection 5.17.4.3 is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13, table of contents; replaced by BVR 16 May 2014, art. 271, from 1 June 2015), and its articles cover above-ground fixed tanks and portable containers (arts. 5.17.4.3.1, § 2 and 5.17.4.3.9). The actor names the subsection but not that limit, so a reader could apply the rule to underground stores, which subsection 5.17.4.2 governs.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add to the actor or a condition: 'subsection 5.17.4.3 (storage of dangerous liquids in above-ground tanks and portable containers)'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The title now reads 'stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4' and the actor adds that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers ('bovengrondse houders'), quoting the subsection heading 'Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders' from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015) as e6; the table of contents heads subsection 5.17.4.2 'Opslag van gevaarlijke vloeistoffen in ondergrondse houders'. The stated duty is unchanged.",
+          "resolutionEvidence": ["e6", "p-1021c5afddf735c2b3b08030"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1021c5afddf735c2b3b08030",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b30bef1f81f2714c4bf3fd8f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending the cited VLAREM II articles (only the Codex consolidation was read)"
+      ],
+      "notes": "Above-ground scope of subsection 5.17.4.3 added to title and actor with the quoted subsection heading."
+    },
+    {
+      "propositionId": "lk-17f651a4-b99a-4f3e-96dd-804b4736964d",
+      "inputSha256": "c7c6ddce8ab65b2995c3722d3a0b774c34a6180c54726819c85567431537a73a",
+      "outputSha256": "9ab4e568c5fa39a6ef8bf1acae048aa38f9a2d62afbf70e3df1c352d8c50a753",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f1] The scope article cited (art. 5.6.1.1.1 § 1) has a § 2 excluding short-term storage linked to transport (with a bring-back for regular short-term storage in ports, along quays or rail yards), read in context passage p-deeabd71f8da32adc8be24fc; the record does not mention it, unlike its rubric 17 sibling records. Of little practical weight for tanks buried in the ground.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the transport exclusion of art. 5.6.1.1.1 § 2 and its second subparagraph as an exception, or note it as not material for buried tanks.",
+          "evidenceIds": ["e8"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 5.6.1.1.1, § 2 (version from 1 June 2015) is quoted in full as e9 and e10: short-term storage linked to transport, including loading, unloading and transfer in ports, on quays or in rail yards, is not subject to the decree, but stores in ports, along quays or in rail yards intended for regular short-term storage are. Both are added as an exception. The stated rule is unchanged.",
+          "resolutionEvidence": ["e9", "e10", "p-deeabd71f8da32adc8be24fc"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 5.6.1.1.1, § 2 excludes short-term storage linked to transport (with the counter-exception for regular short-term stores in ports, quays and rail yards) from section 5.6.1; the record cites § 1 of that article for scope but omits the exclusion, which its rubric 17 siblings state. Practically marginal for buried tanks.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the transport exclusion of art. 5.6.1.1.1, § 2 to the exceptions with its quotation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 5.6.1.1.1, § 2 (version from 1 June 2015) is quoted in full as e9 and e10: short-term storage linked to transport, including loading, unloading and transfer in ports, on quays or in rail yards, is not subject to the decree, but stores in ports, along quays or in rail yards intended for regular short-term storage are. Both are added as an exception. The stated rule is unchanged.",
+          "resolutionEvidence": ["e9", "e10", "p-deeabd71f8da32adc8be24fc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending the cited VLAREM II articles (only the Codex consolidation was read)"
+      ],
+      "notes": "Transport exclusion of art. 5.6.1.1.1, § 2 and its counter-exception added with quotations."
+    },
+    {
+      "propositionId": "lk-30789505-2d6e-4d0c-9ed6-b9e54abeb9af",
+      "inputSha256": "120f4d885df8a288f4d4467cbde82f5b4f9328f74387c7948f6b540663534000",
+      "outputSha256": "f6302e3ed2ffd5a9ce855f4f7eca93c81992ec3e2002a8ea36426fca83e05a06",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Subsection 5.17.4.3, under which this article sits, is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (storage of dangerous liquids in above-ground tanks/containers, fixed tanks and portable containers; underground tanks are governed by subsection 5.17.4.2). The record names subsection 5.17.4.3 but its title and actor describe the scope only as 'stores of dangerous liquids, section 5.17.4, rubric 17', which a reader could take to include underground stores. Not blocking because the subsection is named and the stated duty is otherwise correct.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add to the actor or a condition that subsection 5.17.4.3 covers storage of dangerous liquids in above-ground tanks and portable containers (heading of subsection 5.17.4.3).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The title now reads 'stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4' and the actor adds that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers ('bovengrondse houders'), quoting the subsection heading 'Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders' from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015) as e7; the table of contents heads subsection 5.17.4.2 'Opslag van gevaarlijke vloeistoffen in ondergrondse houders'. The stated duty is unchanged.",
+          "resolutionEvidence": ["e7", "p-1021c5afddf735c2b3b08030"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Subsection 5.17.4.3 is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13, table of contents; replaced by BVR 16 May 2014, art. 271, from 1 June 2015), and its articles cover above-ground fixed tanks and portable containers (arts. 5.17.4.3.1, § 2 and 5.17.4.3.9). The actor names the subsection but not that limit, so a reader could apply the rule to underground stores, which subsection 5.17.4.2 governs.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add to the actor or a condition: 'subsection 5.17.4.3 (storage of dangerous liquids in above-ground tanks and portable containers)'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The title now reads 'stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4' and the actor adds that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers ('bovengrondse houders'), quoting the subsection heading 'Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders' from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015) as e7; the table of contents heads subsection 5.17.4.2 'Opslag van gevaarlijke vloeistoffen in ondergrondse houders'. The stated duty is unchanged.",
+          "resolutionEvidence": ["e7", "p-1021c5afddf735c2b3b08030"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1021c5afddf735c2b3b08030",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b30bef1f81f2714c4bf3fd8f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending the cited VLAREM II articles (only the Codex consolidation was read)"
+      ],
+      "notes": "Above-ground scope of subsection 5.17.4.3 added to title and actor with the quoted subsection heading."
+    },
+    {
+      "propositionId": "lk-9feb0418-2635-4896-965a-944630c62943",
+      "inputSha256": "e9dc274bdfc632a3a58778b8d960b1d9508a102e08ffe2c5a889ede9e80acebf",
+      "outputSha256": "8795ef029a87f12e8c690291af95dc2423699c3c0f6f7a88277ee731c84910d1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Subsection 5.17.4.3, under which this article sits, is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (storage of dangerous liquids in above-ground tanks/containers, fixed tanks and portable containers; underground tanks are governed by subsection 5.17.4.2). The record names subsection 5.17.4.3 but its title and actor describe the scope only as 'stores of dangerous liquids, section 5.17.4, rubric 17', which a reader could take to include underground stores. Not blocking because the subsection is named and the stated duty is otherwise correct.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add to the actor or a condition that subsection 5.17.4.3 covers storage of dangerous liquids in above-ground tanks and portable containers (heading of subsection 5.17.4.3).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The title now reads 'stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4' and the actor adds that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers ('bovengrondse houders'), quoting the subsection heading 'Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders' from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015) as e6; the table of contents heads subsection 5.17.4.2 'Opslag van gevaarlijke vloeistoffen in ondergrondse houders'. The stated duty is unchanged.",
+          "resolutionEvidence": ["e6", "p-1021c5afddf735c2b3b08030"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Subsection 5.17.4.3 is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13, table of contents; replaced by BVR 16 May 2014, art. 271, from 1 June 2015), and its articles cover above-ground fixed tanks and portable containers (arts. 5.17.4.3.1, § 2 and 5.17.4.3.9). The actor names the subsection but not that limit, so a reader could apply the rule to underground stores, which subsection 5.17.4.2 governs.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add to the actor or a condition: 'subsection 5.17.4.3 (storage of dangerous liquids in above-ground tanks and portable containers)'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The title now reads 'stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4' and the actor adds that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers ('bovengrondse houders'), quoting the subsection heading 'Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders' from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015) as e6; the table of contents heads subsection 5.17.4.2 'Opslag van gevaarlijke vloeistoffen in ondergrondse houders'. The stated duty is unchanged.",
+          "resolutionEvidence": ["e6", "p-1021c5afddf735c2b3b08030"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1021c5afddf735c2b3b08030",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b30bef1f81f2714c4bf3fd8f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending the cited VLAREM II articles (only the Codex consolidation was read)"
+      ],
+      "notes": "Above-ground scope of subsection 5.17.4.3 added to title and actor with the quoted subsection heading."
+    },
+    {
+      "propositionId": "lk-b8a611e8-91cb-4e70-ae26-b83a72c8a259",
+      "inputSha256": "d25a50f643e39205d718bd743e0ec3036d883606b4d162706b8df670313b0071",
+      "outputSha256": "962612c2ded9171820e4c6a1933f07c3ad3dbf1be95d34ceef9868b8c98b5116",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Subsection 5.17.4.3, under which this article sits, is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (storage of dangerous liquids in above-ground tanks/containers, fixed tanks and portable containers; underground tanks are governed by subsection 5.17.4.2). The record names subsection 5.17.4.3 but its title and actor describe the scope only as 'stores of dangerous liquids, section 5.17.4, rubric 17', which a reader could take to include underground stores. Not blocking because the subsection is named and the stated duty is otherwise correct.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add to the actor or a condition that subsection 5.17.4.3 covers storage of dangerous liquids in above-ground tanks and portable containers (heading of subsection 5.17.4.3).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The title now reads 'stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4' and the actor adds that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers ('bovengrondse houders'), quoting the subsection heading 'Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders' from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015) as e6; the table of contents heads subsection 5.17.4.2 'Opslag van gevaarlijke vloeistoffen in ondergrondse houders'. The stated duty is unchanged.",
+          "resolutionEvidence": ["e6", "p-1021c5afddf735c2b3b08030"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Subsection 5.17.4.3 is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13, table of contents; replaced by BVR 16 May 2014, art. 271, from 1 June 2015), and its articles cover above-ground fixed tanks and portable containers (arts. 5.17.4.3.1, § 2 and 5.17.4.3.9). The actor names the subsection but not that limit, so a reader could apply the rule to underground stores, which subsection 5.17.4.2 governs.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add to the actor or a condition: 'subsection 5.17.4.3 (storage of dangerous liquids in above-ground tanks and portable containers)'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The title now reads 'stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4' and the actor adds that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers ('bovengrondse houders'), quoting the subsection heading 'Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders' from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015) as e6; the table of contents heads subsection 5.17.4.2 'Opslag van gevaarlijke vloeistoffen in ondergrondse houders'. The stated duty is unchanged.",
+          "resolutionEvidence": ["e6", "p-1021c5afddf735c2b3b08030"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1021c5afddf735c2b3b08030",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b30bef1f81f2714c4bf3fd8f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending the cited VLAREM II articles (only the Codex consolidation was read)"
+      ],
+      "notes": "Above-ground scope of subsection 5.17.4.3 added to title and actor with the quoted subsection heading."
+    },
+    {
+      "propositionId": "lk-cfd6b099-4e96-4303-bf79-23744fa820df",
+      "inputSha256": "79ade9e3b917279df4de174ff3182803f2b3015ce95738a76f2b162bea5191ab",
+      "outputSha256": "1e81c575f14f75d7752bf126ac49edc4fa962cc6db9c15c257ab566859353efa",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Section 5.2.4 (landfills) has its own scope article, art. 5.2.4.0.1: 'De afdeling is van toepassing op de inrichtingen, vermeld in rubriek 2.3.6 en rubriek 2.4.4 van de indelingslijst.' The record describes the scope only as acceptance of waste at landfills and does not cite this article. Not blocking: the stated rule is correct and the landfill context is explicit.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add art. 5.2.4.0.1 (section applies to installations of rubrics 2.3.6 and 2.4.4 of the classification list, p-e8b83401d97fa00c81dfe5af) as the scope condition.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 5.2.4.0.1 (version from 20 September 2013, open end in the archived table of contents), 'De afdeling is van toepassing op de inrichtingen, vermeld in rubriek 2.3.6 en rubriek 2.4.4 van de indelingslijst.', is quoted as e4 and e5 and added as a scope condition; the content of those rubrics is not stated. The stated rule is unchanged.",
+          "resolutionEvidence": ["e4", "e5", "p-e8b83401d97fa00c81dfe5af"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8b83401d97fa00c81dfe5af",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending the cited VLAREM II articles (only the Codex consolidation was read)"
+      ],
+      "notes": "Scope article 5.2.4.0.1 of section 5.2.4 added as a condition with quotation."
+    },
+    {
+      "propositionId": "lk-d5dd9c55-20af-4175-8c8e-c850b9b2d0e9",
+      "inputSha256": "66c233232e5a4df634579a752aa3b841f536bfc8f9b1b6aed2b473f1cea3d4e2",
+      "outputSha256": "b459daa2272ca59d9a7837e373b3f7048689c1fe75518be254caad17abea04a4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Subsection 5.17.4.3, under which this article sits, is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (storage of dangerous liquids in above-ground tanks/containers, fixed tanks and portable containers; underground tanks are governed by subsection 5.17.4.2). The record names subsection 5.17.4.3 but its title and actor describe the scope only as 'stores of dangerous liquids, section 5.17.4, rubric 17', which a reader could take to include underground stores. Not blocking because the subsection is named and the stated duty is otherwise correct.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add to the actor or a condition that subsection 5.17.4.3 covers storage of dangerous liquids in above-ground tanks and portable containers (heading of subsection 5.17.4.3).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The title now reads 'stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4' and the actor adds that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers ('bovengrondse houders'), quoting the subsection heading 'Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders' from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015) as e8; the table of contents heads subsection 5.17.4.2 'Opslag van gevaarlijke vloeistoffen in ondergrondse houders'. The stated duty is unchanged.",
+          "resolutionEvidence": ["e8", "p-1021c5afddf735c2b3b08030"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Subsection 5.17.4.3 is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13, table of contents; replaced by BVR 16 May 2014, art. 271, from 1 June 2015), and its articles cover above-ground fixed tanks and portable containers (arts. 5.17.4.3.1, § 2 and 5.17.4.3.9). The actor names the subsection but not that limit, so a reader could apply the rule to underground stores, which subsection 5.17.4.2 governs.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add to the actor or a condition: 'subsection 5.17.4.3 (storage of dangerous liquids in above-ground tanks and portable containers)'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The title now reads 'stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4' and the actor adds that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers ('bovengrondse houders'), quoting the subsection heading 'Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders' from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015) as e8; the table of contents heads subsection 5.17.4.2 'Opslag van gevaarlijke vloeistoffen in ondergrondse houders'. The stated duty is unchanged.",
+          "resolutionEvidence": ["e8", "p-1021c5afddf735c2b3b08030"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1021c5afddf735c2b3b08030",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b30bef1f81f2714c4bf3fd8f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending the cited VLAREM II articles (only the Codex consolidation was read)"
+      ],
+      "notes": "Above-ground scope of subsection 5.17.4.3 added to title and actor with the quoted subsection heading."
+    },
+    {
+      "propositionId": "lk-fb8be1db-520b-4a5b-8211-a62d4c7467e4",
+      "inputSha256": "99d134b1270d48c33122d6794d06be75ef32123f5e094a721d3e2ab9bc0fe89e",
+      "outputSha256": "24e953fffed69d8cc0f159ef1d1d20e0f5381d620bf2e3d0469aa915401aa1f9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Section 5.2.4 (landfills) has its own scope article, art. 5.2.4.0.1: 'De afdeling is van toepassing op de inrichtingen, vermeld in rubriek 2.3.6 en rubriek 2.4.4 van de indelingslijst.' The record describes the scope only as acceptance of waste at landfills and does not cite this article. Not blocking: the stated rule is correct and the landfill context is explicit.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add art. 5.2.4.0.1 (section applies to installations of rubrics 2.3.6 and 2.4.4 of the classification list, p-e8b83401d97fa00c81dfe5af) as the scope condition.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 5.2.4.0.1 (version from 20 September 2013, open end in the archived table of contents), 'De afdeling is van toepassing op de inrichtingen, vermeld in rubriek 2.3.6 en rubriek 2.4.4 van de indelingslijst.', is quoted as e12 and e13 and added as a scope condition; the content of those rubrics is not stated. The stated rule is unchanged.",
+          "resolutionEvidence": ["e12", "e13", "p-e8b83401d97fa00c81dfe5af"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8b83401d97fa00c81dfe5af",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending the cited VLAREM II articles (only the Codex consolidation was read)"
+      ],
+      "notes": "Scope article 5.2.4.0.1 of section 5.2.4 added as a condition with quotation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9140 propositions (worktree at main 6bfa035cf070 with the 9 corrections); no warning on these records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9140 records, 3180 edges, 0 errors, 0 dependency cycles, 31 warnings (none on these records)"
+    },
+    {
+      "command": "validate.proposition fr-dd0f70b5-face-4da3-9996-1abb21fbbb8d; validate.history fr-9b6f7922-f228-4b17-b8c9-0c19bd7325ce",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 9 records at main 6bfa035cf070 (schema, evidence, graph; expectedDigests matched); history requires an IMPROVEMENT chain from the starting digests"
+    }
+  ]
+}

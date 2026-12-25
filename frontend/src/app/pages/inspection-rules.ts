@@ -98,6 +98,13 @@ export interface InspectionDossier {
   readonly riskAssessments: readonly SiteSafetyRecord[];
   /** Null while the company keeps no register of equipment inspections in Flie. */
   readonly equipment: readonly EquipmentInspection[] | null;
+  /** The hazardous products recorded for the site now (BC49); absent from an older server. */
+  readonly products?: readonly {
+    readonly name: string;
+    readonly diisocyanates: 'yes' | 'no' | 'unknown';
+    readonly sheetOn: string | null;
+    readonly hasSheet: boolean;
+  }[];
   readonly social: {
     readonly sessions: readonly {
       readonly workerId: string;
@@ -146,6 +153,7 @@ export type EvidenceItem =
   | 'time'
   | 'risk-assessment'
   | 'equipment'
+  | 'product-sheet'
   | 'toolbox-talk'
   | 'notice'
   | 'coordinator'
@@ -273,6 +281,18 @@ export function evidence(dossier: InspectionDossier): EvidenceLine[] {
     });
   }
 
+  // The list as it stands now, so a product without a sheet is named; its days are the sheet's own.
+  if (dossier.products?.length === 0)
+    lines.push({ item: 'product-sheet', who: null, state: 'not-recorded', detail: [], days: [] });
+  for (const product of dossier.products ?? [])
+    lines.push({
+      item: 'product-sheet',
+      who: null,
+      state: product.hasSheet ? 'recorded' : 'not-recorded',
+      detail: [product.name],
+      days: product.sheetOn === null ? [] : [once(product.sheetOn)],
+    });
+
   /** A company's or person's papers of one kind, over the days they matter. */
   const papers = (
     kind: PaperKind,
@@ -305,13 +325,19 @@ export function evidence(dossier: InspectionDossier): EvidenceLine[] {
       papers('liability-insurance', subject, from, to);
     }
 
+  const trained: readonly SafetyKind[] = dossier.products?.some(
+    (product) => product.diisocyanates === 'yes',
+  )
+    ? ['diisocyanate-training']
+    : [];
   const kinds: readonly SafetyKind[] =
     wellBeing === null
-      ? ['basic-safety']
+      ? ['basic-safety', ...trained]
       : [
           ...new Set<SafetyKind>([
             ...(wellBeing.temporaryMobile === 'no' ? [] : (['basic-safety'] as const)),
             ...wellBeing.requiredKinds,
+            ...trained,
           ]),
         ];
   for (const person of dossier.people) {
@@ -400,9 +426,8 @@ export const OUTSIDE: Readonly<Record<Inspector, readonly string[]>> = {
     'permits',
     'control-cards',
     'company',
-    'chemicals',
     'equipment',
     'health',
   ],
-  'well-being': ['plan', 'equipment', 'accidents', 'chemicals', 'health'],
+  'well-being': ['plan', 'equipment', 'accidents', 'health'],
 };

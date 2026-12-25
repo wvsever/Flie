@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b7616abd-bde4-4090-8b31-91a596875963",
   "kind": "threshold",
-  "title": "Antwerp LEZ regulation art. 4.1 § 5: petrol motor vehicles of category M or N not otherwise admitted may get an LEZ permission with a Euro 5 engine from 1 January 2031 to 31 December 2034, and with a Euro 6 engine from 1 January 2035",
+  "title": "Antwerp LEZ regulation art. 4.1 § 5: petrol motor vehicles of category M or N not otherwise admitted may get an LEZ permission with a Euro 5 engine from 1 January 2031 to 31 December 2034, and with a Euro 6 engine from 1 January 2035; these windows have no effect while the Flemish order admits every M or N petrol vehicle from Euro 2 or II",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
   "evidence": [
@@ -25,6 +25,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Volgende motorvoertuigen met benzinemotor komen vanaf 1 januari 2035 in aanmerking voor een LEZ-toelating:\n1° de motorvoertuigen die vallen onder de categorie M of N en waarvan de motor voldoet aan Euronorm 6 of VI."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-lez-government-decree-2016",
+      "sourceSha256": "17924cb5278dc97fcf25d5966e20f10464335702ab971aff6981b612b3adaad1",
+      "passageId": "p-875dde69904fed4a8a2a2d9b",
+      "versionId": "1535122",
+      "versionStart": "2025-12-15",
+      "versionEnd": "",
+      "quote": "b) vanaf 1 januari 2020:\n1) motorvoertuigen waarvan de dieselmotor ten minste voldoet aan Euronorm V of 5;\n2) motorvoertuigen waarvan de benzine- of aardgasmotor ten minste voldoet aan Euronorm II of 2;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "sourceSha256": "42ca882e13c811d7b9d0753d6f5bb6a954b888f53f4b3f7560af1d306f8ec06f",
+      "passageId": "p-f12e59bedd40a21eed29d56d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§1. In toepassing van artikel 4, §2 van het LEZ-decreet komen bepaalde motorvoertuigen, die niet vallen onder de toegelaten voertuigen zonder bijkomende formaliteiten zoals bedoeld in artikel 2.1. van dit reglement of die niet vallen onder de registratieplicht zoals bepaald in hoofdstuk 3, in aanmerking voor een LEZ-toelating."
+    },
+    {
+      "id": "e5",
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "sourceSha256": "42ca882e13c811d7b9d0753d6f5bb6a954b888f53f4b3f7560af1d306f8ec06f",
+      "passageId": "p-a6c922ed41020a8c584fa75d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1° de motorvoertuigen van de categorie M en N die bedoeld zijn voor ceremonieel vervoer (zijnde de voertuigen die uitsluitend ingezet worden voor ceremonieel vervoer die al meer dan veertig jaar in gebruik zijn, te rekenen vanaf hun bouwjaar én uitsluitend vergund zijn als ceremonievoertuig"
     }
   ],
   "actor": {
@@ -32,11 +62,21 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "A permission for a petrol vehicle is only available in the listed windows and Euro norms.",
+    "text": "Under art. 4.1 § 5 a permission for a petrol vehicle is available only in the listed windows and Euro norms.",
     "evidenceIds": ["e1", "e2"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "A permission is only for vehicles that are not already admitted. The Flemish order admits M and N vehicles with a petrol or natural-gas engine of at least Euro 2 or II from 1 January 2020 without an end date, so a Euro 5 or 6 petrol vehicle needs no permission.",
+      "evidenceIds": ["e4", "e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "From 27 April 2024 M and N vehicles used only for ceremonial transport, more than forty years old and licensed only as ceremonial vehicles, may get a permission under art. 4.1 § 3, with no Euro norm stated there.",
+      "evidenceIds": ["e5"]
+    }
+  ],
   "timing": [
     {
       "text": "1 January 2031 to 31 December 2034: Euro 5; from 1 January 2035: Euro 6.",
@@ -46,8 +86,10 @@
   "quantities": [],
   "limitations": [
     "Archived coordinated text of the Antwerp municipal LEZ regulation as amended by council decision 2023_GR_00845 of 18 December 2023 (DOCX, SHA-256 42ca882e…); chapter 8 says the December 2023 changes take effect on 1 January 2024. Whether this text is still the version in force on 9 December 2026, and any later amendment, was not verified.",
-    "The admission criteria themselves (vehicle categories and emission norms of art. 2 and the registration duties of arts. 2 § 5 and 4 of the Flemish LEZ order of 26 February 2016) are in the Flemish LEZ decree and order (sources flemish-lez-decree-2015, flemish-lez-government-decree-2016, flemish-lez-government-decree-2025-11-28), not in this regulation, and were not re-read for this proposition; fee amounts are in the separate Antwerp LEZ price regulation (source antwerp-lez-price-regulation-2026-2027).",
-    "The regulation lists no permission window for petrol vehicles before 2031; read with art. 4.1 § 1 this suggests that until then petrol vehicles either meet the Flemish admission norms or need a day pass, which was not verified against the Flemish order.",
+    "The admission criteria themselves (vehicle categories and emission norms of art. 2 and the registration duties of arts. 2 § 5 and 4 of the Flemish LEZ order of 26 February 2016) are in the Flemish LEZ decree and order (sources flemish-lez-decree-2015, flemish-lez-government-decree-2016, flemish-lez-government-decree-2025-11-28), not in this regulation; art. 2 § 1 of the order was read for this proposition, the registration duties were not; fee amounts are in the separate Antwerp LEZ price regulation (source antwerp-lez-price-regulation-2026-2027).",
+    "Petrol vehicles below Euro 2 or II are not admitted and have no window here; they have the day pass. The separate permission for ceremonial vehicles is in art. 4.1 § 3.",
+    "Codex records an action for annulment of the decree of 28 November 2025 before the Council of State as still pending (see lk-47e281fc-b2e5-4348-9642-409303d20271). If that decree were annulled, the windows could matter again; this was not examined.",
+    "LR5 improvement 2026-12-24: the effect of the Flemish admission rules and the ceremonial vehicles of art. 4.1 § 3 are stated.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -58,5 +100,26 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-24",
+    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
+    "propositionSha256": "5dc21af483d4be840824e23251c7b169acfa1ddedf923e9305827f41443ccb17",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Both petrol windows, the ceremonial-vehicle ground and the Flemish Euro 2 admission match the texts; the conclusion that the windows have no effect now follows from art. 4.1 § 1. The day pass is limited to 12 per calendar year (art. 5.2 § 1). Non-triggering case: a Euro 5 petrol van, already admitted.",
+    "digestVersion": "2",
+    "sessionId": "run-opus-round6-20261224-e",
+    "reviewedAt": "2026-12-24T19:45:27Z",
+    "result": "docs/legal-knowledge/review/results/lp-cf959c57e449f11b8c552f8c-FINAL_REVIEW-run-opus-round6-20261224-e.json"
+  },
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a",
+      "evidenceIds": ["e3"],
+      "note": "That record holds the Flemish admission rules in force since 15 December 2025."
+    }
+  ]
 }

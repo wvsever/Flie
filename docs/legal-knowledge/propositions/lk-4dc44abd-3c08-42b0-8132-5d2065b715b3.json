@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-4dc44abd-3c08-42b0-8132-5d2065b715b3",
   "kind": "financial",
   "title": "Professional insurance criminal fine for specified non-architect professionals",
@@ -74,7 +74,47 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "Voor de bijzondere wetten en reglementen die geen strafniveau bepalen, is artikel 78, "
+      "quote": "Voor de bijzondere wetten en reglementen die geen strafniveau bepalen, is artikel 78, § 1, tweede lid, van het Strafwetboek van 29 februari 2024 van toepassing."
+    },
+    {
+      "id": "e8",
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "sourceSha256": "00b046d361889269e48e7089b6c2d0f25717029a7bb9e4b82a7c174ddddf9b70",
+      "passageId": "p-ffcd467d4bd7204ab2e43494",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het bedrag der strafrechtelijke geldboeten uitgesproken door de hoven en rechtbanken krachtens het Strafwetboek en de bijzondere, zelfs van na deze wet daterende wetten en reglementen, wordt met [3 2,5 opdecimes]3 verhoogd"
+    },
+    {
+      "id": "e9",
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "sourceSha256": "00b046d361889269e48e7089b6c2d0f25717029a7bb9e4b82a7c174ddddf9b70",
+      "passageId": "p-ffcd467d4bd7204ab2e43494",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(3)<W 2026-03-16/16, art. 2, 012; Inwerkingtreding : 01-09-2026>"
+    },
+    {
+      "id": "e10",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "sourceSha256": "b83ae143da2d0987adeee2d0c5f6e75a2ee9fe176be07cf384863f0e9c0a7cfe",
+      "passageId": "p-12fe0c0cad775cd933962218",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "geldboeten worden met 8 vermenigvuldigd) en de wet"
+    },
+    {
+      "id": "e11",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "sourceSha256": "b83ae143da2d0987adeee2d0c5f6e75a2ee9fe176be07cf384863f0e9c0a7cfe",
+      "passageId": "p-12fe0c0cad775cd933962218",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ficiënt van 2,5, waardoor de bedragen met 1,25 worden"
     }
   ],
   "actor": {
@@ -99,15 +139,33 @@
       "evidenceIds": ["e1"]
     },
     {
-      "text": "For facts from 1 September 2026: the minimum and maximum fine are the special-law amounts multiplied by 8 (EUR 208 to EUR 80,000), and the court imposes no heavier penalty than the special law provides. Whether criminal surcharges are added on top of these amounts is not established by this record; no payable amount is computed.",
-      "evidenceIds": ["e1", "e3", "e5", "e6", "e7"]
+      "text": "For facts from 1 September 2026: the minimum and maximum fine are the special-law amounts multiplied by 8 (EUR 208 to EUR 80,000), and the court imposes no heavier penalty than the special law provides (Criminal Code, art. 78, § 1 and § 6). Art. 1, first paragraph, of the Act of 5 March 1952 then increases criminal fines imposed under the Criminal Code and special laws by '2,5 opdecimes'.",
+      "evidenceIds": ["e1", "e3", "e5", "e6", "e7", "e8", "e9"]
+    },
+    {
+      "text": "Arithmetic only: read as a factor 1.25, the surcharge brings EUR 208 to EUR 80,000 to EUR 260 to EUR 100,000, ten times the base fine. The explanatory memorandum of the bill (Chamber document 56 1373/001; a parliamentary document, not law) gives the multiplication by 8 and the factor 1.25; the Act states only the number of opdecimes.",
+      "evidenceIds": ["e8", "e9", "e10", "e11"]
     }
   ],
   "limitations": [
     "Verify article 2 scope, current consolidated legislation, amendments and the distinct ten-year liability insurance regime.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; no executable rule. Empty claims do not establish absence of other conditions or exceptions.",
-    "LR5 improvement 2026-12-16: added the conversion by article 78, section 1, first paragraph, 9, and second paragraph, of the Criminal Code of 29 February 2024 (archived as criminal-code-book-1-introduction-act-2024-02-29, in force 1 September 2026 under article 38 of that Act) and the transitional rule for earlier facts. The Act of 5 March 1952 as amended by the Act of 16 March 2026 (from 1 September 2026) refers special laws without a penalty level to article 78, section 1, second paragraph; how its 2.5 surcharges interact with the multiplication by 8 is not settled here, and the surcharge rate for earlier facts must be read in the version in force at the time of the facts. The settlement sum under article 15, section 4, is capped at the maximum criminal fine increased by the surcharges, at tariffs set by royal decree (not archived). Architects fall under article 16 (criminal or, since 31 March 2024, administrative fine of 26 to 10,000 euro), not this record. Sources: two blind Opus initial reviews run-lr5-opus-w7-ffc1-a and -b (package lp-ffc1448fd17d8fe4be271e22) (MAJOR finding a/f1); GPT-6.2 review chatgpt-p1002-20261214-ten.",
-    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from construction-liability-insurance-act-2019 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed."
+    "Research proposition, not validated; no executable rule. Empty claims do not establish absence of other conditions or exceptions.",
+    "LR5 improvement 2026-12-16: added the conversion by article 78, section 1, first paragraph, 9, and second paragraph, of the Criminal Code of 29 February 2024 (archived as criminal-code-book-1-introduction-act-2024-02-29, in force 1 September 2026 under article 38 of that Act) and the transitional rule for earlier facts. The Act of 5 March 1952 as amended by the Act of 16 March 2026 (from 1 September 2026) refers special laws without a penalty level to article 78, section 1, second paragraph; its first paragraph adds the 2.5 surcharges on top of the amounts multiplied by 8, as the explanatory memorandum confirms, and the surcharge rate for earlier facts must be read in the version in force at the time of the facts. The settlement sum under article 15, section 4, is capped at the maximum criminal fine increased by the surcharges, at tariffs set by royal decree (not archived). Architects fall under article 16 (criminal or, since 31 March 2024, administrative fine of 26 to 10,000 euro), not this record.",
+    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from construction-liability-insurance-act-2019 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed.",
+    "Change on 23 December 2026: the surcharge of 2.5 opdecimes on top of the multiplied amounts from 1 September 2026 was added."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-09-01",
+      "evidenceIds": ["e6", "e9"],
+      "note": "The penalty levels in this record follow the new Criminal Code and the surcharges amended with it, both in force on 1 September 2026 (introductory Act to Book I, as amended). The underlying duties and offences are older. Earlier facts were punished under earlier penalty rules, which this date does not cover."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

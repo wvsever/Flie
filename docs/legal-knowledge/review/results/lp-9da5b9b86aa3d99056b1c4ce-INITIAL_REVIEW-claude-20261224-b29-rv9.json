@@ -1,0 +1,613 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9da5b9b86aa3d99056b1c4ce",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-b29-rv9"
+  },
+  "baseCommit": "9da5bb62f9ca8654e83c671d2e3c5bf8f92c802e",
+  "startedAt": "2026-12-24T00:27:22Z",
+  "completedAt": "2026-12-24T00:35:11Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-32019d0451-nl-original",
+      "sourceSha256": "c283b228bc3040abbc50b3c8f8269d20412968a8eb69b5b22f2edc37c8f9a2fd"
+    },
+    {
+      "sourceId": "eu-32026d0284-nl-original",
+      "sourceSha256": "58a1400629e1ca3abc6810723423f2ba087e92ea81afaa36b9a27a6c0e1402da"
+    },
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    },
+    {
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+    },
+    {
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97"
+    },
+    {
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    },
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  ],
+  "assigned": [
+    "lk-31ed54ca-9be3-4ba7-8c28-18054461fc01",
+    "lk-891cfb40-5a92-49f9-ae0c-000000000010",
+    "lk-a04364a2-b974-4cea-bb55-3d9d1128e961",
+    "lk-a67c4e92-c48a-49e1-8d72-b7c1a6e20005",
+    "lk-c6c22eb9-47c0-476f-b2d2-3e11f1366771",
+    "lk-f25df2d9-184d-4c60-99cc-33d4239b8a81"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-31ed54ca-9be3-4ba7-8c28-18054461fc01",
+      "inputSha256": "88e701ab985c2233a6161f94293efd6b026bc66570a4c78c6092d549852ffc97",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The actor \"Actors responsible for conformity assessment\" does not say who must act, and e1 (passive wording) names nobody. The Regulation does: Article 16(f) puts the Article 43 procedure on the provider, and Article 25(1)(b) makes a distributor, importer, deployer or other third party that substantially modifies a high-risk system (which stays high-risk) the provider, with the Article 16 duties. A deployer that modifies the system would not learn from this record that the duty falls on it.",
+          "proposedCorrection": "Name the provider, including the person who is treated as provider under Article 25(1)(b) because it made the substantial modification; quote Article 16(f) and Article 25(1)(b).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The continuing-learning carve-out is placed in a condition as a bare pointer (\"exception for predetermined learning changes\") and cites e1, which does not contain it. The second subparagraph of Article 43(4) has cumulative limits that are lost: the system continues to learn after placing on the market or putting into service, the changes were predetermined by the provider at the initial conformity assessment, and they are part of the information in the technical documentation of Annex IV, point 2(f).",
+          "proposedCorrection": "Move it to exceptions with these limits and add evidence quoting the second subparagraph of Article 43(4) (same passage).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [],
+          "explanation": "No timing is stated, only a general instruction to verify commencement dates. The archived Article 113 delays Chapter III, Sections 1 to 3 (classification and requirements) to 2 December 2027 (Annex III systems) and 2 August 2028 (Annex I systems), and Article 111(2) limits application to systems already on the market before that date.",
+          "proposedCorrection": "Add the dates of Article 113 and the transitional rule of Article 111(2), with quotations, or name them in a limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": [],
+          "explanation": "Not mentioned: Article 46 allows a temporary derogation from Article 43 authorised by a market surveillance authority, and under Article 2(2) Article 43 does not apply to high-risk systems related to products under Annex I, Section B.",
+          "proposedCorrection": "Add these as exceptions or as named limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-44e2d2a9c1eaae77395a4073",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd7c3ff4ff669ef829aa4e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85d199b9e2edcdf5c3417dc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c31354c79407ae58bee5cbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1aaf89203c2be396e0ded12f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b900341a13885d6cf72fabab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d50b9d56f17683a292cd50cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "The bundle lists known review exposure and a limitation mentions an earlier Fable review; this assessment is not presented as blind."
+    },
+    {
+      "propositionId": "lk-891cfb40-5a92-49f9-ae0c-000000000010",
+      "inputSha256": "056f73e7c6fb92e560d1a5533478f82ca9a0457bd7d7956f97701a30257d81d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/evidenceIds",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "Annex IV, point 2.4 lists content only and does not name the manufacturer. The actor is correct, but follows from Article 22(6), which is not cited.",
+          "proposedCorrection": "Add Article 22(6) as evidence for the actor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": [],
+          "explanation": "The record does not say when the information is owed: Articles 9(1) and 20(1) limit it to products covered by a harmonised technical specification or a European technical assessment. The limitation only names Article 20 as something to verify.",
+          "proposedCorrection": "Add this condition with a quotation from Article 9(1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5236589dc87ccf647c690b31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4165880951fa00a7df63522f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0feb32dcce5dee00c22c0c53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bafcfb083c8f630f5488f45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-896480c431fec6334b315ba4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95fbf393b2ba41d0552d96a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "056f73e7c6fb92e560d1a5533478f82ca9a0457bd7d7956f97701a30257d81d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a04364a2-b974-4cea-bb55-3d9d1128e961",
+      "inputSha256": "4e2080fc2933166bf5d3917cbf23655a98d5f7d90dfb1609d58a5f585e315620",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "\"Regulatory applicability assessor\" is not a person known to the Regulation and is not in e1; a definition has no actor.",
+          "proposedCorrection": "State that the definition applies for the purposes of the Regulation and names no actor.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The definition covers incorporation in construction works \"or parts thereof\" (\"of delen daarvan\"); the record leaves this out.",
+          "proposedCorrection": "Write \"in construction works or parts of them\".",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d280928a2a8c580ab0ff56da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7b42960d84f0e265c4c0031",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6e992fbe69df93d9286223",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "4e2080fc2933166bf5d3917cbf23655a98d5f7d90dfb1609d58a5f585e315620",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a67c4e92-c48a-49e1-8d72-b7c1a6e20005",
+      "inputSha256": "8123b01bc148af98abf479debba76a324f7a0e7b2a4b3ff0d35f487551987018",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2"],
+          "explanation": "Point 2(f) protects against manipulation or modification \"die niet door de gebruiker is toegestaan\" (not authorised by the user). The record says only \"unauthorised\", so it loses whose authorisation counts. A change that the manufacturer or a third party authorises, but the user does not, is inside the text and could be read as outside the record.",
+          "proposedCorrection": "Write \"against any manipulation or modification not authorised by the user\".",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2"],
+          "explanation": "The text names personal data or other data expressly; the record says only \"data\".",
+          "proposedCorrection": "Write \"personal or other data\".",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/evidenceIds",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Annex I, Part I, point 2 addresses the product. The manufacturer follows from Article 13(1), which is not cited.",
+          "proposedCorrection": "Add Article 13(1) as evidence for the actor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [],
+          "explanation": "The archived texts give the dates that the record leaves to be verified: application from 11 December 2027 (Article 71(2)); products placed on the market before that date fall under the requirements only if substantially modified from that date (Article 69(2)).",
+          "proposedCorrection": "Add both to timing with quotations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f5",
+          "code": "MODALITY",
+          "severity": "INFO",
+          "path": "/title",
+          "evidenceIds": ["e2"],
+          "explanation": "\"Corruption reporting\" may be mistaken for the reporting duties of Article 14. Point 2(f) is a product property and does not say to whom corruption is reported.",
+          "proposedCorrection": "Say in a limitation that point 2(f) names no recipient and is separate from Article 14.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5b0479adce21af9418bb085",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c6c22eb9-47c0-476f-b2d2-3e11f1366771",
+      "inputSha256": "979190829b899f20fce08a0bd31af96d10f0fabc767bd3b189f2559cc843a045",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "Two related provisions are not mentioned. Articles 38a to 38c (inserted by M5) let performance be assessed and declared with other standards or common specifications for designated crisis-relevant products while an internal market emergency mode is active and a Commission implementing act applies (Article 38c(5)). Article 5 lets the manufacturer omit the declaration in three cases. The first is contingent on acts not shown in the archive; the second concerns whether a declaration is needed, not its method. Neither changes the ordinary rule.",
+          "proposedCorrection": "Name both provisions in exceptions or limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The first condition is contained in the second.",
+          "proposedCorrection": "Merge the two conditions.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82682cb35a04b6fa866b93c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7525164ddf25a8189a7df9b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4caf5d6600b0e7fe0009b0bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75c638d60c421fae3afddfe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b48186828c2f845fabb0e62a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8c1b14ed5c0312d77b8fdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ac1d4dbf47abcc1e3ac5dcf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcba70975d1bbe4067e5d859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f75f403bf8766fdac31b6d2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bab6a0adf3ffd3dd9588eeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bbd34437fd40b6eaf4159d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e93fdff5ab50b23d24ec7d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a39c7382efb235c5d9cb52a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-207cc40094fed988e22b6f34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ecc13c86707b7afdf25a327",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cded81e6f95a7d0fdb0b6fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec8a77e04073ce27ced9c91a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fae0e2843764e1bc65203aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d619f982065a3bb9535f9dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aace966c8056f3339784e1c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c84cc56b78ecb35871dfe4bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3b3ef49d9a9293b623aee59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b8be3e2eeaf188a183105b8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "OJ C 92 of 9 March 2018, p. 139 (main list of harmonised standards): not in the archive, as the record states.",
+        "Amendments of Implementing Decision (EU) 2019/451 that added entries 7 to 12: not in the archive, as the record states."
+      ],
+      "attestation": {
+        "propositionSha256": "979190829b899f20fce08a0bd31af96d10f0fabc767bd3b189f2559cc843a045",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f25df2d9-184d-4c60-99cc-33d4239b8a81",
+      "inputSha256": "0d4415606296cdca1898d7f9de12e9fe94d107ae1a3edbf22b5bc0c59d70a524",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/evidenceIds",
+          "evidenceIds": ["e1"],
+          "explanation": "Point 10.6 does not name the supplier. The actor is correct, but follows from Annex II, Part A, point 0.1.1 and Article 31, which are not cited.",
+          "proposedCorrection": "Add point 0.1.1 as evidence for the actor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/conditions",
+          "evidenceIds": [],
+          "explanation": "Point 0.4 asks for the information where applicable and available, and the introduction to section 10 requires reasons where a property does not apply or information is missing.",
+          "proposedCorrection": "Mention both in conditions or limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f39ceeea96378d640f295354",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bcb613fb53ea509d4aa879b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fedf88ea9421417e85d8bb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed4bf9216d9c5365b9f37521",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8703571373963c5e50a73403",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bd50b8d2ba24ae9a01b9f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c07e7517fbd8b506c025bb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "0d4415606296cdca1898d7f9de12e9fe94d107ae1a3edbf22b5bc0c59d70a524",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 9da5bb62f9ca8654e83c671d2e3c5bf8f92c802e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 9da5bb62f9ca8654e83c671d2e3c5bf8f92c802e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.1
+    }
+  ],
+  "notes": "Applicability not checked. Records were read from the prepared bundle; surrounding provisions were read in the archived texts."
+}

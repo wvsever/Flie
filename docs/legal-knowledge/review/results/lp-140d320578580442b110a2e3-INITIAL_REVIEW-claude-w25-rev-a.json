@@ -1,0 +1,637 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-140d320578580442b110a2e3",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "4e610ab0d730311df95b43b4a14a86bf54081146",
+  "startedAt": "2026-12-24T04:03:10Z",
+  "completedAt": "2026-12-24T04:08:16Z",
+  "assigned": [
+    "lk-0b028d0d-06c4-4e4d-9f36-a57d1ea086b6",
+    "lk-1d190250-d87d-41f2-bc63-dd76a56889ab",
+    "lk-2dfcab48-a869-41a8-a859-2ad206e4be8b",
+    "lk-bea43a2e-7995-4986-a6cc-0c1c70d57702",
+    "lk-d00e8688-1645-4bd6-a8f1-b9ad64c7d221",
+    "lk-dd912544-4523-442d-9b18-113d7a7dc9ae",
+    "lk-e19297b9-7290-4f18-b457-4e589bbb9d3d",
+    "lk-e670c0a5-5660-4cfe-81fb-58f1db698a68",
+    "lk-f36d7316-5635-453d-9749-0356eb219ef4",
+    "lk-f91991fb-abaa-4f61-a44e-2a7a5a3720b9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b028d0d-06c4-4e4d-9f36-a57d1ea086b6",
+      "inputSha256": "6643cdd152420e1001df66ca30f1d27156c29f769ca299ad8ee1ec0a4b40d25e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "evidenceIds": ["e6", "e7"],
+          "explanation": "The record joins the applicant's duties under art. 4, § 1 (web form, content, first-application proof, application and renewal deadlines, expiry on 31 December) with art. 4, § 4, which has a different actor and trigger: the college/city delivering the authorisation or refusal within 2 weeks of its decision, and the extension by law of the running authorisation when the college has not decided a timely renewal before 31 December. These are independently amendable rules with their own actor and consequence, and the actor field (the applying company) does not fit them.",
+          "proposedCorrection": "Keep this record for the applicant's application procedure and deadlines (art. 4, § 1, a and b, with the 31 December expiry), and move art. 4, § 4 (2-week delivery or refusal notice after the college's decision; extension by law of a timely renewal not decided before 31 December until notice of the decision) to a separate successor record with the college/city as actor; retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e4", "e5"],
+          "explanation": "Art. 4, § 2 (applications are handled per application period after the final submission date; the renewal assessment takes past compliance and the number of art. 5, § 3 notifications into account) is not mentioned; it explains why the deadlines matter.",
+          "proposedCorrection": "Add a limitation or condition citing p-ded2717da3a1b1fafbbc20d8 that applications are processed per application period after the deadline.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27b1d8010dfd1a6c0b09a68f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6097faa1dd6e359e517adcf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b078f69a9b0a86064b2ad01e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ded2717da3a1b1fafbbc20d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-387b9ebd7903c0e80a923e3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c77c4476f52f0d834ba95b4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11224b53ca19b8f5a4ab517b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment, replacement or repeal of the Ghent regulation of 19 November 2018 on the annual authorisation for temporary occupation of parking places after its publication on 21 November 2018: no later or consolidated version is archived (the archived 2027-2031 Ghent occupation tax still refers to notifications under an annual authorisation, which suggests but does not prove continued force)."
+      ],
+      "notes": "Wording checked against the full archived PDF (arts. 1-9). Deadlines, 50-job proof, 31 December expiry, 2-week term and extension by law are correctly quoted; art. 8 and the 2019 dates are spent. Only the compound structure blocks."
+    },
+    {
+      "propositionId": "lk-1d190250-d87d-41f2-bc63-dd76a56889ab",
+      "inputSha256": "e9a7781462447fa5776f657225a34658f6f0a9e8a7a6b3e110db2baf80cce516",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e2"],
+          "explanation": "Art. 7, § 4 (damage resulting from use can always be recovered from the holder) is a consequence, not a condition of the duty in art. 5, § 8; listing it under conditions blurs the structure.",
+          "proposedCorrection": "Move the art. 7, § 4 sentence to a consequence-style limitation or note; the city's own exclusion of liability in art. 5, § 9 could be added as context.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aeb6d04c65ad11b38b53632e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87a61582ff0d70f3d32f8146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db8ea65cd61397884b8ef613",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eace0a80a4f7287264615d4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0735a29dc751647be276d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aaad461ff3d546b9a951de56",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment, replacement or repeal of the Ghent regulation of 19 November 2018 on the annual authorisation for temporary occupation of parking places after its publication on 21 November 2018: no later or consolidated version is archived (the archived 2027-2031 Ghent occupation tax still refers to notifications under an annual authorisation, which suggests but does not prove continued force)."
+      ],
+      "notes": "Art. 5, § 8 and art. 7, § 4 read in the full archived PDF; quotes, actor (holder) and timing (report before use) are correct; the addressee of the written report is not stated, as the record says.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "e9a7781462447fa5776f657225a34658f6f0a9e8a7a6b3e110db2baf80cce516",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent regulation targets companies regularly delivering goods or services for building or renovation works (bouwwerken, art. 2) in Ghent, which includes Belgian construction companies placing containers or similar on Ghent parking places; it applies only in Ghent and only to holders of or applicants for the annual authorisation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2dfcab48-a869-41a8-a859-2ad206e4be8b",
+      "inputSha256": "26a9b650173292eb045f9b75ed5f3331e6bad7f8b442548663e752c2a0beeabc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e3"],
+          "explanation": "The bar on a new application for the next calendar year follows the list of renewal refusal grounds ('Bij weigering in een van de hierboven beschreven gevallen'); whether it also covers refusal of a first application under the first sentence of art. 4, § 3 is not explicit. The record's 'one of these grounds' is acceptable but could state that ambiguity. Art. 7, § 3 applies the same bar after revocation (a separate rule).",
+          "proposedCorrection": "Add a limitation that the text leaves open whether the next-year bar also follows refusal of a first application, and mention art. 7, § 3 as a related rule.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ded2717da3a1b1fafbbc20d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b37bdc293b80726901d7c6b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-387b9ebd7903c0e80a923e3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c77c4476f52f0d834ba95b4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b078f69a9b0a86064b2ad01e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment, replacement or repeal of the Ghent regulation of 19 November 2018 on the annual authorisation for temporary occupation of parking places after its publication on 21 November 2018: no later or consolidated version is archived (the archived 2027-2031 Ghent occupation tax still refers to notifications under an annual authorisation, which suggests but does not prove continued force)."
+      ],
+      "notes": "Art. 4, §§ 2-3 read in full; refusal grounds, the fewer-than-50-notifications ground, the past-compliance assessment and the next-year bar are correctly stated; refusal is discretionary ('kan geweigerd worden'), as the record says.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "26a9b650173292eb045f9b75ed5f3331e6bad7f8b442548663e752c2a0beeabc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent regulation targets companies regularly delivering goods or services for building or renovation works (bouwwerken, art. 2) in Ghent, which includes Belgian construction companies placing containers or similar on Ghent parking places; it applies only in Ghent and only to holders of or applicants for the annual authorisation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bea43a2e-7995-4986-a6cc-0c1c70d57702",
+      "inputSha256": "19aba6c249ddd7a5b029c9b0aaedbaa37017941ae951900ba0e36fe496b7e3ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Art. 7, § 2 allows the city to invalidate, move or remove signalling at the holder's cost even without warning when the occupation was not or not timely announced under art. 5, § 3; this consequence of missing the 4-working-day term is not mentioned. The service's refusal power under art. 5, § 4 has a different actor and is only an exception-like limit.",
+          "proposedCorrection": "Add a limitation pointing to art. 7, §§ 1-2 as the consequence of a missing or late notification.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c63309678f8ba7539302fb9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed2f363944e846b4ecfbc8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc0fa972af22bb19bf47fe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-448c1c6dad2be2996dd6d4f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment, replacement or repeal of the Ghent regulation of 19 November 2018 on the annual authorisation for temporary occupation of parking places after its publication on 21 November 2018: no later or consolidated version is archived (the archived 2027-2031 Ghent occupation tax still refers to notifications under an annual authorisation, which suggests but does not prove continued force)."
+      ],
+      "notes": "Art. 5, §§ 3-4 read in full; the 4-working-day term, portal notification, prior e-mail consent, portal-failure report and no-priority rule are correctly stated; 'werkdagen' is indeed undefined in this regulation.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "19aba6c249ddd7a5b029c9b0aaedbaa37017941ae951900ba0e36fe496b7e3ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent regulation targets companies regularly delivering goods or services for building or renovation works (bouwwerken, art. 2) in Ghent, which includes Belgian construction companies placing containers or similar on Ghent parking places; it applies only in Ghent and only to holders of or applicants for the annual authorisation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d00e8688-1645-4bd6-a8f1-b9ad64c7d221",
+      "inputSha256": "4d9aa926b99c7ba63c0abaf886a7b4a75134cc9185a1bc2a9460bbbc55569ed4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The title reads as if the 48-hour term applies to 'no-parking signs and other legally required signalling'; art. 5, § 5 sets 48 hours only for the no-parking signs ('De parkeerverbodsborden worden ten laatste 48u vóór de aanvang ... geplaatst'); other signalling must only be in place before the occupation starts.",
+          "proposedCorrection": "Reword the title: signalling is placed before the occupation starts and removed immediately after; the no-parking signs at the latest 48 hours before, which is also the deadline for reporting number plates.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "explanation": "The sign-marking requirements of art. 5, § 6 and the sticker file rules of art. 4, § 5 are independently amendable from the placement deadline of art. 5, § 5; same actor and same signs, so a non-split is defensible, but the justification should be stated or the marking rules split.",
+          "proposedCorrection": "Either state why the sign rules stay together or split art. 5, § 6 (with art. 4, § 5) into its own record.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9bc0fa972af22bb19bf47fe9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448c1c6dad2be2996dd6d4f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2be7ab781e3bf58f7df885b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aeb6d04c65ad11b38b53632e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c77c4476f52f0d834ba95b4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11224b53ca19b8f5a4ab517b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b155fdcd5af9d1fa3bc3859",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment, replacement or repeal of the Ghent regulation of 19 November 2018 on the annual authorisation for temporary occupation of parking places after its publication on 21 November 2018: no later or consolidated version is archived (the archived 2027-2031 Ghent occupation tax still refers to notifications under an annual authorisation, which suggests but does not prove continued force)."
+      ],
+      "notes": "Art. 4, § 5 and art. 5, §§ 5-7 read in full; quotes, 48-hour term, plate notification via e-form and sticker/back-of-sign rules are correctly stated.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "4d9aa926b99c7ba63c0abaf886a7b4a75134cc9185a1bc2a9460bbbc55569ed4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent regulation targets companies regularly delivering goods or services for building or renovation works (bouwwerken, art. 2) in Ghent, which includes Belgian construction companies placing containers or similar on Ghent parking places; it applies only in Ghent and only to holders of or applicants for the annual authorisation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-dd912544-4523-442d-9b18-113d7a7dc9ae",
+      "inputSha256": "f1275d2826e9c7c5e3e6d49ba499e56bf7e4886381785366fea5b498e1f38d20",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e4"],
+          "explanation": "The 20 m / 5 consecutive calendar days per job (art. 3, § 1) is restated as a binding use criterion in art. 5, § 2, recorded in lk-f36d7316-5635-453d-9749-0356eb219ef4; the overlap is partial (scope vs use condition), not a duplicate, but no relationship links them. The definition of 'verhuizingen' (excluding deliveries to companies and shops) is not mentioned.",
+          "proposedCorrection": "Add a RELATED/see-also note to lk-f36d7316-5635-453d-9749-0356eb219ef4 and optionally the removals definition.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42a4f60870d79e807cc9ed67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32bfbfff4557861f8d6d586f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8a02fb793e424093205045d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48d13cf751c2d0f982799bad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88201575c1ae0024afe49f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e1f711b40e59eed1b028c39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b1d8010dfd1a6c0b09a68f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment, replacement or repeal of the Ghent regulation of 19 November 2018 on the annual authorisation for temporary occupation of parking places after its publication on 21 November 2018: no later or consolidated version is archived (the archived 2027-2031 Ghent occupation tax still refers to notifications under an annual authorisation, which suggests but does not prove continued force)."
+      ],
+      "notes": "Arts. 1-3 read in full, with the definitions (bouwwerken = building or renovating a building; Groep Gent). The 50-job threshold, the three kinds of different jobs, 20 m / 5 days and the two exclusions are correct. Negative scenario: road or utility works are outside (art. 3, § 2, b and the bouwwerken definition).",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "f1275d2826e9c7c5e3e6d49ba499e56bf7e4886381785366fea5b498e1f38d20",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent regulation targets companies regularly delivering goods or services for building or renovation works (bouwwerken, art. 2) in Ghent, which includes Belgian construction companies placing containers or similar on Ghent parking places; it applies only in Ghent and only to holders of or applicants for the annual authorisation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e19297b9-7290-4f18-b457-4e589bbb9d3d",
+      "inputSha256": "9710340f79d8f21f3e619384f26c93360637e1882ab4c2ce07d0c2100c807604",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e7"],
+          "explanation": "The quantities entry mixes the 1-hour and 24-hour terms with the city's photo evidence and cost recovery, which are consequences rather than quantities; the ex officio placement after 1 or 24 hours is only in the limitations.",
+          "proposedCorrection": "Keep quantities to '1 hour; 24 hours' and move ex officio placement/removal after the term, photos and cost recovery (from the utility company or client) to an exception or consequence entry.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-111b3a0fdf9df016201d9485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0ec7cd47883800fdc3d6590",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28039aa2de438ee5a6885df8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42ddf2911ac1140e0c8f1c06",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation (council 25 January 2021) after the archived 56-page copy: no later consolidated version is archived.",
+        "Standaardbestek 250 (SB 250), referred to by the NINF regulation, is not archived; its provisions were not read. The NINF text itself states the 1-hour term, so the record does not depend on it."
+      ],
+      "notes": "Art. 21 (with the Ghent notes) and arts. 1, 3, 22, 68-69 read in the full archived PDF. Notice by city or police, 1 h (safety) / 24 h terms, ex officio action and cost recovery are correctly quoted. Chapter II is in force from 1 April 2021. The SPLIT parent lk-4decdd2d-ec7a-4049-b184-138f9d1678ab is not ACTIVE, so this is no duplicate.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9710340f79d8f21f3e619384f26c93360637e1882ab4c2ce07d0c2100c807604",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter II of the Ghent NINF regulation binds utility companies, other clients and their contractors carrying out utility and infrastructure works on Ghent public domain, which includes Belgian construction companies acting as such contractors; it applies only in Ghent.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e670c0a5-5660-4cfe-81fb-58f1db698a68",
+      "inputSha256": "4a7286974c4919d35446ac173d386947bec0da0a5d897d13b79641e7835d9533",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e8"],
+          "explanation": "Ex officio restoration or securing at the cost of the client/utility company follows only when this is not done within the term the City sets ('Als dit niet gebeurt binnen de termijn die de Stad Gent oplegt'); the record says only 'failing which'. The exception for works notified under the annual signalling permit points to chapter III, whose commencement date set by the college is not archived.",
+          "proposedCorrection": "Add 'within the term the City sets' and a limitation that the notification branch of the exception concerns works under the chapter III annual authorisation, whose start date is not archived.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42ddf2911ac1140e0c8f1c06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0ae1eb4b1aa82a148163679",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21bb3846f13cf40bf6396722",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation (council 25 January 2021) after the archived 56-page copy: no later consolidated version is archived.",
+        "The college decision setting the commencement of NINF chapter III (art. 69) is not archived."
+      ],
+      "notes": "Art. 23 read in full with arts. 21-22, 40 and 69. Prohibition, urgent-works exception, yearly non-exhaustive list (preferably in GIPOD), the unknown-period exception and enforcement are correctly stated. Negative scenario: a period or zone not yet known and communicated when the permit was granted is outside the ban.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "4a7286974c4919d35446ac173d386947bec0da0a5d897d13b79641e7835d9533",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter II of the Ghent NINF regulation binds utility companies, other clients and their contractors carrying out utility and infrastructure works on Ghent public domain, which includes Belgian construction companies acting as such contractors; it applies only in Ghent.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f36d7316-5635-453d-9749-0356eb219ef4",
+      "inputSha256": "14c47302e0ae5e495e3e3873c8eacd64691b2a136822ede4ce994096fe25392b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e4"],
+          "explanation": "'Splitting one job to exceed 5 days or 20 m is not allowed' paraphrases art. 5, § 2 loosely: the text says the criteria apply per different job, so within one and the same job the authorisation may not be used to occupy parking places for longer than 5 consecutive calendar days and/or more than 20 m.",
+          "proposedCorrection": "Use the text's wording: within one job the authorisation may not be used for more than 5 consecutive calendar days and/or more than 20 m.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ed354665db872aa68bd3505",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a301c20102e6ea7068ee8858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63309678f8ba7539302fb9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed2f363944e846b4ecfbc8a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment, replacement or repeal of the Ghent regulation of 19 November 2018 on the annual authorisation for temporary occupation of parking places after its publication on 21 November 2018: no later or consolidated version is archived (the archived 2027-2031 Ghent occupation tax still refers to notifications under an annual authorisation, which suggests but does not prove continued force)."
+      ],
+      "notes": "Art. 5, §§ 1-3 and art. 3, § 1 read in full; own-use, subcontractor liability, showing the authorisation and notification proof, the five cumulative criteria and the regular-permit fallback are correctly stated (criteria are cumulative 'en').",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "14c47302e0ae5e495e3e3873c8eacd64691b2a136822ede4ce994096fe25392b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent regulation targets companies regularly delivering goods or services for building or renovation works (bouwwerken, art. 2) in Ghent, which includes Belgian construction companies placing containers or similar on Ghent parking places; it applies only in Ghent and only to holders of or applicants for the annual authorisation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f91991fb-abaa-4f61-a44e-2a7a5a3720b9",
+      "inputSha256": "6dcefb446ec2527883dc6acb63cf8a8c7045314b776a6592f1a4d213d0db760c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"],
+          "explanation": "The record bundles independently amendable art. 28 rules: (a) keeping existing infrastructure intact, with relocation only with the owner's or manager's prior permission and street fittings put back; (b) safeguarding drainage and keeping gullies free; and (c) a general compliance norm (all relevant provisions of the unarchived SB 250 unless agreed otherwise, the answer to the works request) together with the City's power, under a Ghent supplementary provision, to impose conditions in permits that are not in or deviate from the Code. Rule (c) has a different actor (the City) and depends on an unarchived standard, so it cannot be verified together with (a) and (b).",
+          "proposedCorrection": "Split into: (1) protection of existing infrastructure and street fittings (with the duty to contact the utility company at once on problems with other infrastructure and to place frames so devices can be operated, which are now omitted); (2) drainage and gullies; (3) execution under the works-request answer, the relevant SB 250 provisions and the conditions the City may impose in the applicable permits, with the SB 250 limitation. Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e4", "e5"],
+          "explanation": "Art. 28 also requires frames and street pots to be placed so that normal operation of the devices is guaranteed, and the contractor to contact the utility company at once on problems with other infrastructure parts; both are omitted from the infrastructure rule. Art. 66, § 4 extends art. 28 to works under an annual authorisation.",
+          "proposedCorrection": "Add these two sentences to the infrastructure-protection successor.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ef260ef3c287ae5df51e714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d7c6a72b01f5aaf54291b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62f487df23fefa1bfcb408c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b285d69e351670c4c9e74b50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80555a0ddae329c320c2d636",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation (council 25 January 2021) after the archived 56-page copy: no later consolidated version is archived.",
+        "Standaardbestek 250 (SB 250), referred to by the NINF regulation, is not archived; its provisions were not read. The record's SB 250 claim depends on it."
+      ],
+      "notes": "Art. 28 (Code text and Ghent supplementary provision) read in full with arts. 3, 66 and 69. Each quoted duty is correctly stated; the compound structure blocks. No ACTIVE duplicate found (lk-1e42c036-4160-4262-9141-4c927da01c22 and lk-65b93859-8a85-4a37-b0c0-25dec156da2b cover other art. 28 sentences)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.2
+    }
+  ],
+  "notes": "Blind initial review from the prepared bundle fr-8f81824d-0635-4dde-a850-757219b45cbb; both archived Ghent PDFs read in full (pdftotext layout), plus the archived Ghent works-execution and public-road-occupation police regulations in full and excerpts of the 2026 and 2027-2031 Ghent occupation tax regulations as context. No review results, second opinions or run logs read."
+}

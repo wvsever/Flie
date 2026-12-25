@@ -1,5 +1,6 @@
 import type {
   FindingPhoto,
+  FindingSubject,
   GroundFinding,
   GroundFindingChange,
   GroundWorks,
@@ -55,6 +56,7 @@ interface FindingRow {
   id: string;
   work_order_id: string;
   worksite_id: string;
+  subject: FindingSubject;
   installation: Installation;
   situation: Situation;
   offset_cm: number | null;
@@ -84,6 +86,7 @@ const toFinding = (r: FindingRow): GroundFinding => ({
   id: r.id,
   workOrderId: r.work_order_id,
   worksiteId: r.worksite_id,
+  subject: r.subject,
   installation: r.installation,
   situation: r.situation,
   offsetCm: r.offset_cm,
@@ -258,10 +261,12 @@ export class D1GroundWorksStore implements GroundWorksStore {
     return row === null ? null : toFinding(row);
   }
 
-  async listFindings(workOrderId: string): Promise<GroundFinding[]> {
+  async listFindings(workOrderId: string, subject: FindingSubject): Promise<GroundFinding[]> {
     const rows = await this.db
-      .prepare(`${SELECT_FINDING} WHERE f.work_order_id = ? ORDER BY f.recorded_at, f.id LIMIT 50`)
-      .bind(workOrderId)
+      .prepare(
+        `${SELECT_FINDING} WHERE f.work_order_id = ? AND f.subject = ? ORDER BY f.recorded_at, f.id LIMIT 50`,
+      )
+      .bind(workOrderId, subject)
       .all<FindingRow>();
     return rows.results.map(toFinding);
   }
@@ -352,14 +357,15 @@ export class D1GroundWorksStore implements GroundWorksStore {
       await this.db.batch([
         this.db
           .prepare(
-            `INSERT INTO ground_findings (id, work_order_id, worksite_id, installation, situation, offset_cm,
+            `INSERT INTO ground_findings (id, work_order_id, worksite_id, subject, installation, situation, offset_cm,
                damaged, note, recorded_by, recorded_at, version, updated_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`,
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`,
           )
           .bind(
             f.id,
             f.workOrderId,
             f.worksiteId,
+            f.subject,
             f.installation,
             f.situation,
             f.offsetCm,

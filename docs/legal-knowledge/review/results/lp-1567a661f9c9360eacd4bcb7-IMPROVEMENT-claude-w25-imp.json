@@ -1,0 +1,796 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1567a661f9c9360eacd4bcb7",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "53460f639680da9e84d6d81d45dc589f2e31ae83",
+  "startedAt": "2026-12-24T22:13:24Z",
+  "completedAt": "2026-12-24T22:28:51Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-housing-codex-decree-2020-07-17",
+      "sourceSha256": "a3643875e10cbe56d973c420885d2429673f37b10875a6eda0eb36cf8e830a96"
+    }
+  ],
+  "assigned": [
+    "lk-c4884cdb-4c93-4a83-9165-2bcf92755208",
+    "lk-c8046554-23fa-46c5-aee9-0f20dd0c0a4a",
+    "lk-cec8c0bc-54ca-44aa-a7f3-066bf656f103",
+    "lk-d2a8b12e-8ff0-4c8f-bbf0-286b2bb00862",
+    "lk-d3d15e59-e5ce-4a2d-b261-cf4a66a79324",
+    "lk-d43ad322-840f-4fb9-91a6-f5ffab52d40d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c4884cdb-4c93-4a83-9165-2bcf92755208",
+      "inputSha256": "09640b68a0a0c5bafbe637f31192d07d9c412f4d63bf1344effdc29aa140e321",
+      "outputSha256": "a61ce89e486822ecb790ca2d7f56a6ada8e66d53cfbf918ccd952693184a7e8c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two separate sanction rules from art. 13.4.14: § 1 (discretionary fine of EUR 1,000-500,000 for breach of Government obligations under art. 7.7.2, with a mandatory new deadline and repeatable fines until compliance) and § 1/1 (after a VEKA notice and a missed deadline, a mandatory coercive payment of EUR 100 per day for failing the art. 7.7.2 § 10 annual consumption reports, by derogation from art. 13.4.11 § 1, 3°). They have different triggers, addressees, modality (kan versus legt op) and amounts.",
+          "proposedCorrection": "Split into (a) art. 13.4.14 § 1 fine and new-deadline cycle for enterprises, non-commercial institutions and public-law entities in breach of art. 7.7.2 obligations (e1-e3), and (b) art. 13.4.14 § 1/1 notice and EUR 100/day coercive payment for the legal persons with the art. 7.7.2 § 10 reporting duty (e4-e5), noting the derogation from art. 13.4.11 § 1, 3° and the art. 13.4.8 procedure (§ 2).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passage p-9a082e4e22c8a6cf80bc3cc0 (art. 13.4.14, version 1540884 from 21 March 2026): § 1 reads 'dan kan het VEKA aan de onderneming, niet-commerciële instelling en publiekrechtelijke rechtspersoon op wie de verplichting rust een administratieve geldboete opleggen van 1000 euro tot en met 500.000 euro' (e1, with the new term e2 and the repeat cycle e3), and § 1/1 reads 'maant het VEKA de rechtspersoon die die meldingsplicht heeft, aan' and 'legt het VEKA, in afwijking van artikel 13.4.11, §1, 3°, de rechtspersoon die die meldingsplicht heeft, een administratieve geldboete op in de vorm van een dwangsom. Die dwangsom bedraagt 100 euro per dag' (e4, e5): different triggers, addressees and modality (kan versus legt op). Split into lk-e7cd306c-1d43-45c1-a116-aa5bbdac84e6 (§ 1, with the art. 7.7.2, § 1 basis, the § 2 exemption power and the § 2 / art. 13.4.8 procedure, passages p-48f867a62d4c878b2f9c9e7b, p-c90d6c7861929bddfa7cc24b, p-6fc34a970760033eaa13d604, p-99e5af68e6edc6cf584259e7, p-3c97ca3c283912f4ee4719c3) and lk-d6a6cec7-dfc1-4f42-984a-b512588011af (§ 1/1, with the art. 13.4.11, § 1, 3° derogation, passage p-ae189a9619895107a530e8d3, and the same procedure). The original is kept as SPLIT history.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-9a082e4e22c8a6cf80bc3cc0",
+            "p-6fc34a970760033eaa13d604",
+            "p-48f867a62d4c878b2f9c9e7b",
+            "p-ae189a9619895107a530e8d3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e4", "e5"],
+          "explanation": "[Opus claude-w25-rev-a f2] The actor is given only as the enterprise, non-commercial institution or public-law entity subject to art. 7.7.2. That is wrong for § 1/1: the reporting duty of art. 7.7.2 § 10 (version 1542368 from 7 May 2026) can only be imposed on the listed network and pipeline operators (distribution system operators, local transport and transmission operators, closed distribution, heat/cold network, gas and hydrogen network operators), and § 1/1 targets 'de rechtspersoon die die meldingsplicht heeft', not the enterprise whose buildings are reported.",
+          "proposedCorrection": "In the § 1/1 successor, name as addressee the legal person on whom the Government imposed the art. 7.7.2 § 10 reporting duty (the listed network operators); keep the enterprise actor only in the § 1 successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passage p-993b342f0413da1bdfa88b0d (art. 7.7.2, § 10, version 1542368 from 7 May 2026): 'De Vlaamse Regering kan ... aan de volgende rechtspersonen een meldingsplicht opleggen voor het jaarlijkse energieverbruik met betrekking tot de EAN-codes van de gebouwen van ondernemingen, niet-commerciële instellingen of publiekrechtelijke rechtspersonen' followed by nine operator categories (1° distribution system operators to 9° operators of a small-scale hydrogen storage installation). Successor lk-d6a6cec7-dfc1-4f42-984a-b512588011af names those operators as the addressee of the § 1/1 coercive payment, states that the enterprises whose buildings are reported are not the addressee, and that the duty exists only where the Government imposed it; successor lk-e7cd306c-1d43-45c1-a116-aa5bbdac84e6 keeps the enterprise actor for § 1 only.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-993b342f0413da1bdfa88b0d",
+            "p-9a082e4e22c8a6cf80bc3cc0"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two sanctions with different actors, triggers and consequences: art. 13.4.14 § 1 (VEKA may fine an enterprise, non-commercial institution or public-law legal person EUR 1,000 to 500,000, set a new term and repeat until the art. 7.7.2 obligation is met) and § 1/1 (after a formal notice and expiry of the term, VEKA imposes a coercive fine of EUR 100 a day on the legal person that has the art. 7.7.2 § 10 reporting duty). Art. 7.7.2 § 10 (version 1542368, from 7 May 2026) places that reporting duty on network and pipeline operators (distribution, transmission, closed-distribution, heat/cold network, hydrogen operators), not on the enterprises of § 1, and § 1/1 derogates from art. 13.4.11 § 1, 3°.",
+          "proposedCorrection": "Split into (a) the § 1 substantive-obligation fine and repeat procedure for enterprises, non-commercial institutions and public-law legal persons, and (b) the § 1/1 coercive fine of EUR 100 a day for the network or pipeline operator that has the art. 7.7.2 § 10 reporting duty, after formal notice, in derogation from art. 13.4.11 § 1, 3°. Mention in both that § 2 applies the art. 13.4.8 procedure.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passage p-9a082e4e22c8a6cf80bc3cc0 (art. 13.4.14, version 1540884 from 21 March 2026): § 1 reads 'dan kan het VEKA aan de onderneming, niet-commerciële instelling en publiekrechtelijke rechtspersoon op wie de verplichting rust een administratieve geldboete opleggen van 1000 euro tot en met 500.000 euro' (e1, with the new term e2 and the repeat cycle e3), and § 1/1 reads 'maant het VEKA de rechtspersoon die die meldingsplicht heeft, aan' and 'legt het VEKA, in afwijking van artikel 13.4.11, §1, 3°, de rechtspersoon die die meldingsplicht heeft, een administratieve geldboete op in de vorm van een dwangsom. Die dwangsom bedraagt 100 euro per dag' (e4, e5): different triggers, addressees and modality (kan versus legt op). Split into lk-e7cd306c-1d43-45c1-a116-aa5bbdac84e6 (§ 1, with the art. 7.7.2, § 1 basis, the § 2 exemption power and the § 2 / art. 13.4.8 procedure, passages p-48f867a62d4c878b2f9c9e7b, p-c90d6c7861929bddfa7cc24b, p-6fc34a970760033eaa13d604, p-99e5af68e6edc6cf584259e7, p-3c97ca3c283912f4ee4719c3) and lk-d6a6cec7-dfc1-4f42-984a-b512588011af (§ 1/1, with the art. 13.4.11, § 1, 3° derogation, passage p-ae189a9619895107a530e8d3, and the same procedure). The original is kept as SPLIT history.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-9a082e4e22c8a6cf80bc3cc0",
+            "p-6fc34a970760033eaa13d604",
+            "p-48f867a62d4c878b2f9c9e7b",
+            "p-ae189a9619895107a530e8d3"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e4", "e5"],
+          "explanation": "[Opus claude-w25-rev-b f2] The actor text names only the § 1 addressees; the § 1/1 coercive fine is imposed on the legal person with the art. 7.7.2 § 10 reporting duty, which art. 7.7.2 § 10 limits to listed network/pipeline operators. As written, the record suggests the EUR 100/day coercive fine falls on ordinary enterprises.",
+          "proposedCorrection": "Give each successor its own actor; for the § 1/1 record name the reporting operators listed in art. 7.7.2 § 10.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passage p-993b342f0413da1bdfa88b0d (art. 7.7.2, § 10, version 1542368 from 7 May 2026): 'De Vlaamse Regering kan ... aan de volgende rechtspersonen een meldingsplicht opleggen voor het jaarlijkse energieverbruik met betrekking tot de EAN-codes van de gebouwen van ondernemingen, niet-commerciële instellingen of publiekrechtelijke rechtspersonen' followed by nine operator categories (1° distribution system operators to 9° operators of a small-scale hydrogen storage installation). Successor lk-d6a6cec7-dfc1-4f42-984a-b512588011af names those operators as the addressee of the § 1/1 coercive payment, states that the enterprises whose buildings are reported are not the addressee, and that the duty exists only where the Government imposed it; successor lk-e7cd306c-1d43-45c1-a116-aa5bbdac84e6 keeps the enterprise actor for § 1 only.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-993b342f0413da1bdfa88b0d",
+            "p-9a082e4e22c8a6cf80bc3cc0"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] Art. 13.4.14 §1 establishes discretionary substantive energy-obligation sanctions and mandatory new deadlines for enterprises/non-commercial institutions/public-law entities. §1/1 establishes a mandatory EUR 100/day coercive fine after notice for distinct reporting legal persons under art. 7.7.2 §10. Combining the two obscures legally different actors, predicates and modalities.",
+          "proposedCorrection": "Create or reconcile separate canonical claims for §1 substantive sanctions and §1/1 reporting defaults, each with its own actor, conditions, evidence, and §2 procedure. Keep the EUR 1,000–500,000 inclusive range distinct from daily penalty.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passage p-9a082e4e22c8a6cf80bc3cc0 (art. 13.4.14, version 1540884 from 21 March 2026): § 1 reads 'dan kan het VEKA aan de onderneming, niet-commerciële instelling en publiekrechtelijke rechtspersoon op wie de verplichting rust een administratieve geldboete opleggen van 1000 euro tot en met 500.000 euro' (e1, with the new term e2 and the repeat cycle e3), and § 1/1 reads 'maant het VEKA de rechtspersoon die die meldingsplicht heeft, aan' and 'legt het VEKA, in afwijking van artikel 13.4.11, §1, 3°, de rechtspersoon die die meldingsplicht heeft, een administratieve geldboete op in de vorm van een dwangsom. Die dwangsom bedraagt 100 euro per dag' (e4, e5): different triggers, addressees and modality (kan versus legt op). Split into lk-e7cd306c-1d43-45c1-a116-aa5bbdac84e6 (§ 1, with the art. 7.7.2, § 1 basis, the § 2 exemption power and the § 2 / art. 13.4.8 procedure, passages p-48f867a62d4c878b2f9c9e7b, p-c90d6c7861929bddfa7cc24b, p-6fc34a970760033eaa13d604, p-99e5af68e6edc6cf584259e7, p-3c97ca3c283912f4ee4719c3) and lk-d6a6cec7-dfc1-4f42-984a-b512588011af (§ 1/1, with the art. 13.4.11, § 1, 3° derogation, passage p-ae189a9619895107a530e8d3, and the same procedure). The original is kept as SPLIT history.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-9a082e4e22c8a6cf80bc3cc0",
+            "p-6fc34a970760033eaa13d604",
+            "p-48f867a62d4c878b2f9c9e7b",
+            "p-ae189a9619895107a530e8d3"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f2] The §10 reporting addressees are specified network/storage operators, not every enterprise whose energy use is reported. The current actor covers only the substantive enterprise obligation and mis-scopes the reporting sanction.",
+          "proposedCorrection": "Map the reporting legal person to art. 7.7.2 §10 enumerated operator roles and the operative implementing duty. For §1 link the enabling conditions, government exemptions, energy-policy agreement limits and noncompliance exception in art. 7.7.2 §§2, 7–8.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passage p-993b342f0413da1bdfa88b0d (art. 7.7.2, § 10, version 1542368 from 7 May 2026): 'De Vlaamse Regering kan ... aan de volgende rechtspersonen een meldingsplicht opleggen voor het jaarlijkse energieverbruik met betrekking tot de EAN-codes van de gebouwen van ondernemingen, niet-commerciële instellingen of publiekrechtelijke rechtspersonen' followed by nine operator categories (1° distribution system operators to 9° operators of a small-scale hydrogen storage installation). Successor lk-d6a6cec7-dfc1-4f42-984a-b512588011af names those operators as the addressee of the § 1/1 coercive payment, states that the enterprises whose buildings are reported are not the addressee, and that the duty exists only where the Government imposed it; successor lk-e7cd306c-1d43-45c1-a116-aa5bbdac84e6 keeps the enterprise actor for § 1 only. For § 1, successor lk-e7cd306c-1d43-45c1-a116-aa5bbdac84e6 states that art. 7.7.2, § 1 only empowers the Government to impose obligations and that § 2 lets it grant exemptions (p-c90d6c7861929bddfa7cc24b: 'De Vlaamse Regering kan voor een of meer van de voorgaande verplichtingen vrijstelling verlenen'); the energy-policy agreement limits of §§ 7-8 (p-d6b90775b0848726639da9d5, p-6fce7ff0f3a01aeeceaa054c) are named in a limitation, and the implementing Energiebesluit duties stay unknown because they were not read.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-993b342f0413da1bdfa88b0d",
+            "p-9a082e4e22c8a6cf80bc3cc0",
+            "p-c90d6c7861929bddfa7cc24b",
+            "p-d6b90775b0848726639da9d5",
+            "p-6fce7ff0f3a01aeeceaa054c"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-e7cd306c-1d43-45c1-a116-aa5bbdac84e6",
+        "lk-d6a6cec7-dfc1-4f42-984a-b512588011af"
+      ],
+      "passages": [
+        {
+          "passageId": "p-9a082e4e22c8a6cf80bc3cc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fc34a970760033eaa13d604",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48f867a62d4c878b2f9c9e7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c90d6c7861929bddfa7cc24b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-993b342f0413da1bdfa88b0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae189a9619895107a530e8d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e5af68e6edc6cf584259e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c97ca3c283912f4ee4719c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b90775b0848726639da9d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fce7ff0f3a01aeeceaa054c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The Energiebesluit implementing duties under art. 7.7.2, §§ 1 and 10 were not read; who actually bears them stays unknown."
+      ],
+      "notes": "Compound record of art. 13.4.14, §§ 1 and 1/1 split into two atomic successors; the original keeps its text and history (lifecycle SPLIT and one dated limitation). No record has a typed edge to the original.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c8046554-23fa-46c5-aee9-0f20dd0c0a4a",
+      "inputSha256": "2bc2ad3d1a5eb738cfdfd34200868a9936568451a8ae2c1096a603b75b384649",
+      "outputSha256": "3c75a4fffd2ff7750dcebf57eda7a9187d4f602a92a6c64a9801337a0eb50c29",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 13.3.2 only sets the bounds. Who can be fined, and when, comes from art. 13.3.1 (version 1540867): a written default notice for non-compliance with titles IV, IV/1, V, VI, chapters I-IV of title VII and art. 13.1.2 of the decree and their implementing rules (unless the decree sets a specific procedure) (§ 1); a hearing or proper summons; and no manifest disproportion between the facts and the fine (§ 2). The record gives the actor only as an 'infringer in scope of article 13.3.2' and has no conditions, so it reads as a general fine power over any infringer.",
+          "proposedCorrection": "Add conditions from art. 13.3.1 §§ 1-2: a prior written default notice for breach of the listed titles/articles, a hearing or proper summons, and the proportionality requirement. Optionally note the § 3 reasoned registered notice and the § 5 60-day payment term. Restate the actor as a natural or legal person given a default notice under art. 13.3.1 § 1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passages p-3084e3419ea2cb18623c37c2 and p-9d3fc8f968acf69ff3990a5d (art. 13.3.1, version 1540867 from 21 March 2026): § 1 'kan de Vlaamse Nutsregulator elke natuurlijke persoon of rechtspersoon schriftelijk in gebreke stellen bij niet-naleving van de bepalingen van titel IV, IV/1, V, VI hoofdstuk I tot en met IV van titel VII en artikel 13.1.2' (new e4) and § 2 'kan de Vlaamse Nutsregulator de persoon die in gebreke werd gesteld overeenkomstig § 1 en werd gehoord of daartoe naar behoren werd opgeroepen, een van de administratieve geldboetes, vermeld in artikel 13.3.2 ... opleggen' with the 'geen kennelijke wanverhouding' requirement (new e5). Added as conditions with the 'unless a specific sanction' condition (e1, e2), the § 3 reasoned registered notice and § 5 sixty-day payment as timing (e6, e7, passages p-0c8acf75d03b48670a47760c, p-eb590e63e26543e5a031a654), restated the actor as the person put in default under § 1, and added a DEPENDS_ON edge to the art. 13.3.1 record lk-12f97244-74fa-4c0a-a608-2bd6d46ad15f. Whether the § 2 hearing condition also governs the coercive payment is not stated and is noted in a limitation.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "p-3084e3419ea2cb18623c37c2",
+            "p-9d3fc8f968acf69ff3990a5d",
+            "p-0c8acf75d03b48670a47760c",
+            "p-eb590e63e26543e5a031a654"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 13.3.2 sets only amounts. When it applies is set by art. 13.3.1 (version 1540867): the regulator may fine only a person it has put in default in writing for breach of titles IV, IV/1, V, VI, chapters I to IV of title VII or art. 13.1.2 (and their implementing rules, tariff methodology and technical regulations), and who was heard or duly summoned, and it must avoid a manifest disproportion (§ 2). The record gives no breach scope, notice, hearing or proportionality condition, and its actor (\"infringer in scope of article 13.3.2\") is circular, so the bounds read as a general energy-law fine.",
+          "proposedCorrection": "Add conditions from art. 13.3.1 §§ 1-2: a written notice of default for breach of the listed titles, chapters or art. 13.1.2, a hearing or due summons, and no manifest disproportion. Name the actor as the person put in default under art. 13.3.1 § 1. Link record lk-12f97244-74fa-4c0a-a608-2bd6d46ad15f (art. 13.3.1) as DEPENDS_ON.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passages p-3084e3419ea2cb18623c37c2 and p-9d3fc8f968acf69ff3990a5d (art. 13.3.1, version 1540867 from 21 March 2026): § 1 'kan de Vlaamse Nutsregulator elke natuurlijke persoon of rechtspersoon schriftelijk in gebreke stellen bij niet-naleving van de bepalingen van titel IV, IV/1, V, VI hoofdstuk I tot en met IV van titel VII en artikel 13.1.2' (new e4) and § 2 'kan de Vlaamse Nutsregulator de persoon die in gebreke werd gesteld overeenkomstig § 1 en werd gehoord of daartoe naar behoren werd opgeroepen, een van de administratieve geldboetes, vermeld in artikel 13.3.2 ... opleggen' with the 'geen kennelijke wanverhouding' requirement (new e5). Added as conditions with the 'unless a specific sanction' condition (e1, e2), the § 3 reasoned registered notice and § 5 sixty-day payment as timing (e6, e7, passages p-0c8acf75d03b48670a47760c, p-eb590e63e26543e5a031a654), restated the actor as the person put in default under § 1, and added a DEPENDS_ON edge to the art. 13.3.1 record lk-12f97244-74fa-4c0a-a608-2bd6d46ad15f. Whether the § 2 hearing condition also governs the coercive payment is not stated and is noted in a limitation.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "p-3084e3419ea2cb18623c37c2",
+            "p-9d3fc8f968acf69ff3990a5d",
+            "p-0c8acf75d03b48670a47760c",
+            "p-eb590e63e26543e5a031a654"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] Art. 13.3.2 is a residual sanction provision within the Vlaamse Nutsregulator's competence under art. 13.3.1 §1: specified titles IV, IV/1, V, VI, chapters I–IV of VII, art. 13.1.2 and implementing instruments including tariff methodology and technical regulations. The record's generic 'in scope' and specific-sanction exception are inadequate to identify that statutory boundary.",
+          "proposedCorrection": "Add exact art. 13.3.1 scope and cross-reference evidence. Preserve the absence of a specific administrative sanction as a condition for both fine and coercive payment; do not extend to VEKA construction sanctions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passages p-3084e3419ea2cb18623c37c2 and p-9d3fc8f968acf69ff3990a5d (art. 13.3.1, version 1540867 from 21 March 2026): § 1 'kan de Vlaamse Nutsregulator elke natuurlijke persoon of rechtspersoon schriftelijk in gebreke stellen bij niet-naleving van de bepalingen van titel IV, IV/1, V, VI hoofdstuk I tot en met IV van titel VII en artikel 13.1.2' (new e4) and § 2 'kan de Vlaamse Nutsregulator de persoon die in gebreke werd gesteld overeenkomstig § 1 en werd gehoord of daartoe naar behoren werd opgeroepen, een van de administratieve geldboetes, vermeld in artikel 13.3.2 ... opleggen' with the 'geen kennelijke wanverhouding' requirement (new e5). Added as conditions with the 'unless a specific sanction' condition (e1, e2), the § 3 reasoned registered notice and § 5 sixty-day payment as timing (e6, e7, passages p-0c8acf75d03b48670a47760c, p-eb590e63e26543e5a031a654), restated the actor as the person put in default under § 1, and added a DEPENDS_ON edge to the art. 13.3.1 record lk-12f97244-74fa-4c0a-a608-2bd6d46ad15f. Whether the § 2 hearing condition also governs the coercive payment is not stated and is noted in a limitation.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "p-3084e3419ea2cb18623c37c2",
+            "p-9d3fc8f968acf69ff3990a5d",
+            "p-0c8acf75d03b48670a47760c",
+            "p-eb590e63e26543e5a031a654"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f2] Art. 13.3.1 §§1–3 requires written default notice, hearing or proper summons and no manifest disproportion for the administrative fine in the applicable procedure. The coercive payment separately requires persistent default after the regulator-set period; the monetary bounds are not themselves a sanction entitlement.",
+          "proposedCorrection": "Link the procedural prerequisites, distinguish fine from coercive payment and mandatory vs discretionary elements. Preserve EUR 250–250,000 per day and lower-of EUR 5m or 3% of Flemish energy-market turnover in last completed financial year.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passages p-3084e3419ea2cb18623c37c2 and p-9d3fc8f968acf69ff3990a5d (art. 13.3.1, version 1540867 from 21 March 2026): § 1 'kan de Vlaamse Nutsregulator elke natuurlijke persoon of rechtspersoon schriftelijk in gebreke stellen bij niet-naleving van de bepalingen van titel IV, IV/1, V, VI hoofdstuk I tot en met IV van titel VII en artikel 13.1.2' (new e4) and § 2 'kan de Vlaamse Nutsregulator de persoon die in gebreke werd gesteld overeenkomstig § 1 en werd gehoord of daartoe naar behoren werd opgeroepen, een van de administratieve geldboetes, vermeld in artikel 13.3.2 ... opleggen' with the 'geen kennelijke wanverhouding' requirement (new e5). Added as conditions with the 'unless a specific sanction' condition (e1, e2), the § 3 reasoned registered notice and § 5 sixty-day payment as timing (e6, e7, passages p-0c8acf75d03b48670a47760c, p-eb590e63e26543e5a031a654), restated the actor as the person put in default under § 1, and added a DEPENDS_ON edge to the art. 13.3.1 record lk-12f97244-74fa-4c0a-a608-2bd6d46ad15f. Whether the § 2 hearing condition also governs the coercive payment is not stated and is noted in a limitation. The coercive payment is kept distinct as its own condition: 'Met behoud van de toepassing van het eerste lid kan de Vlaamse Nutsregulator ... een dwangsom opleggen, als de betrokken overtreder bij het verstrijken van de termijn die de Vlaamse Nutsregulator bepaalt, in gebreke blijft' (e2); both are discretionary ('kan'); the EUR 250 to 250,000 per day bounds and the lower-of EUR 5,000,000 or 3% cap are unchanged.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "p-3084e3419ea2cb18623c37c2",
+            "p-9d3fc8f968acf69ff3990a5d",
+            "p-0c8acf75d03b48670a47760c",
+            "p-eb590e63e26543e5a031a654"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-151e38afd70b887a2ec0ad18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3084e3419ea2cb18623c37c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d3fc8f968acf69ff3990a5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8acf75d03b48670a47760c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb590e63e26543e5a031a654",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Added the art. 13.3.1 default-notice, hearing and proportionality conditions, the notice and payment terms and a DEPENDS_ON edge to lk-12f97244; bounds unchanged.",
+      "dependencyDigests": {
+        "lk-12f97244-74fa-4c0a-a608-2bd6d46ad15f": "f8cd39eb86d75ddf6a070f84fa227b3f18abc12490f97a31ae4a0b8e54f5cf63"
+      },
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-cec8c0bc-54ca-44aa-a7f3-066bf656f103",
+      "inputSha256": "3f9a41dc44187f670b347b3d299069fd7ecb88488f3f924120e862c166f8e11f",
+      "outputSha256": "694d0628922d026f64f71ad0c4046e0153b05e9a233256debd926f466a4ee627",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e7", "e8", "e10", "e13", "e14"],
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins art. 9.1.4 § 2 (energy houses must supply the listed data to VEKA for loan types set by the Government; VEKA is controller for loan management) and § 3 (energy houses may supply a narrower set of data to Wonen in Vlaanderen for the loan task or for checking subsidy conditions under art. 5.52/1 of the Flemish Housing Code; Wonen in Vlaanderen is controller for further processing). The two paragraphs differ in modality (bezorgen versus kunnen bezorgen), recipient, data categories, purposes and controller. The record is typed 'obligation', which is wrong for § 3.",
+          "proposedCorrection": "Split into (a) the § 2 mandatory supply to VEKA (e1-e9), kind obligation, actor energy houses, with VEKA as controller, and (b) the § 3 permitted supply to Wonen in Vlaanderen (e10-e15), kind permission, with its two alternative purposes and Wonen in Vlaanderen as controller.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passages p-8f33e9edb49017a8d2c32ce2 and p-9cf48cdf4d190e5c6b76ea97 (art. 9.1.4, version 1540857 from 21 March 2026): § 2 'bezorgen de energiehuizen de volgende categorieën van persoonsgegevens aan het VEKA' (e1) with six categories, loan types set by the Government (e7) and VEKA as controller 'in het kader van het beheer van leningen' (e8); § 3 'kunnen de energiehuizen de volgende categorieën van persoonsgegevens aan Wonen in Vlaanderen bezorgen' (e10) with three categories, and Wonen in Vlaanderen as controller 'voor de verdere verwerking ... in het kader van de controle op de naleving van de leningsvoorwaarden' (e14). Split into lk-2d12a678-d06d-488e-b295-185543742870 (§ 2, kind obligation) and lk-ce2c2dd5-0667-49be-9727-2a7a2d73db6e (§ 3, kind reference, as a statutory permission like the § 1 record lk-02b5a13e-f524-4f4e-a43a-522b45d09969), each with the art. 9.1.1, 1° loan task (passage p-d9c3f983b90c968cc3232d7d). lk-ce2c2dd5-0667-49be-9727-2a7a2d73db6e also states that the Government may make the supply mandatory for loan types it determines (e13: 'moeten worden bezorgd'). The original is kept as SPLIT history.",
+          "resolutionEvidence": [
+            "e1",
+            "e7",
+            "e8",
+            "e10",
+            "e13",
+            "e14",
+            "p-8f33e9edb49017a8d2c32ce2",
+            "p-9cf48cdf4d190e5c6b76ea97",
+            "p-d9c3f983b90c968cc3232d7d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e7", "e8", "e10", "e13", "e14"],
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two provisions with different recipients, modalities and controllers: § 2 is a mandatory transfer (\"bezorgen\") of six data categories by energy houses to VEKA, for loan types the government determines, with VEKA as controller for loan management; § 3 is a permitted transfer (\"kunnen ... bezorgen\") of three categories to Wonen in Vlaanderen, for the art. 9.1.1, 1° task or to check subsidy conditions under art. 5.52/1 of the Vlaamse Codex Wonen, with Wonen in Vlaanderen as controller for further processing. Each can be amended separately.",
+          "proposedCorrection": "Split into a § 2 record (mandatory transfer to VEKA, VEKA as controller) and a § 3 record (permitted transfer to Wonen in Vlaanderen, its purposes, and the controller rule). Name the energy houses as actor in each.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passages p-8f33e9edb49017a8d2c32ce2 and p-9cf48cdf4d190e5c6b76ea97 (art. 9.1.4, version 1540857 from 21 March 2026): § 2 'bezorgen de energiehuizen de volgende categorieën van persoonsgegevens aan het VEKA' (e1) with six categories, loan types set by the Government (e7) and VEKA as controller 'in het kader van het beheer van leningen' (e8); § 3 'kunnen de energiehuizen de volgende categorieën van persoonsgegevens aan Wonen in Vlaanderen bezorgen' (e10) with three categories, and Wonen in Vlaanderen as controller 'voor de verdere verwerking ... in het kader van de controle op de naleving van de leningsvoorwaarden' (e14). Split into lk-2d12a678-d06d-488e-b295-185543742870 (§ 2, kind obligation) and lk-ce2c2dd5-0667-49be-9727-2a7a2d73db6e (§ 3, kind reference, as a statutory permission like the § 1 record lk-02b5a13e-f524-4f4e-a43a-522b45d09969), each with the art. 9.1.1, 1° loan task (passage p-d9c3f983b90c968cc3232d7d). lk-ce2c2dd5-0667-49be-9727-2a7a2d73db6e also states that the Government may make the supply mandatory for loan types it determines (e13: 'moeten worden bezorgd'). The original is kept as SPLIT history.",
+          "resolutionEvidence": [
+            "e1",
+            "e7",
+            "e8",
+            "e10",
+            "e13",
+            "e14",
+            "p-8f33e9edb49017a8d2c32ce2",
+            "p-9cf48cdf4d190e5c6b76ea97",
+            "p-d9c3f983b90c968cc3232d7d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f2] The provision governs data flows between energy houses and public bodies for energy loans. A construction company is at most indirectly affected, as the issuer of invoices processed under § 1, 5°.",
+          "proposedCorrection": "Classify product relevance as INDIRECT.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 9.1.4, §§ 2-3 bind energy houses, VEKA and Wonen in Vlaanderen; both successors state 'Relevance to Flie: indirect' in a limitation (no productRelevance field exists in schema 1.2.0). Art. 5.52/1 of the Flemish Housing Code 2021 (archived, passage p-cb700930d884947b7c4bbfaf, version 1540986 from 30 March 2026) concerns a subsidy to 'private initiatiefnemers die kwaliteitsvolle en betaalbare huurwoningen realiseren', so lk-ce2c2dd5-0667-49be-9727-2a7a2d73db6e notes that a construction company acting as private initiator may be the subject of the § 3 check, without a duty.",
+          "resolutionEvidence": ["e14", "p-9cf48cdf4d190e5c6b76ea97", "p-cb700930d884947b7c4bbfaf"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e7", "e8", "e10", "e13", "e14"],
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] Art. 9.1.4 §2 requires defined data communication to VEKA for designated loans and its loan-management purpose. §3 permits communication to Wonen in Vlaanderen for the stated lending task or subsidy-condition checking; it provides a distinct delegated loan-type rule and specific recipient controller purpose. These are independently applicable disclosure bases.",
+          "proposedCorrection": "Split by recipient and processing purpose, preserving mandatory vs permitted modalities, distinct data categories, loan-type implementation, and exact statutory controller purposes. Do not infer a general contractor or Flie data entitlement.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passages p-8f33e9edb49017a8d2c32ce2 and p-9cf48cdf4d190e5c6b76ea97 (art. 9.1.4, version 1540857 from 21 March 2026): § 2 'bezorgen de energiehuizen de volgende categorieën van persoonsgegevens aan het VEKA' (e1) with six categories, loan types set by the Government (e7) and VEKA as controller 'in het kader van het beheer van leningen' (e8); § 3 'kunnen de energiehuizen de volgende categorieën van persoonsgegevens aan Wonen in Vlaanderen bezorgen' (e10) with three categories, and Wonen in Vlaanderen as controller 'voor de verdere verwerking ... in het kader van de controle op de naleving van de leningsvoorwaarden' (e14). Split into lk-2d12a678-d06d-488e-b295-185543742870 (§ 2, kind obligation) and lk-ce2c2dd5-0667-49be-9727-2a7a2d73db6e (§ 3, kind reference, as a statutory permission like the § 1 record lk-02b5a13e-f524-4f4e-a43a-522b45d09969), each with the art. 9.1.1, 1° loan task (passage p-d9c3f983b90c968cc3232d7d). lk-ce2c2dd5-0667-49be-9727-2a7a2d73db6e also states that the Government may make the supply mandatory for loan types it determines (e13: 'moeten worden bezorgd'). The original is kept as SPLIT history.",
+          "resolutionEvidence": [
+            "e1",
+            "e7",
+            "e8",
+            "e10",
+            "e13",
+            "e14",
+            "p-8f33e9edb49017a8d2c32ce2",
+            "p-9cf48cdf4d190e5c6b76ea97",
+            "p-d9c3f983b90c968cc3232d7d"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e8", "e10", "e13", "e14", "e15"],
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f2] The §3 controller clause is specifically further processing in the context of checking loan conditions set pursuant to the Flemish Housing Codex 2021; it should not be generalized to all processing or all subsidy administration. §2 is tied to loan management and the art. 9.1.1 1° lending task.",
+          "proposedCorrection": "Record purpose boundaries and exact art. 5.52/1 subsidy cross-reference and government implementing loan-type conditions. Preserve separate §1 collection/retention and §4 service data regimes.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: the § 3 controller clause is limited to 'de verdere verwerking ... in het kader van de controle op de naleving van de leningsvoorwaarden die de Vlaamse Regering krachtens de Vlaamse Codex Wonen van 2021 vaststelt' (e14) and the § 2 clause to 'het beheer van leningen' (e8). lk-ce2c2dd5-0667-49be-9727-2a7a2d73db6e states the narrow controller purpose, the two alternative transfer purposes of § 3 (loan task of art. 9.1.1, 1°, or checking the conditions of the art. 5.52/1 subsidies, quoted from the archived Housing Code, passage p-cb700930d884947b7c4bbfaf) and that it is not a general designation for all subsidy administration; lk-2d12a678-d06d-488e-b295-185543742870 ties § 2 to the loan task and loan management. The § 1 and § 4 regimes are named as separate records. The Government's loan-type and exchange decisions were not read and stay unknown.",
+          "resolutionEvidence": [
+            "e8",
+            "e10",
+            "e13",
+            "e14",
+            "e15",
+            "p-9cf48cdf4d190e5c6b76ea97",
+            "p-cb700930d884947b7c4bbfaf",
+            "p-d9c3f983b90c968cc3232d7d"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-2d12a678-d06d-488e-b295-185543742870",
+        "lk-ce2c2dd5-0667-49be-9727-2a7a2d73db6e"
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f33e9edb49017a8d2c32ce2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cf48cdf4d190e5c6b76ea97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9c3f983b90c968cc3232d7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb700930d884947b7c4bbfaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63acf5654125526d28906da7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e68f5dee88768b24f2583436",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fb54e94cb792bff29921f22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The Flemish Government decisions on loan types and data-exchange modalities under art. 9.1.4, §§ 2-3, and the subsidy conditions under art. 5.52/1 of the Flemish Housing Code 2021, were not read."
+      ],
+      "notes": "Compound record of art. 9.1.4, §§ 2 and 3 split into two atomic successors; the original keeps its text and history. No record has a typed edge to the original.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d2a8b12e-8ff0-4c8f-bbf0-286b2bb00862",
+      "inputSha256": "85db860058106875cc0cdd1d4c4ca722f62a310d547787b4bfad794a0e967c33",
+      "outputSha256": "59f13ee32125bdd764a684e254b3de8569e3a730aac0c7e6dcfce30962afe659",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The info duty in art. 13.1.3, second paragraph (version 1462766) arises only within VEKA's control of arts. 7.1.1, 7.1.2, 7.1.4/1, 7.1/1.1, 7.6.1, 7.6.2, 7.7.1, 7.7.2 and title VIII and their implementing decisions, and requires full cooperation within the reasonable period VEKA sets. The record only says to verify this scope.",
+          "proposedCorrection": "Name the art. 13.1.3 control scope (certificate support schemes, arts. 7.6.x and 7.7.x obligations, title VIII support) in the actor or a condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passage p-a59fa9b37008724f03ca598a (art. 13.1.3, version 1462766 from 8 January 2023): VEKA staff control 'de voorwaarden en de verplichtingen die opgelegd zijn op basis van artikelen 7.1.1, 7.1.2, 7.1.4/1, 7.1/1.1, 7.6.1, 7.6.2, 7.7.1 en 7.7.2 en titel VIII' (new e4) and 'kunnen daartoe aan de betrokkenen alle gegevens en inlichtingen vragen ... binnen de door de bevoegde personeelsleden bepaalde redelijke termijn' (new e5). Added the control scope to the actor and conditions, the reasonable-term requirement, the art. 13.4.4, § 2 remission, reduction or deferral procedure that expressly lists art. 13.4.2/2 (new e6 to e9, passage p-5af851b30e6a433aad9e3ebd), and a DEPENDS_ON edge to the art. 13.1.3 record lk-bef28461-6110-44bb-8e48-ac38a28beea2. The discretionary first fine, mandatory new term and discretionary coercive payment (e1 to e3) are unchanged.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "p-a59fa9b37008724f03ca598a",
+            "p-5af851b30e6a433aad9e3ebd"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] The article 13.1.3 information power is limited to VEKA statutory monitoring of the enumerated provisions and their implementing acts. The statutory period must be reasonable. Merely missing a VEKA-set deadline is not sufficient outside that scope.",
+          "proposedCorrection": "Add enumerated monitoring scope, necessary information and reasonable deadline from art. 13.1.3; retain discretionary first sanction, mandatory new deadline and discretionary coercive fine, link the remission procedure.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passage p-a59fa9b37008724f03ca598a (art. 13.1.3, version 1462766 from 8 January 2023): VEKA staff control 'de voorwaarden en de verplichtingen die opgelegd zijn op basis van artikelen 7.1.1, 7.1.2, 7.1.4/1, 7.1/1.1, 7.6.1, 7.6.2, 7.7.1 en 7.7.2 en titel VIII' (new e4) and 'kunnen daartoe aan de betrokkenen alle gegevens en inlichtingen vragen ... binnen de door de bevoegde personeelsleden bepaalde redelijke termijn' (new e5). Added the control scope to the actor and conditions, the reasonable-term requirement, the art. 13.4.4, § 2 remission, reduction or deferral procedure that expressly lists art. 13.4.2/2 (new e6 to e9, passage p-5af851b30e6a433aad9e3ebd), and a DEPENDS_ON edge to the art. 13.1.3 record lk-bef28461-6110-44bb-8e48-ac38a28beea2. The discretionary first fine, mandatory new term and discretionary coercive payment (e1 to e3) are unchanged.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "p-a59fa9b37008724f03ca598a",
+            "p-5af851b30e6a433aad9e3ebd"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6117e7715c8c1b35795051d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a59fa9b37008724f03ca598a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5af851b30e6a433aad9e3ebd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb745408580e498276a93947",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Added the art. 13.1.3 control scope and reasonable term, the art. 13.4.4, § 2 remission procedure and a DEPENDS_ON edge to lk-bef28461; amounts unchanged. Not split: one escalation for one actor and one default (both Opus reviews agree).",
+      "dependencyDigests": {
+        "lk-bef28461-6110-44bb-8e48-ac38a28beea2": "61cdf4d688720364988f558991a49810d2c010ebf7b3c48c3d910a7f0084c602"
+      },
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d3d15e59-e5ce-4a2d-b261-cf4a66a79324",
+      "inputSha256": "26a03826e835f10091d4fa3b198df3c504b767b61945bfe6f97309fbd50f3261",
+      "outputSha256": "1ef79d999f7553fa3f4f2b654a003b3dfc15e026916b6e5aa67231f2fd3250c9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 4.1.16/2 (version 1490001, from 1 January 2025) applies 'in afwijking van artikel 4.1.15, 4.1.16 en 4.1.16/1': for residential and non-residential buildings whose urban-planning permit for new build is applied for from 1 January 2025, distribution system operators no longer provide any gas connection. That derogation overrides the CHP and renewable route of art. 4.1.16/1 for those new builds. The record has no exceptions and calls art. 4.1.16/2 'a separate restriction', so it reads as if a 2025+ new large apartment building with collective CHP could still be connected.",
+          "proposedCorrection": "Add an exception: by derogation, for buildings whose new-build permit is applied for from 1 January 2025 no gas connection is provided at all (art. 4.1.16/2; record lk-789e0dd9-9b48-4409-8c6b-958874cefd6c). Add an EXCEPTION_TO relationship from lk-789e0dd9 or a DEPENDS_ON link, and limit the practical scope of art. 4.1.16/1 for new builds to permit applications from 1 January 2021 to 31 December 2024.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passage p-3a48d10a537099036346479e (art. 4.1.16/2, version 1490001 from 1 January 2025): 'In afwijking van artikel 4.1.15, 4.1.16 en 4.1.16/1 voorzien aardgasdistributienetbeheerders voor residentiële gebouwen en niet-residentiële gebouwen waarvoor vanaf 1 januari 2025 een omgevingsvergunning voor stedenbouwkundige handelingen aangaande nieuwbouw worden aangevraagd niet meer in een aansluiting op het aardgasdistributienet.' Added as an exception quoting it (new e4), naming record lk-789e0dd9-9b48-4409-8c6b-958874cefd6c. The typed EXCEPTION_TO edge belongs on lk-789e0dd9 (the exception), which is not assigned to this package, so no edge was added and it is reported as a follow-up. The proposed statement that the route matters only for permits applied for from 2021 to 2024 is not added: art. 4.1.16/1 also covers subdivision permits, while art. 4.1.16/2 turns on the new-build permit of each building, so the text does not support that simplification.",
+          "resolutionEvidence": [
+            "e1",
+            "e4",
+            "p-2fe9eb14015243bfad0b59f3",
+            "p-3a48d10a537099036346479e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 4.1.16/2 (version 1490001, from 1 January 2025) applies \"in afwijking van artikel 4.1.15, 4.1.16 en 4.1.16/1\": gas distribution operators no longer connect residential or non-residential buildings whose new-build urban-planning permit is applied for from 1 January 2025. So the CHP/renewable route of art. 4.1.16/1 no longer opens a gas connection for new buildings with such permits. In practice the route matters only for permits applied for from 1 January 2021 to 31 December 2024. The record gives no end to its scope and calls art. 4.1.16/2 a \"separate restriction\" only in a limitation, with no exception or relationship.",
+          "proposedCorrection": "Add an exception quoting art. 4.1.16/2 with an EXCEPTION_TO relationship (record lk-789e0dd9-9b48-4409-8c6b-958874cefd6c, bound to its digest). State that for buildings whose new-build permit is applied for from 1 January 2025 no gas connection is provided, whatever the heating.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passage p-3a48d10a537099036346479e (art. 4.1.16/2, version 1490001 from 1 January 2025): 'In afwijking van artikel 4.1.15, 4.1.16 en 4.1.16/1 voorzien aardgasdistributienetbeheerders voor residentiële gebouwen en niet-residentiële gebouwen waarvoor vanaf 1 januari 2025 een omgevingsvergunning voor stedenbouwkundige handelingen aangaande nieuwbouw worden aangevraagd niet meer in een aansluiting op het aardgasdistributienet.' Added as an exception quoting it (new e4), naming record lk-789e0dd9-9b48-4409-8c6b-958874cefd6c. The typed EXCEPTION_TO edge belongs on lk-789e0dd9 (the exception), which is not assigned to this package, so no edge was added and it is reported as a follow-up. The proposed statement that the route matters only for permits applied for from 2021 to 2024 is not added: art. 4.1.16/1 also covers subdivision permits, while art. 4.1.16/2 turns on the new-build permit of each building, so the text does not support that simplification.",
+          "resolutionEvidence": [
+            "e1",
+            "e4",
+            "p-2fe9eb14015243bfad0b59f3",
+            "p-3a48d10a537099036346479e"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The delegated size thresholds and qualifying renewable systems are in Energiebesluit art. 3.1.62 §§ 1-3, which records lk-d1b8049e, lk-7f59a4c3 and lk-b2ea670d already cover (they DEFINE this record). The limitation still says to verify them.",
+          "proposedCorrection": "Replace the verify note with a reference to the three definition records.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Replaced the verify note in limitations/0 with a reference to records lk-d1b8049e-b80e-4a65-a17c-92f3d54e6b18, lk-7f59a4c3-1b3a-4d90-8c72-f69e4a3b51d2 and lk-b2ea670d-8a72-4d3e-9b01-fc6475a18e32 (Energiebesluit art. 3.1.62, §§ 1 to 3), which implement the delegation 'De Vlaamse Regering bepaalt de nadere regels over de grootte ... en over de hernieuwbare-energiesystemen' (e3).",
+          "resolutionEvidence": ["e3", "p-2fe9eb14015243bfad0b59f3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2fe9eb14015243bfad0b59f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a48d10a537099036346479e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Energy Decree arts. 4.1.15 and 4.1.16 (the general connection duties derogated from) were not read."
+      ],
+      "notes": "Added the art. 4.1.16/2 derogation as an exception and replaced the verify note with the three art. 3.1.62 definition records. Follow-up: an EXCEPTION_TO edge from the unassigned record lk-789e0dd9-9b48-4409-8c6b-958874cefd6c to this record.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d43ad322-840f-4fb9-91a6-f5ffab52d40d",
+      "inputSha256": "a9ed42b0e6f5892fe4373b59255f6788745cd91187e5acbbf19872fa9e9c6654",
+      "outputSha256": "116ef97cda1bfce83cc08ef9d69aff613ecad5ae26df5f5c6c29236ed6674250",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins several rules of art. 13.1.2: the regulator's power to request data (§ 1, first paragraph); the addressees' duty to provide accurate, complete and consistent data (§ 1, second paragraph); the duty to give full cooperation within the regulator's deadline for both information requests and the § 2 on-site access (§ 3, first paragraph); and the regulator's purpose limitation (§ 3, second paragraph). The addressee lists differ: § 1 includes intermediaries in thermal-energy supply and the entities' agents, directors, managers and staff, while § 3 covers only the entities (and the participating undertakings), without intermediaries or personnel. The single actor statement therefore misstates who bears the § 3 duty.",
+          "proposedCorrection": "Split into (a) the § 1 duty to provide requested data accurately, completely and consistently, with the § 1 addressee list (e2, with e1 as context); (b) the § 3 duty to cooperate within the set deadline with information requests and § 2 access, with the § 3 addressee list (e3); and optionally (c) the regulator's purpose limitation (e4). Note that breaching art. 13.1.2 can lead to a default notice and fine under art. 13.3.1 and 13.3.2.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passages p-ad7652b616d794c381af4c29 and p-4c7d0d511f59456591a5afdf (art. 13.1.2, version 1540865 from 21 March 2026): the § 1, second paragraph duty ('is verplicht om die gegevens en inlichtingen accuraat, volledig en consistent mee te delen', e2) binds market parties, heat or cold network owners and operators, heat producers that are not self-producers, heat or cold suppliers, intermediaries in thermal-energy supply and their agents, directors, managers and staff, but not the undertakings in which the network operators participate, which § 1, first paragraph (e1) lets the regulator ask; the § 3 cooperation duty ('is verplicht om binnen de door de Vlaamse Nutsregulator gestelde termijn alle medewerking te verlenen', e3) covers § 1 requests and § 2 access and binds a list with those undertakings but without intermediaries and personnel; § 3, second paragraph (e4) limits the regulator's use. Split into lk-186170c9-7e2d-499e-9f43-06c467fac0b8 (§ 1 duty), lk-54fa9a26-09c0-4db0-b8ef-ed797e845331 (§ 3 duty, with the § 2 access scope and the inhabited-building limits, passage p-44d9a3176b968a432c400784) and lk-93968a4f-9fc2-4e7f-81f5-0ab672484756 (purpose limit). The art. 13.3.1/13.3.2 sanction route is named in limitations of lk-186170c9-7e2d-499e-9f43-06c467fac0b8 and lk-54fa9a26-09c0-4db0-b8ef-ed797e845331 (records lk-12f97244-74fa-4c0a-a608-2bd6d46ad15f and lk-c8046554-23fa-46c5-aee9-0f20dd0c0a4a). The original is kept as SPLIT history.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "p-ad7652b616d794c381af4c29",
+            "p-4c7d0d511f59456591a5afdf",
+            "p-44d9a3176b968a432c400784",
+            "p-3084e3419ea2cb18623c37c2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins three norms with different actors: (1) § 1, second sentence: a duty to give accurate, complete and consistent information, binding market parties, heat/cold network owners and operators, heat producers that are not self-producers, heat/cold suppliers, intermediaries in thermal-energy supply and their agents, directors, managers and staff (not the undertakings in which network operators hold stakes, although § 1, first sentence lets the regulator ask them); (2) § 3, first sentence: a duty to cooperate fully within the regulator-set term, which covers both information requests and the on-site access of § 2 and binds a different list (it includes undertakings with network-operator stakes and excludes intermediaries and personnel); (3) § 3, second sentence: a purpose limit on the regulator itself.",
+          "proposedCorrection": "Split into: (a) the § 1 duty to inform, with its exact addressee list; (b) the § 3 duty to cooperate within the set term, including granting the § 2 access, with its exact list; (c) the regulator purpose limit, if kept. Add as sanction context that breach of art. 13.1.2 can be enforced through art. 13.3.1 (notice of default) and art. 13.3.2 (fines).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passages p-ad7652b616d794c381af4c29 and p-4c7d0d511f59456591a5afdf (art. 13.1.2, version 1540865 from 21 March 2026): the § 1, second paragraph duty ('is verplicht om die gegevens en inlichtingen accuraat, volledig en consistent mee te delen', e2) binds market parties, heat or cold network owners and operators, heat producers that are not self-producers, heat or cold suppliers, intermediaries in thermal-energy supply and their agents, directors, managers and staff, but not the undertakings in which the network operators participate, which § 1, first paragraph (e1) lets the regulator ask; the § 3 cooperation duty ('is verplicht om binnen de door de Vlaamse Nutsregulator gestelde termijn alle medewerking te verlenen', e3) covers § 1 requests and § 2 access and binds a list with those undertakings but without intermediaries and personnel; § 3, second paragraph (e4) limits the regulator's use. Split into lk-186170c9-7e2d-499e-9f43-06c467fac0b8 (§ 1 duty), lk-54fa9a26-09c0-4db0-b8ef-ed797e845331 (§ 3 duty, with the § 2 access scope and the inhabited-building limits, passage p-44d9a3176b968a432c400784) and lk-93968a4f-9fc2-4e7f-81f5-0ab672484756 (purpose limit). The art. 13.3.1/13.3.2 sanction route is named in limitations of lk-186170c9-7e2d-499e-9f43-06c467fac0b8 and lk-54fa9a26-09c0-4db0-b8ef-ed797e845331 (records lk-12f97244-74fa-4c0a-a608-2bd6d46ad15f and lk-c8046554-23fa-46c5-aee9-0f20dd0c0a4a). The original is kept as SPLIT history.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "p-ad7652b616d794c381af4c29",
+            "p-4c7d0d511f59456591a5afdf",
+            "p-44d9a3176b968a432c400784",
+            "p-3084e3419ea2cb18623c37c2"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f2] \"Market participants\" covers the art. 1.1.3, 81° list (producers, suppliers, energy service providers, intermediaries and others). An ordinary construction company is not one unless it acts in such a role.",
+          "proposedCorrection": "Note that a construction company is an addressee only in an enumerated market or heat role.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added the art. 1.1.3, 81° definition of market party (passage p-151898f73f0baf29dd0fcc02, version 1547365 from 13 August 2026: 'marktpartij : producent, ..., aanbieder van energiediensten, leverancier, tussenpersoon, ...') as evidence in lk-186170c9-7e2d-499e-9f43-06c467fac0b8 and lk-54fa9a26-09c0-4db0-b8ef-ed797e845331, whose actor states that a construction company is an addressee only in one of the listed roles.",
+          "resolutionEvidence": ["p-151898f73f0baf29dd0fcc02"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] Art. 13.1.2 §1 request addressees and mandatory data suppliers differ: participating enterprises are in the first list but not expressly in the second. §3 cooperation list includes participating enterprises but not the thermal intermediary or personnel as such. Broad actor wording obscures these distinct lists.",
+          "proposedCorrection": "Separate the request power, data quality duty and cooperation duty by exact statutory actor; state the §2 access predicate and preserve the restricted regulator use.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in passages p-ad7652b616d794c381af4c29 and p-4c7d0d511f59456591a5afdf (art. 13.1.2, version 1540865 from 21 March 2026): the § 1, second paragraph duty ('is verplicht om die gegevens en inlichtingen accuraat, volledig en consistent mee te delen', e2) binds market parties, heat or cold network owners and operators, heat producers that are not self-producers, heat or cold suppliers, intermediaries in thermal-energy supply and their agents, directors, managers and staff, but not the undertakings in which the network operators participate, which § 1, first paragraph (e1) lets the regulator ask; the § 3 cooperation duty ('is verplicht om binnen de door de Vlaamse Nutsregulator gestelde termijn alle medewerking te verlenen', e3) covers § 1 requests and § 2 access and binds a list with those undertakings but without intermediaries and personnel; § 3, second paragraph (e4) limits the regulator's use. Split into lk-186170c9-7e2d-499e-9f43-06c467fac0b8 (§ 1 duty), lk-54fa9a26-09c0-4db0-b8ef-ed797e845331 (§ 3 duty, with the § 2 access scope and the inhabited-building limits, passage p-44d9a3176b968a432c400784) and lk-93968a4f-9fc2-4e7f-81f5-0ab672484756 (purpose limit). The art. 13.3.1/13.3.2 sanction route is named in limitations of lk-186170c9-7e2d-499e-9f43-06c467fac0b8 and lk-54fa9a26-09c0-4db0-b8ef-ed797e845331 (records lk-12f97244-74fa-4c0a-a608-2bd6d46ad15f and lk-c8046554-23fa-46c5-aee9-0f20dd0c0a4a). The original is kept as SPLIT history.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "p-ad7652b616d794c381af4c29",
+            "p-4c7d0d511f59456591a5afdf",
+            "p-44d9a3176b968a432c400784",
+            "p-3084e3419ea2cb18623c37c2"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-186170c9-7e2d-499e-9f43-06c467fac0b8",
+        "lk-54fa9a26-09c0-4db0-b8ef-ed797e845331",
+        "lk-93968a4f-9fc2-4e7f-81f5-0ab672484756"
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad7652b616d794c381af4c29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c7d0d511f59456591a5afdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d9a3176b968a432c400784",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-151898f73f0baf29dd0fcc02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3084e3419ea2cb18623c37c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Arts. 6 to 12 of the decree of 19 April 2024 on the operationalisation of a Flemish Utilities Regulator were not read."
+      ],
+      "notes": "Compound record of art. 13.1.2, §§ 1 and 3 split into three atomic successors; the original keeps its text and history. No record has a typed edge to the original.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 77,
+      "detail": "exit 0; 9800 propositions (worktree at main 53460f639680 with the corrections); no warning names a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9800 records, 4042 edges: 0 error(s), 48 warning(s), 0 dependency cycle(s); register {'errors': 0, 'warnings': 1}; no warning names a changed or new record"
+    },
+    {
+      "command": "validate.proposition fr-1159b89b-eaf0-4b60-9bf7-bbf69fda9530 and validate.history fr-0601dc47-752f-492d-9455-ec82254cf11e",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 13 records at main f8fae55dc4b5 (expectedDigests matched, 0 errors, only INFO DIFFERS_FROM_MAIN); history requires an IMPROVEMENT chain from the six starting digests; 7 new successor records"
+    }
+  ],
+  "notes": "Three compound records split (lk-c4884cdb into 2, lk-cec8c0bc into 2, lk-d43ad322 into 3 successors); three records corrected. grep found no record with a typed edge to any split original. The four REMARKS records of the plan were left unedited; their remarks do not misstate a duty, person, amount, date or exception. Follow-up (unassigned, not edited): lk-789e0dd9-9b48-4409-8c6b-958874cefd6c (art. 4.1.16/2) could carry an EXCEPTION_TO edge to lk-d3d15e59-e5ce-4a2d-b261-cf4a66a79324."
+}

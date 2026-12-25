@@ -1,0 +1,451 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4d8f45c4966f7b3c50e3f585",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1012-20261214-1952"
+  },
+  "baseCommit": "ba42364e2780b2ffd89c926cdce40ed4a8d3ce45",
+  "startedAt": "2026-12-15T13:42:00Z",
+  "completedAt": "2026-12-15T21:19:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-42232b72-8cac-4a4b-a0f8-6d76d4e5f6a7",
+    "lk-423535d3-5efd-4618-af7b-01ccc3d4e5f6",
+    "lk-457de112-1298-4c75-a50d-a413d4e5f6a7",
+    "lk-465c017f-1980-4e1d-a92b-e997d4e5f6a7",
+    "lk-4de5c193-5ae7-4b93-8d21-1b4c7f6a0e29",
+    "lk-56c43397-b365-491b-a799-eb0ed4e5f6a7",
+    "lk-577e1d42-8386-4f6b-a1f4-876bc3d4e5f6",
+    "lk-57e31edb-805d-4240-a555-3524c3d4e5f6",
+    "lk-58c5a28a-9e04-4462-aa7a-cd8fd4e5f6a7",
+    "lk-5b0ecf22-0fce-4f2e-a239-0380d4e5f6a7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-42232b72-8cac-4a4b-a0f8-6d76d4e5f6a7",
+      "inputSha256": "91086f89fe4a9b2376b060b1b1a72abd1c89fe12944f17b04312ad395037cdb9",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 6.4.2 §6 correctly limits the award to once per EAN, but only within the historical compensation scheme in §1. §2 imposes cumulative criteria including the 1 March 2021 customer status, commissioning during 2006–2020, aggregate capacity at most 10 kVA per EAN, injection and separate metering. §3 requires registration before 1 January 2023.",
+          "proposedCorrection": "Link the historical award scope and eligibility, including the registration cutoff and article 7.13.1 calculation dependency. Do not treat this as an open subsidy or use a per-installation rather than per-EAN denominator.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42232b728cac8a4be0f86d76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399cfd02e9f07ed9acdaea90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-867211b9b699b7721d8e0776",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0594c8c73e1e78cbcd78d7f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Article 7.13.1, complete calculation tables and authentic temporal history not fully reviewed."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Two installations on one EAN do not create two awards. Historical contextual relevance only.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-423535d3-5efd-4618-af7b-01ccc3d4e5f6",
+      "inputSha256": "d00af95d6bd7d641a931e5a21019517eb37d50f83af4eac208c7cea2c736190e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The 2017/2018, 2019, 2023 and 2025 cohorts use different derogations from the system conditions in art. 9.1.12/2. For example, the 2025 cohort waives 1° b and 2° b; the 2023 cohort waives 1° b, 2° b, 3° a and 4° a. The record's generic qualifying-system reference does not encode these differences.",
+          "proposedCorrection": "Bind dated system conditions and cohort-specific derogations; preserve the distinction between the 2025 solar route and earlier full-heating alternatives. Bind Annex VI and the participant calculation.",
+          "evidenceIds": ["e4", "e5", "e6", "e7", "e8", "e9"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The complete article also specifies new office/school buildings from 1 January 2014, with the public-organisation cohort from 1 January 2013 in §2. The record starts at March 2017 and mentions the public cohort only in a limitation. An existing separate exception record is identified in the context bundle.",
+          "proposedCorrection": "Link the earlier office/school provisions and existing exception record rather than duplicating; ensure permit-date cohort selection uses mutually exclusive intervals and does not treat the archived publication start as the application trigger.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The small-unit exemption expressly covers paragraphs two through six; the three conditions are cumulative. Less than 800 m³ excludes exactly 800, while at most 40% includes exactly 40%. Do not apply the exemption to every route without checking the paragraph coverage.",
+          "proposedCorrection": "Retain strict/inclusive boundaries and link the exact exempted cohorts; preserve the existing explicit limitation until all referenced conditions are verified.",
+          "evidenceIds": ["e12", "e13", "e14", "e15"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-423535d35efda6188f7b01cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69297d33c7b22397b5547641",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex VI, article 9.1.12/2 complete dated versions, district-heating definition and authentic amendments not fully verified."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "High construction relevance. Do not promote to executable EPB thresholds. A 2025 permit does not automatically qualify for a 2023 alternative.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-457de112-1298-4c75-a50d-a413d4e5f6a7",
+      "inputSha256": "2bb7a6752642ff9251de7a9f6dd74589e8ceed9e71dfef07b85c998161fa9517",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Article 6.2/3.10 distinguishes general award eligibility (renewable electricity installation with nominal electrical capacity strictly above 10 kW) from injection eligibility for tradable guarantees. Both quotations support the record, but its action conflates the two scopes.",
+          "proposedCorrection": "Explicitly model the two eligibility tests and the qualifying network list; do not extend the injection condition to every kind of guarantee or imply automatic award above 10 kW.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-457de11212980c75a50da413",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Other guarantees-of-origin eligibility/registration rules and later effective versions not fully verified."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Exactly 10 kW is excluded. No construction installation duty inferred.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-465c017f-1980-4e1d-a92b-e997d4e5f6a7",
+      "inputSha256": "a67c5408e73bc3b6e0c701ad2cc69aa534431c245a8a109575872bfa01df0e45",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 3.1.53 combines a historical installation milestone with a separate publication requirement for general five-year and detailed one-year plans. The 2024 cutoff applies to the installation target, not expressly to the website obligation.",
+          "proposedCorrection": "Split or separately bind the milestone and publication obligations and independently verify whether the latter remains operative; retain the historical target without a future deadline.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The second paragraph also requires website disclosures on clearing the meter location and boiler inspection and associated conditional costs, cross-referencing art. 3.1.52 §3 and the 2006 heating maintenance decree.",
+          "proposedCorrection": "Link separate disclosure obligations, where already represented, and verify those dependencies; do not assign these cost duties to consumers indiscriminately.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-465c017f19807e1d792be997",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Article 3.1.52 §3, 2006 maintenance decree art. 8 and later versions of the rollout provisions not fully verified."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "The 80% target uses total meters to be installed; it is not an individual owner deadline.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-4de5c193-5ae7-4b93-8d21-1b4c7f6a0e29",
+      "inputSha256": "6722c0a5e86c5877eb447713f0552d7250fe250e56432f416642976f76790a9a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The earlier-permit exception correctly names articles 9/1.1.1 and 9/1.1.3 in the actor and uses a strict before-11-March-2021 trigger. The permitted application categories are defined by VCRO art. 4.2.1 1°, 5° and 6°, which are not bound. Article 9/1.1.2 is not listed in this exception.",
+          "proposedCorrection": "Link precisely the two underlying duties and the three planning permit categories. Keep 11 March itself outside the exception, and do not infer a blanket EV-infrastructure exemption.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1ad48bc3d9da1195f452151",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VCRO referenced provision, full dated underlying charging duties and later amendments not fully checked."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Direct construction relevance. No exemption under this article for a permit submitted on 11 March 2021.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-56c43397-b365-491b-a799-eb0ed4e5f6a7",
+      "inputSha256": "550341d175c1c18146fae61100a16f87a8e1478bb9948e0ad8d0efd64dad125d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Article 6.4.15 §3 applies to both network-operator types for monthly category counts and complaint reports, but the specified single-counter module is a distribution-operator duty for enumerated categories and housing-code allowances only. 'Referenced category' and 'specified distribution operator reports' do not resolve these material dependencies.",
+          "proposedCorrection": "Bind the exact article ranges and housing-code allowances; distinguish module subsets and both-operator reporting, and ministerial power to specify data and extra obligations. Do not invent a monthly day-of-month deadline.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56c43397b365091b2799eb0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4137d31837857678c1c56bf4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Referenced subsidy/housing-code provisions and binding ministerial reporting details not fully verified."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Network operators, not general contractors; separate from annual REG report.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-577e1d42-8386-4f6b-a1f4-876bc3d4e5f6",
+      "inputSha256": "07c3c0fd6e58156b1ae12d9edbdceb47a764bbc95d4610bf7d557854bd009820",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Article 3/1.5.1 §§1–2 limits the allocation regime to apartment and multifunctional buildings with central/shared supply or heat/cooling networks as specified. It separates energy costs from maintenance, auxiliary consumption and other fixed costs. The record's shared installation trigger omits building scope and cost classification.",
+          "proposedCorrection": "Encode the building and supply scope and link the four cost categories; do not apply the rule to every shared installation or every cost.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The §3 hierarchy is mandatory: separate central service meters if present; otherwise integral individual meters for all delivered services; otherwise a transparent estimate, using available integral meters or hot-water volume and temperature where possible. The record cites these but does not encode the branch conditions.",
+          "proposedCorrection": "Represent the mutually exclusive metering branches and required proportional bases; retain separate downstream user allocation and delegated estimation rules.",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-577e1d4283865f6b31f4876b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6644f6b45226971b393eb41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-609e4169c01eeba81c9fb795",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Additional ministerial estimation conditions, later versions and related downstream user-allocation provisions not fully reviewed."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Strong construction/property management relevance. Missing complete individual metering is not permission to disregard available readings.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-57e31edb-805d-4240-a555-3524c3d4e5f6",
+      "inputSha256": "330de4f6a2c3e8070f80d518e73450d7dbf985cef2a965f2e40bff1b6fde79a0",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 7.2.29 §1 limits the remission process to OCMW debts to the Flemish Region from energy renovation of emergency-purchase dwellings after borrower default. Loan termination and recourse to collateral are prerequisites, and the remission is limited to unpaid principal less €750 per loan. The deadline is not a general OCMW remission duty.",
+          "proposedCorrection": "Link the specific scheme, qualifying debt and cumulative prerequisites. Preserve the three-year cycle from 2022 and 30 June inclusive; separate ministerial decision deadline of 30 September and recovery consequences.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-57e31edb805d024085553524",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94a8f039c69a392a7051b3ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f5bfc8d8c735b36d9771ed7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Underlying loan/support rules and later authentic versions not fully verified."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "A general social-assistance debt is outside this specific procedure. Retain contextual knowledge rather than reject by sector alone.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-58c5a28a-9e04-4462-aa7a-cd8fd4e5f6a7",
+      "inputSha256": "423bb62ceacfdaf9c07ebf9d74fe32648fdb852555deff2e36226dc74ebaab93",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Article 7.2.19 concerns energy-consultancy projects under a specific call. §§1–2 prescribe assessment criteria and VEKA ranking with reasoned advice. The generic subsidy title and minimum-score condition omit programme scope; qualifying score alone does not assure funding.",
+          "proposedCorrection": "Encode the specific programme and call, VEKA ranking, minimum score and remaining envelope as distinct conditions; link agreement requirements and reasoned non-award decisions separately.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-58c5a28a9e04c462da7acd8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9918032022e0ee0390bddea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ddf0b9d17197e42a15662d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Applicable call, minimum-score specification, programme eligibility and later amendments not fully verified."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "A qualifying score after exhaustion of the budget does not create an award. Minister is the award actor, promoter is the recipient.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-5b0ecf22-0fce-4f2e-a239-0380d4e5f6a7",
+      "inputSha256": "445cb815eaa7a502486576c7b4d33c5e20854a872b0394b79fed212d7c688eea",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 6.2/3.9 removes a separate application only where the corresponding certificate application under art. 6.1.2 or 6.2.2 has been filed. It also ties renewable electricity and qualifying CHP start dates to different articles. The record leaves conditions empty and cites the start references only generically.",
+          "proposedCorrection": "Bind the two application alternatives and the corresponding award start rules (6.1.7 third paragraph vs 6.2.7 third paragraph). Link substantive guarantees-of-origin eligibility and distinguish procedural exception from entitlement.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b0ecf220fce6f2e52390380",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full referenced certificate procedures, start-date provisions and effective version history not fully verified."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "No separate application is not the same as automatic entitlement to a guarantee.",
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at ba42364e2780b2ffd89c926cdce40ed4a8d3ce45",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at ba42364e2780b2ffd89c926cdce40ed4a8d3ce45",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.3
+    }
+  ],
+  "notes": "Independent targeted review of ten propositions and selected archived whole-article passages from the blind bundle and context response. Digests revalidated on 0ec17580de5de8a05f0dcf373b614eb4470ed675; replacement claim fence 275. Earlier review work resumed without claiming new full-context or applicability verification. No PASS, no changes to propositions. Unread sources remain explicit."
+}

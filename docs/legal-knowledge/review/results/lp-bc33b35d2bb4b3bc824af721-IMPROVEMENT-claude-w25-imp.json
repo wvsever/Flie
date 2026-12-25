@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bc33b35d2bb4b3bc824af721",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+  "startedAt": "2026-12-24T20:01:27Z",
+  "completedAt": "2026-12-24T20:07:22Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "walloon-road-supervision-signalling-decree-2007-12-19-fr",
+      "sourceSha256": "8a010e3e9a0fbe9ddc216588a4d2f432f8cab88144e76a92b3a794fd8254de89"
+    },
+    {
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71"
+    }
+  ],
+  "assigned": ["lk-22ba23b0-8b33-429b-8d3e-38d9599d0891"],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-22ba23b0-8b33-429b-8d3e-38d9599d0891",
+      "inputSha256": "e9ab412b9c1d1884f1375c311ba0de6f68dbb81ba6d9cfa5deaa9bed22283832",
+      "outputSha256": "89183c00bbebbaae9c6050b17256afc81bec0689d12a32d5fe08af2e2bc7e7e0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The record sets out the art. 57 departures from the chapter II-III signalling as a closed list but leaves out binding parts of the same article: the distance signalling is repeated on the left only when the works occupy the left or middle lane; the guidance is made with a type I device of annex 2, those beacons at most 5 m apart with at least one D1 sign; on motorways the F79 to F85 signs go in a type I frame device of annex 3, are not repeated on the left and may be reduced to 1100 x 1300 mm.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9", "e10", "e11"],
+          "proposedCorrection": "Add the omitted rules of art. 57 with quotes from p-feda4880729267aacbd013f8, or split the article into atomic records.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Confirmed against art. 57 of the archived Dutch consolidation: 'De signalisatie op afstand wordt echter alleen herhaald aan de linkerkant als de werken de linker- of middenbaan in de richting van het werk bezet houden.', '2° wordt de geleiding aangebracht door een van dan de inrichtingen van het type I bedoeld in bijlage 2;', 'Met betrekking tot lid 3, 2°, zijn deze bakens maximum 5 m van elkaar verwijderd en uitgerust met ten minste één verkeersbord D1.' and 'Met betrekking tot lid 3, 3°, moeten deze verkeersborden opgenomen worden in een kaderinrichting van type I bedoeld in bijlage 3. Ze worden niet links van de rijbaan herhaald en mogen verkleind zijn (1100 mm (hoogte) x 1300 mm (breedte)).' Added as evidence e8 to e11 to the title, action, exceptions and quantities. Kept as one record: art. 57 is one rule (the departures for one works category); no split needed.",
+          "resolutionEvidence": ["e8", "e9", "e10", "e11", "p-feda4880729267aacbd013f8"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus claude-w25-rev-a f2] The condition 'traffic strongly hindered' is defined in art. 1, 1° (lk-90595bc0), but there is no dependency on that record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Add DEPENDS_ON lk-90595bc0-ce9f-4537-8988-3b90ec8b6cdd.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added evidence e12 quoting art. 1, 1° ('werken die het verkeer sterk hinderen : ... ten minste één rijstrook of de breedte van één rijstrook onttrokken wordt aan het verkeer'), a condition stating it, and DEPENDS_ON lk-90595bc0-ce9f-4537-8988-3b90ec8b6cdd (ACTIVE) with evidence e1 and e12.",
+          "resolutionEvidence": ["e12", "p-5bbc4b784641c801bd7e987b"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 57 also provides that distance signalling is repeated on the left only where the works occupy the left or middle lane, that the guidance uses type I beacons at most 5 m apart with at least one D1 sign, and that F79 to F85 stand in a type I frame device, are not repeated on the left and may be reduced to 1100 x 1300 mm. These parts of the same article are not recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9", "e10", "e11"],
+          "proposedCorrection": "Add the left-repetition rule, the guidance beacon rule and the frame-device rule of art. 57 to conditions or exceptions, quoting the article.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same omission as f1 (rev-a rated it MAJOR, rev-b MINOR); handled by the same additions, evidence e8 to e11.",
+          "resolutionEvidence": ["e8", "e9", "e10", "e11", "p-feda4880729267aacbd013f8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-feda4880729267aacbd013f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bbc4b784641c801bd7e987b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b1778c04-481f-49fe-b21e-37a4181deeff": "f3b3a546971f53b73b983575f3241945e5abc8492493b1d66a26802ed6e1b681",
+        "lk-90595bc0-ce9f-4537-8988-3b90ec8b6cdd": "202dbc74e5b9aaac63cc01a34a2bf031ce156ebb17ae8d387edeab4ff49bc829"
+      },
+      "unreadSources": [
+        "French text of the Walloon government decree of 16 December 2020: not archived; only the Dutch Justel consolidation (to 18 November 2024) was read",
+        "Walloon government decree of 6 June 2024 amending art. 57: not archived; earlier wording not compared",
+        "Annex drawings of the 2020 decree (Official Gazette 11 February 2021): not in the archived copy"
+      ],
+      "notes": "LR5 improvement 2026-12-24: re-read art. 57 in full, art. 1, 1°, art. 23, § 1, and the headings of chapters II and III in the archived Dutch consolidation. Added the omitted parts of art. 57 (left repetition, type I guidance beacons at most 5 m apart with at least one D1, F79 to F85 in a type I frame device, not repeated on the left, reducible to 1100 x 1300 mm), narrowed the double lane reduction exception to art. 23, § 1, second paragraph, as the text says ('met uitzondering van de dubbele rijstrookvermindering bedoeld in artikel 23, § 1, tweede lid'), and added the art. 1, 1° condition and DEPENDS_ON. Record kept ACTIVE, review null."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9787 propositions, worktree at main e035a73667 with 1 corrected record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9787 records, 4024 edges, 0 errors, 0 dependency cycles, 48 warnings (none listed for the corrected record)"
+    },
+    {
+      "command": "Factory validate.proposition fr-5bcfc6a8-ef5b-4d43-8548-2c386b7e633a; validate.history fr-9bc98dc5-70fc-4408-9c6f-23cec6e83bab",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main e035a73667, no errors; expectedDigests matched; history requires this IMPROVEMENT chain e9ab412b9c1d -> 89183c00bbeb"
+    }
+  ],
+  "notes": "Improvement of lp-ce1c5d79910a6a9e1a504caf member lk-22ba23b0 (IMPROVE route). Both blind reviews agree on the omission; rev-a rates it MAJOR, which the text supports because the beacon spacing, D1 sign and left-repetition limits are binding parts of the same article."
+}

@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-0ba49559-a224-4ad7-bfef-a296e1abab4a",
   "kind": "obligation",
-  "title": "VLAREM II art. 5.17.4.3.10, § 2, first and second sentences (stores of dangerous liquids, section 5.17.4, rubric 17; version from 1 June 2015): the contents of a leaking container are pumped or transferred without delay into another suitable container, and spilled liquids are immobilised without delay and put into a drum intended for that purpose",
+  "title": "VLAREM II art. 5.17.4.3.10, § 2, first and second sentences (stores of dangerous liquids in above-ground containers, subsection 5.17.4.3 of section 5.17.4, rubric 17; version from 1 June 2015): the contents of a leaking container are pumped or transferred without delay into another suitable container, and spilled liquids are immobilised without delay and put into a drum intended for that purpose",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
@@ -58,11 +58,31 @@
       "versionStart": "2015-06-01",
       "versionEnd": "",
       "quote": "Voor de vloeibare brandstoffen dient enkel rekening gehouden met het gevarenpictogram GHS02."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-1021c5afddf735c2b3b08030",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Subafdeling 5.17.4.3. Opslag van gevaarlijke vloeistoffen in bovengrondse houders"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-893ab63fd4143c759914c6dc",
+      "versionId": "",
+      "versionStart": "2016-09-05",
+      "versionEnd": "",
+      "quote": "bestaande opslag van gevaarlijke producten en brandbare vloeistoffen vanaf 1 juni 2016 aan deze strengere voorschriften en eventuele bijkomende voorschriften voldaan"
     }
   ],
   "actor": {
-    "text": "The operator of a store of dangerous liquids under section 5.17.4 of VLAREM II (installations of rubric 17 in so far as they concern dangerous solids or liquids), subsection 5.17.4.3.",
-    "evidenceIds": ["e1", "e3"]
+    "text": "The operator of a store of dangerous liquids under section 5.17.4 of VLAREM II (installations of rubric 17 in so far as they concern dangerous solids or liquids), subsection 5.17.4.3 (storage of dangerous liquids in above-ground containers, 'bovengrondse houders', per the heading of that subsection).",
+    "evidenceIds": ["e1", "e3", "e6"]
   },
   "action": {
     "text": "Pumps or transfers the contents of a leaking container into another suitable container, and immobilises spilled liquids and puts them into a drum intended for that purpose.",
@@ -96,6 +116,7 @@
     "The third sentence of § 2 (intervention materials kept present) is a separate record split from the same original.",
     "For Flie: spill-response materials and the rainwater check fit an office-defined checklist for a depot store, and a spill could be logged as an incident with photos; Flie does not report to authorities and does not claim compliance.",
     "LR5 improvement 2026-12-23: split from the compound record lk-8f0062bc-f9d5-4747-8dfb-28d790cfbee6, which two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-7c228a4a54846a0abb00b48e) found joined separately amendable duties of arts. 5.17.4.3.10 and 5.17.4.3.11 with different triggers; this record states art. 5.17.4.3.10, § 2, first and second sentences (leaking containers and spills dealt with without delay). Quotations re-checked against the archived Codex text; the scope article 5.17.4.1.1 and the transport exclusion of art. 5.17.4.1.2, § 2 are added. The original keeps its text and history.",
+    "LR5 improvement 2026-12-24: after the INITIAL_REVIEW findings of claude-w25-rev-a and claude-w25-rev-b (package lp-a537b261eb8ca02ef7184274), the title and actor now state that subsection 5.17.4.3 concerns storage of dangerous liquids in above-ground containers, quoting the subsection heading from the archived Codex table of contents (replaced by BVR 16 May 2014, art. 271, from 1 June 2015); underground containers fall under subsection 5.17.4.2, which this record does not state. The rule itself is unchanged.",
     "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "review": null,
@@ -106,5 +127,18 @@
       "evidenceIds": ["e1"],
       "note": "Atomic successor of the compound record on spills, leaking containers and rainwater in bunds; the heading quoted is the article this record states."
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2015-06-01",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e7"],
+      "note": "Start of the versions of arts. 5.17.4.1.1, 5.17.4.1.2 and 5.17.4.3.10 of VLAREM II printed in the Codex Vlaanderen text. Storage that already existed on 1 June 2015 under less strict conditions had to meet the stricter rules linked to the CLP Regulation only from 1 June 2016 (art. 3.2.3.3). An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

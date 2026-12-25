@@ -1,0 +1,1634 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b8af15a77cfbd5498ab38308",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round5-20261224-c",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "749f2ba77c92301215c16efa25caa7871092a93f",
+  "startedAt": "2026-12-24T19:11:08Z",
+  "completedAt": "2026-12-24T19:15:52Z",
+  "assigned": [
+    "lk-046507ac-2cab-4bba-90d7-3b0a02cfbe82",
+    "lk-2fb046b9-1a83-4e02-8d54-e3c86deda756",
+    "lk-3950e698-c1ff-4ffe-a7b8-105a0e7dbee4",
+    "lk-3b47fd5f-8448-46cd-ba6d-f5675c3e554f",
+    "lk-45e3c306-66ce-447b-96ab-71dcfdacf2b7",
+    "lk-47e281fc-b2e5-4348-9642-409303d20271",
+    "lk-67011b2d-b791-44e3-a830-19af9a184999",
+    "lk-676dac31-6049-4efc-8015-6664d1c266d2",
+    "lk-7fc5e6aa-a5bf-4925-9560-022e08ed2b41",
+    "lk-9e7a2713-91dc-49d1-9ddb-e3ac19d1d7f6",
+    "lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a",
+    "lk-b7e9922c-5de7-4561-9b7e-e2c4971e4e7e",
+    "lk-bafa4bb9-15fd-487e-9d5b-351d96a5b223",
+    "lk-bffff4e5-fd40-4d86-8b02-deca459886f3",
+    "lk-cd79b01a-eebc-4ca1-b72f-0ef742478cc3",
+    "lk-cec2af33-1c11-45e4-83af-264f20578303",
+    "lk-e0d92153-7351-4c90-af85-44b80950ee16",
+    "lk-f4b11823-646d-41e2-ae82-fc50b75a0a9e",
+    "lk-f92d8b83-3c98-41ee-936f-969d4a4e7028",
+    "lk-fa344047-8c42-4ad1-bc48-c5dbccc83ae7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-046507ac-2cab-4bba-90d7-3b0a02cfbe82",
+      "inputSha256": "e719d6372022ce34856c00ee7bf8b727cb48705b4e14862fc43acdf7a81208f4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d34b39df45f6c865891bbe91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1034b54b8700a727acb2bc3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e719d6372022ce34856c00ee7bf8b727cb48705b4e14862fc43acdf7a81208f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A company registering a foreign-plated vehicle in Ghent may be asked for these documents.",
+        "blind": true
+      },
+      "notes": "Table rows and columns checked in the page image. Notes on differences between annex and regulation are correct."
+    },
+    {
+      "propositionId": "lk-2fb046b9-1a83-4e02-8d54-e3c86deda756",
+      "inputSha256": "cdadeea6b66f71b7728bf65059c9c41e242cb0870a0a610442b96278ff895d6c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 3 § 3, second paragraph, is left out: when the signs of a municipal zone must stand on a regional road, art. 4 of the decree of 16 May 2008 always applies, which requires the approval of the Flemish Government (deemed given after 60 days without a decision). The condition on who places signs also leaves out art. 7, second paragraph: at a junction of roads with different managers the highest authority places them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "Add both rules to the conditions, with quotations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f550b07b6ea7aeb5c426347",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c325ce9e30cd4611c43da583",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223bde785245491726227446",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b393dce7e28eb2b98af31678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3541c15746e7eaee55773c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59f85e62fc8bb49fa3f0fa66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e1bba7fc8ff1b8dcb564f3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39c0b730522ee33b08f67242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4b5c293552bad510c250e43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acdcc323c1d8e63d83885564",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028d9b04174da38322faa5a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44f7e9e233a6a0c33e63aefc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c3ae8d803aed96d20c5818e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "cdadeea6b66f71b7728bf65059c9c41e242cb0870a0a610442b96278ff895d6c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It is the legal basis of the Flemish zones a contractor drives into.",
+        "blind": true
+      },
+      "notes": "Read with decree arts. 2 to 4 and the decree of 16 May 2008 arts. 3 to 10. The Highway Code is archived (road-code-1975); its art. 2.63 confirms F117 marks the start and F118 the end, so that limitation can go. Blindness: no result, research result, git history or verdict was opened; the bundle text itself contains the general phrase that Fable read the proposition."
+    },
+    {
+      "propositionId": "lk-3950e698-c1ff-4ffe-a7b8-105a0e7dbee4",
+      "inputSha256": "10d5207f00ea547bc6d56c13ab26865577e8815a75266fbab1f03b51d1e5f220",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "\"All Belgian vehicles under n) must register\" ignores art. 4 § 1, second paragraph, which the amendment kept: no registration for a vehicle already in the LEZ database with an unchanged plate, nor for a foreign vehicle whose data the national contact point can obtain.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add \"unless already registered in the LEZ database with an unchanged plate\" and the exception for foreign vehicles.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4636eb36b2602903b8cccd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac52739bd3a3f411b4e55eb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69a8bec4e52f5a1823927523",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47047d7638a6f757253f78fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f669f562bac441875b87748",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "10d5207f00ea547bc6d56c13ab26865577e8815a75266fbab1f03b51d1e5f220",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It covers old vehicles, which a contractor may own, though rarely uses on site.",
+        "blind": true
+      },
+      "notes": "Compared with the amending order of 26 April 2024 and the consolidated art. 4. Blindness: no result, research result, git history or verdict was opened; the bundle text itself contains the general phrase that Fable read the proposition."
+    },
+    {
+      "propositionId": "lk-3b47fd5f-8448-46cd-ba6d-f5675c3e554f",
+      "inputSha256": "3d6406667251d317281667beefd6b4bb6cb35bf6930a818bf0ff66ae8332c607",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d4f74cdff26d9c7fd103325e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4a2bdf1228a449ba32084ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-705ac220b378cbd143c264ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7bd172454394d5abc4162e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c4285f5ca822ce64dfc478b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd003e7a9e7bc2172a13c744",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1a447448efb2f95f1208a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66cedbf30007429a51cd0639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-458f0fd5ef659b473d39ce57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecd7a95b5786e8fed007a010",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9549e4d5632fe24532f1c6d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bf4a26f9af7b1baf8944688",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6be11df4baecf4b4f56119f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a054d158df4241ca25d91d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b3c77baf83c0c2aa412be5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4636eb36b2602903b8cccd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac52739bd3a3f411b4e55eb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9d7bbacd636fb4df66f7147",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0aae65fc568aab35e5e7188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bbc98139f770ebf4aef1ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f2a730ac4abe21fe8f43196",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3d6406667251d317281667beefd6b4bb6cb35bf6930a818bf0ff66ae8332c607",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "History only: it explains the older time limit for correcting a company vehicle record.",
+        "blind": true
+      },
+      "notes": "Compared with the Dutch and French Gazette text and the 2019, 2023 and 2024 orders. Blindness: no result, research result, git history or verdict was opened; the bundle text itself contains the general phrase that Fable read the proposition."
+    },
+    {
+      "propositionId": "lk-45e3c306-66ce-447b-96ab-71dcfdacf2b7",
+      "inputSha256": "bdc928cb8d2b920536616bbdfb55538d273b316a292d7050015bd6910313b71b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The title announces the 2017 definitions, but nothing says that points 6° (royal decree of 15 March 1968) and 8° (wheelchair lift) are left out. The limitation that the annex cannot be read is also out of date: a transcription is archived (legal-sources/flemish-lez-annex-gazette-2017-05-09-transcription.txt).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e16"],
+          "proposedCorrection": "State that points 6° and 8° are not reproduced and point to the archived transcription.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4a2bdf1228a449ba32084ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-705ac220b378cbd143c264ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e6fbdd4f9411a4059707ad1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cbd5e47d7212c4a9594cbe4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd003e7a9e7bc2172a13c744",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b21721037ac0ac9d82657f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b273723084c52b64f2ef9d98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1a447448efb2f95f1208a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66cedbf30007429a51cd0639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-458f0fd5ef659b473d39ce57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecd7a95b5786e8fed007a010",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9549e4d5632fe24532f1c6d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bf4a26f9af7b1baf8944688",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6be11df4baecf4b4f56119f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a054d158df4241ca25d91d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b3c77baf83c0c2aa412be5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4636eb36b2602903b8cccd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac52739bd3a3f411b4e55eb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9d7bbacd636fb4df66f7147",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0aae65fc568aab35e5e7188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bbc98139f770ebf4aef1ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f2a730ac4abe21fe8f43196",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "bdc928cb8d2b920536616bbdfb55538d273b316a292d7050015bd6910313b71b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "History only: the definitions fix how the older Euro and stage norms were read.",
+        "blind": true
+      },
+      "notes": "Compared with § 6 of the Gazette text in Dutch and French. The Gazette annex with the emission limit values is not needed for this claim; an archived transcription of it exists, so the limitation that it cannot be read is out of date. Blindness: no result, research result, git history or verdict was opened; the bundle text itself contains the general phrase that Fable read the proposition."
+    },
+    {
+      "propositionId": "lk-47e281fc-b2e5-4348-9642-409303d20271",
+      "inputSha256": "4c91391264142293720aa613e9f51150b5d9a05c7a47de65da8505c84d3f1607",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "\"Not on the registration certificate or in the registers\" can be read as missing in both. The text treats the standard as unknown if it is not on the certificate or if it is not in the foreign register data; the condition in the record says this correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write in the title: \"not on the registration certificate, or not in the registers reachable through the national contact point\".",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The last sentence of § 5 is left out: for a late registration the municipalities may set additional conditions for regularisation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add this sentence with a quotation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e56d708183beb457290c35a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbb1937937a4eed606065065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d767e9a6244b9658522eeb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b399e5b695586432182a0f88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf8d891e07476c5bd28d61e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-761ac3c954463815e1dbd353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-204aa6b2137addf802d32781",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cfb456566786e9647008033",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "4c91391264142293720aa613e9f51150b5d9a05c7a47de65da8505c84d3f1607",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It decides the Euro standard of a company van whose papers do not show one.",
+        "blind": true
+      },
+      "notes": "Tables compared row by row with the consolidated text. Blindness: no result, research result, git history or verdict was opened; the bundle text itself contains the general phrase that Fable read the proposition."
+    },
+    {
+      "propositionId": "lk-67011b2d-b791-44e3-a830-19af9a184999",
+      "inputSha256": "5565cc271adb4014ec90543730a2a6ea36cfe53414e0c7dba20b2f2277aadb53",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title gives wrong dates. N1 class I does not have \"the same steps\" as M1 from 1 October 1994: its euro 1 runs to 31 December 1997 and euro 2 starts on 1 January 1998, against 1 January 1997 for M1. M2 and N1 classes II and III are not \"one year later\" throughout: euro 1 starts on 1 October 1994 and euro 2 on 1 January 1998, the same dates as N1 class I; only from euro 3 on are they one year later (2002, 2007, 2012, 1 September 2016, 1 September 2020, 1 January 2022). Euro 2 is the admission threshold for petrol from 1 January 2020, so the wrong year changes the result for vehicles first registered in 1997.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e11", "e12"],
+          "proposedCorrection": "Write: N1 class I euro 1 from 1 October 1994 and euro 2 from 1 January 1998, then the M1 dates from euro 3 on; M2 and N1 classes II and III euro 1 from 1 October 1994 and euro 2 from 1 January 1998, then one year later than M1 from euro 3 on. Quote the euro 2 and euro 3 rows of tables 2° and 3°.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The record gives the euro 6d-temp row as the only difference in the French text. The French tables for M1 and for N1 class I also start euro 6 on 1 January 2015 instead of 1 September 2015, which overlaps their euro 5 row.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e18"],
+          "proposedCorrection": "Add this second difference to the timing entry and the limitation, and quote the French row \"du 1er janvier 2015 au 31 août 2019 euro 6\".",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a1b3ef1cb7916630552e175",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecef4e10eb0f8029cdd110a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447299839f12a3c70496ef7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a0892bbced12c4a14a8ae46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022a58ff544e0af7bc9f2ec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4f74cdff26d9c7fd103325e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4a2bdf1228a449ba32084ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82af69c9dfc664b803a7de29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8987b8c47e4de0e88d823278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44a1a8e0aba70db90430f993",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1a447448efb2f95f1208a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66cedbf30007429a51cd0639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-458f0fd5ef659b473d39ce57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecd7a95b5786e8fed007a010",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9549e4d5632fe24532f1c6d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bf4a26f9af7b1baf8944688",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6be11df4baecf4b4f56119f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a054d158df4241ca25d91d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b3c77baf83c0c2aa412be5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4636eb36b2602903b8cccd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac52739bd3a3f411b4e55eb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0aae65fc568aab35e5e7188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bbc98139f770ebf4aef1ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f2a730ac4abe21fe8f43196",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5565cc271adb4014ec90543730a2a6ea36cfe53414e0c7dba20b2f2277aadb53",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It decides the older derived Euro standard of a company van, and the same light-vehicle tables remain in the current text.",
+        "blind": true
+      },
+      "notes": "Every row of tables 1° to 3° compared in Dutch and French. The Gazette annex with the emission limit values is not needed for this claim; an archived transcription of it exists, so the limitation that it cannot be read is out of date. Blindness: no result, research result, git history or verdict was opened; the bundle text itself contains the general phrase that Fable read the proposition."
+    },
+    {
+      "propositionId": "lk-676dac31-6049-4efc-8015-6664d1c266d2",
+      "inputSha256": "9a7e5a3ad665604859e28acc3c5461d02f9b49e7a4210eea8a42eb68ef27ae27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e599f9b34ce1ac02d6c8b6f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-692af48874a96e5f1992cafd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f570dad8e3b1c38b2ae90b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e13c763ff0f3679c9af18ca7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a1b3ef1cb7916630552e175",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1a447448efb2f95f1208a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66cedbf30007429a51cd0639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-458f0fd5ef659b473d39ce57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecd7a95b5786e8fed007a010",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9549e4d5632fe24532f1c6d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bf4a26f9af7b1baf8944688",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6be11df4baecf4b4f56119f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a054d158df4241ca25d91d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b3c77baf83c0c2aa412be5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4636eb36b2602903b8cccd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac52739bd3a3f411b4e55eb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d91f2a45902e61af10c23c9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77edff6124651ccc0d87333c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0aae65fc568aab35e5e7188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bbc98139f770ebf4aef1ca9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "9a7e5a3ad665604859e28acc3c5461d02f9b49e7a4210eea8a42eb68ef27ae27",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "History only: exceptional vehicles with a permit and mobile cranes matter to construction companies.",
+        "blind": true
+      },
+      "notes": "Points a) to i) compared in Dutch and French, with the 2019 and 2023 changes. The Gazette annex with the emission limit values is not needed for this claim; an archived transcription of it exists, so the limitation that it cannot be read is out of date. Blindness: no result, research result, git history or verdict was opened; the bundle text itself contains the general phrase that Fable read the proposition."
+    },
+    {
+      "propositionId": "lk-7fc5e6aa-a5bf-4925-9560-022e08ed2b41",
+      "inputSha256": "2fc976ff29e06ada8621ce27d79957aad1a900301864b60022aef94ff128c602",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-329b50e8da5ec978ff6ba984",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5046af1d31356406d45c642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ba5cb54f1aefbb5994d439f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cfb456566786e9647008033",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e47db4874232a40449dc291f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2fc976ff29e06ada8621ce27d79957aad1a900301864b60022aef94ff128c602",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It limits the day passes and permits that a contractor can get in any Flemish zone.",
+        "blind": true
+      },
+      "notes": "Compared with order arts. 1, 13° and 3 in the consolidated text. Blindness: no result, research result, git history or verdict was opened; the bundle text itself contains the general phrase that Fable read the proposition."
+    },
+    {
+      "propositionId": "lk-9e7a2713-91dc-49d1-9ddb-e3ac19d1d7f6",
+      "inputSha256": "d644279d8831f1e67e59eeb9a2bf0f2404047f0422073c53f63450338fccd881",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The plates of art. 4 § 2 of the ministerial decree of 23 July 2001 are described only as plates with index letter \"O\". The second paragraph of that § 2 also covers reserved plates with an \"Oldtimer\" vignette.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add the reserved plates with the Oldtimer vignette.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5046af1d31356406d45c642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ba5cb54f1aefbb5994d439f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2f13618310c782b7103aa1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-875dde69904fed4a8a2a2d9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15e4740546e5c1f9ca6237d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e56d708183beb457290c35a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b393dce7e28eb2b98af31678",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3541c15746e7eaee55773c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59f85e62fc8bb49fa3f0fa66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-458f0fd5ef659b473d39ce57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9d7bbacd636fb4df66f7147",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4ed3d947f606081100234e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1a447448efb2f95f1208a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66cedbf30007429a51cd0639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892dacde8be074035ca6b403",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a354e8a9fef68c3e5fc882bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6170eeabe4aa19f80321cc64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dfa82c00d0e936199344b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f146ac63c46300bb4265477",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d644279d8831f1e67e59eeb9a2bf0f2404047f0422073c53f63450338fccd881",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor with foreign-plated vehicles or tractors may have to register them.",
+        "blind": true
+      },
+      "notes": "Read with art. 2 § 1, 4° and the ministerial decree of 23 July 2001 art. 4 § 2. Blindness: no result, research result, git history or verdict was opened; the bundle text itself contains the general phrase that Fable read the proposition."
+    },
+    {
+      "propositionId": "lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a",
+      "inputSha256": "2317450d5c0f100c8e952edc14fa4395ef09f8602a87981c7fd35dda3a1f3cf1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b2f13618310c782b7103aa1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-875dde69904fed4a8a2a2d9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e4740546e5c1f9ca6237d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e56d708183beb457290c35a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbb1937937a4eed606065065",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2317450d5c0f100c8e952edc14fa4395ef09f8602a87981c7fd35dda3a1f3cf1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It is the current access rule for the diesel and petrol vans and lorries of a contractor.",
+        "blind": true
+      },
+      "notes": "Compared with the consolidated text and the order of 28 November 2025; the action for annulment is mentioned in the Codex metadata. Blindness: no result, research result, git history or verdict was opened; the bundle text itself contains the general phrase that Fable read the proposition."
+    },
+    {
+      "propositionId": "lk-b7e9922c-5de7-4561-9b7e-e2c4971e4e7e",
+      "inputSha256": "5df86d8c8e5c2ff05a569a4298202b18707c19958dfc71fc5da1088f3cd3eba5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "Return of the deposited sum or the impounded goods is described only after a final decision with all money obligations met. The text also provides for return when no fine is imposed in time, when the defences are accepted, or when no rejection is sent in time. It also allows a perishable load to be sold or destroyed and the goods to be sold when the sum stays unpaid.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the other cases of return and the rules on sale or destruction, or say that they are not reproduced.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d092ebe291609ffdc4e5759b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c1b230953c6cefdba5517cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-061acbff686547b88f981c82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d58f7b3e01a088992f86914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43a1ae339eddf8c55bc28f8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-329b50e8da5ec978ff6ba984",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5df86d8c8e5c2ff05a569a4298202b18707c19958dfc71fc5da1088f3cd3eba5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It concerns a contractor whose driver has no fixed residence in Belgium.",
+        "blind": true
+      },
+      "notes": "Read with decree art. 10 and order art. 7. The Act of 5 March 1952 on surcharges is archived and was read: 2.5 opdecimes since 1 September 2026. Blindness: no result, research result, git history or verdict was opened; the bundle text itself contains the general phrase that Fable read the proposition."
+    },
+    {
+      "propositionId": "lk-bafa4bb9-15fd-487e-9d5b-351d96a5b223",
+      "inputSha256": "94d3675b956df31de168e80110674d93b0a1ffdf2ed04b73d35d5b83ec8dfb25",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-892dacde8be074035ca6b403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a354e8a9fef68c3e5fc882bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfa4006431711e90e86b8cf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5eb532cb5c7e17e243841078",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310428ff76e687f962ed399",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b76479122165e8deabba71e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d91f2a45902e61af10c23c9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77edff6124651ccc0d87333c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0aae65fc568aab35e5e7188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bbc98139f770ebf4aef1ca9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f2a730ac4abe21fe8f43196",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6683353b441e3e9125e7149",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e617b78d7d23bcba0e9f679",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "94d3675b956df31de168e80110674d93b0a1ffdf2ed04b73d35d5b83ec8dfb25",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It shows which Flemish access stages a contractor no longer has to plan for.",
+        "blind": true
+      },
+      "notes": "Compared with the 2023 order and the order of 28 November 2025. Blindness: no result, research result, git history or verdict was opened; the bundle text itself contains the general phrase that Fable read the proposition."
+    },
+    {
+      "propositionId": "lk-bffff4e5-fd40-4d86-8b02-deca459886f3",
+      "inputSha256": "9ee36da03313bc1365eec15c14c71cc5b9020a64d3044937416ab2b08493ed7d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "From 1 January 2020 the 2019 order added point 4°, j), under which T vehicles below 130 kW were always admitted until 31 December 2028 (until 2030 in later wordings). The record says stage IIIb applied from 1 January 2020 without saying that it did not bind these tractors; only the title mentions the current exemption.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e13"],
+          "proposedCorrection": "Add an exception for T vehicles below 130 kW from 1 January 2020, with the quotation of point j).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e599f9b34ce1ac02d6c8b6f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-692af48874a96e5f1992cafd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f570dad8e3b1c38b2ae90b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1a447448efb2f95f1208a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66cedbf30007429a51cd0639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-458f0fd5ef659b473d39ce57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecd7a95b5786e8fed007a010",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9549e4d5632fe24532f1c6d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bf4a26f9af7b1baf8944688",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6be11df4baecf4b4f56119f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a054d158df4241ca25d91d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b3c77baf83c0c2aa412be5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4636eb36b2602903b8cccd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac52739bd3a3f411b4e55eb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d91f2a45902e61af10c23c9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77edff6124651ccc0d87333c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0aae65fc568aab35e5e7188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bbc98139f770ebf4aef1ca9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "9ee36da03313bc1365eec15c14c71cc5b9020a64d3044937416ab2b08493ed7d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "History only: it concerns contractors that use agricultural tractors on the road.",
+        "blind": true
+      },
+      "notes": "Stages a) to c) compared in Dutch and French. The royal decree of 15 March 1968 is archived and confirms that category T is agricultural and forestry tractors. The Gazette annex with the emission limit values is not needed for this claim; an archived transcription of it exists, so the limitation that it cannot be read is out of date. Blindness: no result, research result, git history or verdict was opened; the bundle text itself contains the general phrase that Fable read the proposition."
+    },
+    {
+      "propositionId": "lk-cd79b01a-eebc-4ca1-b72f-0ef742478cc3",
+      "inputSha256": "38a4b17c4adc448fde14e2fd7971eb201b97d1ee6e848a182c4385aca59a51bb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title lists foreign vehicles over thirty years old but not point n), Belgian vehicles over thirty years old registered under a plate of art. 4 § 2 of the ministerial decree of 23 July 2001. The condition describes these plates only as index letter \"O\", while reserved plates with an \"Oldtimer\" vignette are also covered.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add point n) to the title and the vignette plates to the condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2f13618310c782b7103aa1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-875dde69904fed4a8a2a2d9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e4740546e5c1f9ca6237d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e56d708183beb457290c35a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6170eeabe4aa19f80321cc64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dfa82c00d0e936199344b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f146ac63c46300bb4265477",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "38a4b17c4adc448fde14e2fd7971eb201b97d1ee6e848a182c4385aca59a51bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Mobile cranes, exceptional vehicles with a permit and small tractors are typical construction vehicles.",
+        "blind": true
+      },
+      "notes": "Points a) to n) compared; the mobile crane definition was read in the archived royal decree of 15 March 1968. Blindness: no result, research result, git history or verdict was opened; the bundle text itself contains the general phrase that Fable read the proposition."
+    },
+    {
+      "propositionId": "lk-cec2af33-1c11-45e4-83af-264f20578303",
+      "inputSha256": "e15a23d2997883116db029de836d23df40dee226da5e6c1d8e7e3582d6c2e1f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2faec35d739463f8a2864afc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b95ba53ffddbffee49e0f5ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2bdee548e109a7cccd781ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba26f3906397e4469f26f16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6a81cc7f5e079a56dabae4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fd46cc0655e93b789af9ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-915fcad14faba1c5a7d6ad54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d58f7b3e01a088992f86914",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43a1ae339eddf8c55bc28f8f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e15a23d2997883116db029de836d23df40dee226da5e6c1d8e7e3582d6c2e1f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The driver of a company vehicle must stop for these supervisors and show the documents.",
+        "blind": true
+      },
+      "notes": "Compared with decree arts. 8 and 11 and order art. 6. Blindness: no result, research result, git history or verdict was opened; the bundle text itself contains the general phrase that Fable read the proposition."
+    },
+    {
+      "propositionId": "lk-e0d92153-7351-4c90-af85-44b80950ee16",
+      "inputSha256": "5637e91095ae0d0c859e5e22cdef9f022ba20b01e15013ab21a429e095019dd1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fbb28ab925061677e8965d18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e76b9843eb14e76de157c2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e599f9b34ce1ac02d6c8b6f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-692af48874a96e5f1992cafd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cee53db68ac302d2b201ed5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a7149078b5ae50fa4a55e87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2444edb515ddd717a2c18ebb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1a447448efb2f95f1208a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66cedbf30007429a51cd0639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-458f0fd5ef659b473d39ce57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecd7a95b5786e8fed007a010",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9549e4d5632fe24532f1c6d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bf4a26f9af7b1baf8944688",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6be11df4baecf4b4f56119f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a054d158df4241ca25d91d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b3c77baf83c0c2aa412be5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4636eb36b2602903b8cccd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac52739bd3a3f411b4e55eb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d91f2a45902e61af10c23c9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77edff6124651ccc0d87333c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0aae65fc568aab35e5e7188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-892dacde8be074035ca6b403",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a354e8a9fef68c3e5fc882bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb532cb5c7e17e243841078",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b310428ff76e687f962ed399",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b76479122165e8deabba71e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5637e91095ae0d0c859e5e22cdef9f022ba20b01e15013ab21a429e095019dd1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "History only: it gives the older Euro steps for vans and lorries, some of which are still quoted elsewhere.",
+        "blind": true
+      },
+      "notes": "Every stage a) to f) compared in Dutch and French, and the replacements of 2023 and 2025 checked. The vehicles that were always admitted under point 4° have their own record. The Gazette annex with the emission limit values is not needed for this claim; an archived transcription of it exists, so the limitation that it cannot be read is out of date. Blindness: no result, research result, git history or verdict was opened; the bundle text itself contains the general phrase that Fable read the proposition."
+    },
+    {
+      "propositionId": "lk-f4b11823-646d-41e2-ae82-fc50b75a0a9e",
+      "inputSha256": "8f7ea3e1414c702f6730d8b40549d089b89f25de5795e55aee92da925c9d6586",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e13c763ff0f3679c9af18ca7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a1b3ef1cb7916630552e175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecef4e10eb0f8029cdd110a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447299839f12a3c70496ef7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a0892bbced12c4a14a8ae46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-022a58ff544e0af7bc9f2ec2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4f74cdff26d9c7fd103325e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1a447448efb2f95f1208a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66cedbf30007429a51cd0639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-458f0fd5ef659b473d39ce57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecd7a95b5786e8fed007a010",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9549e4d5632fe24532f1c6d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bf4a26f9af7b1baf8944688",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6be11df4baecf4b4f56119f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a054d158df4241ca25d91d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b3c77baf83c0c2aa412be5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4636eb36b2602903b8cccd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac52739bd3a3f411b4e55eb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0aae65fc568aab35e5e7188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bbc98139f770ebf4aef1ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f2a730ac4abe21fe8f43196",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "8f7ea3e1414c702f6730d8b40549d089b89f25de5795e55aee92da925c9d6586",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It decides the older derived standard of lorries and tractors without a recorded one.",
+        "blind": true
+      },
+      "notes": "Tables 4° to 6° and § 2 compared row by row in Dutch and French. The Gazette annex with the emission limit values is not needed for this claim; an archived transcription of it exists, so the limitation that it cannot be read is out of date. Blindness: no result, research result, git history or verdict was opened; the bundle text itself contains the general phrase that Fable read the proposition."
+    },
+    {
+      "propositionId": "lk-f92d8b83-3c98-41ee-936f-969d4a4e7028",
+      "inputSha256": "9d1e1bdb19da9f2dbe2c451c7495e9d5eec30fb6b727097592c26eb488d9a674",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2736390f61e9295050d367f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b9489f112a8dde2b7b1ee41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d833016bfc686fb4829d0dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5dcf20cb18fda82669261b15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e3142ca4772c404f018428d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bd8258fc3e2556193a935c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092ebe291609ffdc4e5759b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "9d1e1bdb19da9f2dbe2c451c7495e9d5eec30fb6b727097592c26eb488d9a674",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It sets the fine range to which a contractor is exposed in a Flemish zone.",
+        "blind": true
+      },
+      "notes": "Read with decree art. 10 in full. The Act of 5 March 1952 on surcharges is archived and was read: 2.5 opdecimes since 1 September 2026. Blindness: no result, research result, git history or verdict was opened; the bundle text itself contains the general phrase that Fable read the proposition."
+    },
+    {
+      "propositionId": "lk-fa344047-8c42-4ad1-bc48-c5dbccc83ae7",
+      "inputSha256": "d62fab0ff439cd92331708be2e08bdf134c3aa3abbf75b30aa56a61d1d6f00f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action joins naming the driver to a choice between paying and sending defences. A company that contests the presumption does so through the written defences; paying is the alternative to contesting.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Write: a company that does not pay within 30 days sends written defences in that period, and if it contests that it is the offender it names the driver, or the person who had the vehicle, in them.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6a81cc7f5e079a56dabae4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fd46cc0655e93b789af9ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fa3481456d24e5def462c39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8cb0a5a8276127101012edf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d833016bfc686fb4829d0dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dcf20cb18fda82669261b15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6142988315a3538cabfc89f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c96fa48ecd6e415249b1e167",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3142ca4772c404f018428d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d62fab0ff439cd92331708be2e08bdf134c3aa3abbf75b30aa56a61d1d6f00f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "As plate holder of its vehicles a company is the first to receive the notice and must meet these time limits.",
+        "blind": true
+      },
+      "notes": "Read with arts. 8/1 and 10 in full. Blindness: no result, research result, git history or verdict was opened; the bundle text itself contains the general phrase that Fable read the proposition."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14.5,
+      "detail": "run once by the orchestrator at c7e45ea69b75cc99b91a7947b9d0218729ea2b4c for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.4,
+      "detail": "run once by the orchestrator at c7e45ea69b75cc99b91a7947b9d0218729ea2b4c for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

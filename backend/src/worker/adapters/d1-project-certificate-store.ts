@@ -13,6 +13,7 @@ interface Row {
   reference: string | null;
   issuer: string | null;
   issued_on: string | null;
+  ends_on: string | null;
 }
 
 const toCertificate = (r: Row): ProjectCertificate => ({
@@ -24,6 +25,7 @@ const toCertificate = (r: Row): ProjectCertificate => ({
   reference: r.reference,
   issuer: r.issuer,
   issuedOn: r.issued_on,
+  endsOn: r.ends_on,
 });
 
 /**
@@ -96,8 +98,8 @@ export class D1ProjectCertificateStore implements ProjectCertificateStore {
       await this.db.batch([
         this.db
           .prepare(
-            `INSERT INTO project_certificates (id, project_id, kind, label, state, reference, issuer, issued_on, created_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            `INSERT INTO project_certificates (id, project_id, kind, label, state, reference, issuer, issued_on, ends_on, created_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           )
           .bind(
             value.id,
@@ -108,6 +110,7 @@ export class D1ProjectCertificateStore implements ProjectCertificateStore {
             value.reference,
             value.issuer,
             value.issuedOn,
+            value.endsOn,
             at,
           ),
         this.audit('project.certificate-added', value.id, actorId, at),

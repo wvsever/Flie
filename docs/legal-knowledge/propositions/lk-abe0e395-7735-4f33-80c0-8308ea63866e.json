@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-abe0e395-7735-4f33-80c0-8308ea63866e",
   "kind": "threshold",
-  "title": "Royal decree 30 March 1967 art. 19: conditions for a manual worker to obtain assimilation (contract on the day before the period; no full-quarter unpaid leave)",
+  "title": "Royal decree 30 March 1967 art. 19: conditions for a manual worker to obtain assimilation (contract on the day before the period; no unpaid leave during the whole part of the quarter before the period, or during the whole preceding quarter if the period starts in the first month of a quarter)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -54,7 +54,37 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "De in § 1 bepaalde voorwaarden zijn niet vereist voor de in artikel 16, 1"
+      "quote": "De in § 1 bepaalde voorwaarden zijn niet vereist voor de in artikel 16, 1°, bedoelde werknemer, wanneer een nieuwe volledige tijdelijke ongeschiktheid zich voordoet na een periode van gedeeltelijke tijdelijke ongeschiktheid tijdens welke de werknemer geen arbeid heeft kunnen verrichten."
+    },
+    {
+      "id": "e6",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "sourceSha256": "738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c",
+      "passageId": "p-b1c7894082b53cdb63c9edbd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1° een arbeidsongeval of beroepsziekte, aanleiding gevend tot schadeloosstelling;"
+    },
+    {
+      "id": "e7",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "sourceSha256": "738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c",
+      "passageId": "p-b563d7be23efc5f483a5a830",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "en indien deze gelijk te stellen periode aanvangt in de loop van de eerste maand, niet in verlof zonder wedde geweest zijn gedurende het volledige kwartaal voorafgaand aan de gelijk te stellen periode."
+    },
+    {
+      "id": "e8",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "sourceSha256": "738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c",
+      "passageId": "p-b563d7be23efc5f483a5a830",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<KB 2001-06-10/60, art. 15, 034; Inwerkingtreding : 01-01-2003>"
     }
   ],
   "actor": {
@@ -71,14 +101,14 @@
       "evidenceIds": ["e2", "e3"]
     },
     {
-      "text": "Not on unpaid leave during the whole part of the quarter preceding the period to be assimilated (the whole preceding quarter if the period starts in the first month).",
-      "evidenceIds": ["e4"]
+      "text": "Not on unpaid leave during the whole part of the quarter preceding the period to be assimilated (or, if the period starts in the first month of the quarter, not on unpaid leave during the whole preceding quarter).",
+      "evidenceIds": ["e4", "e7"]
     }
   ],
   "exceptions": [
     {
-      "text": "The conditions do not apply to a work-accident case under art. 16, 1°, where new total temporary incapacity follows partial incapacity during which the worker could not work.",
-      "evidenceIds": ["e5"]
+      "text": "The conditions do not apply to a worker referred to in art. 16, 1° (accident at work or occupational disease giving rise to compensation) when a new full temporary incapacity follows a period of partial temporary incapacity during which the worker could not work.",
+      "evidenceIds": ["e5", "e6"]
     }
   ],
   "timing": [],
@@ -87,7 +117,8 @@
     "Justel consolidated Dutch text of the royal decree of 30 March 1967 as archived (text updated to 18 October 2023). Amendments after that date, the current consolidated version, effective dates of each insertion and the authentic Belgian Official Gazette publication were not verified.",
     "Research proposition only, not legal advice; empty arrays do not establish absence of conditions or exceptions. No executable rule.",
     "The subsistence-security allowance mentioned is relevant to construction (sector fund allowances), but the fund was not identified here. Military-duty variant (30-day rule) not summarised.",
-    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from annual-holidays-royal-decree-1967 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed."
+    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from annual-holidays-royal-decree-1967 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed.",
+    "Change on 23 December 2026: the exception now covers occupational disease as well as accidents at work, with the text of art. 16, 1°."
   ],
   "secondOpinions": [
     {
@@ -97,5 +128,18 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-annual-holidays"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2003-01-01",
+      "evidenceIds": ["e8"],
+      "note": "Start of the latest wording quoted from art. 19 of the royal decree of 30 March 1967: royal decree of 10 June 2001, in force 1 January 2003. An earlier wording may have applied before."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

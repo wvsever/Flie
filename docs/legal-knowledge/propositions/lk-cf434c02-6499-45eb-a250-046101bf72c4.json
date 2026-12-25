@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-cf434c02-6499-45eb-a250-046101bf72c4",
   "kind": "financial",
   "title": "Brussels road works ordinance art. 81 § 2: an administrative fine of 100 to 18,750 euro applies to anyone who starts a site exempt from an execution permit without submitting the site execution declaration (art. 47) or without respecting the declaration period (art. 49), or who ignores the rules of art. 63 § 1 or any other rule of an execution permit or of specific execution conditions, the site hours of art. 64 § 1 or the rules of art. 65 § 1",
@@ -54,7 +54,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "op welke wijze dan ook de werfuren negeert die bedoeld zijn in artikel 64, "
+      "quote": "op welke wijze dan ook de werfuren negeert die bedoeld zijn in artikel 64, § 1 ;"
     },
     {
       "id": "e6",
@@ -64,7 +64,17 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "zich niet houdt aan de voorschriften als bedoeld in artikel 65"
+      "quote": "zich niet houdt aan de voorschriften als bedoeld in artikel 65, § 1."
+    },
+    {
+      "id": "e7",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "sourceSha256": "a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70",
+      "passageId": "p-3545b53a685f09a3a77e9b16",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L'ordonnance du 3 mai 2018 relative aux chantiers en voirie publique entre en vigueur le 1er octobre 2019, sauf en ce qui concerne les dispositions suivantes, qui entreront en vigueur à une date à déterminer ultérieurement"
     }
   ],
   "actor": {
@@ -107,11 +117,12 @@
   ],
   "limitations": [
     "Archived Justel consolidation (Dutch text) of the Brussels ordinance of 3 May 2018 on road works sites (bouwplaatsen op de openbare weg; SHA-256 4b17bfff…). The archive shows general entry into force on 1 October 2019 with listed exceptions; amendments after the archive date and the text in force on 9 December 2026 were not verified.",
-    "The content of arts. 47, 49, 63 § 1, 64 § 1 and 65 § 1 is outside this batch and is recorded elsewhere: declaration and declaration period (lk-9a681e76), site management duties (lk-8c1151bc), duty to use the widest authorised site hours (lk-00ffdbce), clearing the site within three working days after the works (lk-5c098515). Art. 64 § 1 itself sets no hours; the hours are in art. 39 of the implementing decree of 4 April 2019 (lk-693a8863), which was read for this review only for arts. 29, 42 to 45 and 49.",
+    "The content of arts. 47, 49, 63 § 1, 64 § 1 and 65 § 1 is outside this batch and is recorded elsewhere: declaration and declaration period (arts. 47 and 49; lk-ca781ef3), site management duties (art. 63, § 1; lk-3008a560), duty to use the widest authorised site hours (art. 64, § 1; lk-4417537f), clearing the site within three working days after the works (lk-5c098515). Art. 64 § 1 itself sets no hours; the hours are in art. 39 of the implementing decree of 4 April 2019 (§ 1 in lk-f555abba, § 2 in lk-027670f8), which was read for this review only for arts. 29, 42 to 45 and 49.",
     "Cumulation cap and repeat-offence rules are in §§ 6-7 (separate propositions). Art. 81 § 8 lets the Government index the amounts, and art. 44 of the archived implementing decree of 4 April 2019 (brussels-road-works-implementing-decree-2019-04-04, French text) does so: the amount of the fine is multiplied by the consumer price index of the month in which the fine is imposed and divided by the index of the month in which that decree was published (April 2019). The amounts quoted here are therefore base amounts; the index figures and the amounts applying on 10 December 2026 were not verified.",
     "Check wording against the authentic Moniteur belge publication or the French text.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
-    "Evidence repair, 23 December 2026: the quotations from brussels-public-road-works-ordinance-2018 now cite the fresh official Justel copy archived under the same name with the suffix -recopy-2026-12, because the earlier file had permanently lost characters. Apart from the lost characters the quoted wording is the same; passage IDs of the earlier file named in these limitations refer to that file, which stays archived."
+    "Evidence repair, 23 December 2026: the quotations from brussels-public-road-works-ordinance-2018 now cite the fresh official Justel copy archived under the same name with the suffix -recopy-2026-12, because the earlier file had permanently lost characters. Apart from the lost characters the quoted wording is the same; passage IDs of the earlier file named in these limitations refer to that file, which stays archived.",
+    "LR5 improvement 2026-12-24: the cross-references to the split records lk-9a681e76, lk-8c1151bc, lk-00ffdbce and lk-693a8863 now name their active successors, and quotes e5 and e6 now include the paragraph numbers ('§ 1') from the same passage (reviews claude-w25-rev-a f1, claude-w25-rev-b f1, claude-20261223-rr1341a f1 and f2)."
   ],
   "secondOpinions": [
     {
@@ -121,5 +132,18 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2019-10-01",
+      "evidenceIds": ["e7"],
+      "note": "Art. 49 § 1 of the decree of 4 April 2019 puts the Brussels ordinance of 3 May 2018 on works on the public road into force on 1 October 2019, with listed exceptions. Art. 81 is not among them. The archived consolidation shows no amendment of the text. The indexed amounts were not verified."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

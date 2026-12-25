@@ -1,0 +1,1145 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-47262eee08d1d398f7b22f82",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-23"
+  },
+  "baseCommit": "4e610ab0d730311df95b43b4a14a86bf54081146",
+  "startedAt": "2026-12-24T03:52:49Z",
+  "completedAt": "2026-12-24T03:58:56Z",
+  "assigned": [
+    "lk-8be934ec-c61b-4500-b155-87346c701919",
+    "lk-8c925c0e-e6f3-475b-907d-ec08b4335c91",
+    "lk-8d0b4bfe-0349-4c8c-82c6-1a527aef95c1",
+    "lk-94216ba2-5791-4da8-b439-1ebd8c451085",
+    "lk-950fd0bb-72ee-468c-943c-3214c39600db",
+    "lk-98ad262f-656d-4eb8-ac3c-51ce98ae8c3e",
+    "lk-a03b657e-f5d2-48c1-8c1d-d0e2ab2b22cf",
+    "lk-a7fba81f-8741-4c54-a1f7-d5ad0d52d921",
+    "lk-b7a7c7b6-7952-4e14-9f33-b0cbcd631d14",
+    "lk-b813046a-33e1-4f82-b348-8761a5b84f8d",
+    "lk-bdaa703c-0bf9-485f-b36e-9eb1cfa0ac65",
+    "lk-bfde2f09-b798-408c-8e1f-4b4e77138f17",
+    "lk-c95a2e3b-5182-42d1-84bf-2f7b19d1137a",
+    "lk-cc437424-1686-4550-a92c-70dab1f9bca0",
+    "lk-d275ab7f-7fc0-4b6d-ab3d-c45446458e0f",
+    "lk-d281e3af-6f99-4af4-8cf0-17d31b6ce81f",
+    "lk-f20d15c1-325d-4ce2-960e-08ce52ca636f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8be934ec-c61b-4500-b155-87346c701919",
+      "inputSha256": "ca75567c62ac15d8a8ff09455a98c4eadffe4f05d2a5a89d3263e6badbed952d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "OPEN_ENDED with the note \"No end date in the archived text; later amendments not checked\" does not match the record's own limitation. The archived Act of 22 July 2026 repeals arts. 1649bis to 1649octies of the old Civil Code (art. 45, 7°) from 1 September 2027 (art. 50: first day of the twelfth month after publication, published 23 September 2026). Mechanical retrieval would keep showing the rule as in force after that date. Not blocking: the rule applies today, the limitation states the repeal date, and under art. 49 the old rules keep applying to earlier contracts.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Before 1 September 2027, record repeal KNOWN 2027-09-01 with evidence from art. 45 and art. 50 and the transitional rule of art. 49 (needs the full review under ADR 0058); at least correct the note.",
+          "rootCause": "STALE_VERSION",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a107b53078fd8ccf80a411e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d6972401d357a000004fc3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8d00bb785363e3cfaffbe1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1eba7a8f4c67539d13ecf396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1855ebf89754737472468b26",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Own texts of the Acts of 20 March 2022 and 21 February 2024, including transitional clauses (not archived)"
+      ],
+      "notes": "Read the full archived articles with markers and the Act of 22 July 2026 arts. 14, 15, 45, 49 and 50. Not blind: the limitations of the record itself mention earlier reviews or their findings. No review files were opened.",
+      "attestation": {
+        "propositionSha256": "ca75567c62ac15d8a8ff09455a98c4eadffe4f05d2a5a89d3263e6badbed952d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company sells or guarantees movable consumer goods to a consumer.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-8c925c0e-e6f3-475b-907d-ec08b4335c91",
+      "inputSha256": "fa76b2cc204c0fa0bda437b9b5e899b998372f88b165c07bc3c95b65cdec57ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b12e968de7823b910b833661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e64752d0d4feb172021e1518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a43792f916423326cfcca3d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-660f71dbe15d7ccba0ab2768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e061aaeb0b8b2b35102ca90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd2a642b9440042f2fe8897",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read the decree articles or annexes cited, arts. 59 to 65 (deferred repeals; none touches a quoted claim), and compared the consolidated Codex (updated to 3 June 2026), which shows no later change to the cited articles. Entry into force on 22 December 2025 is set by art. 64 although publication was on 30 December 2025.",
+      "attestation": {
+        "propositionSha256": "fa76b2cc204c0fa0bda437b9b5e899b998372f88b165c07bc3c95b65cdec57ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that demolishes or removes asbestos under the technique or recognition named in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8d0b4bfe-0349-4c8c-82c6-1a527aef95c1",
+      "inputSha256": "1f821e5e724df25b02838d0b1f560137bc5f8f8118d25a30efc7e5ce9f313035",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b12e968de7823b910b833661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e64752d0d4feb172021e1518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a43792f916423326cfcca3d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-660f71dbe15d7ccba0ab2768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e061aaeb0b8b2b35102ca90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd2a642b9440042f2fe8897",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read the decree articles or annexes cited, arts. 59 to 65 (deferred repeals; none touches a quoted claim), and compared the consolidated Codex (updated to 3 June 2026), which shows no later change to the cited articles. Entry into force on 22 December 2025 is set by art. 64 although publication was on 30 December 2025.",
+      "attestation": {
+        "propositionSha256": "1f821e5e724df25b02838d0b1f560137bc5f8f8118d25a30efc7e5ce9f313035",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that demolishes or removes asbestos under the technique or recognition named in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-94216ba2-5791-4da8-b439-1ebd8c451085",
+      "inputSha256": "a98357d30c1b2192ecc1cd74546e232b1a49b2d0a38da1f0fb15a47194a2093e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says \"Art. 65\" for text quoted from an annex to the decree. The date itself is right: the annex is part of the decree, which art. 64 brings into force on 22 December 2025.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the annex instead of Art. 65.",
+          "rootCause": "EXTRACTION",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7369491d43cda0a5e5d451d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-315c51ec6cab8ff62f0daab3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94209ac941dae1ea04ef90b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60b78326c55fad5a9e8590ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f75ff931aeaab6924f4fc05a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4ef46826c240355fcbd52d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b71187adbaffdb127bcf4121",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a86ffb3338bae3610192deaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d8a3673af76c0df7875102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f20c749dfb267c5c3d5b552c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94108d9ec4152bfc462a4d86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-660f71dbe15d7ccba0ab2768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e061aaeb0b8b2b35102ca90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd2a642b9440042f2fe8897",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read the decree articles or annexes cited, arts. 59 to 65 (deferred repeals; none touches a quoted claim), and compared the consolidated Codex (updated to 3 June 2026), which shows no later change to the cited articles. Entry into force on 22 December 2025 is set by art. 64 although publication was on 30 December 2025. Not blind: the limitations of the record itself mention earlier reviews or their findings. No review files were opened.",
+      "attestation": {
+        "propositionSha256": "a98357d30c1b2192ecc1cd74546e232b1a49b2d0a38da1f0fb15a47194a2093e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that demolishes or removes asbestos under the technique or recognition named in the record.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-950fd0bb-72ee-468c-943c-3214c39600db",
+      "inputSha256": "569752a05357f4a8f7f26cb78d1c6df9252a79ce380d7d6f6882871d3db9cf19",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-33102513e834497c5da853e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-683abd9cab03a0ea541a5a83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30a18bec58b47a40a890d495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89563d8f19be1d7b92ccd5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aff95c19ed09ad0594f69772",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b6100b89936ccebd8bdcdec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-660f71dbe15d7ccba0ab2768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e061aaeb0b8b2b35102ca90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd2a642b9440042f2fe8897",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read the decree articles or annexes cited, arts. 59 to 65 (deferred repeals; none touches a quoted claim), and compared the consolidated Codex (updated to 3 June 2026), which shows no later change to the cited articles. Entry into force on 22 December 2025 is set by art. 64 although publication was on 30 December 2025. Not blind: the limitations of the record itself mention earlier reviews or their findings. No review files were opened.",
+      "attestation": {
+        "propositionSha256": "569752a05357f4a8f7f26cb78d1c6df9252a79ce380d7d6f6882871d3db9cf19",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty is on training organisers; a construction company whose workers remove asbestos receives these certificates.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-98ad262f-656d-4eb8-ac3c-51ce98ae8c3e",
+      "inputSha256": "dae3a49a46aea1f726060373837c1b56f4b9beb3ac37752b5fd6e947b24f88a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0dbf22e2fd2d1ced64dc92fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7dd50682a9d0171885dddd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33c13b7483580916f302630d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Own commencement and transitional clauses of the amending acts named in the Justel markers (not archived)"
+      ],
+      "notes": "Read the full archived article, its markers and footnotes and the change list of the archived page; no later change to the cited provision found there. Not blind: the limitations of the record itself mention earlier reviews or their findings. No review files were opened.",
+      "attestation": {
+        "propositionSha256": "dae3a49a46aea1f726060373837c1b56f4b9beb3ac37752b5fd6e947b24f88a9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company as employer under the Accidents at Work Act.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a03b657e-f5d2-48c1-8c1d-d0e2ab2b22cf",
+      "inputSha256": "c60b80814ded4166728b30fb1e6d37f83d3bb48e4be24f17702b5d110f53a98a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c06938d32ff8b3cbfe6790e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f16021452b9061c6423efdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd8a4a0eb6c2ae3d6b1a350",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8eb4932f08e16edabcc571c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce2aa2877a995d2315826527",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b14af07954ba181225daf47c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b12e968de7823b910b833661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e64752d0d4feb172021e1518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a43792f916423326cfcca3d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-660f71dbe15d7ccba0ab2768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e061aaeb0b8b2b35102ca90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd2a642b9440042f2fe8897",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read the decree articles or annexes cited, arts. 59 to 65 (deferred repeals; none touches a quoted claim), and compared the consolidated Codex (updated to 3 June 2026), which shows no later change to the cited articles. Entry into force on 22 December 2025 is set by art. 64 although publication was on 30 December 2025. Not blind: the limitations of the record itself mention earlier reviews or their findings. No review files were opened.",
+      "attestation": {
+        "propositionSha256": "c60b80814ded4166728b30fb1e6d37f83d3bb48e4be24f17702b5d110f53a98a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that demolishes or removes asbestos under the technique or recognition named in the record.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a7fba81f-8741-4c54-a1f7-d5ad0d52d921",
+      "inputSha256": "304138dbb0071c1cf0d0c998e82cee361fc69282e61fcd8e911c5e567e6caded",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8980ce961edfe593de87ba3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e252f4dd4786221fdb675de9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7142d40368205f7964594d2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-252f6a2654b7b6b762bb0ba3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b3cd3df0a6fc1feb985525f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a0a1bad4f2307dbb9de23c1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read the full archived article, its markers and footnotes and the change list of the archived page; no later change to the cited provision found there. Not blind: the limitations of the record itself mention earlier reviews or their findings. No review files were opened.",
+      "attestation": {
+        "propositionSha256": "304138dbb0071c1cf0d0c998e82cee361fc69282e61fcd8e911c5e567e6caded",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General extracontractual liability law, applicable to a Belgian construction company.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b7a7c7b6-7952-4e14-9f33-b0cbcd631d14",
+      "inputSha256": "e2a575d8fbc5600190145d327f89501749e62651da9f9c03373f10ab2f998a1f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8130f520262c9c5c9d25bf14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7b22da85c8c694a815bd608",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8963b9309a9d6d5923eed8f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25cec757ed9375cc157ed7d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c87e294c8664ceff8cd2f5ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3a03a2cce2cae62d70cb4a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Own commencement and transitional clauses of the amending acts named in the Justel markers (not archived)"
+      ],
+      "notes": "Read the full archived article, its markers and footnotes and the change list of the archived page; no later change to the cited provision found there. Not blind: the limitations of the record itself mention earlier reviews or their findings. No review files were opened.",
+      "attestation": {
+        "propositionSha256": "e2a575d8fbc5600190145d327f89501749e62651da9f9c03373f10ab2f998a1f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company as employer under the Accidents at Work Act.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-cce2c42b-3ecf-489a-8e89-2ad42e177d28": "aabe1f4f8389fc47aed3506380988da2576d9d26cc853c811ad1573943172dc2"
+      }
+    },
+    {
+      "propositionId": "lk-b813046a-33e1-4f82-b348-8761a5b84f8d",
+      "inputSha256": "eee69cc6965414ce9c663cae02466fd441b61dccb294753924dfcc3d198cc8f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says \"Art. 65\" for text quoted from an annex to the decree. The date itself is right: the annex is part of the decree, which art. 64 brings into force on 22 December 2025.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the annex instead of Art. 65.",
+          "rootCause": "EXTRACTION",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c06938d32ff8b3cbfe6790e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f16021452b9061c6423efdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd8a4a0eb6c2ae3d6b1a350",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a86ffb3338bae3610192deaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d8a3673af76c0df7875102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f20c749dfb267c5c3d5b552c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-660f71dbe15d7ccba0ab2768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e061aaeb0b8b2b35102ca90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd2a642b9440042f2fe8897",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read the decree articles or annexes cited, arts. 59 to 65 (deferred repeals; none touches a quoted claim), and compared the consolidated Codex (updated to 3 June 2026), which shows no later change to the cited articles. Entry into force on 22 December 2025 is set by art. 64 although publication was on 30 December 2025.",
+      "attestation": {
+        "propositionSha256": "eee69cc6965414ce9c663cae02466fd441b61dccb294753924dfcc3d198cc8f9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that demolishes or removes asbestos under the technique or recognition named in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bdaa703c-0bf9-485f-b36e-9eb1cfa0ac65",
+      "inputSha256": "2680a009142ec7bddbd37ae17394909083fd6740ea8b4647ec84a8305c04b71d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "OPEN_ENDED with the note \"No end date in the archived text; later amendments not checked\" does not match the record's own limitation. The archived Act of 22 July 2026 repeals arts. 1649bis to 1649octies of the old Civil Code (art. 45, 7°) from 1 September 2027 (art. 50: first day of the twelfth month after publication, published 23 September 2026). Mechanical retrieval would keep showing the rule as in force after that date. Not blocking: the rule applies today, the limitation states the repeal date, and under art. 49 the old rules keep applying to earlier contracts.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Before 1 September 2027, record repeal KNOWN 2027-09-01 with evidence from art. 45 and art. 50 and the transitional rule of art. 49 (needs the full review under ADR 0058); at least correct the note.",
+          "rootCause": "STALE_VERSION",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a107b53078fd8ccf80a411e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d6972401d357a000004fc3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8d00bb785363e3cfaffbe1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1eba7a8f4c67539d13ecf396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1855ebf89754737472468b26",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Own texts of the Acts of 20 March 2022 and 21 February 2024, including transitional clauses (not archived)"
+      ],
+      "notes": "Read the full archived articles with markers and the Act of 22 July 2026 arts. 14, 15, 45, 49 and 50. Not blind: the limitations of the record itself mention earlier reviews or their findings. No review files were opened.",
+      "attestation": {
+        "propositionSha256": "2680a009142ec7bddbd37ae17394909083fd6740ea8b4647ec84a8305c04b71d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company sells or guarantees movable consumer goods to a consumer.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-bfde2f09-b798-408c-8e1f-4b4e77138f17",
+      "inputSha256": "6f1fab76e2cd96fa7475ba311a7173d3c6141de5062b5254ff9db1f6046704c9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date is later than necessary. Every quoted part of art. 1649bis and of art. 1649quater § 2, first paragraph carries marker 1 (Act of 20 March 2022, in force 1 June 2022) or older text; marker 2 (Act of 21 February 2024, 1 May 2024) concerns only animals and is not quoted. The note calls 1 May 2024 the start of the quoted wording, which is not right. The rule is not hidden today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "applicationFrom 2022-06-01, citing e7, with a note naming the Act of 20 March 2022.",
+          "evidenceIds": ["e6", "e7"],
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "OPEN_ENDED with the note \"No end date in the archived text; later amendments not checked\" does not match the record's own limitation. The archived Act of 22 July 2026 repeals arts. 1649bis to 1649octies of the old Civil Code (art. 45, 7°) from 1 September 2027 (art. 50: first day of the twelfth month after publication, published 23 September 2026). Mechanical retrieval would keep showing the rule as in force after that date. Not blocking: the rule applies today, the limitation states the repeal date, and under art. 49 the old rules keep applying to earlier contracts.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Before 1 September 2027, record repeal KNOWN 2027-09-01 with evidence from art. 45 and art. 50 and the transitional rule of art. 49 (needs the full review under ADR 0058); at least correct the note.",
+          "rootCause": "STALE_VERSION",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5a1cbd5de4c265b3112fa72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-408a2115709d8832aecb3210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e3c6add11779a780a5daded",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19f3f6fe0c2ccca62234416a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21fd11cd0aef059717939bdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a107b53078fd8ccf80a411e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d6972401d357a000004fc3f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Own texts of the Acts of 20 March 2022 and 21 February 2024, including transitional clauses (not archived)"
+      ],
+      "notes": "Read the full archived articles with markers and the Act of 22 July 2026 arts. 14, 15, 45, 49 and 50. Not blind: the limitations of the record itself mention earlier reviews or their findings. No review files were opened.",
+      "attestation": {
+        "propositionSha256": "6f1fab76e2cd96fa7475ba311a7173d3c6141de5062b5254ff9db1f6046704c9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company sells or guarantees movable consumer goods to a consumer.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-c95a2e3b-5182-42d1-84bf-2f7b19d1137a",
+      "inputSha256": "de6213b921c5f2ebd67975d6c00cc47a6d55d84b55631c6c27dc6f87d88baeec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c06938d32ff8b3cbfe6790e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f16021452b9061c6423efdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd8a4a0eb6c2ae3d6b1a350",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b87e002cae1eb9a70fd6deaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-660f71dbe15d7ccba0ab2768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e061aaeb0b8b2b35102ca90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd2a642b9440042f2fe8897",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read the decree articles or annexes cited, arts. 59 to 65 (deferred repeals; none touches a quoted claim), and compared the consolidated Codex (updated to 3 June 2026), which shows no later change to the cited articles. Entry into force on 22 December 2025 is set by art. 64 although publication was on 30 December 2025.",
+      "attestation": {
+        "propositionSha256": "de6213b921c5f2ebd67975d6c00cc47a6d55d84b55631c6c27dc6f87d88baeec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that demolishes or removes asbestos under the technique or recognition named in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-cc437424-1686-4550-a92c-70dab1f9bca0",
+      "inputSha256": "bee9527650a872f272a48991c58f0e891578cdba84e5321557ede28a656c69eb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says it was not verified whether earlier certificates remain valid. The archived FPS asbestos FAQ (fps-asbestos-faq) answers this: basic training and refreshers given under the previous system remain valid. It is guidance, not law, but it matters for workers trained before 22 December 2025.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the FAQ answer as guidance.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bff5897e507dfd6fa1418f99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4add2a5c85062e2ecb789bd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33102513e834497c5da853e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-683abd9cab03a0ea541a5a83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eb57eb022d1dd81993d1579",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-660f71dbe15d7ccba0ab2768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e061aaeb0b8b2b35102ca90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd2a642b9440042f2fe8897",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read the decree articles or annexes cited, arts. 59 to 65 (deferred repeals; none touches a quoted claim), and compared the consolidated Codex (updated to 3 June 2026), which shows no later change to the cited articles. Entry into force on 22 December 2025 is set by art. 64 although publication was on 30 December 2025. Not blind: the limitations of the record itself mention earlier reviews or their findings. No review files were opened.",
+      "attestation": {
+        "propositionSha256": "bee9527650a872f272a48991c58f0e891578cdba84e5321557ede28a656c69eb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that demolishes or removes asbestos under the technique or recognition named in the record.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d275ab7f-7fc0-4b6d-ab3d-c45446458e0f",
+      "inputSha256": "56a790daf85994c930e724523100e9b35905f0946117b2805c446f6fbacc768f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e0bf6f260a7f18ad7fa226e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a4aa099f1421c59fd6fd07b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f41f5821c2721574073d81c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7374c7f111037c04ec86788",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a951546ba7c47a5e220f9a98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a5742afa6b430aa41ef3eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35d2f33ec5602d6707e47a30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-296fdba47166381747822a1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59ab263d900a790e2990faf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-660f71dbe15d7ccba0ab2768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e061aaeb0b8b2b35102ca90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd2a642b9440042f2fe8897",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read the decree articles or annexes cited, arts. 59 to 65 (deferred repeals; none touches a quoted claim), and compared the consolidated Codex (updated to 3 June 2026), which shows no later change to the cited articles. Entry into force on 22 December 2025 is set by art. 64 although publication was on 30 December 2025. Not blind: the limitations of the record itself mention earlier reviews or their findings. No review files were opened.",
+      "attestation": {
+        "propositionSha256": "56a790daf85994c930e724523100e9b35905f0946117b2805c446f6fbacc768f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that demolishes or removes asbestos under the technique or recognition named in the record.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d281e3af-6f99-4af4-8cf0-17d31b6ce81f",
+      "inputSha256": "582882e192feb952899648d3019a330aa10b685943509cfc05afa4dbfbd7b8cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b87e002cae1eb9a70fd6deaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c06938d32ff8b3cbfe6790e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f16021452b9061c6423efdf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-660f71dbe15d7ccba0ab2768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e061aaeb0b8b2b35102ca90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd2a642b9440042f2fe8897",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read the decree articles or annexes cited, arts. 59 to 65 (deferred repeals; none touches a quoted claim), and compared the consolidated Codex (updated to 3 June 2026), which shows no later change to the cited articles. Entry into force on 22 December 2025 is set by art. 64 although publication was on 30 December 2025.",
+      "attestation": {
+        "propositionSha256": "582882e192feb952899648d3019a330aa10b685943509cfc05afa4dbfbd7b8cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that demolishes or removes asbestos under the technique or recognition named in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f20d15c1-325d-4ce2-960e-08ce52ca636f",
+      "inputSha256": "fcf8c6a2eee9172d7b3acd4af79210eb555e80414e1668b58d608d17c0692913",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1cc5e41917dfb4da8ba2740f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f94fe6b290f994a59390da77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ac752381d367e4d1758e586",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Own text of the Act of 3 May 1993 (not archived)"],
+      "notes": "Read the full archived article, its markers and footnotes and the change list of the archived page; no later change to the cited provision found there. Not blind: the limitations of the record itself mention earlier reviews or their findings. No review files were opened.",
+      "attestation": {
+        "propositionSha256": "fcf8c6a2eee9172d7b3acd4af79210eb555e80414e1668b58d608d17c0692913",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a contractor or promoter that concludes contracts covered by art. 1 of the Breyne Act.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.5,
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "accidents-at-work-act-1971",
+      "sourceSha256": "1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd"
+    },
+    {
+      "sourceId": "asbestos-codex-amendment-royal-decree-2025-12-19",
+      "sourceSha256": "16469ed4c72dbd3d99f6ce59b566ecd591094608830937a43bcf49bb072c30d2"
+    },
+    {
+      "sourceId": "breyne-act-1971",
+      "sourceSha256": "c0272ae829b56724d0b0863b4f86bb2d5435698a8798906707bf101db07142c9"
+    },
+    {
+      "sourceId": "civil-code-1804-contracts-part",
+      "sourceSha256": "010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d"
+    },
+    {
+      "sourceId": "civil-code-book-6-extracontractual-liability-2024",
+      "sourceSha256": "39d1cce04e23481bb3ed1f5b094ef4c343ff2cb0c2112d98dac2169b27318bde"
+    },
+    {
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66"
+    },
+    {
+      "sourceId": "fps-asbestos-faq",
+      "sourceSha256": "439b0f271d82f8cfbf90a7a1cb3b693a667ce6367f1ce83e6c71c2ed3e7cb498"
+    },
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+  ]
+}

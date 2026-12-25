@@ -1,0 +1,1050 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ee7be821437d073bc049cd5a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "4a1764bd580912320fbda93404c8085bac642dc1",
+  "startedAt": "2026-12-23T19:56:27Z",
+  "completedAt": "2026-12-23T20:04:22Z",
+  "assigned": [
+    "lk-064e85d9-1e8f-4f10-92e0-b65a966fd9c4",
+    "lk-06c887cf-b9c5-42a8-a577-8b3863a75cff",
+    "lk-0a39ecb5-862e-4489-92b6-a4fa49e8fcfb",
+    "lk-4b4f4ae7-fdbe-4741-ae57-50ec43ae4344",
+    "lk-4c823001-9cb7-413a-903b-32e3bfbb98e5",
+    "lk-4fb45f9d-1fb6-4fa5-9d13-2cf5b3751ea6",
+    "lk-5379f79a-2bd4-41c3-974c-2ca275a7f689",
+    "lk-57e864a3-be7a-4044-aa87-54c59134ef8f",
+    "lk-afb89ab8-5f1e-4819-9d77-1290569ac0ca",
+    "lk-c3686199-2942-4885-bbcb-7d051ae292b5",
+    "lk-c4a94960-1176-44ee-8fc1-00c074c3418c",
+    "lk-e8b5c100-683b-446a-96e5-0cafce1af367"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-064e85d9-1e8f-4f10-92e0-b65a966fd9c4",
+      "inputSha256": "bc2aec4cc328cf266db7a91ec2c9e5090c38c26341a818e0536c0adb13aba70e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2725fe15e6d8116eaf96dcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c038979db98f02370a19dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf6830a23512227aff866b4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending VLAREM II (versions from 1 January 2025): not archived; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13), which shows no end date for the articles."
+      ],
+      "attestation": {
+        "propositionSha256": "bc2aec4cc328cf266db7a91ec2c9e5090c38c26341a818e0536c0adb13aba70e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Chapter 6.5 applies to private heating-oil tanks under 5,000 kg heating a building used mainly as a dwelling (art. 6.5.1.1); a construction or heating contractor is concerned only indirectly, when it fills, installs or works on such a tank for a client."
+      },
+      "notes": "Verified art. 6.5.1.5 first paragraph word for word against flemish-vlarem-ii-1995 (version from 1 January 2025) and the 13 December 2026 Codex consolidation (6.5.1.5, 6.5.1.1 and 6.5.7.1 listed 01/01/2025 - ...). Scope condition (art. 6.5.1.1) and the art. 6.5.7.1 existing-tank rule are stated, the latter correctly left unresolved. The three sentences form one filling-operation rule set of one paragraph; split not required. Duplicates searched on current main: none (siblings lk-0a39ecb5, lk-7dd6d544 state the second paragraph)."
+    },
+    {
+      "propositionId": "lk-06c887cf-b9c5-42a8-a577-8b3863a75cff",
+      "inputSha256": "81696fe54274b38ef99df525b7e1ae380f78e831067d5128e4465db08edf437d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.6.1.1.1 § 2 (short-term storage linked to transport, including loading and unloading, is not subject to the decree, while port, quay and rail-yard stores for regular short-term storage are) is part of the section scope article that the record cites as e3, but it is not stated; the sibling lk-c3686199 states it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the art. 5.6.1.1.1 § 2 exclusion (passage p-deeabd71f8da32adc8be24fc) as an exception, as in lk-c3686199.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2300d3a73ff4ef366d18961",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f55eb337eb0996be2c044a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58194de3c671807a6bd4c83c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending VLAREM II (versions from 1 January 2025): not archived; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13), which shows no end date for the articles."
+      ],
+      "attestation": {
+        "propositionSha256": "81696fe54274b38ef99df525b7e1ae380f78e831067d5128e4465db08edf437d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company operating a classified store of rubric 6.4 flammable liquids (for example a non-GHS02 diesel or fuel-oil tank at its depot) fills fixed tanks or tank vehicles there; whether a given tank is classified depends on its label and capacity, which the record leaves open."
+      },
+      "notes": "Verified art. 5.6.1.1.10, first subparagraph 1° to 3° word for word against flemish-vlarem-ii-1995 and the Codex of 13 December 2026 (01/01/2025 - ...). Section scope (art. 5.6.1.1.1 § 1) and the rubric 17 GHS02 note are correct. Art. 3.2.3.3 (existing stores to meet 5.6.1.1.10 from 1 June 2018 where running conditions were less strict) is spent history. Existing above-ground tanks must meet the chapter from 2001 except construction and placement (art. 5.6.1.3.17 § 4), so no live existing-tank exception to these operating rules. 1° to 3° are kept together as one filling-operation rule set, acceptable. No duplicate ACTIVE record (rubric 17 counterpart lk-6770bd2c is a different section)."
+    },
+    {
+      "propositionId": "lk-0a39ecb5-862e-4489-92b6-a4fa49e8fcfb",
+      "inputSha256": "3fb32077c198c837e6043648cd47a5506770075c4088e49f81bb1e0abca8d462",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2725fe15e6d8116eaf96dcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c038979db98f02370a19dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48ead7d927e1c88ddc1ddafc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a783767d004529cb8cfae335",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f774c254dc9bd083620d9643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f37022dfce21877f1d50eaf6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd4ee306f6371a70a33b263d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16b379fdfbeda21d91791e40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1b8263da9b39dd08ffdd0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf6830a23512227aff866b4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending VLAREM II (versions from 1 January 2025): not archived; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13), which shows no end date for the articles."
+      ],
+      "attestation": {
+        "propositionSha256": "3fb32077c198c837e6043648cd47a5506770075c4088e49f81bb1e0abca8d462",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Chapter 6.5 applies to private heating-oil tanks under 5,000 kg heating a building used mainly as a dwelling (art. 6.5.1.1); a contractor or fuel supplier is concerned only when it fills or has such a tank filled."
+      },
+      "notes": "Verified art. 6.5.1.5 second paragraph first sentence and art. 6.5.5.2 §§ 1, 4 and 5 against the archived text (versions from 1 January 2025; Codex 13 December 2026 shows no end date). The two provisions state the same filling ban; joining them is not compound. The orange-plate transition (§ 3, lk-cba02c0f) and green plate (art. 6.5.4.3, lk-a4721de7) are separate records and correctly referenced. Art. 6.5.7.1 existing-tank question correctly left open. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-4b4f4ae7-fdbe-4741-ae57-50ec43ae4344",
+      "inputSha256": "24d4584ac003c1ce1c0da04115b4a821740ea93b983808c5f143678e797eab93",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/lifecycle",
+          "explanation": "Compound historical record retained as SPLIT with successorIds; the successors carry the atomic rules. No further action on this record.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Resolved by the recorded split; successors exist on current main.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2725fe15e6d8116eaf96dcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c038979db98f02370a19dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending VLAREM II (versions from 1 January 2025): not archived; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13), which shows no end date for the articles."
+      ],
+      "attestation": {
+        "propositionSha256": "24d4584ac003c1ce1c0da04115b4a821740ea93b983808c5f143678e797eab93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Historical SPLIT record (lifecycle.state SPLIT with successorIds). The successors named in lifecycle.successorIds exist as ACTIVE records on current main; the original is retained unchanged as history as the protocol's ATOMICITY probe requires. This PASS confirms the split is recorded with successor edges and that the quotations match the archived text; it does not review or approve the successors' content, and the record must not be used as an active rule."
+    },
+    {
+      "propositionId": "lk-4c823001-9cb7-413a-903b-32e3bfbb98e5",
+      "inputSha256": "5f2657b01829277b93b78add50279a8f2c1ef1c590761af9d9b3eb37f4d4213d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/lifecycle",
+          "explanation": "Compound historical record retained as SPLIT with successorIds; the successors carry the atomic rules. No further action on this record.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Resolved by the recorded split; successors exist on current main.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-febb129f11bede889110a7f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5c6d60db8ebe82314cea22c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3907a264618b643191ed40f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66cdd80be9a58f8f4dc226cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1a937e271eb4082f070f297",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afccabccf53dbfaff318e710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9be80d4a82f87227ffcdeb9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending VLAREM II (versions from 1 January 2025): not archived; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13), which shows no end date for the articles."
+      ],
+      "attestation": {
+        "propositionSha256": "5f2657b01829277b93b78add50279a8f2c1ef1c590761af9d9b3eb37f4d4213d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Historical SPLIT record (lifecycle.state SPLIT with successorIds). The successors named in lifecycle.successorIds exist as ACTIVE records on current main; the original is retained unchanged as history as the protocol's ATOMICITY probe requires. This PASS confirms the split is recorded with successor edges and that the quotations match the archived text; it does not review or approve the successors' content, and the record must not be used as an active rule."
+    },
+    {
+      "propositionId": "lk-4fb45f9d-1fb6-4fa5-9d13-2cf5b3751ea6",
+      "inputSha256": "471f8a2dc1a284fa613ac2432c1f03161ab8d96879caab039aa44fe54ab9024d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/lifecycle",
+          "explanation": "Compound historical record retained as SPLIT with successorIds; the successors carry the atomic rules. No further action on this record.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Resolved by the recorded split; successors exist on current main.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2300d3a73ff4ef366d18961",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f55eb337eb0996be2c044a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58194de3c671807a6bd4c83c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c9bd04ff698539b79e9b087",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6a3338c6e1a5a4193a5d705",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending VLAREM II (versions from 1 January 2025): not archived; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13), which shows no end date for the articles."
+      ],
+      "attestation": {
+        "propositionSha256": "471f8a2dc1a284fa613ac2432c1f03161ab8d96879caab039aa44fe54ab9024d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Historical SPLIT record (lifecycle.state SPLIT with successorIds). The successors named in lifecycle.successorIds exist as ACTIVE records on current main; the original is retained unchanged as history as the protocol's ATOMICITY probe requires. This PASS confirms the split is recorded with successor edges and that the quotations match the archived text; it does not review or approve the successors' content, and the record must not be used as an active rule. Attested non-blind: the Factory lists this record in knownReviewExposure; the law was verified independently."
+    },
+    {
+      "propositionId": "lk-5379f79a-2bd4-41c3-974c-2ca275a7f689",
+      "inputSha256": "ccc560e12d94a1d5d08d0b9beea61f23ad244d94ffd4b8449f1429dc05fa77de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/lifecycle",
+          "explanation": "Compound historical record retained as SPLIT with successorIds; the successors carry the atomic rules. No further action on this record.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Resolved by the recorded split; successors exist on current main.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d825012be23839c412b939f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8790b82c208fcbcf94ab877b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79f175108f9c193f6e2fa49d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da569a922f88b1773fe8e3f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5aa6d5319b61d86b85815926",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4aeaca627ce4744b4b4277bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-432deb3289d9f7977a22b3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fa0e166a226a0e54c523dab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending VLAREM II (versions from 1 January 2025): not archived; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13), which shows no end date for the articles."
+      ],
+      "attestation": {
+        "propositionSha256": "ccc560e12d94a1d5d08d0b9beea61f23ad244d94ffd4b8449f1429dc05fa77de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Historical SPLIT record (lifecycle.state SPLIT with successorIds). The successors named in lifecycle.successorIds exist as ACTIVE records on current main; the original is retained unchanged as history as the protocol's ATOMICITY probe requires. This PASS confirms the split is recorded with successor edges and that the quotations match the archived text; it does not review or approve the successors' content, and the record must not be used as an active rule. Attested non-blind: the Factory lists this record in knownReviewExposure; the law was verified independently."
+    },
+    {
+      "propositionId": "lk-57e864a3-be7a-4044-aa87-54c59134ef8f",
+      "inputSha256": "25d62e349e8ff335eb5f3d43b8d7b668f54e3aacdf73a3f07dc018011cd1f2b3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Annex 5.17.7, point 2.6 (version from 1 January 2025) applies the annex only to overfill systems built from 1 January 2025; systems built before then meet annex 5.17.7 as it applied before 1 January 2025, and its alarm-whistle transition is worded for tanks built (gebouwd) before 2025 while art. 5.6.1.1.10, 4°, a) says placed (geplaatst). The record says the annexes were not read and does not link the existing annex record lk-78fc8a2f, which covers point 2.6.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the annex 5.17.7 point 2.6 transition (pre-2025 systems follow the earlier annex) with a reference to lk-78fc8a2f-1e75-4a4d-801e-4c57e563e830, and note the built/placed wording difference without resolving it.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The art. 5.6.1.1.1 § 2 short-term transport-storage exclusion of the section scope article is not stated (see lk-c3686199).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the art. 5.6.1.1.1 § 2 exclusion (p-deeabd71f8da32adc8be24fc).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2300d3a73ff4ef366d18961",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f55eb337eb0996be2c044a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58194de3c671807a6bd4c83c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f032c885f5f4c0eaf3a4c3f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex 5.17.7 point 2.6 transitional provisions (text range labelled Art. 6.5.7.2 by the extractor)"
+        },
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex 5.17.7 point 2.6 transitional provisions (text range labelled Art. 6.5.7.2 by the extractor)"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending VLAREM II (versions from 1 January 2025): not archived; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13), which shows no end date for the articles.",
+        "VLAREM II annex 5.17.7 as it applied before 1 January 2025 (governs overfill systems built before that date under point 2.6): the earlier version was not compared."
+      ],
+      "attestation": {
+        "propositionSha256": "25d62e349e8ff335eb5f3d43b8d7b668f54e3aacdf73a3f07dc018011cd1f2b3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company with a classified rubric 6.4 store (for example a depot fuel tank without GHS02) must have the overfill system and level gauge on its fixed tanks; classification of a given tank is left open."
+      },
+      "notes": "Verified 4° (a, b, the alarm-whistle transition to 31 December 2027) and 5° word for word against the archived text and the Codex of 13 December 2026. 95% and 98% and the 2027 date are correct (chapter 6.5 has 2035 instead; not confused here). Existing above-ground tanks had to meet the chapter by 2001 except construction and placement (art. 5.6.1.3.17 § 4); existing underground tanks by 2001 under art. 5.6.1.2.11 § 4 1°; no live gap. 4° and 5° are two short equipment duties of one list; split not required. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-afb89ab8-5f1e-4819-9d77-1290569ac0ca",
+      "inputSha256": "b3d5904ce1fb7138f82766d15dcf1ab2ef45ada81eb54ccf64cbcfe57d509ada",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record states one exemption and its title says every tank has a permanent leak-detection system, but the same subsection sets separate regimes: existing tanks (art. 5.17.4.2.11 §§ 1-2, including gas-oil or fuel-oil tanks of rubric 17.3.2.1.1, 1°, a) first filled before 1 August 1995) are outside the construction and installation provisions (§ 3), had to be fitted with leak detection by the § 5 dates, and are exempt under § 6; tanks first classified in rubrics 17.2 or 17.3 on 1 June 2015 follow art. 5.17.4.2.12 §§ 1 to 3 with the same kind of exemptions. These are mentioned only in a limitation pointing to an unnamed proposition, so the title overstates the duty for existing and 2015-classified tanks.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Add exceptions for art. 5.17.4.2.11 §§ 3, 5 and 6 and art. 5.17.4.2.12 §§ 1 to 3 with evidence from p-477abe92d5c5e8c01d510586, p-f49ea190a66ab053235f03ab, p-435c3cb5be66d57deba089f5, p-80a4ef91bec1c10aedb66767, p-6c1a2b01b90144ea99275acf and p-58f77494570b7ecff5f758a6, link lk-da869569-47a9-4349-a4ba-d0e85838fd20 and lk-a0b92e34-14c3-43c0-88fd-fa0a19eb2f7a by ID, and bound the title to tanks that are neither existing nor first classified on 1 June 2015.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ec21e11a4ba8fa5d05b60e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-725efafd3b85f63f3e659451",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-734d9dc076b33c99e85c211a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3757e6f797170f40884a2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-423e269bbe29bc276653c710",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fd880d4397da222221ded9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a636efc2cbda2bce2197cbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce30c8210fef96fa74e0b67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f8fa1db5cb2a9814d9ebf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd7dc2ffd53049c7630b34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-223087ae37642202a3e71fc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88e819f3bbeb143290e03574",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b30bef1f81f2714c4bf3fd8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "existing-tank and 2015-classification regimes of the same subsection (arts. 5.17.4.2.11, 5.17.4.2.12)"
+        },
+        {
+          "passageId": "p-1c168efe819523938ba2b3a0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "existing-tank and 2015-classification regimes of the same subsection (arts. 5.17.4.2.11, 5.17.4.2.12)"
+        },
+        {
+          "passageId": "p-8de4c898266316b00a8a4a4b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "existing-tank and 2015-classification regimes of the same subsection (arts. 5.17.4.2.11, 5.17.4.2.12)"
+        },
+        {
+          "passageId": "p-477abe92d5c5e8c01d510586",
+          "outcome": "CONTEXT_ONLY",
+          "note": "existing-tank and 2015-classification regimes of the same subsection (arts. 5.17.4.2.11, 5.17.4.2.12)"
+        },
+        {
+          "passageId": "p-f49ea190a66ab053235f03ab",
+          "outcome": "CONTEXT_ONLY",
+          "note": "existing-tank and 2015-classification regimes of the same subsection (arts. 5.17.4.2.11, 5.17.4.2.12)"
+        },
+        {
+          "passageId": "p-435c3cb5be66d57deba089f5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "existing-tank and 2015-classification regimes of the same subsection (arts. 5.17.4.2.11, 5.17.4.2.12)"
+        },
+        {
+          "passageId": "p-d6672cf9ac46a2a5c0f41392",
+          "outcome": "CONTEXT_ONLY",
+          "note": "existing-tank and 2015-classification regimes of the same subsection (arts. 5.17.4.2.11, 5.17.4.2.12)"
+        },
+        {
+          "passageId": "p-80a4ef91bec1c10aedb66767",
+          "outcome": "CONTEXT_ONLY",
+          "note": "existing-tank and 2015-classification regimes of the same subsection (arts. 5.17.4.2.11, 5.17.4.2.12)"
+        },
+        {
+          "passageId": "p-6c1a2b01b90144ea99275acf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "existing-tank and 2015-classification regimes of the same subsection (arts. 5.17.4.2.11, 5.17.4.2.12)"
+        },
+        {
+          "passageId": "p-58f77494570b7ecff5f758a6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "existing-tank and 2015-classification regimes of the same subsection (arts. 5.17.4.2.11, 5.17.4.2.12)"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending VLAREM II (versions from 1 January 2025): not archived; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13), which shows no end date for the articles.",
+        "Delimitation of water-catchment areas and protection zones under the decree of 27 March 1985: not consulted (fact-dependent)."
+      ],
+      "attestation": {
+        "propositionSha256": "b3d5904ce1fb7138f82766d15dcf1ab2ef45ada81eb54ccf64cbcfe57d509ada",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company with a classified underground rubric 17 tank (for example a GHS02 fuel tank) at its depot is concerned; existing status, group and protection-zone location are left open."
+      },
+      "notes": "Quotations of arts. 5.17.4.2.4 § 2 (both subparagraphs) and 5.17.4.2.5 § 2 verified word for word (Codex 13 December 2026: 01/01/2025 - ...); the 5,000 l and group 2 10,000 l thresholds and the cumulative conditions are correct. Blocking point: the existing-tank and 2015-classification regimes of arts. 5.17.4.2.11 and 5.17.4.2.12."
+    },
+    {
+      "propositionId": "lk-c3686199-2942-4885-bbcb-7d051ae292b5",
+      "inputSha256": "c41d0e6dac3ed2661b2114c428abef44dfbd76e96683d3b62676fcca6dc973b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c80de41d10af3293dd2dcbae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4aeaca627ce4744b4b4277bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da569a922f88b1773fe8e3f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-432deb3289d9f7977a22b3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The applicable Belgian or European standards referred to by art. 5.6.1.1.13: not named in the text and not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "c41d0e6dac3ed2661b2114c428abef44dfbd76e96683d3b62676fcca6dc973b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company that transports, places or connects tanks of a classified rubric 6.4 store (its own depot tank or a client's) is concerned; the standards themselves are not identified."
+      },
+      "notes": "Verified art. 5.6.1.1.13 (version from 1 June 2015, Codex 13 December 2026 no end date), art. 5.6.1.1.1 §§ 1-2 and the art. 1.1.2 definition (heading indeed names chapters 4.1, 5.17, 6.5 and sections 5.6.2, 5.6.3, not 5.6.1; the record flags this). Passive wording and unnamed standards correctly stated as limits. Not a duplicate of lk-dd4b3da4 (rubric 17 counterpart, art. 5.17.4.1.20)."
+    },
+    {
+      "propositionId": "lk-c4a94960-1176-44ee-8fc1-00c074c3418c",
+      "inputSha256": "52a67e5ba3edfce3c9134b11ea4dd91f2c22b795697b6c1f6480a3198a13bfe7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-77878aa4724510438b539c7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ef71edd6efdaf71a703d209",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff500f71fd29374388142db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f032c885f5f4c0eaf3a4c3f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex 5.17.7 point 2.6, confirms the transition stated in the limitations"
+        },
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex 5.17.7 point 2.6, confirms the transition stated in the limitations"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending VLAREM II (versions from 1 January 2025): not archived; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13), which shows no end date for the articles."
+      ],
+      "attestation": {
+        "propositionSha256": "52a67e5ba3edfce3c9134b11ea4dd91f2c22b795697b6c1f6480a3198a13bfe7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company operating a classified rubric 17 store of dangerous liquids (for example a GHS02-labelled fuel tank at its depot) with an overfill system must hold the construction-control report or declaration of conformity and have the identification plate fitted."
+      },
+      "notes": "Verified art. 5.17.4.1.17 all four paragraphs word for word against flemish-vlarem-ii-1995 and the Codex of 13 December 2026 (01/01/2025 - ...); scope arts. 5.17.4.1.1 and 5.17.4.1.2 § 2 correct. The limitation on annex 5.17.7 applying to systems built from 1 January 2025 is confirmed by annex point 2.6 (p-9f032c885f5f4c0eaf3a4c3f). One coherent rule on overfill-system construction conformity, parallel to lk-e460f98a (art. 5.6.1.1.11, section 5.6.1), which is not a duplicate."
+    },
+    {
+      "propositionId": "lk-e8b5c100-683b-446a-96e5-0cafce1af367",
+      "inputSha256": "b932988b3b2e9eabdaed3bf77395338bce6c9a6492f7a0626ff6054a0e3c2184",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record states one exemption and its title says every tank has a permanent leak-detection system, but the same subsection sets separate regimes: existing tanks (art. 5.6.1.2.11 § 1) are outside the construction and installation provisions of the section (§ 2), had to be fitted with leak detection under annex 5.17.3 by the § 4 dates, and need none inside a water-catchment area or protection zone below 5,000 l or outside below 10,000 l whatever the material (§ 5); tanks first classified in rubric 6.4 on 1 June 2015 are likewise outside the construction rules (art. 5.6.1.2.12 § 1) with the dates and the same exemptions of §§ 2-3. These are mentioned only in a limitation pointing to an unnamed proposition, so a steel tank under 10,000 l outside a protection zone that is an existing tank would wrongly read as needing a permanent system.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add exceptions for art. 5.6.1.2.11 §§ 2, 4 and 5 and art. 5.6.1.2.12 §§ 1 to 3 with evidence from p-27cbe38b26c94a6b48b436d4, p-38d0ed5c817b306df9cbf997, p-21b3ce47e643b0f82c0add35, p-f246dbecdaaa85efcb04bbb9, p-f9634dd5049db60a734833dd and p-2cf67269a1f3f87ae385c2d6, link lk-da869569-47a9-4349-a4ba-d0e85838fd20 and lk-a0b92e34-14c3-43c0-88fd-fa0a19eb2f7a by ID (for example as EXCEPTION relationships), and bound the title to tanks that are neither existing tanks nor tanks first classified on 1 June 2015.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-201430e6108c892b7088d560",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6eb4f121fc17f4de327100e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49485fc9ef475d381f7fc595",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71137739682a5404e5cde1e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8eb7cb63a5b359c049016fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f8e12cc0872ee0ce846c621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db3c3675f6f960b55a3167a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11da2751c659d1575dd4e89d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8687630e38d85738c443e568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4875976d2ba53a0357235c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b93a1b4e6a5e09a58472443",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3fd8573a377fb5130632281",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a95d3cce81cec2c4b4dc4a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76b9ca247a2b39a0f7d2e1a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "existing-tank and 2015-classification regimes of the same subsection (arts. 5.6.1.2.11, 5.6.1.2.12)"
+        },
+        {
+          "passageId": "p-2caa81e28b60f75ad2e528ad",
+          "outcome": "CONTEXT_ONLY",
+          "note": "existing-tank and 2015-classification regimes of the same subsection (arts. 5.6.1.2.11, 5.6.1.2.12)"
+        },
+        {
+          "passageId": "p-27cbe38b26c94a6b48b436d4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "existing-tank and 2015-classification regimes of the same subsection (arts. 5.6.1.2.11, 5.6.1.2.12)"
+        },
+        {
+          "passageId": "p-38d0ed5c817b306df9cbf997",
+          "outcome": "CONTEXT_ONLY",
+          "note": "existing-tank and 2015-classification regimes of the same subsection (arts. 5.6.1.2.11, 5.6.1.2.12)"
+        },
+        {
+          "passageId": "p-21b3ce47e643b0f82c0add35",
+          "outcome": "CONTEXT_ONLY",
+          "note": "existing-tank and 2015-classification regimes of the same subsection (arts. 5.6.1.2.11, 5.6.1.2.12)"
+        },
+        {
+          "passageId": "p-f8b411ef5992fafcf2d2afc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "existing-tank and 2015-classification regimes of the same subsection (arts. 5.6.1.2.11, 5.6.1.2.12)"
+        },
+        {
+          "passageId": "p-f246dbecdaaa85efcb04bbb9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "existing-tank and 2015-classification regimes of the same subsection (arts. 5.6.1.2.11, 5.6.1.2.12)"
+        },
+        {
+          "passageId": "p-f9634dd5049db60a734833dd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "existing-tank and 2015-classification regimes of the same subsection (arts. 5.6.1.2.11, 5.6.1.2.12)"
+        },
+        {
+          "passageId": "p-2cf67269a1f3f87ae385c2d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "existing-tank and 2015-classification regimes of the same subsection (arts. 5.6.1.2.11, 5.6.1.2.12)"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending VLAREM II (versions from 1 January 2025): not archived; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13), which shows no end date for the articles.",
+        "Delimitation of water-catchment areas and protection zones under the decree of 27 March 1985: not consulted (fact-dependent)."
+      ],
+      "attestation": {
+        "propositionSha256": "b932988b3b2e9eabdaed3bf77395338bce6c9a6492f7a0626ff6054a0e3c2184",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company with a classified underground rubric 6.4 tank at its depot is concerned; whether a tank is existing, classified from 2015 or in a protection zone is left open."
+      },
+      "notes": "Quotations of arts. 5.6.1.2.4 § 2 and 5.6.1.2.5 § 2 verified word for word (Codex 13 December 2026: 01/01/2025 - ...); the stated new-tank exemption is correct and cumulative. Blocking point: the existing-tank and 2015-classification regimes of arts. 5.6.1.2.11 and 5.6.1.2.12 in the same subsection."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.0
+    }
+  ],
+  "notes": "Blind LR5 initial review from the prepared bundle fr-0fb2ffba-eb9f-48ae-ab61-b5651d315b86; legal text read in legal-sources/flemish-vlarem-ii-1995.txt and the Codex consolidation of 13 December 2026 for currency; duplicate search over ACTIVE records on current main. No other review results, second opinions or run logs were opened."
+}

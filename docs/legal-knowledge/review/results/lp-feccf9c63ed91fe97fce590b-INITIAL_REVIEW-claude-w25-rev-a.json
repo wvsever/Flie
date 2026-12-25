@@ -1,0 +1,550 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-feccf9c63ed91fe97fce590b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+  "startedAt": "2026-12-24T20:19:12Z",
+  "completedAt": "2026-12-24T20:24:33Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  ],
+  "assigned": [
+    "lk-b2a74146-17c5-4711-908f-3c782f02af8d",
+    "lk-b3229538-bdce-4902-8d81-5beb942f6eac",
+    "lk-b339729e-9222-453d-846b-f45a1b137bf7",
+    "lk-b4597a03-85f4-4a1f-99e5-d48725186264",
+    "lk-b4a25a39-f4ac-4f36-b245-73a03ecce3e1",
+    "lk-b87969ce-4bfc-4ed1-8c1f-5813354d49b1",
+    "lk-b9ab44fa-4a51-4b0d-9790-adfd8ae4279a",
+    "lk-bef28461-6110-44bb-8e48-ac38a28beea2",
+    "lk-bf47cf8c-d3d9-4bab-9b25-89d17fc1c729",
+    "lk-c2aa8b65-c10e-4897-920d-812c06035795"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b2a74146-17c5-4711-908f-3c782f02af8d",
+      "inputSha256": "8341c00c51f86ffff03dcc0aeeb32f967870344764e7b553e018b73d930101b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0dd8b0c7c5e81b22011767ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab220046569b68baec21c40",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§1 scope: works subject to EPB requirements under art. 11.1.1 §1; reporter appointed before works"
+        },
+        {
+          "passageId": "p-fe25fae5f847acfd06b32048",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8341c00c51f86ffff03dcc0aeeb32f967870344764e7b553e018b73d930101b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arises on Flemish building works subject to EPB requirements in which construction companies take part; the duty rests on the EPB reporter.",
+        "blind": true
+      },
+      "notes": "Art. 11.1.6/1 §2 second paragraph (version 1312298, current, no future version archived) read in full; quote, actor, trigger and single nonbinding written advice match. No duplicate found (lk-c8d94c80 covers the calculation duty, lk-b87969ce the data duty)."
+    },
+    {
+      "propositionId": "lk-b3229538-bdce-4902-8d81-5beb942f6eac",
+      "inputSha256": "36b95f39c6301121abc4fd0ff96d9a3fcb6d6bbd379dd96c2c1836e42e7e3111",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 13.1.6 first and second paragraphs state two parallel duties (give information on simple request; present books, documents or registers on any request) plus a staff power to inspect or remove records; same actor and trigger, so acceptable together, but the staff power is not an obligation of the actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Optionally move the on-site inspection/removal power to limitations or keep it as context; keep the two duties of the levy payer or third party as the action."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f760941ee08764781a375518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c89832f7c509987c68c51daa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6744c877c597dc6bc96f64bd",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "36b95f39c6301121abc4fd0ff96d9a3fcb6d6bbd379dd96c2c1836e42e7e3111",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company holding electricity offtake points can be a title XIV levy payer or a third party holding requested records.",
+        "blind": true
+      },
+      "notes": "Art. 13.1.6 (version 1311454, current) read in full; title XIV (arts 14.x) is in force in the archived JSON. Premises access (third paragraph) is a separate record lk-308884b2; no duplicate.",
+      "unreadSources": [
+        "Flemish implementing decrees (Energiebesluit) for the provisions concerned: not checked in this review (Government designation of levy-control staff, decree of 3 July 2015 as amended)."
+      ]
+    },
+    {
+      "propositionId": "lk-b339729e-9222-453d-846b-f45a1b137bf7",
+      "inputSha256": "953a062b7c019b0af84c5b6e9f0180dc28271d6a200ec696553f3d29fc468cf7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Actor is given as a list of three roles; under art. 5.1.2 third and fourth paragraphs the costs are borne by the network user, recovered by the network operator (or its mandatee), and in the early-notification case the supplier recovers the unlawful advantage from the network user.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State the network user as the burdened party and name who recovers in each case."
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/2",
+          "explanation": "e3 (Government may issue guidelines on calculating the unlawful advantage) supports no element of the rule but is cited for actor, action, conditions, exception, timing and quantity.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Drop e3 from the element bindings or move it to a limitation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d26dc74c191f2035015c0878",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd185837030704499e34e8b1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2a310ef4147487245e428703",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "953a062b7c019b0af84c5b6e9f0180dc28271d6a200ec696553f3d29fc468cf7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be the network user of a site or building with a decentralised production installation of at most 10 kVA.",
+        "blind": true
+      },
+      "notes": "Art. 5.1.2 (version 1507387, current) and the energy-fraud definition in art. 1.1.3, 40°/1 c) (failure to perform notification obligations) read; the supplier rule is an express derogation from the third paragraph and is acceptable in the same record. No duplicate.",
+      "unreadSources": [
+        "Connection regulations (aansluitingsreglement) of the distribution network operators: not archived; the underlying notification duty itself is not verified."
+      ]
+    },
+    {
+      "propositionId": "lk-b4597a03-85f4-4a1f-99e5-d48725186264",
+      "inputSha256": "fc892abd03c88258952f908b56277f85a24ecfbe165ba765b78751a6999021b3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "VEKA as controller is stated in art. 12.5.1 §2 last paragraph and §1 first sentence, which are not quoted; e1 (§4) does not name VEKA.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a quote from art. 12.5.1 §2 (VEKA is the controller) or §1 (VEKA keeps the database) for the actor."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation refers to 1 September 2026 commencement of article 11.2/2.1, which has nothing to do with art. 12.5.1; it reads as a copied note.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Remove the unrelated article 11.2/2.1 reference.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7aa588bc5ffbf8b49bffbcea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb020533096177daaadc3140",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35aa759fca39a15e48f17e38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cf65eddd6ef23384d538859",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§1 database content, identifiers and purposes"
+        },
+        {
+          "passageId": "p-915fff20ce85f1ea509c6954",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§2 access; VEKA controller"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "fc892abd03c88258952f908b56277f85a24ecfbe165ba765b78751a6999021b3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The retention duty rests on VEKA for its own database; a construction company is at most a data subject or data source, and the record says it is no general retention rule for firms.",
+        "blind": true
+      },
+      "notes": "Art. 12.5.1 (version 1540864, current) read in full; the identifier derogation is in the same paragraph. lk-07a7556d (ten-year retention under art. 7.7.3) is a different rule, not a duplicate."
+    },
+    {
+      "propositionId": "lk-b4a25a39-f4ac-4f36-b245-73a03ecce3e1",
+      "inputSha256": "fd41b6cdf55b06a59fbf58541a046ebc572f14b70c6f6e384f9655003c9481c9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 4.1.11/5 §3 contains two separate rules with different actors and consequences: the network user must file the claim with the distribution network operator within 30 days after the prolonged interruption on pain of inadmissibility, and the operator must pay a well-founded claim within 60 days after filing. The record merges both into one action and one actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split into (1) network user: claim within 30 days after the interruption, late claim inadmissible; (2) distribution network operator: pay within 60 days after the claim if well founded. Keep §1 (unplanned technical interruption of at least four hours) as condition and §2 (emergency or force majeure as defined in the technical regulations) as exception in each.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The qualifying interruption is defined in §1 of the same article (unplanned, technical cause, at least four hours) and §2 excludes emergencies and force majeure; the record defers both to separate verification although they are in the archived text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the §1 condition and the §2 exclusion with quotes from p-e87e8275531ddfa07544884c and p-bcac16dd30d64c7b461160b9."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e76a59148df89d5c3826137c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e87e8275531ddfa07544884c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§1 entitlement and amounts"
+        },
+        {
+          "passageId": "p-bcac16dd30d64c7b461160b9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§2 exclusion"
+        },
+        {
+          "passageId": "p-aa72138201df27a64d741adc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§4 subrogation; Government sets conditions and procedure"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "fd41b6cdf55b06a59fbf58541a046ebc572f14b70c6f6e384f9655003c9481c9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company connected to the distribution grid is a network user that may claim outage compensation.",
+        "blind": true
+      },
+      "notes": "Art. 4.1.11/5 (version 1540832, current, no future version) read in full. No duplicate found.",
+      "unreadSources": [
+        "Flemish implementing decrees (Energiebesluit) for the provisions concerned: not checked in this review (conditions and procedure for the claim under art. 4.1.11/5 §4 second paragraph); technical regulations defining emergency and force majeure: not archived or not read."
+      ]
+    },
+    {
+      "propositionId": "lk-b87969ce-4bfc-4ed1-8c1f-5813354d49b1",
+      "inputSha256": "b5e33405fa8d4b235f6bd25300bee2827407f8099b6c9dfc252e4c192840d7e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0dd8b0c7c5e81b22011767ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab220046569b68baec21c40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe25fae5f847acfd06b32048",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§3 related duty of client or architect towards contractors"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b5e33405fa8d4b235f6bd25300bee2827407f8099b6c9dfc252e4c192840d7e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns EPB works in Flanders; design-and-build construction companies may act as or employ the technical systems designer.",
+        "blind": true
+      },
+      "notes": "Art. 11.1.6/1 §2 first paragraph (version 1312298, current) read; the data duty is stated without format or deadline, as the record says. No duplicate."
+    },
+    {
+      "propositionId": "lk-b9ab44fa-4a51-4b0d-9790-adfd8ae4279a",
+      "inputSha256": "38f499176c574f85d2179b685603ef1ef8ee6044c2cb7779b4bc6cd871865f8e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 13.4.6 §2 applies only where the EPB requirements of art. 11.1.1 §1/1 (stricter municipal requirements) are also unmet and the municipality can sanction under art. 13.6.1 §1. In the archived consolidated text art. 13.6.1 (version 1312313, from 30 March 2017) reads only \"...\" (repealed) and the current art. 11.1.1 (version 1312295, from 30 March 2017) has no §1/1. The record presents the derogation and the added municipal sanction as an operative rule without stating that both referenced provisions are absent from the text in force, so the condition cannot currently be met on the archived text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the dependency: art. 13.6.1 is repealed and art. 11.1.1 contains no §1/1 in the archived version in force since 30 March 2017; state that §2 has no identifiable current field of application on the archived text (keep as dormant/UNKNOWN, cite p-cb757de971148096687e75a3 and p-b711e41ae1517a940d4c4f17), and do not present a municipal EPB sanction as current law.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a5dd6497585204cfd8687e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29b0d3c668ddc8c562597b08",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§1 maximum fine"
+        },
+        {
+          "passageId": "p-fb6a1a2525d03ee23247fc14",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§1 fine scale, five-year limit, EUR 250 threshold"
+        },
+        {
+          "passageId": "p-cb757de971148096687e75a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13.6.1 text is \"...\" since 2017-03-30"
+        },
+        {
+          "passageId": "p-b711e41ae1517a940d4c4f17",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 11.1.1 §1, no §1/1"
+        },
+        {
+          "passageId": "p-ae682ffec70ff4ff862bf4ff",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 11.1.1 §2"
+        },
+        {
+          "passageId": "p-74bb3e2d66fbee3a79abea19",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "38f499176c574f85d2179b685603ef1ef8ee6044c2cb7779b4bc6cd871865f8e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The EPB declarant liable to these fines can be a construction company acting as promoter-builder or permit holder.",
+        "blind": true
+      },
+      "notes": "Art. 13.4.6 (version 1490038, current) read in full. Administrative fine; Criminal Code art. 78 does not apply. Earlier versions of arts 11.1.1 and 13.6.1 are not archived. lk-6a6add14 and lk-20462924 cover other parts of the article; no duplicate.",
+      "unreadSources": [
+        "Pre-2017 versions of Energy Decree arts 11.1.1 and 13.6.1 and the amending decree that removed them: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-bef28461-6110-44bb-8e48-ac38a28beea2",
+      "inputSha256": "61cdf4d688720364988f558991a49810d2c010ebf7b3c48c3d910a7f0084c602",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a59fa9b37008724f03ca598a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70cbff03ee4356d3001f642d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-03db8e089df0b72a85c6dd32",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "61cdf4d688720364988f558991a49810d2c010ebf7b3c48c3d910a7f0084c602",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company receiving energy support or subject to the listed title VII/VIII obligations can receive such a VEKA request.",
+        "blind": true
+      },
+      "notes": "Art. 13.1.3 (version 1462766, current) read in full; scope limited to the listed articles and title VIII, as recorded. The fine for non-delivery is a separate record (lk-d2a8b12e, art. 13.4.2/2); no duplicate."
+    },
+    {
+      "propositionId": "lk-bf47cf8c-d3d9-4bab-9b25-89d17fc1c729",
+      "inputSha256": "92559ba9503fa886fa64ddd41eeb262fa9dd2dd5c4b013e55cb7795d318741df",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 11.1.9 §2 second paragraph, in the cited passage, extends the first paragraph to every contract to which the Housing Construction Act (Woningbouwwet) applies or is made applicable by contract. The record limits the actor to a promoter-builder (defined in art. 1.1.3, 103° as someone who regularly builds or renovates for sale) and only says to verify Housing Construction Act applicability, so a contractor under a Woningbouwwet contract who is not a promoter-builder would wrongly read itself as outside the rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the second paragraph of §2 and state that the same rule applies to every contract governed by, or contractually subjected to, the Housing Construction Act.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d8f30a5d798ef5271921ad0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§1 default declarant and transfer rule"
+        },
+        {
+          "passageId": "p-da7b2b1d538e7eaf6bd0d364",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "92559ba9503fa886fa64ddd41eeb262fa9dd2dd5c4b013e55cb7795d318741df",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies acting as promoter-builder or under Housing Construction Act contracts are directly concerned.",
+        "blind": true
+      },
+      "notes": "Art. 11.1.9 (version 1462758, current) read in full; the three transfer conditions are recorded correctly. lk-f4973d45 and lk-f6089f0e cover §1; no duplicate.",
+      "unreadSources": [
+        "Flemish implementing decrees (Energiebesluit) for the provisions concerned: not checked in this review (form and content of the interim report); Housing Construction Act (Woningbouwwet) itself not read."
+      ]
+    },
+    {
+      "propositionId": "lk-c2aa8b65-c10e-4897-920d-812c06035795",
+      "inputSha256": "644c50fa9416913223657f19ea4d7528574640a57a7ecda03a20ec06e830ef31",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The only notification duty in art. 11.2.1 (version 1540860) is the §4 duty that the Government may impose on network operators and similar operators (distribution, local transport, closed distribution, heat/cold, gas and hydrogen network operators) to report annual consumption per EAN code; the record leaves the liable entity open instead of naming them, and does not say that the duty exists only once the Government has imposed it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the art. 11.2.1 §4 legal persons as the actor, add that the duty depends on a Government decision, and note that construction companies are not addressees."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d7f090abb031386d317df53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 11.2.1 §4, read in the archived JSON"
+        },
+        {
+          "passageId": "p-ae189a9619895107a530e8d3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13.4.11 §1, 3°"
+        },
+        {
+          "passageId": "p-f8e4841e26f61d692e7076e2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e15c65576398bd03640e220e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "644c50fa9416913223657f19ea4d7528574640a57a7ecda03a20ec06e830ef31",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty-holders are network and grid operators listed in art. 11.2.1 §4, not construction companies; the record already warns against applying it to EPC holders.",
+        "blind": true
+      },
+      "notes": "Art. 13.4.18 (version 1540887, current) and arts 11.2.1, 13.4.8 and 13.4.11 read in full; amount, derogation and procedure match. Administrative penalty; Criminal Code art. 78 not relevant. lk-c4884cdb (art. 13.4.14) is a different rule; no duplicate.",
+      "unreadSources": [
+        "Flemish implementing decrees (Energiebesluit) for the provisions concerned: not checked in this review (whether the Government imposed the art. 11.2.1 §4 notification duty)."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.6
+    }
+  ],
+  "notes": "Blind initial review from the prepared bundle and the archived Codex Vlaanderen JSON of the Energy Decree; all cited article versions are the current versions in the archive and none has an archived future version. The 29 May 2026 amending Government decree was checked and does not amend these decree articles."
+}

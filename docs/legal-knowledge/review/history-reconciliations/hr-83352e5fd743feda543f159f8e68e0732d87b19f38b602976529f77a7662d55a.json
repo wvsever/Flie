@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-23b073854fc452f1d20a7f10e8b770a4d72c9cf67f75aff76917019882ce3f8f",
+        "assessmentSha256": "23b073854fc452f1d20a7f10e8b770a4d72c9cf67f75aff76917019882ce3f8f",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      },
+      {
+        "assessmentId": "qa-50abf51e4467c25fba5117c480dcb45261212146567d43c0c07d0a7e721a3adb",
+        "assessmentSha256": "50abf51e4467c25fba5117c480dcb45261212146567d43c0c07d0a7e721a3adb",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json"
+      },
+      {
+        "assessmentId": "qa-9c21239b218ceaa5d9a5a37b76cc0dd3bfaeffe666684fea3f2fd34034ba4e35",
+        "assessmentSha256": "9c21239b218ceaa5d9a5a37b76cc0dd3bfaeffe666684fea3f2fd34034ba4e35",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "3402a3f944c8d8acad6fe910afeb44763b44c39fc31cac92e8164cf78255f9a9",
+    "propositionId": "lk-d37e5fa9-e7c3-4ad6-a91b-d528398440b8",
+    "results": [
+      {
+        "completedAt": "2026-12-15T09:43:49.363Z",
+        "disposition": "REJECT",
+        "itemSha256": "1c838d6569a94e82223a12b42d5e9f9e48f6a63ce5da2d5a8e7b15eddee6aba6",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "c15776556a44cd196f9a111fe03c47a213cbe249f035822a26dfcb4d723af85f",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      },
+      {
+        "completedAt": "2026-12-17T20:29:24Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "67ad1b8b3b90d2978f9c6692899df1ed9f57d24fccc69e39dc2f882468c49c02",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "59845f4b61e9c417fe14693addb08c81ad2b2aa3c44d41af4d42615bf71d64f0",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      },
+      {
+        "completedAt": "2026-12-24T21:47:17Z",
+        "disposition": "PASS",
+        "itemSha256": "697484d6b715557a436c70a588602ac95fee75a7539c14da5ad62cca44578ea8",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json",
+        "resultSha256": "67440c60c969f0c952b6fb260201a781814dba490d6af55e31ba7c6cb164c5e1",
+        "reviewerSession": "claude-20261224-rv365b"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-81813769ce83db0f2373484a",
+  "fence": 2491,
+  "reviewerSession": "claude-20261224-rc365b",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["SCOPE", "EVIDENCE_AVAILABILITY", "MATERIALITY", "REVIEW_PHASE"],
+  "scope": "Article 4.1.26 §§1 and 2 of the Flemish Energy Decree in the archived Codex copy (version from 1 January 2018). Not assessed: authentic publication and the full amendment chain (the version dates are Codex metadata), duplicates in the whole corpus, and use in a real case.",
+  "conclusion": "Paragraph 2 lets the Government give a network operator a domain authorisation, a private-use permit or a concession on the regional public domain, by instructing the domain manager. The record says this, and no review disputes it. The first and third reviews make the same objection: the record does not say that paragraph 2 departs from paragraph 1. The text confirms this. Paragraph 1 lets authorised network operators expropriate, except on the regional public domain. The first review combines the point with the earlier rejection because the rule concerns authorities; the third rates it MINOR and passes the wording. The second explains the same link in its notes but makes no finding of it, and waits for proof of legal force. The labels reflect usefulness, evidence and match with the text, not different readings. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "It says the record should link paragraph 1, which excludes the regional public domain from expropriation. The text confirms this. It also warns against reading an automatic permission into the rule, which the record does not do. It rejects because the rule is addressed to authorities.",
+    "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "It gives the same reading and describes paragraph 2 as an alternative to expropriation under paragraph 1, which fits the text. It does not turn this into a finding. Its only finding is the unverified legal force, and that explains INCOMPLETE.",
+    "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json": "It passes because the power, the three kinds of title and the instruction to the domain manager match. It raises the same missing link to paragraph 1 as the first review, and the text confirms it. It rates this MINOR because the stated power stays correct without it."
+  },
+  "evidence": [
+    {
+      "passageId": "p-edcdce3b6fbc14d5990fd1b0",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1315788",
+      "provision": "Article 4.1.26 §2 of the Energy Decree: titles on the regional public domain",
+      "passageSha256": "37a737af34e725fe276046d55a03747337cf41ab17b128d26b74181e41da58e1"
+    },
+    {
+      "passageId": "p-1264e0de415deb31096f9318",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1315788",
+      "provision": "Article 4.1.26 §1 of the Energy Decree: expropriation, except on the regional public domain",
+      "passageSha256": "ba0edcd0e6fa5e6f286c32295cb7f403f480f8d4920adbb499088fed23dc57c1"
+    }
+  ],
+  "blockers": []
+}

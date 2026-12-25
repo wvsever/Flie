@@ -1,0 +1,505 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-14da58a7acf69818d5fa0959",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "025ad299b6203a19c0db83e39851e8e05743697e",
+  "startedAt": "2026-12-24T07:00:23Z",
+  "completedAt": "2026-12-24T07:06:11Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-explosives-amendment-decree-2026-09-11",
+      "sourceSha256": "a5a092932a6f5538a2147aa221efbfffc2a0bd0fd4f2bf8c177feb8a68a12de8"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01",
+      "sourceSha256": "2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-10-15-2026-11-03",
+      "sourceSha256": "973eeb4146f1e2a3b2e7ecb4b0f16ef0ab0d9a2b2ca384d20eedba871f8fd59e"
+    }
+  ],
+  "assigned": [
+    "lk-0c880dab-98e3-4a7c-b154-4a04db9b43ff",
+    "lk-2093728b-4fda-4890-ab1b-9cd21e9f635c",
+    "lk-6684d369-5dee-42fa-9669-f7b4dcab6007",
+    "lk-708923ba-1ef1-4d1c-b755-bf8942b36da4",
+    "lk-c50f66c2-0170-47fc-af45-e9555aa98701",
+    "lk-d6c12e1c-9674-46c8-829e-599379e9cec3",
+    "lk-e8766b27-bd12-4e53-a648-304a842fd507"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0c880dab-98e3-4a7c-b154-4a04db9b43ff",
+      "inputSha256": "5d0cf8ee500fd60d627cdf62db2197fb7755a64e4e5876e8fa8af4c7d71807b4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ebce4aa5304a1412d91801fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a50a5af3cf235ae95b9a869f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64f65492eda843ba1e93ba7c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree setting the annex 1 version of 3 November 2026 (only the Codex consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5d0cf8ee500fd60d627cdf62db2197fb7755a64e4e5876e8fa8af4c7d71807b4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rubric 31.1 covers stationary engines and generators a Flemish contractor may run on sites or at a yard.",
+        "blind": false
+      },
+      "notes": "Retained SPLIT original (history). Every quote matches p-ebce4aa5 (annex 1 rubrics 30-36, version 1553169 from 3 November 2026); wording, thresholds and classes are correct and unchanged in the Codex VLAREM II consolidation archived 13 December 2026. The statement that the decree of 11 September 2026 is not saved is stale but corrected in the successors, as the record's own limitation says. Successor edges exist; no change requested for a historical record."
+    },
+    {
+      "propositionId": "lk-2093728b-4fda-4890-ab1b-9cd21e9f635c",
+      "inputSha256": "37f85fca350ae4d08e2db0719d4107f4d011f98a0134e3f6bf81f42bcd763306",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The new art. 2.5.2.3.4, third paragraph (Codex consolidation of 13 December 2026, version from 11 December 2026) requires that, where an alert threshold is exceeded or forecast, the emergency measures of the short-term action plans of art. 2.5.2.4.2 are carried out without undue delay; this link to execution is not mentioned. For ozone, annex 2.5.3.1 section 4 A adds that for art. 2.5.2.4.2 an exceedance is measured or forecast over three consecutive hours.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally add a limitation pointing to art. 2.5.2.3.4, third paragraph, and the ozone three-hour rule; no change to the claims needed."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3188d8af2700ae4c754c7990",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be648d51382738f745eb011e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05137fec9946590a6bb4d997",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39540b031a1c8e32448c9ada",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77e3acc6ab7d98fb1a54c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c383e4e4dfe263fd1f0aae3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3e94a84b605a7d2f53a362",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0e2b0b9b57aa6e33b475125",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5b63e003a4acc957615ee34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbe3e41d64ed0c33404d98da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-856a70c54385dbc6e5cdc06f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c90ed5593e03d4c2b486bac3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7639db3215d3d9d6563feb16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-110626bfcf463d37c64188e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c54767d4a5e6cfeefeeaa06",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree of 1 October 2026 (numac 2026008291); only the Codex copy is archived",
+        "Any adopted Flemish short-term action plan (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "37f85fca350ae4d08e2db0719d4107f4d011f98a0134e3f6bf81f42bcd763306",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision binds the Flemish authorities, but a plan adopted under it may control or suspend construction works of a Belgian construction company in Flanders.",
+        "blind": false
+      },
+      "notes": "Verified against the decree of 1 October 2026 (art. 22, annex 9, annex 1 section 4 A, art. 42) and against the Codex VLAREM II consolidation archived 13 December 2026, which shows art. 2.5.2.4.2 '(vanaf 2026-12-11)' with identical wording; the old text (flemish-vlarem-ii-1995, 24 February 2011 to 10 December 2026) already let plans cover construction works, as the limitation says. Modality (plans may control or suspend; measures on construction works are considered where appropriate) is correctly stated; the ozone opt-out and the PM opt-out are correct. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-6684d369-5dee-42fa-9669-f7b4dcab6007",
+      "inputSha256": "b5e42a151bdae5b2e154add6ccfe9e5c9ff7c93ab08c0198b9dab4114bed6a2a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees setting the annex 1 version of 3 November 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "b5e42a151bdae5b2e154add6ccfe9e5c9ff7c93ab08c0198b9dab4114bed6a2a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors keep fixed tanks of dangerous gases (for example propane) at yards in Flanders, which rubric 17.1.2.2 classifies.",
+        "blind": true
+      },
+      "notes": "Classes (up to 3,000 l class 3; above 3,000 to 10,000 l class 2; above 10,000 l class 1), the compressor and buffer-vessel exclusions with the refrigerant-reserve counter-exception, the rubric 17 CLP-pictogram condition and the 17.1.1 aerosol exclusion all match p-eebc543 and p-628a885 (version 1553166) and the 13 December 2026 Codex consolidation. Rubric 17.1.2.2 has no lower threshold for class 3, as stated. No duplicate: lk-714022ba covers 17.1.1 and 17.1.2.1 only."
+    },
+    {
+      "propositionId": "lk-708923ba-1ef1-4d1c-b755-bf8942b36da4",
+      "inputSha256": "0bd9f89ef14960c50b9f528df4a97a7ba0b854306a4319753e01a045f7f2e6af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ebce4aa5304a1412d91801fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a50a5af3cf235ae95b9a869f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64f65492eda843ba1e93ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4b8537bc20f041fa3930453",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf": "0f2d9c9956aa1887b89aec0d1fa3790c08ccaaa5a7e4726bb33ad35e63fd106e"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree setting the annex 1 version of 3 November 2026 (only the Codex consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "0bd9f89ef14960c50b9f528df4a97a7ba0b854306a4319753e01a045f7f2e6af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exclusion directly concerns combustion engines set up on Flemish construction sites for building, demolition or road works.",
+        "blind": true
+      },
+      "notes": "Quote e3 matches p-ebce4aa5; '(in deze rubriek)' limits the exclusion to rubric 31.1 as stated; the rubric 12.1 limitation matches p-a4b8537b (rubrics 10-15, version 1553165). Currency checked: the explosives decree of 11 September 2026 replaces only rubric 38.1; the industrial-emissions decree of 1 October 2026 changes only 31.2 b) and 31.3 in rubric 31; the Codex consolidation of 13 December 2026 has the same rubric 31.1 text. EXCEPTION_TO target lk-abf2aacc digest computed with scripts/legal-review.py proposition_digest at the base commit. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-c50f66c2-0170-47fc-af45-e9555aa98701",
+      "inputSha256": "dfca773a67a702ee496364dee724031b6b3707b37f28ebf5d40cfd224fa5b7ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-31c50edccae2c55576312163",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fe538d379aef43dee59aebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78b2d92763b274a0ed8410f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a69e4f2e07d5c8600ad83b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0f2dcf605c4560975adf007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49a5b45774b735949ff6e5a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5da3f713d884227c0742285c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d48999a4d8c028aed66f96f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff85aa410463a7a9e992127b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f69bcd8954496c12018462e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4657917077dc475d5f9452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-435db22208bd8b80c6a8ab43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e83babd7ae53fbe751c715d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44cf01f334723cc0a1f3bdcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-361bb8252512ec7a1e4332c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31dfe82627b7fefc30920e7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c3e65ae9ba57aff55efb9b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e93d6b2942dda40cb7ad83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bbf277dc3dd5f04425977fbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68b767b36cde4fb694d033e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f71388a7e8ccff909ad58b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3ae21bb0912d63254a90f05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-195f773dabbd0354dd393246",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac39bb89dbeab29c65256242",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree of 12 September 2025 (Gazette 25 November 2025); only the Codex copy is archived"
+      ],
+      "attestation": {
+        "propositionSha256": "dfca773a67a702ee496364dee724031b6b3707b37f28ebf5d40cfd224fa5b7ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor's yard tank of rubric 17 holding volatile organic liquids such as petrol can fall within arts. 5.17.4.5.1-5.17.4.5.4, though most yard tanks fall under the volume exemptions.",
+        "blind": false
+      },
+      "notes": "Retained SPLIT original (history). Arts. 5.17.4.5.1 to 5.17.4.5.4 as quoted match the Codex consolidation of 10 December 2026 and, unchanged, that of 13 December 2026 (all headed from 12 December 2026); arts. 16-17 and the art. 100 deferral of the decree of 12 September 2025 match. The open point between art. 5.17.4.5.3 and § 6 is fairly left unresolved. No change requested for a historical record."
+    },
+    {
+      "propositionId": "lk-d6c12e1c-9674-46c8-829e-599379e9cec3",
+      "inputSha256": "efc138d83bb6481a99cec36f7d16f5e500b25e7799e26f4efbcce9bea22f4a34",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e10"],
+          "explanation": "The record joins three separately numbered title exceptions of rubric 2 with different triggers (1: mechanical treatment at the place of production before collection; 2: temporary storage and sorting at the place of production, with the external-locations rule; 3: storage and sorting at one operating seat of waste from several seats, with its own carve-outs for processors, collectors, dealers, brokers and animal by-products), and files the parallel cases 1 and 3 under 'exceptions' to exception 2, although they widen rather than limit it, so the structured Boolean logic is wrong for a reader of the exceptions array.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Keep this record as SPLIT history and create three successors: (a) title exception 1 (e1, e2, e3); (b) title exception 2 with the rule that a producer working at external locations has its operating seat or head office as place of production (e1, e2, e4, e5); (c) title exception 3 with its carve-outs for waste processors, collectors, dealers and brokers and for animal by-products of processors of animal by-products (e1, e2, e6, e7, e10), each with the condition 'unless the annex provides otherwise' and the organised regular removal condition."
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "evidenceIds": ["e6", "e7"],
+          "explanation": "'The operating-seat exception' is ambiguous: e7 ('Deze uitzondering geldt evenwel niet...') belongs to exception 3 (storage at one operating seat of waste from several seats), not to the operating-seat rule for producers working at external locations in exception 2.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name it 'exception 3 (storage at one operating seat of waste from several operating seats)'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-450bcef7eaa7ec2123293f4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7e58c62cdddecebd16b2acf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree setting the annex 1 version of 3 November 2026 (only the Codex consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "efc138d83bb6481a99cec36f7d16f5e500b25e7799e26f4efbcce9bea22f4a34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors store and sort site waste at their yard or head office before removal, which these title exceptions address.",
+        "blind": false
+      },
+      "notes": "All quotes match the complete passage p-450bcef7 (prepared passage file, version 1553161 from 3 November 2026) and the Codex consolidation of 13 December 2026. Content is correct; only the compound structure blocks. No duplicate ACTIVE record found (lk-efa803b5 concerns the permit-free acts decree)."
+    },
+    {
+      "propositionId": "lk-e8766b27-bd12-4e53-a648-304a842fd507",
+      "inputSha256": "a1946184bf68d9823672dcef79cf096c5ebdd72dbf7812ca3226a381a1e5f69e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-38063aaba5350e2b993fd58b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7d80904f337a9ba9dcbcfe0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c55f993247e4c3872de6dee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-435db22208bd8b80c6a8ab43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fb83e5f8c3ae7c7880143c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ebe0114477b848cebec94ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f71388a7e8ccff909ad58b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3ae21bb0912d63254a90f05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-520caf2b9b3d1fac073b4ddb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba0b0de9b2f5ff9755e3678c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree of 12 September 2025; only the Codex copy is archived",
+        "Earlier wording of the general air-pollution definitions before the decree of 12 September 2025"
+      ],
+      "attestation": {
+        "propositionSha256": "a1946184bf68d9823672dcef79cf096c5ebdd72dbf7812ca3226a381a1e5f69e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies use solid-fuel heaters on sites and yards in Flanders, where art. 6.11.1, 6° turns on this definition.",
+        "blind": false
+      },
+      "notes": "Definition 17° matches p-c7d80904 (decree of 12 September 2025, art. 2, 3°) and the Codex consolidation of 13 December 2026 (art. 1.1.2); art. 6.11.1, 6° matches p-5c55f993 and is unchanged in the 13 December 2026 consolidation (still the version from 5 September 2016). Art. 100 defers only art. 2, 4° to 14°; the start date of point 3° is correctly given as an inference. Not a duplicate of lk-8b3482fe (the art. 6.11.1 prohibition)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 025ad299b6203a19c0db83e39851e8e05743697e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 025ad299b6203a19c0db83e39851e8e05743697e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.1
+    }
+  ],
+  "notes": "Blind attestation false for the five members listed in knownReviewExposure; true for lk-6684d369 and lk-708923ba. No other review results, second opinions or run logs were opened."
+}

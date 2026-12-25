@@ -21,6 +21,8 @@ import {
   type StopWeather,
   type WeatherStop,
 } from '../shared/weather-stops';
+import { WeatherNotice } from './weather-notice';
+import { WeatherYear } from './weather-year';
 
 interface WorkerMonth {
   readonly workerId: string;
@@ -41,7 +43,7 @@ interface WorkerMonth {
  */
 @Component({
   selector: 'flie-weather-month',
-  imports: [RouterLink],
+  imports: [RouterLink, WeatherNotice, WeatherYear],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -93,6 +95,12 @@ interface WorkerMonth {
         } @empty {
           <p class="muted">{{ i18n.t('weatherMonth.none') }}</p>
         }
+        @if (absences(); as absences) {
+          @if (absences.length > 0) {
+            <flie-weather-notice [absences]="absences" />
+            <flie-weather-year [month]="month()" />
+          }
+        }
       }
       <p class="small muted">{{ i18n.t('weatherStop.hoursHint') }}</p>
       <p class="small muted">{{ i18n.t('weatherMonth.note') }}</p>
@@ -107,12 +115,13 @@ export class WeatherMonth implements OnInit {
   protected readonly month = signal('');
   protected readonly stops = signal<readonly WeatherStop[] | null>(null);
   protected readonly error = signal<string | null>(null);
+  protected readonly absences = computed(() => absenceDays(this.stops() ?? []));
   protected readonly workers = computed<WorkerMonth[]>(() => {
     const days = lostDays(this.stops() ?? [], this.company.timeZone(), new Date().toISOString());
     const byWorker = new Map<string, LostDay[]>();
     for (const day of days)
       byWorker.set(day.workerId, [...(byWorker.get(day.workerId) ?? []), day]);
-    const absences = absenceDays(this.stops() ?? []);
+    const absences = this.absences();
     const names = new Map([...days, ...absences].map((day) => [day.workerId, day.workerName]));
     const people = [...names].sort(
       ([a, nameA], [b, nameB]) => nameA.localeCompare(nameB) || a.localeCompare(b),

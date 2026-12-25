@@ -72,6 +72,9 @@ const STATUS: Readonly<Record<Freshness, string>> = {
             i18n.t('withholding.supplierInvoices')
           }}</a>
         </p>
+        <p>
+          <a routerLink="/payment-holds">{{ i18n.t('holds.title') }}</a>
+        </p>
       </header>
       <p class="notice" role="note">
         {{ i18n.t(listing()?.service ? 'withholding.neverService' : 'withholding.never') }}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e6afc984-3f46-48ac-b91a-aa98793280b5",
   "kind": "obligation",
   "title": "A price indicated to consumers is the total price payable, including VAT, all other taxes and compulsory additional services (Code of Economic Law art. VI.4)",
@@ -108,6 +108,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "bepalen in welke gevallen en volgens welke regels een voorafgaand bestek aan de consument moet worden afgeleverd, voor zover deze hierom verzoekt en de onderneming bereid is de dienst te verlenen"
+    },
+    {
+      "id": "e11",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-3207ce69490222401948bf65",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(3)<W 2019-05-02/28, art. 4, 077; Inwerkingtreding : 01-12-2019>"
+    },
+    {
+      "id": "e12",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-e3ea0e57fdfac00bb020675f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(2)<W 2014-05-15/02, art. 41, 025; Inwerkingtreding : 01-10-2014"
     }
   ],
   "actor": {
@@ -151,14 +171,18 @@
       "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "1e3c0b183bc4997974c8716bee0cabc30ec9727c7d771c8a2e5f730c72521e2d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. VI.3, VI.4 and VI.7 and arts. 13, 16 and 17 of the royal decree of 30 June 1996 read in full; the total price including VAT and the quotation rules match and the King's power is kept as a power. It applies to prices shown to private customers; whether the 1996 decree still has effect under the Code is not settled by the saved texts and stays a stated limitation."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2019-12-01",
+      "evidenceIds": ["e11", "e12"],
+      "note": "Latest start among the parts used: the rounding rule of art. VI.7/1 of the Code of Economic Law, stated as an exception, applies in its current wording from 1 December 2019. The main rule of art. VI.4 has applied in its current wording since 1 October 2014, so it applied earlier without this rounding wording."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

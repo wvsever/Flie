@@ -1,0 +1,673 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a306a4826b304b9db6f9649d",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-sr1457b"
+  },
+  "baseCommit": "752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+  "startedAt": "2026-12-24T09:29:53Z",
+  "completedAt": "2026-12-24T09:35:27Z",
+  "assigned": [
+    "lk-64a6bcdd-02da-4e71-9c71-0b7f306c68c6",
+    "lk-764001e2-cfd2-473a-a933-8f079270ef98",
+    "lk-76c47799-2c71-4dab-9ea7-f3847ac2b7ce",
+    "lk-7cf34716-000a-41f7-89d3-638e066372a6",
+    "lk-9d60611f-e0dc-492d-9e4f-2109e5797208",
+    "lk-bee6f095-281a-404c-abcb-fe60eac26c79",
+    "lk-c13ab6a3-eac4-4942-99e8-43e50b82dcfc",
+    "lk-c2556e80-ae06-4775-a81e-ff9336f64cff"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-64a6bcdd-02da-4e71-9c71-0b7f306c68c6",
+      "inputSha256": "f342ef72f91d23ba2537bdb676b3df5bd343a878857aa681ef64fa4be05a37d4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The record names the prior agreement of the union delegation but not that the joint committee can give the agreement when the delegation is divided, nor that for agency work 'employer' means the user.",
+          "proposedCorrection": "Add both rules or list them as not covered.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48b47c72d8c8851a90e278bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f436b8c4d08253bf2248289e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4aeb31fe532be6672503d39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e9be9126afa307334abd45a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a3fe81f43e9b68c13499ae7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "f342ef72f91d23ba2537bdb676b3df5bd343a878857aa681ef64fa4be05a37d4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Read in the National Labour Council's coordinated text; agreement no. 108/3 changes only art. 34, § 1, 2°. The Council's table of April 2026 lists nos. 108, 108/2 and 108/3 as made generally binding and shows no repeal.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-764001e2-cfd2-473a-a933-8f079270ef98",
+      "inputSha256": "1fd006e70e1f6b913f324c4c0a8042db82abe56c7895cbbe4dc2e2878f306359",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "evidenceIds": ["e7"],
+          "explanation": "Art. 2 of the decree treats other persons as workers: those who work under another person's authority without an employment contract, those subject to employee social security without such authority, apprentices, and the persons of art. 1/1 of the Act of 10 April 1971 and art. 1ter of the Act of 3 July 1967. Those who employ them count as employers. The record is about the scope of the decree, but it describes only employers and employees and does not say that art. 2 is left out. A reader would wrongly conclude that no Dimona is due for these persons.",
+          "proposedCorrection": "Add art. 2 with quotations from p-f96bb6e19d102acafe9002eb, or put it in a linked record and name it here as not covered; adapt the title, which now names only arts. 1 and 3.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e74d69280d4e4abef0f43563",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d9dd2329f1d5d5dfc0d6ebe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13c2e4d93ac408aec5defacd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66c7682040fae864da1cabc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65ade6229837ffa353b2111d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b30e2c9e38e8227f628456f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96bb6e19d102acafe9002eb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-76c47799-2c71-4dab-9ea7-f3847ac2b7ce",
+      "inputSha256": "cd89bff12a08259f0875d86e7efc09b91dd130fc0383852a7f9e50a55e41d792",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "evidenceIds": [],
+          "explanation": "The agreement applies to employers and workers of the Joint Committee for the construction industry (art. 1). The record does not cite that provision.",
+          "proposedCorrection": "Cite art. 1 (p-eddb7dfe007bab49258fe4d4) for the scope.",
+          "resolution": "OPEN",
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [],
+          "explanation": "The agreement is in force from 1 October 2014 for an indefinite period (art. 17). The record does not state this.",
+          "proposedCorrection": "Add the start date from art. 17 (p-f5954f81477001ba9dd045d4).",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        },
+        {
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": [],
+          "explanation": "Art. 15 of the agreement attaches a sanction to breaches; the record does not refer to it.",
+          "proposedCorrection": "Add a pointer to the sanction.",
+          "resolution": "OPEN",
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8948372cbdd1714f4734e43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eddb7dfe007bab49258fe4d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5954f81477001ba9dd045d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "cd89bff12a08259f0875d86e7efc09b91dd130fc0383852a7f9e50a55e41d792",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Read in the royal decree of 26 October 2015 that makes the PC 124 agreement generally binding; it runs from 1 October 2014 for an indefinite period and no replacement was found in the archive.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7cf34716-000a-41f7-89d3-638e066372a6",
+      "inputSha256": "7ba95521e4abc1afcc178e9a8a99b5e804e470c5720691c2a2e3c1cb9cb07e35",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e51"],
+          "explanation": "Art. 233, § 2 (a separate offence of level 3) is not mentioned as left out, although the exception of § 3 also refers to it.",
+          "proposedCorrection": "Say that § 2 is not covered.",
+          "resolution": "OPEN",
+          "id": "f1"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/quantities",
+          "evidenceIds": [],
+          "explanation": "The record combines the offence with the general rules on penalties, surcharge and minimum fines, which also apply to other offences.",
+          "proposedCorrection": "Consider separate records for the general penalty rules at the next substantive change.",
+          "resolution": "OPEN",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9456c4936951d8bfa76902fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c3bdc6889985bcf36129f53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e88ae434c4427dac8975636b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7718f8c9c18de88e0b38507e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-439bc5a4d1330db3b847801d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d65a1f4731be8238e6669c1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ed616d21d3cf9c0e780426d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5d5cfd0758a573963a998bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-739c3b86722262f5c7dc1e2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e009e042cd21ea934f66fddb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fec251b6d4ba6ab18f130cd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc34090c97f54c48e6d52ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb94911432f8080c435524d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-896b7e4c44bf199b92deda4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12fe0c0cad775cd933962218",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cea0d2f18e3456d586e6a3f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-236dd8ad99820ff0e4142145",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2234b6e075b7b51a1fe55cc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e777d6e08874120257c81d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-137607982e6acc6e6ac2bd77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883483edb6eb643587bd161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90ffbba0fe38bf8907e94c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6542167a0c20fcb63ebddfd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ae8874e7bd71226e0701f79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c1034a374b5e7dd7bf7ee48",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7ba95521e4abc1afcc178e9a8a99b5e804e470c5720691c2a2e3c1cb9cb07e35",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Read in the Social Penal Code consolidation of 10 September 2026, with the amending Acts of 2024, 2025 and 2026 and Book I of the Penal Code; in force on the review date. The parliamentary documents are used only as explanation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9d60611f-e0dc-492d-9e4f-2109e5797208",
+      "inputSha256": "656fda04c97cf81115e05c9a892520f13c8243ec0757df69bb2178300dbbe34f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "evidenceIds": [],
+          "explanation": "The agreement applies to employers and workers of the Joint Committee for the construction industry (art. 1). The record does not cite that provision.",
+          "proposedCorrection": "Cite art. 1 (p-eddb7dfe007bab49258fe4d4) for the scope.",
+          "resolution": "OPEN",
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [],
+          "explanation": "The agreement is in force from 1 October 2014 for an indefinite period (art. 17). The record does not state this.",
+          "proposedCorrection": "Add the start date from art. 17 (p-f5954f81477001ba9dd045d4).",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        },
+        {
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": [],
+          "explanation": "Art. 15 of the agreement attaches a sanction to breaches; the record does not refer to it.",
+          "proposedCorrection": "Add a pointer to the sanction.",
+          "resolution": "OPEN",
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8948372cbdd1714f4734e43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eddb7dfe007bab49258fe4d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5954f81477001ba9dd045d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "656fda04c97cf81115e05c9a892520f13c8243ec0757df69bb2178300dbbe34f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Read in the royal decree of 26 October 2015 that makes the PC 124 agreement generally binding; it runs from 1 October 2014 for an indefinite period and no replacement was found in the archive.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bee6f095-281a-404c-abcb-fe60eac26c79",
+      "inputSha256": "37c3d74b5328391dfb4d85c127cb92583d4aa4d6997efdaefb3c980c51a9b545",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e3", "e5"],
+          "explanation": "The archived consolidation carries a publisher's note that the Act was repealed from 24 December 2018 except for young au pairs, for whom arts. 4, §§ 1 and 2, 5, 8, 9, 10, 11 and 13 stay applicable. The exceptions of this record rest on art. 6 (with art. 4, §§ 3 and 4) and art. 7, which are not on that list and have no Flemish variant. The record presents them as current and mentions neither the repeal nor that its effect in Flanders is unsettled. lk-f83b6408 does state it for the same Act.",
+          "proposedCorrection": "State the repeal note (p-3a08cf6df33510f06aa11d66), set out what it means for arts. 5, 6 and 7 in Flanders and keep the reach UNKNOWN if the sources do not settle it.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e3"],
+          "explanation": "The limitation says that no provision on provisional work permits was found in the Flemish decree of 7 December 2018. Its art. 85 has a transitional one: the competent authority issues such a permit under the second paragraph, 3°, until the cooperation agreement of 6 December 2018 entered into force.",
+          "proposedCorrection": "Correct the limitation and cite p-6b3554452f87b1d10e6c4af1.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": ["e7"],
+          "explanation": "Two rules of the Flemish decree are not stated: for work of more than ninety days the work card is contained in the combined permit or another residence title (art. 3), and some persons are admitted to work by law (art. 16).",
+          "proposedCorrection": "Add both rules or name them as not covered.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e4fd9011c2bfd869e0941e3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ad866bf10517fd958372bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0677303d073b8693cb1a5ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dec522fca0e66c93a5707fad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee3570c683f925fa933305e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91d486a8f2424b81759715ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a08cf6df33510f06aa11d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b3554452f87b1d10e6c4af1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-646a3be8246e447e1298a380",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-c13ab6a3-eac4-4942-99e8-43e50b82dcfc",
+      "inputSha256": "5a5417654e7de9e37bff5566a1fc2edfa20c23e26d00c389cf6bb9f392072264",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": [],
+          "explanation": "The archived text has a variant of § 7 for the German-speaking Community that the record does not mention.",
+          "proposedCorrection": "Mention the variant.",
+          "resolution": "OPEN",
+          "id": "f1"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action",
+          "evidenceIds": [],
+          "explanation": "§ 4 leaves the definition of exceptional work to other instruments; the record does not point to lk-64a6bcdd.",
+          "proposedCorrection": "Add a pointer.",
+          "resolution": "OPEN",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9d68836c526187c0ac97194",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-724010f7078cfeb44b4529a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5375cf025f5b74b0a17111d1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "5a5417654e7de9e37bff5566a1fc2edfa20c23e26d00c389cf6bb9f392072264",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Read in the archived new copy of the Act of 24 July 1987, text updated to 1 June 2026.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c2556e80-ae06-4775-a81e-ff9336f64cff",
+      "inputSha256": "84284857d777e46a1d52552fe57dd3db2c6df6484f6c935bfe60b336bb0b59ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e777438428110c081d684b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe61edf3c28bb0671d044d90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-697e132e7c3bb0be7991295f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6f2b79b98802f35ed2504c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e9be9126afa307334abd45a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a3fe81f43e9b68c13499ae7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "84284857d777e46a1d52552fe57dd3db2c6df6484f6c935bfe60b336bb0b59ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Read in the National Labour Council's coordinated text; agreement no. 108/3 changes only art. 34, § 1, 2°. The Council's table of April 2026 lists nos. 108, 108/2 and 108/3 as made generally binding and shows no repeal.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.1
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "sourceSha256": "b83ae143da2d0987adeee2d0c5f6e75a2ee9fe176be07cf384863f0e9c0a7cfe"
+    },
+    {
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29"
+    },
+    {
+      "sourceId": "criminal-code-harmonisation-act-ii-2026-03-30",
+      "sourceSha256": "909496c93337aae110aba5424aaeb94ac41edfb21f47fff825954dae7ca00873"
+    },
+    {
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "sourceSha256": "00b046d361889269e48e7089b6c2d0f25717029a7bb9e4b82a7c174ddddf9b70"
+    },
+    {
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "sourceSha256": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c"
+    },
+    {
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "sourceSha256": "c88a3e040e8863e102087e0d56563563ecec7ff79833053d07345cdf8d5ab8c5"
+    },
+    {
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "sourceSha256": "ab047b14f30a5e71c36a22e4a1a6708b6b77651a19ebdcf6b597e6410a6fae77"
+    },
+    {
+      "sourceId": "nar-cao-table-2026-04",
+      "sourceSha256": "f3131bbdf718f19d6974b7ca6871dd26682ae31fd259d288182ca4fa3fd7199b"
+    },
+    {
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "sourceSha256": "3489cac67ed7e17fd3bbfd997a5a94ed6d71d92159806ccf90c5fbc0829d025a"
+    },
+    {
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "sourceSha256": "de75f37210492bbc6b2c91e949aeb5b545bc41e78b700d35f121ea631df7c1ff"
+    },
+    {
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+    },
+    {
+      "sourceId": "social-penal-code-aggravation-act-2025-12-19",
+      "sourceSha256": "f2137715442320acaa071410bcb8f01643bcc4b9e0f86d43b0c8f44ecdf8c8a5"
+    },
+    {
+      "sourceId": "subcontracting-act-2024-05-15",
+      "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e"
+    },
+    {
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "sourceSha256": "8775b53bc31cbf315cebf626a54907b56c1e0fdb762360ed701593c7cef72f61"
+    }
+  ],
+  "notes": "Independent second final review. Passages were read in the archived sources."
+}

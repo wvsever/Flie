@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-2eab085c-b0dd-4224-921e-5f177ab0b614",
+  "kind": "reference",
+  "title": "RSZ guidance (not law): subcontractors of a concrete plant that are not yet known may be declared approximately in 'Aangifte van werken'; RSZ crosses the declaration with the presence registrations in Checkinatwork (until 1 April 2027)",
+  "jurisdiction": "BE",
+  "regulatoryIds": [
+    "REG-8bdcdf61-234c-4ec6-9741-8523cefe7819",
+    "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsz-catena-chain-declaration-faq",
+      "sourceSha256": "bb243c4d3100f85507e4c3b65460aac81ccc07b7f1d8ce895a81d837a7edfaba",
+      "passageId": "p-d18a234b5f012e7a559b194f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als u de precieze onderaannemers nog niet kent, kunt u ze bij benadering aangeven."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsz-catena-chain-declaration-faq",
+      "sourceSha256": "bb243c4d3100f85507e4c3b65460aac81ccc07b7f1d8ce895a81d837a7edfaba",
+      "passageId": "p-d18a234b5f012e7a559b194f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "selecteert u de gekende, de potentiële of alle onderaannemers van de betoncentrale op deze lijst."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-catena-chain-declaration-faq",
+      "sourceSha256": "bb243c4d3100f85507e4c3b65460aac81ccc07b7f1d8ce895a81d837a7edfaba",
+      "passageId": "p-d18a234b5f012e7a559b194f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Toch wordt uw aangifte zo aanvaard: de gegevens zullen gekruist worden met de aanwezigheidsregistratie in Checkinatwork om te bepalen welke onderaannemer en werknemers de werken daadwerkelijk uitgevoerd hebben."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rsz-catena-chain-declaration-faq",
+      "sourceSha256": "bb243c4d3100f85507e4c3b65460aac81ccc07b7f1d8ce895a81d837a7edfaba",
+      "passageId": "p-1955a1c739da6f80118266e8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor werken in onroerende staat en de levering van stortklaar beton zal er namelijk vanaf 1 april 2027 gebruikgemaakt worden van de onlinediensten ‘Catena’ voor de ketenaangifte en ‘Check in and out at work’ voor aanwezigheidsregistratie. Deze tijdelijke oplossing zal dan niet langer nodig zijn."
+    }
+  ],
+  "actor": {
+    "text": "RSZ, in its chain declaration (declaration of works) FAQ (INSTRUCTION, guidance, not law).",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "action": {
+    "text": "Accepts a declaration with an approximate list of a concrete plant's subcontractors and crosses the data with the presence registrations in Checkinatwork to determine which subcontractor and workers actually carried out the works.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "The declarant does not yet know the precise subcontractors of the concrete plant; without exact data the declarant selects the known, the potential or all subcontractors of the plant from the list in the application.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "From 1 April 2027 RSZ uses Catena and Check in and out at work for the delivery of ready-mixed concrete.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "LR5 improvement 2026-12-24: split from lk-562ffea4-ea7d-4b46-a475-82244b0396e9, which joined rules with different periods. This record holds the approximate declaration and the cross-check for ready-mixed concrete. The original keeps its text and history.",
+    "Source rsz-catena-chain-declaration-faq is an RSZ FAQ page (INSTRUCTION), archived without a recorded effective date; it is guidance, not law.",
+    "The FAQ describes this for 'Aangifte van werken' and Checkinatwork. Whether approximate declarations and the cross-check continue in Catena and Check in and out at work is not stated.",
+    "For Flie: Flie must not claim any chain declaration or registration without RSZ's positive confirmation.",
+    "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "authorityType": "INSTRUCTION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-562ffea4-ea7d-4b46-a475-82244b0396e9",
+      "evidenceIds": ["e3"],
+      "note": "This record holds the approximate declaration and the cross-check for ready-mixed concrete."
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "UNKNOWN",
+      "note": "The FAQ gives no start date for this practice and has no recorded effective date."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2027-04-01",
+      "evidenceIds": ["e4"],
+      "note": "Exclusive, for the practice in the present services: RSZ announces other services for the delivery of ready-mixed concrete from 1 April 2027 (guidance, not law)."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}

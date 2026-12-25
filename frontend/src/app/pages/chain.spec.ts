@@ -4,6 +4,7 @@ import {
   declarationPrefill,
   formatCompanyNumber,
   levelsBelowOwn,
+  liabilityLines,
   readDeclarationReference,
   treeOrder,
 } from './chain';
@@ -154,5 +155,31 @@ describe('a project chain on the page', () => {
         [],
       ).amountText,
     ).toBe('80000.00');
+  });
+});
+
+describe('whose social debts the own company could be called on for (art. 30bis)', () => {
+  const names = (parties: readonly ChainParty[]) =>
+    liabilityLines(parties).map(({ party: one, before }) => [
+      one.name,
+      ...before.map(({ name }) => name),
+    ]);
+
+  it('calls on it at once for a company it hired, and after the ones in between further down', () => {
+    const deeper = party({ id: 'd', parentId: 'h', role: 'subcontractor', name: 'Deeper' });
+    expect(names([deeper, helper, electrician, roofer, main, client])).toEqual([
+      ['Electrician'],
+      ['Roofer'],
+      ['Helper', 'Roofer'],
+      ['Deeper', 'Helper', 'Roofer'],
+    ]);
+  });
+
+  it('leaves out companies above or beside the own company, and a chain that does not mark it', () => {
+    const ownRoofer = { ...roofer, ownCompany: true };
+    expect(names([client, { ...main, ownCompany: false }, ownRoofer, helper, electrician])).toEqual(
+      [['Helper']],
+    );
+    expect(names([client, { ...main, ownCompany: false }, roofer])).toEqual([]);
   });
 });

@@ -1,0 +1,495 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b47d1e32d0538a205b78517a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-rv365a"
+  },
+  "baseCommit": "dbdafb79fd78d5c5ed55b97a1ac1f193f13b04f6",
+  "startedAt": "2026-12-24T21:23:30Z",
+  "completedAt": "2026-12-24T21:31:21Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-380869e8-7604-4f99-88ca-de90b0932d39",
+    "lk-3f3c1f25-1957-4e27-acfc-185fdd62bf69",
+    "lk-5047a878-bea0-4798-b485-61fed7cef489",
+    "lk-51db0f17-2309-465c-884e-bc68af2c4c67",
+    "lk-6a1e4409-3493-43c5-ab67-1885ac60d5f8",
+    "lk-8f8b239e-6380-4b51-bd41-073244630f61",
+    "lk-9aac156d-bae7-4a74-970a-bd61a285b1eb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-380869e8-7604-4f99-88ca-de90b0932d39",
+      "inputSha256": "6e6a84083b5d7da33ace37c9a38b4c5e717501bf8b40642494373f488fcce358",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "explanation": "Article 4.1.23 §5, second subparagraph (p-c3f8db692afae375b98edef8) says that the works of §§1 to 3/1 may start only after prior notice by registered letter to the owners, tenants, lessees, domain manager and every other holder of a real right, at least two months before the planned start, except in urgent cases with an imminent safety risk. This applies directly to the rights in this record. The record gives the public-utility decision as the only condition and does not mention the notice in its limitations.",
+          "proposedCorrection": "Add the condition: prior notice by registered letter to the persons listed, at least two months before the planned start, except for urgency with an imminent safety risk; quote p-c3f8db692afae375b98edef8.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e3"],
+          "explanation": "The two routes differ. Under §3 the Government decides case by case, for lines or pipes over or under undeveloped private land. Under §3/1 it determines in which cases installations may be placed in or on private property. The record joins them as 'may determine public-utility cases and conditions', so 'per geval' is lost.",
+          "proposedCorrection": "State the two routes separately and keep the case-by-case decision for §3.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e3"],
+          "explanation": "The decision that the record asks the reader to verify is archived for §3/1: Energy Decision article 3.1.41/1 (p-a07e59abe6ce6a257cf4663e) lists five cumulative conditions, among them no suitable public land and failed attempts to reach an amicable agreement. Compensation (article 4.1.24 §1) and the owner's right to build (article 4.1.25, recorded in lk-2fe7d3e6-f705-45e8-85df-e397ff5318cf) are not mentioned or linked either.",
+          "proposedCorrection": "Cite or link Energy Decision article 3.1.41/1, Energy Decree article 4.1.24 and lk-2fe7d3e6-f705-45e8-85df-e397ff5318cf.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a5f6bb7c19b6c336645e7c0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65ae929f04e78370c3b46753",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b2c95046670002285af0e04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78bd27882ef3bd0999971848",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3f8db692afae375b98edef8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8dac971950db921e6e7e752",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b3641c70424770fe35bb2d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a07e59abe6ce6a257cf4663e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Negative scenario: without a Government decision or a case that meets Energy Decision article 3.1.41/1, the operator has no right under these paragraphs. Validity: the Codex copy gives 9 April 2022 as the start of this version. That is publisher metadata; the act that set this version was not found in the archive, so legal force stays UNKNOWN.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-3f3c1f25-1957-4e27-acfc-185fdd62bf69",
+      "inputSha256": "ec24e2750bc4c4e27301e36213591906e4e23b53ebec2defca4d4af5eb407997",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4401169bac2bcbdf9ef1d677",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c867e7873f042048fe7b4aaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0685277ae76d36fe52e451f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e96015cebe287db853db2588",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Negative scenario: meter data of a legal person that do not relate to a natural person are not personal data of a data subject. Validity: the Codex copy gives 21 June 2019 as the start of this version. That is publisher metadata; the act that set this version was not found in the archive, so legal force stays UNKNOWN.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ec24e2750bc4c4e27301e36213591906e4e23b53ebec2defca4d4af5eb407997",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5047a878-bea0-4798-b485-61fed7cef489",
+      "inputSha256": "14bf41779ab78af55871092b6e6d9474c797b3c7512cecdb4eaef49421cebe57",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "The Government has used the power in the third subparagraph. Energy Decision article 7.1.1, in the archived version from 5 July 2024, adapts the maxima. For support to improve the energy and environmental performance of buildings, §2 (p-0adcc1c07d759bae56b9c51c) sets, in derogation from the 50% and 40%, a maximum of 30%, 25% for one type of building element, and 15% or 20% for some investments made to meet Union standards, with increases such as 20 points for small and 10 for medium-sized enterprises. §§3 and 4 (p-a1aa2e84f527437f3e7728db, p-f160816f90d0a736ae0cac30) refer to the EU guidelines for greenhouse gas reduction and for district heating. The record still tells the reader to apply 50% and 40% 'subject to adjustment', and only warns to verify; for building works these are not the applicable ceilings.",
+          "proposedCorrection": "State that the 50% and 40% are the starting ceilings of the decree and that Energy Decision article 7.1.1 adapts them; cite that article and give the building-related ceilings in a linked record.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e4"],
+          "explanation": "In the text the first five years belong to the cost savings and, through 'diezelfde periode', to the extra by-products. The benefits of a capacity increase are excluded without a period. The record's sentence can be read as five years for all three.",
+          "proposedCorrection": "Write: exclude the benefits of any capacity increase, and the cost savings and extra by-products of the first five years of use; stranded costs are not eligible.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Article 8.7.4 (p-9f124988ab0396b28cfffa2f) requires the Government to limit support in each case so that, together with public support under other rules, the maxima of article 8.7.2 are not exceeded. The record does not mention this.",
+          "proposedCorrection": "Mention or link the cumulation rule of article 8.7.4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ae08539b4afa946bf68373d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d66bafffb7190909ca0425c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f124988ab0396b28cfffa2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f2ee419e93a2262a686f4fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1227713a1370f5d9372cfe3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0adcc1c07d759bae56b9c51c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1aa2e84f527437f3e7728db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f160816f90d0a736ae0cac30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Negative scenario: a natural person who is not an enterprise falls under §1, not under these ceilings. Validity: the Codex copy gives 10 December 2015 as the start of this version. That is publisher metadata; the act that set this version was not found in the archive, so legal force stays UNKNOWN.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-51db0f17-2309-465c-884e-bc68af2c4c67",
+      "inputSha256": "755911aca9166ea30268d6eb9a3f65f1ead031d5116ef33ad5cc637affc4cce6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The two quotations give the periods, but not the duty to ask the network operator for advice or the need for a prior authorisation. Both are in the same passage: '... is alleen toegestaan na een voorafgaande toelating van de Vlaamse Nutsregulator' and '... wint ... het advies in van de netbeheerder'. The claim is right; the quoted evidence is too short.",
+          "proposedCorrection": "Add these two sentences of §2 as quotations.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Two periods for two actors are in one line: sixty days for the regulator and fifteen days for the network operator's advice. The actor field names both without saying who has which period.",
+          "proposedCorrection": "Tie each period to its actor, or split the advice period off.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 4.5.1 does not say what happens if the regulator does not decide in sixty days. For closed networks article 4.6.1 §2 does provide for a tacit authorisation. The record rightly claims no tacit authorisation, but could say so.",
+          "proposedCorrection": "Add that §2 gives no tacit authorisation or other consequence for a late decision.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3438f2c8ae1829df234f740a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6013fb08782c53bab94bd319",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61e16781b0dd0f7eda93262e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74bb3e2d66fbee3a79abea19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7acb51fee039c93c0d61c2e7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Negative scenario: a direct line that stays within the own site is always allowed under §1 and needs no decision. Validity: the Codex copy gives 1 January 2025 as the start of this version. That is publisher metadata; the act that set this version was not found in the archive, so legal force stays UNKNOWN.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "755911aca9166ea30268d6eb9a3f65f1ead031d5116ef33ad5cc637affc4cce6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6a1e4409-3493-43c5-ab67-1885ac60d5f8",
+      "inputSha256": "1f07a880d101b73b66d3503fc27cfa9190fe50cc3e22681f22c380177e3e6f8c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 8.7.4 (p-9f124988ab0396b28cfffa2f) refers to this ceiling: the Government limits support in each case so that, together with public support under other rules, the maxima of article 8.7.2 are not exceeded. The record speaks only of support under title VIII, so a reader can miss that other public support counts too.",
+          "proposedCorrection": "Mention or link the cumulation rule of article 8.7.4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d66bafffb7190909ca0425c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae08539b4afa946bf68373d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f124988ab0396b28cfffa2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-497eb5078a3e10484b4a1221",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f2ee419e93a2262a686f4fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Negative scenario: a small or medium-sized enterprise falls under §2 with lower maxima. Validity: the Codex copy gives 10 December 2015 as the start of this version. That is publisher metadata; the act that set this version was not found in the archive, so legal force stays UNKNOWN.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "1f07a880d101b73b66d3503fc27cfa9190fe50cc3e22681f22c380177e3e6f8c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8f8b239e-6380-4b51-bd41-073244630f61",
+      "inputSha256": "7274b13fbb99728962ba6656e5f769e8c45fb6777556c676e4950ffc4972ce96",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2"],
+          "explanation": "The record does not say who can receive the loans through energy houses, and asks the reader to verify the applicant categories. The quoted text already gives them: owners or end consumers. For the common parts it speaks of the building with a private dwelling that they own.",
+          "proposedCorrection": "Name owners and end consumers as recipients of the energy-house loans and shorten the condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0646adc542ed9ee05ad71865",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a24546719eb4616f617c6803",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b29d20d97477736145639b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c3f983b90c968cc3232d7d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Negative scenario: an investment in a dwelling that is not a main residence falls outside the first energy-house route. Validity: the Codex copy gives 23 January 2023 as the start of this version. That is publisher metadata; the act that set this version was not found in the archive, so legal force stays UNKNOWN.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7274b13fbb99728962ba6656e5f769e8c45fb6777556c676e4950ffc4972ce96",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9aac156d-bae7-4a74-970a-bd61a285b1eb",
+      "inputSha256": "482cfc2426b856f111bf9631379f55acff4093a9775898eee74bf8af3648ca2b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e2"],
+          "explanation": "The title promises objections, but the operative fields do not mention them. Only the limitations say that the Government determines the objection conditions.",
+          "proposedCorrection": "Drop 'and objections' from the title, or state that the Government determines the conditions for an objection.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e3"],
+          "explanation": "The record joins a competence and a duty in one imperative sentence. Designated staff are appointed to detect and record fraud; the network operator hands over the final report to VEKA when it concerns the acts of article 13.4.11, 1° to 4°. These are different actors.",
+          "proposedCorrection": "State the two parts separately with their own actor: competence of the staff, duty of the network operator.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e2"],
+          "explanation": "The procedure that the record asks the reader to verify is archived: Energy Decision article 11.1/3/3 §§2 and 3 (p-fe911db35345da732890acc8, p-1cd93fd716ae3128e17f189d) gives the person concerned a copy within fifteen calendar days and fourteen calendar days for a written defence. Article 11.1/3.1 says who designates the staff.",
+          "proposedCorrection": "Cite or link Energy Decision articles 11.1/3.1 and 11.1/3/3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4defe7d5b5c1b4072f362bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae189a9619895107a530e8d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96636a98f130f5ec82d0621d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe911db35345da732890acc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cd93fd716ae3128e17f189d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-364617f75ab4cddb0d404bbf",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-344b351dd1802cdfd3e1980d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "notes": "Negative scenario: a report on another form of energy fraud than those of article 13.4.11, 1° to 4°, does not fall under this transfer duty. Validity: the Codex copy gives 1 January 2021 as the start of this version. That is publisher metadata; the act that set this version was not found in the archive, so legal force stays UNKNOWN.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "482cfc2426b856f111bf9631379f55acff4093a9775898eee74bf8af3648ca2b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at dbdafb79fd78d5c5ed55b97a1ac1f193f13b04f6",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at dbdafb79fd78d5c5ed55b97a1ac1f193f13b04f6",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.2
+    }
+  ],
+  "notes": "Blind review: only the blind bundles, the archived sources and the operative claims of related records were read, no earlier conclusions on these records. Articles outside the bundle were read in the archived source files."
+}

@@ -29,6 +29,7 @@ const DECLARATION = {
   reference: '1Y1SYNTHCAT01',
   status: 'active',
   sector: null,
+  purpose: null,
   place: 'Harbour Lane 12, 9000 Gent',
   client: null,
   startsOn: '2026-11-02',
@@ -59,6 +60,10 @@ async function render(answer: CatenaReading) {
     [...root.querySelectorAll('button')].find((b) => b.textContent.trim() === name)?.click();
     await settle(fixture);
   };
+  // What was declared before is Flie's own record (ADR 0187).
+  http
+    .expectOne('/api/v1/projects/p1/catena-submissions')
+    .flush({ canDeclare: false, submissions: [] });
   // Nothing is asked of RSZ until a person does.
   http.expectNone('/api/v1/projects/p1/catena');
   await press('Fetch from Catena');

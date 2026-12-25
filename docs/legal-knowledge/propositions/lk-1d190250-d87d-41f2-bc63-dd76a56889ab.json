@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-1d190250-d87d-41f2-bc63-dd76a56889ab",
   "kind": "obligation",
   "title": "Ghent parking annual authorisation (2018), art. 5, § 8 and art. 7, § 4: the holder takes all reasonable measures to prevent damage to the public road and public domain, reports existing damage in writing before using the authorisation, and damage caused by its use can always be recovered from the holder",
@@ -25,6 +25,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "§ 4. Schade aan de openbare weg, het openbaar domein of aanhorigheden, ten gevolge van het\ngebruik van een jaartoelating, kan steeds verhaald worden op de houder ervan."
+    },
+    {
+      "id": "e3",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "sourceSha256": "a7c88563c72cdc4f00bcfe51721d86a07d94928e33404202c260fcee0f470766",
+      "passageId": "p-f8b481a49099b23e3bf852b0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit reglement treedt in werking op 1 januari 2019."
     }
   ],
   "actor": {
@@ -32,15 +42,10 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Takes all reasonable measures to prevent damage to the public road or the public domain and its appurtenances, and reports damage already present in writing.",
-    "evidenceIds": ["e1"]
+    "text": "Takes all reasonable measures to prevent damage to the public road or the public domain and its appurtenances, and reports damage already present in writing. Consequence (art. 7, § 4): damage to the public road, public domain or appurtenances resulting from use of the authorisation can always be recovered from the holder.",
+    "evidenceIds": ["e1", "e2"]
   },
-  "conditions": [
-    {
-      "text": "Damage to the public road, public domain or appurtenances resulting from use of the authorisation can always be recovered from the holder.",
-      "evidenceIds": ["e2"]
-    }
-  ],
+  "conditions": [],
   "exceptions": [],
   "timing": [
     {
@@ -53,6 +58,8 @@
     "Source: City of Ghent, 'Reglement over de jaartoelating voor tijdelijke inname van parkeerplaatsen' (council 19 November 2018, published 21 November 2018, in force 1 January 2019 under art. 9), PDF archived with SHA-256 a7c88563…470766, no version IDs. No amendment is listed in the copy; whether it was amended or repealed since was not verified.",
     "It is an annual authorisation to reserve parking places with temporary E1 no-parking signs for construction or removal jobs (for example containers or removal lifts), not a parking permit for vans; occupations outside it follow the regular permit procedure of the police regulation on private occupation of the public road.",
     "To whom the written report of existing damage is addressed is not stated in § 8.",
+    "Art. 5, § 9 adds that the City of Ghent can in no way be held liable for the use or misuse of annual authorisations or for damage the holder or third parties suffer from them.",
+    "LR5 improvement 2026-12-24: after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-140d320578580442b110a2e3), the art. 7, § 4 recovery of damage is stated as a consequence in the action instead of as a condition of the art. 5, § 8 duty.",
     "Research only, not legal advice. Flie decides no eligibility and never blocks a plan; dates the office types stay the company's own records."
   ],
   "secondOpinions": [
@@ -63,5 +70,18 @@
       "report": "docs/legal-knowledge/research-results/p1-123-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2019-01-01",
+      "evidenceIds": ["e3"],
+      "note": "Art. 9 of the Ghent regulation on the annual authorisation for temporary occupation of parking places: in force from 1 January 2019. Art. 8 has a transitional rule for authorisations issued or renewed in 2018. The archived copy shows no amendment; later amendments were not checked."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

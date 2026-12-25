@@ -19,7 +19,11 @@ import type {
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { AGENCY_SUBCONTRACTOR_SOURCE, formatCompanyNumber, treeOrder } from './chain';
+import { ChainChecks } from './chain-checks';
+import { ChainLiability } from './chain-liability';
 import { ChainStatement, type StatementDays } from './chain-statement';
+import { ChainClauses, type ContractClausesChange } from './chain-clauses';
+import { ChainWages, type WageStatementChange } from './chain-wages';
 import { ProjectCatena } from './project-catena';
 import { readEuro } from './project-scope';
 
@@ -31,12 +35,20 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
 
 /**
  * A project's chain of companies, recorded by hand by administrators (BC2, ADR 0030): who hired
- * whom, and what is known of each contract's declaration of works. Nothing is sent anywhere, and
- * the declaration of works stays unknown in the obligations until its law is recorded.
+ * whom, and what is known of each contract's declaration of works. Nothing is sent anywhere.
+ * The declaration-of-works rule of the obligations counts the subcontractors recorded here.
  */
 @Component({
   selector: 'flie-project-chain',
-  imports: [ChainStatement, ProjectCatena, RouterLink],
+  imports: [
+    ChainChecks,
+    ChainClauses,
+    ChainLiability,
+    ChainStatement,
+    ChainWages,
+    ProjectCatena,
+    RouterLink,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -258,6 +270,7 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
           [mode]="mode"
           [parties]="parties()"
           (useReference)="useReference($event)"
+          (changed)="load()"
         />
       }
       <form (submit)="add($event)" [attr.aria-label]="i18n.t('chain.add')">
@@ -318,6 +331,19 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
           </button>
         </div>
       </form>
+      <flie-chain-checks [projectId]="project().id" [parties]="parties()" />
+      <flie-chain-liability [parties]="parties()" />
+      <flie-chain-clauses
+        [parties]="parties()"
+        [busy]="busy()"
+        (changed)="saveContractClauses($event)"
+      />
+      <flie-chain-wages
+        [parties]="parties()"
+        [project]="project().label"
+        [busy]="busy()"
+        (changed)="saveWageStatement($event)"
+      />
       <p class="small muted">
         {{ i18n.t('chain.noRule') }}
         <a [href]="service" rel="noopener noreferrer" target="_blank">{{
@@ -484,6 +510,24 @@ export class ProjectChain {
       await this.api.send('PATCH', `/chain-parties/${party.id}`, {
         version: party.version,
         ...days,
+      });
+    });
+  }
+
+  protected async saveContractClauses(change: ContractClausesChange): Promise<void> {
+    await this.send(async () => {
+      await this.api.send('PATCH', `/chain-parties/${change.party.id}`, {
+        version: change.party.version,
+        contractClauses: change.contractClauses,
+      });
+    });
+  }
+
+  protected async saveWageStatement({ party, ...fields }: WageStatementChange): Promise<void> {
+    await this.send(async () => {
+      await this.api.send('PATCH', `/chain-parties/${party.id}`, {
+        version: party.version,
+        ...fields,
       });
     });
   }

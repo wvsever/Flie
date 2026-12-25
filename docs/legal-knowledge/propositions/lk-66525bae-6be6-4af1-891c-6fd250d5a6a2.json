@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-66525bae-6be6-4af1-891c-6fd250d5a6a2",
   "kind": "financial",
-  "title": "Art. 30quinquies (future): 5% of unregistered removal works; private-purpose principal excluded",
+  "title": "Art. 30quinquies (future): 5% of unregistered removal works; § 10 excludes only the private-purpose principal, not expressly the contractor or subcontractor",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
   "evidence": [
@@ -55,6 +55,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Art. 204. Hoofdstuk 12 treedt in werking op een datum bepaald door de koning door middel van een besluit overlegd in ministerraad en ten laatste op 1 januari 2027."
+    },
+    {
+      "id": "e6",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-68efc980ccdd8f47e947b07b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<W 2024-05-15/19, art. 201, 092; Inwerkingtreding : 01-01-2027>"
+    },
+    {
+      "id": "e7",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "23/10/2026 Tijdelijke opschorting van bepaalde verplichtingen voor verhuisactiviteiten"
+    },
+    {
+      "id": "e8",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "worden tijdelijk opgeschort."
+    },
+    {
+      "id": "e9",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De ketenaangifte;"
+    },
+    {
+      "id": "e10",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-36d2ffb1818387d6e6aa7cac",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wanneer het gaat om een particulier, natuurlijk persoon, één van de identificatienummers bedoeld in artikel 8"
     }
   ],
   "actor": {
@@ -68,14 +118,18 @@
   "conditions": [],
   "exceptions": [
     {
-      "text": "Not applicable to a natural-person principal having the works carried out exclusively for private purposes.",
-      "evidenceIds": ["e3"]
+      "text": "Art. 30quinquies, § 10: the article does not apply to a principal who is a natural person having the works referred to in § 1 carried out exclusively for private purposes. On its wording this excludes that principal, not the contractor or the subcontractor. Whether the contractor's § 8 registration duty, the subcontractor's § 8 duty to inform the contractor, and so the § 9 sums, still apply where the principal is such a person is not expressly settled by the text (§ 8 itself lists identification data for a principal who is a private natural person); do not read it as an exemption for the contractor or subcontractor.",
+      "evidenceIds": ["e3", "e10"]
     }
   ],
   "timing": [
     {
       "text": "Law: art. 201 of the Act of 15 May 2024, which inserts art. 30quinquies, is in chapter 12 of that Act, which enters into force on a date set by the King by decree deliberated in the Council of Ministers and at the latest on 1 January 2027 (art. 204).",
       "evidenceIds": ["e5"]
+    },
+    {
+      "text": "Conflicting official guidance, not law and not the default: a news item dated 23 October 2026 on the RSZ page about invoice withholding says that the execution of certain obligations for removal activities set by the Act of 15 May 2024 is temporarily suspended ('worden tijdelijk opgeschort'), naming the chain declaration (ketenaangifte), which corresponds to the § 8 registration duty; that the sum of this record is affected is an inference from its sanctioning that duty, as the notice does not name it. The notice cites no legal instrument, gives no end date and does not name art. 30quinquies; no act or royal decree postponing chapter 12 or amending art. 204 is archived. Under D-047877e9 the default stays the legal instrument's value (art. 30quinquies from 1 January 2027 at the latest); the RSZ reading is shown beside it, and the company decides with its own advisor which value it applies.",
+      "evidenceIds": ["e7", "e8", "e9"]
     }
   ],
   "quantities": [
@@ -102,5 +156,18 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-social-security-act-1969-and-part-time-work"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e6"],
+      "note": "Start of the wording quoted in this record: the latest start date that the cited texts show for the quoted parts of Art. 30quinquies. An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

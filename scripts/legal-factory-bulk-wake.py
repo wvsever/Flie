@@ -11,6 +11,7 @@ import importlib.util
 import json
 import os
 import pathlib
+import subprocess
 import sys
 import urllib.parse
 import urllib.request
@@ -19,6 +20,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 RUN_TITLE = "Legal factory requests (bulk)"
 MAX_MARKERLESS = 500
 COOLDOWN_SECONDS = 60
+# A follow-up also starts after a failed publish, so a persistent failure must not become a dispatch loop:
+# after this many consecutive failed bulk runs inside the window, only the schedule (or a later success) restarts it.
+FAILURE_STREAK = 3
+FAILURE_WINDOW_SECONDS = 1800
 
 
 def accepted_candidate(receipt, raw, sid):
@@ -64,7 +69,24 @@ def accepted_candidate(receipt, raw, sid):
     return completed, sid, members, 1 + len(assessments)
 
 
-def hint_plan(candidates, target, maximum, max_files=280, max_submissions=50):
+def current_candidates(candidates, results, state):
+    """Leave out reviews without any current item: the planner refuses them, so they must not fill the hint.
+
+    A partly outdated review is still published, unless quality assessments (more than one file) come with it."""
+    kept = []
+    for candidate in candidates:
+        found = state(json.loads(results[candidate[1]]))
+        if found == "MATCH" or (found == "PARTIAL" and candidate[3] == 1):
+            kept.append(candidate)
+    return kept
+
+
+def hint_plan(candidates, target, maximum, max_files=280, max_submissions=50, now=None, max_age_seconds=None):
+    """Mirror the planner's target and age triggers.
+
+    Whole packages often stop just below a target that equals the maximum (99 of 100), so the target alone can
+    stay out of reach while the planner would already publish by age.
+    """
     picked, members, files = [], set(), 0
     for _, sid, ids, count in sorted(candidates, key=lambda c: (c[0], c[1])):
         if members & ids or len(members | ids) > maximum or files + count > max_files or len(picked) >= max_submissions:
@@ -74,7 +96,12 @@ def hint_plan(candidates, target, maximum, max_files=280, max_submissions=50):
         picked.append(sid)
         if len(members) >= target:
             break
-    return {"ready": len(members) >= target, "candidatePropositions": len(members),
+    trigger = "TARGET_HINT" if len(members) >= target else "WAIT"
+    if trigger == "WAIT" and picked and now is not None and max_age_seconds is not None:
+        oldest = min(datetime.datetime.fromisoformat(c[0].replace("Z", "+00:00")) for c in candidates)
+        if (now - oldest).total_seconds() >= max_age_seconds:
+            trigger = "AGE_HINT"
+    return {"ready": trigger != "WAIT", "trigger": trigger, "candidatePropositions": len(members),
             "candidateSubmissions": len(picked), "targetPropositions": target,
             "advisoryOnly": True}
 
@@ -104,24 +131,60 @@ def read_hint():
             receipts[sid] = receipt
     paths = {f"submissions/{sid}/result.json" for sid in receipts}
     health.prefetch_blobs(store, (sha for path, sha in store.blobs("submissions").items() if path in paths))
-    candidates = []
+    candidates, results = [], {}
     for sid, receipt in receipts.items():
-        candidate = accepted_candidate(receipt, store.read(f"submissions/{sid}/result.json"), sid)
+        raw = store.read(f"submissions/{sid}/result.json")
+        candidate = accepted_candidate(receipt, raw, sid)
         if candidate:
             candidates.append(candidate)
-    report.update(hint_plan(candidates, settings["target"], settings["maximum"],
-                            health.BULK_MAX_FILES))
-    report["trigger"] = "TARGET_HINT" if report["ready"] else "WAIT"
+            results[sid] = raw
+    accepted = len(candidates)
+    candidates = current_candidates(candidates, results, digest_state(health, store, results.values()))
+    report["outdatedSubmissions"] = accepted - len(candidates)
+    report.update(hint_plan(candidates, settings["target"], settings["maximum"], health.BULK_MAX_FILES,
+                            now=datetime.datetime.now(datetime.timezone.utc),
+                            max_age_seconds=settings["max_age_seconds"]))
     return report
 
 
-def dispatch_allowed(runs, now, current=None):
+def digest_state(health, store, results):
+    """Return the planner's own input digest check, bound to the checked-out main commit."""
+    main = (health.exact_git_read(store, "rev-parse", "HEAD") or b"").decode().strip()
+    directory = health.remote.queue.PROP_DIR
+    wanted = set()
+    for raw in results:
+        result = json.loads(raw)
+        wanted.update(item["propositionId"] for item in result["items"])
+        wanted.update(target for target, _ in health.bound_dependencies(result))
+    blobs = health.tree_blobs(store, main, {f"{directory}/{pid}.json" for pid in wanted})
+    health.prefetch_blobs(store, blobs.values())
+    digest = health.remote.queue.review_module().proposition_digest
+    # One batch process: starting Git once per record would take longer than this advisory step may run.
+    shas = sorted(set(blobs.values()))
+    done = subprocess.run(["git", "cat-file", "--batch"], cwd=store.repo, env=health.git_env(), check=True,
+                          input="".join(sha + "\n" for sha in shas).encode(), capture_output=True, timeout=60)
+    contents, rest = {}, done.stdout
+    for sha in shas:
+        header, _, rest = rest.partition(b"\n")
+        name, kind, size = header.split()  # a missing object has no size and ends the hint
+        if name.decode() != sha or kind != b"blob":
+            raise ValueError("unexpected object in batch")
+        contents[sha], rest = rest[:int(size)], rest[int(size) + 1:]
+
+    def main_read(path):
+        return contents.get(blobs.get(path))
+    return lambda result: health.input_digest_diagnostic(result, main_read, digest)["state"]
+
+
+def dispatch_allowed(runs, now, current=None, current_failed=False):
     """Coalesce exact named bulk dispatches; schedule is the durable fallback.
 
-    The run that asks for its own follow-up is not a competing dispatch.
+    The run that asks for its own follow-up is not a competing dispatch. When the newest FAILURE_STREAK bulk runs
+    (counting the asking run when its own publish failed) all failed within FAILURE_WINDOW_SECONDS, dispatch backs off.
     """
     if not isinstance(runs, list):
         raise ValueError("invalid run inventory")
+    bulk = []
     for run in runs:
         if not isinstance(run, dict):
             raise ValueError("invalid run row")
@@ -137,7 +200,14 @@ def dispatch_allowed(runs, now, current=None):
         created = datetime.datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
         if created.tzinfo is None or (now - created).total_seconds() < COOLDOWN_SECONDS:
             return False
-    return True
+        bulk.append((created, run.get("conclusion")))
+    failures = [now] if current_failed else []
+    for created, conclusion in sorted(bulk, key=lambda r: r[0], reverse=True):
+        if len(failures) >= FAILURE_STREAK or conclusion != "failure":
+            break
+        failures.append(created)
+    return not (len(failures) >= FAILURE_STREAK
+                and (now - min(failures)).total_seconds() < FAILURE_WINDOW_SECONDS)
 
 
 def api(method, path, body=None):
@@ -158,8 +228,9 @@ def dispatch():
     rows = api("GET", f"{workflow}/runs?{query}")
     if not isinstance(rows, dict) or not dispatch_allowed(rows.get("workflow_runs"),
                                                             datetime.datetime.now(datetime.timezone.utc),
-                                                            os.environ.get("GITHUB_RUN_ID")):
-        print(json.dumps({"dispatched": False, "reason": "BULK_RUN_ACTIVE_OR_COOLDOWN"}))
+                                                            os.environ.get("GITHUB_RUN_ID"),
+                                                            os.environ.get("BULK_CURRENT_FAILED") == "true"):
+        print(json.dumps({"dispatched": False, "reason": "BULK_RUN_ACTIVE_COOLDOWN_OR_FAILURE_BACKOFF"}))
         return 0
     api("POST", f"{workflow}/dispatches", {"ref": "main", "inputs": {"mode": "bulk"}})
     print(json.dumps({"dispatched": True, "mode": "bulk"}))

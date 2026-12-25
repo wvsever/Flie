@@ -1,0 +1,419 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2908a792b32ad059032645a9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "3fe631970ceb3694de80012ff46de9f9175202b7",
+  "startedAt": "2026-12-24T23:00:17Z",
+  "completedAt": "2026-12-24T23:11:53Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-nonresidential-energy-guidance",
+      "sourceSha256": "fff81793bac4c06199f9ae054882b5888e59787fbcd2a2b04aec3e87241d217c"
+    },
+    {
+      "sourceId": "flemish-nonresidential-renovation-obligation",
+      "sourceSha256": "0a3d9dbb026f62887f7e9abd369e3acc381bbca8f4809bafe35cb903f51a2ac0"
+    },
+    {
+      "sourceId": "flemish-renovation-obligation-circular-omg-veka-2022-1",
+      "sourceSha256": "10be3f3d18c2fd2030ddcb1e102a6459ac88a7e87713c603ce41406cae9c06ae"
+    }
+  ],
+  "assigned": [
+    "lk-b02d3e2f-6bbc-421d-bbd6-aa93226a180b",
+    "lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2",
+    "lk-c8fc7cc6-3b58-4232-8088-fde52a529511",
+    "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9850 propositions (worktree at main ea13c6262a79 with the corrections); no warning names a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9850 records, 4115 edges: 0 error(s), 60 warning(s), 0 dependency cycle(s); no warning names a changed or new record"
+    },
+    {
+      "command": "validate.proposition fr-d1d83152-dd9b-48bc-87d1-2dfd3c0fc00a and validate.history fr-83f5a9f0-e66d-41d8-80c5-c3afdeeb9a37",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 8 records at main 3fe631970ceb (expectedDigests matched, only INFO DIFFERS_FROM_MAIN/NEW_RECORD); history requires an IMPROVEMENT chain from the four starting digests; 4 new successor records"
+    }
+  ],
+  "notes": "lk-c7c0c39d split into lk-a9d363f1-98f7-4f42-b5a7-414d97c6654b and lk-ffc94f5c-fdc7-4a45-aae4-585209748dc7; lk-c8fc7cc6 split into lk-37e7279f-d1f8-4723-b71b-e666aec9fba3 and lk-77df1db1-c8a7-47f9-9391-f72662287b27 (art. 9.2.6/3 covered by lk-25e7344b-1f73-48fa-a24c-fd4d617273ec); lk-b02d3e2f and lk-dada9d71 corrected. No record has a typed edge to either split original; lk-25e7344b-1f73-48fa-a24c-fd4d617273ec, lk-afe34239-0d12-42db-ba41-5d4e4e117c63 and lk-570153cb-6230-44ab-94e7-357d9dad9bc7 (unassigned, not edited) refer to lk-c8fc7cc6 in text.",
+  "items": [
+    {
+      "propositionId": "lk-b02d3e2f-6bbc-421d-bbd6-aa93226a180b",
+      "inputSha256": "7c1bc7604a449640d411fa1bd9fd8a8831b7705b5c388599ea8f6104f084eb54",
+      "outputSha256": "3d89704555abb86627793273999070adbf406bfa21f337ac8b0e3c846b9094e0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The title names no instrument or article and the record joins two parallel provisions with different addressees: art. 6.7.5 § 1 (buildings of art. 6.7.2, over 1 GWh) and art. 6.7.10 § 1 (public organisations, art. 6.7.7), with the enabling and lapse rules of Energiedecreet art. 7.7.3 § 1. The texts are identical, so the rule is not misstated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e10"],
+          "proposedCorrection": "Retitle with Energiedecreet art. 7.7.3 § 1 and Energiebesluit arts. 6.7.5 § 1 and 6.7.10 § 1, and state the two addressee groups in the actor.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Retitled with Energiedecreet art. 7.7.3, § 1 and Energiebesluit arts. 6.7.5, § 1 and 6.7.10, § 1 with their version dates; the actor now names the general regime (art. 6.7.5, buildings of art. 6.7.2: 'De eigenaar, erfpachter of opstalhouder van de gebouwen, als vermeld in artikel 6.7.2,', e24) and the public-organisation regime (art. 6.7.10: 'legt de publieke organisatie die eigenaar, erfpachter of opstalhouder is van het gebouw', e25).",
+          "resolutionEvidence": ["e1", "e5", "e10", "e24", "e25"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The title names no instrument, article or version, and the record silently combines the private regime (Energiebesluit art. 6.7.5, § 1) and the identical public-organisation regime (art. 6.7.10, § 1) with the decree basis (Energiedecreet art. 7.7.3, § 1, sixth paragraph).",
+          "proposedCorrection": "Retitle as 'Energiedecreet art. 7.7.3, § 1 and Energiebesluit arts. 6.7.5, § 1 and 6.7.10, § 1 (versions from 21 March and 16 April 2026): five-year deferral of the rooftop PV obligation for demolition with rebuilding or roof replacement' and state that 6.7.10 applies to public organisations.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as f1: the title names the instruments, articles and versions (decree version 1540854 from 21 March 2026; implementing versions 1536387 and 1536395 from 16 April 2026), and the actor states that art. 6.7.10 is the public-organisation regime (e25).",
+          "resolutionEvidence": ["e1", "e5", "e10", "e25"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] The precise suspension effect of a demolition-permit appeal on the statutory five-year lapse is not established by the archived extracts alone; the proposition correctly avoids automatic extension but remains incomplete for operational deadline calculation.",
+          "proposedCorrection": "Reconcile the cited first-lid sentence and second/third paragraphs of the implementing articles with the decree lapse provisions, and the relevant permit appeal timeline; preserve unknown rather than infer an extension.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e3", "e4", "e9", "e13"],
+          "resolutionNote": "Verified in the archived Codex text of art. 6.7.5, § 1 (version 1536387, passage p-deda41d559a8b5b6a7f0934b; art. 6.7.10, § 1 is identical, version 1536395): the first paragraph has six sentences and its fifth is 'Het uitstel gaat in vanaf de betekening van de beslissing en bedraagt vijf jaar.' (e7); the second and third paragraphs are the three-year permit and two-year offer terms (e16, e17); the appeal sentence 'schorst de termijnen, vermeld in het eerste lid, vijfde zin, het tweede lid en het derde lid' (e9, e13) therefore suspends the five-year deferral itself as well as both presentation terms. The record now says so. Energiedecreet art. 7.7.3, § 1 (version 1540854) caps the deferral at five years from its start (e2) and states the three-, two- and five-year lapse rules (e3, e4) without any suspension; whether the implementing suspension can extend the deferral or its lapse beyond that cap is not settled by the archived texts and is kept as an explicit unknown in the exception, timing and limitations.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e7",
+            "e9",
+            "e11",
+            "e13",
+            "e16",
+            "e17",
+            "p-deda41d559a8b5b6a7f0934b",
+            "p-829ed911f692bebcb705ef0f",
+            "p-3684105e16f48011aa3ed40a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3684105e16f48011aa3ed40a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deda41d559a8b5b6a7f0934b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829ed911f692bebcb705ef0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24b2e2bc79c2d47c91312df3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94ef88f7259fac125f3fa6fb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any case law or official interpretation on whether the implementing suspension can exceed the five-year limit of Energiedecreet art. 7.7.3, § 1 (none archived)"
+      ],
+      "notes": "Appeal suspension stated as the text says (five-year deferral and both presentation terms), with the decree cap beside it and their interaction kept unknown; title and actor name the instruments and the two regimes.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2",
+      "inputSha256": "960742d9c6d1fda1e6db30a45d4bca56ee0dd18ce654db720fa7e9703669d04c",
+      "outputSha256": "c4cf93a559ddb8de17efdc83083b2fbd1ce372ee2f95cb61d06cc2c88df40613",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two independent thresholds of Energiebesluit art. 9.3.1: the 5% renewable share of § 4 for large non-residential units forming a building transferred as a whole, and the date-dependent minimum labels of § 2, second paragraph, b) for small units in buildings not transferred as a whole or not fully non-residential; they have different addressees, triggers and measures.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into one record for § 4 (5% renewable share, deeds from 1 January 2023, § 5 existing-EPC exception) and one record for § 2, second paragraph, b) (labels D 2023, C 2028, C 2035, B 2040, A 2045), each with the § 3 option where relevant; keep the guidance as context only.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 9.3.1 (version 1546003 from 1 September 2026): § 4 ('§4. Naast de verplichtingen vermeld in paragraaf 1 behalen grote niet-residentiële eenheden die samen een niet-residentieel gebouw vormen, die in totaliteit worden verkocht,', passage p-4c699504935b8857f61e03d0) and § 2, second paragraph ('In afwijking van het eerste lid behaalt elke kleine niet-residentiële eenheid het volgende minimaal energieprestatielabel:', passage p-2163353dacfe20a89d31ad49) have different addressees, triggers and measures. Split into lk-a9d363f1-98f7-4f42-b5a7-414d97c6654b (§ 4, 5% renewable share, deeds from 1 January 2023, § 5 exception) and lk-ffc94f5c-fdc7-4a45-aae4-585209748dc7 (§ 2, second paragraph, b): D 2023, C 2028, C 2035, B 2040, A 2045, with the § 3 option and § 5 exception); guidance kept as context only. The original is SPLIT with its text and history kept.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e7",
+            "e8",
+            "e9",
+            "e11",
+            "e12",
+            "p-4c699504935b8857f61e03d0",
+            "p-2163353dacfe20a89d31ad49",
+            "p-9ac43d1d3c75426d279a6a0b",
+            "p-981f9de02d8dd171f9b4b6a6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e4", "e5", "e7", "e8", "e9", "e17", "e18"],
+          "explanation": "[Opus claude-w25-rev-b f1] The record states two distinct rules with different subjects and conditions: (a) art. 9.3.1, § 4: large non-residential units forming a building sold, exchanged, donated, contributed or put wholly under a building right or long lease with a deed from 1 January 2023 also reach a 5% renewable share within six years; (b) art. 9.3.1, § 2, second paragraph, 1° to 5°, b): small non-residential units in a building not transferred as a whole or not wholly non-residential reach D (deeds from 2023), C (2028 and 2035), B (2040) and A (2045). It also carries the § 3 option and the § 5 existing-EPC exception. One rule per record is not met.",
+          "proposedCorrection": "Split into (1) an art. 9.3.1, § 4 threshold record for the 5% renewable share of large units (with the § 5 exception and the note that 'or label E' is guidance only) and (2) an art. 9.3.1, § 2, second paragraph, b) record for the partial/mixed small-unit label schedule (with the § 3 option and § 5 exception). Keep the whole-building small-unit labels (§ 2, first paragraph and second paragraph, a)) out or as a separate record.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same split as f1. The whole-building small-unit labels (§ 2, first paragraph, and points a)) are not carried into either successor; lk-ffc94f5c-fdc7-4a45-aae4-585209748dc7 names them as a separate category. The 'or label E' wording is stated as guidance only in lk-a9d363f1-98f7-4f42-b5a7-414d97c6654b.",
+          "resolutionEvidence": [
+            "e1",
+            "e4",
+            "e7",
+            "e8",
+            "e9",
+            "e17",
+            "e18",
+            "p-2163353dacfe20a89d31ad49"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c699504935b8857f61e03d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2163353dacfe20a89d31ad49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ac43d1d3c75426d279a6a0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-883972d4fd90e42815fdae35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "The ministerial method for calculating the 5% renewable share (not identified or archived)"
+      ],
+      "notes": "Compound threshold record split into two atomic successors; no record has a typed edge to the original.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-a9d363f1-98f7-4f42-b5a7-414d97c6654b",
+        "lk-ffc94f5c-fdc7-4a45-aae4-585209748dc7"
+      ]
+    },
+    {
+      "propositionId": "lk-c8fc7cc6-3b58-4232-8088-fde52a529511",
+      "inputSha256": "8aa5e706849cef820c503d95a2752554a52c279e1e23d8a7054a2dafb845a94e",
+      "outputSha256": "c153b1563a1fd8c91a18c0691b25cc574a4ffed37442ff3bc018c6d1488f6b9c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins three demolition exemptions attached to three different duties (art. 9.2.6/2 continuous EPC for large units from 2024, 2025 or 2026; art. 9.2.6/3 label E for large units from 2030, 2028 for public users; art. 9.2.7/3 labels for small units from 2030), plus commentary on transfer duties and the art. 9.3.2 renovation exemption. The notification deadline runs from the start of each duty, so the record cannot state one operative deadline; the art. 9.2.6/3 exemption is already held in lk-25e7344b-1f73-48fa-a24c-fd4d617273ec.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e10", "e13"],
+          "proposedCorrection": "Split into one exemption record per article (9.2.6/2 and 9.2.7/3; for 9.2.6/3 rely on or link to lk-25e7344b), each tied to the start date of its duty; move the transfer-duty and art. 9.3.2 comparisons out to their own records or limitations.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. 9.2.6/2 (version 1483079, passage p-5c69255d59a4c361b4c4bcc3), 9.2.6/3 (version 1508362, passage p-250ccb99a9311fb47c8e0214) and 9.2.7/3 (version 1508363, passage p-26c8c70646ccbcfd45e8f678): each article has its own demolition derogation ('In afwijking van het eerste lid ...') whose notice runs 'uiterlijk één maand voor de verplichting, vermeld in het eerste lid, in werking treedt', i.e. before that article's own duty (2024/2025/2026, 2030 or 2028, 2030). The reviewer prevails over claude-w25-rev-b's PASS because one notification deadline cannot be stated across three start dates. Split into lk-37e7279f-d1f8-4723-b71b-e666aec9fba3 (art. 9.2.6/2) and lk-77df1db1-c8a7-47f9-9391-f72662287b27 (art. 9.2.7/3, EXCEPTION_TO lk-afe34239-0d12-42db-ba41-5d4e4e117c63); the art. 9.2.6/3 exemption is already held with the same conditions in lk-25e7344b-1f73-48fa-a24c-fd4d617273ec, so no successor duplicates it. The transfer-duty and art. 9.3.2 comparisons are reduced to a limitation in each successor.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e13",
+            "e14",
+            "e16",
+            "p-5c69255d59a4c361b4c4bcc3",
+            "p-250ccb99a9311fb47c8e0214",
+            "p-26c8c70646ccbcfd45e8f678"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus claude-w25-rev-b f1] The demolition exemptions of arts. 9.2.6/3 and 9.2.7/3 are also stated as exceptions inside the obligation records lk-25e7344b and lk-afe34239; this cross-article exception record is not linked to them or to an art. 9.2.6/2 obligation record.",
+          "proposedCorrection": "Add EXCEPTION_TO relationships to lk-25e7344b and lk-afe34239 (and to the art. 9.2.6/2 obligation record if one exists).",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The art. 9.2.7/3 successor lk-77df1db1-c8a7-47f9-9391-f72662287b27 carries EXCEPTION_TO lk-afe34239-0d12-42db-ba41-5d4e4e117c63, supported by 'In afwijking van het eerste lid dienen kleine niet-residentiële eenheden die in hun geheel afgebroken worden, niet te voldoen aan de verplichting' (passage p-26c8c70646ccbcfd45e8f678). No edge to lk-25e7344b-1f73-48fa-a24c-fd4d617273ec is needed because that record itself states the art. 9.2.6/3 demolition exemption; no art. 9.2.6/2 obligation record exists, so lk-37e7279f-d1f8-4723-b71b-e666aec9fba3 has no EXCEPTION_TO edge (stated in its limitations).",
+          "resolutionEvidence": [
+            "e10",
+            "e16",
+            "p-26c8c70646ccbcfd45e8f678",
+            "p-5c69255d59a4c361b4c4bcc3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c70646ccbcfd45e8f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "DUPLICATE",
+          "note": "art. 9.2.6/3 demolition exemption held in lk-25e7344b-1f73-48fa-a24c-fd4d617273ec"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d44efd78f554f65197013ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9214ca26b4ce482ab2913d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial rules on the form and content of the demolition notice (not archived)"
+      ],
+      "notes": "Compound exception record split into two atomic successors (arts. 9.2.6/2 and 9.2.7/3); art. 9.2.6/3 is covered by lk-25e7344b. No record has a typed edge to the original; lk-25e7344b, lk-afe34239 and lk-570153cb (unassigned, not edited) name it in text.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-37e7279f-d1f8-4723-b71b-e666aec9fba3",
+        "lk-77df1db1-c8a7-47f9-9391-f72662287b27"
+      ]
+    },
+    {
+      "propositionId": "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e",
+      "inputSha256": "c843a8ebbc44a17f5c3d941ba7b73a1dc2aa8b7f1262fba9351b248b81a0df8d",
+      "outputSha256": "f4c5e3333807e54ce79fc28dd0ce751d2e63ff7d5df88b5611dd0bb9c737ac60",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The title leads with the Vlaanderen guidance page; the rule rests on Energiedecreet art. 11.1/1.2 and Energiebesluit art. 9.4.1, which the content quotes correctly, so the binding text should lead.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Retitle as 'Energiedecreet art. 11.1/1.2 (version from 21 March 2026) with Energiebesluit art. 9.4.1 (version from 10 July 2026): ...' and keep the guidance as context.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Retitled to lead with Energiedecreet art. 11.1/1.2 (version 1540859 from 21 March 2026) and Energiebesluit art. 9.4.1 (version 1546008 from 10 July 2026); the Vlaanderen.be page is mentioned only as guidance in the timing entry.",
+          "resolutionEvidence": ["e2", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus claude-w25-rev-b f1] The title starts with the Vlaanderen guidance page; the binding Energiedecreet art. 11.1/1.2 and Energiebesluit art. 9.4.1 should lead, with the guidance only as a pointer. The guidance is correctly flagged as not law, so this is presentational.",
+          "proposedCorrection": "Retitle as 'Energiedecreet art. 11.1/1.2 (version from 21 March 2026) with Energiebesluit art. 9.4.1 (version from 10 July 2026): ...' and keep e1 only as guidance evidence.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as f1; e1 is used only as guidance evidence.",
+          "resolutionEvidence": ["e1", "e2", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] The 31 December 2025 deadline is drawn from a statutory version beginning 21 March 2026 and an implementing version beginning 10 July 2026. The record bounds historical use but the title could be read as a verified historic obligation; the contemporaneous exception and calculation regime remain unverified.",
+          "proposedCorrection": "Obtain the versions in force on 31 December 2025 and applicable ministerial instruments; qualify title as later archived wording until verified. Keep >70 kW 2029 separately.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e7", "e10"],
+          "resolutionNote": "The archived Energiedecreet holds only art. 11.1/1.2 version 1540859 (from 21 March 2026) and the Energiebesluit only art. 9.4.1 version 1546008 (from 10 July 2026); no version in force on 31 December 2025 is archived. The title, the timing entry and the single-installation exception now say that the law in force on that date, and any exemption or calculation rule then applicable, is unknown and that past compliance must not be assessed from this record; the 2029 70 kW step stays a separate timing entry.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e5",
+            "p-919799b66148ab8069308a60",
+            "p-cb4d0d876dfbd7e6d42cfe18"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-919799b66148ab8069308a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb4d0d876dfbd7e6d42cfe18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d44efd78f554f65197013ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Versions of Energiedecreet art. 11.1/1.2 and Energiebesluit art. 9.4.1 in force before 21 March 2026 and 10 July 2026 (not archived)",
+        "Ministerial calculation method for nominal power (not identified)"
+      ],
+      "notes": "Binding text leads the title; the unarchived law in force on 31 December 2025 is stated as unknown.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ]
+}

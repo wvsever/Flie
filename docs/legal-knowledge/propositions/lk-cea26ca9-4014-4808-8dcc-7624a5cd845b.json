@@ -278,6 +278,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "van het KBO- en/of AVW-nummer."
+    },
+    {
+      "id": "e28",
+      "sourceId": "rsz-checkinatwork-portal",
+      "sourceSha256": "02f190d403ca9a68fb8c722f79599d10db2fcfd2eae31a6267765321f77b386c",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "30/07/2026 Check in and out at work voor werken in onroerende staat vanaf 1 april 2027"
+    },
+    {
+      "id": "e29",
+      "sourceId": "rsz-checkinatwork-portal",
+      "sourceSha256": "02f190d403ca9a68fb8c722f79599d10db2fcfd2eae31a6267765321f77b386c",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Vanaf die datum zal het niet meer mogelijk zijn om de aanwezigheidsregistratie voor werken in onroerende staat in Check in at work te registreren."
+    },
+    {
+      "id": "e30",
+      "sourceId": "rsz-checkinatwork-webservice-page",
+      "sourceSha256": "eb74d0eebe5780958f9a9abfce3374c77fa9f2c477d6302b59965c844246e284",
+      "passageId": "p-b98d0f43702bce13aae722c8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Met de REST-webservice van Check in and out at work integreert u het beheer van de aanwezigheden gemakkelijk in uw bestaande systeem."
+    },
+    {
+      "id": "e31",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "sourceSha256": "799a532c9378a5a4f47ea618c589260d59bdae2e948df210a0f78c54db04a734",
+      "passageId": "p-c1ece5c8a28d3fb7504db1c8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de aanwezigheden van hun werkers in Check in and out at work kunnen registreren, en"
     }
   ],
   "actor": {
@@ -306,12 +346,25 @@
       "evidenceIds": ["e6", "e10"]
     },
     {
-      "text": "RSZ guidance on reading back through the webservice (webservice page and REST user guide 1.4, INSTRUCTION, not law): an employer can consult the registrations of its staff and its subcontractors, by id or by search; a webservice user is always tied to the employer holding the certificate, so consultation is limited to that employer's registrations or those of its chain of subcontractors (a registration outside it returns 'not found'); searching a subcontractor's registrations needs the Catena declaration reference; a software supplier must use its client's certificate to read, its own allowing only creation.",
-      "evidenceIds": ["e11", "e12", "e13", "e14", "e15", "e16", "e17", "e18"]
+      "text": "RSZ guidance on reading back through the webservice (webservice page and REST user guide 1.4; technical guidance for the service Check in and out at work, which RSZ announces for works in immovable property from 1 April 2027, not for the current Checkinatwork service; INSTRUCTION, not law): an employer can consult the registrations of its staff and its subcontractors, by id or by search; a webservice user is always tied to the employer holding the certificate, so consultation is limited to that employer's registrations or those of its chain of subcontractors (a registration outside it returns 'not found'); searching a subcontractor's registrations needs the Catena declaration reference; a software supplier must use its client's certificate to read, its own allowing only creation.",
+      "evidenceIds": [
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e30",
+        "e31",
+        "e28",
+        "e29"
+      ]
     },
     {
-      "text": "RSZ's CIaO Management guide (INSTRUCTION, not law; it presents CIaO as the online service for the cleaning sector): employers and RSZ consult and manage registrations in the CIaO Management web application; an employer sees its own employees' registrations, its subcontractors' registrations in the declaration of works and those of workers registered for that declaration even if their employer is not part of it; searches and exports cover at most 100 days (export at most 100,000 lines); a change can be requested from RSZ within 30 days of the registration date, for now only of the enterprise number or the declaration-of-works number.",
-      "evidenceIds": ["e19", "e20", "e21", "e22", "e23", "e24", "e25", "e26", "e27"]
+      "text": "RSZ's CIaO Management guide (also guidance for Check in and out at work, not for the current Checkinatwork service; the guide itself still describes it as the service for the cleaning sector; INSTRUCTION, not law): employers and RSZ consult and manage registrations in the CIaO Management web application; an employer sees its own employees' registrations, its subcontractors' registrations in the declaration of works and those of workers registered for that declaration even if their employer is not part of it; searches and exports cover at most 100 days (export at most 100,000 lines); a change can be requested from RSZ within 30 days of the registration date, for now only of the enterprise number or the declaration-of-works number.",
+      "evidenceIds": ["e19", "e20", "e21", "e22", "e23", "e24", "e25", "e26", "e27", "e28", "e29"]
     }
   ],
   "exceptions": [],
@@ -323,12 +376,12 @@
   ],
   "quantities": [],
   "limitations": [
-    "Read from the archived Justel consolidated text of the royal decree of 11 February 2014 (updated to 19 December 2022). The amending royal decree of 16 September 2026 (in force 1 January 2027) changes arts. 1, 4, 7 to 11 and not art. 17, according to lk-3c073326-274c-41a4-b7e3-217331ef2a2a; that was not re-checked here.",
+    "Read from the archived Justel consolidated text of the royal decree of 11 February 2014 (updated to 19 December 2022). The amending royal decree of 16 September 2026 (in force 1 January 2027) amends arts. 1, 4, 7, 8, 9 and 11, repeals art. 10 and does not amend art. 17 (checkinatwork-amendment-royal-decree-2026-09-16; see lk-3c073326-274c-41a4-b7e3-217331ef2a2a).",
     "Art. 17 refers to art. 31bis, § 1, first paragraph, 1° to 6°. In the current archived Welfare Act art. 31bis lists eight categories (4° to 6° being design, execution and execution-control management); whether art. 17's references were written against the same numbering was not verified against the 2013 text of art. 31bis. The client ('opdrachtgever', art. 31septies, third paragraph, 2°) is not named in art. 17 as archived; RSZ's notice of 23 October 2026 on client access is recorded in lk-d952d541-6347-4755-81a0-72dac444becd and is guidance, not law.",
-    "The decree defines no machine-to-machine interface. RSZ guidance now archived (webservice page, REST user guide 1.4, CIaO Management guide) documents a read-back route for an employer's own software and a web application; neither text names art. 17 or says that it is the application art. 17 requires.",
+    "The decree defines no machine-to-machine interface. RSZ guidance now archived (webservice page, REST user guide 1.4, CIaO Management guide) documents a read-back route for an employer's own software and a web application of Check in and out at work, not of the current Checkinatwork service; none of these texts names art. 17 or says that it is the application art. 17 requires.",
     "For Flie: this is the legal route by which a company itself consults the official presence registrations of its own workers. A registration counts as confirmed only on the authoritative service's own answer; Flie's internal time records are never the official registration, and a consultation through this application is personal-data processing that needs its own purpose and access control in the company (product inference, no block).",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
-    "Follow-up 2026-12-10: the read-back limitation is settled at guidance level: the REST webservice (/presenceRegistrations/{id} and /search) and CIaO Management let an employer read its own and its subcontracting chain's registrations (rsz-checkinatwork-webservice-page, rsz-checkinatwork-rest-user-guide-1-4, rsz-checkinatwork-employer-management-guide; all guidance, not law). Two conditions were added. Still open: whether these are the art. 17 application in law; how site management, the principal and the safety coordinator (art. 17, 3° to 5°) consult, which no new text describes; the management guide addresses the cleaning sector and is undated, so its 2027 construction use is not confirmed."
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "Follow-up 2026-12-10: the read-back limitation is settled at guidance level for Check in and out at work only: the REST webservice (/presenceRegistrations/{id} and /search) and CIaO Management let an employer read its own and its subcontracting chain's registrations (rsz-checkinatwork-webservice-page, rsz-checkinatwork-rest-user-guide-1-4, rsz-checkinatwork-employer-management-guide; all guidance, not law). Two conditions were added. Still open: whether these are the art. 17 application in law; how site management, the principal and the safety coordinator (art. 17, 3° to 5°) consult, which no new text describes; the management guide addresses the cleaning sector and is undated, so its 2027 construction use is not confirmed."
   ],
   "secondOpinions": [
     {
@@ -338,14 +391,5 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#follow-up-check-of-9-december-2026-the-13-new-propositions"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
-    "propositionSha256": "f9a08b01b89305e2bc2bb8d903c6a2ab25b4e6ec8b3c0c5bda96f67671e14283",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 17 and 18 of the royal decree of 11 February 2014 and arts. 31bis and 31septies of the Welfare Act were read in full, with RSZ's webservice page, REST user guide 1.4 and CIaO Management guide (guidance, marked as such); the five groups of art. 17 match the Act's numbering. It applies to a construction company that reads back its official registrations."
-  }
+  "review": null
 }

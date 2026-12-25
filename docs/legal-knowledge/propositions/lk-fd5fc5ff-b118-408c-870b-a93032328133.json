@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-fd5fc5ff-b118-408c-870b-a93032328133",
   "kind": "definition",
   "title": "An enterprise number and an establishment-unit number have 10 digits, the last two being check digits; enterprise numbers are written ZNNN.NNN.NNN with Z equal to 0 or 1 and establishment-unit numbers Z.NNN.NNN.NNN with Z from 2 to 8; a deleted enterprise number is never reassigned (Royal decree of 24 June 2003, arts. 3 to 7)",
@@ -135,6 +135,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(NOTA : Raadpleging van vroegere versies vanaf 30-06-2003 en tekstbijwerking tot 07-08-2020)"
+    },
+    {
+      "id": "e14",
+      "sourceId": "enterprise-number-royal-decree-2003-06-24",
+      "sourceSha256": "104d711954d9599ec645bfe90d7fedd1957c4ec23994b70e4b88a42b53c31be6",
+      "passageId": "p-85c0c1ac35ce1d05ae0b57db",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<KB 2018-12-21/74, art. 4, 002; Inwerkingtreding : 11-02-2019>"
+    },
+    {
+      "id": "e15",
+      "sourceId": "enterprise-number-royal-decree-2003-06-24",
+      "sourceSha256": "104d711954d9599ec645bfe90d7fedd1957c4ec23994b70e4b88a42b53c31be6",
+      "passageId": "p-88dd51118eb512bf16da781a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<KB 2018-12-21/74, art. 5, 002; Inwerkingtreding : 11-02-2019>"
     }
   ],
   "actor": {
@@ -183,14 +203,18 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-780d9ef1-f339-41fe-8732-1c158757b304",
-    "propositionSha256": "f364395386c9422c85a6ee87e79f63b3b6ac6472249f0779462ff698aad4334a",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 3, 5, 6 and 7 of the Royal Decree of 24 June 2003 read in the saved Justel text; the ten digits, the two formats, the check digits and the transfer rules match, and the decree gives no check-digit formula. It applies to a company storing enterprise numbers of clients and subcontractors in Flie."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2019-02-11",
+      "evidenceIds": ["e14", "e15"],
+      "note": "Latest start among the parts this record states: the present wording of Arts. 5 and 6 of the Royal Decree of 24 June 2003 on transfer (\"registered entity\"), changed by the Royal Decree of 21 December 2018. The number format (Art. 3) and the ban on reuse (Art. 7) carry no marker and apply from 1 July 2003."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-1d8287a9-ef3d-406c-93e4-02e3fb100efa",
   "kind": "reference",
   "title": "Fedris declaration form: the employment and wage part asks for the social-insurance worker code or category, joint committee, full-time or part-time contract, days per week, average weekly hours of the victim and of the reference person, pay method and basic pay, end-of-year bonus, other benefits, function change, hours lost on the accident day and the wage lost for them, and the name of the prevention adviser (form, not law)",
@@ -168,6 +168,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "56 Is de getroffene een gepensioneerde die een beroepsactiviteit blijft uitoefenen?"
+    },
+    {
+      "id": "e17",
+      "sourceId": "fedris-accident-form-standard",
+      "sourceSha256": "03f719bb9e384eeae1afbd8042919d5d9901951f814eaac2c1f8fb86298ae2ba",
+      "passageId": "p-1aab744dd6cd721fc27fc925",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "AANGIFTE VAN ARBEIDSONGEVAL vanaf 1/7/2022"
     }
   ],
   "actor": {
@@ -213,14 +223,18 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "afba7223db5598b0d775e36178d728c24ce7728b20730184a4350b2aaa078f6c",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: the archived Fedris declaration forms show fields 39 and 49 to 62 and the prevention adviser's name as listed. It is a form, not law, and applies to an employer declaring a worker's accident."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2022-07-01",
+      "evidenceIds": ["e17"],
+      "note": "Start printed on the Fedris standard form (\"vanaf 1/7/2022\"). This is the start of the form model, not of a rule of law. The archived A4 version, from which some fields are quoted, carries no date; the standard form has the same fields 59 to 62 and the name of the prevention adviser. The same questions may have been on an earlier model."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date on the archived form; a newer form model was not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

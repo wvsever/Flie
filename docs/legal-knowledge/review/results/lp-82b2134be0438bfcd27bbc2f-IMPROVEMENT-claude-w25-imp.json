@@ -1,0 +1,409 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-82b2134be0438bfcd27bbc2f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "1e86a847a9e3e62493e3bb5d3d8aa255975604df",
+  "startedAt": "2026-12-24T00:54:25Z",
+  "completedAt": "2026-12-24T01:06:02Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688"
+    },
+    {
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0"
+    },
+    {
+      "sourceId": "flemish-municipal-permit-acts-list-decree-2026-02-06",
+      "sourceSha256": "b660c8885b7fe0fab488461290240717f52214cff86782f4d201a613a6d2988a"
+    },
+    {
+      "sourceId": "vcro-codex",
+      "sourceSha256": "ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad"
+    }
+  ],
+  "assigned": [
+    "lk-27de0adf-6522-4fbf-8fc8-fd8e856ae2ae",
+    "lk-37266f26-5470-481e-8120-7c63d2521295",
+    "lk-9214f558-c222-4ede-8c17-1455dd1f06da",
+    "lk-986ac01e-8dc7-4eee-9d9d-9f428497eb0a",
+    "lk-f5370e3d-d059-4017-be9b-d9c588017642",
+    "lk-fd967c51-b2ef-42fc-8552-d8fd70f9b79e"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 in a worktree at main 1e86a847a9e3 with the corrections (9051 propositions)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9051 records, 3082 edges, 0 errors, 0 dependency cycles, 30 warnings elsewhere"
+    },
+    {
+      "command": "validate.proposition fr-8d0b5130-3a24-4b5d-9397-1e8e294884fb and validate.history fr-fd95f273-9cfc-4519-be9d-f5ac639d2070",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 8 records (6 corrected, 2 new) at main 1e86a847a9e3; every original's current digest equals its starting digest; history requires one IMPROVEMENT item per changed original"
+    }
+  ],
+  "notes": "Improvement of the art. 10 and art. 6.1 successors after the blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b of package lp-84e1325481b18ad24ed2b75a. Unassigned twins with the same actor wording and without the Rainwater Regulation cross-reference (lk-98971afd, lk-22df8b82, lk-40d064fa) were not edited.",
+  "items": [
+    {
+      "propositionId": "lk-27de0adf-6522-4fbf-8fc8-fd8e856ae2ae",
+      "inputSha256": "820c5ba05844dcf29d2d7cb151b5eebfba7759def89f94c42e228154c094e083",
+      "outputSha256": "ada8d2b32371fcdb67c9c63a7ce3fb9d97be61f44b28f70456677aea2a448069",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e2", "e3"],
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two separate exemptions of art. 10: item 4° (customary underground constructions and connections, amended by the markers (2), (4) and (5)) and item 5° (customary appurtenances, never amended and not limited to underground works). They have distinct triggers and independently amendable wording; the timing entry concerns item 4° only. This is the same compound pattern that caused the predecessor split.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into one record for art. 10, 4° (with the hemelwater timing from 1 January 2025) and one record for art. 10, 5° (customary appurtenances, no timing entry).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 10, 4° ('gebruikelijke ondergrondse constructies en aansluitingen [2 , zoals ...]2', with amendment markers 2, 4 and 5) and 5° ('gebruikelijke aanhorigheden;', no marker) are separately numbered items with distinct objects and separately amended wording. Split into lk-a99f1e06-3e86-4de6-9cff-a07a4f45d14a (art. 10, 4°, with the 'hemelwater' timing from marker 5, in force 1 January 2025) and lk-ecbe7c6e-a024-4288-9eb6-c43512d4dedd (art. 10, 5°, no timing entry); each carries SPLIT_FROM to this record, which is kept as SPLIT with both successorIds.",
+          "resolutionEvidence": ["p-768bbeec3c015f9fc1e3feaf", "p-d8980cd901f08830c10c119d"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two separately numbered exemptions of art. 10: item 4° (customary underground constructions and connections, amended by markers 2, 4 and 5) and item 5° (customary appurtenances, unamended and not limited to underground works). They have distinct triggers and independently amendable wording, which is the reason given for splitting the predecessor; no justification for keeping them together is recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Split into one record for art. 10, 4° (with the 'hemelwater' timing from marker 5) and one record for art. 10, 5° (customary appurtenances), each with its own conditions and SPLIT successor edges; keep this record as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 10, 4° ('gebruikelijke ondergrondse constructies en aansluitingen [2 , zoals ...]2', with amendment markers 2, 4 and 5) and 5° ('gebruikelijke aanhorigheden;', no marker) are separately numbered items with distinct objects and separately amended wording. Split into lk-a99f1e06-3e86-4de6-9cff-a07a4f45d14a (art. 10, 4°, with the 'hemelwater' timing from marker 5, in force 1 January 2025) and lk-ecbe7c6e-a024-4288-9eb6-c43512d4dedd (art. 10, 5°, no timing entry); each carries SPLIT_FROM to this record, which is kept as SPLIT with both successorIds.",
+          "resolutionEvidence": ["p-768bbeec3c015f9fc1e3feaf", "p-d8980cd901f08830c10c119d"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 10 names no actor and applies to whoever carries out the act on public domain or on land that will become public domain (for example a private developer laying out roads to be transferred); the actor text narrows it to road, utility and civil-engineering contractors and public managers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the item names no actor: whoever carries out the act, typically the public manager, a developer of land to be transferred to the public domain, and their contractors.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: art. 10 opens 'is niet nodig voor de uitvoering van de volgende handelingen op openbaar domein of op een terrein dat na de handelingen tot het openbaar domein zal behoren' and names no actor. The actor text now says so and gives the public manager, a developer of land to be transferred to the public domain and their contractors only as examples.",
+          "resolutionEvidence": ["p-768bbeec3c015f9fc1e3feaf"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-a99f1e06-3e86-4de6-9cff-a07a4f45d14a",
+        "lk-ecbe7c6e-a024-4288-9eb6-c43512d4dedd"
+      ],
+      "notes": "Split into lk-a99f1e06-3e86-4de6-9cff-a07a4f45d14a (art. 10, 4°) and lk-ecbe7c6e-a024-4288-9eb6-c43512d4dedd (art. 10, 5°); both successors state that art. 10 names no actor and carry the Rainwater Regulation 2023 art. 4 cross-reference. New digests: lk-a99f1e06-3e86-4de6-9cff-a07a4f45d14a e529d214184a20ed5c3563154a402439b9fb1a08ecc892313b37b22e3d63c124, lk-ecbe7c6e-a024-4288-9eb6-c43512d4dedd fdd2de7855fb598fca0ced17e16d8d2a322b0403786ba202971d49b42c81e6c3."
+    },
+    {
+      "propositionId": "lk-37266f26-5470-481e-8120-7c63d2521295",
+      "inputSha256": "a00fe99f6f1c52223370b54fccd71b801fce9dc7613df82e75acc8915ca68c28",
+      "outputSha256": "97e1f44565e6fd6e274f64279e5e725a38c526fe44a204f8376d071f33a3b0f2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] The archived Rainwater Regulation 2023, art. 4, last paragraph (passage p-ee8b8648599b4ed5b6bd6ebb), takes acts on public domain fully exempt under art. 10 out of that regulation but requires them to follow the ministerial code of good practice of 20 August 2012 for sewer systems; the record does not point to this linked consequence, which is stated in separate active records.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation cross-referencing the Rainwater Regulation 2023 art. 4, last paragraph (records lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 / lk-79e5a18b-750e-40be-92ff-4198872fe339).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Rainwater Regulation 2023, art. 4, last paragraph: 'Handelingen op openbaar domein die volledig van vergunning vrijgesteld zijn op basis van artikel 10 van het besluit van de Vlaamse Regering van 16 juli 2010 ... vallen niet onder dit besluit. Deze handelingen worden uitgevoerd conform het ministerieel besluit van 20 augustus 2012 ...'. Added a limitation stating this, noting that the paragraph names public domain only, with a cross-reference to lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (the active successor of the SPLIT record lk-79e5a18b).",
+          "resolutionEvidence": ["p-ee8b8648599b4ed5b6bd6ebb"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 10 names no actor and applies to whoever carries out the act on public domain or on land that will become public domain (for example a private developer laying out roads to be transferred); the actor text narrows it to road, utility and civil-engineering contractors and public managers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the item names no actor: whoever carries out the act, typically the public manager, a developer of land to be transferred to the public domain, and their contractors.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: art. 10 opens 'is niet nodig voor de uitvoering van de volgende handelingen op openbaar domein of op een terrein dat na de handelingen tot het openbaar domein zal behoren' and names no actor. The actor text now says so and gives the public manager, a developer of land to be transferred to the public domain and their contractors only as examples.",
+          "resolutionEvidence": ["p-768bbeec3c015f9fc1e3feaf"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f2] Rainwater Regulation 2023 art. 4, fifth paragraph (passage p-ee8b8648599b4ed5b6bd6ebb) takes acts on public domain fully exempt under art. 10 out of that regulation and subjects them to the 2012 sewer-system code of good practice; this record does not mention or link the companion record lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation pointing to lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (rainwater rules for art. 10 exempt acts on public domain).",
+          "resolutionNote": "Verified in the archived Rainwater Regulation 2023, art. 4, last paragraph: 'Handelingen op openbaar domein die volledig van vergunning vrijgesteld zijn op basis van artikel 10 van het besluit van de Vlaamse Regering van 16 juli 2010 ... vallen niet onder dit besluit. Deze handelingen worden uitgevoerd conform het ministerieel besluit van 20 augustus 2012 ...'. Added a limitation stating this, noting that the paragraph names public domain only, with a cross-reference to lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (the active successor of the SPLIT record lk-79e5a18b).",
+          "resolutionEvidence": ["p-ee8b8648599b4ed5b6bd6ebb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Actor text corrected (art. 10 names no actor) and the Rainwater Regulation 2023 art. 4, last paragraph, cross-reference added."
+    },
+    {
+      "propositionId": "lk-9214f558-c222-4ede-8c17-1455dd1f06da",
+      "inputSha256": "86e975592b84e9cc2d3d8ec1f88b023f42afe89992cea7255ce8a6f274e1afb1",
+      "outputSha256": "2e10934f3dd1ee8081465d8857ed95f2e65d13e216663f9a22e380ccc3ccd2ef",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] The archived Rainwater Regulation 2023, art. 4, last paragraph (passage p-ee8b8648599b4ed5b6bd6ebb), takes acts on public domain fully exempt under art. 10 out of that regulation but requires them to follow the ministerial code of good practice of 20 August 2012 for sewer systems; the record does not point to this linked consequence, which is stated in separate active records.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation cross-referencing the Rainwater Regulation 2023 art. 4, last paragraph (records lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 / lk-79e5a18b-750e-40be-92ff-4198872fe339).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Rainwater Regulation 2023, art. 4, last paragraph: 'Handelingen op openbaar domein die volledig van vergunning vrijgesteld zijn op basis van artikel 10 van het besluit van de Vlaamse Regering van 16 juli 2010 ... vallen niet onder dit besluit. Deze handelingen worden uitgevoerd conform het ministerieel besluit van 20 augustus 2012 ...'. Added a limitation stating this, noting that the paragraph names public domain only, with a cross-reference to lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (the active successor of the SPLIT record lk-79e5a18b).",
+          "resolutionEvidence": ["p-ee8b8648599b4ed5b6bd6ebb"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 10 names no actor and applies to whoever carries out the act on public domain or on land that will become public domain (for example a private developer laying out roads to be transferred); the actor text narrows it to road, utility and civil-engineering contractors and public managers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the item names no actor: whoever carries out the act, typically the public manager, a developer of land to be transferred to the public domain, and their contractors.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: art. 10 opens 'is niet nodig voor de uitvoering van de volgende handelingen op openbaar domein of op een terrein dat na de handelingen tot het openbaar domein zal behoren' and names no actor. The actor text now says so and gives the public manager, a developer of land to be transferred to the public domain and their contractors only as examples.",
+          "resolutionEvidence": ["p-768bbeec3c015f9fc1e3feaf"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f2] Rainwater Regulation 2023 art. 4, fifth paragraph (passage p-ee8b8648599b4ed5b6bd6ebb) takes acts on public domain fully exempt under art. 10 out of that regulation and subjects them to the 2012 sewer-system code of good practice; this record does not mention or link the companion record lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation pointing to lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (rainwater rules for art. 10 exempt acts on public domain).",
+          "resolutionNote": "Verified in the archived Rainwater Regulation 2023, art. 4, last paragraph: 'Handelingen op openbaar domein die volledig van vergunning vrijgesteld zijn op basis van artikel 10 van het besluit van de Vlaamse Regering van 16 juli 2010 ... vallen niet onder dit besluit. Deze handelingen worden uitgevoerd conform het ministerieel besluit van 20 augustus 2012 ...'. Added a limitation stating this, noting that the paragraph names public domain only, with a cross-reference to lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (the active successor of the SPLIT record lk-79e5a18b).",
+          "resolutionEvidence": ["p-ee8b8648599b4ed5b6bd6ebb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Actor text corrected (art. 10 names no actor) and the Rainwater Regulation 2023 art. 4, last paragraph, cross-reference added."
+    },
+    {
+      "propositionId": "lk-986ac01e-8dc7-4eee-9d9d-9f428497eb0a",
+      "inputSha256": "4ff540332236abe0c3718b7d2336fc21c5e6c99ff49971439b295508c3947491",
+      "outputSha256": "a2ddb0f45fbad276978e593b7f0ee5d304d68c6f924d66b0e8d4d5c856fbb58b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 10 names no actor and applies to whoever carries out the act on public domain or on land that will become public domain (for example a private developer laying out roads to be transferred); the actor text narrows it to road, utility and civil-engineering contractors and public managers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the item names no actor: whoever carries out the act, typically the public manager, a developer of land to be transferred to the public domain, and their contractors.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: art. 10 opens 'is niet nodig voor de uitvoering van de volgende handelingen op openbaar domein of op een terrein dat na de handelingen tot het openbaar domein zal behoren' and names no actor. The actor text now says so and gives the public manager, a developer of land to be transferred to the public domain and their contractors only as examples.",
+          "resolutionEvidence": ["p-768bbeec3c015f9fc1e3feaf"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Actor text corrected (art. 10 names no actor); the Rainwater Regulation 2023 art. 4 cross-reference, raised for the sibling records, is added here too because art. 4, last paragraph, covers every act fully exempt under art. 10 on public domain."
+    },
+    {
+      "propositionId": "lk-f5370e3d-d059-4017-be9b-d9c588017642",
+      "inputSha256": "990005d2c8a33fbda453bf6bdf282b040892e6e6f28f8287be3dfda3607a9f5e",
+      "outputSha256": "be5ce996c8a53f912b582415cc1a5047cc4ec52aead34041fa50201c14916fc1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e2"],
+          "explanation": "[Opus claude-w25-rev-a f1] The archived decree of 6 February 2026 on the limitative list of municipal permit duties (in force 1 March 2026), art. 1, first paragraph, 1°, lets a municipal council by urban-development regulation impose a permit duty for felling tall trees not part of a forest within 15 m of the dwelling or farm or business buildings, with a carve-out only for the reasons of art. 6.1, 2° to 7°. This directly limits item 1°; the record only says municipal tree regulations were not researched, although the text is archived and stated in active record lk-2172a676-6e1f-4525-a76d-5d17552973bf.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace the not-researched note with a limitation that a municipal urban-development regulation under VCRO art. 4.2.5 and art. 1, 1°, of the decree of 6 February 2026 may make this felling permit-bound, and link lk-2172a676-6e1f-4525-a76d-5d17552973bf.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified in the archived decree of 6 February 2026 on the limitative list (Codex, art. 1, version from 1 March 2026; art. 2: 'Dit besluit treedt in werking op 1 maart 2026.'): 'Voor de volgende stedenbouwkundige handelingen kan de gemeenteraad met een stedenbouwkundige verordening een vergunningsplicht invoeren: 1° hoogstammige bomen vellen die geen deel uitmaken van een bos, die liggen binnen een straal van maximaal vijftien meter rondom de woning ... De vergunningsplicht geldt niet als die bomen geveld worden om de redenen, vermeld in artikel 6.1, eerste lid, 2° tot en met 7°', and VCRO art. 4.2.5 (vcro-codex). Felling under art. 6.1, 1° is therefore not carved out. Added an exception with these quotations (new evidence e5 to e8, copied from the active record lk-2172a676-6e1f-4525-a76d-5d17552973bf and validated), a cross-reference to that record, and narrowed the not-researched note to forest, nature and species rules and to whether a municipality has used the option.",
+          "resolutionEvidence": [
+            "p-2709d79c47a10052b0f795b0",
+            "p-b0f720f91e841c2228578aac",
+            "p-598982f71e4140d4a06dc4f5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a849d529521069655837167a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2709d79c47a10052b0f795b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0f720f91e841c2228578aac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598982f71e4140d4a06dc4f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Added the municipal permit-duty option of art. 1, first paragraph, 1°, of the decree of 6 February 2026 as an exception with archived evidence; forest, nature and species rules remain unresearched.",
+      "unreadSources": [
+        "Municipal urban-development regulations adopted under art. 1 of the decree of 6 February 2026 (not archived)"
+      ]
+    },
+    {
+      "propositionId": "lk-fd967c51-b2ef-42fc-8552-d8fd70f9b79e",
+      "inputSha256": "f153ccdd435859180c7253a1d2156e885fb8944b1e921b5c54b9a77ed7060946",
+      "outputSha256": "cb9c4d83b1568536f0c6a496ffdd52052fd847943c3a66dcf83a8a3a4e50781b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] The archived Rainwater Regulation 2023, art. 4, last paragraph (passage p-ee8b8648599b4ed5b6bd6ebb), takes acts on public domain fully exempt under art. 10 out of that regulation but requires them to follow the ministerial code of good practice of 20 August 2012 for sewer systems; the record does not point to this linked consequence, which is stated in separate active records.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation cross-referencing the Rainwater Regulation 2023 art. 4, last paragraph (records lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 / lk-79e5a18b-750e-40be-92ff-4198872fe339).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Rainwater Regulation 2023, art. 4, last paragraph: 'Handelingen op openbaar domein die volledig van vergunning vrijgesteld zijn op basis van artikel 10 van het besluit van de Vlaamse Regering van 16 juli 2010 ... vallen niet onder dit besluit. Deze handelingen worden uitgevoerd conform het ministerieel besluit van 20 augustus 2012 ...'. Added a limitation stating this, noting that the paragraph names public domain only, with a cross-reference to lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (the active successor of the SPLIT record lk-79e5a18b).",
+          "resolutionEvidence": ["p-ee8b8648599b4ed5b6bd6ebb"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 10 names no actor and applies to whoever carries out the act on public domain or on land that will become public domain (for example a private developer laying out roads to be transferred); the actor text narrows it to road, utility and civil-engineering contractors and public managers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the item names no actor: whoever carries out the act, typically the public manager, a developer of land to be transferred to the public domain, and their contractors.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: art. 10 opens 'is niet nodig voor de uitvoering van de volgende handelingen op openbaar domein of op een terrein dat na de handelingen tot het openbaar domein zal behoren' and names no actor. The actor text now says so and gives the public manager, a developer of land to be transferred to the public domain and their contractors only as examples.",
+          "resolutionEvidence": ["p-768bbeec3c015f9fc1e3feaf"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f2] Rainwater Regulation 2023 art. 4, fifth paragraph (passage p-ee8b8648599b4ed5b6bd6ebb) takes acts on public domain fully exempt under art. 10 out of that regulation and subjects them to the 2012 sewer-system code of good practice; this record does not mention or link the companion record lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation pointing to lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (rainwater rules for art. 10 exempt acts on public domain).",
+          "resolutionNote": "Verified in the archived Rainwater Regulation 2023, art. 4, last paragraph: 'Handelingen op openbaar domein die volledig van vergunning vrijgesteld zijn op basis van artikel 10 van het besluit van de Vlaamse Regering van 16 juli 2010 ... vallen niet onder dit besluit. Deze handelingen worden uitgevoerd conform het ministerieel besluit van 20 augustus 2012 ...'. Added a limitation stating this, noting that the paragraph names public domain only, with a cross-reference to lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (the active successor of the SPLIT record lk-79e5a18b).",
+          "resolutionEvidence": ["p-ee8b8648599b4ed5b6bd6ebb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Actor text corrected (art. 10 names no actor) and the Rainwater Regulation 2023 art. 4, last paragraph, cross-reference added."
+    }
+  ]
+}

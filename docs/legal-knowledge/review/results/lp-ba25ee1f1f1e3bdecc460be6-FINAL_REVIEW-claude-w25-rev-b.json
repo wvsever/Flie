@@ -1,0 +1,559 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ba25ee1f1f1e3bdecc460be6",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "025ad299b6203a19c0db83e39851e8e05743697e",
+  "startedAt": "2026-12-24T07:00:23Z",
+  "completedAt": "2026-12-24T07:05:07Z",
+  "assigned": [
+    "lk-22f79df1-c622-46ce-ae0a-7de0f799f7be",
+    "lk-31da274d-7c37-4d09-9200-4f8d52dcfa7c",
+    "lk-74d7f256-994a-4011-b537-81cbfa0bafdb",
+    "lk-8992bebf-7e6a-4b71-866f-d4b0dbd754be",
+    "lk-9416b8b4-ea67-4093-b390-e3681d0cf08c",
+    "lk-cef5979b-c7d7-422d-ba30-c89ddcfe8f15",
+    "lk-f8382acb-d041-4379-983c-7b702441b88a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-22f79df1-c622-46ce-ae0a-7de0f799f7be",
+      "inputSha256": "826feecaa4502b09b461cf147e8d6f1e5ba7a977a7f9f9ef23d3243f3a82f1b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-57053eb67f9c0f2d108f3151",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e393b4caebe76ba31d281581",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b604e5b1f1c0b1bdba72487",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 5.6.1.3.12 (access to the tank park); not relevant to this rule."
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VLAREM II amending decrees (only Codex Vlaanderen consolidations read)",
+        "VLAREMA and VLAREM II part 4.2 on disposal of contaminated bund water (not read; stated as a limitation)"
+      ],
+      "attestation": {
+        "propositionSha256": "826feecaa4502b09b461cf147e8d6f1e5ba7a977a7f9f9ef23d3243f3a82f1b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates a classified rubric 6.4 store of flammable liquids (for example a fuel store at a Flemish depot or yard) is the operator this rule addresses; whether a given store is classified is not concluded.",
+        "blind": false
+      },
+      "notes": "Verified art. 5.6.1.3.10 (both paragraphs), subsection 5.6.1.3 heading (above-ground tanks), art. 5.6.1.1.1 §§ 1-2 and the existing-tank rules of arts. 5.6.1.3.17 and 5.6.1.3.18 against the bundle source and Checked against the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026); versions from 1 June 2015 are open-ended there. One rule, actor, exceptions and timing correct; no fine stated. No duplicate: lk-30789505 states the parallel art. 5.17.4.3.11 (rubric 17), a different provision."
+    },
+    {
+      "propositionId": "lk-31da274d-7c37-4d09-9200-4f8d52dcfa7c",
+      "inputSha256": "0c736c0b718c16b0b9491dc03a823bcd72b0151cea5bba21a8da20e20af18662",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation states that rubric 2.2.2, h) 'is the class 3 installation that treats waste of one building or demolition site or road work on the spot', so 'a crusher brought to one site is outside this section'. The archived classification list (flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03, rubric 2.2.2, h), version from 3 November 2026) limits h) to waste from one specific building and demolition site or road work 'waarbij minstens 50% van de stoffen na behandeling nuttig wordt aangewend op de plaats van het ontstaan ervan, waarbij de inrichting niet langer dan één jaar in exploitatie zal zijn en waarbij de inrichting zich op maximaal 1000 m van het wegenwerk bevindt of ter plaatse (op het perceel zelf of op een aangrenzend perceel) van de bouw- en sloopwerf'. A mobile crusher on one site that does not meet the 50% on-site reuse, one-year and location conditions falls under another rubric 2 heading and remains within section 5.2.1, so the unconditional conclusion overstates the art. 5.2.1.1, § 6 exclusion for exactly the case most relevant to a construction company.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the gloss with: 'Rubric 2.2.2, h) covers the storage and mechanical treatment of waste from one specific building and demolition site or road work where at least 50% of the material is reused after treatment at the place of origin, the installation operates for at most one year and stands on the site itself or an adjacent parcel (or within 1000 m of the road work); only a crusher meeting all those conditions is outside this section; a crusher that does not meet them is classified under another rubric 2 heading and this rule applies.' Cite the annex 1 rubric text as evidence, or drop the crusher conclusion.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says force on 9 December 2026 and later amendments (from 11 December 2026) were not verified. Checked against the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): its table of contents shows art. 5.2.1.1 (04/10/2014 - ...) and art. 5.2.1.2 (01/06/2020 - ...) as open-ended, with the quoted text unchanged; the caveat can be narrowed.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the archived consolidation of 13 December 2026 shows the provision in the quoted version with no end date, and keep the caveat that the Belgian Official Gazette text was not read.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bdc475b9562c224d0e22ab6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94066e064927facce81dce4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37ffb3f522f0759e42209a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-516a3862efc1c268a557b9e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f3a8665f4e0fdefa9d18311",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f6c27e7fe7fd740188e995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829ca3649e674234ee115dee",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 5.2.2.3ter.1 scope of another subsection; not relevant to this rule."
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VLAREM II amending decrees (only Codex Vlaanderen consolidations read)"
+      ],
+      "attestation": {
+        "propositionSha256": "0c736c0b718c16b0b9491dc03a823bcd72b0151cea5bba21a8da20e20af18662",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it operates a classified rubric 2 waste storage or treatment installation (for example a rubble crushing or sorting site); the receiving installation is the duty-holder.",
+        "blind": false
+      },
+      "notes": "Quotes, actor, the three paragraphs of § 5 (one acceptance rule: permit limits and basis of acceptance), art. 5.2.1.1 §§ 1, 3 and 6 and their scope words ('dit hoofdstuk', 'deze afdeling') verified against the bundle source and Checked against the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026). No duplicate among active records (predecessor lk-cf30352b is SPLIT)."
+    },
+    {
+      "propositionId": "lk-74d7f256-994a-4011-b537-81cbfa0bafdb",
+      "inputSha256": "e13421545e3ca316942ef6df08e40a0fb6cee18cbcb9e8e9d6cd17a220cc12a4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation states that rubric 2.2.2, h) 'is the class 3 installation that treats waste of one building or demolition site or road work on the spot', so 'a crusher brought to one site is outside this section'. The archived classification list (flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03, rubric 2.2.2, h), version from 3 November 2026) limits h) to waste from one specific building and demolition site or road work 'waarbij minstens 50% van de stoffen na behandeling nuttig wordt aangewend op de plaats van het ontstaan ervan, waarbij de inrichting niet langer dan één jaar in exploitatie zal zijn en waarbij de inrichting zich op maximaal 1000 m van het wegenwerk bevindt of ter plaatse (op het perceel zelf of op een aangrenzend perceel) van de bouw- en sloopwerf'. A mobile crusher on one site that does not meet the 50% on-site reuse, one-year and location conditions falls under another rubric 2 heading and remains within section 5.2.1, so the unconditional conclusion overstates the art. 5.2.1.1, § 6 exclusion for exactly the case most relevant to a construction company.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the gloss with: 'Rubric 2.2.2, h) covers the storage and mechanical treatment of waste from one specific building and demolition site or road work where at least 50% of the material is reused after treatment at the place of origin, the installation operates for at most one year and stands on the site itself or an adjacent parcel (or within 1000 m of the road work); only a crusher meeting all those conditions is outside this section; a crusher that does not meet them is classified under another rubric 2 heading and this rule applies.' Cite the annex 1 rubric text as evidence, or drop the crusher conclusion.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says force on 9 December 2026 and later amendments (from 11 December 2026) were not verified. Checked against the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): its table of contents shows art. 5.2.1.1 (04/10/2014 - ...) and art. 5.2.1.2 (01/06/2020 - ...) as open-ended, with the quoted text unchanged; the caveat can be narrowed.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the archived consolidation of 13 December 2026 shows the provision in the quoted version with no end date, and keep the caveat that the Belgian Official Gazette text was not read.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94066e064927facce81dce4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37ffb3f522f0759e42209a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d21b8fc42adfd3671fcf844",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 2.2.4.2.1 (environmental noise), mechanically matched, unrelated."
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f6c27e7fe7fd740188e995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829ca3649e674234ee115dee",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 5.2.2.3ter.1 scope of another subsection; not relevant to this rule."
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VLAREM II amending decrees (only Codex Vlaanderen consolidations read)"
+      ],
+      "attestation": {
+        "propositionSha256": "e13421545e3ca316942ef6df08e40a0fb6cee18cbcb9e8e9d6cd17a220cc12a4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it operates a classified rubric 2 waste storage or treatment installation; otherwise not.",
+        "blind": false
+      },
+      "notes": "Art. 5.2.1.2 § 6 quote, passive form, timing ('binnen de kortste tijd') and the § 6 section exclusion verified; the cautious treatment of the art. 5.2.1.1 § 3 exception is correct. No duplicate (lk-33691ffe is a groundwater flow meter rule)."
+    },
+    {
+      "propositionId": "lk-8992bebf-7e6a-4b71-866f-d4b0dbd754be",
+      "inputSha256": "24590aea73b40022c947a0ff26783cb17b5bb9073d94ab8f423443b107a9065c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says whether the 1 January 2025 version is still in force on 24 December 2026 was not verified. Checked against the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): its table of contents shows arts. 6.5.1.1, 6.5.5.1, 6.5.5.2 and 6.5.7.2 as (01/01/2025 - ...) with the quoted text unchanged; the caveat can be narrowed.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the archived consolidation of 13 December 2026 shows the provision in the quoted version with no end date, and keep the caveat that the Belgian Official Gazette text was not read.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48ead7d927e1c88ddc1ddafc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a783767d004529cb8cfae335",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f774c254dc9bd083620d9643",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebf0de7125a59d718274109e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1b8263da9b39dd08ffdd0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f37022dfce21877f1d50eaf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree that introduced the 1 January 2025 versions (only Codex Vlaanderen consolidations read)"
+      ],
+      "attestation": {
+        "propositionSha256": "24590aea73b40022c947a0ff26783cb17b5bb9073d94ab8f423443b107a9065c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to construction companies that install, renovate or service private heating-oil installations of chapter 6.5 for clients; the duties rest on the installation operator and the recognised technician or expert, not on the company as such.",
+        "blind": true
+      },
+      "notes": "Art. 6.5.5.2 §§ 1-6, arts. 6.5.1.1, 6.5.1.5, 6.5.5.1, 6.5.5.4, 6.5.7.1-6.5.7.2 and part 6 (non-classified installations, art. 6.1.0.1) read in Checked against the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026). All of § 3 is stated faithfully as one regime; the red-plate consequence (§§ 4-5) is left to lk-0a39ecb5. No duplicate among active records (predecessor lk-cba02c0f is SPLIT)."
+    },
+    {
+      "propositionId": "lk-9416b8b4-ea67-4093-b390-e3681d0cf08c",
+      "inputSha256": "bc1172094eb507e02c198ebbffe134880db80431233a88949e76d220f2bea756",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says whether the 1 January 2025 version is still in force on 24 December 2026 was not verified. Checked against the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): its table of contents shows arts. 6.5.1.1, 6.5.5.1, 6.5.5.2 and 6.5.7.2 as (01/01/2025 - ...) with the quoted text unchanged; the caveat can be narrowed.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the archived consolidation of 13 December 2026 shows the provision in the quoted version with no end date, and keep the caveat that the Belgian Official Gazette text was not read.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a415c60624b0f3d74a573ed0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9133059840163eac5e6d5a88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78498d83e9de3a3fd789bb48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48ead7d927e1c88ddc1ddafc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da22ed0b9544e428d3702f4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree that introduced the 1 January 2025 versions (only Codex Vlaanderen consolidations read)"
+      ],
+      "attestation": {
+        "propositionSha256": "bc1172094eb507e02c198ebbffe134880db80431233a88949e76d220f2bea756",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to construction companies that install or service private underground heating-oil tanks of chapter 6.5 for clients; the duty is stated passively and the control is carried out by a recognised technician or expert.",
+        "blind": true
+      },
+      "notes": "Art. 6.5.5.1 §§ 1-2 and the art. 6.5.7.2 derogation verified in the bundle source and Checked against the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026); above-ground private tanks have no periodic-control interval in art. 6.5.5.1 (1 January 2025 version), as the record says. Overlap with lk-2d3cfaa0 (which states art. 6.5.7.2 as its own rule) is disclosed and is not a duplicate: this record's rule is art. 6.5.5.1 § 1."
+    },
+    {
+      "propositionId": "lk-cef5979b-c7d7-422d-ba30-c89ddcfe8f15",
+      "inputSha256": "a8c6267931347d16090d73a460fb3019b34fff5ab37be26c219c5e699f769ddf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation states that rubric 2.2.2, h) 'is the class 3 installation that treats waste of one building or demolition site or road work on the spot', so 'a crusher brought to one site is outside this section'. The archived classification list (flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03, rubric 2.2.2, h), version from 3 November 2026) limits h) to waste from one specific building and demolition site or road work 'waarbij minstens 50% van de stoffen na behandeling nuttig wordt aangewend op de plaats van het ontstaan ervan, waarbij de inrichting niet langer dan één jaar in exploitatie zal zijn en waarbij de inrichting zich op maximaal 1000 m van het wegenwerk bevindt of ter plaatse (op het perceel zelf of op een aangrenzend perceel) van de bouw- en sloopwerf'. A mobile crusher on one site that does not meet the 50% on-site reuse, one-year and location conditions falls under another rubric 2 heading and remains within section 5.2.1, so the unconditional conclusion overstates the art. 5.2.1.1, § 6 exclusion for exactly the case most relevant to a construction company.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the gloss with: 'Rubric 2.2.2, h) covers the storage and mechanical treatment of waste from one specific building and demolition site or road work where at least 50% of the material is reused after treatment at the place of origin, the installation operates for at most one year and stands on the site itself or an adjacent parcel (or within 1000 m of the road work); only a crusher meeting all those conditions is outside this section; a crusher that does not meet them is classified under another rubric 2 heading and this rule applies.' Cite the annex 1 rubric text as evidence, or drop the crusher conclusion.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says force on 9 December 2026 and later amendments (from 11 December 2026) were not verified. Checked against the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): its table of contents shows art. 5.2.1.1 (04/10/2014 - ...) and art. 5.2.1.2 (01/06/2020 - ...) as open-ended, with the quoted text unchanged; the caveat can be narrowed.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the archived consolidation of 13 December 2026 shows the provision in the quoted version with no end date, and keep the caveat that the Belgian Official Gazette text was not read.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bdc475b9562c224d0e22ab6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94066e064927facce81dce4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37ffb3f522f0759e42209a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-516a3862efc1c268a557b9e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f3a8665f4e0fdefa9d18311",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f6c27e7fe7fd740188e995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829ca3649e674234ee115dee",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 5.2.2.3ter.1 scope of another subsection; not relevant to this rule."
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VLAREM II amending decrees (only Codex Vlaanderen consolidations read)",
+        "VLAREMA waste registers and identification forms (not read; stated as a limitation)"
+      ],
+      "attestation": {
+        "propositionSha256": "a8c6267931347d16090d73a460fb3019b34fff5ab37be26c219c5e699f769ddf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it operates a classified rubric 2 waste installation; for a contractor delivering waste it explains the written acceptance it receives, without stating a contractor duty.",
+        "blind": false
+      },
+      "notes": "Fourth paragraph of § 5 quoted verbatim (including the source's 'genspecteerd'); landfill sentence correctly left out; exceptions verified. No duplicate among active records."
+    },
+    {
+      "propositionId": "lk-f8382acb-d041-4379-983c-7b702441b88a",
+      "inputSha256": "8880b1b7288f16e5162a9b14960e651c0172bfd2f3ce6c8ddbeb6659c6900659",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bc30cc60d5c9a4cc6a569292",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fac2781995b20d44ec1be77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c1088b4d3b8eaa7979a1f8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f55ef72404561fe9459554f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57053eb67f9c0f2d108f3151",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e393b4caebe76ba31d281581",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VLAREM II amending decrees (only Codex Vlaanderen consolidations read)",
+        "VLAREMA on the appropriate removal of the waste stream (not read; stated as a limitation)"
+      ],
+      "attestation": {
+        "propositionSha256": "8880b1b7288f16e5162a9b14960e651c0172bfd2f3ce6c8ddbeb6659c6900659",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates a classified rubric 6.4 store of flammable liquids in above-ground tanks in Flanders is the operator addressed; classification of a given store is not concluded.",
+        "blind": false
+      },
+      "notes": "Verified art. 5.6.1.3.9 § 3, its §§ 1-2 (stated in sibling records lk-e417e5d1 and lk-46766b00), art. 5.6.1.1.1 §§ 1-2 and arts. 5.6.1.3.17-18 against the bundle source and Checked against the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026); version from 1 June 2015 open-ended there. One rule; no duplicate: lk-9feb0418 states the parallel art. 5.17.4.3.10 § 3 (rubric 17)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 025ad299b6203a19c0db83e39851e8e05743697e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 025ad299b6203a19c0db83e39851e8e05743697e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.3
+    }
+  ],
+  "notes": "Blind false for the five members the prepared response lists in knownReviewExposure; their digest-bearing limitations also cite earlier review outcomes. The law was verified independently against the archived VLAREM II texts, including the 13 December 2026 consolidation and annex 1 rubric 2.2.2, h)."
+}

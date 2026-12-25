@@ -59,6 +59,11 @@ import {
       body.printing-chain * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-chain:has(.chain-list.printing)
+        :not(:has(.chain-list.printing), .chain-list.printing, .chain-list.printing *) {
+        display: none;
+      }
       body.printing-chain .chain-list.printing,
       body.printing-chain .chain-list.printing * {
         visibility: visible;

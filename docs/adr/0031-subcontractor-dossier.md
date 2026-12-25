@@ -83,7 +83,7 @@ Accepted by the project owner on 6 December 2026 ([D-afb0994f-6af7-4eb8-9c6f-ca0
 
 The Flemish government decisions of 26 April 2024, 28 November 2025 and 4 September 2026 and the vlaanderen.be guidance page are read ([legal sources](../legal-sources.md#flemish-chain-liability-read-5-december-2026-third-reading)).
 
-- **Start date unresolved.** The update above says the written statement is needed from 1 January 2025, following a Justel footnote. The decision of 26 April 2024, art. 2, puts the same article 6 of the decree of 27 October 2023 into force on 1 January 2026. Both dates are past, so the conflict matters only for contracts of 2025; Flie shows both until it is resolved ([open question](../open-questions-details.md#q-f3643870-6cd7-4451-992a-17dfcad015cf)).
+- **Start date unresolved.** The update above says the written statement is needed from 1 January 2025, following a Justel footnote. The decision of 26 April 2024, art. 2, puts the same article 6 of the decree of 27 October 2023 into force on 1 January 2026. Both dates are past, so the conflict matters only for contracts of 2025; Flie shows both until it is resolved ([open question](../open-questions-details.md#q-f3643870-6cd7-4451-992a-17dfcad015cf)). Settled since: the Flemish government decree of 20 December 2024 moved the start to **1 January 2026**.
 - **The principal and private customers.** The version of art. 12/4 that Justel calls future is in force: it names the principal from 1 January 2026, exempts a private customer unless it had prior knowledge, and limits due diligence to direct (sub)contractors in risk sectors from 19 July 2026. Construction counts only for works under the declaration of works within its thresholds (decision of 4 September 2026, art. 2), which is what [ADR 0042](0042-declaration-of-works-rule.md) already works out.
 - **The passport** is no longer asked for since 16 October 2026 (decision of 4 September 2026, art. 1).
 - **Keeping.** The guidance advises keeping the documents five years after the cooperation; the Act allows at most ten. A dates-only checklist would follow five years by default.
@@ -188,3 +188,25 @@ Accepted by the project owner on 23 December 2026 ([D-c2b7f0d4-5e19-4a86-b3f1-8d
 - **How it shows.** One open question per company, never a gap, with its source, "not validated by a specialist" and a link to the Sites page. It blocks nothing. The site leaves the list of ready sites, as with every open question.
 - **Who sees it.** Administrators only, as with the chain itself. Nothing new is recorded.
 - **Effective dates and saved texts:** [REG-780d9ef1-f339-41fe-8732-1c158757b304](../regulations-details.md#reg-780d9ef1-f339-41fe-8732-1c158757b304) and [legal sources](../legal-sources.md#flemish-due-diligence-in-the-chain-flemish-government-decree-of-7-december-2018).
+
+## Amendment, 24 December 2026: work permits warn earlier
+
+A work permit counts as ending from 120 days before its last day, instead of 30. The dossier then names the day two months before the end: Flanders asks for the renewal at the latest two months before (one month for seasonal work, Flemish Government decree of 7 December 2018), and so does Wallonia (decree of 16 May 2019, art. 45, one month for one group in art. 74; read online on 24 December 2026, not saved). No time limit for Brussels was found, and the page says so. The office's choice of region is not recorded, so Flie shows one day for all and refuses nothing. Accepted by the agent; not validated by a specialist.
+
+## Amendment, 24 December 2026: the statement on wages due, per direct contract
+
+Accepted by the agent and built locally for [BC36](../belgian-construction-plan.md#ticket-bc36) (migration `0156`). An AI reading, not validated by a specialist.
+
+- **Why.** For activities in construction, whoever entrusts works to a contractor is jointly liable for the wages that contractor owes its workers for those works, unless both signed a written statement (Wage Protection Act of 12 April 1965, art. 35/6/3, §§ 1 and 2). The statement gives the address of the federal employment service's website on wages due, and the contractor confirms that it pays and will pay them.
+- **Where.** A block under **Chain of companies** names each company the own company hired itself, in every region, and counts those with no signed statement recorded. Companies further down are left out: art. 35/6/3 reaches the direct contract only.
+- **The text** is printed in Dutch, French or English for both to sign. It names `www.minimumlonen.be`, the site the federal employment service gives for this statement (read on 24 December 2026). Flie sends and stores no text. A clause in the contract may do the same; the office can record its day here too.
+- **Data.** The day both signed, never in the future, and where the statement is kept (40 characters). No worker, wage or copy. Administrators only. The audit trail says that a day is recorded, never the day.
+- **What it says about its limits.** Liability returns for work done from 14 working days after the company learns that wages are not fully paid. Flie does not decide whether works fall under art. 35/6/1, and knows of no unpaid wage. No text read says whether Saturday counts, so no date is worked out here.
+
+## Amendment, 24 December 2026: a posting that passes twelve months
+
+Accepted by the agent and built locally for [BC36](../belgian-construction-plan.md#ticket-bc36), without a migration. An AI reading, not validated by a lawyer.
+
+- **The rule.** After twelve months of posting in Belgium the posting employer owes more Belgian terms, or after eighteen when it sent a reasoned notice before the twelfth month ended (Act of 5 March 2002, art. 5, § 2, `posting-act-2002`).
+- **What shows.** From 90 days before the thirteenth month, a posted worker's part of the dossier names the last day for that notice and both days, and suggests asking the posting employer. After that day it says that the posting passed twelve months. The 90 days are Flie's choice.
+- **What Flie does not know.** It counts from the engagement's start. An earlier posting, and the months of a posted worker who was replaced for the same task at the same place, count too; the page says so. Whether a notice was sent is not recorded.

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-969239e1-8e6c-4c6d-b8e3-3c53999f33ae",
   "kind": "reference",
   "title": "Flemish residential renovation obligation (government guidance page): the planned tightening to labels C, B and A for purchases from 2028, 2035, 2040 and 2045 (target label A for every home by 2050) is announced to be abolished by the 2024-2029 Flemish coalition agreement, keeping label D; separately, from 1 January 2030 a new energy standard in the minimum housing quality standards requires rented homes to reach a minimum EPC label that tightens gradually",
@@ -73,7 +73,8 @@
     "Archived text-only snapshot of the Flemish government web page 'Renovatieverplichting voor residentiële gebouwen' (INSTRUCTION, not law; SHA-256 49aa405d…; archive date not recorded in the passage). The page names Energy Decree art. 11.2/2.1 as the legislation; the proposition quotes only the page, so every statement here is the administration's explanation; a later limitation records what the archived decree and decision say.",
     "An announcement in a coalition agreement is not law. Under the project's rule on conflicting sources, the value of the legal instrument in force stays the default until a legal instrument changes it; the next limitation records what the archived decision says about the 2028 step. The 2030 rental standard is in housing law (Vlaamse Codex Wonen), not read.",
     "Checked by Fable on 10 December 2026 against the saved texts: Energy Decision art. 9.3.4 (flemish-energy-decree-2010, article version from 1 September 2026; the archive holds no future version of the article) still lists label C for deeds from 1 January 2028 and the further steps for deeds from 1 January 2035, 2040 and 2045. In the saved texts the tightening path is therefore still in the legal instrument and its abolition is only an announcement on a guidance page; the two differ, and the instrument is the default.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-24: split into lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9 (art. 9.3.4 label path from 2028, the instrument leading and the announced abolition as guidance) and lk-b3e10850-1e86-4507-9592-ef5c529acf85 (2030 minimum energy standard for dwellings, Vlaamse Codex Wonen art. 3.1, § 1, 9°, its content UNKNOWN), after blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b6a0d47c28327a18351ee108). This record keeps its text and history and is no longer current."
   ],
   "secondOpinions": [
     {
@@ -83,5 +84,13 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the art. 9.3.4 label path for deeds from 2028 (with the coalition-agreement announcement of its abolition) and a separate minimum energy standard for rented dwellings from 2030 in housing-quality law; blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b found two unrelated rules with different actors and instruments, and the announcement leading over the instrument. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9",
+      "lk-b3e10850-1e86-4507-9592-ef5c529acf85"
+    ]
+  }
 }

@@ -30,6 +30,7 @@ const RULES: readonly Rule[] = [
   { text: 'siteWater.well', articles: '5.53.6.1.2, § 4' },
   { text: 'siteWater.control', articles: '5.53.6.1.2, § 5' },
   { text: 'siteWater.cascade', articles: '5.53.6.1.3' },
+  { text: 'siteWater.return', articles: '5.53.6.1.3' },
   { text: 'siteWater.sewer', articles: '5.53.6.1.3, § 5' },
   { text: 'siteWater.stop', articles: '5.53.6.1.5' },
   { text: 'siteWater.sample', articles: '5.53.6.1.6' },

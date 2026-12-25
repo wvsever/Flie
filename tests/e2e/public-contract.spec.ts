@@ -17,10 +17,14 @@ test('the office marks a public contract, records a claim and sees its periods',
   await row.getByRole('button', { name: 'This is a public works contract' }).click();
   await expect(row.getByLabel('Contracting authority')).toBeFocused();
   await row.getByLabel('Contracting authority').fill('Town (synthetic)');
+  await row.getByLabel('Contract concluded on (optional)').fill('2026-02-02');
   await row.getByRole('button', { name: 'Save' }).click();
   await expect(row).toContainText('Guarantee of 5%.');
+  await expect(row).toContainText('The thirty days to post the guarantee ended on 4 Mar 2026.');
 
   await row.getByRole('button', { name: 'Add a claim' }).click();
+  // The form puts the focus on its first field; typing before that lands in the wrong one.
+  await expect(row.getByLabel('Number or name of the claim')).toBeFocused();
   await row.getByLabel('Amount without VAT (€)').fill('50000');
   await row.getByLabel(/^Received by the authority/).fill('2026-03-02');
   await row.getByLabel(/^Authority’s record received/).fill('2026-03-20');

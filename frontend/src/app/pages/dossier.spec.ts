@@ -147,7 +147,9 @@ describe('Dossier', () => {
     expect(root.querySelector('a[href="/accidents"]')).toBeNull();
     // Subcontractors first, the company itself last.
     expect(headings[0]).toBe('Roofing (synthetic)');
-    expect(text()).toContain('Documents ending within 30 days: 1. Ended: 1.');
+    expect(text()).toContain(
+      'Documents ending within 30 days (work permits: 120 days): 1. Ended: 1.',
+    );
     expect(text()).toContain('Hires further subcontractors on: Harbour Lane.');
     expect(text()).toContain('A1 certificate Ends soon');
     expect(text()).toContain('SYNTH-A1-1 · issued in Poland');
@@ -374,6 +376,28 @@ describe('Dossier', () => {
     expect(link?.getAttribute('href')).toBe(
       '/withholding-checks?number=0876.543.270&name=Roofing%20(synthetic)&project=p1',
     );
+  });
+
+  it('names a posting that passes twelve months, for posted workers only', async () => {
+    const since = (id: string, posting: 'unknown' | 'posted', startsOn: string): Worker => {
+      const one = worker(id, `Worker ${id}`, SUB.id, posting);
+      return { ...one, engagements: one.engagements.map((e) => ({ ...e, startsOn })) };
+    };
+    const { root } = await render(
+      { documents: [], onwardSubcontracting: [] },
+      {
+        workers: [
+          since('new', 'posted', shiftDays(TODAY, -100)),
+          since('soon', 'posted', shiftDays(TODAY, -330)),
+          since('long', 'posted', shiftDays(TODAY, -400)),
+          since('home', 'unknown', shiftDays(TODAY, -400)),
+        ],
+      },
+    );
+    const notes = [...root.querySelectorAll('[data-long-posting]')].map((note) => note.textContent);
+    expect(notes).toHaveLength(2);
+    expect(notes[0]).toContain('sends a reasoned notice by');
+    expect(notes[1]).toContain('This posting passed twelve months');
   });
 
   it('records the day a Limosa receipt was seen for a posted worker, only while switched on', async () => {

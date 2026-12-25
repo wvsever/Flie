@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4ad3398f3d9724260130bde4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-flemish-improver-20261224-7",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fd15187b089fee7601c46f24c0a596ecd4188271",
+  "startedAt": "2026-12-24T19:46:10Z",
+  "completedAt": "2026-12-24T19:46:58Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-premiums-amendment-ministerial-decree-2022-06-29",
+      "sourceSha256": "1ac80faf9713e797fb43f16fee02733aaacd5a2723763735aae372204724bbb5"
+    },
+    {
+      "sourceId": "flemish-energy-premiums-amendment-ministerial-decree-2024-04-15",
+      "sourceSha256": "57af1f125b288b23c0c5944376955cdc947b1e62b702bfd1745d2494e429a754"
+    },
+    {
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20-last-version",
+      "sourceSha256": "ebda88fcfd0615e448b80530b068bf641b902379490c0b601969a694655f3fcd"
+    },
+    {
+      "sourceId": "flemish-housing-code-decree-amendment-2026-09-04",
+      "sourceSha256": "a08a8b8b7695785308da6ed9f17518aa5dae19dcb518f4c6387ff3d1180fc90e"
+    },
+    {
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+    },
+    {
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0"
+    }
+  ],
+  "assigned": [
+    "lk-584104d7-bb6b-473a-92f4-d55c04729799",
+    "lk-b9b3730c-564c-44cb-9e4b-50804032b2ec",
+    "lk-64bda19d-db4b-4e80-b55f-9c710b10de4e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-584104d7-bb6b-473a-92f4-d55c04729799",
+      "inputSha256": "fa47e4fe2443630ffbe32a99ecde8c325de9657628e150826d2f1fbaba35c84b",
+      "outputSha256": "f38e3fbeb4445598c5594544fb4a036076f3f02a54c2ccacad05ea51f34a1bf1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round6-20261224-e f1] The title and the action promise 75% of the basic premium for a rebuilding (herbouw), but art. 5.50 of the same decree (version ID 1550865, from 10 October 2026, passage p-b6ccfdc752996e6e4dccc946) excludes a rebuilding from the art. 5.51 premium in three cases: only buildings that are neither for habitation nor basiskot are demolished; demolition and new construction are not commissioned by the same social housing company; or more than five years passed between provisional acceptance of the demolition works and the premium application. It also caps the additional new dwellings that count at the lower of three or 10% of the original number (rounded to the next natural number). The record restates arts. 5.49 and 5.51 § 4 but neither states nor discloses art. 5.50, so a rebuilding without any right to the premium reads as eligible.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add evidence from passage p-b6ccfdc752996e6e4dccc946 and an exception: 'A rebuilding does not qualify where only buildings not for habitation and not used as basiskot are demolished, where demolition and new construction are not commissioned by the same social housing company, or where more than five years lie between provisional acceptance of the demolition and the premium application; additional dwellings count only up to the lower of three or 10% of the original number (art. 5.50).' Mention art. 5.50 in the title next to arts. 5.49 and 5.51 § 4.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The exclusions and the cap for rebuilding of art. 5.50 are added.",
+          "resolutionEvidence": ["e21", "e22"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36a969a9d0d51b1050f922bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acb582ff4037c2ca3df403d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-429e2602aec6ba7f0bd51c67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d6b0d509f8696a2e42d3185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98d5a84e15f9e4cf7077ac81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6ccfdc752996e6e4dccc946",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-b9b3730c-564c-44cb-9e4b-50804032b2ec",
+      "inputSha256": "4fad68dc3e2373b8391387fbcedb1a5f78f7327e500bda7f4d7aa6df1b0e3015",
+      "outputSha256": "7a5c02793b4b36e8df38ba631991ed733f60d715c63dba562c4fe67e4394fc56",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round6-20261224-e f1] The title and quantities require label A+ for every air-to-air heat pump, but annex 1 itself contains a derogation: for air-to-air heat pumps for which no European product label exists for the combination of outdoor and indoor units, the calculation method of point 3 of the annex 2 table applies instead of the label (passage p-308926deec9f2c2b40dc6607; still in the last consolidated version, passage p-a0c198f84288a15582527614). In annex 2 that is Ns of at least 160% up to 12 kW and at least 137% (COP/2.5) above. The record neither states nor discloses this, so a unit combination without a label would wrongly be read as failing.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add evidence from passage p-308926deec9f2c2b40dc6607 and an exception: 'Air-to-air heat pumps without a European product label for the combination of outdoor and indoor units: the calculation method for air-to-air heat pumps of annex 2, point 3, applies instead of the label.' Add 'or, without a label for the unit combination, the annex 2 method' to the title or quantities.",
+          "evidenceIds": ["e9", "e11"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The derogation for air-to-air heat pumps without a label is added, and the hybrid and cooling conditions are completed.",
+          "resolutionEvidence": ["e16", "e17"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus run-opus-round6-20261224-e f2] The definition of the hybrid heat pump leaves out its last element: both generators are controlled by a common control that selects the most efficient one(s). The rule in point c) that the disabled cooling can only be shown by a non-reversible product option or product is also left out.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Extend quotes e2 and e3 to the end of points b) and c) and add both elements to the conditions.",
+          "evidenceIds": ["e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The derogation for air-to-air heat pumps without a label is added, and the hybrid and cooling conditions are completed.",
+          "resolutionEvidence": ["e16", "e17"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d1089a366c1b0afc842a037",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-953f616ce88b177c22846374",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-308926deec9f2c2b40dc6607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fcb11d03e76e14679ede163",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84b6c25ce6ec732945340123",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51d83118986700a1b6a16f0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0c198f84288a15582527614",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-64bda19d-db4b-4e80-b55f-9c710b10de4e",
+      "inputSha256": "1241bce027fc4e78e680d5bbeccead4d6d8e0c1bcd9c25a4e5ba2a2187930cf8",
+      "outputSha256": "b6213c512f8f6af99d80ebd12a5f9cc295fe02790154f2cbdebd90f3b7bd5b96",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round6-20261224-e f1] The action says without reservation that extensions fall under the regulation 'regardless', and the title that all extensions do. That is the report's remark about dropping the link with drainage works. Binding art. 4, first and second paragraphs, excludes every listed act, extensions included, when the rainwater infiltrates on own land in the unpaved zone without a drainage system other than gutters and downpipes and that zone is at least a quarter of the draining surface. The report also limits 'extending' to horizontal extension (passage p-0e2b826da31c506156d875fb). An extension draining into the garden would wrongly be read as covered. The record has no exception or link to the scope record.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Reword the action: 'a conversion of an existing covered construction falls under art. 4, 1° only if it includes works on the drainage in this sense; a (horizontal) extension does not need drainage works to fall under it, but like all acts it stays outside if the rainwater infiltrates on own land as described in art. 4'. Adjust the title accordingly and add a DEPENDS_ON relationship to lk-278071f6-16fb-4e55-9016-5439013ddf0f with a quote of art. 4.",
+          "evidenceIds": ["e6"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The exclusion of art. 4 is added; it also applies to extensions.",
+          "resolutionEvidence": ["e7", "e8"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round6-20261224-e f2] The record says that the technical background document announced by the report was not archived or read. It is archived as ciw-rainwater-regulation-2023-technical-background-v1-3 and its section 2.1 gives the concrete criteria: replacing downpipes or gutters, only sanitary works, and local interventions such as one new downpipe plus an extra shower or toilet are not drainage works; adding a storey counts as a conversion, not an extension.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite section 2.1.3 and 2.1.4 of that document as non-binding guidance and correct the limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The exclusion of art. 4 is added; it also applies to extensions.",
+          "resolutionEvidence": ["e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-74c699d55b97d636f784c199",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4c217994722083135499f52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e2b826da31c506156d875fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da557c0e46e3344e6ad37b43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records need a fresh independent review. No claim was taken in the shared ledger."
+}

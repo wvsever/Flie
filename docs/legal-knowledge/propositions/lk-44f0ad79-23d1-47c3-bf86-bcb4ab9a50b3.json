@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-44f0ad79-23d1-47c3-bf86-bcb4ab9a50b3",
   "kind": "financial",
   "title": "ORES gas connection regulation (2014), sections IX.a-IX.c: unless the offer provides otherwise the URD or its agent pays the full offer amount before the connection works; except where payment equals the order, the connection is put or kept into service only after full payment of the related invoices; other GRD invoices are payable within 15 days of receipt; if the URD cancels a work request it owes the GRD's internal and external costs with a minimum of 5% of the offer; invoicing is based on the offer plus any supplements; renewal of an end-of-life connection (GRD's part) is in the transport tariff unless used to reinforce or reroute at the URD's request",
@@ -111,8 +111,9 @@
     "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
     "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
     "Extraction: the PDF has no article numbers; from PDF page 25 on, the passages are mechanically labelled 'Art. 25quinquies § 4' because the reproduced decree articles precede them. Section references (III.c.3 etc.) are the document's own headings.",
-    "Connection tariffs are set by the regulator (the text cites CREG and an AR of 2 September 2008; since 2014 tariff powers moved to the CWaPE), so the amounts are not in this source.",
+    "Tariffs: the archived text (IX.a) refers to tariffs approved or imposed by the CREG under the Royal Decree of 2 September 2008; which authority sets gas distribution tariffs in December 2026 is not stated in the archived sources, and the amounts are not in this source.",
     "For Flie: an office task 'connection offer paid' before the planned connection date could be tracked as company data; the 5% cancellation minimum is useful when a client postpones a project.",
+    "LR5 improvement 2026-12-24: split into lk-e5bdcf77-0247-44fe-8948-1ea7d97fdab5 (prepayment of the offer and commissioning after full payment); lk-adb7c69b-6ce6-4d6f-bad5-b9b3b8477e4d (15-day term for other GRD invoices); lk-3325cb6d-0474-49f0-9d3f-7dcb790803c3 (cancellation charge of at least 5%); lk-b5cdabd4-75a3-4ff2-94ce-05bf964227f4 (end-of-life renewal within the tariff). This record keeps its original meaning and history and is no longer the record to cite.",
     "Research proposition reviewed by Opus against the saved texts, not validated: not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -123,14 +124,15 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "bec794b00e5982010bf18a9f351be149a286423929dcb05bf25e7bcc261d3f1e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): main extended the quote to 'une intervention serait facturée à l'URD' and the exception now says a contribution is invoiced, as the text says."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining independently amendable rules with different actors or triggers; two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-e5bdcf77-0247-44fe-8948-1ea7d97fdab5",
+      "lk-adb7c69b-6ce6-4d6f-bad5-b9b3b8477e4d",
+      "lk-3325cb6d-0474-49f0-9d3f-7dcb790803c3",
+      "lk-b5cdabd4-75a3-4ff2-94ce-05bf964227f4"
+    ]
   }
 }

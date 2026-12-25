@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b2ea670d-8a72-4d3e-9b01-fc6475a18e32",
   "kind": "definition",
   "title": "Energiebesluit art. 3.1.62, § 3: renewable systems that qualify as main heating for the gas-connection restriction of Energy Decree art. 4.1.16/1 (collective electric heat pump, external heat delivery with at least 45% renewable heat, or collective biomass boiler, stove or building-related qualitative biomass CHP, covering at least 85% of each unit's gross space-heating demand); individual systems do not qualify; for new-build permits applied for from 1 January 2025 Energy Decree art. 4.1.16/2 bars any gas connection, so a qualifying system no longer opens one",
@@ -140,5 +140,18 @@
     "Art. 4.1.16/2 speaks of permits for urban-planning acts concerning new build and does not mention subdivision permits; how it applies to a project whose permit under art. 4.1.16/1 was applied for before 2025 but whose buildings need a new-build permit applied for from 2025 is read here from its wording only (the building permit decides), and whether a project that is not new build can still fall under art. 4.1.16/1 after 2024 is not settled by the texts and stays unknown.",
     "LR5 improvement 2026-12-17 (final-review fix): added Energy Decree art. 4.1.16/2 (version 1490001 from 1 January 2025) as evidence and as a derogation, after final blind reviews run-lr5-opus-w23-g4-fa (package lp-47539b7cefc5a48cec817544); the earlier statement that no later rule was found is corrected; the definition now decides a gas connection in practice only for new-build permit applications filed from 1 January 2021 to 31 December 2024. No typed edge to lk-789e0dd9 was added because none of the schema's edge types fits a definition and a later derogating rule."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-01-01",
+      "evidenceIds": ["e6", "e7", "e8"],
+      "note": "Start of the archived Codex Vlaanderen version of Arts. 4.1.16/1 and 4.1.16/2 of the Energy Decree, the latest version start among the quoted texts. The definition itself stands in art. 3.1.62 of the Energiebesluit in the version from 10 September 2022. The later date is that of arts. 4.1.16/1 and 4.1.16/2 of the Energy Decree. The record covers permit applications from 1 January 2021. An earlier version may have applied before this date. The date is the one the Codex shows; the amending act was not checked."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

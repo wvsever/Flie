@@ -19,11 +19,17 @@ import { afterPaint, holdFocus } from '../shared/focus';
 import { amountText, parseAmountCents, parseRateBasisPoints } from '../shared/quotations';
 import { localToday } from '../shared/today';
 import {
+  decreeApplies,
   eInvoice,
   guaranteeOf,
+  postBy,
+  releaseBy,
   type PublicClaim,
   type PublicContract,
 } from './public-contract-rules';
+import { PublicAdvanceNote } from './public-advance-note';
+import { PublicEvents } from './public-events';
+import { tenderFor, type ListedTender } from './tender-rules';
 import { acceptanceLines, claimLines } from './public-contract-text';
 import { CATEGORY_CODES } from './recognition-rules';
 
@@ -41,7 +47,7 @@ interface Editing {
  */
 @Component({
   selector: 'flie-project-public-contract',
-  imports: [ProjectRecognition, RouterLink],
+  imports: [ProjectRecognition, PublicAdvanceNote, PublicEvents, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -139,7 +145,9 @@ interface Editing {
           } @empty {
             <p class="small">{{ i18n.t('publicContract.noClaims') }}</p>
           }
+          <flie-public-advance-note [projectId]="project().id" [claims]="claims()" />
           <p class="muted small">{{ i18n.t('publicContract.source') }}</p>
+          <flie-public-events [contract]="contract" [project]="project().label" />
           <flie-project-recognition [project]="project()" [contract]="contract" />
         }
         @if (editing(); as editing) {
@@ -233,6 +241,8 @@ export class ProjectPublicContract {
   protected readonly editing = signal<Editing | null>(null);
   protected readonly values = signal<Readonly<Record<string, string>>>({});
   private readonly today = signal('');
+  /** The project's own tender, to begin an unmarked contract with (BC58). */
+  private readonly tender = signal<ListedTender | null>(null);
   private asked = false;
 
   protected readonly fields = computed((): readonly Field[] => {
@@ -259,6 +269,7 @@ export class ProjectPublicContract {
               { value: '60', label: 'publicContract.processing.60' },
             ],
           }),
+          field('verificationDays', { numeric: true, max: 2 }),
           field('category', {
             options: [
               { value: '', label: 'publicContract.categoryNone' },
@@ -267,6 +278,8 @@ export class ProjectPublicContract {
           }),
           field('estimatedValue', { numeric: true }),
           day('orderedOn'),
+          day('concludedOn'),
+          day('guaranteePostedOn'),
           day('completedOn'),
           day('provisionalOn'),
           day('finalOn'),
@@ -278,6 +291,9 @@ export class ProjectPublicContract {
     if (contract === null) return [];
     const t = this.i18n.t.bind(this.i18n);
     const lines: string[] = [];
+    const decree = decreeApplies(contract.estimatedValueCents);
+    if (decree === 'no') lines.push(t('publicContract.belowDecree'));
+    if (decree === 'unknown') lines.push(t('publicContract.estimateMissing'));
     const guarantee = guaranteeOf(contract, this.project().contractValueExclVatCents);
     const percentage = `${String(contract.guaranteeBasisPoints / 100)}%`;
     if (contract.guaranteeBasisPoints === 0) lines.push(t('publicContract.noGuarantee'));
@@ -298,7 +314,34 @@ export class ProjectPublicContract {
             : t('publicContract.dueFirst', { first, second }),
         );
     }
+    if (
+      decree !== 'no' &&
+      contract.guaranteeBasisPoints > 0 &&
+      guarantee?.belowThreshold !== true
+    ) {
+      const release = releaseBy(contract);
+      const day = (date: string): string => this.i18n.formatLocalDate(date);
+      const post = postBy(contract.concludedOn, this.today());
+      if (contract.guaranteePostedOn !== null)
+        lines.push(t('publicContract.guaranteePosted', { day: day(contract.guaranteePostedOn) }));
+      if (release !== null) lines.push(t('publicContract.releaseBy', { day: day(release) }));
+      else if (contract.guaranteePostedOn === null) {
+        if (post !== null)
+          lines.push(
+            t(post.passed ? 'publicContract.postPassed' : 'publicContract.postBy', {
+              day: day(post.day),
+            }),
+          );
+        lines.push(t('publicContract.guaranteePost'));
+      }
+    }
     lines.push(...acceptanceLines(contract, this.i18n));
+    if (decree !== 'no' && contract.provisionalOn === null && contract.finalOn === null)
+      lines.push(t('publicContract.askAcceptance'));
+    if (contract.verificationDays !== null)
+      lines.push(t('publicContract.careTermSet', { count: contract.verificationDays }));
+    else if (decree !== 'no' && contract.processingDays === 60)
+      lines.push(t('publicContract.careTerm'));
     lines.push(t(`publicContract.eInvoice.${eInvoice(contract)}`));
     return lines;
   });
@@ -308,7 +351,13 @@ export class ProjectPublicContract {
     if (contract === null) return [];
     return this.claims().map((claim) => ({
       claim,
-      ...claimLines(claim, contract.processingDays, this.today(), this.i18n),
+      ...claimLines(
+        claim,
+        contract,
+        this.today(),
+        this.i18n,
+        decreeApplies(contract.estimatedValueCents) !== 'no',
+      ),
     }));
   });
 
@@ -340,6 +389,8 @@ export class ProjectPublicContract {
 
   protected start(kind: Editing['kind'], claim: PublicClaim | null): void {
     const contract = this.contract();
+    const tender = contract === null ? this.tender() : null;
+    const estimate = contract === null ? tender?.estimateCents : contract.estimatedValueCents;
     this.values.set(
       kind === 'claim'
         ? {
@@ -352,23 +403,27 @@ export class ProjectPublicContract {
             paidOn: claim?.paidOn ?? '',
           }
         : {
-            authority: contract?.authority ?? '',
-            reference: contract?.reference ?? '',
+            authority: (contract ?? tender)?.authority ?? '',
+            reference: (contract ?? tender)?.reference ?? '',
             guarantee: String((contract?.guaranteeBasisPoints ?? 500) / 100),
             warrantyMonths: String(contract?.warrantyMonths ?? 12),
             processingDays: String(contract?.processingDays ?? 30),
-            estimatedValue:
-              contract === null || contract.estimatedValueCents === null
-                ? ''
-                : amountText(contract.estimatedValueCents),
+            estimatedValue: estimate == null ? '' : amountText(estimate),
+            verificationDays: String(contract?.verificationDays ?? ''),
             orderedOn: contract?.orderedOn ?? '',
+            concludedOn: contract?.concludedOn ?? '',
+            guaranteePostedOn: contract?.guaranteePostedOn ?? '',
             completedOn: contract?.completedOn ?? '',
             provisionalOn: contract?.provisionalOn ?? '',
             finalOn: contract?.finalOn ?? '',
             category: contract?.category ?? '',
           },
     );
-    this.notice.set(null);
+    this.notice.set(
+      kind === 'contract' && tender !== null
+        ? { text: this.i18n.t('tender.takenOver'), error: false }
+        : null,
+    );
     this.editing.set({ kind, claim });
     // The form opens below, so the keyboard goes there too.
     afterPaint(() => this.find('form input')?.focus());
@@ -427,11 +482,14 @@ export class ProjectPublicContract {
   private contractFacts(): Facts | null {
     const guaranteeBasisPoints = parseRateBasisPoints(this.text('guarantee') ?? '');
     const warrantyMonths = this.wholeNumber('warrantyMonths');
+    // An empty field reads as 0, which here means no separate period.
+    const verificationDays = this.wholeNumber('verificationDays');
     const typed = this.text('estimatedValue');
     const estimatedValueCents = typed === null ? null : parseAmountCents(typed);
     if (
       guaranteeBasisPoints === null ||
       warrantyMonths === null ||
+      verificationDays === null ||
       (typed !== null && estimatedValueCents === null)
     )
       return null;
@@ -442,7 +500,10 @@ export class ProjectPublicContract {
       warrantyMonths,
       processingDays: Number(this.values()['processingDays']),
       estimatedValueCents,
+      verificationDays: verificationDays || null,
       orderedOn: this.text('orderedOn'),
+      concludedOn: this.text('concludedOn'),
+      guaranteePostedOn: this.text('guaranteePostedOn'),
       completedOn: this.text('completedOn'),
       provisionalOn: this.text('provisionalOn'),
       finalOn: this.text('finalOn'),
@@ -494,6 +555,7 @@ export class ProjectPublicContract {
       this.today.set(localToday(this.company.timeZone()));
       this.contract.set(contract);
       this.claims.set(claims);
+      this.tender.set(contract === null ? await this.ownTender() : null);
       this.loaded.set(true);
     } catch (error: unknown) {
       this.asked = false;
@@ -501,10 +563,27 @@ export class ProjectPublicContract {
     }
   }
 
+  /** The tender that led to this contract, if one was recorded; a failure leaves the form empty. */
+  private async ownTender(): Promise<ListedTender | null> {
+    try {
+      const { tenders } = await this.api.get<{ tenders: ListedTender[] }>('/tenders');
+      return tenderFor(tenders, this.project().id);
+    } catch {
+      return null;
+    }
+  }
+
   private fail(error: unknown): void {
     let key: MessageKey = 'error.generic';
     if (error instanceof ApiError)
-      key = error.reason === 'order' ? 'publicContract.badOrder' : error.messageKey();
+      key =
+        error.reason === 'order'
+          ? 'publicContract.badOrder'
+          : error.reason === 'needs-60'
+            ? 'publicContract.badCheck'
+            : error.reason === 'has-claims'
+              ? 'publicEvents.keepsMarking'
+              : error.messageKey();
     this.notice.set({ text: this.i18n.t(key), error: true });
   }
 }
@@ -523,7 +602,10 @@ type FieldName =
   | 'warrantyMonths'
   | 'processingDays'
   | 'estimatedValue'
+  | 'verificationDays'
   | 'orderedOn'
+  | 'concludedOn'
+  | 'guaranteePostedOn'
   | 'completedOn'
   | 'provisionalOn'
   | 'finalOn'

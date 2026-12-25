@@ -1,3 +1,4 @@
+import type { AsbestosAnswer } from '../domain/asbestos-check';
 import type { WorkOrderAction, WorkOrderState } from '../domain/work-orders';
 
 export interface WorkOrder {
@@ -23,6 +24,16 @@ export interface WorkOrder {
    * "ground works planned, no plans recorded as received" reads it; never the day itself.
    */
   readonly groundPlansReceived: boolean;
+  /**
+   * What the office knows about asbestos, and the finds with nobody recorded as told (BC48, ADR
+   * 0096). Absent while the company's choice is off.
+   */
+  readonly asbestos?: { readonly answer: AsbestosAnswer | null; readonly findsOpen: number };
+  /**
+   * True when the order is for an appliance in service or a complaint after handover, and the
+   * company shows those to the technician (ADR 0176); absent otherwise.
+   */
+  readonly serviceJob?: true;
 }
 
 export interface WorkOrderChange {
@@ -39,7 +50,13 @@ export interface WorkOrderChange {
 /** The stored fields a change writes; names are filled in on read. */
 export type WorkOrderFields = Omit<
   WorkOrder,
-  'worksiteLabel' | 'assigneeName' | 'groundWorks' | 'groundFindingsOpen' | 'groundPlansReceived'
+  | 'worksiteLabel'
+  | 'assigneeName'
+  | 'groundWorks'
+  | 'groundFindingsOpen'
+  | 'groundPlansReceived'
+  | 'asbestos'
+  | 'serviceJob'
 >;
 
 /** Persistence for work orders and their append-only history. */

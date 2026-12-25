@@ -4,10 +4,15 @@ import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { I18n } from '../i18n/i18n.service';
 import type { PurchaseOrder } from '../api/models';
+import { MemoryDeviceStore } from '../offline/device-store';
+import { DEVICE_STORE } from '../offline/device-store.token';
+import { Outbox } from '../offline/outbox';
+import { Session } from '../session/session.service';
 import type { SiteDiaryDay } from '../shared/site-diary';
 import { must } from '../testing/must';
 import { purchaseDelivery, purchaseOrder } from '../testing/purchases';
 import { settle } from '../testing/settle';
+import { localToday, shiftDays } from '../shared/today';
 import { SiteDiary } from './site-diary';
 
 const DAY: SiteDiaryDay = {
@@ -38,8 +43,14 @@ describe('SiteDiary (BC7)', () => {
     localStorage.clear();
     TestBed.configureTestingModule({
       imports: [SiteDiary],
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        { provide: DEVICE_STORE, useValue: Promise.resolve(new MemoryDeviceStore(true)) },
+      ],
     });
+    TestBed.inject(Session).user.set({ id: 'sam', displayName: 'Sam', role: 'supervisor' });
     await TestBed.inject(I18n).loadPages();
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(SiteDiary);
@@ -86,7 +97,19 @@ describe('SiteDiary (BC7)', () => {
     root = fixture.nativeElement as HTMLElement;
   }
 
+  /** The outbox sends once the text is on the device; the page then reads the day again. */
+  async function sent(entry: SiteDiaryDay['entry']) {
+    await settle(fixture);
+    const put = http.expectOne('/api/v1/worksites/s1/diary');
+    put.flush({ entry, replayed: false });
+    await settle(fixture);
+    http.expectOne('/api/v1/worksites/s1/diary?date=2026-06-01').flush({ ...DAY, entry });
+    await settle(fixture);
+    return put.request;
+  }
+
   afterEach(() => {
+    fixture.destroy();
     http.verify();
   });
 
@@ -131,25 +154,20 @@ describe('SiteDiary (BC7)', () => {
     note.dispatchEvent(new Event('input'));
     fixture.detectChanges();
     must(root.querySelector<HTMLFormElement>('form')).dispatchEvent(new Event('submit'));
-    const put = http.expectOne('/api/v1/worksites/s1/diary');
-    expect(put.request.method).toBe('PUT');
-    expect(put.request.body).toEqual({
+    const put = await sent({
+      weather: 'rain',
+      note: 'Formwork east wall.',
+      version: 1,
+      updatedByName: 'Sam Supervisor',
+      updatedAt: '2026-06-01T15:00:00.000Z',
+    });
+    expect(put.method).toBe('PUT');
+    expect(put.body).toEqual({
       date: '2026-06-01',
       version: 0,
       weather: 'rain',
       note: 'Formwork east wall.',
     });
-    put.flush({
-      entry: {
-        weather: 'rain',
-        note: 'Formwork east wall.',
-        version: 1,
-        updatedByName: 'Sam Supervisor',
-        updatedAt: '2026-06-01T15:00:00.000Z',
-      },
-      replayed: false,
-    });
-    await settle(fixture);
     expect(root.textContent).toContain('Saved.');
     expect(root.textContent).toContain('Last changed by Sam Supervisor');
   });
@@ -168,9 +186,14 @@ describe('SiteDiary (BC7)', () => {
     expect(root.textContent).toContain('art. V.1-6');
     expect(root.textContent).not.toMatch(/°|WBGT/);
     must(root.querySelector<HTMLFormElement>('form')).dispatchEvent(new Event('submit'));
+    await settle(fixture);
     const put = http.expectOne('/api/v1/worksites/s1/diary');
     expect(put.request.body).toMatchObject({ dayMark: 'cold', measures: ['heating'] });
-    put.flush({
+    put.flush({});
+    await settle(fixture);
+    http.expectOne('/api/v1/worksites/s1/diary?date=2026-06-01').flush({
+      ...DAY,
+      temperatureList: true,
       entry: {
         weather: null,
         note: '',
@@ -209,5 +232,147 @@ describe('SiteDiary (BC7)', () => {
     expect(text).toContain('Weather: Not recorded');
     expect(text).toContain('No note written.');
     expect(text).toContain('No time recorded at this site on this day.');
+  });
+
+  describe('without a signal (ADR 0175)', () => {
+    const today = localToday('Europe/Brussels');
+    const url = `/api/v1/worksites/s1/diary?date=${today}`;
+    const offline = (request: string | { method: string; url: string }): void => {
+      http.expectOne(request).error(new ProgressEvent('error'), { status: 0 });
+    };
+    const rest = (): void => {
+      for (const request of http.match(({ url }) => !url.includes('/diary')))
+        request.error(new ProgressEvent('error'), { status: 0 });
+    };
+    const write = async (text: string): Promise<void> => {
+      const note = must(root.querySelector<HTMLTextAreaElement>('#diary-note'));
+      note.value = text;
+      note.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      must(root.querySelector<HTMLFormElement>('form')).dispatchEvent(new Event('submit'));
+      await settle(fixture);
+    };
+    const press = async (label: string): Promise<void> => {
+      must(
+        [...root.querySelectorAll('button')].find((b) => b.textContent.trim() === label),
+      ).click();
+      await settle(fixture);
+    };
+    const PUT = { method: 'PUT', url: '/api/v1/worksites/s1/diary' };
+    const theirs = {
+      weather: 'dry' as const,
+      note: 'Theirs (demo)',
+      version: 1,
+      updatedByName: 'Alex',
+      updatedAt: '2026-06-01T15:00:00.000Z',
+    };
+
+    async function open(): Promise<void> {
+      TestBed.configureTestingModule({
+        imports: [SiteDiary],
+        providers: [
+          provideHttpClient(),
+          provideHttpClientTesting(),
+          provideRouter([]),
+          { provide: DEVICE_STORE, useValue: Promise.resolve(new MemoryDeviceStore(true)) },
+        ],
+      });
+      TestBed.inject(Session).user.set({ id: 'sam', displayName: 'Sam', role: 'supervisor' });
+      await TestBed.inject(I18n).loadPages();
+      http = TestBed.inject(HttpTestingController);
+      await mount();
+    }
+    async function mount(): Promise<void> {
+      fixture = TestBed.createComponent(SiteDiary);
+      fixture.componentRef.setInput('id', 's1');
+      fixture.detectChanges();
+      await settle(fixture);
+      root = fixture.nativeElement as HTMLElement;
+    }
+
+    it('keeps one text per day, also after a restart, and sends the last one', async () => {
+      await open();
+      offline(url);
+      rest();
+      await settle(fixture);
+      expect(root.querySelector('[data-offline]')?.textContent).toContain('has not read this day');
+      await write('First (demo)');
+      offline(PUT);
+      await settle(fixture);
+      expect(root.querySelector('[data-waiting]')).not.toBeNull();
+      await write('Second (demo)');
+      offline(PUT);
+      await settle(fixture);
+      expect(TestBed.inject(Outbox).pending()).toHaveLength(1);
+
+      fixture.destroy();
+      await mount();
+      offline(PUT);
+      await settle(fixture);
+      offline(url);
+      rest();
+      await settle(fixture);
+      expect(root.querySelector<HTMLTextAreaElement>('#diary-note')?.value).toBe('Second (demo)');
+
+      window.dispatchEvent(new Event('online'));
+      await settle(fixture);
+      const put = http.expectOne(PUT);
+      expect(put.request.body).toMatchObject({ date: today, version: 0, note: 'Second (demo)' });
+      put.flush({});
+      await settle(fixture);
+      http
+        .expectOne(url)
+        .flush({ ...DAY, date: today, entry: { ...theirs, note: 'Second (demo)' } });
+      rest();
+      await settle(fixture);
+      expect(root.querySelector('[data-waiting]')).toBeNull();
+      expect(TestBed.inject(Outbox).actions()).toEqual([]);
+    });
+
+    it('lets the person choose when somebody else wrote meanwhile, and loses no text', async () => {
+      await open();
+      http.expectOne(url).flush({ ...DAY, date: today });
+      rest();
+      await settle(fixture);
+      await write('Mine (demo)');
+      http.expectOne(PUT).flush({ reason: 'stale-version' }, { status: 409, statusText: 'x' });
+      await settle(fixture);
+      http.expectOne(url).flush({ ...DAY, date: today, entry: theirs });
+      await settle(fixture);
+      const note = must(root.querySelector<HTMLTextAreaElement>('#diary-note'));
+      expect(note.value).toBe('Theirs (demo)');
+      expect(root.querySelector('[data-refused]')?.textContent).toContain('Mine (demo)');
+      await press('Put my text in the form');
+      expect(note.value).toBe('Mine (demo)');
+      must(root.querySelector<HTMLFormElement>('form')).dispatchEvent(new Event('submit'));
+      await settle(fixture);
+      const put = http.expectOne(PUT);
+      expect(put.request.body).toMatchObject({ version: 1, note: 'Mine (demo)' });
+      put.flush({});
+      await settle(fixture);
+      http.expectOne(url).flush({ ...DAY, date: today, entry: { ...theirs, note: 'Mine (demo)' } });
+      await settle(fixture);
+      expect(root.querySelector('[data-refused]')).toBeNull();
+      expect(root.textContent).toContain('Saved.');
+    });
+
+    it('opens a day longer ago without a form, and never keeps hours', async () => {
+      await open();
+      http.expectOne(url).flush({ ...DAY, date: today, entry: theirs });
+      rest();
+      await settle(fixture);
+      const device = await TestBed.inject(DEVICE_STORE);
+      expect(JSON.stringify(await device.get('cache:sam:diary:s1'))).not.toContain('Robin');
+      const old = shiftDays(today, -7);
+      const field = must(root.querySelector<HTMLInputElement>('#diary-date'));
+      field.value = old;
+      field.dispatchEvent(new Event('change'));
+      await settle(fixture);
+      offline(`/api/v1/worksites/s1/diary?date=${old}`);
+      rest();
+      await settle(fixture);
+      expect(root.querySelector('form')).toBeNull();
+      expect(root.textContent).toContain('Harbour Lane 12');
+    });
   });
 });

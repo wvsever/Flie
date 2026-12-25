@@ -8,10 +8,11 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
-import type { VehicleView } from '../api/models';
+import type { Derogation, LowEmissionZone, VehicleView } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
-import { localToday } from '../shared/today';
+import { derogationsEndingSoon } from '../shared/derogations-ending';
+import { localToday, shiftDays } from '../shared/today';
 import { papersEndingSoon, type VehiclePaperAnswer } from './vehicle-paper-rules';
 import { paperName } from './vehicle-papers';
 
@@ -21,7 +22,7 @@ const LISTED = 5;
 /**
  * The Overview's reminder about vehicle papers (BC45, ADR 0049), for administrators: papers of
  * active vehicles whose last day is within the company's reminder period, with no later paper
- * of the same kind recorded. Shown only when there is something to say; a failure leaves it
+ * of the same kind recorded, and their derogations for a low-emission zone (BC21). Shown only when there is something to say; a failure leaves it
  * out. Nothing is sent by e-mail, and nothing blocks a trip.
  */
 @Component({
@@ -61,6 +62,8 @@ export class VehiclePaperReminder implements OnInit {
   private readonly answer = signal<{
     papers: VehiclePaperAnswer;
     vehicles: readonly VehicleView[];
+    derogations: readonly Derogation[];
+    zones: readonly LowEmissionZone[];
   } | null>(null);
   protected readonly reminder = computed(() => {
     const answer = this.answer();
@@ -68,19 +71,32 @@ export class VehiclePaperReminder implements OnInit {
     const { papers, reminderDays } = answer.papers;
     const active = answer.vehicles.filter((vehicle) => vehicle.state === 'active');
     const labels = new Map(active.map((vehicle) => [vehicle.id, vehicle.label]));
-    const items = papersEndingSoon(
-      papers,
-      localToday(this.company.timeZone()),
-      reminderDays,
-      new Set(labels.keys()),
-    ).map((paper) => ({
+    const today = localToday(this.company.timeZone());
+    const ids = new Set(labels.keys());
+    const zones = new Map(answer.zones.map((zone) => [zone.id, zone.name]));
+    const text = (name: string, vehicleId: string, lastDay: string): string =>
+      this.i18n.t('vehiclePapers.reminderItem', {
+        name,
+        vehicle: labels.get(vehicleId) ?? '—',
+        date: this.i18n.formatLocalDate(lastDay),
+      });
+    const ending = papersEndingSoon(papers, today, reminderDays, ids).map((paper) => ({
       id: paper.id,
-      text: this.i18n.t('vehiclePapers.reminderItem', {
-        name: paperName(this.i18n, paper),
-        vehicle: labels.get(paper.vehicleId) ?? '—',
-        date: this.i18n.formatLocalDate(paper.validUntil),
-      }),
+      day: paper.validUntil,
+      text: text(paperName(this.i18n, paper), paper.vehicleId, paper.validUntil),
     }));
+    const derogations = derogationsEndingSoon(answer.derogations, today, reminderDays, ids).map(
+      (one) => ({
+        id: one.id,
+        day: one.lastDay,
+        text: text(
+          this.i18n.t('vehiclePapers.derogation', { zone: zones.get(one.zoneId) ?? '—' }),
+          one.vehicleId,
+          one.lastDay,
+        ),
+      }),
+    );
+    const items = [...ending, ...derogations].sort((a, b) => a.day.localeCompare(b.day));
     return { days: reminderDays, items };
   });
 
@@ -91,10 +107,21 @@ export class VehiclePaperReminder implements OnInit {
   private async load(): Promise<void> {
     try {
       const papers = await this.api.get<VehiclePaperAnswer>('/vehicle-papers');
-      // A company that records no paper pays for no second read.
-      if (papers.papers.length === 0) return;
-      const { vehicles } = await this.api.get<{ vehicles: VehicleView[] }>('/vehicles');
-      this.answer.set({ papers, vehicles });
+      const today = localToday(this.company.timeZone());
+      // One day further, to see a derogation that continues another without a day between.
+      const to = shiftDays(today, papers.reminderDays + 1);
+      const { derogations } = await this.api.get<{ derogations: Derogation[] }>(
+        `/low-emission-derogations?from=${today}&to=${to}`,
+      );
+      // A company that records neither pays for no further read.
+      if (papers.papers.length === 0 && derogations.length === 0) return;
+      const [{ vehicles }, { zones }] = await Promise.all([
+        this.api.get<{ vehicles: VehicleView[] }>('/vehicles'),
+        derogations.length === 0
+          ? { zones: [] }
+          : this.api.get<{ zones: LowEmissionZone[] }>('/low-emission-zones'),
+      ]);
+      this.answer.set({ papers, vehicles, derogations, zones });
     } catch {
       this.answer.set(null);
     }

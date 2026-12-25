@@ -1,0 +1,946 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9e8578247ffb5b52b4560faa",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-31"
+  },
+  "baseCommit": "54ec4f76bd2dd6265e261789ab017a162fe5c0b9",
+  "startedAt": "2026-12-24T04:27:51Z",
+  "completedAt": "2026-12-24T04:36:47Z",
+  "assigned": [
+    "lk-0499b346-2525-4783-ae2a-4d04875c6385",
+    "lk-097d0a00-9550-4a7a-9981-9e426e99d3d6",
+    "lk-0b1d0f9a-f31e-4ba4-8e15-2295d7cc4a3e",
+    "lk-155e4abe-fba5-47bf-a697-a030e3e1e4c4",
+    "lk-2b364c61-9285-422e-811b-1236fd9081ea",
+    "lk-5a888c57-c1b0-497c-b1ed-f3fb8d02e489",
+    "lk-5f184a42-834c-4094-8cb8-daa01eb30c70",
+    "lk-6f23d02e-2a4d-448a-bce9-d528cb7a2e94",
+    "lk-741c8093-7f73-4583-96d9-440b2a1ad2eb",
+    "lk-8260259a-c3b2-4ada-8bc1-ead3f4fe43ca",
+    "lk-9357915e-3c47-4b5c-9ea8-e5f901c5412e",
+    "lk-9d22705b-9ff7-4a9b-8035-08d743604ea1",
+    "lk-9eacbf37-6c75-425a-9e8a-568c3e0c7c62",
+    "lk-a32a8fda-4974-4bc0-a3c7-c1f4ef01d91d",
+    "lk-c2b19775-a2b0-4ad5-9765-d8a546c1e49a",
+    "lk-d25856ea-aafe-4793-b74a-045c15555e4f",
+    "lk-e8c41596-e1a3-43f1-85d7-db4dd23a41ee"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0499b346-2525-4783-ae2a-4d04875c6385",
+      "inputSha256": "2f24f4f1d97b0193a0d002647981acf5c8501fa78e6496d5c46771aaca0f3521",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "The start date is right, but the timing claim says the duty named only the employer and its appointees before 1 July 2024. The adopted text of the Act of 15 May 2024 (Chamber document 55 3914/007, art. 18) replaces 'of lasthebbers' by ', zijn lasthebbers of de zelfstandige' in art. 31 §§ 1 and 3. Agents were therefore already named; only the self-employed person is new.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that the Act of 15 May 2024 added the self-employed person, and that the employer, its appointees and agents were named before.",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e2", "e11", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ec848d7ab797b6a719cd3fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e3e325e04964bd41b4c885f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c62e0e260c501edf0148dd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a545146ec549bf21584f589",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c4f6adfe5819ce0e4f2fa7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e70205fe247a97fd48f6f5ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffee88d255a6d55f8f7113ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ee2ab23a2726cfe9afaa036",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce786cd48f2f790a090c1543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aa6f72235f2b6fa595c84bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-505b2baa3a161f6dea333327",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ede9cd6a4fbd3862c7893911",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf172df9f62b1f56735e4528",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-720647969289972a6c2edd04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette texts of the amending acts and amendments published after 1 June 2026. Justel online was not readable (CAPTCHA), so amendments after the archived copy were not checked there."
+      ],
+      "notes": "Read the complete cited articles with all markers and footnotes in the archived consolidated text. Not attested blind: the bundle lists this record under known review exposure because its limitations mention an earlier review; no verdict or finding was seen.",
+      "attestation": {
+        "propositionSha256": "2f24f4f1d97b0193a0d002647981acf5c8501fa78e6496d5c46771aaca0f3521",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article applies to employers in every sector, or gives inspectors powers towards them, so a Belgian construction company falls within it.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-097d0a00-9550-4a7a-9981-9e426e99d3d6",
+      "inputSha256": "30088be8401024e9740a0d97ad8a82011b319cef32a149b19cfa64012fc5af67",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8f81190847ad6cfd750ffd4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85756fcbde62f72ba8d52384",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec9736e0e062a0560d9ca04b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc06f506f0299ed63b7d6473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e58adcbb4e3ad1f76b2dec2d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette texts of the amending acts and amendments published after 1 June 2026. Justel online was not readable (CAPTCHA), so amendments after the archived copy were not checked there."
+      ],
+      "notes": "Read arts. 19, 31, 32 and 32bis with all markers and footnotes in the archived consolidated text. The 1 July 2024 date fits because the record's list includes flexi-job work, added on that date.",
+      "attestation": {
+        "propositionSha256": "30088be8401024e9740a0d97ad8a82011b319cef32a149b19cfa64012fc5af67",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any user, third party or employer in the private sector, so to a construction company that lends, uses or instructs workers of another employer.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-5976040d-b174-4945-9125-c4cc4f8054ba": "c60cbc615066bc36a4641b43348e18e7ec7535edec42196925bb11915e2a6471"
+      }
+    },
+    {
+      "propositionId": "lk-0b1d0f9a-f31e-4ba4-8e15-2295d7cc4a3e",
+      "inputSha256": "6d7826ca8174982058406b4f0ddc60a33bba91799c06c206e64cd7e283e9138d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7ee3568c53e11b5c64dd2c56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17f35938ecebe107843c15ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7355ea3a7d252ebbf1cf24f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3e9cdea626cd7df9782fc0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-878427c0cb3e0c5b7ddd817a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40acf03ab9839651a690b70d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-237e27c865fc289a681f52ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6b10499e59adf77fc21eb16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baeeb7941d6d06627ff1d915",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c52dd8a0faa9b9666002781",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41a74704fb02bffa1b27eb64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-894d6619d09c2ad4c2e06227",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9358b6436a38c172a315a291",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9afdba25834011e11cc637dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22c6a05a9838db8b9555367c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Gazette texts of the amending acts and amendments published after 1 June 2026. Justel online was not readable (CAPTCHA), so amendments after the archived copy were not checked there."
+      ],
+      "notes": "Read the complete cited articles with all markers and footnotes in the archived consolidated text. Not attested blind: the bundle lists this record under known review exposure because its limitations mention an earlier review; no verdict or finding was seen.",
+      "attestation": {
+        "propositionSha256": "6d7826ca8174982058406b4f0ddc60a33bba91799c06c206e64cd7e283e9138d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a service provider established in Belgium that was fined under another Member State's posting rules, for example a construction company that posted workers.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-155e4abe-fba5-47bf-a697-a030e3e1e4c4",
+      "inputSha256": "ba55345b224a1638ed063c36a220a8d074de1fc78489e8866209d9b0e7da1b72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fb065cb3a6f50879a877b606",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89167555e318ddef9da461a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a00b55500cef7f4a45f94d4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf172df9f62b1f56735e4528",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-720647969289972a6c2edd04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette texts of the amending acts and amendments published after 1 June 2026. Justel online was not readable (CAPTCHA), so amendments after the archived copy were not checked there."
+      ],
+      "notes": "Read the complete cited articles with all markers and footnotes in the archived consolidated text. The 2024 act added § 4 only.",
+      "attestation": {
+        "propositionSha256": "ba55345b224a1638ed063c36a220a8d074de1fc78489e8866209d9b0e7da1b72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article applies to employers in every sector, or gives inspectors powers towards them, so a Belgian construction company falls within it.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2b364c61-9285-422e-811b-1236fd9081ea",
+      "inputSha256": "e43123eb811045d297253af830bcd492c5c92ab139ca4830e045d271a28c1730",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8f81190847ad6cfd750ffd4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85756fcbde62f72ba8d52384",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette texts of the amending acts and amendments published after 1 June 2026. Justel online was not readable (CAPTCHA), so amendments after the archived copy were not checked there."
+      ],
+      "notes": "Read arts. 19, 31, 32 and 32bis with all markers and footnotes in the archived consolidated text. Later changes concern § 5 only. Not attested blind: the bundle lists this record under known review exposure because its limitations mention an earlier review; no verdict or finding was seen.",
+      "attestation": {
+        "propositionSha256": "e43123eb811045d297253af830bcd492c5c92ab139ca4830e045d271a28c1730",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any user, third party or employer in the private sector, so to a construction company that lends, uses or instructs workers of another employer.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-5976040d-b174-4945-9125-c4cc4f8054ba": "c60cbc615066bc36a4641b43348e18e7ec7535edec42196925bb11915e2a6471"
+      }
+    },
+    {
+      "propositionId": "lk-5a888c57-c1b0-497c-b1ed-f3fb8d02e489",
+      "inputSha256": "f0f09562c93e4baf3c56a1cf3c0843599e54494a17d28c0bbee5914af66e0fec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date is later than the source supports. The 1 July 2024 footnote (Act of 15 May 2024, art. 62) belongs to the heading of section 3/2 'De melders', printed after art. 133. The adopted text of that act (Chamber document 55 3914/007) confirms that art. 62 changes only that heading and the heading of art. 133/1. Art. 133 carries one footnote: Act of 29 February 2016, art. 26, in force 1 May 2016, as the record's own timing claim says. No duty is misstated today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set the start date to 2016-05-01, cite the art. 133 footnote (e10) and drop e11.",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d8fab7e6a3a2eb27b5c68cf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7743446fb593545aa5cde4f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85f262073730eb160a05bb39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1da6acf911b23c95178a728b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette texts of the amending acts and amendments published after 1 June 2026. Justel online was not readable (CAPTCHA), so amendments after the archived copy were not checked there."
+      ],
+      "notes": "Read the complete cited articles with all markers and footnotes in the archived consolidated text. Not attested blind: the bundle lists this record under known review exposure because its limitations mention an earlier review; no verdict or finding was seen.",
+      "attestation": {
+        "propositionSha256": "f0f09562c93e4baf3c56a1cf3c0843599e54494a17d28c0bbee5914af66e0fec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article applies to employers in every sector, or gives inspectors powers towards them, so a Belgian construction company falls within it.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-5f184a42-834c-4094-8cb8-daa01eb30c70",
+      "inputSha256": "4c52b8b0f3a1381abc4423c3dede964f939744fef8ab5517e11adaff181849e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3e25f626e47d32f15ff6309f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb065cb3a6f50879a877b606",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89167555e318ddef9da461a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf172df9f62b1f56735e4528",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-720647969289972a6c2edd04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette texts of the amending acts and amendments published after 1 June 2026. Justel online was not readable (CAPTCHA), so amendments after the archived copy were not checked there."
+      ],
+      "notes": "Read the complete cited articles with all markers and footnotes in the archived consolidated text. The 2024 act added § 4 only.",
+      "attestation": {
+        "propositionSha256": "4c52b8b0f3a1381abc4423c3dede964f939744fef8ab5517e11adaff181849e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article applies to employers in every sector, or gives inspectors powers towards them, so a Belgian construction company falls within it.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6f23d02e-2a4d-448a-bce9-d528cb7a2e94",
+      "inputSha256": "2f7dd3b641b670fe456649440cbb0d27a68d8494dfda00f48e5fe39b4c51a404",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1487e00f930c828a510e931a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-437b3e0f7913457086cc1ae5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7936e679dff35418fe262e82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04b5ec71af2530b743ffa728",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette texts of the amending acts and amendments published after 1 June 2026. Justel online was not readable (CAPTCHA), so amendments after the archived copy were not checked there."
+      ],
+      "notes": "Read the complete cited articles with all markers and footnotes in the archived consolidated text. The 2024 change concerns § 2 only. Not attested blind: the bundle lists this record under known review exposure because its limitations mention an earlier review; no verdict or finding was seen.",
+      "attestation": {
+        "propositionSha256": "2f7dd3b641b670fe456649440cbb0d27a68d8494dfda00f48e5fe39b4c51a404",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article applies to employers in every sector, or gives inspectors powers towards them, so a Belgian construction company falls within it.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-741c8093-7f73-4583-96d9-440b2a1ad2eb",
+      "inputSha256": "631d80c4c77488c299268f9a926c07fc1b659d10d160446f70132fe16f05b9cd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3cc320766686ef26fcd6733a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbf4c265174a5b973d1e0741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc5364bbf258085d57dea5a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-073c66597db8ee58018adff7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e5457fd1139901563bf8e1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b693dd615870fd06f8cec99",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette texts of the amending acts and amendments published after 1 June 2026. Justel online was not readable (CAPTCHA), so amendments after the archived copy were not checked there."
+      ],
+      "notes": "Read the complete cited articles with all markers and footnotes in the archived consolidated text. Not attested blind: the bundle lists this record under known review exposure because its limitations mention an earlier review; no verdict or finding was seen.",
+      "attestation": {
+        "propositionSha256": "631d80c4c77488c299268f9a926c07fc1b659d10d160446f70132fe16f05b9cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article applies to employers in every sector, or gives inspectors powers towards them, so a Belgian construction company falls within it.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-8260259a-c3b2-4ada-8bc1-ead3f4fe43ca",
+      "inputSha256": "e19b59d77cf016b3ef2f14c8c6be533d5f2f301da2a84752405db05528a83a29",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7ee3568c53e11b5c64dd2c56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17f35938ecebe107843c15ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7355ea3a7d252ebbf1cf24f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b20fb83470030238ecbe0e58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-878427c0cb3e0c5b7ddd817a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40acf03ab9839651a690b70d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-237e27c865fc289a681f52ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9afdba25834011e11cc637dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22c6a05a9838db8b9555367c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e9cdea626cd7df9782fc0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41a74704fb02bffa1b27eb64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-894d6619d09c2ad4c2e06227",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9358b6436a38c172a315a291",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c52dd8a0faa9b9666002781",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette texts of the amending acts and amendments published after 1 June 2026. Justel online was not readable (CAPTCHA), so amendments after the archived copy were not checked there."
+      ],
+      "notes": "Read the complete cited articles with all markers and footnotes in the archived consolidated text. § 3, first paragraph, was replaced from 22 June 2023; the record states that wording. Not attested blind: the bundle lists this record under known review exposure because its limitations mention an earlier review; no verdict or finding was seen.",
+      "attestation": {
+        "propositionSha256": "e19b59d77cf016b3ef2f14c8c6be533d5f2f301da2a84752405db05528a83a29",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a service provider established in Belgium that was fined under another Member State's posting rules, for example a construction company that posted workers.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-9357915e-3c47-4b5c-9ea8-e5f901c5412e",
+      "inputSha256": "af59f3f05e0ea459628afb5842feb18d4f555000edfb08c6aa03905036d14d6e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a275e69a2b92dfc8e4d1f87b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69093ae2b07ed73d4e653e98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d34627dbdb791fd15c9d5829",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf172df9f62b1f56735e4528",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-720647969289972a6c2edd04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette texts of the amending acts and amendments published after 1 June 2026. Justel online was not readable (CAPTCHA), so amendments after the archived copy were not checked there."
+      ],
+      "notes": "Read the complete cited articles with all markers and footnotes in the archived consolidated text. The 2015 footnote after art. 137 belongs to the next section heading. Not attested blind: the bundle lists this record under known review exposure because its limitations mention an earlier review; no verdict or finding was seen.",
+      "attestation": {
+        "propositionSha256": "af59f3f05e0ea459628afb5842feb18d4f555000edfb08c6aa03905036d14d6e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article applies to employers in every sector, or gives inspectors powers towards them, so a Belgian construction company falls within it.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-9d22705b-9ff7-4a9b-8035-08d743604ea1",
+      "inputSha256": "31deba71dc10bff9dcd2e1c1bf1215b3cc8f214f15551fb3dbd403c0373a541e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f24cde1eda1a3358304d6644",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65c7a678c089bffb5ac49ced",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e25f626e47d32f15ff6309f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a00b55500cef7f4a45f94d4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-257163f2b5ba0346376192f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-425efd26b5f8dd48f501d49c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf172df9f62b1f56735e4528",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-720647969289972a6c2edd04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette texts of the amending acts and amendments published after 1 June 2026. Justel online was not readable (CAPTCHA), so amendments after the archived copy were not checked there."
+      ],
+      "notes": "Read the complete cited articles with all markers and footnotes in the archived consolidated text. Not attested blind: the bundle lists this record under known review exposure because its limitations mention an earlier review; no verdict or finding was seen.",
+      "attestation": {
+        "propositionSha256": "31deba71dc10bff9dcd2e1c1bf1215b3cc8f214f15551fb3dbd403c0373a541e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article applies to employers in every sector, or gives inspectors powers towards them, so a Belgian construction company falls within it.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-9eacbf37-6c75-425a-9e8a-568c3e0c7c62",
+      "inputSha256": "3dd9c829408868c3d50c74d28fa15bac651a656bf875de160101fabfa2740ce8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a3c57aa7cc11adeb7149a361",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56d4684e9b80107588b3edbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5e32ad8fd1000a7c83ec5fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34bb03a41042148bd8f2a319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e9ca38f4b798307614935dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdd77eef9af527aba5c141b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-365617c06ac0d160c3b9768a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbc16ff3db665d5fdd886329",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette texts of the amending acts and amendments published after 1 June 2026. Justel online was not readable (CAPTCHA), so amendments after the archived copy were not checked there."
+      ],
+      "notes": "Read the complete cited articles with all markers and footnotes in the archived consolidated text. § 2 was replaced from 1 May 2016; the 2024 change concerns § 7 only. Not attested blind: the bundle lists this record under known review exposure because its limitations mention an earlier review; no verdict or finding was seen.",
+      "attestation": {
+        "propositionSha256": "3dd9c829408868c3d50c74d28fa15bac651a656bf875de160101fabfa2740ce8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article applies to employers in every sector, or gives inspectors powers towards them, so a Belgian construction company falls within it.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a32a8fda-4974-4bc0-a3c7-c1f4ef01d91d",
+      "inputSha256": "23b44224d7be409c2250d5f7ce605927fcc0be0871424b4f24b7cd13943b1399",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-acc7202f65e79283de2c099b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f81190847ad6cfd750ffd4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette texts of the amending acts and amendments published after 1 June 2026. Justel online was not readable (CAPTCHA), so amendments after the archived copy were not checked there."
+      ],
+      "notes": "Read arts. 19, 31, 32 and 32bis with all markers and footnotes in the archived consolidated text.",
+      "attestation": {
+        "propositionSha256": "23b44224d7be409c2250d5f7ce605927fcc0be0871424b4f24b7cd13943b1399",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a third party such as a main contractor or client that agrees in writing on instructions to another employer's workers.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-1d21b017-2a31-4da8-ab1b-e2b30f4eb7c0": "ee9c9e508e02176a76eb025c098f68a096e614a3a52f23a465bfed0b61c17c5f"
+      }
+    },
+    {
+      "propositionId": "lk-c2b19775-a2b0-4ad5-9765-d8a546c1e49a",
+      "inputSha256": "4c2670d05f80e75b43545ad965c0ee5fd4376bf8920ed1b87f11205a21012d6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e70205fe247a97fd48f6f5ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffee88d255a6d55f8f7113ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dba3c65c099444a37c266fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf172df9f62b1f56735e4528",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-720647969289972a6c2edd04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette texts of the amending acts and amendments published after 1 June 2026. Justel online was not readable (CAPTCHA), so amendments after the archived copy were not checked there."
+      ],
+      "notes": "Read the complete cited articles with all markers and footnotes in the archived consolidated text. Not attested blind: the bundle lists this record under known review exposure because its limitations mention an earlier review; no verdict or finding was seen.",
+      "attestation": {
+        "propositionSha256": "4c2670d05f80e75b43545ad965c0ee5fd4376bf8920ed1b87f11205a21012d6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article applies to employers in every sector, or gives inspectors powers towards them, so a Belgian construction company falls within it.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d25856ea-aafe-4793-b74a-045c15555e4f",
+      "inputSha256": "f1f4d071e53d96353c00bc98064c6fdc15f559234c811b8bb07547f9893c328e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The start date is right for the quoted § 1 and § 4. The condition on §§ 2 and 3 names only the employer or its representative and quotes the older wording. Justel's future-law version of art. 28 shows note (4): Act of 15 May 2024, art. 17, in force 1 July 2024, which adds the self-employed person in §§ 2 and 3. The adopted text (Chamber document 55 3914/007, art. 17) confirms the replacement. The title calls this the current version and the record does not mention the change; only § 1/1 is without a start date.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention that since 1 July 2024 §§ 2 and 3 also name the self-employed person, and set the start date to 2024-07-01 if that wording is stated.",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56f34c380db94de0900b76be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35681305c467e604f8daf11a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa2ff485519b63ef78f00539",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3779ff0b0847d8ce87adb444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d1a832ef249da3df31e7731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f0ba0a56afcc8555a90cec9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette texts of the amending acts and amendments published after 1 June 2026. Justel online was not readable (CAPTCHA), so amendments after the archived copy were not checked there."
+      ],
+      "notes": "Read the complete cited articles with all markers and footnotes in the archived consolidated text. Not attested blind: the bundle lists this record under known review exposure because its limitations mention an earlier review; no verdict or finding was seen.",
+      "attestation": {
+        "propositionSha256": "f1f4d071e53d96353c00bc98064c6fdc15f559234c811b8bb07547f9893c328e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article applies to employers in every sector, or gives inspectors powers towards them, so a Belgian construction company falls within it.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-e8c41596-e1a3-43f1-85d7-db4dd23a41ee",
+      "inputSha256": "6c3a17423314145ba43acc4fec5fa165306816083d6572547b1c5368993b5c73",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ed72061fbcc65727813b1bfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-261793f92fcfcaaad56e05d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-504af23e2da9eb452140c1c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f78dbccc4bfc8a2d10b8998f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e45de72be3bf8ec231f2d219",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette texts of the amending acts and amendments published after 1 June 2026. Justel online was not readable (CAPTCHA), so amendments after the archived copy were not checked there."
+      ],
+      "notes": "Read the complete cited articles with all markers and footnotes in the archived consolidated text. The 2024 act added item 6°, which the record does not state; its items keep the 2016 wording. Not attested blind: the bundle lists this record under known review exposure because its limitations mention an earlier review; no verdict or finding was seen.",
+      "attestation": {
+        "propositionSha256": "6c3a17423314145ba43acc4fec5fa165306816083d6572547b1c5368993b5c73",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article applies to employers in every sector, or gives inspectors powers towards them, so a Belgian construction company falls within it.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 54ec4f76bd2dd6265e261789ab017a162fe5c0b9",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 54ec4f76bd2dd6265e261789ab017a162fe5c0b9",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.0
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+    },
+    {
+      "sourceId": "temporary-work-act-1987",
+      "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323"
+    }
+  ]
+}

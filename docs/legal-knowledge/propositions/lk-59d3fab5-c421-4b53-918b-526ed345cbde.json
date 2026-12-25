@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-59d3fab5-c421-4b53-918b-526ed345cbde",
   "kind": "financial",
   "title": "Unemployment royal decree arts. 99, 106, 107 and 109: temporary unemployment benefits are counted per month as (P x 6) / Q, where P is the unpaid hours of temporary unemployment, counting only full lost working days",
@@ -255,6 +255,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(PX6) / Q"
+    },
+    {
+      "id": "e26",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-77552b50fdb7796780024d7c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<W 2025-07-18/06, art. 96, 329; Inwerkingtreding : 01-03-2026>"
     }
   ],
   "actor": {
@@ -319,14 +329,18 @@
       "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
-    "propositionSha256": "4c601221733934d9f9529501b09aeb411e5fa841d4c795c2743cbca19fbf9184",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: arts. 99, 106, 107 and 109 of the royal decree of 25 November 1991 on the P x 6 / Q rule; it sets how part-time and temporary-unemployment days are counted."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-03-01",
+      "evidenceIds": ["e26"],
+      "note": "The latest part used is art. 28, § 3, of the royal decree of 25 November 1991, changed by art. 96 of the Programme Act of 18 July 2025 according to the Justel footnote. The definitions in art. 99 are older (point 1° since 1 July 2015), so they applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

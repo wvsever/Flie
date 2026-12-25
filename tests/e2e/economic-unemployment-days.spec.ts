@@ -42,9 +42,7 @@ test('a supervisor plans economic days for a worker of their site and never gets
 
   const counts = page.getByRole('region', { name: 'Counts per worker' });
   await expect(
-    counts.getByText(
-      'Days planned in Flie; Constructiv counts all employers and accepted frost periods.',
-    ),
+    counts.getByText('Days planned in Flie, not the days for which Constructiv paid an allowance.'),
   ).toBeVisible();
   await expect(counts.getByRole('heading', { name: 'Robin Worker (demo)' })).toBeVisible();
 

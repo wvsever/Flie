@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f3e0eb2f-2bf8-40bb-9899-f87366e2907c",
   "kind": "financial",
-  "title": "Income tax: costs (other than depreciation) of invoicing software packages for drawing up, sending and receiving structured electronic invoices under the Act of 6 February 2024 are restored in Income Tax Code art. 64ter, first paragraph, 1°, applicable from assessment year 2025 for taxable periods starting on or after 1 January 2024; for companies only small companies may apply it; the provision is repealed from 1 January 2028, applicable from assessment year 2029 (Act of 6 February 2024 arts. 4, 5 and 6)",
+  "title": "Income tax, only for taxable periods that start from 1 January 2024 to 31 December 2027: costs (other than depreciation) of invoicing software packages for drawing up, sending and receiving structured electronic invoices under the Act of 6 February 2024 are restored in Income Tax Code art. 64ter, first paragraph, 1°, applicable from assessment year 2025 for taxable periods starting on or after 1 January 2024; for companies only small companies may apply it; the provision is repealed from 1 January 2028, applicable from assessment year 2029 (Act of 6 February 2024 arts. 4, 5 and 6)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
   "evidence": [
@@ -75,6 +75,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "wordt opgeheven."
+    },
+    {
+      "id": "e8",
+      "sourceId": "e-invoicing-act-2024-02-06",
+      "sourceSha256": "987d3546cd6e9b1b1aa1bacbc904c641959aaa8bf9f64da521c09f46b150ff40",
+      "passageId": "p-4fa46a679b3802af6409cbca",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in het kader van de verplichtingen opgelegd overeenkomstig de wet van 6 februari 2024"
     }
   ],
   "actor": {
@@ -89,6 +99,10 @@
     {
       "text": "For companies (art. 194octies) the 1° only applies to companies qualifying as small.",
       "evidenceIds": ["e5", "e6"]
+    },
+    {
+      "text": "The packages serve the obligations imposed under the Act of 6 February 2024 on structured e-invoicing.",
+      "evidenceIds": ["e8"]
     }
   ],
   "exceptions": [],
@@ -107,7 +121,7 @@
     "Research package rq-fb45ed2cfe34533f4f5bd1488dfd73f8. Passages cited: p-4fa46a679b3802af6409cbca, p-c19f7a0b73d1a65801fa0749. Context: art. 5 p-2dd6b3b1019db7057dcf42f5 (outside the package).",
     "Text read in the archived Justel copy of the Act of 6 February 2024 introducing structured e-invoicing (e-invoicing-act-2024-02-06, Dutch), with text updates to 20 February 2026 per its title note; it is an amending act, so the consolidated VAT Code and Income Tax Code articles it changes were not read in their current wording here. Force on 8 December 2026 was not verified. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters.",
     "Income Tax Code art. 64ter itself (the size of the increased deduction) was not read, so no percentage is stated. Whether Flie, as free software, generates any such cost for a company is doubtful; the company's Peppol provider fees might. Tax advice is the company's.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+    "Research proposition only; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
   ],
   "secondOpinions": [
     {
@@ -123,14 +137,26 @@
       "report": "docs/legal-knowledge/research-results/p1-051-070-decisions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "62228eb42b166088b76e9e810ac58cf3f0e9f1742a09b284872bc25d7b337316",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 4, 5 and 6 of the Act of 6 February 2024 support the restored cost item for e-invoicing software, the small-company limit and both entry-into-force dates; it applies to a company that pays for e-invoicing software. The garbled passage list was repaired first."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-01-01",
+      "evidenceIds": ["e3"],
+      "note": "Art. 6 of the Act of 6 February 2024: arts. 4, 1° and 5, 1° and 2° are in force from 1 January 2024 and apply from assessment year 2025, for taxable periods starting on or after 1 January 2024."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2028-01-01",
+      "evidenceIds": ["e4", "e7"],
+      "note": "Exclusive. Art. 6: the repeal (arts. 4, 2° and 5, 3° and 4°) is in force from 1 January 2028 and applies from assessment year 2029, for taxable periods starting on or after 1 January 2028."
+    },
+    "transitional": [
+      {
+        "text": "The repeal reaches only taxable periods that start on or after 1 January 2028. A financial year that starts earlier and ends in 2028 is therefore read as still falling under this rule.",
+        "evidenceIds": ["e4"]
+      }
+    ],
+    "verifiedOn": "2026-12-24"
   }
 }

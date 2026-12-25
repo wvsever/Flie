@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-00b45890-6c1a-4710-b73a-7f270394b828",
   "kind": "obligation",
-  "title": "VLAREMA art. 7.1.1 (version from 1 July 2024): identification numbers of waste producers, carriers, collectors and processors are the KBO enterprise number for Belgian companies, the VAT number abroad, the KBO establishment unit number for Belgian establishments and 'particulier' for private persons; the waste producer must give the identification number of the place of production to the collector, dealer, broker or processor on request, and if it gives no establishment unit number they may use the enterprise number with the name and address of the establishment",
+  "title": "VLAREMA art. 7.1.1 (version from 1 July 2024): identification numbers of waste producers, carriers, collectors and processors are the KBO enterprise number for Belgian companies, the VAT number abroad (or name and address if there is none), the KBO establishment unit number for Belgian establishments, the enterprise identification number with the establishment address for foreign establishment units, the IMO or MMSI number with the berth address for sea ships and 'particulier' for private persons; the waste producer must give the identification number of the place of production to the collector, dealer, broker or processor on request, and if it gives no establishment unit number they may use the enterprise number with the name and address of the establishment",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -55,6 +55,16 @@
       "versionStart": "2024-07-01",
       "versionEnd": "",
       "quote": "Als de afvalstoffenproducent ondanks de verplichting, vermeld in het tweede lid, het vestigingseenheidsnummer van de productieplaats niet meedeelt aan de inzamelaar, afvalstoffenhandelaar of -makelaar of de afvalverwerker, kunnen die het identificatienummer van de onderneming gebruiken als identificatienummer, gecombineerd met de naam en het adres van de vestigingseenheid."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-e557cccc2d278e7480b07dc3",
+      "versionId": "1512922",
+      "versionStart": "2024-07-01",
+      "versionEnd": "",
+      "quote": "4° voor buitenlandse vestigingseenheden: het identificatienummer van de onderneming, gecombineerd met het adres van de vestigingseenheid;\n5° voor zeeschepen: het IMO-nummer of MMSI-nummer, gecombineerd met het adres van de ligplaats van het schip;"
     }
   ],
   "actor": {
@@ -67,8 +77,8 @@
   },
   "conditions": [
     {
-      "text": "Identification numbers in the registration chapter are: the KBO enterprise number for Belgian companies, the VAT number (or name and address) for foreign companies, the KBO establishment unit number for Belgian establishment units, and \"particulier\" for private persons.",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "text": "Identification numbers in the registration chapter are (art. 7.1.1, first paragraph, 1° to 6°, the complete list): the KBO enterprise number for Belgian companies; the VAT number for foreign companies (name and address if they have none); the KBO establishment unit number for Belgian establishment units; the enterprise identification number combined with the establishment address for foreign establishment units; the IMO or MMSI number combined with the berth address for sea ships; and \"particulier\" for private persons.",
+      "evidenceIds": ["e1", "e2", "e6", "e3"]
     }
   ],
   "exceptions": [
@@ -80,9 +90,10 @@
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6…ab20b5a); art. 7.1.1 is shown in its version 'vanaf 2024-07-01'. Later amendments were not verified.",
+    "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6…ab20b5a); art. 7.1.1 is shown in its version 'vanaf 2024-07-01' (Codex version 1512922) with no end date, and the consolidation lists no future version of it; the archived VLAREMA amending decree of 5 June 2026 (flemish-vlarema-amendment-decree-2026-06-05, from 23 July 2026) does not amend it. Amendments after the archive date were not verified.",
     "A temporary construction site normally has no KBO establishment unit; how the place of production of site waste is identified (enterprise number plus site address, or the client) is not settled by this text.",
     "For Flie: the company record could hold the enterprise and establishment numbers the office enters, and a site the address to give a collector; Flie does not look up the KBO.",
+    "LR5 improvement 2026-12-24: the condition now lists all six identification categories of art. 7.1.1, first paragraph, adding 4° foreign establishment units (enterprise identification number with the establishment address) and 5° sea ships (IMO or MMSI number with the berth address) (e6), as three reviews asked; 4° can matter for a foreign contractor's Flemish establishment. The currency limitation now records that the archive shows no later or future version.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -93,14 +104,18 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "6887ed061f6e305ac32478cc2548994c18233390c38776ba28b8b94da09b1adb",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: VLAREMA art. 7.1.1 (version from 1 July 2024, the only one archived) was read in full and the quotes match. It applies to a construction company as producer of site waste that a collector asks for the identification number of the place of production."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-07-01",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+      "note": "Start of the archived Codex Vlaanderen version of VLAREMA art. 7.1.1. An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

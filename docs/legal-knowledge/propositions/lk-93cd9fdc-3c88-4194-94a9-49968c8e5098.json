@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-93cd9fdc-3c88-4194-94a9-49968c8e5098",
   "kind": "exception",
-  "title": "REACH Annex XVII entry 63(18): until 28 May 2033 the lead limit for PVC does not apply to six categories of articles with recovered rigid PVC containing less than 1.5% lead",
+  "title": "REACH Annex XVII entry 63(18): from 29 November 2024 until 28 May 2033 the lead limit for PVC does not apply to six categories of articles with recovered rigid PVC containing less than 1.5% lead",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -105,6 +105,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Uiterlijk op 28 mei 2028 herziet de Commissie dit punt in het licht van nieuwe wetenschappelijke informatie en wijzigt zij dit punt indien nodig dienovereenkomstig."
+    },
+    {
+      "id": "e11",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-6de48dc9d3b098cf20105cfc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Punt 15 is van toepassing met ingang van 29 november 2024."
     }
   ],
   "actor": {
@@ -152,8 +162,8 @@
   "exceptions": [],
   "timing": [
     {
-      "text": "The derogation applies up to and including 28 May 2033.",
-      "evidenceIds": ["e1"]
+      "text": "The lead limit of point 15 applies from 29 November 2024. The derogation applies up to and including 28 May 2033; from 29 May 2033 point 15 applies to these articles too, unless point 18 is amended.",
+      "evidenceIds": ["e1", "e11"]
     },
     {
       "text": "The rule on reuse of PVC recovered from categories (a) to (d) applies from 28 May 2026.",
@@ -180,5 +190,20 @@
     "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule.",
     "Correction of 23 December 2026: read in the archived Dutch consolidation of 22 June 2026 (version 069.002), which states that it has no legal force. The authentic Official Journal texts of the regulation and its amendments were not read."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-11-29",
+      "evidenceIds": ["e11", "e1"],
+      "note": "Point 16 of entry 63: point 15, from which point 18 derogates, applies from 29 November 2024. The rule on reuse of PVC recovered from categories (a) to (d) applies only from 28 May 2026."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2033-05-29",
+      "evidenceIds": ["e1"],
+      "note": "Exclusive. Point 18: up to and including 28 May 2033. The Commission must review point 18 by 28 May 2028 and can amend it."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c4701093-8350-4bd0-9747-95b0c5d05876",
   "kind": "obligation",
-  "title": "Minimum ventilation openings for covered gas boiler rooms",
+  "title": "Gas-fuelled boiler rooms of 75 kW or more: two ventilation openings to the open air, each at least 4 dm²",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
   "evidence": [
@@ -55,40 +55,146 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "- Punten 4.5.2.2, 4.6.2, 4.6.3 en 4.7: Niet van toepassing."
+    },
+    {
+      "id": "e6",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-3263ada213a4e01118f846d1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van dit hoofdstuk zijn van toepassing op de stookafdelingen bedoeld in het punt 5.1.2.2 van de bijlagen 2/1, 3/1 en 4/1 van dit besluit."
+    },
+    {
+      "id": "e7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- de op te richten gebouwen;"
+    },
+    {
+      "id": "e8",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- de uitbreidingen aan bestaande gebouwen maar beperkt tot het gedeelte van de uitbreiding."
+    },
+    {
+      "id": "e9",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De basisnormen zijn niet van toepassing op bestaande gebouwen."
+    },
+    {
+      "id": "e10",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- de hoge en middelhoge gebouwen waarvoor de bouwaanvraag werd ingediend vóór 26 mei 1995;"
+    },
+    {
+      "id": "e11",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- de lage gebouwen waarvoor de bouwaanvraag werd ingediend vóór 1 januari 1998."
+    },
+    {
+      "id": "e12",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(5)<KB 2022-05-20/16, art. 52, 010; Inwerkingtreding : 01-07-2022>"
     }
   ],
   "actor": {
-    "text": "Covered gas-fired boiler room installation; specific duty-holder not stated.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Not named in the text; the requirement concerns a gas-fuelled boiler room.",
+    "evidenceIds": ["e3"]
   },
   "action": {
-    "text": "Provide a top and bottom ventilation opening connecting to outside air directly or via ducts.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "The boiler room has two ventilation openings, one at the top and one at the bottom, which connect it to the open air directly or through ducts.",
+    "evidenceIds": ["e3"]
   },
   "conditions": [
     {
-      "text": "Gas-fired boiler rooms in scope of chapter 4.5.",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "text": "Applies only to heating departments referred to in point 5.1.2.2 of annexes 2/1, 3/1 and 4/1 (annex 7, point 4.2); that point is archived only as an image, so which installations it covers stays unknown. Point 4.2 does not refer to industrial buildings under annex 6.",
+      "evidenceIds": ["e6"]
+    },
+    {
+      "text": "The annexes apply only to buildings to be constructed and to extensions of existing buildings, limited to the extension (art. 1); they do not apply to existing buildings, that is high and medium-high buildings whose building application was submitted before 26 May 1995 and low buildings whose building application was submitted before 1 January 1998.",
+      "evidenceIds": ["e7", "e8", "e9", "e10", "e11"]
+    },
+    {
+      "text": "The boiler room contains combustion appliances with a cumulative combustion input of at least 75 kW (point 4.5).",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The boiler room is supplied with gaseous fuel (point 4.5.2).",
+      "evidenceIds": ["e2"]
     }
   ],
   "exceptions": [
     {
-      "text": "Point 4.5.2.2 does not apply to buildings whose building application was submitted before 1 July 2022.",
+      "text": "Point 4.5.2.2 does not apply to buildings whose building application was submitted before 1 July 2022 (point 4.9).",
       "evidenceIds": ["e4", "e5"]
     }
   ],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Chapter 4 of annex 7 was inserted by the royal decree of 20 May 2022 (art. 52), in force from 1 July 2022; point 4.9 sets the derogations for buildings whose building application was submitted before that date.",
+      "evidenceIds": ["e12"]
+    }
+  ],
   "quantities": [
     {
-      "text": "Two openings, each cross-section at least 4 dm²; aggregate combustion input at least 75 kW.",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "text": "Each opening has a cross-section of at least 4 dm².",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Threshold: cumulative combustion input of at least 75 kW.",
+      "evidenceIds": ["e1"]
     }
   ],
   "limitations": [
-    "Chapter 4.5.2.2; gas density-specific placement and duct slope conditions require separate consideration. UTF-8 extraction replaces original één accents; original archived HTML remains authoritative.",
+    "Chapter 4.5.2.2; gas density-specific placement and duct slope conditions require separate consideration.",
+    "Annexes 1, 2/1, 3/1 and 4/1 are archived only as images, so the content of point 5.1.2.2 and the definitions of heating department (stookafdeling), boiler room (stooklokaal) and fuel storage room are UNKNOWN here. The royal decree of 20 May 2022 is not archived; its date of effect rests on the consolidation footnote. Regional rules may add requirements.",
     "Archived text only; verify authentic publication, permit date, applicable building and annex classification, derogations and amendments. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule.",
     "Point 4.9 transition explicitly recorded.",
-    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from fire-safety-royal-decree-1994 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed."
+    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from fire-safety-royal-decree-1994 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed.",
+    "Change on 23 December 2026: scope of chapter 4 (point 4.2, art. 1 and the start on 1 July 2022) is stated as conditions and timing, and each claim cites only the quotations that support it."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2022-07-01",
+      "evidenceIds": ["e12"],
+      "note": "Annex 7, chapter 4, of the Royal Decree of 7 July 1994 was inserted by art. 52 of the Royal Decree of 20 May 2022, in force 1 July 2022. For buildings with a permit application before that date point 4.9 of the chapter has derogations. The amending decrees and their transitional rules are not archived, so whether buildings with an earlier permit application keep the older text is not shown here."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

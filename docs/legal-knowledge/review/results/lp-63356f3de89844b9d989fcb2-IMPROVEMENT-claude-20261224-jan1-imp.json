@@ -1,0 +1,1772 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-63356f3de89844b9d989fcb2",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-jan1-imp"
+  },
+  "baseCommit": "7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+  "startedAt": "2026-12-24T07:54:38Z",
+  "completedAt": "2026-12-24T08:06:42Z",
+  "assigned": [
+    "lk-00f1ceb3-848c-42d5-8ac9-3ca5a18ee94f",
+    "lk-060ed2d4-19d0-40d9-9d48-ca2d7cfbd088",
+    "lk-0bc81173-def5-421b-a095-a279504447f4",
+    "lk-23c27a0f-3e8b-432b-aa61-9e2e6359447e",
+    "lk-275e6e10-d026-4b3e-810c-476d7523afe4",
+    "lk-3e88c220-be60-46c0-9677-27acf17e9432",
+    "lk-9ad43caf-ba81-43a6-a6f8-fce9bbafdb9e",
+    "lk-bdc07ae4-b505-40bd-8822-f8d62d3c04b2",
+    "lk-c3a006e8-ae94-428e-9469-85c41e2e846c",
+    "lk-d41b909d-fbb5-43bf-96f0-c94dff5ecb34"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00f1ceb3-848c-42d5-8ac9-3ca5a18ee94f",
+      "inputSha256": "9048025a46cec20b50705f7d0eecf3228d1ee7305a483da0d70bc6fe54ef1de7",
+      "outputSha256": "6262908c8af074d2af538b72483d4fb49e848c1920e5f36a8038deca7f9f8552",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Part of the evidence ends on 31 December 2026 and the versions from 1 January 2027 were only named in a limitation.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added the 2027 passages as evidence next to the old ones; the wording on this subject is the same, so the rule stays open-ended.",
+          "resolutionEvidence": [
+            "p-9b5e68cee2f72f0f9e49c5c4",
+            "p-68ecd8b3f86c39cf703d3649",
+            "p-dc930ebbf9c2aa058e2e4f90",
+            "p-4928544dceeba0615a6167bf",
+            "p-f7f08c3ed3758e785c6f3f9b",
+            "p-671b168c3917a74eae75905a",
+            "p-6a50d54d2fddfcefb4c8a905",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-526068b0af03f07f67f4407e",
+            "p-3055dffbba9b9d5451d8814c",
+            "p-75218895d2230b033e383519",
+            "p-90dca65d0595dbe20a64e255",
+            "p-e4bd613e027208511758215f",
+            "p-4e9e00198ad5a2a7f8c7170b",
+            "p-f3fa961199e40ec881d162ff",
+            "p-00d07ed4a213e557406e873b",
+            "p-299cc69857e00108a6372012",
+            "p-f2b5304d36a608f087734456"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The 70 kW of annex 13, 7° was given without its basis.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "It is the rated cooling output; corrected.",
+          "resolutionEvidence": [
+            "p-9b5e68cee2f72f0f9e49c5c4",
+            "p-68ecd8b3f86c39cf703d3649",
+            "p-dc930ebbf9c2aa058e2e4f90",
+            "p-4928544dceeba0615a6167bf",
+            "p-f7f08c3ed3758e785c6f3f9b",
+            "p-671b168c3917a74eae75905a",
+            "p-6a50d54d2fddfcefb4c8a905",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-526068b0af03f07f67f4407e",
+            "p-3055dffbba9b9d5451d8814c",
+            "p-75218895d2230b033e383519",
+            "p-90dca65d0595dbe20a64e255",
+            "p-e4bd613e027208511758215f",
+            "p-4e9e00198ad5a2a7f8c7170b",
+            "p-f3fa961199e40ec881d162ff",
+            "p-00d07ed4a213e557406e873b",
+            "p-299cc69857e00108a6372012",
+            "p-f2b5304d36a608f087734456"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Timing was empty although the refresher recurs every five years.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added from art. 39/1, 6°.",
+          "resolutionEvidence": [
+            "p-9b5e68cee2f72f0f9e49c5c4",
+            "p-68ecd8b3f86c39cf703d3649",
+            "p-dc930ebbf9c2aa058e2e4f90",
+            "p-4928544dceeba0615a6167bf",
+            "p-f7f08c3ed3758e785c6f3f9b",
+            "p-671b168c3917a74eae75905a",
+            "p-6a50d54d2fddfcefb4c8a905",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-526068b0af03f07f67f4407e",
+            "p-3055dffbba9b9d5451d8814c",
+            "p-75218895d2230b033e383519",
+            "p-90dca65d0595dbe20a64e255",
+            "p-e4bd613e027208511758215f",
+            "p-4e9e00198ad5a2a7f8c7170b",
+            "p-f3fa961199e40ec881d162ff",
+            "p-00d07ed4a213e557406e873b",
+            "p-299cc69857e00108a6372012",
+            "p-f2b5304d36a608f087734456"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Remarks on who usually visits buildings and on EPB assessors had no evidence.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Removed.",
+          "resolutionEvidence": [
+            "p-9b5e68cee2f72f0f9e49c5c4",
+            "p-68ecd8b3f86c39cf703d3649",
+            "p-dc930ebbf9c2aa058e2e4f90",
+            "p-4928544dceeba0615a6167bf",
+            "p-f7f08c3ed3758e785c6f3f9b",
+            "p-671b168c3917a74eae75905a",
+            "p-6a50d54d2fddfcefb4c8a905",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-526068b0af03f07f67f4407e",
+            "p-3055dffbba9b9d5451d8814c",
+            "p-75218895d2230b033e383519",
+            "p-90dca65d0595dbe20a64e255",
+            "p-e4bd613e027208511758215f",
+            "p-4e9e00198ad5a2a7f8c7170b",
+            "p-f3fa961199e40ec881d162ff",
+            "p-00d07ed4a213e557406e873b",
+            "p-299cc69857e00108a6372012",
+            "p-f2b5304d36a608f087734456"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "A limitation pointed to the split record lk-c614948d as if it were current.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Pointed to its successors; the lapse rule is referred to in lk-97f53fc1.",
+          "resolutionEvidence": [
+            "p-9b5e68cee2f72f0f9e49c5c4",
+            "p-68ecd8b3f86c39cf703d3649",
+            "p-dc930ebbf9c2aa058e2e4f90",
+            "p-4928544dceeba0615a6167bf",
+            "p-f7f08c3ed3758e785c6f3f9b",
+            "p-671b168c3917a74eae75905a",
+            "p-6a50d54d2fddfcefb4c8a905",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-526068b0af03f07f67f4407e",
+            "p-3055dffbba9b9d5451d8814c",
+            "p-75218895d2230b033e383519",
+            "p-90dca65d0595dbe20a64e255",
+            "p-e4bd613e027208511758215f",
+            "p-4e9e00198ad5a2a7f8c7170b",
+            "p-f3fa961199e40ec881d162ff",
+            "p-00d07ed4a213e557406e873b",
+            "p-299cc69857e00108a6372012",
+            "p-f2b5304d36a608f087734456"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Limitation lines named the model reviews of the record.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Removed or reworded without the reviewer; the substance was kept where it matters.",
+          "resolutionEvidence": [
+            "p-9b5e68cee2f72f0f9e49c5c4",
+            "p-68ecd8b3f86c39cf703d3649",
+            "p-dc930ebbf9c2aa058e2e4f90",
+            "p-4928544dceeba0615a6167bf",
+            "p-f7f08c3ed3758e785c6f3f9b",
+            "p-671b168c3917a74eae75905a",
+            "p-6a50d54d2fddfcefb4c8a905",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-526068b0af03f07f67f4407e",
+            "p-3055dffbba9b9d5451d8814c",
+            "p-75218895d2230b033e383519",
+            "p-90dca65d0595dbe20a64e255",
+            "p-e4bd613e027208511758215f",
+            "p-4e9e00198ad5a2a7f8c7170b",
+            "p-f3fa961199e40ec881d162ff",
+            "p-00d07ed4a213e557406e873b",
+            "p-299cc69857e00108a6372012",
+            "p-f2b5304d36a608f087734456"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68ecd8b3f86c39cf703d3649",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4928544dceeba0615a6167bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7f08c3ed3758e785c6f3f9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-671b168c3917a74eae75905a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a50d54d2fddfcefb4c8a905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-895d00158733ce28b7a9a7f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3055dffbba9b9d5451d8814c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75218895d2230b033e383519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90dca65d0595dbe20a64e255",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4bd613e027208511758215f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e9e00198ad5a2a7f8c7170b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3fa961199e40ec881d162ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00d07ed4a213e557406e873b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-299cc69857e00108a6372012",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2b5304d36a608f087734456",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-060ed2d4-19d0-40d9-9d48-ca2d7cfbd088",
+      "inputSha256": "b873b488e69318da462e73e3e7bd73776471c9ce35fd2107b21b39054656f8e3",
+      "outputSha256": "4ebc3d7c3bbde405fa90f7a7e867a3a9fdd347558debe5371eeb4eefa0a0b55c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record presented the definition only in the version of art. 1.1.2 that ended on 10 December 2026 and said that no later version was archived, although the versions of 11 and 12 December 2026 are.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Whole article compared in the three versions: only air-quality definitions (11 December), fugitive VOC definitions and one spelling (12 December) differ. Evidence now cites the version from 12 December 2026, which has no end date; the older versions are kept as proof of continuity.",
+          "resolutionEvidence": [
+            "p-60c08c22d6f7ea1d47f31e3d",
+            "p-1fa3e0a0ec8802f8a57443a8",
+            "p-6a97b8d51be813ee378a00cc",
+            "p-fcbe9ecd1fb5d2229cbb1f0a",
+            "p-48da6d7684e6d9148a1ac489"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "No start date was stated.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Stated as UNKNOWN: the oldest archived version (3 November 2026) already has the wording and art. 2 of the decree that produced it does not touch it. No archived decree shows when it was introduced.",
+          "resolutionEvidence": [
+            "p-60c08c22d6f7ea1d47f31e3d",
+            "p-1fa3e0a0ec8802f8a57443a8",
+            "p-6a97b8d51be813ee378a00cc",
+            "p-fcbe9ecd1fb5d2229cbb1f0a",
+            "p-48da6d7684e6d9148a1ac489"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa3e0a0ec8802f8a57443a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a97b8d51be813ee378a00cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcbe9ecd1fb5d2229cbb1f0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48da6d7684e6d9148a1ac489",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-0bc81173-def5-421b-a095-a279504447f4",
+      "inputSha256": "fdb636e17a718d1596d5f68de7ade12e1add0ce67f39bf8bc64ab966c683a069",
+      "outputSha256": "3741bdd356be038bbf5a2c0ba0c1767f877e07010678843687901dc6333436e3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Part of the evidence ends on 31 December 2026 and the versions from 1 January 2027 were only named in a limitation.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added the 2027 passages as evidence next to the old ones; the wording on this subject is the same, so the rule stays open-ended.",
+          "resolutionEvidence": [
+            "p-06cb8a8db25aa51358e0f49c",
+            "p-f7f08c3ed3758e785c6f3f9b",
+            "p-16e9d3ca9cba3292df37f583",
+            "p-396accb1a31fa2a2c575874f",
+            "p-bff4906aba0bcfe29f3f59ac",
+            "p-671b168c3917a74eae75905a",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-00d07ed4a213e557406e873b",
+            "p-f2b5304d36a608f087734456",
+            "p-45e8a7f3f8ff9be486288012",
+            "p-5a6c960a6f4e6edeb1109b85"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The annex 16 topics were presented as always covered.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The text says 'als dat relevant is'; added with evidence.",
+          "resolutionEvidence": [
+            "p-06cb8a8db25aa51358e0f49c",
+            "p-f7f08c3ed3758e785c6f3f9b",
+            "p-16e9d3ca9cba3292df37f583",
+            "p-396accb1a31fa2a2c575874f",
+            "p-bff4906aba0bcfe29f3f59ac",
+            "p-671b168c3917a74eae75905a",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-00d07ed4a213e557406e873b",
+            "p-f2b5304d36a608f087734456",
+            "p-45e8a7f3f8ff9be486288012",
+            "p-5a6c960a6f4e6edeb1109b85"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The general condition on revocation was quoted without its ground, and the persons named in the application were left out.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Quotation completed and text corrected.",
+          "resolutionEvidence": [
+            "p-06cb8a8db25aa51358e0f49c",
+            "p-f7f08c3ed3758e785c6f3f9b",
+            "p-16e9d3ca9cba3292df37f583",
+            "p-396accb1a31fa2a2c575874f",
+            "p-bff4906aba0bcfe29f3f59ac",
+            "p-671b168c3917a74eae75905a",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-00d07ed4a213e557406e873b",
+            "p-f2b5304d36a608f087734456",
+            "p-45e8a7f3f8ff9be486288012",
+            "p-5a6c960a6f4e6edeb1109b85"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Recognition by right on an equivalent title (art. 32, § 1) was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added with the old and the 2027 version.",
+          "resolutionEvidence": [
+            "p-06cb8a8db25aa51358e0f49c",
+            "p-f7f08c3ed3758e785c6f3f9b",
+            "p-16e9d3ca9cba3292df37f583",
+            "p-396accb1a31fa2a2c575874f",
+            "p-bff4906aba0bcfe29f3f59ac",
+            "p-671b168c3917a74eae75905a",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-00d07ed4a213e557406e873b",
+            "p-f2b5304d36a608f087734456",
+            "p-45e8a7f3f8ff9be486288012",
+            "p-5a6c960a6f4e6edeb1109b85"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Limitation lines named the model reviews of the record.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Removed or reworded without the reviewer; the substance was kept where it matters.",
+          "resolutionEvidence": [
+            "p-06cb8a8db25aa51358e0f49c",
+            "p-f7f08c3ed3758e785c6f3f9b",
+            "p-16e9d3ca9cba3292df37f583",
+            "p-396accb1a31fa2a2c575874f",
+            "p-bff4906aba0bcfe29f3f59ac",
+            "p-671b168c3917a74eae75905a",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-00d07ed4a213e557406e873b",
+            "p-f2b5304d36a608f087734456",
+            "p-45e8a7f3f8ff9be486288012",
+            "p-5a6c960a6f4e6edeb1109b85"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06cb8a8db25aa51358e0f49c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7f08c3ed3758e785c6f3f9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16e9d3ca9cba3292df37f583",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-396accb1a31fa2a2c575874f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bff4906aba0bcfe29f3f59ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-671b168c3917a74eae75905a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-895d00158733ce28b7a9a7f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00d07ed4a213e557406e873b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2b5304d36a608f087734456",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45e8a7f3f8ff9be486288012",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a6c960a6f4e6edeb1109b85",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-23c27a0f-3e8b-432b-aa61-9e2e6359447e",
+      "inputSha256": "2fb029e62b3cb03e297cba180eefc560904300bf74e04f7dca1ff8ac2eae9bde",
+      "outputSha256": "34314d812a9adf27d97a458c7754eb9ffb2be5e8787d5ca318b39fdfc46c7109",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record presented the definition only in the version of art. 1.1.2 that ended on 10 December 2026 and said that no later version was archived, although the versions of 11 and 12 December 2026 are.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Whole article compared in the three versions: only air-quality definitions (11 December), fugitive VOC definitions and one spelling (12 December) differ. Evidence now cites the version from 12 December 2026, which has no end date; the older versions are kept as proof of continuity.",
+          "resolutionEvidence": [
+            "p-60c08c22d6f7ea1d47f31e3d",
+            "p-7b65af48da4eb66b8d6bf2f2",
+            "p-ee0fe76b5c0553a5cfea86c9",
+            "p-2a4c5550dfc1173989d4f4f4",
+            "p-399e45470874fe8d9650c3a5",
+            "p-9d6ec49501613d70f7803e6a",
+            "p-a6c7a841032d0aab62cdd0e3",
+            "p-f30ee0f8ffdd42bd60858c16",
+            "p-468d1a7761cd6bc3ecd596d9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "No start date was stated.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "23 February 2017 for the definition with exclusions a) to d) (art. 3 of the decree of 10 February 2017, same wording). Exclusion e) is not in that text; its start is stated as unknown.",
+          "resolutionEvidence": [
+            "p-60c08c22d6f7ea1d47f31e3d",
+            "p-7b65af48da4eb66b8d6bf2f2",
+            "p-ee0fe76b5c0553a5cfea86c9",
+            "p-2a4c5550dfc1173989d4f4f4",
+            "p-399e45470874fe8d9650c3a5",
+            "p-9d6ec49501613d70f7803e6a",
+            "p-a6c7a841032d0aab62cdd0e3",
+            "p-f30ee0f8ffdd42bd60858c16",
+            "p-468d1a7761cd6bc3ecd596d9"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "'Brandbare vloeistoffen' was translated as 'flammable liquids', but the article defines them as liquids with a flash point above 60 °C and up to 250 °C without a pictogram.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Changed to 'combustible liquids' and added the statutory definitions of both product groups.",
+          "resolutionEvidence": [
+            "p-60c08c22d6f7ea1d47f31e3d",
+            "p-7b65af48da4eb66b8d6bf2f2",
+            "p-ee0fe76b5c0553a5cfea86c9",
+            "p-2a4c5550dfc1173989d4f4f4",
+            "p-399e45470874fe8d9650c3a5",
+            "p-9d6ec49501613d70f7803e6a",
+            "p-a6c7a841032d0aab62cdd0e3",
+            "p-f30ee0f8ffdd42bd60858c16",
+            "p-468d1a7761cd6bc3ecd596d9"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title left out the GHS01 limit of the shop exclusion and named only sprinkler systems.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Corrected.",
+          "resolutionEvidence": [
+            "p-60c08c22d6f7ea1d47f31e3d",
+            "p-7b65af48da4eb66b8d6bf2f2",
+            "p-ee0fe76b5c0553a5cfea86c9",
+            "p-2a4c5550dfc1173989d4f4f4",
+            "p-399e45470874fe8d9650c3a5",
+            "p-9d6ec49501613d70f7803e6a",
+            "p-a6c7a841032d0aab62cdd0e3",
+            "p-f30ee0f8ffdd42bd60858c16",
+            "p-468d1a7761cd6bc3ecd596d9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a4c5550dfc1173989d4f4f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399e45470874fe8d9650c3a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d6ec49501613d70f7803e6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6c7a841032d0aab62cdd0e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30ee0f8ffdd42bd60858c16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-468d1a7761cd6bc3ecd596d9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-275e6e10-d026-4b3e-810c-476d7523afe4",
+      "inputSha256": "7fbaf66cd6ecb85aeacf53abff327bb8e9439dc74f69ccf14d515ad7aee1ecd5",
+      "outputSha256": "4af56899dcc5d871d92b9e3d8b1533ba16bc8ddeb6e3db1ff36e2aa075309e6b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record presented the definition only in the version of art. 1.1.2 that ended on 10 December 2026 and said that no later version was archived, although the versions of 11 and 12 December 2026 are.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Whole article compared in the three versions: only air-quality definitions (11 December), fugitive VOC definitions and one spelling (12 December) differ. Evidence now cites the version from 12 December 2026, which has no end date; the older versions are kept as proof of continuity.",
+          "resolutionEvidence": [
+            "p-60c08c22d6f7ea1d47f31e3d",
+            "p-29d2d7beb1c19ebd1607500f",
+            "p-1fa3e0a0ec8802f8a57443a8",
+            "p-6a97b8d51be813ee378a00cc",
+            "p-e4db1db6bd81d71a385fdb6b",
+            "p-5813ef3351198ca1c416a8a7",
+            "p-ad42f094a977d869041f4ce8",
+            "p-317a5c62677a3d15c8110b0e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "No start date was stated.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "8 April 2025: art. 1, 1°, g) of the decree of 21 June 2024 inserted the definition and the ministerial decree of 30 September 2024 set the date.",
+          "resolutionEvidence": [
+            "p-60c08c22d6f7ea1d47f31e3d",
+            "p-29d2d7beb1c19ebd1607500f",
+            "p-1fa3e0a0ec8802f8a57443a8",
+            "p-6a97b8d51be813ee378a00cc",
+            "p-e4db1db6bd81d71a385fdb6b",
+            "p-5813ef3351198ca1c416a8a7",
+            "p-ad42f094a977d869041f4ce8",
+            "p-317a5c62677a3d15c8110b0e"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The exception in condition 1° looks as if a soil investigation lifts the status, but condition 2° covers every investigated parcel.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Stated as a limitation and marked as a reading.",
+          "resolutionEvidence": [
+            "p-60c08c22d6f7ea1d47f31e3d",
+            "p-29d2d7beb1c19ebd1607500f",
+            "p-1fa3e0a0ec8802f8a57443a8",
+            "p-6a97b8d51be813ee378a00cc",
+            "p-e4db1db6bd81d71a385fdb6b",
+            "p-5813ef3351198ca1c416a8a7",
+            "p-ad42f094a977d869041f4ce8",
+            "p-317a5c62677a3d15c8110b0e"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Condition 4° was given in the title without its scope.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title now says 'on at least part of which'.",
+          "resolutionEvidence": [
+            "p-60c08c22d6f7ea1d47f31e3d",
+            "p-29d2d7beb1c19ebd1607500f",
+            "p-1fa3e0a0ec8802f8a57443a8",
+            "p-6a97b8d51be813ee378a00cc",
+            "p-e4db1db6bd81d71a385fdb6b",
+            "p-5813ef3351198ca1c416a8a7",
+            "p-ad42f094a977d869041f4ce8",
+            "p-317a5c62677a3d15c8110b0e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29d2d7beb1c19ebd1607500f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa3e0a0ec8802f8a57443a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a97b8d51be813ee378a00cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4db1db6bd81d71a385fdb6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5813ef3351198ca1c416a8a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad42f094a977d869041f4ce8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-317a5c62677a3d15c8110b0e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-3e88c220-be60-46c0-9677-27acf17e9432",
+      "inputSha256": "83f53c72b0bceaf2d02c5bc0796d4801ae6c90ad2ec9aef2f2d3652ac8f891db",
+      "outputSha256": "efbeac40074d7bb9af550314bc6258b489682ba6875383ab0c67ea3ac703b3d2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Only the art. 54/1 version to 31 December 2026 was quoted. From 1 January 2027 § 2, 1° lists other points and art. 6, 3° (environmental coordinators and verifiers) is repealed.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both lists stated with their dates, with arts. 52 and 58 of the decree of 1 October 2026 and its entry-into-force rule as evidence. No split: the duty, the deadline and the remaining holders are the same.",
+          "resolutionEvidence": [
+            "p-66b20a1590c4e70a716abf75",
+            "p-6a50d54d2fddfcefb4c8a905",
+            "p-1ffdbd49b3cf6a7806733f38",
+            "p-aed38ff61fc47a975f6c7f93",
+            "p-f90b682ce7bf7f9a7f62bb52",
+            "p-299cc69857e00108a6372012",
+            "p-8b8dd39db440c2b699a22c88",
+            "p-c92d628ecb95fd10fc84e843",
+            "p-d3e2c0b2088ecfe8d0048d03",
+            "p-9c71cff23ff7ea37b50ee366",
+            "p-3016bfd2fa006a2eabd3c424",
+            "p-237647af439dc8d14a0e1e3d",
+            "p-9b5e68cee2f72f0f9e49c5c4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The first fee year of soil-protection and fertilisation laboratories was left out.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added from art. 54/1, § 2, 2° in both versions.",
+          "resolutionEvidence": [
+            "p-66b20a1590c4e70a716abf75",
+            "p-6a50d54d2fddfcefb4c8a905",
+            "p-1ffdbd49b3cf6a7806733f38",
+            "p-aed38ff61fc47a975f6c7f93",
+            "p-f90b682ce7bf7f9a7f62bb52",
+            "p-299cc69857e00108a6372012",
+            "p-8b8dd39db440c2b699a22c88",
+            "p-c92d628ecb95fd10fc84e843",
+            "p-d3e2c0b2088ecfe8d0048d03",
+            "p-9c71cff23ff7ea37b50ee366",
+            "p-3016bfd2fa006a2eabd3c424",
+            "p-237647af439dc8d14a0e1e3d",
+            "p-9b5e68cee2f72f0f9e49c5c4"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The exempted extensions of § 4, 4° and 5° were stated without a quotation.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Quotation added.",
+          "resolutionEvidence": [
+            "p-66b20a1590c4e70a716abf75",
+            "p-6a50d54d2fddfcefb4c8a905",
+            "p-1ffdbd49b3cf6a7806733f38",
+            "p-aed38ff61fc47a975f6c7f93",
+            "p-f90b682ce7bf7f9a7f62bb52",
+            "p-299cc69857e00108a6372012",
+            "p-8b8dd39db440c2b699a22c88",
+            "p-c92d628ecb95fd10fc84e843",
+            "p-d3e2c0b2088ecfe8d0048d03",
+            "p-9c71cff23ff7ea37b50ee366",
+            "p-3016bfd2fa006a2eabd3c424",
+            "p-237647af439dc8d14a0e1e3d",
+            "p-9b5e68cee2f72f0f9e49c5c4"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships/1",
+          "explanation": "DEPENDS_ON and the limitations pointed to the split record lk-47315b62.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Pointed to its successors lk-c3a006e8 (fee) and lk-325bfcf5 (suspension and lapse).",
+          "resolutionEvidence": [
+            "p-66b20a1590c4e70a716abf75",
+            "p-6a50d54d2fddfcefb4c8a905",
+            "p-1ffdbd49b3cf6a7806733f38",
+            "p-aed38ff61fc47a975f6c7f93",
+            "p-f90b682ce7bf7f9a7f62bb52",
+            "p-299cc69857e00108a6372012",
+            "p-8b8dd39db440c2b699a22c88",
+            "p-c92d628ecb95fd10fc84e843",
+            "p-d3e2c0b2088ecfe8d0048d03",
+            "p-9c71cff23ff7ea37b50ee366",
+            "p-3016bfd2fa006a2eabd3c424",
+            "p-237647af439dc8d14a0e1e3d",
+            "p-9b5e68cee2f72f0f9e49c5c4"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Limitation lines named the model reviews of the record.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Removed or reworded without the reviewer; the substance was kept where it matters.",
+          "resolutionEvidence": [
+            "p-66b20a1590c4e70a716abf75",
+            "p-6a50d54d2fddfcefb4c8a905",
+            "p-1ffdbd49b3cf6a7806733f38",
+            "p-aed38ff61fc47a975f6c7f93",
+            "p-f90b682ce7bf7f9a7f62bb52",
+            "p-299cc69857e00108a6372012",
+            "p-8b8dd39db440c2b699a22c88",
+            "p-c92d628ecb95fd10fc84e843",
+            "p-d3e2c0b2088ecfe8d0048d03",
+            "p-9c71cff23ff7ea37b50ee366",
+            "p-3016bfd2fa006a2eabd3c424",
+            "p-237647af439dc8d14a0e1e3d",
+            "p-9b5e68cee2f72f0f9e49c5c4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66b20a1590c4e70a716abf75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a50d54d2fddfcefb4c8a905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ffdbd49b3cf6a7806733f38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aed38ff61fc47a975f6c7f93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f90b682ce7bf7f9a7f62bb52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-299cc69857e00108a6372012",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b8dd39db440c2b699a22c88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c92d628ecb95fd10fc84e843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3e2c0b2088ecfe8d0048d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c71cff23ff7ea37b50ee366",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3016bfd2fa006a2eabd3c424",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-237647af439dc8d14a0e1e3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-9ad43caf-ba81-43a6-a6f8-fce9bbafdb9e",
+      "inputSha256": "50b0ff3d2b65e341eea6d76e27751e2954b79975d036802aec086bdcbf377f4f",
+      "outputSha256": "1911ad4a73e414c8886996cf6a3ca4e2dd37a2388f47d0d5134a91f476f9e5e7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Part of the evidence ends on 31 December 2026 and the versions from 1 January 2027 were only named in a limitation.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added the 2027 passages as evidence next to the old ones; the wording on this subject is the same, so the rule stays open-ended.",
+          "resolutionEvidence": [
+            "p-0783415fc995ea87fa41d188",
+            "p-44a5a9eaff3948a206206839",
+            "p-98d55ec38f3f2e31a3b01215",
+            "p-77599a0817932b03c4ed6fd3",
+            "p-526068b0af03f07f67f4407e",
+            "p-671b168c3917a74eae75905a",
+            "p-62eea6bc0b13542b0a4da616",
+            "p-4e9e00198ad5a2a7f8c7170b",
+            "p-00d07ed4a213e557406e873b",
+            "p-8b948536eb53fd474ec2bf38",
+            "p-48bf8829778c501dfdc24ae2",
+            "p-396accb1a31fa2a2c575874f",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-f2b5304d36a608f087734456",
+            "p-f3fa961199e40ec881d162ff"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The record left open whether a Flemish fire-protection company is recognised by decision.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 28, § 6 (both versions) lists the application for a recognition of art. 6, 7°, c); cited, and the doubt removed.",
+          "resolutionEvidence": [
+            "p-0783415fc995ea87fa41d188",
+            "p-44a5a9eaff3948a206206839",
+            "p-98d55ec38f3f2e31a3b01215",
+            "p-77599a0817932b03c4ed6fd3",
+            "p-526068b0af03f07f67f4407e",
+            "p-671b168c3917a74eae75905a",
+            "p-62eea6bc0b13542b0a4da616",
+            "p-4e9e00198ad5a2a7f8c7170b",
+            "p-00d07ed4a213e557406e873b",
+            "p-8b948536eb53fd474ec2bf38",
+            "p-48bf8829778c501dfdc24ae2",
+            "p-396accb1a31fa2a2c575874f",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-f2b5304d36a608f087734456",
+            "p-f3fa961199e40ec881d162ff"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The general conditions of art. 8 and the notification, certificate and translation for recognition by right (art. 32, § 2 and § 3) were missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added with evidence.",
+          "resolutionEvidence": [
+            "p-0783415fc995ea87fa41d188",
+            "p-44a5a9eaff3948a206206839",
+            "p-98d55ec38f3f2e31a3b01215",
+            "p-77599a0817932b03c4ed6fd3",
+            "p-526068b0af03f07f67f4407e",
+            "p-671b168c3917a74eae75905a",
+            "p-62eea6bc0b13542b0a4da616",
+            "p-4e9e00198ad5a2a7f8c7170b",
+            "p-00d07ed4a213e557406e873b",
+            "p-8b948536eb53fd474ec2bf38",
+            "p-48bf8829778c501dfdc24ae2",
+            "p-396accb1a31fa2a2c575874f",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-f2b5304d36a608f087734456",
+            "p-f3fa961199e40ec881d162ff"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Duties of art. 53/8, 4° to 7° were not mentioned; the duty to inform staff stood under conditions.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added to the action with evidence.",
+          "resolutionEvidence": [
+            "p-0783415fc995ea87fa41d188",
+            "p-44a5a9eaff3948a206206839",
+            "p-98d55ec38f3f2e31a3b01215",
+            "p-77599a0817932b03c4ed6fd3",
+            "p-526068b0af03f07f67f4407e",
+            "p-671b168c3917a74eae75905a",
+            "p-62eea6bc0b13542b0a4da616",
+            "p-4e9e00198ad5a2a7f8c7170b",
+            "p-00d07ed4a213e557406e873b",
+            "p-8b948536eb53fd474ec2bf38",
+            "p-48bf8829778c501dfdc24ae2",
+            "p-396accb1a31fa2a2c575874f",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-f2b5304d36a608f087734456",
+            "p-f3fa961199e40ec881d162ff"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The fee of 500 euro was stated as a fixed amount.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Stated as the annex 18, A base amount, indexed yearly under art. 54/2.",
+          "resolutionEvidence": [
+            "p-0783415fc995ea87fa41d188",
+            "p-44a5a9eaff3948a206206839",
+            "p-98d55ec38f3f2e31a3b01215",
+            "p-77599a0817932b03c4ed6fd3",
+            "p-526068b0af03f07f67f4407e",
+            "p-671b168c3917a74eae75905a",
+            "p-62eea6bc0b13542b0a4da616",
+            "p-4e9e00198ad5a2a7f8c7170b",
+            "p-00d07ed4a213e557406e873b",
+            "p-8b948536eb53fd474ec2bf38",
+            "p-48bf8829778c501dfdc24ae2",
+            "p-396accb1a31fa2a2c575874f",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-f2b5304d36a608f087734456",
+            "p-f3fa961199e40ec881d162ff"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The purchase records were stated for gas in general.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Limited to fluorinated greenhouse gases, as art. 53/8, 3°, b) says; disposal also covers ozone-depleting substances.",
+          "resolutionEvidence": [
+            "p-0783415fc995ea87fa41d188",
+            "p-44a5a9eaff3948a206206839",
+            "p-98d55ec38f3f2e31a3b01215",
+            "p-77599a0817932b03c4ed6fd3",
+            "p-526068b0af03f07f67f4407e",
+            "p-671b168c3917a74eae75905a",
+            "p-62eea6bc0b13542b0a4da616",
+            "p-4e9e00198ad5a2a7f8c7170b",
+            "p-00d07ed4a213e557406e873b",
+            "p-8b948536eb53fd474ec2bf38",
+            "p-48bf8829778c501dfdc24ae2",
+            "p-396accb1a31fa2a2c575874f",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-f2b5304d36a608f087734456",
+            "p-f3fa961199e40ec881d162ff"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0783415fc995ea87fa41d188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44a5a9eaff3948a206206839",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98d55ec38f3f2e31a3b01215",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77599a0817932b03c4ed6fd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-671b168c3917a74eae75905a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62eea6bc0b13542b0a4da616",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e9e00198ad5a2a7f8c7170b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00d07ed4a213e557406e873b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b948536eb53fd474ec2bf38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48bf8829778c501dfdc24ae2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-396accb1a31fa2a2c575874f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-895d00158733ce28b7a9a7f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2b5304d36a608f087734456",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3fa961199e40ec881d162ff",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-bdc07ae4-b505-40bd-8822-f8d62d3c04b2",
+      "inputSha256": "50a3a978635d0ef319a8e13c011db59207af537cc2de6fae01d055ef86f8445d",
+      "outputSha256": "8b30cb92e44d03cca4626394b04ac14d9a135cb35a579543c78e367cd480297b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record presented the definition only in the version of art. 1.1.2 that ended on 10 December 2026 and said that no later version was archived, although the versions of 11 and 12 December 2026 are.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Whole article compared in the three versions: only air-quality definitions (11 December), fugitive VOC definitions and one spelling (12 December) differ. Evidence now cites the version from 12 December 2026, which has no end date; the older versions are kept as proof of continuity.",
+          "resolutionEvidence": [
+            "p-60c08c22d6f7ea1d47f31e3d",
+            "p-4b1ad2f235ecee5f845fb190",
+            "p-fa5f1909fafb810eaaf34cf6",
+            "p-ed299257eba36b99343b7ab7",
+            "p-48da6d7684e6d9148a1ac489"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "No start date was stated.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Stated as UNKNOWN: the oldest archived version (3 November 2026) already has the wording and art. 2 of the decree that produced it does not touch it. No archived decree shows when it was introduced.",
+          "resolutionEvidence": [
+            "p-60c08c22d6f7ea1d47f31e3d",
+            "p-4b1ad2f235ecee5f845fb190",
+            "p-fa5f1909fafb810eaaf34cf6",
+            "p-ed299257eba36b99343b7ab7",
+            "p-48da6d7684e6d9148a1ac489"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "A limitation pointed to the split record lk-10a9832a.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Replaced by its three successors.",
+          "resolutionEvidence": [
+            "p-60c08c22d6f7ea1d47f31e3d",
+            "p-4b1ad2f235ecee5f845fb190",
+            "p-fa5f1909fafb810eaaf34cf6",
+            "p-ed299257eba36b99343b7ab7",
+            "p-48da6d7684e6d9148a1ac489"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b1ad2f235ecee5f845fb190",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5f1909fafb810eaaf34cf6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed299257eba36b99343b7ab7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48da6d7684e6d9148a1ac489",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c3a006e8-ae94-428e-9469-85c41e2e846c",
+      "inputSha256": "f5b6f8475ff0a6090e0f729bf998437ea934e5f03b72683c0332778f62ee0226",
+      "outputSha256": "c17d81262e983647865fe465a3f5ae4a22f5b0079a00c3147072eaddc14c6688",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Part of the evidence ends on 31 December 2026 and the versions from 1 January 2027 were only named in a limitation.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added the 2027 passages as evidence next to the old ones; the wording on this subject is the same, so the rule stays open-ended.",
+          "resolutionEvidence": [
+            "p-6a50d54d2fddfcefb4c8a905",
+            "p-bf2368ed913f4ad41ded6ba7",
+            "p-671b168c3917a74eae75905a",
+            "p-838bfd55a70c736453870119",
+            "p-f18698fe15aea237113d4cd9",
+            "p-aed38ff61fc47a975f6c7f93",
+            "p-f90b682ce7bf7f9a7f62bb52",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-67247f086065dca14690e3ed",
+            "p-1ffdbd49b3cf6a7806733f38",
+            "p-22dbcad7970e3eeb73072530",
+            "p-299cc69857e00108a6372012",
+            "p-f2b5304d36a608f087734456",
+            "p-8fac6c71bf06a5331fd62132",
+            "p-00d07ed4a213e557406e873b",
+            "p-eeeb36bf7260f9a9679f5e85",
+            "p-c92d628ecb95fd10fc84e843",
+            "p-a1783c31a444c6e256d03d1e",
+            "p-d3e2c0b2088ecfe8d0048d03",
+            "p-8b8dd39db440c2b699a22c88",
+            "p-3016bfd2fa006a2eabd3c424",
+            "p-3e6d1224b7c2e4595cb14930",
+            "p-237647af439dc8d14a0e1e3d",
+            "p-526068b0af03f07f67f4407e",
+            "p-4e9e00198ad5a2a7f8c7170b"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e8",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "e31",
+            "e32",
+            "e33",
+            "e34",
+            "e35",
+            "e36"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The first fee year was stated for all persons recognised by right. Art. 54/1, § 2, 1° lists only some points: refrigeration companies under art. 32, § 2, 12°, a) are not among them.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Timing split along § 2, 1° and 3°; those companies fall under 3°, the year after the recognition was granted. Art. 32, § 2, 12° cited in both versions.",
+          "resolutionEvidence": [
+            "p-6a50d54d2fddfcefb4c8a905",
+            "p-bf2368ed913f4ad41ded6ba7",
+            "p-671b168c3917a74eae75905a",
+            "p-838bfd55a70c736453870119",
+            "p-f18698fe15aea237113d4cd9",
+            "p-aed38ff61fc47a975f6c7f93",
+            "p-f90b682ce7bf7f9a7f62bb52",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-67247f086065dca14690e3ed",
+            "p-1ffdbd49b3cf6a7806733f38",
+            "p-22dbcad7970e3eeb73072530",
+            "p-299cc69857e00108a6372012",
+            "p-f2b5304d36a608f087734456",
+            "p-8fac6c71bf06a5331fd62132",
+            "p-00d07ed4a213e557406e873b",
+            "p-eeeb36bf7260f9a9679f5e85",
+            "p-c92d628ecb95fd10fc84e843",
+            "p-a1783c31a444c6e256d03d1e",
+            "p-d3e2c0b2088ecfe8d0048d03",
+            "p-8b8dd39db440c2b699a22c88",
+            "p-3016bfd2fa006a2eabd3c424",
+            "p-3e6d1224b7c2e4595cb14930",
+            "p-237647af439dc8d14a0e1e3d",
+            "p-526068b0af03f07f67f4407e",
+            "p-4e9e00198ad5a2a7f8c7170b"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exempted extensions of gaseous-fuel and refrigeration technicians (§ 4, 4° and 5°) were missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added with evidence.",
+          "resolutionEvidence": [
+            "p-6a50d54d2fddfcefb4c8a905",
+            "p-bf2368ed913f4ad41ded6ba7",
+            "p-671b168c3917a74eae75905a",
+            "p-838bfd55a70c736453870119",
+            "p-f18698fe15aea237113d4cd9",
+            "p-aed38ff61fc47a975f6c7f93",
+            "p-f90b682ce7bf7f9a7f62bb52",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-67247f086065dca14690e3ed",
+            "p-1ffdbd49b3cf6a7806733f38",
+            "p-22dbcad7970e3eeb73072530",
+            "p-299cc69857e00108a6372012",
+            "p-f2b5304d36a608f087734456",
+            "p-8fac6c71bf06a5331fd62132",
+            "p-00d07ed4a213e557406e873b",
+            "p-eeeb36bf7260f9a9679f5e85",
+            "p-c92d628ecb95fd10fc84e843",
+            "p-a1783c31a444c6e256d03d1e",
+            "p-d3e2c0b2088ecfe8d0048d03",
+            "p-8b8dd39db440c2b699a22c88",
+            "p-3016bfd2fa006a2eabd3c424",
+            "p-3e6d1224b7c2e4595cb14930",
+            "p-237647af439dc8d14a0e1e3d",
+            "p-526068b0af03f07f67f4407e",
+            "p-4e9e00198ad5a2a7f8c7170b"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "The 2027 changes were only described in a limitation.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Stated with arts. 58 and 64 of the decree of 1 October 2026. Row-by-row comparison of annex 18: only the heading and the coordinator and verifier rows differ.",
+          "resolutionEvidence": [
+            "p-6a50d54d2fddfcefb4c8a905",
+            "p-bf2368ed913f4ad41ded6ba7",
+            "p-671b168c3917a74eae75905a",
+            "p-838bfd55a70c736453870119",
+            "p-f18698fe15aea237113d4cd9",
+            "p-aed38ff61fc47a975f6c7f93",
+            "p-f90b682ce7bf7f9a7f62bb52",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-67247f086065dca14690e3ed",
+            "p-1ffdbd49b3cf6a7806733f38",
+            "p-22dbcad7970e3eeb73072530",
+            "p-299cc69857e00108a6372012",
+            "p-f2b5304d36a608f087734456",
+            "p-8fac6c71bf06a5331fd62132",
+            "p-00d07ed4a213e557406e873b",
+            "p-eeeb36bf7260f9a9679f5e85",
+            "p-c92d628ecb95fd10fc84e843",
+            "p-a1783c31a444c6e256d03d1e",
+            "p-d3e2c0b2088ecfe8d0048d03",
+            "p-8b8dd39db440c2b699a22c88",
+            "p-3016bfd2fa006a2eabd3c424",
+            "p-3e6d1224b7c2e4595cb14930",
+            "p-237647af439dc8d14a0e1e3d",
+            "p-526068b0af03f07f67f4407e",
+            "p-4e9e00198ad5a2a7f8c7170b"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Limitation lines named the model reviews of the record.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Removed or reworded without the reviewer; the substance was kept where it matters.",
+          "resolutionEvidence": [
+            "p-6a50d54d2fddfcefb4c8a905",
+            "p-bf2368ed913f4ad41ded6ba7",
+            "p-671b168c3917a74eae75905a",
+            "p-838bfd55a70c736453870119",
+            "p-f18698fe15aea237113d4cd9",
+            "p-aed38ff61fc47a975f6c7f93",
+            "p-f90b682ce7bf7f9a7f62bb52",
+            "p-895d00158733ce28b7a9a7f1",
+            "p-67247f086065dca14690e3ed",
+            "p-1ffdbd49b3cf6a7806733f38",
+            "p-22dbcad7970e3eeb73072530",
+            "p-299cc69857e00108a6372012",
+            "p-f2b5304d36a608f087734456",
+            "p-8fac6c71bf06a5331fd62132",
+            "p-00d07ed4a213e557406e873b",
+            "p-eeeb36bf7260f9a9679f5e85",
+            "p-c92d628ecb95fd10fc84e843",
+            "p-a1783c31a444c6e256d03d1e",
+            "p-d3e2c0b2088ecfe8d0048d03",
+            "p-8b8dd39db440c2b699a22c88",
+            "p-3016bfd2fa006a2eabd3c424",
+            "p-3e6d1224b7c2e4595cb14930",
+            "p-237647af439dc8d14a0e1e3d",
+            "p-526068b0af03f07f67f4407e",
+            "p-4e9e00198ad5a2a7f8c7170b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6a50d54d2fddfcefb4c8a905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf2368ed913f4ad41ded6ba7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-671b168c3917a74eae75905a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-838bfd55a70c736453870119",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f18698fe15aea237113d4cd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aed38ff61fc47a975f6c7f93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f90b682ce7bf7f9a7f62bb52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-895d00158733ce28b7a9a7f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67247f086065dca14690e3ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ffdbd49b3cf6a7806733f38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22dbcad7970e3eeb73072530",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-299cc69857e00108a6372012",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2b5304d36a608f087734456",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fac6c71bf06a5331fd62132",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00d07ed4a213e557406e873b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeeb36bf7260f9a9679f5e85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c92d628ecb95fd10fc84e843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1783c31a444c6e256d03d1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3e2c0b2088ecfe8d0048d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b8dd39db440c2b699a22c88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3016bfd2fa006a2eabd3c424",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e6d1224b7c2e4595cb14930",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-237647af439dc8d14a0e1e3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e9e00198ad5a2a7f8c7170b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d41b909d-fbb5-43bf-96f0-c94dff5ecb34",
+      "inputSha256": "4a8c7eff17d89c7e5ae8234626b3a52681901f0be91770557bbb510a37e757dd",
+      "outputSha256": "3f4604a6ae07cc973a07546c6ca578730dc5bb36ce8a767c6e489bda19a5d3ac",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record presented the definition only in the version of art. 1.1.2 that ended on 10 December 2026 and said that no later version was archived, although the versions of 11 and 12 December 2026 are.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Whole article compared in the three versions: only air-quality definitions (11 December), fugitive VOC definitions and one spelling (12 December) differ. Evidence now cites the version from 12 December 2026, which has no end date; the older versions are kept as proof of continuity.",
+          "resolutionEvidence": [
+            "p-60c08c22d6f7ea1d47f31e3d",
+            "p-1d3508299b3281f11d303abd",
+            "p-29d2d7beb1c19ebd1607500f",
+            "p-447ba3d0307c36d2eeb1000f",
+            "p-55b3df298cf7a2ab5c2b3516",
+            "p-5813ef3351198ca1c416a8a7",
+            "p-ad42f094a977d869041f4ce8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "No start date was stated.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "8 April 2025: art. 1, 1°, b), c) and d) of the decree of 21 June 2024, with the ministerial decree of 30 September 2024. The definition of domestic waste water is older; its start is unknown.",
+          "resolutionEvidence": [
+            "p-60c08c22d6f7ea1d47f31e3d",
+            "p-1d3508299b3281f11d303abd",
+            "p-29d2d7beb1c19ebd1607500f",
+            "p-447ba3d0307c36d2eeb1000f",
+            "p-55b3df298cf7a2ab5c2b3516",
+            "p-5813ef3351198ca1c416a8a7",
+            "p-ad42f094a977d869041f4ce8"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record gave the exclusions but not what waste water is.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added the main definition.",
+          "resolutionEvidence": [
+            "p-60c08c22d6f7ea1d47f31e3d",
+            "p-1d3508299b3281f11d303abd",
+            "p-29d2d7beb1c19ebd1607500f",
+            "p-447ba3d0307c36d2eeb1000f",
+            "p-55b3df298cf7a2ab5c2b3516",
+            "p-5813ef3351198ca1c416a8a7",
+            "p-ad42f094a977d869041f4ce8"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The rule treating certain streams of care institutions as domestic waste water was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added with evidence.",
+          "resolutionEvidence": [
+            "p-60c08c22d6f7ea1d47f31e3d",
+            "p-1d3508299b3281f11d303abd",
+            "p-29d2d7beb1c19ebd1607500f",
+            "p-447ba3d0307c36d2eeb1000f",
+            "p-55b3df298cf7a2ab5c2b3516",
+            "p-5813ef3351198ca1c416a8a7",
+            "p-ad42f094a977d869041f4ce8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d3508299b3281f11d303abd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29d2d7beb1c19ebd1607500f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447ba3d0307c36d2eeb1000f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55b3df298cf7a2ab5c2b3516",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5813ef3351198ca1c416a8a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad42f094a977d869041f4ce8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-611fbf67-5d74-4bff-be02-5489e1fd9a38 and validate.history fr-2be2fba5-d345-4ed2-ba16-e4172e600d47",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Corrects records that quote Flemish article versions ending in December 2026. Drafted by subagents of this session after reading both versions; each new digest needs an independent review."
+}

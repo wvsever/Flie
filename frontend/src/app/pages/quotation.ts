@@ -2,10 +2,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
   input,
   signal,
-  type OnInit,
+  untracked,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
@@ -15,12 +16,15 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { formatEuro } from '../shared/expense-receipts';
 import { holdFocus } from '../shared/focus';
+import { quantityWithUnit } from '../shared/quantity-text';
 import {
   amountText,
   formatRate,
   LINE_KINDS,
   lineNetCents,
   parseAmountCents,
+  NO_SAFETY_PLAN,
+  preventionNetCents,
   QUOTATION_UNITS,
   quantityText,
   quotationTotals,
@@ -28,12 +32,29 @@ import {
   type QuotationDetail,
   type QuotationUnit,
   type RevisionView,
+  type SafetyPlan,
   type TotalsLine,
 } from '../shared/quotations';
 import type { ContractRecord } from './contract-check-rules';
 import { ContractChecksCard } from './contract-checks';
 import { ContractCopy } from './contract-copy';
+import { EarlyStartCard } from './early-start';
 import { parseQuantity } from './materials';
+import type { PremiumLine } from './premium-rules';
+import { QuotationAsbestos } from './quotation-asbestos';
+import { QuotationExtraCard } from './quotation-extra';
+import { QuotationHolds } from './quotation-holds';
+import {
+  QuotationPremium,
+  readTypedPremium,
+  typedPremium,
+  type TypedPremium,
+} from './quotation-premium';
+import { QuotationMeasures } from './quotation-measures';
+import { SafetyPlanForm, SafetyPlanPapers } from './quotation-safety-plan';
+import { QuotationVat } from './quotation-vat';
+import { RenovationLoanCard } from './renovation-loan';
+import { TenderCard } from './tender';
 
 /** A line as typed: text fields stay text until saved. */
 interface EditLine {
@@ -45,6 +66,8 @@ interface EditLine {
   readonly price: string;
   readonly cost: string;
   readonly taxCodeId: string;
+  readonly prevention: boolean;
+  readonly premium: TypedPremium | null;
 }
 
 type Parsed = TotalsLine & {
@@ -52,6 +75,8 @@ type Parsed = TotalsLine & {
   readonly kind: LineKind;
   readonly description: string;
   readonly unit: QuotationUnit;
+  readonly prevention: boolean;
+  readonly premium: PremiumLine | null;
 };
 
 /**
@@ -63,7 +88,22 @@ type Parsed = TotalsLine & {
  */
 @Component({
   selector: 'flie-quotation',
-  imports: [RouterLink, ContractChecksCard, ContractCopy],
+  imports: [
+    RouterLink,
+    ContractChecksCard,
+    EarlyStartCard,
+    QuotationAsbestos,
+    QuotationPremium,
+    QuotationVat,
+    ContractCopy,
+    SafetyPlanForm,
+    SafetyPlanPapers,
+    RenovationLoanCard,
+    TenderCard,
+    QuotationExtraCard,
+    QuotationHolds,
+    QuotationMeasures,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .quote-line {
@@ -117,6 +157,10 @@ type Parsed = TotalsLine & {
     @media print {
       body.printing-quotation * {
         visibility: hidden;
+      }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-quotation:has(.quote-copy) :not(:has(.quote-copy), .quote-copy, .quote-copy *) {
+        display: none;
       }
       body.printing-quotation .quote-copy,
       body.printing-quotation .quote-copy * {
@@ -199,6 +243,12 @@ type Parsed = TotalsLine & {
                   (input)="title.set($any($event.target).value); dirty.set(true)"
                 />
               </div>
+              <flie-safety-plan-form
+                [plan]="plan()"
+                [taggedLines]="taggedLines()"
+                [quotationId]="id()"
+                (changed)="plan.set($event); dirty.set(true)"
+              />
               @for (line of lines(); track line.id; let i = $index) {
                 <fieldset class="quote-line" [attr.data-line]="i + 1">
                   <legend>{{ i18n.t('quotes.line', { number: i + 1 }) }}</legend>
@@ -295,6 +345,23 @@ type Parsed = TotalsLine & {
                       }
                     </select>
                   </div>
+                  @if (plan().requested) {
+                    <label class="choice wide">
+                      <input
+                        type="checkbox"
+                        [id]="'line-prevention-' + i"
+                        [checked]="line.prevention"
+                        (change)="tag(i, $any($event.target).checked)"
+                      />
+                      {{ i18n.t('quotes.plan.prevention') }}
+                    </label>
+                  }
+                  <flie-quotation-premium
+                    class="wide"
+                    [premium]="line.premium"
+                    [index]="i"
+                    (changed)="setPremium(i, $event)"
+                  />
                   <p class="field wide small" [attr.data-line-amount]="i + 1">
                     {{ lineAmount(i) }}
                   </p>
@@ -339,6 +406,17 @@ type Parsed = TotalsLine & {
               }
             </form>
           </section>
+          @if (lines().length > 0) {
+            <!-- Kept per version, so answers about another version are not used here. -->
+            @for (each of [shown]; track each.id) {
+              <flie-quotation-vat
+                [lines]="lines()"
+                [codes]="taxCodes()"
+                [busy]="busy()"
+                (codesChosen)="setTaxCodes($event)"
+              />
+            }
+          }
         } @else {
           <section class="card" [attr.aria-label]="i18n.t('quotes.linesTitle')">
             <h2>{{ i18n.t('quotes.linesTitle') }}</h2>
@@ -363,7 +441,12 @@ type Parsed = TotalsLine & {
                 <tbody>
                   @for (line of shown.lines; track line.id) {
                     <tr>
-                      <td>{{ kindLabel(line.kind) }} · {{ line.description }}</td>
+                      <td>
+                        {{ kindLabel(line.kind) }} · {{ line.description }}
+                        @if (shown.safetyPlan.requested && line.prevention) {
+                          <span class="badge">{{ i18n.t('quotes.plan.tag') }}</span>
+                        }
+                      </td>
                       <td class="num">{{ quantity(line.quantityThousandths, line.unit) }}</td>
                       <td class="num">{{ euro(line.unitPriceCents) }}</td>
                       <td class="num">
@@ -443,14 +526,42 @@ type Parsed = TotalsLine & {
               }}
             </dd>
           </dl>
+          @if (plan().requested) {
+            <p data-total="prevention">
+              {{ i18n.t('quotes.plan.total', { amount: euro(preventionCents()) }) }}
+            </p>
+          }
           <p class="muted small">{{ i18n.t('quotes.roundingRule') }}</p>
           <p class="muted small">{{ i18n.t('quotes.costsPrivate') }}</p>
         </section>
+        <flie-quotation-extra
+          [quotationId]="id()"
+          [shown]="shown"
+          [grossCents]="totals().grossCents"
+          (answered)="load()"
+        />
+        @if (shown.state === 'accepted' && shown.safetyPlan.requested && taggedLines() > 0) {
+          @for (each of [shown]; track each.id) {
+            <flie-quotation-measures [detail]="detail()!" [shown]="each" [taxCodes]="taxCodes()" />
+          }
+        }
+        @if (project(); as project) {
+          <flie-quotation-asbestos [projectId]="project.id" />
+        }
         <flie-contract-checks
           [quotationId]="id()"
           [priceCents]="totals().grossCents"
           (recorded)="contract.set($event)"
         />
+        @if (contract(); as contract) {
+          <flie-early-start
+            [record]="contract"
+            [priceCents]="totals().grossCents"
+            [subject]="subject()"
+          />
+        }
+        <flie-renovation-loan [quotationId]="id()" [state]="shown.id + shown.state" />
+        <flie-tender [quotationId]="id()" [subject]="subject()" [lines]="shown.lines" />
         @if (shown.state !== 'draft') {
           <article class="card quote-copy" [attr.aria-label]="i18n.t('quotes.copyTitle')">
             <h2>{{ company.name() }} · {{ i18n.t('quotes.copyTitle') }}</h2>
@@ -461,6 +572,7 @@ type Parsed = TotalsLine & {
               }
             </p>
             <p class="small">{{ versionLabel(shown) }}</p>
+            <flie-quotation-holds [revisionId]="shown.id" />
             <!-- A wide table scrolls inside its box, never the page. -->
             <div
               class="table-scroll"
@@ -503,12 +615,22 @@ type Parsed = TotalsLine & {
               {{ i18n.t('quotes.print') }}
             </button>
           </article>
+          @if (shown.safetyPlan.requested) {
+            <!-- Kept per version, so another version's papers are read afresh. -->
+            @for (each of [shown]; track each.id) {
+              <flie-safety-plan-papers
+                [revision]="each"
+                [projectId]="projectId()"
+                [project]="project()"
+              />
+            }
+          }
         }
       }
     </div>
   `,
 })
-export class QuotationPage implements OnInit {
+export class QuotationPage {
   readonly id = input.required<string>();
   protected readonly i18n = inject(I18n);
   protected readonly company = inject(CompanyProfile);
@@ -523,6 +645,8 @@ export class QuotationPage implements OnInit {
   protected readonly shownId = signal<string | null>(null);
   protected readonly title = signal('');
   protected readonly lines = signal<EditLine[]>([]);
+  /** The customer's safety and health plan on the shown version (BC59, ADR 0120). */
+  protected readonly plan = signal<SafetyPlan>(NO_SAFETY_PLAN);
   protected readonly dirty = signal(false);
   protected readonly busy = signal(false);
   protected readonly notice = signal<{ text: string; error: boolean } | null>(null);
@@ -531,6 +655,20 @@ export class QuotationPage implements OnInit {
     const revisions = this.detail()?.revisions ?? [];
     return revisions.find((each) => each.id === this.shownId()) ?? revisions.at(-1) ?? null;
   });
+
+  protected readonly projectId = computed(() => this.detail()?.quotation.projectId ?? '');
+  protected readonly taggedLines = computed(
+    () => this.lines().filter((line) => line.prevention).length,
+  );
+  /** The marked lines before tax; a line that cannot be read yet counts once it can. */
+  protected readonly preventionCents = computed(() =>
+    preventionNetCents(this.parsed().filter((line) => line !== null)),
+  );
+
+  /** What a letter to an authority is about (BC58). */
+  protected readonly subject = computed(() =>
+    [this.shown()?.title, this.project()?.label].filter((part) => part !== undefined).join(' · '),
+  );
 
   protected readonly hasOpen = computed(() =>
     (this.detail()?.revisions ?? []).some(
@@ -546,7 +684,9 @@ export class QuotationPage implements OnInit {
       const unitPriceCents = parseAmountCents(line.price);
       const unitCostCents = line.cost.trim() === '' ? null : parseAmountCents(line.cost);
       const code = codes.get(line.taxCodeId);
+      const premium = readTypedPremium(line.premium);
       if (
+        'unreadable' in premium ||
         quantityThousandths === null ||
         unitPriceCents === null ||
         (line.cost.trim() !== '' && unitCostCents === null) ||
@@ -559,6 +699,8 @@ export class QuotationPage implements OnInit {
         kind: line.kind,
         description: line.description.trim(),
         unit: line.unit,
+        prevention: line.prevention,
+        premium: premium.line,
         quantityThousandths,
         unitPriceCents,
         unitCostCents,
@@ -577,8 +719,19 @@ export class QuotationPage implements OnInit {
     return quotationTotals(this.parsed().filter((line): line is Parsed => line !== null));
   });
 
-  ngOnInit(): void {
-    void this.load();
+  constructor() {
+    // Also when a link opens another quotation: the router keeps this page for it.
+    effect(() => {
+      this.id();
+      untracked(() => {
+        this.detail.set(null);
+        this.contract.set(null);
+        this.shownId.set(null);
+        this.notice.set(null);
+        this.dirty.set(false);
+        void this.load();
+      });
+    });
   }
 
   protected show(id: string): void {
@@ -620,8 +773,7 @@ export class QuotationPage implements OnInit {
   }
 
   protected quantity(thousandths: number, unit: QuotationUnit): string {
-    const number = new Intl.NumberFormat(this.i18n.locale(), { maximumFractionDigits: 3 });
-    return `${number.format(thousandths / 1000)} ${this.unitLabel(unit)}`;
+    return quantityWithUnit(this.i18n, thousandths, unit);
   }
 
   /** Active codes, and the line's own code when it was switched off after it was chosen. */
@@ -637,9 +789,34 @@ export class QuotationPage implements OnInit {
     });
   }
 
-  protected edit(index: number, field: keyof EditLine, value: string): void {
+  protected edit(
+    index: number,
+    field: Exclude<keyof EditLine, 'prevention' | 'premium'>,
+    value: string,
+  ): void {
     this.lines.update((lines) =>
       lines.map((line, at) => (at === index ? { ...line, [field]: value } : line)),
+    );
+    this.dirty.set(true);
+  }
+
+  protected setTaxCodes(codes: Readonly<Record<string, string>>): void {
+    this.lines.update((lines) =>
+      lines.map((line) => ({ ...line, taxCodeId: codes[line.id] ?? line.taxCodeId })),
+    );
+    this.dirty.set(true);
+  }
+
+  protected tag(index: number, prevention: boolean): void {
+    this.lines.update((lines) =>
+      lines.map((line, at) => (at === index ? { ...line, prevention } : line)),
+    );
+    this.dirty.set(true);
+  }
+
+  protected setPremium(index: number, premium: TypedPremium | null): void {
+    this.lines.update((lines) =>
+      lines.map((line, at) => (at === index ? { ...line, premium } : line)),
     );
     this.dirty.set(true);
   }
@@ -657,6 +834,8 @@ export class QuotationPage implements OnInit {
         price: '',
         cost: '',
         taxCodeId: code?.id ?? '',
+        prevention: false,
+        premium: null,
       },
     ]);
     this.dirty.set(true);
@@ -692,6 +871,8 @@ export class QuotationPage implements OnInit {
               unitPriceCents: line.unitPriceCents,
               unitCostCents: line.unitCostCents,
               taxCodeId: line.taxCodeId,
+              prevention: line.prevention,
+              premium: line.premium,
             },
           ],
     );
@@ -699,6 +880,7 @@ export class QuotationPage implements OnInit {
       await this.api.send('PUT', `/quotation-revisions/${shown.id}`, {
         version: shown.version,
         title: this.title().trim(),
+        safetyPlan: this.plan(),
         lines,
       });
       return this.i18n.t('quotes.saved');
@@ -737,6 +919,7 @@ export class QuotationPage implements OnInit {
   private reset(): void {
     const shown = this.shown();
     this.title.set(shown?.title ?? '');
+    this.plan.set(shown?.safetyPlan ?? NO_SAFETY_PLAN);
     this.lines.set(
       (shown?.lines ?? []).map((line) => ({
         id: line.id,
@@ -747,12 +930,14 @@ export class QuotationPage implements OnInit {
         price: amountText(line.unitPriceCents),
         cost: line.unitCostCents === null ? '' : amountText(line.unitCostCents),
         taxCodeId: line.taxCodeId,
+        prevention: line.prevention,
+        premium: typedPremium(this.i18n, line.premium),
       })),
     );
     this.dirty.set(false);
   }
 
-  private async load(): Promise<void> {
+  protected async load(): Promise<void> {
     try {
       const [detail, codes, projects] = await Promise.all([
         this.api.get<QuotationDetail>(`/quotations/${this.id()}`),
@@ -785,10 +970,10 @@ export class QuotationPage implements OnInit {
       this.dirty.set(false);
     } catch (error: unknown) {
       this.fail(error);
-    } finally {
-      this.busy.set(false);
     }
+    // The buttons wait for the new version number; the old one would be refused as stale.
     await this.load();
+    this.busy.set(false);
     restore();
   }
 

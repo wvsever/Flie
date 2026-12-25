@@ -179,6 +179,65 @@ describe('the chain of a project', () => {
     expect(await reason(await add({ ...body, name: 'Other' }))).toBe('mutation-reused');
   });
 
+  // BC36, ADR 0031 amendment of 24 December 2026 (Wage Protection Act, art. 35/6/3).
+  it('records the day both signed the statement on wages due, and where it is kept', async () => {
+    const client = await party(await add({ role: 'client', name: 'Owner (synthetic)' }));
+    const main = await party(
+      await add({ role: 'main-contractor', parentId: client.id, name: 'Main', ownCompany: true }),
+    );
+    const sub = await party(await add({ role: 'subcontractor', parentId: main.id, name: 'Sub' }));
+    const patch = (body: Record<string, unknown>, cookie = admin) =>
+      call(`/api/v1/chain-parties/${sub.id}`, { method: 'PATCH', cookie, body });
+    const stored = async () => {
+      const list = await call(`/api/v1/projects/${PROJECT}/chain`, { cookie: admin });
+      return (await json<{ parties: Party[] }>(list)).parties.at(-1);
+    };
+    const signed = {
+      wageStatementSignedOn: '2026-01-05',
+      wageStatementReference: 'SYN-1',
+    };
+    const saved = await patch({ version: 1, ...signed });
+    expect(saved.status, await saved.clone().text()).toBe(200);
+    // Another change keeps it; clearing the day clears where it was kept.
+    await patch({ version: 2, name: 'Sub (renamed)' });
+    expect(await stored()).toMatchObject(signed);
+    expect(await reason(await patch({ version: 3, wageStatementSignedOn: '2999-01-01' }))).toBe(
+      'future',
+    );
+    expect(await reason(await patch({ version: 3, wageStatementReference: 'x'.repeat(41) }))).toBe(
+      'length',
+    );
+    expect((await patch({ version: 3, wageStatementSignedOn: null }, supervisor)).status).toBe(403);
+    await patch({ version: 3, wageStatementSignedOn: null });
+    expect(await stored()).toMatchObject({
+      wageStatementSignedOn: null,
+      wageStatementReference: null,
+    });
+  });
+
+  // BC4, ADR 0030 amendment of 24 December 2026.
+  it('keeps the clauses ticked for a subcontractor’s contract, for administrators', async () => {
+    const client = await party(await add({ role: 'client', name: 'Owner (synthetic)' }));
+    const main = await party(
+      await add({ role: 'main-contractor', parentId: client.id, name: 'Main', ownCompany: true }),
+    );
+    const sub = await party(await add({ role: 'subcontractor', parentId: main.id, name: 'Sub' }));
+    expect(sub).toMatchObject({ contractClauses: [] });
+    const patch = (body: Record<string, unknown>, cookie = admin) =>
+      call(`/api/v1/chain-parties/${sub.id}`, { method: 'PATCH', cookie, body });
+    const contractClauses = ['safety-duties', 'attendance-means'];
+    expect((await patch({ version: 1, contractClauses }, supervisor)).status).toBe(403);
+    expect(await reason(await patch({ version: 1, contractClauses: ['price'] }))).toBe(
+      'unknown-clause',
+    );
+    expect((await patch({ version: 1, contractClauses })).status).toBe(200);
+    await patch({ version: 2, name: 'Sub (renamed)' });
+    const list = await call(`/api/v1/projects/${PROJECT}/chain`, { cookie: admin });
+    expect((await json<{ parties: Party[] }>(list)).parties.at(-1)).toMatchObject({
+      contractClauses,
+    });
+  });
+
   // BC36 with BC4, ADR 0031 amendment of 23 December 2026.
   it('records the days a statement and its documents were received, and audits no day', async () => {
     const client = await party(await add({ role: 'client', name: 'Owner (synthetic)' }));
@@ -290,5 +349,51 @@ describe('fetching from Catena (BC33, ADR 0043)', () => {
       expect((await fetchCatena({}, { cookie })).status).toBe(403);
     expect((await fetchCatena({}, { cookie: '' })).status).toBe(401);
     expect((await fetchCatena({}, { project: crypto.randomUUID() })).status).toBe(404);
+  });
+});
+
+describe('the copy of the declaration of works on a site', () => {
+  const SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+  const YARD = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02';
+  const read = (site: string, cookie: string) =>
+    call(`/api/v1/worksites/${site}/works-declarations`, { cookie });
+
+  it('gives the site’s supervisor the main contractor’s declaration, without a value', async () => {
+    await env.DB.prepare('UPDATE worksites SET project_id = ? WHERE id = ?')
+      .bind(PROJECT, SITE)
+      .run();
+    const client = await party(await add({ role: 'client', name: 'Owner (synthetic)' }));
+    const declared = {
+      contractValueExclVatCents: 165_000_000,
+      declarationStatus: 'declared',
+      declarationReference: 'SYNTHDEM00005',
+      declaredOn: '2026-03-02',
+    };
+    const main = await party(
+      await add({
+        ...declared,
+        role: 'main-contractor',
+        parentId: client.id,
+        name: 'Synthetic Builders',
+        ownCompany: true,
+      }),
+    );
+    await party(
+      await add({ ...declared, role: 'subcontractor', parentId: main.id, name: 'Roofer' }),
+    );
+    for (const cookie of [supervisor, admin])
+      expect(await json(await read(SITE, cookie))).toEqual({
+        declarations: [
+          {
+            declaredBy: 'Synthetic Builders',
+            ownCompany: true,
+            reference: 'SYNTHDEM00005',
+            declaredOn: '2026-03-02',
+          },
+        ],
+      });
+    expect((await read(YARD, supervisor)).status).toBe(404);
+    expect((await read(SITE, worker)).status).toBe(403);
+    expect((await call(`/api/v1/worksites/${SITE}/works-declarations`)).status).toBe(401);
   });
 });

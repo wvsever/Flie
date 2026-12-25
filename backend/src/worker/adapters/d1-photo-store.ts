@@ -57,6 +57,40 @@ const SHARED = `SELECT p.id AS photo_id, s.label AS site_label, p.created_at, p.
   JOIN worksites s ON s.id = o.worksite_id
   WHERE sp.project_id = ?1 AND s.project_id = ?1 AND p.state = 'stored'`;
 
+/** Tables whose photos count in the storage budget and in the number of photos. */
+const PHOTO_TABLES = [
+  'work_order_photos',
+  // Snags (BC19, ADR 0040).
+  'snag_photos',
+  // Ground findings (BC27, ADR 0066).
+  'ground_finding_photos',
+  // The street and the neighbours (BC54, ADR 0127).
+  'condition_photos',
+  // Complaints after handover (BC64, ADR 0130).
+  'after_sales_photos',
+  // Damage and theft files (BC73, ADR 0139).
+  'damage_photos',
+  // Visits by an inspectorate (BC92, ADR 0159).
+  'inspection_visit_photos',
+  // Pollution on a site and rounds of the signs (BC84, BC87, ADRs 0150 and 0151).
+  'site_log_photos',
+] as const;
+/** Tables whose images and documents count in the same budget, but are no photos of work. */
+const FILE_TABLES = [
+  // Expense receipts (BC14, ADR 0037).
+  'expense_receipts',
+  // Delivery notes (BC13, ADR 0086).
+  'purchase_deliveries',
+  // Safety data sheets (BC49, ADR 0114).
+  'hazardous_products',
+  // Waste receipts (BC52, ADR 0115).
+  'waste_removals',
+  // Permits (BC16, ADR 0167).
+  'site_permits',
+  // Files attached to a record (BC40, BC43, BC61 and BC62, ADRs 0188 and 0189).
+  'attached_files',
+] as const;
+
 export class D1PhotoStore implements PhotoStore {
   constructor(
     private readonly db: D1Database,
@@ -151,18 +185,13 @@ export class D1PhotoStore implements PhotoStore {
   }
 
   async usage(): Promise<{ bytes: number; count: number }> {
+    const total = (of: string, tables: readonly string[]): string =>
+      tables.map((table) => `(SELECT ${of} FROM ${table})`).join(' + ');
+    // Sums side by side: D1 refuses a query that joins more than five tables with UNION.
     const rows = await this.db
-      // Snag photos (BC19, ADR 0040) and expense receipt images (BC14, ADR 0037) count in the
-      // same budget; the count is photos only.
       .prepare(
-        `SELECT COALESCE(SUM(size_bytes), 0)
-           + (SELECT COALESCE(SUM(size_bytes), 0) FROM expense_receipts)
-           -- Photos of delivery notes (BC13, ADR 0086).
-           + (SELECT COALESCE(SUM(size_bytes), 0) FROM purchase_deliveries) AS bytes,
-           COUNT(*) AS n FROM (
-             SELECT size_bytes FROM work_order_photos UNION ALL SELECT size_bytes FROM snag_photos
-             -- Photos of ground findings (BC27, ADR 0066).
-             UNION ALL SELECT size_bytes FROM ground_finding_photos)`,
+        `SELECT ${total('COALESCE(SUM(size_bytes), 0)', [...PHOTO_TABLES, ...FILE_TABLES])} AS bytes,
+           ${total('COUNT(*)', PHOTO_TABLES)} AS n`,
       )
       .all<{ bytes: number; n: number }>();
     return { bytes: rows.results[0]?.bytes ?? 0, count: rows.results[0]?.n ?? 0 };

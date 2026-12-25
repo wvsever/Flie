@@ -42,3 +42,46 @@ Decided by the project owner on 24 December 2026 as a setting of the company's a
 - **No hours and no payroll line.** The month list shows the day, the site, the weather, the case and the planned times, without hours lost. The payroll week leaves them out: its weather kind is for a day that had started. Whether the day is paid or is temporary unemployment is for payroll; Flie decides neither and sends nothing to the RVA.
 - **Contradictions are shown, not refused.** When time was recorded that day, the site page and the month list say "time was recorded that day, check". A supervisor sees this only for time at that site.
 - **Not built.** Recording a day ahead (the choice covers today and the six days before), the list for the RVA's monthly notice, and a warning when time is approved on such a day.
+
+## Amendment, 24 December 2026: the facts for the RVA's monthly notice
+
+Status: accepted by the agent on 24 December 2026 on the same terms, for the last two items of [BC6](../belgian-construction-plan.md#ticket-bc6). No migration. Synthetic data only; no legal validation.
+
+- **Where.** The month list under **Payroll** gains a card, for administrators, when whole days not worked are recorded in the month; so only where the company's administrator switched that choice on.
+- **What.** Per worker: the first whole day not worked in the month, the working day after it, the site's full address and the weather. With the employer's name these are what Flie holds of the royal decree of 14 November 2011, art. 1bis. The card names what is missing: the employer's address and enterprise number, the worker's national number, the work under way and why it was impossible. Flie does not show the national number there.
+- **The last day** is the next working day. The decree does not define it; Flie uses leaflet E21's count for economic reasons, as in [ADR 0064](0064-economic-unemployment-pc124.md), and the text says that the first day itself is in time either way.
+- **Catch-up rest first.** Full rest days owed for earlier Sunday or public-holiday work and not given before the day are named (Employment Contracts Act, art. 51bis), from the ledger of [ADR 0044](0044-working-time-advice.md). That ledger reads six weeks of recorded time, so the card says when it cannot cover everything. Rest owed under other rules is not known.
+- **Left out:** other staff, and days with recorded time. Each line names the worker's employer that day, since that employer makes the notice, which for hired or posted workers is another company.
+- **Nothing is decided.** Flie does not know whether a worker is put on temporary unemployment, stores nothing new, sends nothing and refuses nothing.
+
+Not built: a warning when time is approved on such a day. The RVA's receipt number followed in the [last amendment](#amendment-24-december-2026-the-number-on-the-rvas-receipt).
+
+## Amendment, 24 December 2026: bad-weather days since 1 October against the 24 days
+
+Status: accepted by the agent on 24 December 2026 on the same terms, for the count proposed in the fifth reading of [BC6](../belgian-construction-plan.md#ticket-bc6). No migration. Synthetic data only; no legal validation.
+
+- **Source.** The PC 124 allowances agreement of 5 February 2026 (199120/CO/124, 1 October 2025 to 30 September 2027), art. 12, §§ 1 and 2: once construction allowances are granted for more than 24 bad-weather days in the service year, Constructiv reclaims from the employer those for the days above 24, up to day 60. The €15 and €30 a day of § 3 are for economic days only. The royal decree of 22 October 2026 (Gazette 12 November 2026) makes it generally binding. Art. 15 adds the legal allowance of €2 a day: for the first 24 days, and for all days up to day 60 for a worker without a valid legitimation card.
+- **Where.** A card in the month list under **Payroll**, for administrators, when whole days not worked are recorded in that month. The count is made only when asked, because it reads up to twelve months.
+- **What counts:** each recorded whole day not worked, once per worker, from 1 October to the end of the month shown. Left out: days with recorded time, days that started and were stopped (guaranteed wage, never an unemployment day), other staff, and workers recorded outside PC 124.
+- **Unknown, and said on the card:** which days were temporary unemployment or were accepted, and how Constructiv rounds when days of a five-day week are converted to the six-day week the 24 days are counted in: more than 20 recorded days is above 24. Outside the agreement's two service years the days are counted and not compared.
+- **Nothing is decided** or stored, no amount is worked out, and nothing is refused.
+
+## Amendment, 24 December 2026: the number on the RVA's receipt
+
+Status: accepted by the agent on 24 December 2026 on the same terms, for the last remaining item of [BC6](../belgian-construction-plan.md#ticket-bc6). The table is that of migration 0206. Synthetic data only; no legal validation.
+
+- **Source.** Royal decree of 14 November 2011, art. 2: after the electronic notice the employer gets a receipt with a unique number.
+- **What.** On the card for the monthly notice, an administrator types that number per worker and calendar month, changes it, or clears it. A worker without one reads "none typed". Flie never says that a notice was made or was in time, and cannot check the number; its form is in no saved text, so only its length (40) is limited.
+- **Switch.** It belongs to the existing choice for whole days not worked, off by default. While that is off, no number is listed or taken; one that is stored can still be removed through the API, on erasure and by the nightly run.
+- **Encrypted.** That somebody was reported for temporary unemployment is a fact about a person, so the month and the number are sealed as in [ADR 0153](0153-encrypted-personal-records.md), in `sealed_worker_records`. Readable without the key: whose record it is, that it is such a number, and its year. Without a key the card says that numbers cannot be shown or kept.
+- **One per worker and month.** The table cannot compare sealed months, so the server reads the list first and answers `already-there`. Two requests at the same instant could both pass; the card then shows one of them.
+- **Deleted** by the administrator, on erasure of the worker with the audit events, and by the nightly run with ended records, counted from the end of the year of the notice. The person's data export opens it.
+
+## Amendment, 24 December 2026: a reminder about the control card
+
+Accepted by the agent within [BC6](../belgian-construction/bc6.md); no migration. Evidence: [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](../evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md).
+
+- **A company choice, off by default** (`weatherReturn`, a row of `company_choice_values`), which needs the choice for whole days not worked too.
+- **On Today**, a worker whose last whole day not worked because of the weather lies at most 31 days back sees a reminder about the control card. It goes away once time was recorded on a later day, or when the worker closes it on that phone.
+- **`GET /me/weather-return`** gives the signed-in worker their own last day and nothing else. Nothing new is stored on the server.
+- **Sources:** royal decree of 25 November 1991, arts. 71 and 71ter, and the RVA's leaflet T71, which is guidance and not law. This is an AI reading; no lawyer checked it.

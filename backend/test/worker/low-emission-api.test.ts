@@ -112,6 +112,18 @@ async function withdraw(id: string, body: Record<string, unknown>, cookie = admi
   return call(`/api/v1/low-emission-day-passes/${id}`, { method: 'PATCH', cookie, body });
 }
 
+async function grant(body: Record<string, unknown>, cookie = admin) {
+  return call('/api/v1/low-emission-derogations', { method: 'POST', cookie, body });
+}
+
+async function granted(from: string, to: string): Promise<{ id: string }[]> {
+  const response = await call(`/api/v1/low-emission-derogations?from=${from}&to=${to}`, {
+    cookie: admin,
+  });
+  expect(response.status).toBe(200);
+  return (await json<{ derogations: { id: string }[] }>(response)).derogations;
+}
+
 async function passIds(): Promise<string[]> {
   const response = await call('/api/v1/low-emission-day-passes?from=2026-01-01&to=2027-12-31', {
     cookie: admin,
@@ -358,6 +370,50 @@ describe('the amendment of 5 December 2026: region, passes per year and vehicle 
       body: { n1Class: null, firstRegisteredOn: null, version: created.version },
     });
     expect(await json(cleared)).toMatchObject({ n1Class: null, firstRegisteredOn: null });
+  });
+
+  // Migration 0258: the letter of a heavy Euro VI has its own column.
+  it('records a lorry’s mass, a crane, a hybrid’s CO₂ and the letter of its Euro VI', async () => {
+    const response = await call('/api/v1/vehicles', {
+      method: 'POST',
+      cookie: admin,
+      body: { label: 'Crane (demo)', unit: 'km', euroStandard: 'euro-vi-e', mobileCrane: true },
+    });
+    expect(response.status, await response.clone().text()).toBe(201);
+    const { id, version } = await json<{ id: string; version: number }>(response);
+    const stored = async () => {
+      const list = await json<{ vehicles: { id: string }[] }>(
+        await call('/api/v1/vehicles', { cookie: admin }),
+      );
+      return list.vehicles.find((vehicle) => vehicle.id === id);
+    };
+    expect(await stored()).toMatchObject({
+      euroStandard: 'euro-vi-e',
+      mobileCrane: true,
+      n2Mass: null,
+      hybridCo2: null,
+    });
+    const patch = (body: object) =>
+      call(`/api/v1/vehicles/${id}`, { method: 'PATCH', cookie: admin, body });
+    expect((await patch({ n2Mass: 'heavy', hybridCo2: 48, version })).status).toBe(200);
+    expect(await stored()).toMatchObject({ euroStandard: 'euro-vi-e', n2Mass: 'heavy' });
+    // Another standard clears the letter; null clears a crane.
+    const next = { euroStandard: 'euro-6', mobileCrane: null, version: version + 1 };
+    expect((await patch(next)).status).toBe(200);
+    expect(await stored()).toMatchObject({
+      euroStandard: 'euro-6',
+      mobileCrane: false,
+      hybridCo2: 48,
+    });
+    for (const [field, value] of [
+      ['n2Mass', 'middle'],
+      ['mobileCrane', 1],
+      ['hybridCo2', 1000],
+    ] as const)
+      expect(await json(await patch({ [field]: value, version: version + 2 }))).toMatchObject({
+        field,
+        reason: 'unknown-value',
+      });
   });
 });
 
@@ -677,6 +733,115 @@ describe('who may use it', () => {
   });
 });
 
+describe('derogations and permits', () => {
+  async function setup() {
+    const created = await zone();
+    const vehicleId = await van();
+    const body = {
+      id: crypto.randomUUID(),
+      vehicleId,
+      zoneId: created.id,
+      firstDay: '2026-12-08',
+      lastDay: '2027-03-31',
+      reference: 'LEZ-0001 (synthetic)',
+    };
+    return { created, vehicleId, body };
+  }
+
+  it('is recorded once and listed for every period it touches', async () => {
+    const { body } = await setup();
+    const first = await grant(body);
+    expect(first.status).toBe(201);
+    expect(await json(first)).toMatchObject({ derogation: body, replayed: false });
+    const replay = await grant(body);
+    expect(replay.status).toBe(200);
+    expect(await json(replay)).toMatchObject({ replayed: true });
+    expect(await reason(await grant({ ...body, lastDay: '2027-04-01' }))).toBe('mutation-reused');
+
+    for (const [from, to, count] of [
+      ['2026-12-01', '2026-12-07', 0],
+      ['2026-12-02', '2026-12-08', 1],
+      ['2027-01-04', '2027-01-10', 1],
+      ['2027-03-31', '2027-04-06', 1],
+      ['2027-04-01', '2027-04-07', 0],
+    ] as const)
+      expect(await granted(from, to)).toHaveLength(count);
+    expect((await granted('2027-01-04', '2027-01-10'))[0]).not.toHaveProperty('recordedBy');
+
+    // The audit trail names the records, never the reference.
+    const audit = await env.DB.prepare(
+      "SELECT metadata FROM audit_events WHERE action = 'low-emission-derogation.recorded'",
+    ).all<{ metadata: string }>();
+    expect(audit.results).toHaveLength(1);
+    expect(audit.results[0]?.metadata).not.toContain('LEZ-0001');
+  });
+
+  it('refuses days the wrong way round, unknown records and an archived zone', async () => {
+    const { created, body } = await setup();
+    const reversed = await grant({ ...body, lastDay: '2026-12-07' });
+    expect(reversed.status).toBe(422);
+    expect(await json(reversed)).toMatchObject({ field: 'lastDay', reason: 'before-first' });
+    expect(await json(await grant({ ...body, firstDay: 'soon' }))).toMatchObject({
+      field: 'firstDay',
+    });
+    expect(await json(await grant({ ...body, vehicleId: UNKNOWN }))).toMatchObject({
+      field: 'vehicleId',
+      reason: 'unknown',
+    });
+    expect(await json(await grant({ ...body, zoneId: UNKNOWN }))).toMatchObject({
+      field: 'zoneId',
+      reason: 'unknown',
+    });
+    // One day is a period too.
+    expect((await grant({ ...body, lastDay: body.firstDay })).status).toBe(201);
+    await call(`/api/v1/low-emission-zones/${created.id}`, {
+      method: 'PATCH',
+      cookie: admin,
+      body: { state: 'archived', version: created.version },
+    });
+    expect(await reason(await grant({ ...body, id: crypto.randomUUID() }))).toBe('zone-archived');
+  });
+
+  it('is withdrawn once, stays stored, and a replay does not bring it back', async () => {
+    const { body } = await setup();
+    await grant(body);
+    const undo = (value: unknown, id = body.id) =>
+      call(`/api/v1/low-emission-derogations/${id}`, {
+        method: 'PATCH',
+        cookie: admin,
+        body: value,
+      });
+    expect((await undo({ withdrawn: false })).status).toBe(422);
+    expect((await undo({ withdrawn: true }, UNKNOWN)).status).toBe(404);
+    expect((await undo({ withdrawn: true, reason: 'Wrong van' })).status).toBe(200);
+    expect((await undo({ withdrawn: true, reason: 'Wrong van' })).status).toBe(200);
+    expect(await reason(await undo({ withdrawn: true, reason: 'Other' }))).toBe('withdrawn');
+    expect(await granted('2026-12-07', '2026-12-13')).toHaveLength(0);
+    expect(await reason(await grant(body))).toBe('withdrawn');
+    const stored = await env.DB.prepare(
+      'SELECT count(*) AS n FROM low_emission_derogations',
+    ).first<{ n: number }>();
+    expect(stored?.n).toBe(1);
+  });
+
+  it('is for administrators only', async () => {
+    const { body } = await setup();
+    await grant(body);
+    for (const cookie of [supervisor, worker]) {
+      const responses = await Promise.all([
+        grant({ ...body, id: crypto.randomUUID() }, cookie),
+        call('/api/v1/low-emission-derogations?from=2026-12-07&to=2026-12-13', { cookie }),
+        call(`/api/v1/low-emission-derogations/${body.id}`, {
+          method: 'PATCH',
+          cookie,
+          body: { withdrawn: true },
+        }),
+      ]);
+      expect(responses.map((r) => r.status)).toEqual([403, 403, 403]);
+    }
+  });
+});
+
 describe('retention', () => {
   it('deletes kept plans and day passes dated before the ended-record cutoff, then lets their site and vehicle go', async () => {
     const created = await zone();
@@ -699,6 +864,14 @@ describe('retention', () => {
       date: '2026-01-07',
     });
     expect(dayPass.status).toBe(201);
+    const derogation = await grant({
+      id: crypto.randomUUID(),
+      vehicleId,
+      zoneId: created.id,
+      firstDay: '2026-01-01',
+      lastDay: '2026-01-31',
+    });
+    expect(derogation.status).toBe(201);
     // The depot is archived in the seed; age it and the vehicle past the cutoff.
     await env.DB.batch([
       env.DB.prepare("UPDATE worksites SET updated_at = '2020-01-01T00:00:00Z' WHERE id = ?").bind(
@@ -709,6 +882,9 @@ describe('retention', () => {
       ).bind(vehicleId),
       env.DB.prepare("UPDATE low_emission_exceptions SET day = '2020-01-06' WHERE id IS NOT NULL"),
       env.DB.prepare("UPDATE low_emission_day_passes SET day = '2020-01-07' WHERE id IS NOT NULL"),
+      env.DB.prepare(
+        "UPDATE low_emission_derogations SET first_day = '2020-01-01', last_day = '2020-01-31' WHERE id IS NOT NULL",
+      ),
     ]);
     const { D1RetentionStore } = await import('../../src/worker/adapters/d1-retention-store');
     const store = new D1RetentionStore(env.DB);
@@ -717,11 +893,18 @@ describe('retention', () => {
     const left = await env.DB.prepare(
       `SELECT (SELECT count(*) FROM low_emission_exceptions) AS exceptions,
               (SELECT count(*) FROM low_emission_day_passes) AS passes,
+              (SELECT count(*) FROM low_emission_derogations) AS derogations,
               (SELECT count(*) FROM worksites WHERE id = ?1) AS sites,
               (SELECT count(*) FROM vehicles WHERE id = ?2) AS vehicles`,
     )
       .bind(DEPOT, vehicleId)
-      .first<{ exceptions: number; passes: number; sites: number; vehicles: number }>();
-    expect(left).toEqual({ exceptions: 0, passes: 0, sites: 0, vehicles: 0 });
+      .first<{
+        exceptions: number;
+        passes: number;
+        derogations: number;
+        sites: number;
+        vehicles: number;
+      }>();
+    expect(left).toEqual({ exceptions: 0, passes: 0, derogations: 0, sites: 0, vehicles: 0 });
   });
 });

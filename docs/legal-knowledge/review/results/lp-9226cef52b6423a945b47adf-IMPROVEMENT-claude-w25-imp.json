@@ -1,0 +1,605 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9226cef52b6423a945b47adf",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6bfa035cf070e822027c5e97fc2ff94e6ff63cf6",
+  "startedAt": "2026-12-24T01:25:11Z",
+  "completedAt": "2026-12-24T01:36:06Z",
+  "assigned": [
+    "lk-24398a0f-d212-4645-adcd-7583cb2141a2",
+    "lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644",
+    "lk-a28aba0b-2bb1-4504-b33c-1c80f95545a1",
+    "lk-a8468d18-fcb7-4b9b-9cf4-19b9cbaaa9ee",
+    "lk-defbef02-08c4-402a-a104-e3393c5f070f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-24398a0f-d212-4645-adcd-7583cb2141a2",
+      "inputSha256": "c0086bf952a8ee526eb979271832bfb43d2d91bf878a8e7277ac68300d5fcd5a",
+      "outputSha256": "dfd44d250cae2c2c6f1fabb0da268c01d67ef90c124076fcc00c067bfc497e8a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-84133a1c-d40c-4a0c-886d-54385754537d",
+        "lk-f4ff0585-e539-444d-b3df-56ce82860601",
+        "lk-83ab1e5c-6d18-410c-bfec-34dbdd8f6966"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "evidenceIds": ["e7", "e9", "e10"],
+          "explanation": "[Opus rev-a lp-01042f86 f1] The record still joins separately amendable rules of two instruments with different addressees: art. 2.6.2.1, §§ 1-2 (when Aquafin concludes a sanitation contract and which waste water it covers), art. 2.6.2.1, § 3, second subparagraph (minimum content of the contract, framed as a mandate for the Flemish Government's implementing rules), art. 9 of the decree of 21 February 2014 (dewatering contract contains the fee V calculation) and art. 6 of that decree, whose actor is the economic regulator ('De economische toezichthouder stelt, in overleg met de nv Aquafin, de nadere vorm van en de richtlijnen voor de saneringscontracten vast. Er zijn minstens typecontracten beschikbaar ...'). The availability of standard contracts and the minimum contract content are not conditions of the contract-conclusion rule but distinct rules with their own actor or consequence.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Keep this record to art. 2.6.2.1, §§ 1 and 2 (with art. 1, 18°, as the definition of bronbemaling and the cross-reference limitation). Move the minimum contract content (art. 2.6.2.1, § 3, second subparagraph, all four items, with art. 9 of the 2014 decree) into its own record, and either drop art. 6 (standard contracts set by the economic regulator) or record it separately; add SPLIT edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 2.6.2.1 (p-638b4e6340bf9254e701d353, p-e00d013f49a9c02a4fff279b, p-1d07296aa7072abb39b834fb): § 1 'De Vennootschap sluit ... een saneringscontract met de exploitant' sets the conclusion rule and § 3, second subparagraph, 'Hierbij zullen de bepalingen van het contract inhoudelijk minstens bevatten' the content; art. 6 of the 2014 decree (p-022a43be5b3b959dfcef0457) has another actor, 'De economische toezichthouder stelt ... vast'. Split into lk-84133a1c-d40c-4a0c-886d-54385754537d (§§ 1-2 with art. 1, 18°), lk-f4ff0585-e539-444d-b3df-56ce82860601 (§ 3, second subparagraph, with art. 9) and lk-83ab1e5c-6d18-410c-bfec-34dbdd8f6966 (art. 6, first paragraph); the original is SPLIT and its text kept.",
+          "resolutionEvidence": [
+            "p-638b4e6340bf9254e701d353",
+            "p-e00d013f49a9c02a4fff279b",
+            "p-1d07296aa7072abb39b834fb",
+            "p-022a43be5b3b959dfcef0457",
+            "p-372b3947e7a60414a5d54bf8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "evidenceIds": ["e7"],
+          "explanation": "[Opus rev-a lp-01042f86 f2] Art. 2.6.2.1, § 3, second subparagraph, lists four minimum items; the record omits 1° (for the Vennootschap, a list and the calculation method of the specific investment or operating costs) and, in 3°, the pollution loads ('vuilvrachten') that can be processed under the permit, while saying 'at least'.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "In the record that holds the minimum content, state all four items of § 3, second subparagraph, including 1° and the pollution loads of 3°.",
+          "resolutionNote": "§ 3, second subparagraph (p-1d07296aa7072abb39b834fb), lists 1° 'een opsomming en de berekeningswijze van de specifieke investeringskosten of exploitatiekosten' and, in 3°, 'de vuilvrachten die conform de vergunning verwerkt kunnen worden'; lk-f4ff0585-e539-444d-b3df-56ce82860601 now states all four items with an added quotation of 1°.",
+          "resolutionEvidence": ["p-1d07296aa7072abb39b834fb"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus rev-b lp-01042f86 f1] The minimum contract content of art. 2.6.2.1, § 3, second subparagraph, lists four items; the condition and title name only 2° to 4° and omit 1° (for the Vennootschap, a list and calculation method of the specific investment or operating costs needed to treat the waste water), while saying 'at least'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add item 1° (specific investment or operating costs and their calculation method) or say that the listed items are among the minimum content.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Same as f2: item 1° is quoted and stated in lk-f4ff0585-e539-444d-b3df-56ce82860601.",
+          "resolutionEvidence": ["p-1d07296aa7072abb39b834fb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b84570554dbd2835884b4b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-638b4e6340bf9254e701d353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e00d013f49a9c02a4fff279b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d07296aa7072abb39b834fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c113466c7756898300f6c66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29361e8d12a648e6f96c6f0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c19928d3461a2b074766f8d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9b2d9d0210027c2d8f09d24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f156aafd38e30bb521f919cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022a43be5b3b959dfcef0457",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c09f0add4ebabaaf3d0438d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30714ca56bbea108fc0ca32f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-372b3947e7a60414a5d54bf8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c194e50f0fa976b713d6fec6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53f2b9264b03920873ed8ea5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 8 of the 2014 decree, specific operating costs; named in a limitation of the content successor."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the instruments (only Codex Vlaanderen or Justel consolidations are archived); not read.",
+        "Earlier wording of VLAREM II art. 5.53.6.1.1, § 2 (target of the art. 2.6.2.1 cross-reference): not archived; the cross-reference stays unsettled in the scope successor.",
+        "The standard contracts of art. 6 of the 2014 decree: not archived, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into three one-rule successors; the minimum-content successor adds item 1° and the pollution loads of 3°. The successors carry review null."
+    },
+    {
+      "propositionId": "lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644",
+      "inputSha256": "01e7255f74b34041429651d669b6be9d501a09fe799fa95c6c545327067e695d",
+      "outputSha256": "025f138c24f5c1747eb7c448863e95a44db2d9a85215a00cdc2ced65f263c0cf",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus rev-a lp-01042f86 f1] The limitation says art. 10 of the exemption decree is recorded in lk-e13cab2c-e8ed-4448-8753-ad2bcf503c93, but that record is SPLIT (at the base commit and on main) into successors for the individual art. 10 items; the pointer is stale.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Point to the ACTIVE successors of lk-e13cab2c (for example those for art. 10, 1° to 4°) instead of the split original.",
+          "resolutionNote": "lk-e13cab2c is SPLIT; the limitation now names its ten ACTIVE successors for art. 10, 1° to 6°, 8° and 13° to 16° (p-768bbeec3c015f9fc1e3feaf) and says that 7° and 9° to 12° have no separate record.",
+          "resolutionEvidence": ["p-768bbeec3c015f9fc1e3feaf"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus rev-b lp-01042f86 f1] The limitation says art. 10 of the exemption decree is recorded in lk-e13cab2c-e8ed-4448-8753-ad2bcf503c93, but that record is now in lifecycle state SPLIT (ten successors) and must not be used.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Point to the ACTIVE successor(s) of lk-e13cab2c that hold art. 10 for public-domain works.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Same as f1.",
+          "resolutionEvidence": ["p-768bbeec3c015f9fc1e3feaf"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus rev-b lp-01042f86 f2] A kind 'exception' record excluding acts from the scope of the regulation carries only a SPLIT_FROM edge; no EXCEPTION_TO edge to the art. 4 scope record lk-278071f6-16fb-4e55-9016-5439013ddf0f.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Consider adding EXCEPTION_TO lk-278071f6-16fb-4e55-9016-5439013ddf0f.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Art. 4, fifth paragraph (p-ee8b8648599b4ed5b6bd6ebb): '... vallen niet onder dit besluit'; added EXCEPTION_TO lk-278071f6-16fb-4e55-9016-5439013ddf0f (art. 4 scope) with evidence e1.",
+          "resolutionEvidence": ["p-ee8b8648599b4ed5b6bd6ebb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f7c3c0f6cd4cf1c1043fac6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b325da54cf5b29399eb0f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e94f9e2614bdee4a677462dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec0930d70a614f2ba8a749b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b7e26b6ec659c8dd57080e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da557c0e46e3344e6ad37b43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ae7427e20598f1879a24da5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 10 of the exemption decree: items 1° to 16°, used to name the successors of lk-e13cab2c."
+        }
+      ],
+      "dependencyDigests": {
+        "lk-278071f6-16fb-4e55-9016-5439013ddf0f": "28ec97d907998fc81752012f9c7d6e319d9ab18d01573c85818e0a0aa1498f51"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of the instruments (only Codex Vlaanderen or Justel consolidations are archived); not read.",
+        "Ministerial decree of 20 August 2012 (code of good practice for sewer systems): not archived, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: stale pointer replaced and an evidenced EXCEPTION_TO edge added; the rule itself is unchanged."
+    },
+    {
+      "propositionId": "lk-a28aba0b-2bb1-4504-b33c-1c80f95545a1",
+      "inputSha256": "8415c617a93bf9bd58c85b4b02125b1783a68524ce14c612cda98ce22ab35cd2",
+      "outputSha256": "e65355f7edc13edc73857d6ba3021f2fe49d0c017e2465b3495ca65c40a69195",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e5", "e6"],
+          "explanation": "[Opus rev-a lp-01042f86 f1] The § 5 first-subparagraph deadline (first examination by 1 January 2011 for installations permitted or notified on 1 January 2009 that needed no certificate under the 2008 rules) governs when the examination had to be done, not the § 3 use condition; it has expired and is history only.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Move the § 5 deadline to a limitation marked as expired history, or to the record on the examination duty (art. 5.17.3.1.8 / 5.16.1.8).",
+          "resolutionNote": "§ 5, first subparagraph, of both articles (p-0431ce45c05a7db852e35005, p-35c8dbd653b321e47cb0392e) sets when the first examination was due ('een eerste maal uitgevoerd uiterlijk op 1 januari 2011'), not the § 3 use condition; moved from timing to a limitation marked as expired history.",
+          "resolutionEvidence": ["p-0431ce45c05a7db852e35005", "p-35c8dbd653b321e47cb0392e"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus rev-b lp-01042f86 f1] § 5, first subparagraph, sets an expired transitional deadline (1 January 2011) for the first expert examination; it is a rule about the examination duty, not the timing of the § 3 use condition, and is listed as timing of this record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Move the § 5 deadline to a limitation as history (or to the record on the examination duty).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as f1.",
+          "resolutionEvidence": ["p-0431ce45c05a7db852e35005", "p-35c8dbd653b321e47cb0392e"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus rev-b lp-01042f86 f2] The limitation names lk-280bba18-b92b-4c0b-9e6d-8645a427f9d5 for the maximum examination terms, but that record is now in lifecycle state SPLIT.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the ACTIVE successor of lk-280bba18 that holds art. 5.17.3.1.8.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "lk-280bba18 is SPLIT; the five-year maximum term of arts. 5.16.1.8, § 2, and 5.17.3.1.8, § 2, is held in the ACTIVE record lk-ddee66b7-4a51-492c-a506-62c2b523b05f and the change of internal-examination intervals in its successor lk-737da11e-2b31-4aaf-8f62-630cf0dd7cb7; the limitation now names those.",
+          "resolutionEvidence": ["p-58d00983b70148a53179f1fe", "p-a56bdcf2e9b4cfdf5fe07d82"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60e856b825203c2499c1a6ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfe8dc70fffdc298a6196367",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffea21c4d6ecc23a912af8b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9d58308e31938b5d26883c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a42832eb7d0ba2c6af4cd9d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e2521cb198e07ef999e8b63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8685eeb55de17fb2d2ed40d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bc4d086a961c963c02852d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae73106a0ead3f8fcaf584de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf9610b2484b7f64d96050c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9da3bb1caf616106b27ec5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-012134435d7e24cba1f99a22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35c8dbd653b321e47cb0392e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54d653da8be10204fbb416a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92848926070d27591959dd5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c610890321e6f62f550aff3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58d00983b70148a53179f1fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.17.3.1.8, § 2: five-year maximum term, held in lk-ddee66b7."
+        },
+        {
+          "passageId": "p-a56bdcf2e9b4cfdf5fe07d82",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.16.1.8, § 2: five-year maximum term, held in lk-ddee66b7."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the instruments (only Codex Vlaanderen or Justel consolidations are archived); not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: expired § 5 deadline moved to a history limitation; stale pointer replaced."
+    },
+    {
+      "propositionId": "lk-a8468d18-fcb7-4b9b-9cf4-19b9cbaaa9ee",
+      "inputSha256": "33a7521a654e446ec7664446025d37597ff87692110e706981f020985f871a08",
+      "outputSha256": "90616fb0d0218f76606c31051cbe1cf02d33a5332802dba229c9024ee2890f77",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus rev-a lp-01042f86 f1] For fixed unrefrigerated LPG tanks of subsection 5.17.3.3, art. 5.17.3.3.12, § 8, separately requires the prior consent of an approved environmental expert for any change to the tank and welding of fittings; it is recorded in lk-44c60545-86d6-4d70-b303-15d6612a0c59, but the limitation only points to lk-1e041aa8 and to the split original lk-9ffc0684.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name lk-44c60545 (art. 5.17.3.3.12, § 8) as the overlapping specific LPG rule and drop the pointer to the split original.",
+          "resolutionNote": "Art. 5.17.3.3.12, § 8, of the archived VLAREM II text reads 'Het aanbrengen van iedere wijziging aan de houder en het lassen van bijhorigheden op de houder moeten aan de voorafgaande toestemming van een erkende milieudeskundige onderworpen worden'; the limitation now names lk-44c60545-86d6-4d70-b303-15d6612a0c59 for it and lk-1e041aa8 for §§ 2-6, and drops the note about the split original.",
+          "resolutionEvidence": ["p-cd95106dffec1588818dde70"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus rev-b lp-01042f86 f1] The limitation names lk-280bba18-b92b-4c0b-9e6d-8645a427f9d5 for the maximum examination terms, but that record is now in lifecycle state SPLIT.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the ACTIVE successor of lk-280bba18 that holds art. 5.17.3.1.8.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "lk-280bba18 is SPLIT; the five-year maximum term of arts. 5.16.1.8, § 2, and 5.17.3.1.8, § 2, is held in the ACTIVE record lk-ddee66b7-4a51-492c-a506-62c2b523b05f and the change of internal-examination intervals in its successor lk-737da11e-2b31-4aaf-8f62-630cf0dd7cb7; the limitation now names those.",
+          "resolutionEvidence": ["p-58d00983b70148a53179f1fe", "p-a56bdcf2e9b4cfdf5fe07d82"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60e856b825203c2499c1a6ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfe8dc70fffdc298a6196367",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffea21c4d6ecc23a912af8b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a42832eb7d0ba2c6af4cd9d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e2521cb198e07ef999e8b63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8685eeb55de17fb2d2ed40d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bc4d086a961c963c02852d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae73106a0ead3f8fcaf584de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9da3bb1caf616106b27ec5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-012134435d7e24cba1f99a22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35c8dbd653b321e47cb0392e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92848926070d27591959dd5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c610890321e6f62f550aff3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58d00983b70148a53179f1fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.17.3.1.8, § 2: five-year maximum term, held in lk-ddee66b7."
+        },
+        {
+          "passageId": "p-a56bdcf2e9b4cfdf5fe07d82",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.16.1.8, § 2: five-year maximum term, held in lk-ddee66b7."
+        },
+        {
+          "passageId": "p-cd95106dffec1588818dde70",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.17.3.3.12, § 8: LPG-specific consent rule, held in lk-44c60545."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the instruments (only Codex Vlaanderen or Justel consolidations are archived); not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: pointers to split records replaced; the rule is unchanged."
+    },
+    {
+      "propositionId": "lk-defbef02-08c4-402a-a104-e3393c5f070f",
+      "inputSha256": "98ec0d51448e38c82b2184b0e3190afa6484a3e1a3ca0d72bac0e43c5e47145b",
+      "outputSha256": "79471f8c1fc6d968938d4075afdceb814470dbbb6c0ec6d6ef27d5c6b4db1c12",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus rev-b lp-01042f86 f1] The limitation names lk-280bba18-b92b-4c0b-9e6d-8645a427f9d5 for the maximum examination terms, but that record is now in lifecycle state SPLIT.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the ACTIVE successor of lk-280bba18 that holds art. 5.17.3.1.8.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "lk-280bba18 is SPLIT; the five-year maximum term of arts. 5.16.1.8, § 2, and 5.17.3.1.8, § 2, is held in the ACTIVE record lk-ddee66b7-4a51-492c-a506-62c2b523b05f and the change of internal-examination intervals in its successor lk-737da11e-2b31-4aaf-8f62-630cf0dd7cb7; the limitation now names those.",
+          "resolutionEvidence": ["p-58d00983b70148a53179f1fe", "p-a56bdcf2e9b4cfdf5fe07d82"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60e856b825203c2499c1a6ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfe8dc70fffdc298a6196367",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffea21c4d6ecc23a912af8b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9d58308e31938b5d26883c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a42832eb7d0ba2c6af4cd9d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8685eeb55de17fb2d2ed40d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bc4d086a961c963c02852d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae73106a0ead3f8fcaf584de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf9610b2484b7f64d96050c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9da3bb1caf616106b27ec5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92848926070d27591959dd5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c610890321e6f62f550aff3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58d00983b70148a53179f1fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.17.3.1.8, § 2: five-year maximum term, held in lk-ddee66b7."
+        },
+        {
+          "passageId": "p-a56bdcf2e9b4cfdf5fe07d82",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.16.1.8, § 2: five-year maximum term, held in lk-ddee66b7."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the instruments (only Codex Vlaanderen or Justel consolidations are archived); not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: stale pointer replaced; the rule is unchanged."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9143 propositions, including three new successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9143 records, 3184 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "validate.proposition fr-33ab1bdf-3d4d-4e5c-9e5c-fdd79001b3b8 and validate.history fr-12497f23-5511-4c42-ab7f-e232cae88b0f",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for all 8 records; output digests as recorded"
+    }
+  ]
+}

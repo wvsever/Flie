@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-1de2e5d6-d16b-4247-a0f5-96386f64244c",
   "kind": "financial",
   "title": "PC 124 posting sheet (FR): foreign employers owe the loyalty-stamp contribution of 9.12% unless exempted",
@@ -88,6 +88,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "CCT du 12 septembre 2013 (117.345),"
+    },
+    {
+      "id": "e9",
+      "sourceId": "pc124-cao-2019-02-14-stamps",
+      "sourceSha256": "55e204f49a03884039f776648a52105e45aaba9e0598dbac56d390dc9ed83e3c",
+      "passageId": "p-9d63293b9d4e6ce0dfc6d6d8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 4. Deze cao treedt in werking op 1 januari Article 4. La présente CCT entre en vigueur le 1er\n2019. janvier 2019."
+    },
+    {
+      "id": "e10",
+      "sourceId": "pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps",
+      "sourceSha256": "e1bfac9cab4219345dbd80f78de839e6bea3517a352d8dde96fbc223c9a6bc20",
+      "passageId": "p-47f50c9971774ba4fd72f2c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "treedt in werking op 1 september 2013. De nieuwe travail entre en vigueur le ler septembre 2013. Les"
     }
   ],
   "actor": {
@@ -125,16 +145,7 @@
     "No executable rule; empty collections do not imply absence of further conditions or exceptions.",
     "Second-reader check 2026-12-08: no claim changed. The contribution base is not in the cited section 5 but the same sheet gives it in section 2.2.1.2: art. 4, § 1 (FR p-56247a2ebd751fdcb452070c; EN p-b226cfbdc65b440951ee4527) computes the contribution on gross pay at 100% (English: 'total gross salary') of the workers and agency workers on the quarterly DMFA declaration, and § 2 (FR p-c35d50a498a60e1e7bbb00c6; EN p-b4947b76065dcd2c8b7536c4) on the gross pay in a special declaration for employers not subject to DMFA. The English version of section 5 (EN p-e66c9dddfbcc0d09d85398a8) says the same as the French, with 'comparable' for 'équivalents' and 'any foreign employer posting workers to Belgium' for the actor."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-780d9ef1-f339-41fe-8732-1c158757b304",
-    "propositionSha256": "b6c1a683ad9682af1884cdd859d5cb890a2de97927602c2f42617be06569f697",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the claims match the quoted passages of the FPS Employment posting sheet for PC 124, which is official guidance for posting employers and not law."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
@@ -142,5 +153,18 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-pc-124-posting-sheet-propositions-citing-only-the-en-or-only-the-fr-version"
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2019-01-01",
+      "evidenceIds": ["e9", "e10"],
+      "note": "Start of the agreement of 14 February 2019 (151099, art. 4), which set the current wording for foreign employers and the exemption for comparable benefits. The contribution of 9.12% itself is in art. 2 of the agreement of 12 September 2013 (117345), in force from 1 September 2013. An earlier wording for foreign employers applied before 2019."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

@@ -15,11 +15,11 @@ import {
 /**
  * Per-worker counts of economic unemployment from the days planned in Flie (BC42 Part B, ADR 0064
  * amendment of 16 December 2026). Pure functions of the dates; the page labels every figure as
- * "days planned in Flie", because Constructiv counts all employers and accepted frost periods.
+ * "days planned in Flie", because Constructiv counts the days it paid an allowance for.
  * Advice only: nothing here refuses a day.
  */
 
-/** The allowances agreement 199120/CO/124, arts. 12 and 15: the service-year thresholds. */
+/** The allowances agreement 199120/CO/124, arts. 12 and 15: the service-year thresholds, in a six-day week. */
 export const SERVICE_YEAR_FREE_DAYS = 24;
 export const SERVICE_YEAR_FROM_36 = 36;
 export const SERVICE_YEAR_FROM_45 = 45;
@@ -43,7 +43,13 @@ export function serviceYearOf(date: string): { from: string; to: string } {
   return { from: `${start}-10-01`, to: `${start + 1}-09-30` };
 }
 
-export function serviceYearBand(days: number): ServiceYearBand {
+/**
+ * The band of a number of planned days. The plan holds five working days a week and the agreement
+ * counts in a six-day week, so the days count six fifths (as art. 14 converts them), unrounded:
+ * the agreement gives no rounding.
+ */
+export function serviceYearBand(planned: number): ServiceYearBand {
+  const days = (planned * 6) / 5;
   if (days > SERVICE_YEAR_MAX) return 'above-60';
   if (days >= SERVICE_YEAR_FROM_45) return 'from-45';
   if (days >= SERVICE_YEAR_FROM_36) return 'from-36';

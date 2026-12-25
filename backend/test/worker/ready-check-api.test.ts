@@ -125,6 +125,26 @@ describe('the ready-to-start check reads', () => {
     expect(text).not.toContain(KIM);
   });
 
+  it('gives administrators alone the contracts a customer may still withdraw from (BC79)', async () => {
+    expect(await json(await read(admin))).toMatchObject({ withdrawals: [] });
+    await publish();
+    expect(await json(await read(supervisor))).not.toHaveProperty('withdrawals');
+  });
+
+  it('tells administrators alone that the company keeps apprentices, while it does (ADR 0180)', async () => {
+    expect(await json(await read(admin))).not.toHaveProperty('apprentices');
+    const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    const saved = await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: { ...current, apprentices: true },
+    });
+    expect(saved.status, await saved.clone().text()).toBe(200);
+    expect(await json(await read(admin))).toMatchObject({ apprentices: true });
+    await publish();
+    expect(await json(await read(supervisor))).not.toHaveProperty('apprentices');
+  });
+
   it('gives a supervisor the dossier entries the check needs, without references or notes', async () => {
     for (const document of [
       {
@@ -543,6 +563,72 @@ describe('the ready-to-start check reads the ground works planned that day', () 
     expect(text).not.toContain(cable);
     expect(text).not.toContain(SITE.yard);
     expect((await read(employee)).status).toBe(403);
+  });
+
+  // ADR 0032 amendment of 24 December 2026: the countdown of notices before a site starts.
+  it('gives the office the coming starts with their permits, and a supervisor none', async () => {
+    const start = addDays(today(), 20);
+    const shiftOn = (worksiteId: string, date: string) =>
+      post('/plan/shifts', {
+        id: crypto.randomUUID(),
+        workerId: ROBIN,
+        worksiteId,
+        date,
+        startsAt: '07:00',
+        endsAt: '12:00',
+      });
+    const starts = async (cookie = admin) =>
+      (await json<{ starts?: Record<string, unknown>[] }>(await read(cookie))).starts;
+    expect((await shiftOn(SITE.harbour, start)).status).toBe(201);
+    expect((await shiftOn(SITE.harbour, addDays(start, 1))).status).toBe(201);
+    const permit = await post('/site-permits', {
+      id: crypto.randomUUID(),
+      worksiteId: SITE.harbour,
+      kind: 'other',
+      label: 'Planning permit (synthetic)',
+      authority: null,
+      reference: null,
+      validFrom: today(),
+      validUntil: addDays(today(), 90),
+      conditions: null,
+    });
+    expect(permit.status, await permit.clone().text()).toBe(201);
+
+    // Without a recorded region no regional term applies.
+    await env.DB.prepare('UPDATE worksites SET region = NULL WHERE id = ?')
+      .bind(SITE.harbour)
+      .run();
+    expect(await starts()).toEqual([]);
+    await env.DB.prepare("UPDATE worksites SET region = 'wallonia' WHERE id = ?")
+      .bind(SITE.harbour)
+      .run();
+    expect(await starts()).toMatchObject([
+      {
+        worksiteId: SITE.harbour,
+        region: 'wallonia',
+        firstOn: start,
+        permits: [{ kind: 'other', startLetterSentOn: null }],
+      },
+    ]);
+    // The state of the street (BC54, ADR 0127) is asked about only while the company records it.
+    expect((await starts())?.[0]).not.toHaveProperty('condition');
+    await env.DB.prepare(
+      "INSERT INTO company_choices (id, version, updated_at) VALUES (1, 1, '2026-01-05T08:00:00Z')",
+    ).run();
+    await env.DB.prepare(
+      "INSERT INTO company_choice_values (name, value) VALUES ('neighbourPhotos', 1)",
+    ).run();
+    expect((await starts())?.[0]?.['condition']).toEqual({ beforeOn: null, accessToSend: 0 });
+    // The rest of the check stays about the day itself.
+    expect((await json<Answer>(await read(admin))).permits).toEqual([]);
+    await publish();
+    expect(await starts(supervisor)).toBeUndefined();
+
+    // Someone was planned there before: the site has already started.
+    await env.DB.prepare('UPDATE shifts SET shift_date = ? WHERE shift_date = ?')
+      .bind(addDays(today(), -30), addDays(start, 1))
+      .run();
+    expect(await starts()).toEqual([]);
   });
 
   // ADR 0090: near a transport pipeline, from the checked day to two weeks later.

@@ -453,7 +453,7 @@ APPLICATION_EXACT = {"contracts/openapi.yaml", "database/seed/demo-company.sql",
 def application_code(path):
     """Application source, its tests, contract, migrations and demo data; never CI, dependencies or deployment."""
     return bool(path in APPLICATION_EXACT or MIGRATION.fullmatch(path) or re.fullmatch(
-        r"(?:(?:frontend|backend)/src/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:ts|html|css|scss)"
+        r"docs/demo-guide/[a-z-]+\.md|(?:(?:frontend|backend)/src/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:ts|html|css|scss)"
         r"|(?:backend/test|tests/e2e)/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.ts)", path))
 
 
@@ -1202,10 +1202,31 @@ def record_deferrals(q, skipped):
         if not may_defer(q, pr, []):
             return False
     for pr in skipped:
-        q.api("POST", f"/issues/{pr['number']}/comments", {
-            "body": DEFER_MARKER + f"\nA compatible integration batch overtakes this PR. That can happen at most {MAX_OVERTAKES} times; "
-            "after that, batches respect its place in the queue."})
+        comment_deferral(q, pr)
     return True
+
+
+def comment_deferral(q, pr):
+    q.api("POST", f"/issues/{pr['number']}/comments", {
+        "body": DEFER_MARKER + f"\nA compatible integration batch overtakes this PR. That can happen at most {MAX_OVERTAKES} times; "
+        "after that, batches respect its place in the queue."})
+
+
+def record_prepared_overtakes(q, listed, data, deferred):
+    """Count the overtaking that the final scan no longer sees.
+
+    Preparation synchronizes the members, and ranking then puts these current heads
+    before an older PR that is still behind main. The scan reaches a full group without
+    skipping that PR, so it was passed without a limit. The invested group still goes;
+    the count makes the fairness fence stop the next preparation in time.
+    """
+    members = {number for number, _ in data["members"]}
+    counted = {pr["number"] for pr in deferred}
+    queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
+    last = max((i for i, pr in enumerate(queued) if pr["number"] in members), default=0)
+    for pr in queued[:last]:
+        if pr["number"] not in members | counted and may_defer(q, pr, []):
+            comment_deferral(q, pr)
 
 
 def structural_rejections(q):
@@ -2053,6 +2074,41 @@ def defer_partial_admission(q, listed, base, data):
     return bool(wanted) and ready < {number for number, _ in wanted}
 
 
+def current_ungroupable_head(q, listed, base):
+    """A PR that no group can take, already validated or validating on current main; None if there is none.
+
+    A worker keeps its reserved head only in memory. Its successor would prepare a group for minutes, move main
+    past this head and discard its CI (#1448, 24 December 2026). This is a scheduling hint only: the ordinary
+    sweep makes every merge decision. Each head and base yields once per worker, so a head that cannot merge
+    never keeps groups from forming, and a waiting priority PR keeps its place.
+    """
+    if getattr(q, "_batch_prepared_cohort", None) is not None:
+        return None  # preparation is already invested on this base
+    queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
+    rejected = structural_rejections(q)
+    if not hasattr(q, "_batch_yielded_heads"):
+        q._batch_yielded_heads = set()
+    urgent = any("queue:priority" in q.labels(p) for p in queued)
+    for pr in queued[:LOOKAHEAD]:
+        key = (pr["number"], pr["head"]["sha"], base)
+        if (structural_key(base, pr) not in rejected or key in q._batch_yielded_heads
+                or urgent and "queue:priority" not in q.labels(pr)
+                or not potentially_queue_authorized(pr, getattr(q, "REPO", None))):
+            continue
+        head = pr["head"]["sha"]
+        if comparison_for(q, base, head)["behind_by"] != 0:
+            continue
+        state = q.ci_state(q.ci_runs(head), head, pr["head"]["ref"])
+        # A pending head counts only if the queue itself was waiting for it.
+        if state != "success" and not (state == "pending" and "queue:waiting" in q.labels(pr)):
+            continue
+        if q.unresolved_threads(pr["number"]):
+            continue
+        q._batch_yielded_heads.add(key)
+        return pr["number"], state
+    return None
+
+
 def prepare(q, listed, owner, base, size):
     """Hold main while compatible members prepare; only Factory members need fenced sync."""
     q._batch_preparation_stale_count = 0
@@ -2565,6 +2621,17 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
             if reserved is not None or not allow_prepare:
                 q._batch_prepared_cohort = None
                 return "fallback"  # do not delay ordinary work for optional source preparation
+            current = None
+            if data is None:
+                try:
+                    current = current_ungroupable_head(q, listed, base)
+                except (Ineligible, urllib.error.URLError, TimeoutError, ConnectionError) as error:
+                    q.notice(f"Current-head check deferred: {type(error).__name__}")
+            if current:
+                q.notice(f"#{current[0]}: on current main with {current[1]} CI and in no group; "
+                         "ordinary queue goes first")
+                batch_diagnostic(q, "current_head_first", base=base, pr=current[0], state=current[1])
+                return "fallback"
             try:
                 preparation = prepare(q, listed, owner, base, size)
             except (_recovery.InfrastructureFailure, urllib.error.URLError, TimeoutError, ConnectionError) as error:
@@ -2599,6 +2666,7 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
             return "fallback"
         if not record_deferrals(q, deferred):
             return "fallback"
+        record_prepared_overtakes(q, listed, data, deferred)
         if _recovery.blocker(q, data["members"][0][0], branch(data)):
             q.notice("Exact integration group is in infrastructure cooldown; ordinary queue continues")
             return "fallback"
@@ -2611,6 +2679,9 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
                 return "busy"
             return "fallback"
         except (Ineligible, urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            if isinstance(error, Ineligible):
+                # Only fixed, credential-free texts; the reason code alone hid a failed Git download.
+                q.notice(f"Merge group creation refused: {error}")
             reason = ("GROUP_IDENTITY_UNCERTAIN" if isinstance(error, Ineligible) else
                       _recovery.diagnostic(q.notice, "START_GROUP", error))
             # A POST may have committed even if the response was lost. Never

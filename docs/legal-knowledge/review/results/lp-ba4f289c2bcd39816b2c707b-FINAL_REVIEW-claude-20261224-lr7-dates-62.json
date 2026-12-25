@@ -1,0 +1,1230 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ba4f289c2bcd39816b2c707b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-62"
+  },
+  "baseCommit": "1d035a24fa1671eda5893490c31375f70af9b6a3",
+  "startedAt": "2026-12-24T07:33:16Z",
+  "completedAt": "2026-12-24T07:43:46Z",
+  "assigned": [
+    "lk-102a9f81-895e-4602-84de-ee6d79426188",
+    "lk-17ea4bdd-3d3f-4dcf-9f14-8f021772583b",
+    "lk-3717e51f-c1d1-48f6-a6f4-fecb0b480db6",
+    "lk-4483fae1-ff83-45e7-ac26-cd2f30a5bf56",
+    "lk-45f735c6-af76-4a60-a176-79aa2fbbd574",
+    "lk-5c91b920-3b2f-4e8e-89d9-40d31676e733",
+    "lk-72c24059-7615-4b25-bf23-d6aafedfb9d7",
+    "lk-851009b9-9a36-4878-bf2f-1eefddcf8097",
+    "lk-90ee2c92-823b-4c11-9432-62dcd65c0d29",
+    "lk-92ef3d3d-ea53-4dc9-89df-c923224c7a00",
+    "lk-98be2054-bad8-4872-bf02-761bb1aa7c0f",
+    "lk-9dec417a-8125-43d4-aeb9-42388115784a",
+    "lk-a2fe1b38-4801-4385-b1ab-464bfb2e58a8",
+    "lk-a62ddd89-d818-42b0-be50-198f86f861dd",
+    "lk-acc31cd1-b002-48c8-a606-c44544434ae8",
+    "lk-bdd45df2-ea08-4526-b7cf-d81c1f85b14e",
+    "lk-c71b1526-db98-4da5-8584-916ec62a9a33",
+    "lk-d3ea5ee2-cb43-4542-a744-443ace78867b",
+    "lk-e2d3f586-9f82-42cc-b9fc-51af705c78ac",
+    "lk-ef8d34e5-d1d0-4d76-a0d1-5d28ae09b6ed"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-102a9f81-895e-4602-84de-ee6d79426188",
+      "inputSha256": "3435d6cc8a97b31fecfa0120c23b97accbae6c36033516eca0b8a0aa2a3b5157",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "applicationFrom is KNOWN 3000-01-01, but no source sets that date. The archived open data give art. 5.4.1 (version 1513604) and art. 87 of the permit decree (version 1513527) StartDatumConditie 'DateToBeDeterminedByFlemishGovernment': 3000-01-01 is a publisher placeholder for a date still to be set. The title and limitation 2 of the record themselves treat the commencement as unknown. A KNOWN date contradicts them and would keep the rule marked as future after it really commences. The note 'An earlier version may have applied before this date' also misdescribes a version that has not commenced.",
+          "resolution": "OPEN",
+          "rootCause": "EXTRACTION",
+          "proposedCorrection": "Set applicationFrom to status UNKNOWN without value or evidence, with a note that 3000-01-01 is only the Codex placeholder for a start date still to be set by the Flemish Government. Set applicationUntil to UNKNOWN as well: a version that has not commenced has no open-ended application.",
+          "evidenceIds": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-123d59093f571f0d98029c3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a31f939d7d7e2cf30e8639c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf818ff501e3fafd31dd7e68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3c30e0afaa2c1d78b199278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f42677b1622f9fd40545a7c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4c6929ca011b4ef39afadf6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Authentic Belgian Official Gazette text"],
+      "notes": "Start date compared with the archived version starts of all quoted passages; quotations and context read.",
+      "attestation": {
+        "propositionSha256": "3435d6cc8a97b31fecfa0120c23b97accbae6c36033516eca0b8a0aa2a3b5157",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can itself apply for the environmental permit or carry out works under the permit in the Flemish Region.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-17ea4bdd-3d3f-4dcf-9f14-8f021772583b",
+      "inputSha256": "ade2278b75982b1f5f4f677b093c8ffd4d669d509bad62c31fe97f669b7caa58",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4f3c8da72c4bc8b20e8464df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e3fd153c2108021d1ce7701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f665f22f236c0893616f7b7c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Authentic Belgian Official Gazette text"],
+      "notes": "Start date compared with the archived version starts of all quoted passages; quotations and context read.",
+      "attestation": {
+        "propositionSha256": "ade2278b75982b1f5f4f677b093c8ffd4d669d509bad62c31fe97f669b7caa58",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company working on a Flemish public road can be the initiator of the works or the person the initiator designates.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3717e51f-c1d1-48f6-a6f4-fecb0b480db6",
+      "inputSha256": "c16efdd3848b19d59784df662f6017b55432b7f1452614c6aaeb224005715723",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-508e044db9705bea92bc08aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a0088b205c73ffa4369029c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-637e88b80fe6509ef83608e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bdefe5c205b6cb1332d6ee7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d579b744db4614b87bbfe93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Authentic Belgian Official Gazette text"],
+      "notes": "Start date compared with the archived version starts of all quoted passages; quotations and context read. Not blind: the text of the record names an earlier review and what it led to.",
+      "attestation": {
+        "propositionSha256": "c16efdd3848b19d59784df662f6017b55432b7f1452614c6aaeb224005715723",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company working on a Flemish public road can be the initiator of the works or the person the initiator designates.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-4483fae1-ff83-45e7-ac26-cd2f30a5bf56",
+      "inputSha256": "60fe9419f6c61aabf301c77e97e4299e5849691add0de39cfaefe7868963a2ce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "The note says that the archived Codex version shows no end date. The cited version of art. 5.4.4 carries publisher end 2999-12-31 and is followed by a version from 3000-01-01 whose start the Flemish Government still has to set. Both dates are placeholders, so OPEN_ENDED is fair today, but the note hides that a successor version already exists.",
+          "resolution": "OPEN",
+          "rootCause": "EXTRACTION",
+          "proposedCorrection": "State that the publisher end 2999-12-31 is a placeholder and that a successor version awaits a start date to be set by the Flemish Government.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4abf168ae89e753d7fb1aae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78768a8689465dd99a200a69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7eabe0505115ef06a717755c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eebeb96d04eb5f7a421d170",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-807c5b5f940d34543805490c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-812599f2715b2c889604167c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-900af9c7c772191bdd534479",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c346ea6f00868d0223edb87c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Authentic Belgian Official Gazette text"],
+      "notes": "Start date compared with the archived version starts of all quoted passages; quotations and context read.",
+      "attestation": {
+        "propositionSha256": "60fe9419f6c61aabf301c77e97e4299e5849691add0de39cfaefe7868963a2ce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can itself apply for the environmental permit or carry out works under the permit in the Flemish Region.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-45f735c6-af76-4a60-a176-79aa2fbbd574",
+      "inputSha256": "125486f9677f11d1822a49913859843af98dab85df6e8c6810eedc8625f72c69",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "Later than necessary for the deadlines: implementing art. 3/1 is in its version from 13 November 2022. 23 July 2026 comes only from decree arts. 8 and 11, quoted for the actor and the category 1 thresholds; their earlier wording is not archived. The date does not hide the rule today.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "proposedCorrection": "Mention in the note that implementing arts. 3 and 3/1 apply in this version from 13 November 2022.",
+          "evidenceIds": ["e1", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-53d6113cb56f9f3b074c4b48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a0088b205c73ffa4369029c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-637e88b80fe6509ef83608e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bdefe5c205b6cb1332d6ee7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-775847e36d4e8cef08f5f9f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d887c9cd3ff24e849571945",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9124e3d03ffe1aaa5b927841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f45ac8d16b95d36e5603d47f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffbc8ce116323716dfd7c969",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Authentic Belgian Official Gazette text"],
+      "notes": "Start date compared with the archived version starts of all quoted passages; quotations and context read.",
+      "attestation": {
+        "propositionSha256": "125486f9677f11d1822a49913859843af98dab85df6e8c6810eedc8625f72c69",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company working on a Flemish public road can be the initiator of the works or the person the initiator designates.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5c91b920-3b2f-4e8e-89d9-40d31676e733",
+      "inputSha256": "3298c587f2427b963e856b92e38bed2e7935192fa41b2764047ce5b176a05792",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-03e012237f82195197df33f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d424b20f8ea420e5675c2cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-220effd103562ed007ae41cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a9564610d4a8904a9140f25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3524607125b380017c78be96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39e4dd71f316a1404c0b9fe1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79e408298b51b6f511c1ecc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d887c9cd3ff24e849571945",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83dd6c56ad4adf702ec6bb70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ea53b399b54bdf998f1431d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ecd975e8673189c934d48e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d21383a276a182f1536792c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db8fec3208386eec5d2b4907",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e98c04c1c63addbd576945fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Authentic Belgian Official Gazette text"],
+      "notes": "Start date compared with the archived version starts of all quoted passages; quotations and context read. Date follows the latest version of implementing art. 4; the duty itself has applied since 1 June 2021, as the record says.",
+      "attestation": {
+        "propositionSha256": "3298c587f2427b963e856b92e38bed2e7935192fa41b2764047ce5b176a05792",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company working on a Flemish public road can be the initiator of the works or the person the initiator designates.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-72c24059-7615-4b25-bf23-d6aafedfb9d7",
+      "inputSha256": "be9cf4c45bf699542234adf64d5f88ad7fd3057e23ec5dd7e025cccb2b753fab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0b6a6fbde827c082f9551d25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c8c431b2d38c28b946ed7bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dcd9118e5e22edf62c2ff7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53d6113cb56f9f3b074c4b48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6121509de0c8de09fc835661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76e0ae58501d3e2733aef2a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-775847e36d4e8cef08f5f9f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e54a3660b3c021ee70e5cc25",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Authentic Belgian Official Gazette text"],
+      "notes": "Start date compared with the archived version starts of all quoted passages; quotations and context read.",
+      "attestation": {
+        "propositionSha256": "be9cf4c45bf699542234adf64d5f88ad7fd3057e23ec5dd7e025cccb2b753fab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company working on a Flemish public road can be the initiator of the works or the person the initiator designates.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-851009b9-9a36-4878-bf2f-1eefddcf8097",
+      "inputSha256": "befee0859ac403d4d3581f01c6d86c1fe924933d43193bec22efbb146d6d21ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1c8c431b2d38c28b946ed7bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-355488767dbf9b59078e6cfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76e0ae58501d3e2733aef2a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Authentic Belgian Official Gazette text"],
+      "notes": "Start date compared with the archived version starts of all quoted passages; quotations and context read.",
+      "attestation": {
+        "propositionSha256": "befee0859ac403d4d3581f01c6d86c1fe924933d43193bec22efbb146d6d21ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company working on a Flemish public road can be the initiator of the works or the person the initiator designates.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-90ee2c92-823b-4c11-9432-62dcd65c0d29",
+      "inputSha256": "1c95ff9790578f8eedb02d3a7809eb35531fc5bde5c7e9219f96ed82348a5147",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-599a55e7444aeb15099e0677",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64a05b61f35f712f41fc4c7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa34c82f470db31d95918690",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Authentic Belgian Official Gazette text"],
+      "notes": "Start date compared with the archived version starts of all quoted passages; quotations and context read.",
+      "attestation": {
+        "propositionSha256": "1c95ff9790578f8eedb02d3a7809eb35531fc5bde5c7e9219f96ed82348a5147",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it is the holder of a right in rem, the user or the finder.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-92ef3d3d-ea53-4dc9-89df-c923224c7a00",
+      "inputSha256": "a1879c29dc382be4d2bfecb87d6c83c5071dc342b8ed0ccd406fca00afe39c51",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-45121a5109f35855d9d13502",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-508e044db9705bea92bc08aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79e408298b51b6f511c1ecc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d579b744db4614b87bbfe93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88e9e00094e7dfd85d4a4eb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d21383a276a182f1536792c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Authentic Belgian Official Gazette text"],
+      "notes": "Start date compared with the archived version starts of all quoted passages; quotations and context read.",
+      "attestation": {
+        "propositionSha256": "a1879c29dc382be4d2bfecb87d6c83c5071dc342b8ed0ccd406fca00afe39c51",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company working on a Flemish public road can be the initiator of the works or the person the initiator designates.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-98be2054-bad8-4872-bf02-761bb1aa7c0f",
+      "inputSha256": "7e3d33c27c892651eb6964c66ab4a585e427b0675bda3115b4f3bf6ff9b4ae5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1c8c431b2d38c28b946ed7bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dcd9118e5e22edf62c2ff7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-220effd103562ed007ae41cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3524607125b380017c78be96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6121509de0c8de09fc835661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6887b81ba448c86c06c06cad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7508b6b71c7fb2c750d6f1c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-911b23bc18cecff24535c2fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ecd975e8673189c934d48e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bbd975ccceb24f468bf032a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb7df2ba234f5c50c9c3969c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9df836cd4a7c3259afcf7fc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Authentic Belgian Official Gazette text"],
+      "notes": "Start date compared with the archived version starts of all quoted passages; quotations and context read. Not blind: the text of the record names an earlier review and what it led to.",
+      "attestation": {
+        "propositionSha256": "7e3d33c27c892651eb6964c66ab4a585e427b0675bda3115b4f3bf6ff9b4ae5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company working on a Flemish public road can be the initiator of the works or the person the initiator designates.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-9dec417a-8125-43d4-aeb9-42388115784a",
+      "inputSha256": "c311ab8a589d1264380e934108c35e3deb2630ba83c81bb40e6219f0088a70c4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-599a55e7444aeb15099e0677",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa34c82f470db31d95918690",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f41e4ae7704834e9f958d4db",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Authentic Belgian Official Gazette text"],
+      "notes": "Start date compared with the archived version starts of all quoted passages; quotations and context read.",
+      "attestation": {
+        "propositionSha256": "c311ab8a589d1264380e934108c35e3deb2630ba83c81bb40e6219f0088a70c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it is the holder of a right in rem, the user or the finder.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a2fe1b38-4801-4385-b1ab-464bfb2e58a8",
+      "inputSha256": "bbb5be7be4f33e4b58673ede29a2660e7cbe76395a574b7a3ca3b1f359111ef1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-508e044db9705bea92bc08aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a0088b205c73ffa4369029c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c2e4700eeceb3fa60c78fe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d579b744db4614b87bbfe93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88e9e00094e7dfd85d4a4eb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c6e08ff955c74c8fffb07a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5cb1250b90df026b8b7c42e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9df836cd4a7c3259afcf7fc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Authentic Belgian Official Gazette text"],
+      "notes": "Start date compared with the archived version starts of all quoted passages; quotations and context read. Not blind: the text of the record names an earlier review and what it led to.",
+      "attestation": {
+        "propositionSha256": "bbb5be7be4f33e4b58673ede29a2660e7cbe76395a574b7a3ca3b1f359111ef1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company working on a Flemish public road can be the initiator of the works or the person the initiator designates.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-3717e51f-c1d1-48f6-a6f4-fecb0b480db6": "c16efdd3848b19d59784df662f6017b55432b7f1452614c6aaeb224005715723"
+      }
+    },
+    {
+      "propositionId": "lk-a62ddd89-d818-42b0-be50-198f86f861dd",
+      "inputSha256": "6bcff2c0c6091738ca6302419122b3d4739a4fcde38f74ba6cc3b2d23f5c44df",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1753516f9f93882a6a5cd4fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18982e8d9daa76d9f5d607ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1febfb56be7418adb21444e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35b37ef3347d954bf1d65541",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50c9c7d58fa6e6e7a3c08380",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57e194ff98d58664faa302dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738fe7806669ccfa14b8fc23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2891a23fcd95c6736700e4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e055c249b92d508de09b63fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f970faef251ef533097bc7bd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Authentic Belgian Official Gazette text"],
+      "notes": "Start date compared with the archived version starts of all quoted passages; quotations and context read. Not blind: the text of the record names an earlier review and what it led to.",
+      "attestation": {
+        "propositionSha256": "6bcff2c0c6091738ca6302419122b3d4739a4fcde38f74ba6cc3b2d23f5c44df",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be the operator or offender against whom these Flemish enforcement rules are applied.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-acc31cd1-b002-48c8-a606-c44544434ae8",
+      "inputSha256": "ba25824e0e9eb1750627babf33710a5d6250dcb838c95c293fdec75a2c638634",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-023c9b13a0e46aac34dd58ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0974e224fec88c0b4852769d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1de62c97b0c9aced89b8ee8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b5f1c28ee6c54ada61db43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7476566b494b75eea4d0a9f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d6bac7e968f55fcce40a0da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a075ca19f779188ef35bd7cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af43e2efc8e3cf33a0983372",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b782b6f8c60eb00038a84ba7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-beae06e0b2c8840d32a6603b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5086fa5552281050bb9fa48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf6e9af1e8ed514dacfd30c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e97b177bb27d1bfd3d492c44",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Authentic Belgian Official Gazette text"],
+      "notes": "Start date compared with the archived version starts of all quoted passages; quotations and context read. Not blind: the text of the record names an earlier review and what it led to.",
+      "attestation": {
+        "propositionSha256": "ba25824e0e9eb1750627babf33710a5d6250dcb838c95c293fdec75a2c638634",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be the operator or offender against whom these Flemish enforcement rules are applied.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-bdd45df2-ea08-4526-b7cf-d81c1f85b14e",
+      "inputSha256": "b451ed7d22a8ad1f97855758f6753eaa44d014bb5445720d9c99a5778febd57f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ff74b44b45e4c0915ce7a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Authentic Belgian Official Gazette text"],
+      "notes": "Start date compared with the archived version starts of all quoted passages; quotations and context read.",
+      "attestation": {
+        "propositionSha256": "b451ed7d22a8ad1f97855758f6753eaa44d014bb5445720d9c99a5778febd57f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company working on a Flemish public road can be the initiator of the works or the person the initiator designates.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c71b1526-db98-4da5-8584-916ec62a9a33",
+      "inputSha256": "0a44f325e875e4e8d456dd4410f649316c3e0679d978f847b192b0d7da23277d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "Later than necessary: the duty itself (art. 9/3) is in its version from 1 January 2022. 23 July 2026 comes only from the quoted definitions in art. 3. The date does not hide the rule today, and the note says that an earlier version may have applied.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "proposedCorrection": "Mention in the note that art. 9/3 itself applies in this version from 1 January 2022.",
+          "evidenceIds": ["e1", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c1b6cdf958fe2ecf13fcf13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d424b20f8ea420e5675c2cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f5ea6647be7806e4b7bd2a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ff74b44b45e4c0915ce7a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Authentic Belgian Official Gazette text"],
+      "notes": "Start date compared with the archived version starts of all quoted passages; quotations and context read. Not blind: the text of the record names an earlier review and what it led to.",
+      "attestation": {
+        "propositionSha256": "0a44f325e875e4e8d456dd4410f649316c3e0679d978f847b192b0d7da23277d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty rests on the municipality or the person it designates, not on the contractor as such.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d3ea5ee2-cb43-4542-a744-443ace78867b",
+      "inputSha256": "a044e4e37535179ba13616a5b1cfa80acc73092226bca509e76632d3fb3a5221",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names 'Art. 29' among the articles. The quoted passage holds the heading of annex 2 and is only stored under art. 29 of annex 1. The date itself is right.",
+          "resolution": "OPEN",
+          "rootCause": "EXTRACTION",
+          "proposedCorrection": "Name the heading of annex 2 instead of art. 29."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0742d1f64debd12f65494ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a0bc733404cb3bcdb975903",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-401794256d83afaad3adaaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bed4bc014c9de1f68493f4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-794d3c376e17530093937b9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab6d8e36f3a552734cc7f83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be79421e793b3cc04e4d659a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cffda78b85437176cf7d1e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Authentic Belgian Official Gazette text"],
+      "notes": "Start date compared with the archived version starts of all quoted passages; quotations and context read. Not blind: the text of the record names an earlier review and what it led to.",
+      "attestation": {
+        "propositionSha256": "a044e4e37535179ba13616a5b1cfa80acc73092226bca509e76632d3fb3a5221",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be the operator or offender against whom these Flemish enforcement rules are applied.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-e2d3f586-9f82-42cc-b9fc-51af705c78ac",
+      "inputSha256": "8decc1beeb4e1fbc6c60c6456e4f1cce43b14516396b8b4c2b3a75bbe74affaa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-03e012237f82195197df33f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f3c8da72c4bc8b20e8464df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ea53b399b54bdf998f1431d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db8fec3208386eec5d2b4907",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f665f22f236c0893616f7b7c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Authentic Belgian Official Gazette text"],
+      "notes": "Start date compared with the archived version starts of all quoted passages; quotations and context read.",
+      "attestation": {
+        "propositionSha256": "8decc1beeb4e1fbc6c60c6456e4f1cce43b14516396b8b4c2b3a75bbe74affaa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company working on a Flemish public road can be the initiator of the works or the person the initiator designates.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ef8d34e5-d1d0-4d76-a0d1-5d28ae09b6ed",
+      "inputSha256": "ab2174b35f352cb546e7bb693a3c3a9b357133c7b8d86bb4b4b734be18340fe3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names 'Art. 29' among the articles. The quoted passage holds the heading of annex 2 and is only stored under art. 29 of annex 1. The date itself is right.",
+          "resolution": "OPEN",
+          "rootCause": "EXTRACTION",
+          "proposedCorrection": "Name the heading of annex 2 instead of art. 29."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a0bc733404cb3bcdb975903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d3d0b442baafc410ee58c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce2508610037774e3a23e70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b8025923a30e177d7540711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-401794256d83afaad3adaaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bed4bc014c9de1f68493f4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-794d3c376e17530093937b9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae4c7b84f4b66858b660471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec957f8218bf12426b6c4866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2f2fadb1de3aecef10809ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Authentic Belgian Official Gazette text"],
+      "notes": "Start date compared with the archived version starts of all quoted passages; quotations and context read. Not blind: the text of the record names an earlier review and what it led to.",
+      "attestation": {
+        "propositionSha256": "ab2174b35f352cb546e7bb693a3c3a9b357133c7b8d86bb4b4b734be18340fe3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be the operator or offender against whom these Flemish enforcement rules are applied.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-754a5c77-51e7-4028-87d3-5102248bdeaa": "45e279f8f0d4628ca028d0b4d6b7fb5bf48e6b888c36c09e35db92875794dd5d"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14.0,
+      "detail": "run by the remote factory executor at 1d035a24fa1671eda5893490c31375f70af9b6a3"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.8,
+      "detail": "run by the remote factory executor at 1d035a24fa1671eda5893490c31375f70af9b6a3"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+    },
+    {
+      "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+      "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+    },
+    {
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+    },
+    {
+      "sourceId": "flemish-gipod-decree-2014",
+      "sourceSha256": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf"
+    },
+    {
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "sourceSha256": "4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49"
+    },
+    {
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+    },
+    {
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "klip-gigabit-decree-2026",
+      "sourceSha256": "2421ed0364c620a0cdbcc31dd1ff2568629aa899f220a8032c7817b00bf18cbc"
+    }
+  ]
+}

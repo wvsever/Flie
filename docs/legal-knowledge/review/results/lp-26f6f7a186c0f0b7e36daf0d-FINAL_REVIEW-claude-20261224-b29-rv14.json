@@ -1,0 +1,559 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-26f6f7a186c0f0b7e36daf0d",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-b29-rv14"
+  },
+  "baseCommit": "402baf6cb1618b4cbc48c44c93df2c6158e8b4ce",
+  "startedAt": "2026-12-24T16:35:18Z",
+  "completedAt": "2026-12-24T16:41:20Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+    },
+    {
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "sourceSha256": "71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b"
+    },
+    {
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "sourceSha256": "4ff076f13a5a4428d89b6b1e2e9b743c23b07b6470da65e60d35b1accdab2516"
+    },
+    {
+      "sourceId": "tachograph-royal-decree-2016",
+      "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425"
+    }
+  ],
+  "assigned": [
+    "lk-17bf4d0a-88da-48ed-ad26-c312a806d757",
+    "lk-e91a21a7-f1e8-4b49-9579-7a76dd755f43"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-17bf4d0a-88da-48ed-ad26-c312a806d757",
+      "inputSha256": "27bff57c81c80c966e8fa229c5ac8b9ed1881fcbd63ddb397146fccf43a145bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "explanation": "The exception speaks of 'goods journeys between the EU and the United Kingdom under Article 462'. Article 462(1) (p-3ba029f5fd98afc8ee61667b) also covers laden journeys from or to the territory of the Party of establishment in transit through the other Party (points (b) and (c)) and unladen journeys combined with them (point (d)). An example is a Belgian lorry that crosses Great Britain on its way to Ireland. The reference to Article 462 is right, but the summary is narrower than that Article.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'For goods journeys referred to in Article 462 (between the EU and the United Kingdom, or in transit through the other Party, including related unladen journeys)' and quote p-3ba029f5fd98afc8ee61667b.",
+          "evidenceIds": ["e16", "e17"],
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "explanation": "Section 2, Article 7(5) (p-f9a55a67f247228df73605c7) is addressed to the road haulage operator that uses vehicles fitted with recording equipment under Part B, Section 4, Article 2, point (f), (g) or (h); those points cover digital tachographs and also smart tachographs 1 and 2. The record names neither the addressee nor this equipment condition. The difference matters because the record leaves open whether Article 10(5) of the Regulation covers smart tachographs.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the duty rests on the road haulage operator (Article 461(b)) and applies to vehicles with a digital or smart tachograph as defined in Section 4, Article 2, points (f) to (h).",
+          "evidenceIds": ["e18"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/10",
+          "explanation": "The limitation on the text version names only the Dutch consolidation of Regulation (EC) No 561/2006. The EU-UK exception rests on another consolidated text, the Agreement as consolidated on 4 January 2025, and nothing in the record says so or that later changes were not checked.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the EU-UK Trade and Cooperation Agreement was read in the archived Dutch consolidation of 4 January 2025 and that later changes, including decisions of joint bodies, were not checked.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/limitations/8",
+          "explanation": "Read alone, this limitation says that the AETR replaces the Regulation for all transport partly outside the areas of Article 2(2). The United Kingdom is outside those areas, but exception 2 of this record says that Annex 31 governs journeys under Article 462. The exception is specific enough to prevent an error; a cross-reference would help.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add 'except journeys under Article 462 of the EU-UK Agreement, see the second exception'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf7ee8031c289f85a3aba260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148f87920c29d12a6b24b739",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345226454060e9557c296290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e60dff5f537b72c9c446f65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ff0c1e7397c9c4c9bb49df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdd2c8e75b666f73db082cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3699c950026c88ef09ff85b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a55a67f247228df73605c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26844da2320b0db863168bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d32df367b4c59817aa3c709f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "ends with the heading of Section 2, so the following Article 1 belongs to Section 2"
+        },
+        {
+          "passageId": "p-91ef9306fc5b68509d78631d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Section 2, Article 1: paragraphs 1 to 3 and start of 4; confirms the corrected scope"
+        },
+        {
+          "passageId": "p-44e38440c95a93735c4bd24d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Section 2, Article 1(4)(a) end to (i)"
+        },
+        {
+          "passageId": "p-4e6b4b2d938f10192fbbf62d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d19caa3ae5911eeec2c972f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Agreement, Article 460"
+        },
+        {
+          "passageId": "p-483fc1b4e70cb7186dd01e09",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Agreement, Article 461"
+        },
+        {
+          "passageId": "p-3ba029f5fd98afc8ee61667b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Agreement, Article 462"
+        },
+        {
+          "passageId": "p-cba9ae89136f8e9b83a7da8e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex 31, Part C, Section 2, Article 2"
+        },
+        {
+          "passageId": "p-bc58449cd239f4a6ffd73dcd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation 561/2006, Article 13(1)"
+        },
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation 561/2006, Article 13(2) and (3)"
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation 561/2006, Article 14"
+        },
+        {
+          "passageId": "p-e006d586def825064bcfef69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Royal Decree, Article 46"
+        },
+        {
+          "passageId": "p-d0077e18884318120fe35c05",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Royal Decree, Article 3"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Royal Decree, Article 40"
+        },
+        {
+          "passageId": "p-f3b3169eb370d36b814d4c49",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Royal Decree, Article 35"
+        },
+        {
+          "passageId": "p-5dd9dcbd9d05f24e844b3013",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation 165/2014, Article 33"
+        },
+        {
+          "passageId": "p-ead12ac5d76b15863689d31b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation 165/2014, Article 47"
+        }
+      ],
+      "unreadSources": [
+        "AETR: not found in the archive.",
+        "Regulation (EEC) No 3821/85, Annex I B, and Implementing Regulation (EU) 2016/799, Annex I C: not found in the archive.",
+        "Act of 18 February 1969 and Act of 21 June 1985 (penalties): not found in the archive."
+      ],
+      "notes": "Own reading first; the earlier MAJOR finding (driving licence scope taken from Section 1) was read afterwards. It is resolved: the sentence and its quotation are gone, and Section 2, Article 1(2) to (4), is stated correctly from its own text. The archive ends with the consolidations named in the record, so present applicability was not confirmed. Excluded scenario checked: a 3.5 tonne van carrying the company's own materials, driving not the main activity, is outside both regimes.",
+      "attestation": {
+        "propositionSha256": "27bff57c81c80c966e8fa229c5ac8b9ed1881fcbd63ddb397146fccf43a145bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-e91a21a7-f1e8-4b49-9579-7a76dd755f43": "80a7e16634ddc1efdc0628f58825c237a55798be46f11043e231192dfc8a32e5"
+      }
+    },
+    {
+      "propositionId": "lk-e91a21a7-f1e8-4b49-9579-7a76dd755f43",
+      "inputSha256": "80a7e16634ddc1efdc0628f58825c237a55798be46f11043e231192dfc8a32e5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "explanation": "The exception speaks of 'goods journeys between the EU and the United Kingdom under Article 462'. Article 462(1) (p-3ba029f5fd98afc8ee61667b) also covers laden journeys from or to the territory of the Party of establishment in transit through the other Party (points (b) and (c)) and unladen journeys combined with them (point (d)). An example is a Belgian lorry that crosses Great Britain on its way to Ireland. The reference to Article 462 is right, but the summary is narrower than that Article.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'For goods journeys referred to in Article 462 (between the EU and the United Kingdom, or in transit through the other Party, including related unladen journeys)' and quote p-3ba029f5fd98afc8ee61667b.",
+          "evidenceIds": ["e19", "e20"],
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "explanation": "Section 2, Article 7(5) (p-f9a55a67f247228df73605c7) is addressed to the road haulage operator that uses vehicles fitted with recording equipment under Part B, Section 4, Article 2, point (f), (g) or (h); those points cover digital tachographs and also smart tachographs 1 and 2. The record names neither the addressee nor this equipment condition. The difference matters because the record leaves open whether Article 10(5) of the Regulation covers smart tachographs.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the duty rests on the road haulage operator (Article 461(b)) and applies to vehicles with a digital or smart tachograph as defined in Section 4, Article 2, points (f) to (h).",
+          "evidenceIds": ["e21"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/11",
+          "explanation": "The limitation on the text version names only the Dutch consolidation of Regulation (EC) No 561/2006. The EU-UK exception rests on another consolidated text, the Agreement as consolidated on 4 January 2025, and nothing in the record says so or that later changes were not checked.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the EU-UK Trade and Cooperation Agreement was read in the archived Dutch consolidation of 4 January 2025 and that later changes, including decisions of joint bodies, were not checked.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/limitations/9",
+          "explanation": "Read alone, this limitation says that the AETR replaces the Regulation for all transport partly outside the areas of Article 2(2). The United Kingdom is outside those areas, but exception 2 of this record says that Annex 31 governs journeys under Article 462. The exception is specific enough to prevent an error; a cross-reference would help.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add 'except journeys under Article 462 of the EU-UK Agreement, see the second exception'."
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says that the Agreement replaces the references to Regulation (EU) No 581/2010 when it adapts 'the technical annex for digital tachographs'. In the archived text (p-f9c70f7eb95ca0e9d5e89e48) this is point 24 and 25 of the adaptations to Appendix 11 of Annex I C to Implementing Regulation (EU) 2016/799, which is the annex for smart tachographs. The Agreement adapts Annex I B for digital tachographs separately, and the archived text of that adaptation has no reference to Regulation (EU) No 581/2010. The conclusion that the regulation is unread and the EU limit UNKNOWN is not affected.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'when it adapts Appendix 11 of Annex I C to Implementing Regulation (EU) 2016/799 (smart tachographs)'.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf7ee8031c289f85a3aba260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148f87920c29d12a6b24b739",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345226454060e9557c296290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a694eb58040964469d49c634",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46e1c27b037befa23a7c573e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ead12ac5d76b15863689d31b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04bc9560e46f9ed37d21638d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d16188b0e9457b6de9675bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-506532382832644847f0cab1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e60dff5f537b72c9c446f65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ff0c1e7397c9c4c9bb49df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdd2c8e75b666f73db082cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3699c950026c88ef09ff85b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a55a67f247228df73605c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26844da2320b0db863168bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d32df367b4c59817aa3c709f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "ends with the heading of Section 2, so the following Article 1 belongs to Section 2"
+        },
+        {
+          "passageId": "p-91ef9306fc5b68509d78631d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Section 2, Article 1: paragraphs 1 to 3 and start of 4; confirms the corrected scope"
+        },
+        {
+          "passageId": "p-44e38440c95a93735c4bd24d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Section 2, Article 1(4)(a) end to (i)"
+        },
+        {
+          "passageId": "p-4e6b4b2d938f10192fbbf62d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d19caa3ae5911eeec2c972f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Agreement, Article 460"
+        },
+        {
+          "passageId": "p-483fc1b4e70cb7186dd01e09",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Agreement, Article 461"
+        },
+        {
+          "passageId": "p-3ba029f5fd98afc8ee61667b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Agreement, Article 462"
+        },
+        {
+          "passageId": "p-cba9ae89136f8e9b83a7da8e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex 31, Part C, Section 2, Article 2"
+        },
+        {
+          "passageId": "p-bc58449cd239f4a6ffd73dcd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation 561/2006, Article 13(1)"
+        },
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation 561/2006, Article 13(2) and (3)"
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation 561/2006, Article 14"
+        },
+        {
+          "passageId": "p-e006d586def825064bcfef69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Royal Decree, Article 46"
+        },
+        {
+          "passageId": "p-d0077e18884318120fe35c05",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Royal Decree, Article 3"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Royal Decree, Article 40"
+        },
+        {
+          "passageId": "p-a47c1ac003ea0cf438b398c5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Royal Decree, Article 34"
+        },
+        {
+          "passageId": "p-f9c70f7eb95ca0e9d5e89e48",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex 31, adaptations of Annex I C, Appendix 11"
+        },
+        {
+          "passageId": "p-5dd9dcbd9d05f24e844b3013",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation 165/2014, Article 33"
+        }
+      ],
+      "unreadSources": [
+        "AETR: not found in the archive.",
+        "Regulation (EEC) No 3821/85, Annex I B, and Implementing Regulation (EU) 2016/799, Annex I C: not found in the archive.",
+        "Act of 18 February 1969 and Act of 21 June 1985 (penalties): not found in the archive.",
+        "Commission Regulation (EU) No 581/2010: not found in the archive."
+      ],
+      "notes": "Own reading first; the earlier MAJOR finding (driving licence scope taken from Section 1) was read afterwards. It is resolved: the sentence and its quotation are gone, and Section 2, Article 1(2) to (4), is stated correctly from its own text. The archive ends with the consolidations named in the record, so present applicability was not confirmed. Excluded scenario checked: a 3.5 tonne van carrying the company's own materials, driving not the main activity, is outside both regimes.",
+      "attestation": {
+        "propositionSha256": "80a7e16634ddc1efdc0628f58825c237a55798be46f11043e231192dfc8a32e5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd380004": "ae4e1d16661a9c50968078be46eb8d57f57f19f5c3ceb87bdd7c33893c6779f5"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 402baf6cb1618b4cbc48c44c93df2c6158e8b4ce",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 402baf6cb1618b4cbc48c44c93df2c6158e8b4ce",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.3
+    }
+  ]
+}

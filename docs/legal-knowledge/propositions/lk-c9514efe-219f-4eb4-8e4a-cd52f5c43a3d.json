@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c9514efe-219f-4eb4-8e4a-cd52f5c43a3d",
   "kind": "deadline",
-  "title": "Flemish Energiebesluit: Energy premium application after final invoice",
+  "title": "Flemish Energiebesluit art. 6.4.1/6, § 5, first paragraph (wording until 31 December 2026): the premiums of arts. 6.4.1/1 to 6.4.1/5/2, § 1 can only be applied for after the final invoice for the works has been issued",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
@@ -38,14 +38,54 @@
       "versionStart": "2025-07-01",
       "versionEnd": "2026-12-31",
       "quote": "De premies, vermeld in artikel 6.4.1/1/6, kunnen alleen worden uitbetaald voor facturen die zijn gedateerd in de periode 1 juli 2022 tot en met 30 juni 2024. De premie kan worden aangevraagd tot 24 maanden volgende op de factuurdatum."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-340f1787b5a6bce02506ad24",
+      "versionId": "1545978",
+      "versionStart": "2027-01-01",
+      "versionEnd": "",
+      "quote": "De premies, vermeld in artikel 6.4.1/1 tot en met 6.4.1/5/1, kunnen pas worden aangevraagd nadat de eindfactuur voor de uitgevoerde werkzaamheden is opgemaakt."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c",
+      "passageId": "p-cb907779d5159db7e3920032",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wordt de zinsnede \"6.4.1/5/2, § 1,\" vervangen door de zinsnede \"6.4.1/5/1,\"."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c",
+      "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikelen 17, 18 en 26 treden in werking op 1 januari 2027."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c",
+      "passageId": "p-1ba85ef08a11d2f6708239f4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 66. Artikel 6.4.1/5/2 en artikel 6.4.1/6 van het Energiebesluit van 19 november 2010, zoals van kracht op 31 december 2026, blijven van toepassing op de aanvragen op grond van artikel 6.4.1/5/2, § 1, § 2 en § 4 die zijn aangevraagd vóór 1 januari 2027."
     }
   ],
   "actor": {
-    "text": "Energy premium applicant",
+    "text": "Applicant for one of the premiums of arts. 6.4.1/1 to 6.4.1/5/2, § 1",
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Apply for specified premiums only after the final invoice for the works has been issued",
+    "text": "Apply for these premiums only after the final invoice for the works has been issued",
     "evidenceIds": ["e1"]
   },
   "conditions": [],
@@ -57,17 +97,26 @@
   ],
   "timing": [
     {
-      "text": "After final invoice",
+      "text": "The application comes after the final invoice for the works.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "This wording ends on 31 December 2026. From 1 January 2027 the paragraph names arts. 6.4.1/1 to 6.4.1/5/1 only; for those premiums the same rule continues.",
+      "evidenceIds": ["e4", "e5", "e6"]
+    },
+    {
+      "text": "For applications under art. 6.4.1/5/2, §§ 1, 2 and 4 made before 1 January 2027, art. 6.4.1/6 as in force on 31 December 2026 keeps applying.",
+      "evidenceIds": ["e7"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Archived article 6.4.1/6., publisher version 1527401, recorded start 2025-07-01T00:00:00, recorded end 2026-12-31T00:00:00; these are metadata, not verified legal applicability.",
     "Only the narrow cited claim is proposed; surrounding exceptions, related enactments, later amendments and current applicability must be independently checked. No executable rule or entitlement.",
-    "The quoted version is replaced by a later version; see successor lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e. Re-check of 9 December 2026: docs/legal-knowledge/research-results/version-recheck-2026-12-09.md.",
-    "Art. 66 of the decree of 29 May 2026 keeps this version of art. 6.4.1/6 (with art. 6.4.1/5/2) applicable to applications under art. 6.4.1/5/2, §§ 1, 2 and 4 made before 1 January 2027; for other applications the successor applies from that date.",
-    "LR5 improvement 2026-12-17: the § 5/1 derogation for the art. 6.4.1/1/6 premium is now limited to its invoice period (1 July 2022 to 30 June 2024) and 24-month application window from the last paragraph of § 5/1. The successor lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e (version from 1 January 2027) states the same derogation without this limit; it was not edited here."
+    "The wording from 1 January 2027 is in lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e, which also says which of these premiums can still be applied for.",
+    "The paragraph does not name the premiums of art. 6.4.1/5/2, §§ 2, 3 and 4. Art. 6.4.1/5/2, §§ 2 and 3 have their own activation and payout steps.",
+    "LR5 improvement 2026-12-17: the § 5/1 derogation for the art. 6.4.1/1/6 premium is limited to its invoice period (1 July 2022 to 30 June 2024) and 24-month application window from the last paragraph of § 5/1.",
+    "LR7 improvement 2026-12-24: the end of this wording, the text from 1 January 2027 and the transitional rule are now cited and dated, and the title and actor name the premiums concerned. An outdated remark about lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e was removed: that record now states the limit of the § 5/1 derogation too."
   ],
   "review": null,
   "secondOpinions": [
@@ -77,5 +126,26 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-07-01",
+      "evidenceIds": ["e1"],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 6.4.1/6 (1 July 2025). An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e4", "e5", "e6"],
+      "note": "Exclusive, for this wording. Art. 18 of the decree of 29 May 2026 narrows the list of premiums from 1 January 2027; the rule continues for arts. 6.4.1/1 to 6.4.1/5/1."
+    },
+    "transitional": [
+      {
+        "text": "The old wording keeps applying to applications under art. 6.4.1/5/2, §§ 1, 2 and 4 made before 1 January 2027.",
+        "evidenceIds": ["e7"]
+      }
+    ],
+    "verifiedOn": "2026-12-24"
+  }
 }

@@ -56,6 +56,11 @@ export interface WeatherStopStore {
   get(id: string): Promise<WeatherStop | null>;
   /** The stops dated in the inclusive range, at one site or at every site, in order. */
   between(from: LocalDate, to: LocalDate, worksiteId?: string): Promise<WeatherStop[]>;
+  /**
+   * The worker's last whole day not worked in the range, not withdrawn, unless they were
+   * other staff that day; null without one.
+   */
+  lastWholeDay(workerId: string, from: LocalDate, before: LocalDate): Promise<LocalDate | null>;
   create(stop: NewWeatherStop): Promise<'created' | 'duplicate-id'>;
   getChange(id: string): Promise<StopChange | null>;
   /** Writes the stop's new state if it is still at the version before the change. */

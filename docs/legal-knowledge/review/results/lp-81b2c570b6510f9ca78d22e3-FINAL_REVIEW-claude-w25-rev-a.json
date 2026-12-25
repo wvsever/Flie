@@ -1,0 +1,535 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-81b2c570b6510f9ca78d22e3",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+  "startedAt": "2026-12-25T01:58:23Z",
+  "completedAt": "2026-12-25T02:04:11Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+    }
+  ],
+  "assigned": [
+    "lk-49324934-92cf-4fdf-8be2-054ec2a3570b",
+    "lk-4f07c0a3-6d08-48ec-ab37-77bd0b395380",
+    "lk-7af73e5f-7dfe-4748-b9e7-e73dcb588f32",
+    "lk-b7fd46e5-82ff-4c3f-aad9-22749762f767",
+    "lk-ebabdffb-fb4f-4f55-a29a-dda09d8540ff",
+    "lk-eec69988-3e9b-4ad1-81b9-2e0d25cd83c8",
+    "lk-f74b7d65-ac71-43b7-b744-d7ac449a9895",
+    "lk-fa710dd1-de81-4f31-94ea-a18eec06d186"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-49324934-92cf-4fdf-8be2-054ec2a3570b",
+      "inputSha256": "d8bfce25f96862970330ceb6e0f515bc7c6b7a05528a946b35f79b62264d1f13",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cf1ea0df0dcd6c7939833004",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc560f665a0aab5a9c861216",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d2a8a3bb8f43b0e0220e92d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-073a419855452792c7c0eac0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d748eb329fde70352c3500d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "flemish-energy-ministerial-decision: annexes 19 and the Energiebesluit annexes VII and X (not in the archived consolidation); Belgian Official Gazette publication not compared"
+      ],
+      "attestation": {
+        "propositionSha256": "d8bfce25f96862970330ceb6e0f515bc7c6b7a05528a946b35f79b62264d1f13",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish EPB procedure for building projects; municipality entitlement, context only for a contractor's site planning.",
+        "blind": true
+      },
+      "notes": "Art. 86 (version 1 January 2019) matches verbatim; entitlement correctly modelled as a 'may' of the municipality. Art. 83 gives a parallel consultation right to the competent permit authority in the EPB database; not needed here. Atomic; no duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-4f07c0a3-6d08-48ec-ab37-77bd0b395380",
+      "inputSha256": "593ac699ee83df749a2ecd56734160166adaaa6e97c6c185bebcb0e90b62e219",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d748eb329fde70352c3500d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc560f665a0aab5a9c861216",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf1ea0df0dcd6c7939833004",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-667c8a72e8e5c2b4b3945fce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-073a419855452792c7c0eac0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58cdedbb6a1e4cc97a292646",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "flemish-energy-ministerial-decision: annexes 19 and the Energiebesluit annexes VII and X (not in the archived consolidation); Belgian Official Gazette publication not compared; Energiedecreet timing of the start declaration not read (bounded in limitations)"
+      ],
+      "attestation": {
+        "propositionSha256": "593ac699ee83df749a2ecd56734160166adaaa6e97c6c185bebcb0e90b62e219",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish EPB start declaration for building works; filed by the EPB reporter for the declarant, so for a contractor it is information, not its own duty.",
+        "blind": true
+      },
+      "notes": "Arts. 84 (1 January 2021) and 85 (1 January 2019) read in full: software rule, pre-2012 and 2012-2013 derogations, website filing, printed paper version, annex 19 model, alternative procedure, signatures and keeping all match. One filing procedure of one actor; no duplicate ACTIVE record. Art. 2 of the decree concerns training institutions, so the art. 85 cross-reference is correctly left unresolved."
+    },
+    {
+      "propositionId": "lk-7af73e5f-7dfe-4748-b9e7-e73dcb588f32",
+      "inputSha256": "0ad05d96c6f2ef1d334ddafa8a144e8c29539de2d5ddc2973be383df6ad13d24",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7a080dff007baf40de1a3cb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d44efd78f554f65197013ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8371c6e7206c456ee5682a9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9214ca26b4ce482ab2913d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-449b15b4d242690870e003f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Vlaanderen.be guidance pages: snapshot date and later changes not verified (bounded)"
+      ],
+      "attestation": {
+        "propositionSha256": "0ad05d96c6f2ef1d334ddafa8a144e8c29539de2d5ddc2973be383df6ad13d24",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical guidance summary of Flemish EPC NR duties, now SUPERSEDED; owner duties, client information for a contractor.",
+        "blind": false
+      },
+      "notes": "Reviewed as a SUPERSEDED history record: labelled as guidance, not law; the supersession note matches Energiebesluit art. 9.2.6/2 (1 January 2024 step covers large units in public buildings and buildings used by the listed authorities; owner, real-right holder, erfpachter or opstalhouder; demolition and EPC-at-construction derogations) and the successor and related records exist. Attested non-blind because the package lists this record under known review exposure."
+    },
+    {
+      "propositionId": "lk-b7fd46e5-82ff-4c3f-aad9-22749762f767",
+      "inputSha256": "e66755397a80f6182933b24371bf5628bd92b4f30f26f32b971df999fce37e55",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "The record says the texts read do not define a 'low energy need' and do not say whether the art. 54 exemption also covers the arts. 58-60 buildings. Art. 1, 15° of the same ministerial decree (version from 1 January 2024, p-58cdedbb6a1e4cc97a292646) defines 'landbouwgebouw met lage energiebehoefte' as every building or part of a farm that is not an EPW unit, EPN unit, greenhouse for warm crops, building for energy-intensive production, storage and/or primary processing of plant products, pig stable or poultry stable. Art. 54 therefore cannot exempt the buildings this record covers; the stated uncertainty is resolved by the binding text and misleads on scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Cite art. 1, 15° and state that the art. 54 exemption applies only to farm buildings that are not, among others, buildings for energy-intensive production, storage or primary processing of plant products or pig and poultry stables, so it does not apply to the buildings of arts. 58-60.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The scope categories of arts. 58-60 are defined in art. 1 of the decree but the record does not state them: energy-intensive storage (4°) and production (5°) of plant products are limited to activities for which a constant temperature is required (examples: potatoes, carrots, onions; chicory, mushrooms), and primary processing (18°) means washing, cutting or packing agricultural and horticultural products. Without these, the record suggests the derogating regime applies to any storage or production building for plant products.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add conditions quoting art. 1, 4°, 5° and 18° (p-58cdedbb6a1e4cc97a292646) and a negative scenario, such as a plant-product store that needs no constant temperature, which is not within arts. 58-60 on this text.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Arts. 58-60 name no duty holder; art. 61 refers to the declarant (aangifteplichtige). Naming 'contractors' as an actor is not supported by the passages read.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Actor: the declarant (aangifteplichtige) of the EPB file; state that the contractor carries out the works but is not named as the duty holder in these articles.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title's 'in renovation and change of use the new, renewed or post-insulated ones' reads as if post-insulated walls are covered; arts. 59-60 list post-insulated roofs and ceilings (point 4.1.1) but only new and renewed walls not in contact with the ground. The conditions state this correctly.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Title: '...in renovation and change of use new, renewed or post-insulated roofs and ceilings and new or renewed walls...'.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The art. 53 exemption is held on its own in ACTIVE lk-412d894f-cb25-4ef8-962b-2ed92f30262d, which has no edge to this record; the overlap is named only in text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an EXCEPTION_TO edge from lk-412d894f-cb25-4ef8-962b-2ed92f30262d to this record, or a relationship here naming it.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-503b44fc6324cf9e92905a5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fcdb1d390e4827c85426efc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-801bc5ef002ea227b49da7af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5522f5806fd40bcf597620a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f769ea18e0e9b6bf410e5858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58cdedbb6a1e4cc97a292646",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15ef61010a63f2ed1f3f9182",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b56a1f1f17216c9b1d595ca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a00565a6330a6f753b1e3658",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62726b0f7d7f5a94f9db1e6a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "flemish-energy-ministerial-decision: annexes 19 and the Energiebesluit annexes VII and X (not in the archived consolidation); Belgian Official Gazette publication not compared"
+      ],
+      "attestation": {
+        "propositionSha256": "e66755397a80f6182933b24371bf5628bd92b4f30f26f32b971df999fce37e55",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish EPB derogating requirements for construction, renovation or change of use of specific agricultural buildings, relevant to contractors building them.",
+        "blind": true
+      },
+      "notes": "Arts. 53, 54, 58, 59, 60 and 61 read in full (all from 1 January 2019); U-values, annex references, per-trigger element lists and the art. 53 room list match. Joint treatment of arts. 58-60 as one derogating regime with per-trigger conditions accepted. Blocking: art. 1 definitions (4°, 5°, 15°, 18°) omitted."
+    },
+    {
+      "propositionId": "lk-ebabdffb-fb4f-4f55-a29a-dda09d8540ff",
+      "inputSha256": "7a0553beaf704573ea838a915c279b6969e97e009ea085c08bcb13d5b50766af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8371c6e7206c456ee5682a9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d44efd78f554f65197013ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-353b86ec6394ae5dfb9f8b7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974cd1eed331f1ce55f05175",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Vlaanderen.be guidance page: snapshot date and later changes not verified (bounded)"
+      ],
+      "attestation": {
+        "propositionSha256": "7a0553beaf704573ea838a915c279b6969e97e009ea085c08bcb13d5b50766af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical guidance summary of EPC NR validity, now SPLIT; owner duties, client information for a contractor.",
+        "blind": false
+      },
+      "notes": "Reviewed as a SPLIT history record: labelled guidance; the split note is accurate against the binding text (art. 9.2.6, § 4 five years; art. 9.2.7/1, § 4 ten years for the small-building EPC; art. 9.2.6/3 last paragraph exempts a holder of a valid whole-unit EPC at construction meeting the E-level requirement from the label duties during its validity; art. 9.2.6/2 last paragraph allows its use for the EPC duty). Successors exist. Attested non-blind because the package lists this record under known review exposure."
+    },
+    {
+      "propositionId": "lk-eec69988-3e9b-4ad1-81b9-2e0d25cd83c8",
+      "inputSha256": "3ba02ba9daf8c171229d78933769cc05595612b25d87ad7b75e97ce6f84ee1dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d748eb329fde70352c3500d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc560f665a0aab5a9c861216",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf1ea0df0dcd6c7939833004",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667c8a72e8e5c2b4b3945fce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d2a8a3bb8f43b0e0220e92d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "flemish-energy-ministerial-decision: annexes 19 and the Energiebesluit annexes VII and X (not in the archived consolidation); Belgian Official Gazette publication not compared"
+      ],
+      "attestation": {
+        "propositionSha256": "3ba02ba9daf8c171229d78933769cc05595612b25d87ad7b75e97ce6f84ee1dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical compound record on the EPB start declaration, now SPLIT; EPB reporter duty, information for a contractor.",
+        "blind": true
+      },
+      "notes": "Reviewed as a SPLIT history record: original text kept, lifecycle SPLIT with both successors existing; the split note correctly identifies the art. 86 municipal entitlement misfiled as a condition and the omitted 2012-2013 software choice and alternative procedure of art. 84."
+    },
+    {
+      "propositionId": "lk-f74b7d65-ac71-43b7-b744-d7ac449a9895",
+      "inputSha256": "300831c6eabc587bd14cde395e020d588518bcea263d04d97c48f5ad928c3b3c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-974cd1eed331f1ce55f05175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c636bd69313a48fb0b287d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efafa341c8d85e5db9aa8242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca9e93dbb0185c209259ccfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f47b4dbd2a5d8bec3d05d7ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the Energiebesluit amendments not compared; sanctions (Energiedecreet) not read"
+      ],
+      "attestation": {
+        "propositionSha256": "300831c6eabc587bd14cde395e020d588518bcea263d04d97c48f5ad928c3b3c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish EPC NR validity; relevant to a contractor only as owner of its own non-residential premises or as client information.",
+        "blind": true
+      },
+      "notes": "Art. 9.2.6 (version 1536414 from 8 January 2026, no end date or future version in the archive) read in full; § 4 matches verbatim and the 7 January 2027 consolidation shows the same text. No other Energiebesluit article sets a different validity for this certificate or a transition. Atomic; no duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-fa710dd1-de81-4f31-94ea-a18eec06d186",
+      "inputSha256": "ca0ab2cc68ce04c0cff40273c2bacd6ea7f728d7a9464b8b7f75bf838301a174",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The demolition exemption is said to be 'also held in lk-c8fc7cc6-3b58-4232-8088-fde52a529511', which is now SPLIT; the ACTIVE record holding the art. 9.2.6/2 demolition exemption is lk-37e7279f-d1f8-4723-b71b-e666aec9fba3, whose own limitation still says no record states the art. 9.2.6/2 duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Name lk-37e7279f-d1f8-4723-b71b-e666aec9fba3 instead, and give that record an EXCEPTION_TO edge to this record.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a55164cf8b94935d4cb9031",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88287c8ca7f8844a161b441e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-699d0fa4901312a54e95c50f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974cd1eed331f1ce55f05175",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a9d0797067bf081011ca16",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the Energiebesluit amendments not compared; sanctions (Energiedecreet) not read; Vlaamse Codex Ruimtelijke Ordening art. 4.2.1 not read; ministerial rules on the demolition notice not read (bounded)"
+      ],
+      "attestation": {
+        "propositionSha256": "ca0ab2cc68ce04c0cff40273c2bacd6ea7f728d7a9464b8b7f75bf838301a174",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish general EPC NR duty for large non-residential units; a contractor is bound only as owner, real-right holder, erfpachter or opstalhouder of its own premises (workshops and industrial units are excluded by definition), otherwise client information.",
+        "blind": true
+      },
+      "notes": "Art. 9.2.6/2 (version 1483079 from 7 September 2023, only archived version, same text in the 7 January 2027 consolidation) read in full; dates, duty holders, demolition conditions, notice content and EPC-at-construction derogation match. Definitions 47°/1, 60°/1, 72°/0/1 (full exclusion list a-f) and 83° match in the 20 July-31 December 2026 version and the 1 January 2027 future version. Holding the two derogations with the duty is acceptable; overlap with lk-37e7279f is a graph point only. No other ACTIVE record states the art. 9.2.6/2 duty."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.5
+    }
+  ],
+  "notes": "Blind for six members; lk-7af73e5f and lk-ebabdffb attested non-blind (known review exposure). Improvement limitations naming earlier initial reviews were read as record text."
+}

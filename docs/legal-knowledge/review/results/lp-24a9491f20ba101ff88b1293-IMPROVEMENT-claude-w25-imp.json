@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-24a9491f20ba101ff88b1293",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+  "startedAt": "2026-12-24T20:01:26Z",
+  "completedAt": "2026-12-24T20:08:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "walloon-road-supervision-signalling-decree-2007-12-19-fr",
+      "sourceSha256": "8a010e3e9a0fbe9ddc216588a4d2f432f8cab88144e76a92b3a794fd8254de89"
+    },
+    {
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71"
+    }
+  ],
+  "assigned": ["lk-913f5771-e914-40bf-a320-e2c6f2560dc7"],
+  "items": [
+    {
+      "propositionId": "lk-913f5771-e914-40bf-a320-e2c6f2560dc7",
+      "inputSha256": "d87191bf1c63c9d4e0b6cbce15b4e0c58f5c7d1ee514bcf951a2feb6335402de",
+      "outputSha256": "a46a0b8cbed8dc3d34a71159a4415fd4d64da796bd10e66da8657fc3e8d8d162",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "evidenceIds": ["e3"],
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 24, 2°, also requires that the 90 km/h C43 sign 'wordt op 200 m aangekondigd door een identiek verkeersbord, aangevuld door een afstandsonderbord' (announced 200 m earlier by an identical sign with a distance plate). Quote e3 is cut before this clause, and neither the title, the action nor the quantities record it, although the record lists the art. 24 distances as replacing those of art. 19 (whose own announcement is at 300 m); a reader would miss a mandatory sign or keep the art. 19 announcement distance.",
+          "proposedCorrection": "Extend e3 to the whole of 2° and add to the title and quantities: the 90 km/h C43 is announced 200 m before it by an identical sign with a distance plate.",
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviewers agree). The archived Dutch text of art. 24, 2°, reads in full: 'Het verkeersbord C43 dat de snelheid beperkt tot 90 km/h, wordt geplaatst tussen 750 m en 550 m; het wordt op 200 m aangekondigd door een identiek verkeersbord, aangevuld door een afstandsonderbord;'. Quotation e3 now covers the whole of 2° (validated against passage p-692520c4551940610f8f79b1); the title and a new quantities entry record the announcement at 200 m by an identical sign with a distance plate, and a dated limitation notes that this takes the place of the 300 m announcement of art. 19, § 4 ('het wordt op 300 m aangekondigd', p-87fc31bd42327643e7953d71) and that whether the 200 m is counted from the works or from the 90 km/h sign is not clear from the Dutch wording.",
+          "resolutionEvidence": ["e3", "p-692520c4551940610f8f79b1", "p-87fc31bd42327643e7953d71"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 24, 2°, continues after the semicolon: the 90 km/h C43 sign \"wordt op 200 m aangekondigd door een identiek verkeersbord, aangevuld door een afstandsonderbord\". This 200 m announcement replaces the 300 m announcement of art. 19, § 4. The record cuts quotation e3 at the semicolon and leaves the announcement sign out of the title, the action and the quantities. Read with the art. 19 record, the record therefore gives a wrong or missing distance for a required sign.",
+          "proposedCorrection": "Extend e3 to the whole of 2°. Add to the title and quantities that the 90 km/h C43 is announced 200 m before by an identical sign with a distance plate.",
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "resolutionNote": "Accepted (both reviewers agree). The archived Dutch text of art. 24, 2°, reads in full: 'Het verkeersbord C43 dat de snelheid beperkt tot 90 km/h, wordt geplaatst tussen 750 m en 550 m; het wordt op 200 m aangekondigd door een identiek verkeersbord, aangevuld door een afstandsonderbord;'. Quotation e3 now covers the whole of 2° (validated against passage p-692520c4551940610f8f79b1); the title and a new quantities entry record the announcement at 200 m by an identical sign with a distance plate, and a dated limitation notes that this takes the place of the 300 m announcement of art. 19, § 4 ('het wordt op 300 m aangekondigd', p-87fc31bd42327643e7953d71) and that whether the 200 m is counted from the works or from the 90 km/h sign is not clear from the Dutch wording.",
+          "resolutionEvidence": ["e3", "p-692520c4551940610f8f79b1", "p-87fc31bd42327643e7953d71"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f2] \"Evenwel\" replaces only the listed distances. The other elements of art. 19 still apply through the DEPENDS_ON target: signs on both sides, the A31/D1 frame and guidance, the lamp on the first F sign, C39 at 500 m and A51. Art. 24 does not say whether the repetition of the 70 km/h C43 at 150 m (art. 19, § 4) survives the new 550-350 m placement.",
+          "proposedCorrection": "Say that the other requirements of art. 19 remain. Record as unknown whether the 150 m repetition of the 70 km/h sign applies.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Accepted. Art. 24 first declares 'De in artikel 19 bedoelde signalisatie is van toepassing' and then, after 'Evenwel :', changes only the F79 to F85, C43 and spacing placements; the other art. 19 requirements (p-87fc31bd42327643e7953d71: signs on both sides, A31/D1 frame and guidance, lamp on the first F sign, C39, A51) are not changed. The action text now says that the unchanged art. 19 requirements still apply through the DEPENDS_ON record, and a dated limitation records as unknown whether the 150 m repetition of the 70 km/h C43 (or the 50 km/h C43 at 150 m) of art. 19, § 4 still applies with the 550 to 350 m placement.",
+          "resolutionEvidence": ["e1", "p-692520c4551940610f8f79b1", "p-87fc31bd42327643e7953d71"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-692520c4551940610f8f79b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87fc31bd42327643e7953d71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c539a44171a080966995fcc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6a9298e1-6304-4f2a-b2ed-74073663fd07": "107355e6d790f5fc28605251dc42d32b5c6a5444f44265884d2cf66b03658d95"
+      },
+      "unreadSources": [
+        "French authentic text of the Walloon government decree of 16 December 2020 on signalling works: not archived; the Dutch Justel consolidation (updated to 18 November 2024) was read.",
+        "Amendments of the 2020 decree after the Justel update of 18 November 2024: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 24, 2°, announcement of the 90 km/h C43 at 200 m added; unchanged art. 19 requirements stated; 150 m repetition of the 70 km/h sign recorded as unknown."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9787 propositions, worktree at main e035a736678c with the correction; no warning on the changed record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9787 records, 4023 edges, 0 errors, 0 dependency cycles, 48 warnings (none on the changed record)"
+    },
+    {
+      "command": "Factory validate.proposition fr-95a3fa8f-ef02-43a8-861f-72118192c491 and validate.history fr-b5bc9a20-ebee-4695-ab5d-bdbcb3c5723b",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main e035a736678c, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain d87191bf1c63 -> a46a0b8cbed8"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-24a9491f20ba101ff88b1293, fence 2196 (scope improvement:lp-4be502b7d445a84fb0fb019d), routed by improvement.plan fr-2adee4b6-a694-49e4-afe0-9c84020718d6. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all MAJOR and MINOR findings on lk-913f5771 resolved, none dismissed. No split, merge or new record."
+}
