@@ -1,0 +1,1403 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-feb632e6-2b68-4cb4-b5df-144b663d85b6",
+  "sessionId": "claude-20261223-lr7g-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2910,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-79b554cee75ba5ed90cab0be",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-lr7g-imp"
+      },
+      "baseCommit": "928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+      "startedAt": "2026-12-25T13:56:49Z",
+      "completedAt": "2026-12-25T13:56:49Z",
+      "assigned": [
+        "lk-0e109133-60be-467e-acc4-311aaf612c7a",
+        "lk-aa61d969-30ad-4aec-8338-6f8ca0e23ea6",
+        "lk-ae5f6931-0240-4db8-8bf0-18fe14c0db1e"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-0e109133-60be-467e-acc4-311aaf612c7a",
+          "inputSha256": "6fdc77d002c5ad5999bd6688204ef59b5da63be15c1165756b17f1425f59e2b8",
+          "outputSha256": "acfe95e63eaabf9224799733c5ec4e5828378b9e2a405acf9b6c50ef7c398c0b",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/title",
+              "resolution": "RESOLVED",
+              "explanation": "The title sends the reader to Brussel Fiscaliteit only, while the tax department of Atlas.brussels takes over on 1 January 2027 at the latest.",
+              "resolutionNote": "The title names both authorities and the last possible date of the change.",
+              "resolutionEvidence": [
+                "p-f2fc9059583bcdf96a96d108",
+                "p-c3c607b823e188b555f77704",
+                "p-3c0ca8afe16d6b981922df71"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "AUTHORITY",
+              "severity": "MAJOR",
+              "path": "/timing/2",
+              "resolution": "RESOLVED",
+              "explanation": "The entry spoke of a new name only and did not say who is competent before and after the change.",
+              "resolutionNote": "It now names the authority before and after the change, with the definition in art. 1, 2°, the replacement and the last date.",
+              "resolutionEvidence": [
+                "p-f2fc9059583bcdf96a96d108",
+                "p-c3c607b823e188b555f77704",
+                "p-3c0ca8afe16d6b981922df71",
+                "p-40345026e13b47144db22bd4"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/action",
+              "resolution": "RESOLVED",
+              "explanation": "The text named only the old authority.",
+              "resolutionNote": "The text names the authority so that it is right before and after the change.",
+              "resolutionEvidence": [
+                "p-f2fc9059583bcdf96a96d108",
+                "p-c3c607b823e188b555f77704",
+                "p-3c0ca8afe16d6b981922df71"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/exceptions/1",
+              "resolution": "RESOLVED",
+              "explanation": "The text named only the old authority.",
+              "resolutionNote": "The text names the authority so that it is right before and after the change.",
+              "resolutionEvidence": [
+                "p-f2fc9059583bcdf96a96d108",
+                "p-c3c607b823e188b555f77704",
+                "p-3c0ca8afe16d6b981922df71"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/exceptions/1",
+              "resolution": "RESOLVED",
+              "explanation": "The exception listed point 18° as if the authority still grants that derogation; it ran only until 31 December 2024.",
+              "resolutionNote": "The end of point 18° is stated and quoted.",
+              "resolutionEvidence": [
+                "p-99d42a57000233a4893b95ad"
+              ]
+            },
+            {
+              "id": "f6",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/evidence",
+              "resolution": "RESOLVED",
+              "explanation": "The definition of the authority in art. 1, 2°, the transfer of its tasks and the end of point 18° were not quoted.",
+              "resolutionNote": "Added e14, e15, e16 and e17.",
+              "resolutionEvidence": [
+                "p-f2fc9059583bcdf96a96d108",
+                "p-a4a349373cc0624f3992e882",
+                "p-40345026e13b47144db22bd4",
+                "p-99d42a57000233a4893b95ad"
+              ],
+              "evidenceIds": [
+                "e14",
+                "e15",
+                "e16",
+                "e17"
+              ]
+            },
+            {
+              "id": "f7",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The proven start of 1 January 2025 is right, but the note did not say that the new authority does not apply from that day, and no end status was given.",
+              "resolutionNote": "Date kept; the note names the later change of authority; no end date for the rule.",
+              "resolutionEvidence": [
+                "p-99d42a57000233a4893b95ad",
+                "p-c3c607b823e188b555f77704",
+                "p-3c0ca8afe16d6b981922df71"
+              ]
+            },
+            {
+              "id": "f8",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "resolution": "RESOLVED",
+              "explanation": "The limitation spoke only of a new name and gave no advice for the days before the change.",
+              "resolutionNote": "It says that no ministerial date is archived and what was not checked.",
+              "resolutionEvidence": [
+                "p-3c0ca8afe16d6b981922df71"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f2fc9059583bcdf96a96d108",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c3c607b823e188b555f77704",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3c0ca8afe16d6b981922df71",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-40345026e13b47144db22bd4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-99d42a57000233a4893b95ad",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a4a349373cc0624f3992e882",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-aa61d969-30ad-4aec-8338-6f8ca0e23ea6",
+          "inputSha256": "2feeff8ea17c1033b270bf50a591766acd331864c42a19e095bd35bb97a57fbf",
+          "outputSha256": "a220381772b15e11e3c7289ebc68d7b5f5fe34dabbdd94f953bff4e47cc36b35",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/title",
+              "resolution": "RESOLVED",
+              "explanation": "The title sends the reader to Brussel Fiscaliteit only, while the tax department of Atlas.brussels takes over on 1 January 2027 at the latest.",
+              "resolutionNote": "The title names both authorities and the last possible date of the change.",
+              "resolutionEvidence": [
+                "p-f2fc9059583bcdf96a96d108",
+                "p-c3c607b823e188b555f77704",
+                "p-3c0ca8afe16d6b981922df71"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "AUTHORITY",
+              "severity": "MAJOR",
+              "path": "/timing/3",
+              "resolution": "RESOLVED",
+              "explanation": "No entry said who is competent before and after the change.",
+              "resolutionNote": "New entry with the authority before and after the change, the definition in art. 1, 2°, the replacement and the last date.",
+              "resolutionEvidence": [
+                "p-f2fc9059583bcdf96a96d108",
+                "p-c3c607b823e188b555f77704",
+                "p-3c0ca8afe16d6b981922df71",
+                "p-40345026e13b47144db22bd4"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/action",
+              "resolution": "RESOLVED",
+              "explanation": "The text named only the old authority.",
+              "resolutionNote": "The text names the authority so that it is right before and after the change.",
+              "resolutionEvidence": [
+                "p-f2fc9059583bcdf96a96d108",
+                "p-c3c607b823e188b555f77704",
+                "p-3c0ca8afe16d6b981922df71"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "resolution": "RESOLVED",
+              "explanation": "The text named only the old authority.",
+              "resolutionNote": "The text names the authority so that it is right before and after the change.",
+              "resolutionEvidence": [
+                "p-f2fc9059583bcdf96a96d108",
+                "p-c3c607b823e188b555f77704",
+                "p-3c0ca8afe16d6b981922df71"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor",
+              "resolution": "RESOLVED",
+              "explanation": "The record said that the keeper or the driver must register, but art. 9 does not name the person.",
+              "resolutionNote": "The text says so and mentions the driver only for late registration.",
+              "resolutionEvidence": [
+                "p-376702a5e35ed2a1a0106489"
+              ]
+            },
+            {
+              "id": "f6",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/1",
+              "resolution": "RESOLVED",
+              "explanation": "The request on paper in case of a technical problem was quoted but not stated.",
+              "resolutionNote": "Added as an exception.",
+              "resolutionEvidence": [
+                "p-376702a5e35ed2a1a0106489"
+              ]
+            },
+            {
+              "id": "f7",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/evidence",
+              "resolution": "RESOLVED",
+              "explanation": "The definition of the authority, its replacement and the date of the change were not quoted.",
+              "resolutionNote": "Added e16, e17, e18, e19 and e20.",
+              "resolutionEvidence": [
+                "p-3c0ca8afe16d6b981922df71",
+                "p-c3c607b823e188b555f77704",
+                "p-f2fc9059583bcdf96a96d108",
+                "p-a4a349373cc0624f3992e882",
+                "p-40345026e13b47144db22bd4"
+              ],
+              "evidenceIds": [
+                "e16",
+                "e17",
+                "e18",
+                "e19",
+                "e20"
+              ]
+            },
+            {
+              "id": "f8",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "resolution": "RESOLVED",
+              "explanation": "The limitation said that the decree of 17 September 2026 was not checked and that two archived copies are quoted; all quotes now come from one copy.",
+              "resolutionNote": "It names the one copy, says that arts. 29 and 48 were read, that no ministerial date is archived and what was not checked.",
+              "resolutionEvidence": [
+                "p-c3c607b823e188b555f77704",
+                "p-3c0ca8afe16d6b981922df71"
+              ]
+            },
+            {
+              "id": "f9",
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/timing/2",
+              "resolution": "RESOLVED",
+              "explanation": "The entry spoke of two archived copies, but only one is quoted.",
+              "resolutionNote": "It speaks of the archived text.",
+              "resolutionEvidence": [
+                "p-d38834dddedde8f7220c418e"
+              ]
+            },
+            {
+              "id": "f10",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The proven start of 1 January 2025 is right, but the note did not say that the new authority does not apply from that day.",
+              "resolutionNote": "Date kept; the notes name the later change of authority.",
+              "resolutionEvidence": [
+                "p-376702a5e35ed2a1a0106489",
+                "p-c3c607b823e188b555f77704",
+                "p-3c0ca8afe16d6b981922df71"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f2fc9059583bcdf96a96d108",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c3c607b823e188b555f77704",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3c0ca8afe16d6b981922df71",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-40345026e13b47144db22bd4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-376702a5e35ed2a1a0106489",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a4a349373cc0624f3992e882",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d38834dddedde8f7220c418e",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-ae5f6931-0240-4db8-8bf0-18fe14c0db1e",
+          "inputSha256": "66b7f8696bf28d547037d63aba217d5b3f496364f6857af213dd7d5aa5883ced",
+          "outputSha256": "4ebec0a18a384f6ae07456c7f43b49ee011196355c2947304b19de357f3f5e12",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/title",
+              "resolution": "RESOLVED",
+              "explanation": "The title sends the reader to Brussel Fiscaliteit only, while the tax department of Atlas.brussels takes over on 1 January 2027 at the latest.",
+              "resolutionNote": "The title names both authorities and the last possible date of the change.",
+              "resolutionEvidence": [
+                "p-f2fc9059583bcdf96a96d108",
+                "p-c3c607b823e188b555f77704",
+                "p-3c0ca8afe16d6b981922df71"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "AUTHORITY",
+              "severity": "MAJOR",
+              "path": "/timing/2",
+              "resolution": "RESOLVED",
+              "explanation": "The entry spoke of a new name only and did not say who is competent before and after the change.",
+              "resolutionNote": "It now names the authority before and after the change, with the definition in art. 1, 2°, the replacement and the last date.",
+              "resolutionEvidence": [
+                "p-f2fc9059583bcdf96a96d108",
+                "p-c3c607b823e188b555f77704",
+                "p-3c0ca8afe16d6b981922df71",
+                "p-40345026e13b47144db22bd4"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/actor",
+              "resolution": "RESOLVED",
+              "explanation": "The text named only the old authority.",
+              "resolutionNote": "The text names the authority so that it is right before and after the change.",
+              "resolutionEvidence": [
+                "p-f2fc9059583bcdf96a96d108",
+                "p-c3c607b823e188b555f77704",
+                "p-3c0ca8afe16d6b981922df71"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/title",
+              "resolution": "RESOLVED",
+              "explanation": "The title listed point 18° as a derogation that is still granted; it ran only until 31 December 2024.",
+              "resolutionNote": "The title says until when point 18° ran.",
+              "resolutionEvidence": [
+                "p-99d42a57000233a4893b95ad"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/evidence",
+              "resolution": "RESOLVED",
+              "explanation": "The definition of the authority in art. 1, 2°, the transfer of its tasks and the later change of point 6° were not quoted.",
+              "resolutionNote": "Added e12, e13, e14 and e15.",
+              "resolutionEvidence": [
+                "p-f2fc9059583bcdf96a96d108",
+                "p-a4a349373cc0624f3992e882",
+                "p-40345026e13b47144db22bd4",
+                "p-99d42a57000233a4893b95ad"
+              ],
+              "evidenceIds": [
+                "e12",
+                "e13",
+                "e14",
+                "e15"
+              ]
+            },
+            {
+              "id": "f6",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The proven start of 11 July 2022 is right, but the note did not say that the new authority and the present wording of point 6° do not apply from that day, and no end status was given.",
+              "resolutionNote": "Date kept; the note names both later changes; no end date for the rule.",
+              "resolutionEvidence": [
+                "p-756546e065983f62f9a84f8a",
+                "p-99d42a57000233a4893b95ad",
+                "p-c3c607b823e188b555f77704",
+                "p-3c0ca8afe16d6b981922df71"
+              ]
+            },
+            {
+              "id": "f7",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "resolution": "RESOLVED",
+              "explanation": "The limitation spoke only of a new name and gave no advice for the days before the change.",
+              "resolutionNote": "It says that no ministerial date is archived and what was not checked.",
+              "resolutionEvidence": [
+                "p-3c0ca8afe16d6b981922df71"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f2fc9059583bcdf96a96d108",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c3c607b823e188b555f77704",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3c0ca8afe16d6b981922df71",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-40345026e13b47144db22bd4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-99d42a57000233a4893b95ad",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a4a349373cc0624f3992e882",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-756546e065983f62f9a84f8a",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "validate.proposition fr-02ce53b3-2940-4417-a16a-339ce74c3da7 and validate.history fr-cd1a2aef-d272-444d-b59d-19a5138497c2",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "schema, evidence, graph and history valid"
+        }
+      ],
+      "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+    },
+    "propositions": {
+      "lk-0e109133-60be-467e-acc4-311aaf612c7a": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-0e109133-60be-467e-acc4-311aaf612c7a",
+        "kind": "obligation",
+        "title": "Brussels LEZ decree of 25 January 2018 art. 8, first and second paragraphs: a derogation for a vehicle listed in art. 5 § 2, 1° if the vehicle is not registered in Belgium, 2°, 2°/1, 3°, 4° and 7° to 14°, must be requested beforehand from the Brussels tax authority (Brussel Fiscaliteit; from 1 January 2027 at the latest the tax department of Atlas.brussels) with an electronic form and the supporting documents",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-756546e065983f62f9a84f8a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Art. 8.Elke aanvraag tot afwijking [3 met betrekking tot een voertuig opgenomen in artikel 5, § 2, 1° (indien het voertuig niet ingeschreven is in België), 2°[4 2° /1,]4 , 3°, 4° en 7° tot en met 14°]3 dient vooraf aan de hand van een elektronisch formulier te worden aangevraagd bij Brussel Fiscaliteit."
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-756546e065983f62f9a84f8a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In geval van een technisch probleem of bij iedere verhindering inzake de elektronische communicatie, zal de aanvraag in kwestie gebeuren op papier."
+          },
+          {
+            "id": "e3",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-756546e065983f62f9a84f8a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De bewijsstukken van de afwijkingsaanvraag worden bij het formulier gevoegd."
+          },
+          {
+            "id": "e4",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-756546e065983f62f9a84f8a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "[3 Brussel Fiscaliteit kent afwijkingen toe met betrekking tot de voertuigen opgenomen in artikel 5, § 2, 1° (indien de voertuigen ingeschreven zijn in België), 5°, 6°, en 15° tot en met 18° op basis van de informatie opgenomen in artikel 17, 1° en 5°."
+          },
+          {
+            "id": "e5",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-756546e065983f62f9a84f8a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(3)<BESL 2022-06-30/02, art. 5, 008; Inwerkingtreding : 11-07-2022>"
+          },
+          {
+            "id": "e6",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-756546e065983f62f9a84f8a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(4)<BESL 2024-03-14/05, art. 5, 009; Inwerkingtreding : 05-04-2024>"
+          },
+          {
+            "id": "e7",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-99d42a57000233a4893b95ad",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(3)<BESL 2024-03-14/05, art. 3,a,b,c, 009; Inwerkingtreding : 01-01-2025>"
+          },
+          {
+            "id": "e8",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-2870a172cbab2cf97a27f60d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "[3 2/1° de voertuigen waarvan de nummerplaathouder of een persoon die op het adres van de nummerplaathouder gedomicilieerd is, erkend is als mantelzorger met sociale rechten."
+          },
+          {
+            "id": "e9",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-99d42a57000233a4893b95ad",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "door een aanvraag tot afwijking in te dienen bij Brussel Fiscaliteit, zoals bepaald in artikel 8, leden 1 tot en met 9."
+          },
+          {
+            "id": "e10",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-2870a172cbab2cf97a27f60d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "8° de voertuigen die in noodsituaties of bij reddingswerken worden gebruikt op verzoek van de brandweer, de politie, het leger, de civiele bescherming of de wegenautoriteiten;\n9° de voertuigen die speciaal uitgerust zijn voor het onderhoud en de controle van infrastructuren en installaties van algemeen nut;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-99d42a57000233a4893b95ad",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "11° uitzonderlijk vervoer met een geldige vergunning voor uitzonderlijk vervoer afgeleverd door de bevoegde autoriteit;\n12° mobiele kranen, zoals bedoeld in artikel 1, § 1, 9 van het koninklijk besluit van 15 maart 1968;"
+          },
+          {
+            "id": "e12",
+            "sourceId": "brussels-lez-amendment-2026-09-17",
+            "sourceSha256": "2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882",
+            "passageId": "p-3c0ca8afe16d6b981922df71",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "wordt bepaald door de minister die bevoegd is voor het openbaar Ambt of de minister die bevoegd is voor de Financiën, in uitvoering van artikel 23, § 2, van het voormelde besluit, of bij ontstentenis van dergelijke beslissing, op 1 januari 2027 in uitvoering van artikel 23, § 3, van het voormelde besluit."
+          },
+          {
+            "id": "e13",
+            "sourceId": "brussels-lez-amendment-2026-09-17",
+            "sourceSha256": "2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882",
+            "passageId": "p-c3c607b823e188b555f77704",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "worden de woorden \"Gewestelijke Overheidsdienst Brussel Fiscaliteit\" vervangen door de woorden \"het departement Fiscale Diensten van Atlas.brussels\"."
+          },
+          {
+            "id": "e14",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-f2fc9059583bcdf96a96d108",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2° Brussel Fiscaliteit: Gewestelijke Overheidsdienst Brussel Fiscaliteit;"
+          },
+          {
+            "id": "e15",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-a4a349373cc0624f3992e882",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(1)<BESL 2022-06-30/02, art. 1, 008; Inwerkingtreding : 11-07-2022>"
+          },
+          {
+            "id": "e16",
+            "sourceId": "brussels-lez-amendment-2026-09-17",
+            "sourceSha256": "2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882",
+            "passageId": "p-40345026e13b47144db22bd4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Overwegende dat de opdrachten uitgevoerd door de Gewestelijke Overheidsdienst Brussel Fiscaliteit ten laatste vanaf 1 januari 2027, zullen worden uitgevoerd door het departement Fiscale Diensten binnen Atlas.brussels"
+          },
+          {
+            "id": "e17",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-99d42a57000233a4893b95ad",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "18° tot en met 31 december 2024, de motorvoertuigen"
+          }
+        ],
+        "actor": {
+          "text": "Whoever requests a low-emission-zone derogation for a vehicle. Art. 8 speaks of the applicant and does not say who that must be.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Requests the derogation beforehand from the Brussels tax authority with the electronic form and attaches the supporting documents. That authority is Brussel Fiscaliteit until the change, the tax department of Atlas.brussels after it (1 January 2027 at the latest).",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e14",
+            "e13",
+            "e12"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The vehicle falls under art. 5 § 2, 1° if the vehicle is not registered in Belgium, 2°, 2°/1, 3°, 4° and 7° to 14°. These include vehicles used in emergencies or rescue work at the request of the services named there (8°), vehicles specially equipped for the maintenance and inspection of infrastructure and installations of general interest (9°), exceptional transport with a valid permit (11°) and mobile cranes (12°).",
+            "evidenceIds": [
+              "e1",
+              "e10",
+              "e11"
+            ]
+          },
+          {
+            "text": "The same procedure (art. 8, paragraphs 1 to 9) applies to a request to have the emission standard, category or fuel type of a vehicle corrected in the LEZ database on the basis of a certificate of conformity or another accepted document (art. 5 § 5).",
+            "evidenceIds": [
+              "e9"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "On paper, in case of a technical problem or any other impediment to electronic communication.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "No request is described for the vehicles of art. 5 § 2, 1° if registered in Belgium, 5°, 6° and 15° to 18° (point 18° ran only until 31 December 2024): the authority grants those derogations without a request (record lk-ae5f6931-0240-4db8-8bf0-18fe14c0db1e).",
+            "evidenceIds": [
+              "e4",
+              "e17"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The request comes before the derogation can be used; art. 8 sets no number of days in advance.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The list of points in art. 8 applies from 11 July 2022 and names point 2°/1 from 5 April 2024. Point 2°/1 of art. 5 § 2 (recognised informal carers) itself applies from 1 January 2025.",
+            "evidenceIds": [
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ]
+          },
+          {
+            "text": "Which authority: art. 8 speaks of 'Brussel Fiscaliteit', and art. 1, 2° says what that means. Until the change it is the regional public service Brussel Fiscaliteit (Gewestelijke Overheidsdienst Brussel Fiscaliteit). After the change it is the tax department of Atlas.brussels (het departement Fiscale Diensten van Atlas.brussels), which takes over the tasks. The change takes place on the date set by the competent minister or, without such a decision, on 1 January 2027, so on 1 January 2027 at the latest.",
+            "evidenceIds": [
+              "e14",
+              "e13",
+              "e12",
+              "e16",
+              "e15"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidation of the decree of the Brussels Government of 25 January 2018 on the low-emission zone, in Dutch (brussels-lez-decree-2018-consolidated-2026-11), text updated to 9 July 2026. The French text of art. 8 was not compared. No decision of a minister with an earlier date for the change to Atlas.brussels is archived, so before 1 January 2027 check which of the two is in charge. The new address, portal and form were not checked. The change itself is in lk-79580889-f2a1-4f41-9581-ad14854a4f64.",
+          "The decision period is in record lk-29bdf983-193c-40df-b0f2-19f0f3b24cde, the appeal in lk-d4dc3699-a4ab-494a-83d1-1365660dd1fd, the validity and renewal in lk-912f07ab-631d-4408-8d1a-902465e68cd0, the duty to report in lk-516a2659-947d-49de-aeef-3ba7c7f3cbff and the fine that can be incurred while the request is pending in lk-6693ce8b-7e54-42a5-a7f9-6f165045c211.",
+          "Fraud with a derogation is fined under art. 3.2.21 of the Code (art. 8, last paragraph); that rule is not stated here.",
+          "Split on 25 December 2026 from lk-5c88221f-c2d8-413e-9a3f-b36ed2ee36ee; this record states only the prior request for a derogation.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "authorityType": "LEGISLATION",
+        "review": null,
+        "legalValidity": {
+          "verifiedOn": "2026-12-25",
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2025-01-01",
+            "evidenceIds": [
+              "e7"
+            ],
+            "note": "Latest start among the parts the record states: point 2°/1 of art. 5 § 2. The limitation of the request to the listed points applies from 11 July 2022; the start of the unmarked text of art. 8 was not established. The replacement of the authority by the tax department of Atlas.brussels does not apply from this date but later, on 1 January 2027 at the latest."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date for the rule in the archived text. Only the authority changes, on 1 January 2027 at the latest. Later amendments not checked."
+          }
+        },
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-5c88221f-c2d8-413e-9a3f-b36ed2ee36ee",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: the prior request for a derogation."
+          }
+        ]
+      },
+      "lk-aa61d969-30ad-4aec-8338-6f8ca0e23ea6": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-aa61d969-30ad-4aec-8338-6f8ca0e23ea6",
+        "kind": "obligation",
+        "title": "Brussels LEZ decree of 25 January 2018 art. 9 (consolidated to 9 July 2026): vehicles with a foreign number plate must be registered with the Brussels tax authority (Brussel Fiscaliteit; from 1 January 2027 at the latest the tax department of Atlas.brussels) by electronic form, with the registration certificate and other supporting documents, before entering the zone (or, if impossible, at the latest on the fifth day after); the registration is valid five years as long as the plate does not change; registration is not required for plates of countries whose data the authority already has, and incorrect or incomplete information leads to a fine",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-d38834dddedde8f7220c418e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "tekstbijwerking tot 09-07-2026"
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-d38834dddedde8f7220c418e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "tekstbijwerking tot 09-07-2026"
+          },
+          {
+            "id": "e3",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-376702a5e35ed2a1a0106489",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "is de registratie bij Brussel Fiscaliteit verplicht voor voertuigen met een buitenlandse nummerplaat"
+          },
+          {
+            "id": "e4",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-376702a5e35ed2a1a0106489",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "is de registratie bij Brussel Fiscaliteit verplicht voor voertuigen met een buitenlandse nummerplaat"
+          },
+          {
+            "id": "e5",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-376702a5e35ed2a1a0106489",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze registratie gebeurt op basis van de volgende documenten:\n1° Het inschrijvingsbewijs;\n2° [1 ...]1\n3° Elk ander document dat informatie bevat om de juistheid van de meegedeelde gegevens te controleren."
+          },
+          {
+            "id": "e6",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-376702a5e35ed2a1a0106489",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze registratie gebeurt op basis van de volgende documenten:\n1° Het inschrijvingsbewijs;\n2° [1 ...]1\n3° Elk ander document dat informatie bevat om de juistheid van de meegedeelde gegevens te controleren."
+          },
+          {
+            "id": "e7",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-376702a5e35ed2a1a0106489",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Elke registratie dient, voordat het betrokken voertuig in de lage-emissiezone rijdt, aan de hand van een elektronisch formulier te worden aangevraagd bij Brussel Fiscaliteit. Indien de bestuurder in de onmogelijkheid was om zich vooraf te registreren, kan de registratie, nog worden aangevraagd uiterlijk de vijfde dag die volgt op de dag waarop het betrokken voertuig in de lage-emissiezone reed. In geval van een technisch probleem of bij iedere verhindering inzake de elektronische communicatie, zal de aanvraag in kwestie gebeuren op papier. Indien het voertuig tegengehouden wordt door de mobiele controle, gebeurt deze regularisatie ter plaatse.]4."
+          },
+          {
+            "id": "e8",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-376702a5e35ed2a1a0106489",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Elke registratie dient, voordat het betrokken voertuig in de lage-emissiezone rijdt, aan de hand van een elektronisch formulier te worden aangevraagd bij Brussel Fiscaliteit. Indien de bestuurder in de onmogelijkheid was om zich vooraf te registreren, kan de registratie, nog worden aangevraagd uiterlijk de vijfde dag die volgt op de dag waarop het betrokken voertuig in de lage-emissiezone reed. In geval van een technisch probleem of bij iedere verhindering inzake de elektronische communicatie, zal de aanvraag in kwestie gebeuren op papier. Indien het voertuig tegengehouden wordt door de mobiele controle, gebeurt deze regularisatie ter plaatse.]4."
+          },
+          {
+            "id": "e9",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-376702a5e35ed2a1a0106489",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De registratie is geldig voor zover de nummerplaat van het voertuig niet wijzigt en dit gedurende [3 vijf]3 jaar.\nDe registratie van de in het buitenland ingeschreven voertuigen is niet verplicht voor de nummerplaten ingeschreven in landen waarvan Brussel Fiscaliteit beschikt over de informatie die noodzakelijk is om de toegangscriteria te controleren, met name in het kader van internationale akkoorden. Deze landen worden aangeduid in het informaticaportaal van de aanvragen tot registratie."
+          },
+          {
+            "id": "e10",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-376702a5e35ed2a1a0106489",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De registratie is geldig voor zover de nummerplaat van het voertuig niet wijzigt en dit gedurende [3 vijf]3 jaar.\nDe registratie van de in het buitenland ingeschreven voertuigen is niet verplicht voor de nummerplaten ingeschreven in landen waarvan Brussel Fiscaliteit beschikt over de informatie die noodzakelijk is om de toegangscriteria te controleren, met name in het kader van internationale akkoorden. Deze landen worden aangeduid in het informaticaportaal van de aanvragen tot registratie."
+          },
+          {
+            "id": "e11",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-376702a5e35ed2a1a0106489",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien de in het kader van de registratie verstrekte informatie onjuist/onvolledig is legt een ambtenaar aangesteld krachtens artikel 3.2.19, § 1 van het Wetboek een boete op volgens de bepalingen van artikel 3.2.21 van het Wetboek."
+          },
+          {
+            "id": "e12",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-376702a5e35ed2a1a0106489",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien de in het kader van de registratie verstrekte informatie onjuist/onvolledig is legt een ambtenaar aangesteld krachtens artikel 3.2.19, § 1 van het Wetboek een boete op volgens de bepalingen van artikel 3.2.21 van het Wetboek."
+          },
+          {
+            "id": "e13",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-376702a5e35ed2a1a0106489",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(5)<BESL 2024-03-14/05, art. 6,a, 009; Inwerkingtreding : 01-01-2025>"
+          },
+          {
+            "id": "e14",
+            "sourceId": "brussels-lez-decree-2024-03-14",
+            "sourceSha256": "deefea5e79e5dcc2bd50737c1e2ba04ac07679da62b87fc099438580408be85e",
+            "passageId": "p-dae1a769b48a1d947ffd58bf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "a) in het eerste lid worden de woorden \"met uitzondering van de voertuigen bedoeld in artikel 5, § 2, 1° \" opgeheven;"
+          },
+          {
+            "id": "e15",
+            "sourceId": "brussels-lez-decree-2024-03-14",
+            "sourceSha256": "deefea5e79e5dcc2bd50737c1e2ba04ac07679da62b87fc099438580408be85e",
+            "passageId": "p-1ded4343fc036942bf8fe52d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De artikelen 3, a), b) en c), en 6, a), treden in werking op 1 januari 2025."
+          },
+          {
+            "id": "e16",
+            "sourceId": "brussels-lez-amendment-2026-09-17",
+            "sourceSha256": "2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882",
+            "passageId": "p-3c0ca8afe16d6b981922df71",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "wordt bepaald door de minister die bevoegd is voor het openbaar Ambt of de minister die bevoegd is voor de Financiën, in uitvoering van artikel 23, § 2, van het voormelde besluit, of bij ontstentenis van dergelijke beslissing, op 1 januari 2027 in uitvoering van artikel 23, § 3, van het voormelde besluit."
+          },
+          {
+            "id": "e17",
+            "sourceId": "brussels-lez-amendment-2026-09-17",
+            "sourceSha256": "2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882",
+            "passageId": "p-c3c607b823e188b555f77704",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "worden de woorden \"Gewestelijke Overheidsdienst Brussel Fiscaliteit\" vervangen door de woorden \"het departement Fiscale Diensten van Atlas.brussels\"."
+          },
+          {
+            "id": "e18",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-f2fc9059583bcdf96a96d108",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2° Brussel Fiscaliteit: Gewestelijke Overheidsdienst Brussel Fiscaliteit;"
+          },
+          {
+            "id": "e19",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-a4a349373cc0624f3992e882",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(1)<BESL 2022-06-30/02, art. 1, 008; Inwerkingtreding : 11-07-2022>"
+          },
+          {
+            "id": "e20",
+            "sourceId": "brussels-lez-amendment-2026-09-17",
+            "sourceSha256": "2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882",
+            "passageId": "p-40345026e13b47144db22bd4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Overwegende dat de opdrachten uitgevoerd door de Gewestelijke Overheidsdienst Brussel Fiscaliteit ten laatste vanaf 1 januari 2027, zullen worden uitgevoerd door het departement Fiscale Diensten binnen Atlas.brussels"
+          }
+        ],
+        "actor": {
+          "text": "Whoever brings a vehicle with a foreign number plate into the zone, for example a foreign subcontractor's van or lorry. Art. 9 does not say who must register; it mentions only the driver, for late registration.",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e7"
+          ]
+        },
+        "action": {
+          "text": "Registers the vehicle with the Brussels tax authority through the electronic form, attaching the registration certificate and any document that allows the data to be checked. That authority is Brussel Fiscaliteit until the change, the tax department of Atlas.brussels after it (1 January 2027 at the latest).",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e18",
+            "e17",
+            "e16"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Incorrect or incomplete registration information leads to a fine under art. 3.2.21 of the Code.",
+            "evidenceIds": [
+              "e11",
+              "e12"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Not required for plates registered in countries for which the authority has the data needed to check the access criteria, for instance under international agreements; these countries are listed in the registration portal.",
+            "evidenceIds": [
+              "e9",
+              "e10"
+            ]
+          },
+          {
+            "text": "On paper, in case of a technical problem or any other impediment to electronic communication.",
+            "evidenceIds": [
+              "e7",
+              "e8"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Before the vehicle drives in the zone; if registration beforehand was impossible, at the latest on the fifth day after the day of entry; on a mobile check, on the spot.",
+            "evidenceIds": [
+              "e7",
+              "e8"
+            ]
+          },
+          {
+            "text": "Valid for five years as long as the number plate does not change.",
+            "evidenceIds": [
+              "e9",
+              "e10"
+            ]
+          },
+          {
+            "text": "The archived text is consolidated up to 9 July 2026.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "text": "Which authority: art. 9 speaks of 'Brussel Fiscaliteit', and art. 1, 2° says what that means. Until the change it is the regional public service Brussel Fiscaliteit (Gewestelijke Overheidsdienst Brussel Fiscaliteit). After the change it is the tax department of Atlas.brussels (het departement Fiscale Diensten van Atlas.brussels), which takes over the tasks. The change takes place on the date set by the competent minister or, without such a decision, on 1 January 2027, so on 1 January 2027 at the latest.",
+            "evidenceIds": [
+              "e18",
+              "e17",
+              "e16",
+              "e20",
+              "e19"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidation of the decree of the Brussels Government of 25 January 2018 on the low-emission zone, in Dutch (brussels-lez-decree-2018-consolidated-2026-11), text updated to 9 July 2026. The French text of art. 9 was not compared. The decree of 17 September 2026 is not worked into this copy; its arts. 29 and 48 were read separately. No decision of a minister with an earlier date for the change to Atlas.brussels is archived, so before 1 January 2027 check which of the two is in charge. The new address, portal and form were not checked. The change itself is in lk-79580889-f2a1-4f41-9581-ad14854a4f64.",
+          "Registration does not admit a vehicle that fails the art. 5 criteria; it only lets the authority check them. Which countries are exempt is published in the portal, not in the decree.",
+          "An earlier proposition on the amending decree of 14 March 2024 (registration up to the fifth day after) exists; this one restates the consolidated article.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+          "Evidence repair, 25 December 2026: the quotations from brussels-lez-decree-2018 now cite the fresh official Justel copy archived as brussels-lez-decree-2018-consolidated-2026-11, because the earlier file had permanently lost characters. Apart from the lost characters the quoted wording is the same; passage IDs and hashes of the earlier file named in these limitations refer to that file, which stays archived. Quotations from brussels-lez-decree-2018-consolidated-2026-11 keep their source and passage; only characters that an earlier extraction had decoded wrongly are corrected."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2025-01-01",
+            "evidenceIds": [
+              "e3",
+              "e13",
+              "e14",
+              "e15"
+            ],
+            "note": "Latest start in art. 9 of the Brussels LEZ decree of 25 January 2018. Art. 6, a) of the decree of 14 March 2024 removed the exception for vehicles of art. 5, § 2, 1° from the first sentence, in force on 1 January 2025 (its art. 8; Justel note 5 under art. 9). The other parts are older: five-year validity from 14 October 2021 (note 3), electronic form and fifth day from 26 March 2024 (note 4). The replacement of the authority by the tax department of Atlas.brussels does not apply from this date but later, on 1 January 2027 at the latest."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date for the rule in the archived text. Only the authority changes, on 1 January 2027 at the latest. Later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-ae5f6931-0240-4db8-8bf0-18fe14c0db1e": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-ae5f6931-0240-4db8-8bf0-18fe14c0db1e",
+        "kind": "exception",
+        "title": "Brussels LEZ decree of 25 January 2018 art. 8, tenth paragraph (in force since 11 July 2022): the Brussels tax authority (Brussel Fiscaliteit; from 1 January 2027 at the latest the tax department of Atlas.brussels) grants the derogation from the vehicle register and registration data for vehicles of art. 5 § 2, 1° if registered in Belgium, 5°, 6° and 15° to 17° (18° only until 31 December 2024), and publishes the derogations on its website",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-756546e065983f62f9a84f8a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "[3 Brussel Fiscaliteit kent afwijkingen toe met betrekking tot de voertuigen opgenomen in artikel 5, § 2, 1° (indien de voertuigen ingeschreven zijn in België), 5°, 6°, en 15° tot en met 18° op basis van de informatie opgenomen in artikel 17, 1° en 5°."
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-756546e065983f62f9a84f8a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Brussel Fiscaliteit publiceert de afwijkingen op zijn website."
+          },
+          {
+            "id": "e3",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-756546e065983f62f9a84f8a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(3)<BESL 2022-06-30/02, art. 5, 008; Inwerkingtreding : 11-07-2022>"
+          },
+          {
+            "id": "e4",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-94baebafd2c2700b70257f14",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1° het repertorium van de voertuigen zoals vermeld in artikel 6 t.e.m. 9 van het koninklijk besluit van 20 juli 2001 betreffende de inschrijving van voertuigen; of een vergelijkbare databank in het buitenland;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-94baebafd2c2700b70257f14",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5° de gegevens die worden bekomen ten gevolge van de registratie zoals bedoeld in artikel 3.2.16 § 2 en § 3 van het Wetboek;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-2870a172cbab2cf97a27f60d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1° de voertuigen voor speciale doeleinden in de betekenis van het koninklijk besluit van 15 maart 1968 die voldoen aan de definitie van kampeerwagen;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-2870a172cbab2cf97a27f60d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5° de voertuigen die niet in België ingeschreven zijn die sedert meer dan dertig jaar in gebruik zijn genomen;\n6° de voertuigen ingeschreven in België onder één van de kentekenplaten bedoeld"
+          },
+          {
+            "id": "e8",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-99d42a57000233a4893b95ad",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "15° de prioritaire voertuigen, bedoeld in artikel 37 van de Wegcode;\n16° de voertuigen van de krijgsmacht;\n17° de landbouwvoertuigen;\n18° tot en met 31 december 2024,"
+          },
+          {
+            "id": "e9",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-756546e065983f62f9a84f8a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Art. 8.Elke aanvraag tot afwijking [3 met betrekking tot een voertuig opgenomen in artikel 5, § 2, 1° (indien het voertuig niet ingeschreven is in België), 2°[4 2° /1,]4 , 3°, 4° en 7° tot en met 14°]3 dient vooraf aan de hand van een elektronisch formulier te worden aangevraagd bij Brussel Fiscaliteit."
+          },
+          {
+            "id": "e10",
+            "sourceId": "brussels-lez-amendment-2026-09-17",
+            "sourceSha256": "2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882",
+            "passageId": "p-3c0ca8afe16d6b981922df71",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "wordt bepaald door de minister die bevoegd is voor het openbaar Ambt of de minister die bevoegd is voor de Financiën, in uitvoering van artikel 23, § 2, van het voormelde besluit, of bij ontstentenis van dergelijke beslissing, op 1 januari 2027 in uitvoering van artikel 23, § 3, van het voormelde besluit."
+          },
+          {
+            "id": "e11",
+            "sourceId": "brussels-lez-amendment-2026-09-17",
+            "sourceSha256": "2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882",
+            "passageId": "p-c3c607b823e188b555f77704",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "worden de woorden \"Gewestelijke Overheidsdienst Brussel Fiscaliteit\" vervangen door de woorden \"het departement Fiscale Diensten van Atlas.brussels\"."
+          },
+          {
+            "id": "e12",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-f2fc9059583bcdf96a96d108",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2° Brussel Fiscaliteit: Gewestelijke Overheidsdienst Brussel Fiscaliteit;"
+          },
+          {
+            "id": "e13",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-a4a349373cc0624f3992e882",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(1)<BESL 2022-06-30/02, art. 1, 008; Inwerkingtreding : 11-07-2022>"
+          },
+          {
+            "id": "e14",
+            "sourceId": "brussels-lez-amendment-2026-09-17",
+            "sourceSha256": "2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882",
+            "passageId": "p-40345026e13b47144db22bd4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Overwegende dat de opdrachten uitgevoerd door de Gewestelijke Overheidsdienst Brussel Fiscaliteit ten laatste vanaf 1 januari 2027, zullen worden uitgevoerd door het departement Fiscale Diensten binnen Atlas.brussels"
+          },
+          {
+            "id": "e15",
+            "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+            "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+            "passageId": "p-99d42a57000233a4893b95ad",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(2)<BESL 2024-03-14/05, art. 3, 009; Inwerkingtreding : 05-04-2024>"
+          }
+        ],
+        "actor": {
+          "text": "The Brussels tax authority: Brussel Fiscaliteit until the change, the tax department of Atlas.brussels after it (1 January 2027 at the latest).",
+          "evidenceIds": [
+            "e1",
+            "e12",
+            "e11",
+            "e10"
+          ]
+        },
+        "action": {
+          "text": "Grants the derogations on the basis of the data of art. 17, 1° (the vehicle register or a comparable foreign database) and 5° (data from the registration of vehicles), and publishes them on its website.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e4",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The vehicle falls under one of these points of art. 5 § 2: motor caravans registered in Belgium (1°); vehicles not registered in Belgium that have been in use for more than thirty years (5°); vehicles registered in Belgium under one of the number plates named there and in use for more than thirty years (6°); priority vehicles (15°); vehicles of the armed forces (16°); agricultural vehicles (17°).",
+            "evidenceIds": [
+              "e1",
+              "e6",
+              "e7",
+              "e8"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The other points of art. 5 § 2 need a prior request (record lk-0e109133-60be-467e-acc4-311aaf612c7a).",
+            "evidenceIds": [
+              "e9"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Applies in this wording from 11 July 2022.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Point 18° (certain vehicles outside the listed categories) ran only until 31 December 2024.",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "Which authority: art. 8 speaks of 'Brussel Fiscaliteit', and art. 1, 2° says what that means. Until the change it is the regional public service Brussel Fiscaliteit (Gewestelijke Overheidsdienst Brussel Fiscaliteit). After the change it is the tax department of Atlas.brussels (het departement Fiscale Diensten van Atlas.brussels), which takes over the tasks. The change takes place on the date set by the competent minister or, without such a decision, on 1 January 2027, so on 1 January 2027 at the latest.",
+            "evidenceIds": [
+              "e12",
+              "e11",
+              "e10",
+              "e14",
+              "e13"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidation of the decree of the Brussels Government of 25 January 2018 on the low-emission zone, in Dutch (brussels-lez-decree-2018-consolidated-2026-11), text updated to 9 July 2026. The French text of art. 8 was not compared. No decision of a minister with an earlier date for the change to Atlas.brussels is archived, so before 1 January 2027 check which of the two is in charge. The new address, portal and form were not checked. The change itself is in lk-79580889-f2a1-4f41-9581-ad14854a4f64.",
+          "The published list on the website was not read. Art. 8 does not say when the authority grants these derogations or what a keeper can do if the data are wrong: UNKNOWN.",
+          "A foreign-registered vehicle can have its own duty to register; that duty is not stated here.",
+          "Split on 25 December 2026 from lk-5c88221f-c2d8-413e-9a3f-b36ed2ee36ee; this record states only the derogations granted on the data of the authority.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "authorityType": "LEGISLATION",
+        "review": null,
+        "legalValidity": {
+          "verifiedOn": "2026-12-25",
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2022-07-11",
+            "evidenceIds": [
+              "e3",
+              "e15"
+            ],
+            "note": "Justel note (3) on art. 8 (BESL 2022-06-30/02, art. 5). This is the start of the paragraph on derogations granted without a request. The reference to the number plates in art. 5 § 2, 6° was changed later, from 5 April 2024 (Justel note 2 on art. 5). The replacement of the authority by the tax department of Atlas.brussels does not apply from this date but later, on 1 January 2027 at the latest."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date for the rule in the archived text. Only the authority changes, on 1 January 2027 at the latest. Later amendments not checked."
+          }
+        },
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-5c88221f-c2d8-413e-9a3f-b36ed2ee36ee",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: the derogations granted on the data of the authority."
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+  "createdAt": "2026-12-25T13:56:50Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
