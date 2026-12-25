@@ -32,3 +32,14 @@ Unknown: whether Fluvius accepts the file as it is, which only a real upload sho
 - **Sending the lists from Flie.** No public interface was found, and a real filing needs the owner's yes.
 - **Asking the national register number only for the file.** The portal can ask the office directly; Flie would hold a sensitive number for one column.
 - **A mark on the work order instead of a record per device.** One job often places panels and a battery, which need different facts.
+
+## Amendment, 24 December 2026: Brussels and Wallonia
+
+Accepted by the agent for [BC56](../belgian-construction/bc56.md). No migration. AI review, no lawyer.
+
+- **Brussels, one notice per job.** Solar panels, batteries, heat pumps and charging points of Brussels sites are listed per month of installation, to tell Sibelga about one by one (Brugel's regulation, version of 1 April 2026, art. 2.5). The Overview names them at once, also without a day of installation, because the notice comes before the placing. Work above certain sizes needs a request first, and the page says which.
+- **A charging point is also told before the placing.** Art. 3.71, § 3, says "point de recharge" in French and "opslagpunt" in Dutch, in a section on charging points. Flie follows the French text and advises the same for a battery.
+- **Wallonia, a list to follow up.** The customer declares (CWaPE's new regulation, art. I.15, § 1), so the list shows who still has to and the office records the day the customer did. The Overview never names it. According to CWaPE the regulation applies since 30 November 2026, which replaces "whether it applies" above. The Gazette itself was not read.
+- **Oil boilers outside Flanders** are on no list. When one may still be placed was already shown in the form per region; the line "not built" above was out of date.
+
+Evidence: [EV-7b0e2c41-5d3f-4a86-9c1e-28f6d7a4b935](../evidence/ev-7b0e2c41-5d3f-4a86-9c1e-28f6d7a4b935.md).

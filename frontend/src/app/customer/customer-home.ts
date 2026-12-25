@@ -17,6 +17,7 @@ import { CustomerSession } from '../session/customer-session';
 import { afterPaint } from '../shared/focus';
 import { localToday } from '../shared/today';
 import { formatVisitDate } from '../shared/visit-format';
+import { CustomerDefects } from './customer-defects';
 import { CustomerExtras } from './customer-extras';
 import { CustomerHandover } from './customer-handover';
 import { SharedPhotoGrid, type PhotoLoader } from './shared-photo-grid';
@@ -36,7 +37,7 @@ interface ProjectVisits {
  */
 @Component({
   selector: 'flie-customer-home',
-  imports: [CustomerExtras, CustomerHandover, SharedPhotoGrid],
+  imports: [CustomerDefects, CustomerExtras, CustomerHandover, SharedPhotoGrid],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .visit {
@@ -188,6 +189,7 @@ interface ProjectVisits {
               }
             </article>
           }
+          <flie-customer-defects [projectId]="project.id" />
           <flie-customer-handover [projectId]="project.id" />
           <h3 [id]="'photos-' + project.id">{{ i18n.t('sharedPhotos.title') }}</h3>
           <flie-shared-photo-grid [photos]="project.photos" [load]="project.loadPhoto" />

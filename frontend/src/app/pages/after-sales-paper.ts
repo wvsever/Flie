@@ -38,7 +38,13 @@ import type { AfterSalesFile } from './after-sales-rules';
           }}
         </p>
       } @else {
-        <p>{{ i18n.t('afterSales.doc.customer', { name: file().reportedBy ?? dots }) }}</p>
+        <p>
+          {{
+            i18n.t('afterSales.doc.customer', {
+              name: file().reportedBy ?? file().customerName ?? dots,
+            })
+          }}
+        </p>
       }
       <p>
         {{ i18n.t('afterSales.doc.place', { place: place() }) }}<br />
@@ -127,7 +133,7 @@ export class AfterSalesPaper {
       lines(this.company.name(), this.date(this.today())),
       letter
         ? i18n.t('afterSales.doc.to', { name: file.employerName ?? file.supplier ?? dots })
-        : i18n.t('afterSales.doc.customer', { name: file.reportedBy ?? dots }),
+        : i18n.t('afterSales.doc.customer', { name: file.reportedBy ?? file.customerName ?? dots }),
       lines(
         i18n.t('afterSales.doc.place', { place: this.place() }),
         i18n.t('afterSales.doc.reported', { date: this.date(file.reportedOn) }),

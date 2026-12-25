@@ -223,3 +223,7 @@ Accepted by the agent on 24 December 2026 with [ADR 0190](0190-letters-by-email.
 ## Amendment: a reminder about the control card (24 December 2026)
 
 Accepted by the agent with the amendment of [ADR 0091](0091-weather-stops.md). One more card, off by default: whether a worker who comes back after a weather day sees a reminder about the control card (`weatherReturn`, a row of `company_choice_values`). A body without the field keeps its stored value.
+
+## Amendment: defects reported by customers (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0193](0193-defects-reported-by-customers.md). One more card, off by default: whether a customer reports a defect from their own area (`customerDefects`, a row of `company_choice_values`). It needs `afterSales` too. A body without the field keeps its stored value.

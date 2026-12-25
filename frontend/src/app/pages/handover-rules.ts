@@ -4,6 +4,7 @@
  * file holds stable English codes whatever the interface language, and no person's name.
  */
 import type { DossierLine, Worksite, WorkOrder } from '../api/models';
+import { readCsvRows } from '../shared/csv-rows';
 import type { Snag } from '../shared/snags';
 import { quantityText } from '../shared/quantity-text';
 import { csvField } from '../shared/trip-csv';
@@ -190,36 +191,6 @@ export function dossierCsv(
   return `${[COLUMNS.map(csvField).join(','), ...rows].join('\r\n')}\r\n`;
 }
 
-/** Reads quoted or plain CSV fields, as a spreadsheet may save them again; ',' or ';'. */
-function readRows(text: string): string[][] {
-  const source = text.replace(/^\uFEFF/, '');
-  const separator = /^"?projectId"?;/.test(source) ? ';' : ',';
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let field = '';
-  let quoted = false;
-  for (let i = 0; i < source.length; i++) {
-    const char = source.charAt(i);
-    if (quoted) {
-      if (char !== '"') field += char;
-      else if (source.charAt(i + 1) === '"') {
-        field += '"';
-        i++;
-      } else quoted = false;
-    } else if (char === '"') quoted = true;
-    else if (char === separator) {
-      row.push(field);
-      field = '';
-    } else if (char === '\n') {
-      rows.push([...row, field.replace(/\r$/, '')]);
-      row = [];
-      field = '';
-    } else field += char;
-  }
-  if (field !== '' || row.length > 0) rows.push([...row, field]);
-  return rows;
-}
-
 /** `csvField` puts an apostrophe before a formula sign; taken off again to compare. */
 const plain = (value: string): string => value.replace(/^'(?=[=+\-@\t\r])/, '');
 
@@ -233,7 +204,8 @@ export function readDossierCsv(
   text: string,
   projectId: string,
 ): EarlierDossier | 'not-a-dossier' | 'other-project' {
-  const [header, ...rows] = readRows(text);
+  const separator = /^\uFEFF?"?projectId"?;/.test(text) ? ';' : ',';
+  const [header, ...rows] = readCsvRows(text, separator);
   if (header?.join() !== COLUMNS.join()) return 'not-a-dossier';
   const lines: DossierLine[] = [];
   let madeOn = '';

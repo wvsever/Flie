@@ -9,6 +9,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
 import type { ExtraAnswer, QuotationExtraPage } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
@@ -26,13 +27,19 @@ import { localToday } from '../shared/today';
  */
 @Component({
   selector: 'flie-quotation-extra',
-  imports: [FormField, RunMessage],
+  imports: [FormField, RouterLink, RunMessage],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (page(); as page) {
       <section class="card" aria-labelledby="extra-heading" data-extra>
         <h2 id="extra-heading">{{ i18n.t('extras.title') }}</h2>
         @if (page.extra; as extra) {
+          @if (page.measure; as measure) {
+            <p data-extra-measure>
+              {{ i18n.t('extras.measure', { description: measure.description }) }}
+              <a [routerLink]="['/quotations', measure.quotationId]">{{ measure.title }}</a>
+            </p>
+          }
           @if (answer(); as answer) {
             <p data-extra-answer>{{ answerText(answer) }}</p>
           } @else if (shown().state === 'accepted') {

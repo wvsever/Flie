@@ -180,6 +180,9 @@ export type RouteId =
   | 'project.acceptance.get'
   | 'project.acceptance.save'
   | 'project.acceptance.remove'
+  | 'project.acceptanceRecords.list'
+  | 'project.acceptanceRecords.add'
+  | 'acceptanceRecord.remove'
   | 'project.stop.get'
   | 'project.stop.save'
   | 'project.stop.remove'
@@ -613,6 +616,8 @@ export type RouteId =
   // Extra work to approve (ADR 0163) and the handover file (ADR 0164).
   | 'customer.project.extras'
   | 'customer.extra.answer'
+  | 'customer.project.defects'
+  | 'customer.project.defects.add'
   | 'customer.project.handover'
   | 'customer.handover.receive'
   | 'customer.project.document'
@@ -832,6 +837,10 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/customer/visits/:id/flags', methods: { POST: 'customer.visit.flag' } },
   { path: '/customer/projects/:id/extras', methods: { GET: 'customer.project.extras' } },
+  {
+    path: '/customer/projects/:id/defects',
+    methods: { GET: 'customer.project.defects', POST: 'customer.project.defects.add' },
+  },
   { path: '/customer/extras/:id/answer', methods: { POST: 'customer.extra.answer' } },
   { path: '/customer/projects/:id/handover', methods: { GET: 'customer.project.handover' } },
   {
@@ -1022,6 +1031,12 @@ const ROUTES: readonly RouteDefinition[] = [
       DELETE: 'project.acceptance.remove',
     },
   },
+  // The records of the whole works or one phase, also signed on the screen (ADR 0194).
+  {
+    path: '/projects/:id/acceptance-records',
+    methods: { GET: 'project.acceptanceRecords.list', POST: 'project.acceptanceRecords.add' },
+  },
+  { path: '/acceptance-records/:id', methods: { DELETE: 'acceptanceRecord.remove' } },
   // A job that stops before it is done (BC93, ADR 0147).
   {
     path: '/projects/:id/stop',

@@ -495,6 +495,7 @@ describe('OfficeReminder', () => {
           worksiteLabel: `Site ${String(index)}`,
           count: index === 0 ? 2 : 1,
         })),
+        wasteRegister: [{ worksiteId: 's0', worksiteLabel: 'Site 0', count: 3 }],
         privacyRequests: [
           { receivedOn: TODAY, extended: false },
           { receivedOn: '2026-01-31', extended: false },
@@ -517,8 +518,10 @@ describe('OfficeReminder', () => {
       '/hazardous-products',
       ...[0, 1, 2, 3, 4].map((index) => `/sites/s${String(index)}`),
       '/sites',
+      '/sites/s0',
     ]);
     const text = page.text();
+    expect(text).toContain('Site 0: 3 waste removals of an earlier month with empty columns');
     expect(text).toContain('Data incident: decide by');
     expect(text).toContain('the last day to answer was');
     expect(text).toContain('Feb');

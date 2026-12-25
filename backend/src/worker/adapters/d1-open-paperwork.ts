@@ -3,7 +3,7 @@ import {
   RECEIPT_UNTIL_DAYS,
   type OpenRequest,
   type PaperworkFound,
-  type SiteReceipts,
+  type SiteRemovals,
 } from '../../application/open-paperwork';
 import type { LocalDate } from '../../domain/dates';
 import type { PrivacySettings } from '../../domain/privacy-papers';
@@ -11,7 +11,7 @@ import { PRIVACY_HOLDS, readHolds } from './d1-privacy-papers-store';
 
 /**
  * By the rules the pages show: a removal without a kind of paper has no receipt recorded
- * (`wasteNotes`), and a term has passed the day after its last day (`shortcomingState`). A product
+ * (`wasteNotes`), the register's columns are those of `emptyFields`, and a term has passed the day after its last day (`shortcomingState`). A product
  * is in use until the work order it was linked to is accepted (`forSites`), here on active sites
  * only. A training ends as the dossier says (`safetyValidity`), unless the worker has a later one.
  * A contract's days are those of the browser's `contractNotes`: a guarantee without its proof, a
@@ -26,6 +26,17 @@ const OPEN = `SELECT
          AND date(?1, '-${String(RECEIPT_AFTER_DAYS)} days')
      GROUP BY s.id ORDER BY n DESC, s.label COLLATE NOCASE, s.id)
   ) AS wasteReceipts,
+  (SELECT json_group_array(json_object('worksiteId', id, 'worksiteLabel', label, 'count', n)) FROM (
+     SELECT s.id, s.label, COUNT(*) AS n FROM waste_removals r JOIN worksites s ON s.id = r.worksite_id
+     WHERE s.region = 'flanders' AND r.removed_on < date(?1, 'start of month')
+       AND r.removed_on >= date(?1, '-${String(RECEIPT_UNTIL_DAYS)} days')
+       -- Joined text is null as soon as one part is.
+       AND ((r.transport_mode || r.kilograms || r.waste_code || r.description || r.processing
+           || r.destination_name || r.destination_address || r.destination_number) IS NULL
+         OR (r.carrier = 'collector' AND (r.collector_role || r.collector_name
+           || r.collector_address || r.collector_number) IS NULL))
+     GROUP BY s.id ORDER BY n DESC, s.label COLLATE NOCASE, s.id)
+  ) AS wasteRegister,
   (SELECT json_group_array(json_object('receivedOn', received_on, 'extended', extended))
    FROM privacy_log WHERE kind = 'request' AND closed_on IS NULL) AS privacyRequests,
   (SELECT json_group_array(noticed_at ORDER BY noticed_at) FROM privacy_log
@@ -66,7 +77,8 @@ export function readPaperwork(
   const row = (open?.results[0] ?? {}) as Partial<Record<string, string | number | null>>;
   const parse = (field: string): unknown => JSON.parse(String(row[field] ?? '[]'));
   return {
-    wasteReceipts: parse('wasteReceipts') as SiteReceipts[],
+    wasteReceipts: parse('wasteReceipts') as SiteRemovals[],
+    wasteRegister: parse('wasteRegister') as SiteRemovals[],
     privacyRequests: (
       parse('privacyRequests') as (Omit<OpenRequest, 'extended'> & { extended: number })[]
     ).map(({ receivedOn, extended }) => ({ receivedOn, extended: extended === 1 })),

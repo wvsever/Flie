@@ -143,7 +143,12 @@
 | [EV-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156](evidence/ev-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156.md#ev-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156) | Interest on late payment, bank files and payment files (BC66, BC68, BC70) |
 | [EV-407a92f2-e62a-4ccc-8429-87ca700998d6](evidence/ev-407a92f2-e62a-4ccc-8429-87ca700998d6.md#ev-407a92f2-e62a-4ccc-8429-87ca700998d6) | Handing an invoice to a Peppol provider, mock only (BC38) |
 | [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md#ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a) | Open parts of BC2 to BC30 |
+| [EV-deff898a-157f-40e9-9584-8be01045b859](evidence/ev-deff898a-157f-40e9-9584-8be01045b859.md#ev-deff898a-157f-40e9-9584-8be01045b859) | Defects reported by customers (BC64) |
+| [EV-07e25b8e-b7b2-4442-9a00-8f27b68a9c45](evidence/ev-07e25b8e-b7b2-4442-9a00-8f27b68a9c45.md#ev-07e25b8e-b7b2-4442-9a00-8f27b68a9c45) | Acceptance records (BC65) |
 | [EV-d3c4506d-36f3-4d5e-9d90-fb4f1a384b44](evidence/ev-d3c4506d-36f3-4d5e-9d90-fb4f1a384b44.md#ev-d3c4506d-36f3-4d5e-9d90-fb4f1a384b44) | Receiving invoices from a Peppol provider, mock only (BC38) |
 | [EV-b84d2f16-0e5a-47c9-a3d8-19f7e6c25b03](evidence/ev-b84d2f16-0e5a-47c9-a3d8-19f7e6c25b03.md#ev-b84d2f16-0e5a-47c9-a3d8-19f7e6c25b03) | Declaring a subcontractor in Catena, mock only (BC33) |
 | [EV-43072088-8cb8-4422-9c6b-5672d7f57e5a](evidence/ev-43072088-8cb8-4422-9c6b-5672d7f57e5a.md#ev-43072088-8cb8-4422-9c6b-5672d7f57e5a) | Documents of a project, and photos of events and signed papers (BC40, BC43, BC61, BC62) |
 | [EV-36bea4b1-4fc9-40be-82f9-84dfbb3747a2](evidence/ev-36bea4b1-4fc9-40be-82f9-84dfbb3747a2.md#ev-36bea4b1-4fc9-40be-82f9-84dfbb3747a2) | Letters e-mailed from Flie (BC54, BC64, BC66, BC69) |
+| [EV-036ebc4e-b83a-4421-a997-fda3364bb671](evidence/ev-036ebc4e-b83a-4421-a997-fda3364bb671.md#ev-036ebc4e-b83a-4421-a997-fda3364bb671) | Empty register columns, information never given, and one snag as proof (BC52, BC79, BC92) |
+| [EV-7b0e2c41-5d3f-4a86-9c1e-28f6d7a4b935](evidence/ev-7b0e2c41-5d3f-4a86-9c1e-28f6d7a4b935.md#ev-7b0e2c41-5d3f-4a86-9c1e-28f6d7a4b935) | Four regional rules, the Brussels and Walloon notices, leak loss and Brussels boilers (BC39, BC56, BC57) |
+| [EV-7e01a5af-84f0-47e8-b2d9-f18281ee9b96](evidence/ev-7e01a5af-84f0-47e8-b2d9-f18281ee9b96.md#ev-7e01a5af-84f0-47e8-b2d9-f18281ee9b96) | Handover files in one download, later prevention measures, a covering letter, a privacy notice for customers and CSV bank exports (BC40, BC59, BC61, BC63, BC66) |

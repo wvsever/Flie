@@ -12,7 +12,7 @@
  */
 
 /** Changes with every change to a row, so a printed or quoted list can be told apart. */
-export const INVENTORY_VERSION = { number: 16, date: '2026-12-24' } as const;
+export const INVENTORY_VERSION = { number: 17, date: '2026-12-24' } as const;
 
 export interface Text {
   readonly en: string;
@@ -2197,6 +2197,148 @@ export const INVENTORY: readonly Obligation[] = [
     adrs: ['0093'],
   },
   {
+    id: 'OBL-d4884b1e-174e-4266-afc6-e683dbbec90a',
+    title: text(
+      'Remove asbestos without spreading it (Flanders)',
+      'Asbest verwijderen zonder het te verspreiden (Vlaanderen)',
+      'Enlever l’amiante sans le disperser (Flandre)',
+    ),
+    instruments: ['VLAREM II, art. 6.4.0.1'],
+    from: null,
+    until: null,
+    region: 'flanders',
+    actors: [],
+    trigger: text(
+      'Asbestos is removed, stored or taken away on a site.',
+      'Asbest wordt op een werf verwijderd, bewaard of afgevoerd.',
+      'De l’amiante est enlevé, stocké ou évacué sur un chantier.',
+    ),
+    deadline: null,
+    evidence: null,
+    service: null,
+    coverage: 'advice',
+    note: text(
+      'Once the company switches it on, Flie shows this on an active site in Flanders. It records and reports nothing. The rules for asbestos waste are not included.',
+      'Zodra het bedrijf het aanzet, toont Flie dit op een actieve werf in Vlaanderen. Het legt niets vast en meldt niets. De regels voor asbestafval zitten er niet in.',
+      'Une fois activé par l’entreprise, Flie le montre sur un chantier actif en Flandre. Il n’enregistre et ne notifie rien. Les règles sur les déchets d’amiante n’y figurent pas.',
+    ),
+    rules: [],
+    registers: ['REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740'],
+    tickets: ['BC39'],
+    adrs: ['0197'],
+  },
+  {
+    id: 'OBL-6eb5b6c5-5076-4ed9-b029-7f45b85f0087',
+    title: text(
+      'Discharge pumped groundwater within the limits (Flanders)',
+      'Opgepompt grondwater lozen binnen de grenzen (Vlaanderen)',
+      'Rejeter l’eau pompée dans les limites (Flandre)',
+    ),
+    instruments: [
+      'VLAREM II, arts. 4.2.9.1, 5.53.6.1.3 and 6.2.2.1.2, § 5, and annex 1, rubric 3.8',
+    ],
+    from: null,
+    until: null,
+    region: 'flanders',
+    actors: [],
+    trigger: text(
+      'Water pumped for works is discharged into surface water or a sewer.',
+      'Water dat voor werken is opgepompt, wordt geloosd in oppervlaktewater of een riolering.',
+      'L’eau pompée pour des travaux est rejetée dans une eau de surface ou un égout.',
+    ),
+    deadline: text(
+      'For more than 10 m³ an hour into a sewer, the plant operator’s express agreement first.',
+      'Voor meer dan 10 m³ per uur in een riolering eerst de uitdrukkelijke toelating van de exploitant van de zuivering.',
+      'Pour plus de 10 m³ par heure dans un égout, d’abord l’accord exprès de l’exploitant de la station.',
+    ),
+    evidence: null,
+    service: null,
+    coverage: 'advice',
+    note: text(
+      'Once the company switches it on, Flie shows this on an active site in Flanders. It measures, classifies and notifies nothing.',
+      'Zodra het bedrijf het aanzet, toont Flie dit op een actieve werf in Vlaanderen. Het meet, deelt in en meldt niets.',
+      'Une fois activé par l’entreprise, Flie le montre sur un chantier actif en Flandre. Il ne mesure, ne classe et ne notifie rien.',
+    ),
+    rules: [],
+    registers: ['REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c'],
+    tickets: ['BC39'],
+    adrs: ['0197'],
+  },
+  {
+    id: 'OBL-ed65840c-0dd0-465f-99f9-7f9d2d95420a',
+    title: text(
+      'Keep to the working hours of a site (Brussels)',
+      'De werkuren van een werf volgen (Brussel)',
+      'Respecter les horaires d’un chantier (Bruxelles)',
+    ),
+    instruments: [
+      'Regional Urban Planning Regulation of 21 November 2006, title III, arts. 1, 4 and 6',
+    ],
+    from: null,
+    until: null,
+    region: 'brussels',
+    actors: [],
+    trigger: text(
+      'Works on a building site in Brussels, deliveries included.',
+      'Werken op een bouwwerf in Brussel, ook leveringen.',
+      'Travaux sur un chantier à Bruxelles, livraisons comprises.',
+    ),
+    deadline: text(
+      'Other hours are asked at least ten working days before.',
+      'Andere uren worden minstens tien werkdagen vooraf gevraagd.',
+      'D’autres horaires se demandent au moins dix jours ouvrables avant.',
+    ),
+    evidence: null,
+    service: null,
+    coverage: 'advice',
+    note: text(
+      'Once the company switches it on, Flie shows this on an active site in Brussels. It compares no planned hours and sends no request. Works on the public road have their own rules.',
+      'Zodra het bedrijf het aanzet, toont Flie dit op een actieve werf in Brussel. Het vergelijkt geen geplande uren en verstuurt geen aanvraag. Werken op de openbare weg hebben eigen regels.',
+      'Une fois activé par l’entreprise, Flie le montre sur un chantier actif à Bruxelles. Il ne compare pas les heures prévues et n’envoie aucune demande. Les travaux en voirie ont leurs propres règles.',
+    ),
+    rules: [],
+    registers: ['REG-bc1cc87f-bd32-45b6-8923-1029dd054ccc'],
+    tickets: ['BC39'],
+    adrs: ['0197'],
+  },
+  {
+    id: 'OBL-57c85ded-2621-485a-be9d-1417455e6b6c',
+    title: text(
+      'Declare or get a permit for lowering groundwater (Brussels)',
+      'Een bemaling aangeven of laten vergunnen (Brussel)',
+      'Déclarer un rabattement de nappe ou obtenir un permis (Bruxelles)',
+    ),
+    instruments: [
+      'Brussels government decree of 8 November 2018 on groundwater abstraction, arts. 1, 3 to 5 and 16',
+    ],
+    from: null,
+    until: null,
+    region: 'brussels',
+    actors: [],
+    trigger: text(
+      'Groundwater is lowered with a motor pump for works.',
+      'Grondwater wordt voor werken verlaagd met een motorpomp.',
+      'La nappe est rabattue avec une pompe à moteur pour des travaux.',
+    ),
+    deadline: text(
+      'Before the pumping starts.',
+      'Vóór het oppompen begint.',
+      'Avant le début du pompage.',
+    ),
+    evidence: null,
+    service: null,
+    coverage: 'advice',
+    note: text(
+      'Once the company switches it on, Flie shows this on an active site in Brussels. It files nothing.',
+      'Zodra het bedrijf het aanzet, toont Flie dit op een actieve werf in Brussel. Het dient niets in.',
+      'Une fois activé par l’entreprise, Flie le montre sur un chantier actif à Bruxelles. Il n’introduit rien.',
+    ),
+    rules: [],
+    registers: ['REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c'],
+    tickets: ['BC39'],
+    adrs: ['0197'],
+  },
+  {
     id: 'OBL-618069e8-4e24-4075-9cce-a2f7ccb632ca',
     title: text(
       'Notify or get a permit for lowering groundwater (Flanders)',
@@ -2222,9 +2364,9 @@ export const INVENTORY: readonly Obligation[] = [
     service: null,
     coverage: 'advice',
     note: text(
-      'Once the company switches it on, Flie shows the limits, classes and conditions on a site recorded in Flanders. It records nothing. The rules of Brussels and Wallonia have not been read.',
-      'Zodra het bedrijf het aanzet, toont Flie de grenzen, klassen en voorwaarden op een werf die in Vlaanderen is vastgelegd. Het legt niets vast. De regels van Brussel en Wallonië zijn niet gelezen.',
-      'Une fois activé par l’entreprise, Flie montre les limites, classes et conditions sur un chantier enregistré en Flandre. Il n’enregistre rien. Les règles de Bruxelles et de Wallonie n’ont pas été lues.',
+      'Once the company switches it on, Flie shows the limits, classes and conditions on a site recorded in Flanders. It records nothing. Brussels has its own entry; the rules of Wallonia have not been read.',
+      'Zodra het bedrijf het aanzet, toont Flie de grenzen, klassen en voorwaarden op een werf die in Vlaanderen is vastgelegd. Het legt niets vast. De regels van Brussel staan apart; die van Wallonië zijn niet gelezen.',
+      'Une fois activé par l’entreprise, Flie montre les limites, classes et conditions sur un chantier enregistré en Flandre. Il n’enregistre rien. Bruxelles a sa propre fiche ; les règles de Wallonie n’ont pas été lues.',
     ),
     rules: [],
     registers: ['REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c'],
