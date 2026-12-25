@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { I18n } from '../i18n/i18n.service';
+import { shiftDays } from '../shared/today';
 import { must } from '../testing/must';
 import { settle } from '../testing/settle';
 import FirePermissionPageComponent from './fire-permission';
@@ -194,6 +195,21 @@ describe('FirePermissionPage', () => {
     sent.flush({ ...RECORD, measures, version: 2 });
     await settle(fixture);
     expect(root().querySelector('[role=status]')?.textContent).toContain('Saved.');
+  });
+
+  it('starts a crew message only when the work is planned today or tomorrow', async () => {
+    const link = () => root().querySelector('a.btn[href="/sites/s1"]');
+    await open(PAGE({ record: RECORD }));
+    expect(link()).toBeNull();
+    TestBed.resetTestingModule();
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
+      new Date(),
+    );
+    const { workOrder } = PAGE();
+    await open(
+      PAGE({ record: RECORD, workOrder: { ...workOrder, plannedOn: shiftDays(today, 1) } }),
+    );
+    expect(link()?.textContent).toContain('Write this to the crew');
   });
 
   it('shows what someone else saved first', async () => {
