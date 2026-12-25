@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-1e98d88f-b74e-497c-a2d4-5de98253f3db",
   "kind": "definition",
   "title": "Ghent LEZ fee regulation, arts. 1-3 (consolidated to 17 December 2025): since 1 January 2020 Ghent levies a fee for granting access to the Ghent low-emission zone to certain vehicles that under the Flemish Government decision on low-emission zones (besluit van de Vlaamse Regering) have no access; terms follow the Ghent LEZ regulation; there are three tariff classes: A (M1), B (M2 up to 5 t and N1 up to 3.5 t) and C (M3 above 5 t, N2, N3 and wheeled agricultural or forestry tractors T)",
@@ -157,6 +157,7 @@
     "Art. 4 is marked as amended by the council in December 2025 with effect from 1 January 2026; the amounts are 2026 base tariffs. Whether this version is still in force on 9 December 2026, and any later amendment, was not verified.",
     "Which vehicles need a paid admission at all, and the definitions (Euro norms, emergency use, ceremonial transport, ambulant trade) follow the Ghent LEZ regulation and the Flemish LEZ decree (other sources such as ghent-lez-regulation-2026), which were not re-read here; the fee regulation does not itself grant access.",
     "Construction machinery that is not an M, N or T vehicle is not listed in the tariff classes; whether it is subject to the LEZ was not determined.",
+    "LR5 improvement 2026-12-25: split by article into lk-2e0b9209-8202-4e4a-9c5e-2cc8cfe24b57 (arts. 1-2: object and start of the fee, definitions renvoi) and lk-5687a211-47f8-4445-9c82-6834cb4b31f2 (art. 3: tariff classes); the three articles have separate headings and can be amended separately. The original text is kept for history.",
     "Research proposition reviewed by Opus against the saved texts, not validated: not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -167,14 +168,13 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
-    "propositionSha256": "fd14cfa0b450519d508564d5ea8b1913c9f6381c79d17a6fbfac2dcb2da3e6af",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): arts. 1 to 3 of the Ghent LEZ fee regulation still support the fee and tariff classes; main's corrections (Flemish Government decision rather than decree, 'certain vehicles', the M3 and N2/N3 mass limits) match the saved text."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining three separately headed articles of the Ghent LEZ fee regulation: the object and start of the fee (art. 1) with the definitions renvoi (art. 2), and the classification into tariff classes A, B and C (art. 3). Split by article; original meaning and history are kept.",
+    "successorIds": [
+      "lk-2e0b9209-8202-4e4a-9c5e-2cc8cfe24b57",
+      "lk-5687a211-47f8-4445-9c82-6834cb4b31f2"
+    ]
   }
 }

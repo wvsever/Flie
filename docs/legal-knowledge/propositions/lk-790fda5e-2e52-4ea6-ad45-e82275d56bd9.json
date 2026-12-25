@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-790fda5e-2e52-4ea6-ad45-e82275d56bd9",
   "kind": "obligation",
   "title": "Brussels waste ordinance arts. 23 and 24, § 1: the first producer or other holder treats its waste itself or has it treated by a dealer, installation, undertaking or collector, keeps responsibility for the full recovery or disposal when handing it over, must be able to prove how non-hazardous non-household waste was treated (own register, a contract or document from the installation, or a written contract or document from the collector or dealer confirming regular collection), and bears the cost of waste management",
@@ -199,6 +199,7 @@
     }
   ],
   "limitations": [
+    "LR5 improvement 2026-12-25: split into lk-7857f08e-3e8d-4074-89b9-fbe6c9a6a31a (art. 23 §§ 1 and 3), lk-fc5368c4-264a-48ba-b506-7c4ea6d918cd (art. 23 § 4), lk-10de9b6f-de03-4c09-90a7-6f5405775dd2 (art. 24 § 1) and lk-a216e252-d4db-466a-ae6d-64cbea291828 (art. 23 § 2). The Brudalex traceability rules stated here are held by lk-2d31bc4a-4496-4e71-836c-86cfe6f66282, lk-3b7ce4ab-0bc8-4279-90f5-386afac3e062, lk-e4e2a16f-053a-4bb8-b41e-ecb956203267 and lk-583680d9-c0ab-4506-bdfe-4987256f825d. This record is kept unchanged otherwise as history.",
     "Research package rq-66c1fdbe306dc206e4b53e2a2ff91a8a (batch P1-104). Source: Brussels ordinance of 14 June 2012 on waste, Dutch consolidated text (Justel) with amendments up to 18 February 2025 as archived; whether a later amendment changed the quoted wording on 9 December 2026 was not verified.",
     "The Government may set the form and content of the contract or proof document and the control rules (art. 23, § 4, last paragraph); Brudalex arts. 1.3 to 1.7 (archived Justel consolidation brussels-brudalex-2016, text updated to 13 February 2025) were read for the follow-up of 10 December 2026 and are recorded above; the exceptions of art. 1.6, §§ 2 and 3 (handover to certain installations, yearly documents for non-hazardous waste collected at the first producer) were read but not detailed. Point 3° was replaced with effect from 1 January 2016 and part of it was repealed in 2021. Flie can keep such contracts and documents per site as the company's own evidence; it must not state that a document satisfies the legal proof requirement.",
     "Research proposition only; no executable rule and not legal advice. Empty claim collections mean nothing was recorded, not that no further conditions, exceptions or deadlines exist."
@@ -217,14 +218,15 @@
       "report": "docs/legal-knowledge/research-results/p1-101-105-followup.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-c7c04735-ee42-4472-93d3-adda0b5d6c4a",
-    "propositionSha256": "4847a37abc68f5cc0e7dddf4c89740112521c211377f795aafb0653bdf88a7e4",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): arts. 23 and 24 still support the treatment duty, responsibility, proof and cost; the added Brudalex arts. 1.4 § 3, 1.6 §§ 1 and 4 and 1.7 § 2, 3 quotes are exact and the third-party-site reading is flagged as a reading."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record: art. 23 §§ 1-4 and art. 24 § 1 of the waste ordinance have different actors and triggers (treatment duty, delivery duty of collectors and transporters, proof duty for non-hazardous non-household waste, cost bearing), and the Brudalex traceability conditions repeat rules held by other records. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-7857f08e-3e8d-4074-89b9-fbe6c9a6a31a",
+      "lk-fc5368c4-264a-48ba-b506-7c4ea6d918cd",
+      "lk-10de9b6f-de03-4c09-90a7-6f5405775dd2",
+      "lk-a216e252-d4db-466a-ae6d-64cbea291828"
+    ]
   }
 }
