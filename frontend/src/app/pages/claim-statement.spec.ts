@@ -297,4 +297,60 @@ describe('ClaimStatementPage (BC25)', () => {
     expect(text('[role="alert"]')).toContain('This claim no longer exists.');
     expect(root().querySelector('form')).toBeNull();
   });
+
+  it('notes what the authority accepted, and keeps it only for a line claimed the same', async () => {
+    const order: ClaimLine = {
+      ...GUTTER,
+      kind: 'order',
+      itemKey: null,
+      description: 'Order 3',
+      unit: 'lump-sum',
+      unitPriceCents: 10_000,
+      listedThousandths: null,
+      quantityThousandths: 1_000,
+    };
+    const lines = [{ ...GUTTER, quantityThousandths: 20_000 }, order];
+    await load([{ ...SECOND, amountCents: 95_000 }], [{ claimId: 'c2', lines }]);
+    const summary = (): string => text('[data-accepted]');
+    expect(summary()).toBe('No correction noted.');
+    type('Zinc gutter: claimed', 'a lot');
+    await settle(fixture);
+    expect(text('flie-claim-accepted')).toContain('Type an amount');
+    type('Zinc gutter: claimed', '800');
+    type('Order 3: claimed', '100');
+    await settle(fixture);
+    expect(summary()).toContain('€900.00 is accepted: €50.00 less than claimed');
+
+    await click('Save the corrections');
+    // An amount equal to the claimed one is no correction, and the claim keeps its amount.
+    const corrected = [
+      { ...lines[0], acceptedCents: 80_000 },
+      { ...order, acceptedCents: null },
+    ];
+    const sent = http.expectOne(PUT);
+    expect(sent.request.body).toEqual({ version: 1, amountCents: 95_000, lines: corrected });
+    sent.flush({ claim: { ...SECOND, amountCents: 95_000, version: 2 }, lines: corrected });
+    await settle(fixture);
+    expect(text('.notice')).toContain('the claim itself stays €950.00');
+
+    // Another order in the statement leaves the gutter's correction; another quantity drops it.
+    type('Unit price without VAT', '200');
+    await settle(fixture);
+    expect(root().querySelector('flie-claim-accepted')).toBeNull();
+    await submit();
+    const second = http.expectOne(PUT);
+    expect(second.request.body).toMatchObject({
+      amountCents: 105_000,
+      lines: [{ acceptedCents: 80_000 }, { unitPriceCents: 20_000 }],
+    });
+    second.flush({
+      claim: { ...SECOND, amountCents: 105_000, version: 3 },
+      lines: (second.request.body as { lines: ClaimLine[] }).lines,
+    });
+    await settle(fixture);
+    type('Quantity in this claim (', '21');
+    await submit();
+    const third = http.expectOne(PUT).request.body as { lines: ClaimLine[] };
+    expect(third.lines[0]?.acceptedCents ?? null).toBeNull();
+  });
 });

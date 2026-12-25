@@ -66,6 +66,17 @@ test('the office marks a public contract, records a claim and sees its periods',
   ).toBe(true);
   await expectNoAxeViolations(page);
 
+  // What the authority's record accepts for a line; the claim itself stays.
+  const accepted = page.getByRole('region', { name: 'What the authority accepted' });
+  await expect(accepted).toContainText('No correction noted.');
+  await accepted.getByLabel(/^Zinc gutter/).fill('28500');
+  await expect(accepted).toContainText('€29,535.00 is accepted: €1,500.00 less than claimed');
+  await accepted.getByRole('button', { name: 'Save the corrections' }).click();
+  await expect(page.getByRole('status')).toContainText('the claim itself stays €31,035.00');
+  await expectNoAxeViolations(page);
+  await page.reload();
+  await expect(accepted.getByLabel(/^Zinc gutter/)).toHaveValue(/^28500/);
+
   await page.getByRole('link', { name: 'Projects & sites' }).first().click();
   await row.getByText('Public works contract', { exact: true }).click();
   await expect(claim).toContainText('€31,035.00');
