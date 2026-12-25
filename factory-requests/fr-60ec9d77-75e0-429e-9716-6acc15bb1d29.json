@@ -1,0 +1,485 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-60ec9d77-75e0-429e-9716-6acc15bb1d29",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2387,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-a01e2be8b6c45f250d73891a",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a"
+      },
+      "baseCommit": "ea13c6262a7943e897a756a37853b492066cda4e",
+      "startedAt": "2026-12-24T23:57:37Z",
+      "completedAt": "2026-12-25T00:14:56Z",
+      "assigned": [
+        "lk-68ad1be7-29c9-408b-a090-c9d12e82293d",
+        "lk-7a052e0b-d4e8-496a-9ef6-0f27d2407033",
+        "lk-8c58ee6a-e30a-47f4-8be0-271b265b8ae1",
+        "lk-8ddf65e8-de23-420c-914b-9b010ff4e51e",
+        "lk-8ecab534-4488-4667-b826-282b7e617789",
+        "lk-98a43b64-1007-49e1-a977-4986122757cf",
+        "lk-9eb6bc73-e24c-4948-9d94-9935a9c51d33",
+        "lk-a839a181-b903-4834-a14b-8794642fd9a7",
+        "lk-ab684187-6a0b-48b5-92cd-5d4a9dcb9706",
+        "lk-b901365a-3103-4107-96ce-9992eaeef073"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-68ad1be7-29c9-408b-a090-c9d12e82293d",
+          "inputSha256": "0e5973231e162213698d02ce668382c6456c31adb20b63c099da58fa3255e5ef",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record joins five independently amendable rules of art. 5.189 with different actors and consequences: \u00a7 4 (works comply with planning and energy law; the agency may inspect on site), \u00a7 5 (care-dwelling calculation per category), \u00a7 6 (eligible investment amount: invoiced cost excl. VAT, minimum EUR 1,000 and per-category maxima), \u00a7 7 (dwelling in the Flemish Region, grid connection or first use before 1 January 2006) and \u00a7 8 (rebuilding excluded). The wording of each was verified against the archived version 1535853 (from 1 January 2026, no end date, no future version archived) and is correct, but one record per rule is required.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Split into successors for \u00a7 4 (compliance and agency inspection), \u00a7 5 (care dwelling), \u00a7 6 (eligible investment amount, minimum and maxima; keep the \u00a7 9 second-sentence carve-out reference), \u00a7 7 (location and pre-2006 connection/first-use condition) and \u00a7 8 (rebuilding exclusion, referring to Energiebesluit art. 1.1.1 \u00a7 2, 47/2\u00b0, not archived here); retain this record as SPLIT with successor edges.",
+              "rootCause": "COMPOUND",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/quantities/0",
+              "explanation": "\u00a7 6 refers to the invoices of art. 5.191 \u00a7 1 (two-year window, invoice in the name of the applicant, contractor invoicing under VAT royal decree no. 1); the amount successor should reference that rule (lk-c9a2fb41) rather than state the investment amount as invoice totals in general.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a DEPENDS_ON reference to the art. 5.191 \u00a7 1 record in the \u00a7 6 successor.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9bce90d1d83e76fdcab6ad29",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-935d6ecb506116c88a83fd09",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3510e8d61cd7c3dcc8cf01e4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6bd16e53a7ef76b59c53ff96",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9f221693726ca0ee2ecfbe0e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fb0a392ad11f1612f02ff194",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-35edb1bf69889c5331b2f853",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Energiebesluit van 19 november 2010 art. 1.1.1 \u00a7 2, 47/2\u00b0 (definition of herbouw): not read in this review",
+            "Vlaamse Codex Ruimtelijke Ordening art. 4.2.4 (zorgwoning): not read"
+          ],
+          "attestation": {
+            "propositionSha256": "0e5973231e162213698d02ce668382c6456c31adb20b63c099da58fa3255e5ef",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish regional renovation-allowance rule; a Belgian construction company is concerned only as the contractor whose works and invoices the client uses, not as the addressee.",
+            "blind": true
+          },
+          "notes": "Text of \u00a7\u00a7 4-8 matches the archive; blocking issue is compound structure only."
+        },
+        {
+          "propositionId": "lk-8c58ee6a-e30a-47f4-8be0-271b265b8ae1",
+          "inputSha256": "87fb7bd90461a5f7082f4a25ad36b772ffdc1ee4b2f7487113e5b693e286585c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-725a7450bb705e8d4032ede0",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "mechanical context match; unrelated provision"
+            },
+            {
+              "passageId": "p-59e35640296a3abc938e7354",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a776ac00eec56d51154acdfe",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "mechanical context match; unrelated provision"
+            }
+          ],
+          "unreadSources": [
+            "Flemish government decrees of 21 December 2018, 30 October 2015 and 18 December 1992: not read (only named in art. 5.204)"
+          ],
+          "attestation": {
+            "propositionSha256": "87fb7bd90461a5f7082f4a25ad36b772ffdc1ee4b2f7487113e5b693e286585c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish adaptation-premium (aanpassingspremie) rule addressed to the applicant and agency; a construction company is concerned only as the contractor whose invoices the applicant uses.",
+            "blind": true
+          },
+          "notes": "Art. 5.204 (version 1412802, from 1 January 2021, no end date) read in full; all four invoice exclusions correctly stated. Chapter 1 and chapter 2 headings confirmed in the archived table of contents; art. 7.44 links the 2018 adaptation-premium decree to chapter 2. Currency limitation kept."
+        },
+        {
+          "propositionId": "lk-8ddf65e8-de23-420c-914b-9b010ff4e51e",
+          "inputSha256": "74f872d94c63dc9062291af0a189b0252d5500c6c437fefd85df3e7af02da783",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "Art. 5.194 contains two independently amendable rules with different triggers and consequences: (a) the first subparagraph bars a holder of a pre-1 July 2025 allowance from applying for the same category for the same dwelling for five years; (b) the second and third subparagraphs bar reuse of invoices already counted for a pre-1 July 2025 allowance or for chapter 2 (the aanpassingspremie). The record joins them.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Split into (a) five-year repeat-application bar for pre-1 July 2025 recipients and (b) invoice non-reuse rule; retain as SPLIT with successor edges.",
+              "rootCause": "COMPOUND",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "LOGIC",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The second subparagraph lists this chapter, Energiebesluit art. 6.4.1/1 (as in force before 1 July 2025) and art. 6.4.1/9 joined by \"en\"; the record turns this into \"or\". Reading it as alternatives is plausible (the pre-July 2025 combined premium) but is an interpretation and should be marked as such.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State the cumulative wording and mark the alternative reading as interpretation.",
+              "rootCause": "MISREAD_TEXT",
+              "evidenceIds": [
+                "e2"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "Chapter 2 of title 3 is the aanpassingspremie (arts. 5.196-5.207) in the same archived source, confirmed by the table of contents; it is not an unread instrument.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Name chapter 2 as the adaptation premium.",
+              "evidenceIds": [
+                "e3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f55f8f05f4b3dc44d80915cf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-06b96f6f112cc5194a622f67",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-868159875e95c5a03d70a8ec",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "mechanical context match; unrelated provision"
+            },
+            {
+              "passageId": "p-7a108166025a0c99da4f5f90",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "mechanical context match; unrelated provision"
+            }
+          ],
+          "unreadSources": [
+            "Energiebesluit arts. 6.4.1/1 and 6.4.1/9 as in force before 1 July 2025: not read"
+          ],
+          "attestation": {
+            "propositionSha256": "74f872d94c63dc9062291af0a189b0252d5500c6c437fefd85df3e7af02da783",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish regional renovation-allowance rule; a Belgian construction company is concerned only as the contractor whose works and invoices the client uses, not as the addressee.",
+            "blind": true
+          },
+          "notes": "Wording of art. 5.194 (version 1527425) and art. 5.193 (1527424) verified."
+        },
+        {
+          "propositionId": "lk-8ecab534-4488-4667-b826-282b7e617789",
+          "inputSha256": "248e3ad4973d1490634a0ac301482b24917d6d3f1509e3680e8170eee1b7f74d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "\u00a7 1 (aim of the works) and \u00a7 2 (exhaustive category list and eligibility of 1\u00b0-6\u00b0) are joined; accepted as one definition of eligible works because \u00a7 1 has no separate actor or consequence. The \u00a7 2 fourth to sixth subparagraphs and \u00a7 3 are recorded separately (lk-e402136b, lk-b7e51807).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e12"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c6217b968390facb620008dd",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "mechanical context match; unrelated provision"
+            },
+            {
+              "passageId": "p-70e6b034a182ec8b5277bc78",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8570c1348485bbb5715fb9ec",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1459c0367d2506cff31218ce",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9bce90d1d83e76fdcab6ad29",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Ministerial decree of 25 February 2026 (technical rules): not read in this review",
+            "Energiebesluit art. 6.4.1/1 criteria: not read"
+          ],
+          "attestation": {
+            "propositionSha256": "248e3ad4973d1490634a0ac301482b24917d6d3f1509e3680e8170eee1b7f74d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish regional renovation-allowance rule; a Belgian construction company is concerned only as the contractor whose works and invoices the client uses, not as the addressee.",
+            "blind": true
+          },
+          "notes": "Art. 5.189 version 1535853 read in full; list, items quoted, U/Ug values and the 1\u00b0-6\u00b0 eligibility sentences are correct."
+        },
+        {
+          "propositionId": "lk-98a43b64-1007-49e1-a977-4986122757cf",
+          "inputSha256": "857a521ed448cb8a4307cd4d760c229106a84fcaf511394cfd0b98156f38e0a8",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record joins rules of four articles with different actors and triggers: the applicant's application after the works with the model form and invoices (art. 5.201 first and fourth subparagraphs), the two-applications-in-ten-years limit and the landlord's three-year bar (art. 5.201 second and third subparagraphs), the agency's acknowledgement, overview and payment deadlines (art. 5.202), the agency's power to request evidence (art. 5.206) and inspection plus two-year retention of payment proofs (art. 5.200 third subparagraph). Each is independently amendable.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Split at least into: application timing and contents (5.201 first and fourth subparagraphs); application-count limits (5.201 second and third subparagraphs, with the landlord limit per dwelling); agency processing and payment deadlines (5.202, with the appeal routes and the reservation of credit commitment); agency evidence and inspection powers with payment-proof retention (5.206 and 5.200). Retain as SPLIT.",
+              "rootCause": "COMPOUND",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e5",
+                "e6",
+                "e7",
+                "e8"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/timing/0",
+              "explanation": "Art. 5.202 last subparagraph makes the definitive decision and payment subject to art. 5.200 first subparagraph and to commitment of the necessary credit; art. 5.197 grants the premium within budget credits. The six-month payment term should carry that reservation.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the reservation to the payment-deadline successor.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e6"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "The landlord limit in art. 5.201 third subparagraph is per premium dwelling (\"voor dezelfde premiewoning\"); the record states the two-in-ten-years limit only for the applicant in general.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State the landlord limit per dwelling.",
+              "evidenceIds": [
+                "e2",
+                "e3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cc1cce1d424e11d92169c700",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-56e2e0692a5638d4e13159b0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b9e47a22c4e22272e0110b1e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-21d00fb02717166c79faaa29",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5222f89cc173a4b940c73992",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5bcf9fe1b16efe9d9485009b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e7a21a54fcd654e04658921a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-29c985816bdef491cdbf1827",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b4b6db1a697e4a6e468260d2",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "mechanical context match; unrelated provision"
+            },
+            {
+              "passageId": "p-be05a0ba324973c518970bd0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-857cc5a32cdaa20de305cd0b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "857a521ed448cb8a4307cd4d760c229106a84fcaf511394cfd0b98156f38e0a8",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish adaptation-premium (aanpassingspremie) rule addressed to the applicant and agency; a construction company is concerned only as the contractor whose invoices the applicant uses.",
+            "blind": true
+          },
+          "notes": "Arts. 5.196-5.207 read in full in the archive (versions from 2021, 2022 and 2023, no end dates). Whether new applications are still accepted on the review date remains unverified, as the record says."
+        },
+        {
+          "propositionId": "lk-a839a181-b903-4834-a14b-8794642fd9a7",
+          "inputSha256": "5d46b61704dce237fb5a28b9259b37c4e54f4143d35bbc7999fd7a7e5186b73c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-3010681a894f7d09f07470be",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "mechanical context match; unrelated provision"
+            },
+            {
+              "passageId": "p-0022a405b68319ea46e11655",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6adef4ee871791f69adbffe5",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "5d46b61704dce237fb5a28b9259b37c4e54f4143d35bbc7999fd7a7e5186b73c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish regional renovation-allowance rule; a Belgian construction company is concerned only as the contractor whose works and invoices the client uses, not as the addressee.",
+            "blind": true
+          },
+          "notes": "Art. 5.186 version 1448046 (from 1 July 2022, no end date) read in full; definitions 1\u00b0-5\u00b0 and 8\u00b0 correctly stated; 6\u00b0-7\u00b0 bounded in limitations. A definitions article with one consequence (meaning of terms for the chapter) is a justified single record."
+        }
+      ],
+      "blocked": [
+        {
+          "propositionId": "lk-7a052e0b-d4e8-496a-9ef6-0f27d2407033",
+          "reason": "DIGEST_CHANGED: the record changed on main after this claim was prepared (claimed digest 070b64bb43ea6f95d1410dd7f84031d74d4dd28c0d9a23f57c7e9724268ad6f0); it was reviewed only at that superseded digest and not at its current digest, so it needs a fresh package."
+        },
+        {
+          "propositionId": "lk-9eb6bc73-e24c-4948-9d94-9935a9c51d33",
+          "reason": "DIGEST_CHANGED: the record changed on main after this claim was prepared (claimed digest 344058064e4c029568152d1e49c7a6ff6e2b21139dfa5b2c18e229be4b4a9ea4); it was reviewed only at that superseded digest and not at its current digest, so it needs a fresh package."
+        },
+        {
+          "propositionId": "lk-ab684187-6a0b-48b5-92cd-5d4a9dcb9706",
+          "reason": "DIGEST_CHANGED: the record changed on main after this claim was prepared (claimed digest 9a363bdabaa486aba6810195e9a9319bfe9c755f21444c57d044b405eb50f241); it was reviewed only at that superseded digest and not at its current digest, so it needs a fresh package."
+        },
+        {
+          "propositionId": "lk-b901365a-3103-4107-96ce-9992eaeef073",
+          "reason": "DIGEST_CHANGED: the record changed on main after this claim was prepared (claimed digest 1a56e3d6f30b5f98d8cf29ad4fccbcb605dcdcd982f91a054b2a2a2a276e901a); it was reviewed only at that superseded digest and not at its current digest, so it needs a fresh package."
+        }
+      ],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 13.7
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 7.9
+        }
+      ],
+      "notes": "Blind initial review against the archived Codex Vlaanderen consolidation of the Besluit Vlaamse Codex Wonen van 2021 (SHA-256 01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f); every cited article read in full in its only archived version; no future versions archived for these articles. Duplicate search over propositions/ titles and cited passages found no active duplicate. Four members (lk-7a052e0b, lk-9eb6bc73, lk-ab684187, lk-b901365a) changed on main after preparation (submit.result fr-c42bc290-6566-4211-b82e-fdf5392fa89e answered STALE DIGEST_CHANGED) and are reported as blocked."
+    }
+  },
+  "baseCommit": "05e6c401906bafe7d61bc211098fb1c4582b3c53",
+  "createdAt": "2026-12-25T00:15:05Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
