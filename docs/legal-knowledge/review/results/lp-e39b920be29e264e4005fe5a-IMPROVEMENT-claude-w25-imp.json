@@ -1,0 +1,457 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e39b920be29e264e4005fe5a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "672642ae5213b4dbbc75035688e2925921de6d76",
+  "startedAt": "2026-12-25T20:15:30Z",
+  "completedAt": "2026-12-25T20:31:21Z",
+  "assigned": [
+    "lk-a0aeede0-3e44-43cd-99b8-f90a41631124",
+    "lk-a27dba35-1cf4-4a2c-8c6b-a10a379ccf33",
+    "lk-a494f399-63e0-4718-a997-d67ca7c49b1c",
+    "lk-a6750baf-7438-4b82-93de-b90df731c9ab"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a0aeede0-3e44-43cd-99b8-f90a41631124",
+      "inputSha256": "72285fdfb87c7fbce7246dc59766a2a3048a25edb824ace42ef56b7f4823dc38",
+      "outputSha256": "f3bdc0da7bd24a6a98305779e6658ed4d57e16c662c988c18a6c7731bb23634d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-cf64e87b-9f60-4e71-b2ac-b28fbd34e200",
+        "lk-2c2bb4e9-62f9-4db4-b9a0-42ac334c1be1",
+        "lk-0e43bbf9-bbf0-40d8-bf88-bfbfebe2d71d"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[initial review 1, f1] The record joins three separately operative rules of art. 6.2.2.1.1 (version from 4 October 2014, unchanged in the 13 December 2026 Codex copy) with a fourth rule from another instrument part: (1) the scope of section 6.2.2 (§ 1: the four listed discharges and individual pre-treatment installations, only in municipalities with a definitive zoning plan); (2) the substantive default of § 2 that domestic wastewater outside the treatment zones follows the conditions for the individually optimised outlying area unless connection to the central or collectively optimised area is possible; (3) the referral of § 3 to part 4 for other domestic wastewater above 600 m³ a year; and (4) the classification of that discharge without treatment under rubric 3.2, 2°, a) class 3 and b) class 2 of annex 1 (version 1553162 from 3 November 2026). § 2 decides which discharge conditions apply and can be amended independently of the scope list; the rubric 3.2 class assignment is a classification-list rule, not part of art. 6.2.2.1.1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7", "e8", "e9", "e13", "e14", "e15"],
+          "proposedCorrection": "Keep this record as the scope rule of § 1 (e1 to e7, with the rubric 3 note 2 a), b) and h) items as consistency context only). Move § 2 (e8) to its own record on the conditions applying to domestic wastewater outside the treatment zones, and state § 3 (e9) only as a referral limitation; state the rubric 3.2 classes (e13 to e15) in a classification record, not as an exception of this scope rule.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against art. 6.2.2.1.1 §§ 1 to 3 (version from 4 October 2014) and subrubric 3.2 (version 1553162): § 2 sets which discharge conditions apply and the classes come from the classification list. Split into lk-cf64e87b-9f60-4e71-b2ac-b28fbd34e200 (scope of § 1 with the referral of § 3), lk-2c2bb4e9-62f9-4db4-b9a0-42ac334c1be1 (§ 2) and lk-0e43bbf9-bbf0-40d8-bf88-bfbfebe2d71d (classes of subrubric 3.2, 2°); the original is kept as SPLIT with its text.",
+          "resolutionEvidence": [
+            "p-6faa975d393413120da213da",
+            "p-bd925775a03119aa2c496c7f",
+            "p-1bf77ef008f2f82df17f6226",
+            "p-feb5ff32856e85da5a15671c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[initial review 1, f2] The limitation on the historical art. 6.2.1.2 § 3 hierarchy and the current cascade of art. 5.53.6.1.3 concerns another record and another article; it does not bound this scope rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Drop the limitation or reduce it to a pointer to the dewatering records.",
+          "resolutionNote": "In lk-cf64e87b-9f60-4e71-b2ac-b28fbd34e200 the art. 6.2.1.2 limitation is reduced to a pointer: section 6.2.1 is repealed (Codex heading) and its older order does not bound the scope.",
+          "resolutionEvidence": ["p-f4a738f4a0c32c6646e41b2e"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[earlier final review 1, f1] The record leaves unresolved whether discharge of water from a classified dewatering is a non-classified discharge, and names only domestic wastewater above 600 m³ as going to part 4. The archived texts settle this. Rubric 3.8, in the same source version 1553162 the record cites (passage p-038ce67f10dff6c94c3455a6), classifies the discharge of dewatering water from a dewatering classified under 53.1 1°, 53.2 or 53.5, with its own unclassified cases a) to d). Art. 4.2.1.1 (from 8 April 2025) puts rubric 3.8 discharges under part 4, and art. 4.2.9.1 sets their conditions; division 6.2.2 is headed 'Niet-ingedeelde lozingen'. As written, a contractor may take the lighter section 6.2.2 to cover a classified discharge.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e12"],
+          "proposedCorrection": "Add the exception: discharge of dewatering water classified under rubric 3.8 falls under part 4 (arts. 4.2.1.1 and 4.2.9.1), not section 6.2.2. State the four unclassified cases of rubric 3.8 next to rubric 3 note 2 h), and replace the 'not stated and was not resolved' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: rubric 3.8 (version 1553162) classifies discharges of dewatering water from a dewatering of 53.1, 1°, 53.2 or 53.5; art. 4.2.1.1 (from 8 April 2025) applies chapter 4.2 to dewatering water of rubric 3.8 and art. 4.2.9.1 § 1 applies to it; section 6.2.2 is headed 'Niet-ingedeelde lozingen'. Added as an exception in lk-cf64e87b-9f60-4e71-b2ac-b28fbd34e200, with the unclassified cases left to lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac and lk-5ab0ef1b-ca7f-434b-b934-b3ceeb890506; the unresolved limitation is replaced.",
+          "resolutionEvidence": [
+            "p-038ce67f10dff6c94c3455a6",
+            "p-c26d8e280186c83daef79937",
+            "p-9594fc4aefe84d6c98cbbaec",
+            "p-f4a738f4a0c32c6646e41b2e"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[earlier final review 1, f2] 'individueel te optimaliseren buitengebied' is rendered as 'individually optimised outlying area' in the title and second condition. The source separates areas already optimised from those still to be optimised.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Write 'individually to-be-optimised outlying area' in both places.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "'individueel te optimaliseren buitengebied' is rendered as 'individually to-be-optimised outlying area' in lk-2c2bb4e9-62f9-4db4-b9a0-42ac334c1be1 and lk-0e43bbf9-bbf0-40d8-bf88-bfbfebe2d71d.",
+          "resolutionEvidence": ["p-bd925775a03119aa2c496c7f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6faa975d393413120da213da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd925775a03119aa2c496c7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf77ef008f2f82df17f6226",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a21df2a304171c44103cddb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb5ff32856e85da5a15671c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-038ce67f10dff6c94c3455a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26d8e280186c83daef79937",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9594fc4aefe84d6c98cbbaec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a738f4a0c32c6646e41b2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ad620e55d7ca9b37cffb095",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a27dba35-1cf4-4a2c-8c6b-a10a379ccf33",
+      "inputSha256": "0fda9ef424737f5ae554ce9cb6aae2564aebb791c21f18162655a3f07ceed870",
+      "outputSha256": "a8011755bd611da438b20ff6777d4819e26010bd39569ce43a7120a751867304",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[initial review 1, f1] Chapter 4.4 (Beheersing van luchtverontreiniging) opens with art. 4.4.1.1 (version from 4 October 2014, open-ended in the 13 December 2026 Codex copy), the general provision of section 4.4.1 that precedes art. 4.4.1.2. Its text is not archived: both Codex copies print it as '...'. The record limits the rule to classified installations on the strength of the part 4 heading alone, does not mention art. 4.4.1.1 and does not list it as unread, although a chapter scope article can narrow or exclude installations (for example combustion installations governed by part 5).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Archive and read art. 4.4.1.1; until then add a limitation that the chapter 4.4 scope article is unread and that the scope of the rule among classified installations is UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "VLAREM II art. 4.4.1.1 (version from 4 October 2014), text not archived (Codex prints '...').",
+          "resolutionNote": "The archived decree of 16 May 2014 settles it: art. 78 'Artikel 4.4.1.1 van hetzelfde besluit wordt opgeheven.', in the series of amendments of the decree of 1 June 1995 that art. 45 opens; the Codex prints the 4 October 2014 version of art. 4.4.1.1 only as '...'. Section 4.4.1 therefore holds no scope article that narrows art. 4.4.1.2; this is added as a condition with the three quotations.",
+          "resolutionEvidence": [
+            "p-d27c00e9d8f4e15d0b3214ea",
+            "p-0366ee35219b9ec3681ac598",
+            "p-4f0c3610572f225759024bb0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[initial review 1, f2] applicationFrom is KNOWN 2026-12-12, the start of the current version of the art. 1.1.2 definitions, while the rule itself is older with an unknown start; the note explains this, but a KNOWN application date that the rule demonstrably predates can mislead.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Prefer UNKNOWN for the rule's start, with the 2026-12-12 definition version stated as the version of the dependency.",
+          "resolutionNote": "applicationFrom is now UNKNOWN: the Codex prints art. 4.4.1.2 as '(... - ...)'; the 12 December 2026 version of the art. 1.1.2 definitions is kept in the note.",
+          "resolutionEvidence": ["p-ce52cfd9497f351fdaef3518"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[initial review 2, f1] applicationFrom is KNOWN 2026-12-12, the version start of the art. 1.1.2 definitions, while the record itself says art. 4.4.1.2 is older and its start is not shown. A KNOWN start that the rule did not have may mislead a consumer about earlier periods.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Use status UNKNOWN for the rule's start (keep the note that the quoted definitions stand in their version from 12 December 2026), or model the definition version as an interval.",
+          "resolutionNote": "Same change: applicationFrom UNKNOWN with the definition version in the note.",
+          "resolutionEvidence": ["p-ce52cfd9497f351fdaef3518"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da61c8f00bf927f7bcbc6c11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce52cfd9497f351fdaef3518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d27c00e9d8f4e15d0b3214ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0366ee35219b9ec3681ac598",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f0c3610572f225759024bb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb76c6223931f657d2208031",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a494f399-63e0-4718-a997-d67ca7c49b1c",
+      "inputSha256": "954cb3269ffc0bdb67a32c47d1bd988c4d7b927a320779beb45e2e864cfda98d",
+      "outputSha256": "248c66a679eb6cd31863d453c572042e0bd430b1d6d61198274e0df98ba199d3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[initial review 1, f1] Art. 5.2.5.6.3 is in section 5.2.5 (monolandfills for dredging spoil from surface waters of the public hydrographic network). Its scope article 5.2.5.1.1 (version from 23 February 2017) applies the section to installations of rubric 2.3.7, a) (in annex 1, version from 3 November 2026: monostortplaatsen voor bagger- of ruimingsspecie, class 1), 'unless otherwise provided in the applicable regulations or in the environmental permit', and allows the permit to deviate from the section's conditions provided Directive 1999/31/EC is complied with. The record states none of this: it reads as a duty of any landfill operator, without the dredging-spoil scope, the rubric or the permit derogation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: the operator of a monolandfill for dredging or clearance spoil (section 5.2.5; rubric 2.3.7, a)); add the exception that applicable regulations or the environmental permit may provide otherwise and the permit may deviate subject to Directive 1999/31/EC (art. 5.2.5.1.1); retitle accordingly with the article number.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Title, actor and conditions now state section 5.2.5 (monolandfills for dredging spoil) and rubric 2.3.7, a) (class 1, version 1553162) with art. 5.2.5.1.1 (version from 23 February 2017); its 'unless otherwise provided' clause and the permit deviation subject to Directive 1999/31/EC are exceptions.",
+          "resolutionEvidence": [
+            "p-a0b74376fdcf3c78108c966e",
+            "p-a141c62ce520c22f5603ea60",
+            "p-4bc47cd66237cba60e49a3bd"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[initial review 1, f2] § 4 names the approving authorities (OVAM for groundwater controls and measurements, the supervising authority for all other points) and § 5 makes the approved plan part of the official report on final completion; the record says only 'for approval'.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the approving authorities from § 4 as context.",
+          "resolutionNote": "§ 4 (OVAM for groundwater controls and measurements, the supervising authority for the rest) and § 5 (approved plan part of the official report) added as a condition with quotations.",
+          "resolutionEvidence": ["p-22658fa13535e8b810aba256", "p-b0b831da3c4246752330e22c"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[initial review 2, f1] Art. 5.2.5.6.3 is in section 5.2.5 'Monostortplaatsen voor baggerspecie afkomstig uit de oppervlaktewateren behorende tot het openbaar hydrografisch net', and art. 5.2.5.1.1 ties those conditions to installations of rubric 2.3.7 a). The record gives no conditions and calls the actor 'Landfill operator', so it reads as a duty of every landfill operator.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the scope: operator of a monolandfill for dredging spoil from surface waters of the public hydrographic network (rubric 2.3.7 a), section 5.2.5, art. 5.2.5.1.1), with art. and version (art. 5.2.5.6.3 § 3, from 1 March 2009).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Scope added as in the first finding: operator of a monolandfill for dredging spoil (section 5.2.5, rubric 2.3.7, a), art. 5.2.5.1.1), article and version in the title.",
+          "resolutionEvidence": [
+            "p-a0b74376fdcf3c78108c966e",
+            "p-a141c62ce520c22f5603ea60",
+            "p-4bc47cd66237cba60e49a3bd"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[initial review 2, f2] Art. 5.2.5.1.1 (version from 23 February 2017) applies these conditions 'tenzij anders bepaald in de toepasselijke reglementeringen of in de omgevingsvergunning' and allows the environmental permit to deviate from the section's conditions provided Directive 1999/31/EC is complied with. This qualification is missing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception: unless the applicable regulations or the environmental permit provide otherwise; the permit may deviate on condition that Directive 1999/31/EC is complied with (art. 5.2.5.1.1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both paragraphs of art. 5.2.5.1.1 are quoted and stated as exceptions.",
+          "resolutionEvidence": ["p-a141c62ce520c22f5603ea60"]
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[initial review 2, f3] The record says the plan is submitted 'for approval' without the approving bodies: OVAM for the groundwater controls and measurements and the supervising authority for all other points (§ 4); the approved plan forms part of the official report establishing final completion (§ 5).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the approving bodies of § 4 in a condition or limitation.",
+          "resolutionNote": "Approving bodies of § 4 and § 5 added.",
+          "resolutionEvidence": ["p-22658fa13535e8b810aba256", "p-b0b831da3c4246752330e22c"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[earlier final review 2, f1] The quote is art. 5.2.5.6.3 § 3. Section 5.2.5 applies only to facilities of rubric 2.3.7 a, the monolandfills for dredged material (art. 5.2.5.1.1). The record says \"landfill operator\" and \"monolandfill\" without that limit. Category 1, 2 and 3 landfills have their own rule, art. 5.2.4.5.4 § 3, with a different moment (before the end of the final finishing, not at its end).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: \"Aftercare plan for dredged-material monolandfills\". Actor: \"Operator of a monolandfill for dredged material (rubric 2.3.7 a)\". Add as limitations that other landfills follow art. 5.2.4.5.4 § 3 and that a permit may deviate within Directive 1999/31/EC (art. 5.2.5.1.1).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Scope limited to dredging-spoil monolandfills; a limitation points to art. 5.2.4.5.4 § 3 for category 1, 2 and 3 landfills ('voor' the end of the final finishing), read in its version from 20 September 2013; the permit deviation is an exception.",
+          "resolutionEvidence": ["p-a141c62ce520c22f5603ea60", "p-3a66b2a5273e92aa5b804302"]
+        },
+        {
+          "id": "f7",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[earlier final review 2, f2] The record does not say who approves. Paragraph 4 gives OVAM the groundwater controls and measurements and the supervising authority all other points.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the approving authorities from § 4, or name § 4 in a limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Approving authorities of § 4 added.",
+          "resolutionEvidence": ["p-22658fa13535e8b810aba256"]
+        },
+        {
+          "id": "f8",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[earlier final review 3, f1] Art. 5.2.5.6.3 is in section 5.2.5, on single-waste landfills for dredging spoil from surface waters of the public hydrographic network (rubric 2.3.7, a), art. 5.2.5.1.1). The title says only 'monolandfill' and the actor 'landfill operator'. Other landfills have their own rule, art. 5.2.4.5.4, which asks for the plan before ('voor') the final finishing ends rather than on its completion.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title and actor: operator of a single-waste landfill for dredging spoil (VLAREM II section 5.2.5, rubric 2.3.7, a)). Point to art. 5.2.4.5.4 for other landfills.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Title and actor name section 5.2.5 and rubric 2.3.7, a); the limitation points to art. 5.2.4.5.4 for other landfills.",
+          "resolutionEvidence": ["p-a0b74376fdcf3c78108c966e", "p-3a66b2a5273e92aa5b804302"]
+        },
+        {
+          "id": "f9",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[earlier final review 3, f2] Paragraph 4 names who approves: OVAM for groundwater controls and measurements, the supervising authority for all other points. The title is about approval, but the record does not say by whom.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the two approving authorities with a quote from p-22658fa13535e8b810aba256.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Approving authorities added with the quotation of p-22658fa13535e8b810aba256.",
+          "resolutionEvidence": ["p-22658fa13535e8b810aba256"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a494f39963e0c7188997d67c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-126aea1bd03615119ea944ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22658fa13535e8b810aba256",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0b831da3c4246752330e22c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b74376fdcf3c78108c966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a141c62ce520c22f5603ea60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bc47cd66237cba60e49a3bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a66b2a5273e92aa5b804302",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bd70ce325f0b210fcd56147",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a6750baf-7438-4b82-93de-b90df731c9ab",
+      "inputSha256": "41035aec80bc43f35e3a3677d54c21f4e5820bc51eb84e8faa30578b4b22ac5f",
+      "outputSha256": "691ae012060d7da357a2049473f9b3df888c0f3f63ee66c7e8f1f2ea681eac36",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[initial review 1, f1] applicationFrom is KNOWN 2026-12-12 (latest version of the art. 1.1.2 definitions) while art. 5.30.0.2 itself is undated and older; the note explains it, but UNKNOWN for the rule's own start would be clearer.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the rule's start as UNKNOWN and keep 2026-12-12 as the version of the definitions relied on.",
+          "resolutionNote": "applicationFrom is now UNKNOWN: the Codex prints art. 5.30.0.2 as '(... - ...)'; the definition and scope versions are kept in the note.",
+          "resolutionEvidence": ["e8", "p-cbc7c775456b8f2dc64fc11f"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/2",
+          "explanation": "[initial review 2, f1] The DEPENDS_ON target lk-4183d9ab-3497-4013-acc8-fed04e61e406 (art. 3.1.1 § 5) has lifecycle state SPLIT; its successors are lk-2541596a-90ac-40be-9dcc-7a7965d1447b (first paragraph, acquired right to operate) and lk-24ad7dc6-5ad9-4c3f-874e-0957289cb3cc (second paragraph, changes up to 100 %). The record therefore depends on a record that no longer states the rule as an active proposition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Replace the DEPENDS_ON edge to lk-4183d9ab by edges to the active successors lk-2541596a-90ac-40be-9dcc-7a7965d1447b (e9) and lk-24ad7dc6-5ad9-4c3f-874e-0957289cb3cc (e10).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "lk-4183d9ab-3497-4013-acc8-fed04e61e406 is SPLIT; the DEPENDS_ON edge is replaced by edges to its ACTIVE successors lk-2541596a-90ac-40be-9dcc-7a7965d1447b (art. 3.1.1 § 5, first paragraph, e9) and lk-24ad7dc6-5ad9-4c3f-874e-0957289cb3cc (second paragraph, e10).",
+          "resolutionEvidence": ["e9", "e10", "p-78a75d56aafbb7ca60a2131d"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[initial review 2, f2] applicationFrom is KNOWN 2026-12-12 (version start of the art. 1.1.2 definitions), although the record says art. 5.30.0.2 itself is older with an unknown start.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e6", "e15"],
+          "proposedCorrection": "Use status UNKNOWN for the rule's start and keep the note on the definition versions.",
+          "resolutionNote": "Same change: applicationFrom UNKNOWN.",
+          "resolutionEvidence": ["e8", "p-cbc7c775456b8f2dc64fc11f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-490c1a0244a3d3f030797452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78a75d56aafbb7ca60a2131d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbc7c775456b8f2dc64fc11f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-864c591b-23af-4a84-bc5a-f46a9e41b17b and validate.history fr-531c352b-f40a-4d21-9fe0-31fae3d9dbb5; legal-review.py check; legal-factory.py graph",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph (0 errors) and history valid"
+    }
+  ],
+  "notes": "Corrections of the open findings of the package against the archived VLAREM II Codex texts, the per-rubric classification list (version 1553162) and the decree of 16 May 2014. One record is split into three successors; each changed record needs its full independent review."
+}
