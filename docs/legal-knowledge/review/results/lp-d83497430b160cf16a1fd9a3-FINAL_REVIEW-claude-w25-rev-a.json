@@ -1,0 +1,588 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d83497430b160cf16a1fd9a3",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "14b240e4c81919f5ef41bf28b9d3f241151c1ad0",
+  "startedAt": "2026-12-25T01:10:19Z",
+  "completedAt": "2026-12-25T01:17:25Z",
+  "assigned": [
+    "lk-0e515778-4d8e-4d09-be61-86c983a6734f",
+    "lk-10b86675-59f5-4427-a0f1-9564dac988df",
+    "lk-3453a663-643e-4742-badf-1a0853148f6f",
+    "lk-3f22f18c-d9f9-4686-980f-763ddb67a97e",
+    "lk-43391dac-82b6-47e7-8491-779c8a8689ad",
+    "lk-49c8dc19-9d19-48a2-a12a-3b651b46305e",
+    "lk-556e2f24-443e-488f-91e4-96bdcea8c163",
+    "lk-58d38ec8-dd4f-4f4d-9888-b791b7134ad6",
+    "lk-59d74758-68d9-4ad3-b7bd-ac93a79e3d3a",
+    "lk-6198cbd3-00df-44c5-8244-23f09375d333",
+    "lk-627f89d2-8d75-4af6-98ee-6dcf14602124",
+    "lk-bacf13e3-a57e-4cb4-9645-02832947a281"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e515778-4d8e-4d09-be61-86c983a6734f",
+      "inputSha256": "0cba1768b4a27058d102712e82db5c8ff8eaf89932c273af8fde0a9c7dc9821d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The references to item 21° in the envelope-part and thermal-insulation non-cumulation sentences (e1, e2) were inserted by art. 23, 2° and 3° of the decree of 17 February 2017, which at the same time added the S-level fine as item 21°. Art. 21 of the decree of 17 December 2021 (in force 1 January 2022) replaced items 8° to 22° and moved the S-level fine to 23°, leaving 21° as the fine for unreported technical-installation requirements, without amending those sentences. The record reproduces the in-force text correctly but does not warn that the 21° cross-reference may no longer point to the item the legislator meant.",
+          "proposedCorrection": "Add a limitation: the 21° references date from 2017, when 21° was the S-level item; since 1 January 2022 21° is the unreported technical-installation item and the S-level fine is 23°; the literal in-force text is stated, and the effect of the renumbering on these sentences is unresolved (the decree of 4 December 2020 is not archived).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3769da145e3e7ec711719e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f301e2475006272a87643e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree of 17 February 2017 art. 23 (2017 numbering of 21° and wording of the non-cumulation sentences)"
+        },
+        {
+          "passageId": "p-a015968655581d18654089c3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree of 17 December 2021 art. 21 (replacement of items 8° to 22°)"
+        },
+        {
+          "passageId": "p-5ab220046569b68baec21c40",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 11.1.6/1 § 1: reporter incompatible with contractor"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3453a663-643e-4742-badf-1a0853148f6f": "8fcf8a1a89b80aac9165cc8aa477fe77230193738cac20174790d49382be99e2"
+      },
+      "unreadSources": [
+        "Flemish decree of 4 December 2020 amending art. 13.4.7 of the Energy Decree: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "0cba1768b4a27058d102712e82db5c8ff8eaf89932c273af8fde0a9c7dc9821d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "The actor is the EPB reporter (or VEKA fining the reporter); art. 11.1.6/1 § 1 makes the reporter function incompatible with the contractor profession, so a construction company is not the addressee and the rule matters only indirectly for its building projects."
+      },
+      "notes": "Eight non-cumulation sentences of art. 13.4.7 § 1 (paragraphs 2 to 9), same actor and function; grouped as one exception record, acceptable."
+    },
+    {
+      "propositionId": "lk-10b86675-59f5-4427-a0f1-9564dac988df",
+      "inputSha256": "e6d6a7920555be2213cd3e5435324e6ef231bc4edbc25341ae520ffe46d9804f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3913554242a269a73ef18089",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3769da145e3e7ec711719e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3453a663-643e-4742-badf-1a0853148f6f": "8fcf8a1a89b80aac9165cc8aa477fe77230193738cac20174790d49382be99e2"
+      },
+      "attestation": {
+        "propositionSha256": "e6d6a7920555be2213cd3e5435324e6ef231bc4edbc25341ae520ffe46d9804f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "The actor is the EPB reporter (or VEKA fining the reporter); art. 11.1.6/1 § 1 makes the reporter function incompatible with the contractor profession, so a construction company is not the addressee and the rule matters only indirectly for its building projects."
+      },
+      "notes": "§ 2 verified against version 1540876; provision still in force, practical scope limited to 2006 start declarations."
+    },
+    {
+      "propositionId": "lk-3453a663-643e-4742-badf-1a0853148f6f",
+      "inputSha256": "8fcf8a1a89b80aac9165cc8aa477fe77230193738cac20174790d49382be99e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2a3769da145e3e7ec711719e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65fa56880ba1193199e5d133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce289a8c65f644aa07002043",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3e3270558aba6e7250f0ec6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a015968655581d18654089c3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Amendment history of items 8° to 24°"
+        },
+        {
+          "passageId": "p-5ab220046569b68baec21c40",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex to the Energy Decree of 8 May 2009 (points 2.1.1 to 2.12, consolidated): not archived as a consolidated text",
+        "Flemish decree of 4 December 2020 amending art. 13.4.7 of the Energy Decree: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "8fcf8a1a89b80aac9165cc8aa477fe77230193738cac20174790d49382be99e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "The actor is the EPB reporter (or VEKA fining the reporter); art. 11.1.6/1 § 1 makes the reporter function incompatible with the contractor profession, so a construction company is not the addressee and the rule matters only indirectly for its building projects."
+      },
+      "notes": "All 25 item amounts, the trigger, the five-year limit and the 127° definition checked against versions 1540876 and 1547365 (quotations differ only by m<sup>2</sup> markup). Administrative fines; Criminal Code art. 78 multiplier not relevant."
+    },
+    {
+      "propositionId": "lk-3f22f18c-d9f9-4686-980f-763ddb67a97e",
+      "inputSha256": "f5d4f6623f3e0ccc7bdf4d70d588ea13fcbe9fd4b8b583047fcb1d71eae98586",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae189a9619895107a530e8d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Implementing Flemish Government provisions under art. 11.2.2 (Energiebesluit): not read"
+      ],
+      "attestation": {
+        "propositionSha256": "f5d4f6623f3e0ccc7bdf4d70d588ea13fcbe9fd4b8b583047fcb1d71eae98586",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company that sells, lets or grants a real right on a building it owns is the owner addressed by art. 13.4.10 § 3."
+      },
+      "notes": "§ 3, its non-cumulation with § 2 and § 4 checked against version 1540880; art. 11.2.2 (version 1462760) and art. 13.4.8 (version 1540878) read."
+    },
+    {
+      "propositionId": "lk-43391dac-82b6-47e7-8491-779c8a8689ad",
+      "inputSha256": "22923910eaea63457ff7d1f1d8147a29ebc1f50b04de816d573aa12c2c35615e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "The limitation says the Belgian Official Gazette text of the decree of 17 February 2017 (art. 23, 5°) is not archived and was not read. It is archived on main as be-2017011332-gazette-article (passage p-a6f301e2475006272a87643e). That archived Gazette HTML also prints the cap as '10 euro per m® beschermd volume' (byte 0xAE) while it prints m2 units with the superscript-two character elsewhere, so the authentic text read does not settle the unit either. The record's caution stands, but its statement about the Gazette is outdated.",
+          "proposedCorrection": "Replace the sentence about the unarchived Gazette with: the archived Gazette text of the decree of 17 February 2017 (art. 23, 5°) also prints 'm®'; the unit stays unverified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3769da145e3e7ec711719e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f301e2475006272a87643e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette text of the tenth paragraph as replaced in 2017"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3453a663-643e-4742-badf-1a0853148f6f": "8fcf8a1a89b80aac9165cc8aa477fe77230193738cac20174790d49382be99e2"
+      },
+      "attestation": {
+        "propositionSha256": "22923910eaea63457ff7d1f1d8147a29ebc1f50b04de816d573aa12c2c35615e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "The actor is the EPB reporter (or VEKA fining the reporter); art. 11.1.6/1 § 1 makes the reporter function incompatible with the contractor profession, so a construction company is not the addressee and the rule matters only indirectly for its building projects."
+      },
+      "notes": "Cap paragraph unchanged by the decrees of 17 December 2021 and 10 November 2023 as far as archived."
+    },
+    {
+      "propositionId": "lk-49c8dc19-9d19-48a2-a12a-3b651b46305e",
+      "inputSha256": "07d879d7e191817b1712189efcc64cf7febe3f80c31b4709e3b53b3d763615b3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae189a9619895107a530e8d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Art. 11.2.1 § 3, first paragraph (advertising data): not read in this review"
+      ],
+      "attestation": {
+        "propositionSha256": "07d879d7e191817b1712189efcc64cf7febe3f80c31b4709e3b53b3d763615b3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company advertising its own building for sale or rent is the owner addressed by § 3/1; an agent it uses is fined instead."
+      },
+      "notes": "§ 3/1, its derogation and non-cumulation and § 4 checked against version 1540880."
+    },
+    {
+      "propositionId": "lk-556e2f24-443e-488f-91e4-96bdcea8c163",
+      "inputSha256": "3a044694fbcb9e802365b0ce50ba4094a2b24b1ee42f754ec418a7ab7f60a89c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3769da145e3e7ec711719e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3453a663-643e-4742-badf-1a0853148f6f": "8fcf8a1a89b80aac9165cc8aa477fe77230193738cac20174790d49382be99e2"
+      },
+      "attestation": {
+        "propositionSha256": "3a044694fbcb9e802365b0ce50ba4094a2b24b1ee42f754ec418a7ab7f60a89c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "The actor is the EPB reporter (or VEKA fining the reporter); art. 11.1.6/1 § 1 makes the reporter function incompatible with the contractor profession, so a construction company is not the addressee and the rule matters only indirectly for its building projects."
+      },
+      "notes": "Last paragraph of art. 13.4.7 § 1 verified against version 1540876."
+    },
+    {
+      "propositionId": "lk-58d38ec8-dd4f-4f4d-9888-b791b7134ad6",
+      "inputSha256": "87c46e38223cc0458ec2f45c954648cda06a0d4dde04adf0606478afd95c9c28",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "87c46e38223cc0458ec2f45c954648cda06a0d4dde04adf0606478afd95c9c28",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "The actor is the EPB reporter (or VEKA fining the reporter); art. 11.1.6/1 § 1 makes the reporter function incompatible with the contractor profession, so a construction company is not the addressee and the rule matters only indirectly for its building projects."
+      },
+      "notes": "Split original kept as history (lifecycle SPLIT). Its successors lk-3453a663, lk-0e515778, lk-43391dac, lk-556e2f24 and lk-10b86675 together cover every quotation and add the missing trigger, five-year limit and § 2; the lifecycle and successor list are correct."
+    },
+    {
+      "propositionId": "lk-59d74758-68d9-4ad3-b7bd-ac93a79e3d3a",
+      "inputSha256": "b0a85e31bdc4aaab1ebb68f8910adc70dce67e4a4f98aefd4d92e09e4be80518",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b0a85e31bdc4aaab1ebb68f8910adc70dce67e4a4f98aefd4d92e09e4be80518",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Owner and advertising sanctions of art. 13.4.10 can reach a construction company that sells or lets its own buildings."
+      },
+      "notes": "Split original kept as history (lifecycle SPLIT). Successors lk-3f22f18c (§ 3), lk-49c8dc19 (§ 3/1) and lk-bacf13e3 (§ 3/2) exist and are ACTIVE; the § 3/1/1 quotations are covered by ACTIVE lk-49c28c76. Lifecycle and successor list correct."
+    },
+    {
+      "propositionId": "lk-6198cbd3-00df-44c5-8244-23f09375d333",
+      "inputSha256": "112e50e17c0639c8b9ade36713e43b18d057fceb4d2d3f8d8c45435b372c4809",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e8"],
+          "explanation": "The record joins three distinct norms of art. 14.3.5 with different actors and modalities: the administration's duty to enter the levy in the roll and declare it enforceable before 1 April of the following year (§ 1, first paragraph, designated official), the levy payer's duty to pay within two months after the notice is sent (§ 1, last paragraph), and the levy payer's option to lodge an administrative appeal with the Flemish Tax Service within three months (§ 2, 'kan'), plus the notice-content items of § 1. Each can be breached or exercised independently, and the appeal right has its own nullity conditions and procedure, so a single deadline record is compound.",
+          "proposedCorrection": "Split into (1) the levy payer's payment deadline (two months after the notice is sent), (2) the administrative appeal: within three months after the notice is sent, with the Flemish Tax Service, stating on pain of nullity the payer's name, roll number, levy year and grounds, and (3) the roll deadline for the designated official (or add it to lk-e3b9289d with the roll particulars). Keep the art. 14.3.1 scope and the § 3 reference to title III of the Flemish Tax Code as conditions where they apply.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d8c556b93934b465a332278d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0752401d8da4c1c0861dd5d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8855c8981be4759d9e9996f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0a378f649789ea8c6e6b1e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e2b0a82b11f536af92c9474",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9c48ce0b60fa4a9ba8a48f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec32637ea7b8e688ab9f41e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Title III of the Flemish Tax Code of 13 December 2013 (applied mutatis mutandis by art. 14.3.5 § 3): not read"
+      ],
+      "attestation": {
+        "propositionSha256": "112e50e17c0639c8b9ade36713e43b18d057fceb4d2d3f8d8c45435b372c4809",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Quotations verified against versions 1355429 and 1355425; no ACTIVE duplicate found (lk-e3b9289d states only the roll particulars)."
+    },
+    {
+      "propositionId": "lk-627f89d2-8d75-4af6-98ee-6dcf14602124",
+      "inputSha256": "da38a7dc7289db796fde6eaffd848cdaeb42138367763432588230a133b0ab6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1d857a2a62193a549d9658af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8d224bac3db9b96f610a209",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a33c1534206bd9495eacf3e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "da38a7dc7289db796fde6eaffd848cdaeb42138367763432588230a133b0ab6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Split original kept as history (lifecycle SPLIT). Successors lk-f4a685ae (first and second paragraphs) and lk-ef80f0f7 (third paragraph with the consent exception) exist and are ACTIVE; art. 4.7.2 version 1175655 verified."
+    },
+    {
+      "propositionId": "lk-bacf13e3-a57e-4cb4-9645-02832947a281",
+      "inputSha256": "131ec6c1416592efcf4aa2e8c95d939fb6ae07d4c0a164d87274bb820803a230",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae189a9619895107a530e8d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Implementing Flemish Government provisions setting the obligations under art. 11.2.2 § 3: not read"
+      ],
+      "attestation": {
+        "propositionSha256": "131ec6c1416592efcf4aa2e8c95d939fb6ae07d4c0a164d87274bb820803a230",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "§ 3/2 and § 4 checked against version 1540880; art. 11.2.2 § 3 (version 1462760) only empowers the Government, as the record says."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 9fb5a5a20b8794c0c86b4e8a00c5c667ed39aa54",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 9fb5a5a20b8794c0c86b4e8a00c5c667ed39aa54",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.5
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "be-2017011332-gazette-article",
+      "sourceSha256": "98bb75491d46686a4ac153401b55776aea3487e948832076565299d4c66747eb"
+    },
+    {
+      "sourceId": "flemish-energy-amending-decree-2021-12-17-codex",
+      "sourceSha256": "dee294dd7ff6ebcaed23ba8bb5e897cf3ce4e0e10248b71c9c8c5f30cf02a499"
+    }
+  ],
+  "notes": "Blind final review of revised and split records. Split-original records show earlier review conclusions on their previous digests only; none on the reviewed digests was read."
+}
