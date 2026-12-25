@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-820a49f4-642a-4c98-a6ad-842f80a8a872",
   "kind": "deadline",
-  "title": "Ghent public-domain works occupation tax 2026, art. 7: the tax is collected by assessment roll (kohierbelasting) and must be paid within two months after the assessment notice is sent; late-payment and moratorium interest apply as for national income taxes",
+  "title": "Ghent public-domain works occupation tax 2026 (valid 1 February to 31 December 2026), art. 7: the tax is collected by assessment roll (kohierbelasting) and must be paid within two months after the assessment notice is sent; late-payment and moratorium interest apply as for national income taxes",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -25,6 +25,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Verwijl- en moratoriuminteresten zijn op deze belasting toepasselijk zoals betreffende de\nRijksbelastingen op de inkomsten."
+    },
+    {
+      "id": "e3",
+      "sourceId": "ghent-public-domain-works-tax-2026",
+      "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+      "passageId": "p-ab7d065d548b1916e576fd23",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "OPGELET: DIT REGLEMENT IS NIET MEER GELDIG VANAF 1 JANUARI 2027"
+    },
+    {
+      "id": "e4",
+      "sourceId": "ghent-public-domain-works-tax-2026",
+      "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a",
+      "passageId": "p-ab7d065d548b1916e576fd23",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Geldig van 1 februari 2026 tot en met 31 december 2026"
+    },
+    {
+      "id": "e5",
+      "sourceId": "ghent-public-domain-works-tax-2027-2031",
+      "sourceSha256": "63ffbd2dcc65714390193d235ea6e8d83cce97f970eef7b2fdbd6a19350932a3",
+      "passageId": "p-90a18fa9a9431e5ecda22e28",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De Stad Gent heft voor de aanslagjaren 2027 tot en met 2031 een belasting op de inname van de\nopenbare ruimte voor het uitvoeren van werken, verhuisbewegingen of leveringen."
+    },
+    {
+      "id": "e6",
+      "sourceId": "ghent-public-domain-works-tax-2027-2031",
+      "sourceSha256": "63ffbd2dcc65714390193d235ea6e8d83cce97f970eef7b2fdbd6a19350932a3",
+      "passageId": "p-cf0b4544c61636e440db37e5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Innames die starten vóór 1 januari 2027 en die doorlopen tot na 31 december 2026, worden\nvoor het gedeelte vanaf 1 januari 2027 behandeld als een vergunning met startdatum 1 januari\n2027."
     }
   ],
   "actor": {
@@ -32,7 +72,7 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Pays the roll tax.",
+    "text": "Pays the tax within two months after the assessment notice is sent.",
     "evidenceIds": ["e1"]
   },
   "conditions": [
@@ -46,13 +86,18 @@
     {
       "text": "Within two months after the assessment notice is sent.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "This regulation is valid from 1 February 2026 to 31 December 2026. From 1 January 2027 the city levies the tax under its regulation for the assessment years 2027 to 2031. An occupation that starts before 1 January 2027 and runs on falls under that regulation for the part from 1 January 2027.",
+      "evidenceIds": ["e3", "e4", "e5", "e6"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Source: City of Ghent, tax regulation 'Belasting op de inname van het openbaar domein voor het uitvoeren van werken' (council 17 December 2025, amended 27 January 2026, published 18 December 2025 and 29 January 2026), PDF archived with SHA-256 0d537877…1885a, no version IDs. The copy's header says it is valid from 1 February 2026 to 31 December 2026 and 'niet meer geldig vanaf 1 januari 2027', while art. 1 still levies the tax for the assessment years 2026 to 2031 and art. 4 lists rates to 2031; the header and the 2027-2031 regulation (`ghent-public-domain-works-tax-2027-2031`, art. 9) indicate that this text governs only 2026. Follow-up 10 December 2026: settled without an open question: the same council's later regulation levies the same tax for the assessment years 2027 to 2031 and its art. 9 treats occupations running past 31 December 2026 as starting on 1 January 2027, so from 1 January 2027 the later regulation governs those years; the city's regulation page (`ghent-public-domain-works-tax-page`, guidance, quoted in lk-d965db7c-0945-4d40-b518-c5db7d3d450e) lists this regulation as valid from 1 February to 31 December 2026. Neither copy has an express repeal clause, and the council decision of 27 October 2026 itself was not archived.",
     "The 2027-2031 regulation (art. 7) keeps the roll collection and interest but its copy sets no two-month payment term; that difference was not resolved.",
-    "Research only, not legal advice. Flie computes no tax and shows no amount; office-typed dates stay the company's own records."
+    "Research only, not legal advice. Flie computes no tax and shows no amount; office-typed dates stay the company's own records.",
+    "This record ends with the 2026 regulation. The archived texts do not say which regulation governs the payment of a notice for a 2026 occupation that is sent after 31 December 2026; do not assume that the two-month term has lapsed for such a notice."
   ],
   "secondOpinions": [
     {
@@ -62,5 +107,20 @@
       "report": "docs/legal-knowledge/research-results/p1-123-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-02-01",
+      "evidenceIds": ["e4"],
+      "note": "Header of the archived copy: valid from 1 February 2026. An earlier version of the regulation applied in January 2026 and is not archived."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e3", "e4"],
+      "note": "Exclusive: the header gives 31 December 2026 as the last day. The regulation for the assessment years 2027 to 2031 follows; its art. 9 takes over only the part of an occupation from 1 January 2027. The archived texts do not say which rule governs notices for 2026 occupations sent after that date."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

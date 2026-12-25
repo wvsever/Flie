@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2112da5c-393f-4a57-ab5c-4b6b9079edcc",
   "kind": "threshold",
-  "title": "Brussels gas distribution technical regulation (Brugel decision 80, 2018, annex B) art. 61: the DSO may refuse a connection request if the cost of the necessary network extension is prohibitive (refusal notified to Brugel, criteria in the investment plan); where the connection is more than 25 metres from the distribution pipe, or less but obstructed by an engineering structure, the extension cost is in any case prohibitive above EUR 40 per installed kilowatt, unless the DSO's investment is justified by network reinforcement or demand growth; the DSO makes an adapted offer if the applicant contributes to the extension cost",
+  "title": "Brussels gas distribution technical regulation (Brugel decision 80, 2018, annex B) art. 61, from 1 January 2027 art. 3.11 (Brugel decision 414): the DSO may refuse a connection request if the cost of the necessary network extension is prohibitive (refusal notified to Brugel, criteria in the investment plan, from 1 January 2027 in the development plan); where the connection is more than 25 metres from the distribution pipe, or less but obstructed by an engineering structure, the extension cost is in any case prohibitive above EUR 40 per installed kilowatt, unless the DSO's investment is justified by network reinforcement or demand growth; the DSO makes an adapted offer if the applicant contributes to the extension cost",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": [
     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
@@ -48,6 +48,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Le plan d'investissement détermine les critères objectifs et non discriminatoires permettant de qualifier\nde \"prohibitif\" le coût d'une extension réseau."
+    },
+    {
+      "id": "e5",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-7a95581f99253ed223ead086",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "La présente décision entre en vigueur le 1er janvier 2019, à l’exception de l’article 267ter du\nrèglement technique électricité, qui entrera en vigueur à une date décidée par BRUGEL."
+    },
+    {
+      "id": "e6",
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c",
+      "passageId": "p-6acbe183a7517c0dae80a5be",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Article 2. Que les modifications du règlement technique entrent en vigueur au 1er janvier 2027."
+    },
+    {
+      "id": "e7",
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c",
+      "passageId": "p-3f41e39ab85125c6520e8480",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 3.11. Le gestionnaire du réseau de distribution peut refuser une demande de raccordement\nsi le coût de l'extension du réseau nécessaire à cette fin est prohibitif. Le refus est notifié à BRUGEL."
+    },
+    {
+      "id": "e8",
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c",
+      "passageId": "p-3f41e39ab85125c6520e8480",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le plan de développement détermine les critères objectifs et non discriminatoires permettant de\nqualifier de \"prohibitif\" le coût d'une extension réseau."
+    },
+    {
+      "id": "e9",
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c",
+      "passageId": "p-3f41e39ab85125c6520e8480",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "l’extension du réseau de distribution est en tout cas prohibitif s’il est supérieur, par kilowatt installé, à\n40 euros."
     }
   ],
   "actor": {
@@ -60,8 +110,8 @@
   },
   "conditions": [
     {
-      "text": "Criteria for 'prohibitive' are set in the investment plan.",
-      "evidenceIds": ["e4"]
+      "text": "Criteria for 'prohibitive' are set in the investment plan until 31 December 2026 (art. 61) and in the development plan from 1 January 2027 (art. 3.11).",
+      "evidenceIds": ["e4", "e6", "e8"]
     }
   ],
   "exceptions": [
@@ -70,7 +120,12 @@
       "evidenceIds": ["e3"]
     }
   ],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Until 31 December 2026 the rule is art. 61 of the 2018 regulation. From 1 January 2027 it is art. 3.11 of the amended regulation (Brugel decision 414, art. 2); the distances, the amount of EUR 40 and the exceptions stay the same, but the development plan replaces the investment plan as the source of the criteria.",
+      "evidenceIds": ["e6", "e7", "e8", "e9"]
+    }
+  ],
   "quantities": [
     {
       "text": "More than 25 m from the distribution pipe (or less but obstructed by an engineering structure) and over EUR 40 per installed kW: prohibitive in any case.",
@@ -78,7 +133,7 @@
     }
   ],
   "limitations": [
-    "Brugel decision 260 of 21 February 2024 (Gazette 18 March 2024, archived as brugel-decision-260-2024-gas-technical-regulation-gazette; its text layer is unreadable, and its page images were read on 10 December 2026) approves a limited amendment of this regulation, in force on 1 April 2024, in twenty articles: it replaces art. 9 and inserts arts. 9bis to 9sexies on unmeasured gas, inserts arts. 22bis, 180bis, 208bis, 208ter and 222bis, replaces arts. 208, 221 and 222 and amends arts. 135, 168, 178, 181 and 184. It does not touch art. 61. Its preamble names the regulation as approved by decision 80 and amended by Brugel decision 136 of 17 June 2020; the articles decision 136 changed are not in the saved texts, and the topics it lists (detail studies and metering above 56 kVA, the per-kVA contribution, postponed or cancelled planned works, reductions for early payment) do not concern art. 61. The same preamble announces a thorough revision of the gas regulation, which Brugel decision 302 of 18 December 2024 calls the current revision; whether a revised regulation was adopted later is not in the saved texts.",
+    "Brugel decision 260 of 21 February 2024 (Gazette 18 March 2024, archived as brugel-decision-260-2024-gas-technical-regulation-gazette; its text layer is unreadable, and its page images were read on 10 December 2026) approves a limited amendment of this regulation, in force on 1 April 2024, in twenty articles: it replaces art. 9 and inserts arts. 9bis to 9sexies on unmeasured gas, inserts arts. 22bis, 180bis, 208bis, 208ter and 222bis, replaces arts. 208, 221 and 222 and amends arts. 135, 168, 178, 181 and 184. It does not touch art. 61. Its preamble names the regulation as approved by decision 80 and amended by Brugel decision 136 of 17 June 2020; the articles decision 136 changed are not in the saved texts, and the topics it lists (detail studies and metering above 56 kVA, the per-kVA contribution, postponed or cancelled planned works, reductions for early payment) do not concern art. 61. The same preamble announces a thorough revision of the gas regulation. Brugel decision 414 of 20 October 2026 (archived) approves the amended and renumbered gas regulation and puts the amendments into force on 1 January 2027; its art. 1 names the electricity regulation by a slip, but its title, legal basis (art. 9 of the gas ordinance) and annex concern gas. Its publication in the Official Gazette is not archived.",
     "Art. 63 (standard connection: 24 mbar, at most 25 m³(n)/h, at most 10 m on private site, pipe on the same side of the carriageway within 15 m) is context not recorded here. New gas connections may also be restricted by Brussels energy-performance or heating rules outside this source.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
@@ -96,14 +151,36 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "0b5ced6263ab5fe6c41330c2c2a34bda0f03f8b4d23224ef1a12961a1058fccf",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read art. 61 of the Brussels gas technical regulation (decision 80 of 2018, a regulator-approved regulation, not a statute) and the page images of decision 260 of 2024, which does not touch it; the refusal is a power of the operator and the 25 m and EUR 40 per kW figures match, for gas connections requested for Brussels sites."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2019-01-01",
+      "evidenceIds": ["e5"],
+      "note": "Brugel decision 80, which approves the 2018 gas regulation, enters into force on 1 January 2019. Which gas articles Brugel decision 136 of 17 June 2020 changed is not archived, but art. 61 and the text from 1 January 2027 state the same rule apart from the plan that sets the criteria. The 2014 regulation may have contained it earlier."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The rule continues after 31 December 2026 as art. 3.11 of the regulation as amended by Brugel decision 414. No end date in that text; later amendments not checked."
+    },
+    "intervals": [
+      {
+        "from": "2019-01-01",
+        "until": "2027-01-01",
+        "legalForce": "IN_FORCE",
+        "application": "APPLICABLE",
+        "boundaryKind": "HISTORICAL_VERSION",
+        "evidenceIds": ["e5", "e4"]
+      },
+      {
+        "from": "2027-01-01",
+        "until": null,
+        "legalForce": "IN_FORCE",
+        "application": "APPLICABLE",
+        "boundaryKind": "AMENDMENT",
+        "evidenceIds": ["e6", "e8"]
+      }
+    ],
+    "verifiedOn": "2026-12-24"
   }
 }
