@@ -75,6 +75,7 @@ describe('pay records per worker', () => {
       specialWork: false,
       shiftHours: true,
       hours: [night],
+      approved: [],
     });
     expect(await refusal(await drop(HOURS, special.id))).toEqual([409, 'choice-off']);
     await choose({ paySpecialWork: true });

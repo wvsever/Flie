@@ -1,0 +1,508 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-00f31d9301c8ec445d8f1c94",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "d5a603bc2affda1cbd44542d19d989edeca6ba92",
+  "startedAt": "2026-12-25T03:41:40Z",
+  "completedAt": "2026-12-25T03:41:40Z",
+  "assigned": [
+    "lk-2551526e-3b3f-4686-8dfe-486144fecdae",
+    "lk-4329f37d-1c9d-493b-8e5b-54a35a662124",
+    "lk-6c692831-196c-4578-9d02-624ca5cb7e9e",
+    "lk-7801bf03-6473-42f5-a903-064dd8a2c1dd",
+    "lk-82254ddd-d871-43b6-9091-b0ea3756481f",
+    "lk-967f1df8-7ac8-4563-b2f0-690eba381d53",
+    "lk-af846e3c-81c1-4ff1-96ce-6b2820d44329",
+    "lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2551526e-3b3f-4686-8dfe-486144fecdae",
+      "inputSha256": "05975479fc3c41cce40f76ab281a05b3d8898f3a4ba416036f0642feb5a5760c",
+      "outputSha256": "05975479fc3c41cce40f76ab281a05b3d8898f3a4ba416036f0642feb5a5760c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-eef77083-67f5-4bd6-a30c-02420b87074c",
+        "lk-4ddd467c-29a3-48c6-ab27-d5b9212ac0cb",
+        "lk-569650ff-bf6c-4d1a-8064-827785c5f1f5"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record joins sanctions that do not change with the sanctions on presence registration, whose content differs before and after 1 January 2027.",
+          "resolutionNote": "Split into lk-eef77083-67f5-4bd6-a30c-02420b87074c, lk-4ddd467c-29a3-48c6-ab27-d5b9212ac0cb, lk-569650ff-bf6c-4d1a-8064-827785c5f1f5, each with one rule and its own period.",
+          "resolutionEvidence": [
+            "p-621a99075fc591780ef6e9cc",
+            "p-b1d77c0e52bdc7abce03cc72",
+            "p-58a882a36626cf89fd8e3060"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-621a99075fc591780ef6e9cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1d77c0e52bdc7abce03cc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-4329f37d-1c9d-493b-8e5b-54a35a662124",
+      "inputSha256": "abf2c62bba586121a3b857c4dea06a0f513b27dd377e335ce0ec40955847cba2",
+      "outputSha256": "c446e20c9e011d03f71f93438ec5dd392d25d24a6975221b5230c89cc1cd8f9e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record states a future rule but has no start date, so a search cannot tell that it does not apply yet.",
+          "resolutionNote": "Start 1 January 2027 from art. 8 of the royal decree of 16 September 2026; the RSZ date of 1 April 2027 is stated in the note as guidance.",
+          "resolutionEvidence": [
+            "p-234af3c95525b1b18e73b4d0",
+            "p-217a232c81a3b94c5be967dc",
+            "p-1bf8629313e90e92cfb2937d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf8629313e90e92cfb2937d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-6c692831-196c-4578-9d02-624ca5cb7e9e",
+      "inputSha256": "4e3d13083aea2811d2cd6e9d616b373c4b2bd8cf7f1824741ee0f9b9901dbdff",
+      "outputSha256": "4e3d13083aea2811d2cd6e9d616b373c4b2bd8cf7f1824741ee0f9b9901dbdff",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-1d432c5d-54b7-4a26-ad8e-9decc879404a",
+        "lk-2be18f92-0652-46d2-b406-1ac7506c488a",
+        "lk-a1027d0e-c2b8-466e-b6e2-e7060bf88df8",
+        "lk-006307b3-6551-48dd-8636-663c23e1dee2"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record joins the data duty of art. 21/1 (since 1 January 2024) with flexi-job scope rules of other periods: the general rule and the royal decree of 30 August 2026 (from 1 July 2026), the PC 121 exclusion (from 1 January 2027) and the PC 124 agreement (1 July 2026 to 30 June 2027).",
+          "resolutionNote": "Split into lk-1d432c5d-54b7-4a26-ad8e-9decc879404a, lk-2be18f92-0652-46d2-b406-1ac7506c488a, lk-a1027d0e-c2b8-466e-b6e2-e7060bf88df8, lk-006307b3-6551-48dd-8636-663c23e1dee2, each with one rule and its own period.",
+          "resolutionEvidence": [
+            "p-cef6b972d7891dd06e51c068",
+            "p-c6f5a0242ba0c52a62d3e73c",
+            "p-00a79072881f01be5483358c",
+            "p-392a583df0eace765e5fdd96",
+            "p-43803c41e23c3814476710f5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cef6b972d7891dd06e51c068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6f5a0242ba0c52a62d3e73c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00a79072881f01be5483358c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392a583df0eace765e5fdd96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43803c41e23c3814476710f5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7801bf03-6473-42f5-a903-064dd8a2c1dd",
+      "inputSha256": "851f7e0b92c9553e86937c5c11f69906ae009ef9a8a23f01dafa9a506563659a",
+      "outputSha256": "851f7e0b92c9553e86937c5c11f69906ae009ef9a8a23f01dafa9a506563659a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-10b367f4-7483-4d30-ab19-98c0d31f5004",
+        "lk-90b4e56a-0a80-46de-aeaf-a9ea56fbd925",
+        "lk-686c4323-4652-483d-8367-9b17a6aac0be",
+        "lk-3f95a6e5-1b6a-4307-aeb2-a4a37adf6401"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record joins codes 51/52 (repealed for remuneration from 1 January 2026) with codes 82/83, which continue, and gives the rules of precedence of two versions side by side.",
+          "resolutionNote": "Split into lk-10b367f4-7483-4d30-ab19-98c0d31f5004, lk-90b4e56a-0a80-46de-aeaf-a9ea56fbd925, lk-686c4323-4652-483d-8367-9b17a6aac0be, lk-3f95a6e5-1b6a-4307-aeb2-a4a37adf6401, each with one rule and its own period.",
+          "resolutionEvidence": [
+            "p-2a18768ecc7480fcd23b5f2e",
+            "p-74445ac48c0b5b98a4a41c69",
+            "p-04d36f9705bd1ab1fca0244d",
+            "p-f8057eeefdf33518ea44b49c",
+            "p-3c3723f0d83080f73482911a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a18768ecc7480fcd23b5f2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74445ac48c0b5b98a4a41c69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04d36f9705bd1ab1fca0244d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8057eeefdf33518ea44b49c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c3723f0d83080f73482911a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-82254ddd-d871-43b6-9091-b0ea3756481f",
+      "inputSha256": "fb8fbd3732b03dea171b655921911800a6901ace0bebd632b277cf2cd8baa078",
+      "outputSha256": "7a3e4045f6957a7407c0667128666ccce4e63ccd507deb0331e5bd3ba8953b00",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "No dates, although art. 61 limits the credit to four years.",
+          "resolutionNote": "Start and end date added.",
+          "resolutionEvidence": ["p-19c777947922027fe031bf38"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The timing did not say what holds after the end.",
+          "resolutionNote": "Said that the chapter gives no credit from 1 January 2028.",
+          "resolutionEvidence": ["p-19c777947922027fe031bf38"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-19c777947922027fe031bf38",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-967f1df8-7ac8-4563-b2f0-690eba381d53",
+      "inputSha256": "740d9c7574c3bed6d56d69cbe99c75aab9b53ff6ec1053ce54be54b068a1ebe6",
+      "outputSha256": "2da4533b3687e3a6be704d14a947a527b01c309c7d5aaea296df2a44269ac31c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no start date, so it could not be told apart from the rules in force today.",
+          "resolutionNote": "Added the start in the royal decree, 1 January 2027; the note gives the RSZ date.",
+          "resolutionEvidence": ["p-234af3c95525b1b18e73b4d0", "p-1bf8629313e90e92cfb2937d"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title gave 1 April 2027 as the start of the rule and the legal date only in brackets.",
+          "resolutionNote": "Gives the legal date first and RSZ's date as guidance.",
+          "resolutionEvidence": ["p-234af3c95525b1b18e73b4d0", "p-1bf8629313e90e92cfb2937d"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The first timing entry had evidence for the RSZ date only.",
+          "resolutionNote": "Split into the legal date with quotations from the royal decree and the Programme Act, and the RSZ date as guidance; names the records for the period until 31 December 2026.",
+          "resolutionEvidence": [
+            "p-234af3c95525b1b18e73b4d0",
+            "p-217a232c81a3b94c5be967dc",
+            "p-1bf8629313e90e92cfb2937d",
+            "p-acdc708404197f2bf4df9764"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no quotation for the date or statement that was added.",
+          "resolutionNote": "Added the quotation(s) from the archived text.",
+          "resolutionEvidence": ["p-234af3c95525b1b18e73b4d0", "p-217a232c81a3b94c5be967dc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf8629313e90e92cfb2937d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-af846e3c-81c1-4ff1-96ce-6b2820d44329",
+      "inputSha256": "ee2ee70ee4e9f4df7f4fb14c0389c5ff18a83d4b5ebcb1a88784c3950a43e964",
+      "outputSha256": "275e4b279846ab4e4b8a5efb05a3e8cffc18fa8f530ba0cf7b420c3f8582062e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The current service ends in law on 31 December 2026, but the record had no end date.",
+          "resolutionNote": "Added the exclusive end 2027-01-01 from the royal decree, with the RSZ date in the note, and a start of 1 January 2024.",
+          "resolutionEvidence": [
+            "p-58a882a36626cf89fd8e3060",
+            "p-9e2f13afb8ba9725839187ef",
+            "p-acdc708404197f2bf4df9764"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not say that this is the current service or when it ends.",
+          "resolutionNote": "Added the service, its legal end, the RSZ date and the site threshold.",
+          "resolutionEvidence": [
+            "p-58a882a36626cf89fd8e3060",
+            "p-acdc708404197f2bf4df9764",
+            "p-d03fc06e3dd6188a0260f476"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "Consequences that belong to the next service (Check in and out at work) or to cleaning stood among the conditions of the current one.",
+          "resolutionNote": "Removed; held by lk-179d1210-1833-41c0-93fc-18dbdd395a41 and lk-a0e51658-3309-4c6d-b596-b84d52da1b3d, the cleaning FAQ is kept in the limitations.",
+          "resolutionEvidence": [
+            "p-247a43fafc1c1c262ba9acf9",
+            "p-b76043a35b1691c05c290d6d",
+            "p-9e9fda5b5d508c7a3bbcfb43"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The outage relief is RSZ guidance for the next service, not an exception to the current rule.",
+          "resolutionNote": "Removed; held by lk-179d1210-1833-41c0-93fc-18dbdd395a41 and lk-a0e51658-3309-4c6d-b596-b84d52da1b3d.",
+          "resolutionEvidence": ["p-9261597446c6e84e22dc01ae", "p-247a43fafc1c1c262ba9acf9"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing described both services.",
+          "resolutionNote": "Two entries: the legal end and the RSZ date. The rules of the next service are in lk-967f1df8-7ac8-4563-b2f0-690eba381d53.",
+          "resolutionEvidence": ["p-58a882a36626cf89fd8e3060", "p-acdc708404197f2bf4df9764"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "Quotations for the removed parts had no statement left.",
+          "resolutionNote": "Removed 18 quotations; the others keep their IDs.",
+          "resolutionEvidence": ["p-1a5c618601d342f94901b74c"]
+        },
+        {
+          "id": "f7",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "Three change notes described the old, mixed record.",
+          "resolutionNote": "Replaced by a list of the records that hold the removed parts.",
+          "resolutionEvidence": ["p-9e9fda5b5d508c7a3bbcfb43"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e2f13afb8ba9725839187ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-247a43fafc1c1c262ba9acf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b76043a35b1691c05c290d6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e9fda5b5d508c7a3bbcfb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9261597446c6e84e22dc01ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a5c618601d342f94901b74c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd",
+      "inputSha256": "9bc7d888c57fdc205ed2d7da7c99066d8f7b49ed7a7cd4a9701b43a753c5631f",
+      "outputSha256": "9bc7d888c57fdc205ed2d7da7c99066d8f7b49ed7a7cd4a9701b43a753c5631f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-cefdacd6-6e37-44fb-8454-a836e427b6ef",
+        "lk-bbdad786-9d3f-4e4e-b679-fee9ea750620",
+        "lk-23dde4ba-fea7-4da0-81b1-dc3c32454ff8"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record joins RSZ guidance for two services with different periods and a separate rule for cleaning.",
+          "resolutionNote": "Split into lk-cefdacd6-6e37-44fb-8454-a836e427b6ef, lk-bbdad786-9d3f-4e4e-b679-fee9ea750620, lk-23dde4ba-fea7-4da0-81b1-dc3c32454ff8, each with one rule and its own period.",
+          "resolutionEvidence": [
+            "p-ece70ab99569aedae306df63",
+            "p-1a5c618601d342f94901b74c",
+            "p-9373eed659b2de95b7ed0bdf"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ece70ab99569aedae306df63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a5c618601d342f94901b74c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9373eed659b2de95b7ed0bdf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-bd3dcc39-69c3-422b-914d-8d4ae86c0206 and validate.history fr-410d80b6-813b-46f3-87e7-74a3b0685952",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds sourced start and end dates to records of rules with a fixed term, a known repeal or a known change, and corrects wording that could mislead about the period. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}

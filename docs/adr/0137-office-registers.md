@@ -27,6 +27,10 @@ The same e-mail now also counts three lists other tickets keep, by the days thei
 
 For a company that has the e-mail on, a week may now bring one where it brought none before. Site permits and vehicle papers keep their own e-mails ([ADR 0052](0052-permit-reminders-by-email.md)). The open paperwork of [ADR 0171](0171-open-paperwork-reminders.md) is counted too. Not counted yet: dates of private-customer contracts (BC24) and trainings other than the diisocyanate training.
 
+### Amendment, 25 December 2026: lines due early in January
+
+Accepted by the agent. The company's own yearly line for next year now counts from 30 days before its day, also when that is still this year, on the Overview and in the weekly e-mail. The page of this year says how many lines of next year are due soon. No migration and no extra database call.
+
 ## Retention
 
 Under ended-record retention: a paper closed, ended or renewed before the cutoff, unless a damage file still names it; ticks of earlier years; the log of e-mails. A paper without an end stays until it is closed.
@@ -37,4 +41,4 @@ A copy of the existing register code per list; a generic register an administrat
 
 ## Consequences
 
-Not built: attaching the paper, more than one copy sent per paper, a day for Flie's own yearly lines, and a yearly line due early in January being counted before the new year. For a specialist: which yearly lines a company of a given size owes. The Dutch and French texts need a native speaker's review.
+Not built: attaching the paper, more than one copy sent per paper, and a day for Flie's own yearly lines. For a specialist: which yearly lines a company of a given size owes. The Dutch and French texts need a native speaker's review.

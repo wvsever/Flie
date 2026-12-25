@@ -1667,6 +1667,7 @@ export const pagesFr: PageMessages = {
   'claimStatement.document': 'Déclaration de créance avec état détaillé',
   'claimStatement.saveFirst': 'Enregistrez vos modifications pour imprimer l’état.',
   'claimStatement.print': 'Imprimer',
+  'claimStatement.download': 'Télécharger en CSV',
   'claimStatement.to': 'À : {authority}',
   'claimStatement.reference': 'Référence du marché : {reference}',
   'claimStatement.column.listed': 'Prévu',
@@ -4441,6 +4442,10 @@ export const pagesFr: PageMessages = {
   'fire.risksSentOn': 'Nos risques transmis au client le',
   'fire.informationReceivedOn': 'Informations de sécurité du client reçues le',
   'fire.crewToldOn': 'Transmises à l’équipe le',
+  'fire.tellCrew': 'L’écrire à l’équipe',
+  'fire.tellCrewHint':
+    'Ouvre les messages d’équipe du chantier avec une première ligne. Ajoutez-y les instructions du client, envoyez le message, puis indiquez le jour ci-dessus. Enregistrez d’abord cette page.',
+  'fire.crewMessage': '{work} : consignes de sécurité et d’incendie du client :\n',
   'fire.signedOn': 'Permis de feu signé reçu le',
   'fire.signedInfoOn': 'Fiche signée reçue le',
   'fire.validFrom': 'Valable du',
@@ -6588,6 +6593,14 @@ export const pagesFr: PageMessages = {
   'equipment.result.clear': 'Sans remarque',
   'equipment.result.remarks': 'Remarques à traiter',
   'equipment.result.out-of-use': 'À ne pas utiliser',
+  'equipment.tool': 'Depuis la liste des outils (facultatif)',
+  'equipment.noTool': 'Pas dans la liste',
+  'equipment.toolHint':
+    'Remplit le nom, le numéro et le chantier. Le prochain jour du rapport va alors aussi dans la liste des outils.',
+  'equipment.savedTool':
+    'Contrôle noté. La liste des outils reprend le prochain jour du rapport, sauf s’il existe un rapport plus récent.',
+  'equipment.savedToolFailed':
+    'Contrôle noté, mais la liste des outils n’a pas pu être modifiée. Changez-y vous-même le prochain contrôle.',
   'equipment.site': 'Chantier (facultatif)',
   'equipment.noSite': 'Aucun chantier',
   'equipment.reference': 'Où le rapport est conservé (facultatif)',
@@ -7157,6 +7170,10 @@ export const pagesFr: PageMessages = {
     'Deux types de travail du même article. Pour le même temps, un seul supplément compte (art. 4).',
   'payRecords.note.over-half':
     'Plus de 50 % ensemble. Pour le même temps, les suppléments pour travaux spéciaux s’arrêtent à 50 % du salaire normal (art. 4).',
+  'payRecords.note.longer-than-approved':
+    'Plus long que le temps approuvé commencé ce jour-là. Vérifiez les deux.',
+  'payRecords.note.none-approved':
+    'Aucun temps approuvé n’a commencé ce jour-là. Approuvez d’abord la semaine, ou vérifiez le jour.',
   'payRecords.hoursSource':
     'CCT du 12 juin 2014 (n° 123049/CO/124), lue le 23 décembre 2026. Flie ne calcule pas de salaire et ne compare pas ces heures avec le temps approuvé. Non validé par un spécialiste : demandez à votre secrétariat social.',
   'payRecords.toolsTitle': 'Outils personnels',
@@ -8536,6 +8553,8 @@ export const pagesFr: PageMessages = {
   'invoices.quotedOtherUnit':
     'Une version antérieure de cette ligne a été facturée dans une autre unité. Cette quantité n’est pas comptée ici.',
   'invoices.quotedQuantityHint': 'Vide, la quantité non encore facturée est reprise.',
+  'invoices.billedBothWays':
+    'Ce projet facture à la fois une partie du montant du contrat et des lignes d’un devis. Vérifiez que le même travail n’est pas facturé deux fois.',
   'invoices.overQuoted':
     'C’est {over} de plus que le devis. Vous pouvez quand même le facturer ; vérifiez ce que vous avez convenu avec le client.',
   'invoices.quotedAllBilled':
@@ -9306,6 +9325,7 @@ export const pagesFr: PageMessages = {
   'maintenance.visit.gasSource':
     'Nom, adresse et numéro de certificat de qui l’a recyclé ou régénéré',
   'maintenance.visit.findings': 'Ce qui a été contrôlé, constaté ou fait',
+  'maintenance.visit.parts': 'Pièces utilisées',
   'maintenance.visit.reportBy':
     'Qui a fait cette visite la déclare au plus tard le {date} à l’agence flamande de l’énergie, dans son application web. Flie ne l’envoie pas.',
   'maintenance.visit.reportByBrussels':
@@ -10740,6 +10760,8 @@ export const pagesFr: PageMessages = {
   'officeYear.title': 'L’année du bureau',
   'officeYear.hint':
     'Ce qui revient chaque année. Cochez une ligne quand c’est fait, avec le jour et l’endroit de la preuve.',
+  'officeYear.early': '{count} de vos propres lignes pour {year} sont à faire bientôt.',
+  'officeYear.early.one': '1 de vos propres lignes pour {year} est à faire bientôt.',
   'officeYear.list': 'Lignes pour {year}',
   'officeYear.before': 'Retour à {year}',
   'officeYear.after': 'Vers {year}',
@@ -12220,6 +12242,13 @@ export const pagesFr: PageMessages = {
   'visitsBy.finishNamed': 'Fait : {text}',
   'visitsBy.addPhotoNamed': 'Ajouter une photo : {text}',
   'records.error.notLifted': 'Notez d’abord quand l’arrêt des travaux a été levé.',
+  'officeReminder.declaration':
+    'Saisie entre vos mains : le dernier jour pour votre déclaration est le {day}',
+  'officeReminder.declarationPassed':
+    'Saisie entre vos mains : le dernier jour pour votre déclaration était le {day}',
+  'officeReminder.maintenance':
+    'Entretien : {count} tâches à faire, la première au plus tard le {day}',
+  'officeReminder.maintenance.one': 'Entretien : 1 tâche à faire au plus tard le {day}',
   'officeReminder.inspection': 'Inspection : une échéance le {day}',
   'officeReminder.inspectionPassed': 'Inspection : une échéance est passée le {day}',
   'visitsBy.confirmOpen':
@@ -12549,7 +12578,22 @@ export const pagesFr: PageMessages = {
     '{count} contrats avec des clients particuliers ont un dernier jour à respecter',
   'officeReminder.contract.one':
     '1 contrat avec un client particulier a un dernier jour à respecter',
+  'officeReminder.toilets':
+    '{site} : {people} personnes prévues ensemble le {day}. La CCT sectorielle en demande alors plus : toilettes {toilets}, urinoirs {urinals}',
+  'officeReminder.review': '{site} : {count} analyses des risques à revoir',
+  'officeReminder.review.one': '{site} : 1 analyse des risques à revoir',
+  'officeReminder.reviewMore': '{count} autres chantiers avec une analyse des risques à revoir',
   'officeReminder.receipts': '{site} : {count} évacuations de déchets sans reçu enregistré',
+  'officeReminder.pollution':
+    '{site} : pollution causée par nous le {day}, sans signalement noté à l’autorité ou au client. Signalez-la tout de suite ; cette page dit à qui.',
+  'officeReminder.notSent':
+    '{count} factures ont été refusées par le prestataire Peppol ou ne sont pas encore confirmées',
+  'officeReminder.notSent.one':
+    '1 facture a été refusée par le prestataire Peppol ou n’est pas encore confirmée',
+  'officeReminder.certificate':
+    '{count} autres attestations de sécurité de travailleurs se terminent bientôt ou viennent d’expirer',
+  'officeReminder.certificate.one':
+    '1 autre attestation de sécurité d’un travailleur se termine bientôt ou vient d’expirer',
   'officeReminder.training':
     '{count} travailleurs dont la formation aux diisocyanates se termine bientôt ou est expirée',
   'officeReminder.training.one':
