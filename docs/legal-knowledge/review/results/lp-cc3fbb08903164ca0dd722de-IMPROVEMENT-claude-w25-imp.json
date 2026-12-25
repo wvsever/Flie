@@ -1,0 +1,593 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cc3fbb08903164ca0dd722de",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "63ad476181068da9dcf3aa9ad21b80de0c6aab3d",
+  "startedAt": "2026-12-25T16:36:32Z",
+  "completedAt": "2026-12-25T16:56:04Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+      "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+    }
+  ],
+  "assigned": [
+    "lk-32476da2-d24a-4789-a56f-3572c9e62d04",
+    "lk-39a18eb7-bd0d-47df-bf9e-370cb8d51c17",
+    "lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697",
+    "lk-3fd39da8-58d4-4052-b95e-e8b5b8d51c18",
+    "lk-42f3425a-bbde-4d8d-8f8b-22b19d60f07d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-32476da2-d24a-4789-a56f-3572c9e62d04",
+      "inputSha256": "8b38bdd97b6df5fdfe9dfb5bfa1f1213f46055232ee426acc44cf81b16233494",
+      "outputSha256": "a379dd718a7523b4a93ad91f23c576fa36f68eaa28694fea4e80394996f9a832",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus claude-w25-rev-a f1] The quoted sentence is annex 5.17.5 (Corrosie en corrosiebescherming), point 3.2.3. Point 3.1 of that annex states that the listed NBN/NPR/BS/NACE codes 'of gelijkwaardige richtlijnen' are acceptable as code of good practice for design, installation and maintenance of a cathodic-protection installation and that the following text only summarises a number of concrete guidelines and requirements; the binding hooks are the VLAREM articles that require cathodic protection (e.g. art. 5.17.3.1.7, 5.6.1.2.4, 5.17.4.2.4). The record states the insulation rule as a free-standing obligation without the annex, the hook or the equivalent-code alternative.",
+          "proposedCorrection": "Name annex 5.17.5 point 3.2.3; scope it to cathodic protection of underground metal storage containers and pipes required under the cited VLAREM II articles; add the condition that an equivalent code of good practice accepted under point 3.1 may be followed instead; keep the actor implicit.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted as far as the text supports it. The quote is annex 5.17.5 (header 'BIJLAGE 5.17.5. (vanaf )', p-839439c352c2f865e907d9ca), point 3 (cathodic protection), point 3.2 (design of the structure: storage container and pipes) and point 3.2.3 (p-ebc1cedfe7ddf4cf4647fb0e, p-71ab20279cc1ddbee380faa6); title, actor and the first condition now name them and keep the actor implicit. The second condition states the main-text articles that require cathodic protection (art. 5.6.1.2.4, § 4, 1°, art. 5.17.4.2.4, § 4, 1°, art. 5.17.3.1.7), with the observation that they refer to annex 5.17.5 only for the corrosivity methods. The point 3.1 sentence that the listed codes 'of gelijkwaardige richtlijnen' are acceptable and that the following text summarises guidelines and requirements is quoted (e4) and stated as an exception whose effect on point 3.2.3 the text leaves open (UNKNOWN), because point 3.1 does not say that an equivalent code replaces point 3.2.3.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-839439c352c2f865e907d9ca",
+            "p-ebc1cedfe7ddf4cf4647fb0e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The quote is VLAREM II annex 5.17.5 (Corrosie en corrosiebescherming), point 3.2.3, in the codex consolidation of 13 December 2026 (same wording in the 10 December 2026 and base archives); the codex gives the annex no version start date. The annex is applied through articles that require cathodic protection of buried tanks (e.g. art. 5.17.3.1.7, 5.6.1.2.4, 5.17.4.2.4); the record does not name the annex or those linking articles.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name annex 5.17.5, point 3.2.3, and the articles that make cathodic protection mandatory; keep the version start as unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same change: annex 5.17.5, point 3.2.3 named; the linking articles 5.6.1.2.4, 5.17.4.2.4 and 5.17.3.1.7 quoted; the version start stays unknown (limitation 1).",
+          "resolutionEvidence": ["e2", "e6", "e7", "e9", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32476da2d24a6789c56f3572",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-839439c352c2f865e907d9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebc1cedfe7ddf4cf4647fb0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ab20279cc1ddbee380faa6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6eb4f121fc17f4de327100e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8502942c46fd4781339d9502",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-725efafd3b85f63f3e659451",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b54b1d97a35ba5f336799e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ab08eeb4a18321553821fce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8eb7cb63a5b359c049016fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-423e269bbe29bc276653c710",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b757187bc15609654ca50251",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "NBN Document 207 CR/23, NPR 6912, BS CP 1021, NACE RP0285 and RP0169 named in annex 5.17.5, point 3.1: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-25: Annex, scope and linking articles named; the equivalent-code sentence of point 3.1 added as an open exception."
+    },
+    {
+      "propositionId": "lk-39a18eb7-bd0d-47df-bf9e-370cb8d51c17",
+      "inputSha256": "e817906be9b418b9d389964f6afbb9fcfd679cbfa5ea1e33469196fad3ca1d93",
+      "outputSha256": "e53e3cf60a564dd68422a8445d411693c57b5a34a54b3c99a19e2c365e845023",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a f1] The quote is art. 5.2.6.8.1 § 5. Section 5.2.6 applies only to rubric 2.3.11 installations (art. 5.2.6.0.1 § 1), and art. 5.2.6.0.1 § 2 makes art. 5.2.6.8.1 inapplicable to inert waste, peat waste and non-hazardous non-inert waste unless deposited in a category A facility. The record states the guarantee-release rule with no scope and without this exclusion.",
+          "proposedCorrection": "Add conditions: rubric 2.3.11 extractive-waste facility; art. 5.2.6.8.1 (and thus the release) does not apply to inert, peat or non-hazardous non-inert waste outside a category A facility (art. 5.2.6.0.1 § 2). Name the authorities as the divisions for environmental enforcement and natural resources (art. 5.2.6.6.1 § 2).",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Art. 5.2.6.0.1, § 1 (rubric 2.3.11 scope of section 5.2.6) is a condition (e3); both subparagraphs of § 2, which make art. 5.2.6.8.1 inapplicable to inert and peat waste and to non-hazardous non-inert waste unless deposited in a category A facility, are an exception (e4, e5); the actor names the divisions for environmental enforcement and for natural resources of art. 5.2.6.6.1, § 2 (e6). Title names art. 5.2.6.8.1, § 5.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "p-16a809f212b3d35a4fe16c72",
+            "p-955c4ae9f76315cbd948e178",
+            "p-e2bda0b5ecc44a133874b14b",
+            "p-e3b259889d8b41eb4b62671d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 5.2.6.0.1 § 2 says art. 5.2.6.8.1 (including § 5) does not apply to inert waste, peat waste or non-hazardous non-inert waste unless deposited in a category A facility. Those exclusions exist as separate records (lk-955c4ae9-f763-45cb-b948-e178b8d51c15, lk-e2bda0b5-ecc4-4a13-b874-b14bb8d51c16), but this record neither links to them nor names art. 5.2.6.8.1 § 5. The 'instances' are the environmental-enforcement and natural-resources departments (art. 5.2.6.6.1 § 2).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name art. 5.2.6.8.1 § 5, identify the two departments of art. 5.2.6.6.1 § 2, and link the exclusion records of art. 5.2.6.0.1 § 2.",
+          "resolutionNote": "Same change; § 5 and the two divisions named. The exclusion records lk-955c4ae9-f763-45cb-b948-e178b8d51c15 and lk-e2bda0b5-ecc4-4a13-b874-b14bb8d51c16 are cross-referenced in limitation 2; no typed edge was added, because those unassigned records would carry the EXCEPTION_TO edge.",
+          "resolutionEvidence": ["e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-39a18eb7bd0d77dfff9e370c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1991621b8bbbadb164d30096",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16a809f212b3d35a4fe16c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-955c4ae9f76315cbd948e178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2bda0b5ecc44a133874b14b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3b259889d8b41eb4b62671d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcebffe9350b082143817be9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d34be821ce8d29350b201c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d7defa094e03fc58186a852",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9de2a19ac784b853f319af85",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "Rubric 2.3.11 of the classification list: not read for this record."
+      ],
+      "notes": "LR5 improvement 2026-12-25: Scope, exclusions and the two divisions added."
+    },
+    {
+      "propositionId": "lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697",
+      "inputSha256": "42afa86b5af59afe84197787f294a7ce6116100e88e0f05aaeecc6d54c388045",
+      "outputSha256": "6d7fb2f275b2980440a735b93907e54c3f4e3f5ed54f423965bf5d4bb6eacdfc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2"],
+          "explanation": "[Opus claude-w25-rev-a f1] Annex 5.53.1 chapter 4 is applied through art. 5.55.1.2 (classified rubric 55.1 borings; geotechnical borings are only classified when deeper than 2.5 m inside protection zone type III) and art. 6.9.1.1 (non-classified borings). Both limit the recognised-driller requirement to activities not excluded from the VLAREL art. 6, 7°, a) drilling-company scope, which excludes Soil Decree borings, foundation borings, drainage, hand borings and non-permit horizontal borings; geotechnical borings are VLAREL discipline a) 3). The record states an unconditional 'only a recognised drilling company may' rule without the legal hook or these exclusions, which matters for construction companies.",
+          "proposedCorrection": "Cite arts. 5.55.1.2 and 6.9.1.1 as the binding hooks, state the VLAREL art. 6, 7°, a) exclusions as exceptions, and state that the annex's reference to art. 6, 7°, c) is outdated (c) is now fire-protection equipment companies) with discipline a) 3) as the current reading.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; carried by successor lk-13ad73d3-237a-4805-87bd-f5a3e969304b: it states that arts. 5.55.1.2 and 6.9.1.1 make annex 5.53.1 the code of good practice and require the recognised driller only for activities not excluded from VLAREL art. 6, 7°, a); the VLAREL exclusions (Soil Decree, foundation, drainage, hand and non-permit horizontal borings; discipline 3) without rubrics 55.2 and 55.3) are an exception; the annex reference 'artikel 6, 7°, c)' is reported as outdated with discipline a), 3) as the current reading. Rubric 55.1 classification of geotechnical borings is a condition.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e12",
+            "p-af4328cab758ed4881892285",
+            "p-0293e28ca101d7915fcc3061",
+            "p-a4f719620cb1b8ebb3676a11",
+            "p-adf5222c998169ea3903e6c8",
+            "p-0783415fc995ea87fa41d188",
+            "p-c6834de3be56f462fcd8ba52"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "explanation": "[Opus claude-w25-rev-a f2] The record combines three separate requirements: recognised drilling company (point 1, from 1 January 2015), employment of a geotechnical expert supervising fieldwork, and execution under an own or ISO 17025 quality system.",
+          "proposedCorrection": "Split into one record per requirement.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; both reviewers name the three requirements and the text separates them (point 1, first sentence; point 1, second paragraph; the quality-system sentence of the introduction). Split into lk-13ad73d3-237a-4805-87bd-f5a3e969304b (recognised drilling company), lk-17203221-bdae-40c2-9801-5a1115038f3b (staff and geotechnical expert) and lk-cceb7b8a-6c00-4faa-a499-561843c0c13e (quality system); the original is marked SPLIT.",
+          "resolutionEvidence": ["e2", "e3", "e4", "p-af4328cab758ed4881892285"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The action presents recognition 'for discipline article 6, 7°, c)' of VLAREL as the operative requirement. In the archived VLAREL (versions from 1 January 2026, 11 December 2026 and 1 January 2027), art. 6, 7°, c) is the fire-protection equipment company. Stability and geotechnical borings are discipline 3) of the drilling company under art. 6, 7°, a), which excludes foundation borings, hand borings and other listed borings. The binding articles that impose the recognised-driller requirement (art. 5.55.1.2 and art. 6.9.1.1, versions from 6 October 2024) refer to art. 6, 7°, a). The annex text in the 2026-12-13 codex still reads 'c)' (inserted from 4 October 2014), so the record must not state the outdated cross-reference as the current requirement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State in the action that the annex text refers to VLAREL art. 6, 7°, c), and that the operative recognised-driller requirement comes from arts. 5.55.1.2 / 6.9.1.1 (VLAREL art. 6, 7°, a), discipline 3), with its exclusions); or mark the discipline as UNKNOWN pending authentic-text verification, instead of stating 'c)' as the requirement.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Accepted. Successor lk-13ad73d3-237a-4805-87bd-f5a3e969304b states that the annex text reads 'artikel 6, 7°, c)', that in the archived VLAREL c) is the fire-protection equipment company (p-0783415fc995ea87fa41d188; same in the 1 January 2026 and 1 January 2027 versions) and that the operative requirement of arts. 5.55.1.2 and 6.9.1.1 refers to art. 6, 7°, a), whose discipline 3) covers stability and geotechnical borings. The original keeps its text as history and a limitation names the successor that states the current reading.",
+          "resolutionEvidence": [
+            "e7",
+            "e9",
+            "e10",
+            "e12",
+            "p-0783415fc995ea87fa41d188",
+            "p-adf5222c998169ea3903e6c8"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f2] Annex 5.53.1 binds through articles that refer to it (art. 5.53.1.2, 5.55.1.2 for rubric 55, 6.9.1.1 for non-classified borings). Rubric 55.1 does not classify geotechnical borings up to 2.5 m, or deeper ones outside protection zone type III (annex 1, versions from 2026-11-03 and 2027-09-26), so most fall under art. 6.9.1.1. The condition does not say this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that chapter 4 applies through art. 5.55.1.2 (classified rubric 55.1 borings) or art. 6.9.1.1 (non-classified borings).",
+          "resolutionNote": "Accepted; each successor has a condition that annex 5.53.1 is the code of good practice of art. 5.55.1.2 (classified) and art. 6.9.1.1 (non-classified), that rubric 55.1 leaves geotechnical borings down to 2.5 m, and deeper ones outside protection zone type III, unclassified (annex 1, version from 3 November 2026), and that unclassified borings fall under chapter 6.9 (art. 6.9.0.1).",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "p-c6834de3be56f462fcd8ba52",
+            "p-3891b22d79b716bd4e93370d"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f3] The action combines three requirements: a recognised company, a quality system and an employed geotechnical expert.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Consider separate records for the quality-system and expert requirements.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as the first reviewer's f2: three successor records.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6834de3be56f462fcd8ba52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adf5222c998169ea3903e6c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0783415fc995ea87fa41d188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae87c213ab2f86a7df251f40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62eea6bc0b13542b0a4da616",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14aee1e494f1d917ca142080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9fe6adf8511efc897f52738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "ISO 22475-1:2006, ISO/TS 22475-2:2006, ISO 17025 and SB260 chapter 22: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-25: Split into three successors (review null, no secondOpinions). The original keeps its secondOpinions; its formal review no longer binds the new digest and is set to null.",
+      "successorIds": [
+        "lk-13ad73d3-237a-4805-87bd-f5a3e969304b",
+        "lk-17203221-bdae-40c2-9801-5a1115038f3b",
+        "lk-cceb7b8a-6c00-4faa-a499-561843c0c13e"
+      ]
+    },
+    {
+      "propositionId": "lk-3fd39da8-58d4-4052-b95e-e8b5b8d51c18",
+      "inputSha256": "9efc05c5ccbef8ac668d13130b213921ae1991c9eedbc33b4d97b94d92977b1c",
+      "outputSha256": "8167941ccc441202bbc6c373c8fc335bb0e446584b45c66cfee1b1f5c6a86f4b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.2.6.10.1 § 2 excludes facilities closed on 1 May 2008 from § 1, and § 3 exempts facilities that stopped accepting waste before 1 May 2006 or complete approved closure and are closed by 31 December 2010 from listed provisions. The record states § 1 without these exceptions, so it wrongly covers facilities closed on 1 May 2008.",
+          "proposedCorrection": "Add § 2 as an exception and § 3 as a partial exemption; name art. 5.2.6.10.1 and the rubric 2.3.11 scope.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. § 2 (facilities closed on 1 May 2008) is an exception and § 3 (listed provisions not applicable to facilities that stopped accepting waste before 1 May 2006 or complete closure, and are effectively closed by 31 December 2010) a second exception, quoted verbatim; the actor excludes facilities closed on 1 May 2008; title names art. 5.2.6.10.1 and the rubric 2.3.11 scope.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-fb07b75d63add8055124b2e7",
+            "p-7cf6a7aff8539eb6f486a972"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 5.2.6.10.1 § 2 (context passage p-fb07b75d63add8055124b2e7) says § 1 does not apply to waste facilities closed on 1 May 2008. The record omits it, and its actor ('permitted or operating on 1 May 2008') includes permitted facilities already closed on that date, so the transition duty is stated too widely. § 3 also exempts facilities that stopped accepting waste before 1 May 2006 and were closed by 31 December 2010 from listed articles.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exception: § 1 does not apply to waste facilities closed on 1 May 2008 (art. 5.2.6.10.1 § 2); mention or link the § 3 exemption.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same change: § 2 exception added and the actor narrowed; § 3 stated in a second exception and the twin records lk-fb07b75d-63ad-4805-b124-b2e7b8d51c19 and lk-7cf6a7af-f853-4eb6-a486-a972c9e62d0a cross-referenced in limitation 3.",
+          "resolutionEvidence": ["e3", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f2] The record does not name art. 5.2.6.10.1 or the scope of section 5.2.6: rubric 2.3.11 installations (art. 5.2.6.0.1 § 1).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the article number and the rubric 2.3.11 scope condition.",
+          "resolutionNote": "Accepted; art. 5.2.6.10.1 named in the title and the rubric 2.3.11 scope of art. 5.2.6.0.1, § 1 added as a condition.",
+          "resolutionEvidence": ["e2", "e5", "p-16a809f212b3d35a4fe16c72"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3fd39da858d4c052495ee8b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73e99e509109228d03df1c06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb07b75d63add8055124b2e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cf6a7aff8539eb6f486a972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16a809f212b3d35a4fe16c72",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "Rubric 2.3.11 of the classification list: not read for this record."
+      ],
+      "notes": "LR5 improvement 2026-12-25: Exceptions of §§ 2 and 3 and the scope added."
+    },
+    {
+      "propositionId": "lk-42f3425a-bbde-4d8d-8f8b-22b19d60f07d",
+      "inputSha256": "605ff677f7cfb0828ad968e4bb4ab036673099bb02bdf37c208dc9a8e6886328",
+      "outputSha256": "1095873413900359d863c38e5a13189577fc7137e571d600004025536acc1690",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.55.1.2 contains four separate rules: drilling under the annex 5.53.1 code of good practice avoiding groundwater pollution; recognised VLAREL drilling company from 1 January 2015 unless excluded; sealing the top of the borehole; prohibition of connecting aquifers with clay plugs or cementing. The record states them all as one.",
+          "proposedCorrection": "Split into separate records (code of practice; recognised driller with VLAREL exclusion; top sealing; aquifer-connection ban with clay plugs/cementing).",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. The reviewers differ on granularity (four records, or three with top seal and aquifer ban together); the text puts the top seal and the aquifer ban in separate paragraphs (second and third), so four successors follow it: lk-63fb698c-da21-4678-a46c-2ede884c6efd (good practice and no groundwater pollution), lk-7535fbb8-0f35-422e-98fe-82fa10096346 (recognised drilling company from 1 January 2015 with the VLAREL art. 6, 7°, a) exclusions), lk-a55c7762-1ac6-4b5e-aa1d-d657f85d502c (top seal) and lk-061a63d9-c9fd-4b9f-8182-2fadaa77a214 (aquifer connection ban with clay plugs or cementing). Each carries the rubric 55 scope of art. 5.55.1.1; the original is marked SPLIT.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "p-0293e28ca101d7915fcc3061",
+            "p-b006366cb1108faae43652c3",
+            "p-adf5222c998169ea3903e6c8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The record states four separate rules of art. 5.55.1.2, with different actors: (1) drilling under the annex 5.53.1 code of good practice and avoiding groundwater pollution; (2) since 1 January 2015 only a VLAREL art. 6, 7°, a) recognised drilling company may drill, build or change the construction in a borehole, or take a boring out of service, unless the activity is excluded; (3) sealing the top of the borehole; (4) prohibiting the connection of aquifers, with clay plugs or cementing at the separating layers. The title and action merge them, so the rules cannot be assessed or applied separately.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Split into at least: (a) code of good practice / no groundwater pollution; (b) recognised-driller requirement from 1 January 2015, with the VLAREL art. 6, 7°, a) exclusions; (c) top seal plus aquifer-connection prohibition with clay plugs or cementing. Each keeps the rubric 55 scope (art. 5.55.1.1).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split (four successors, the separate second and third paragraphs kept apart); each keeps the rubric 55 scope of art. 5.55.1.1, and the recognised-driller successor states the VLAREL art. 6, 7°, a) exclusions.",
+          "resolutionEvidence": ["e2", "e3", "e4", "p-b006366cb1108faae43652c3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b006366cb1108faae43652c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adf5222c998169ea3903e6c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae87c213ab2f86a7df251f40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: Split into four successors (review null, no secondOpinions). The original keeps its secondOpinions; its formal review no longer binds the new digest and is set to null.",
+      "successorIds": [
+        "lk-63fb698c-da21-4678-a46c-2ede884c6efd",
+        "lk-7535fbb8-0f35-422e-98fe-82fa10096346",
+        "lk-a55c7762-1ac6-4b5e-aa1d-d657f85d502c",
+        "lk-061a63d9-c9fd-4b9f-8182-2fadaa77a214"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10229 propositions, worktree at main 63ad47618106 with 5 corrected and 7 new successor records; only ENDS_SOON warnings on lk-13ad73d3 and lk-7535fbb8 (quoted VLAREL version 11-31 December 2026; the 1 January 2027 version has the same wording)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10229 records, 4599 edges, 0 errors, 0 dependency cycles, 70 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-f33f382c-d0c6-4311-b604-f4625ccca167 and validate.history fr-4e88d3de-dcd7-49bf-a2fd-f51db56a3a2d",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 12 records at main 63ad47618106, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests; 7 new records"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-cc3fbb08903164ca0dd722de, fence 2975 (scope improvement:lp-7f8798a767ebb959d21d9cc5). Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b named in the improvement plan; all MAJOR and MINOR findings resolved, none dismissed. lk-3ce2a69f split into 3 and lk-42f3425a into 4 successors. No typed relationship in the corpus targets lk-3ce2a69f or lk-42f3425a; lk-3ce2a69f is named in text only by lk-3adfe32a; records naming lk-42f3425a in text only: lk-a68ef47a, lk-b397b9ff, lk-52f0c7f1 and the art. 5.53.2.1 records lk-df018c77, lk-0e36440c, lk-f55b626d (not edited). Twins not edited: lk-fb07b75d, lk-7cf6a7af, lk-955c4ae9 and lk-e2bda0b5 lack the rubric 2.3.11 scope of art. 5.2.6.0.1, § 1; lk-ebc1cedf-e7dd-44cf-a647-fb0ea7c49b0a and lk-ebc1cedf-e7dd-44cf-a647-fb0ea7c49b0b do not name annex 5.17.5."
+}

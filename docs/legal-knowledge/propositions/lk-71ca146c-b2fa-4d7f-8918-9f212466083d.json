@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-71ca146c-b2fa-4d7f-8918-9f212466083d",
   "kind": "obligation",
   "title": "VLAREM archived geotechnical boring execution and backfilling",
@@ -82,6 +82,7 @@
   "limitations": [
     "Annex 5.53.1 is the code of good practice for drilling; the passage text includes amendment notes dated 2009, 2014, 2017 and 2019, so the archived consolidation may not reflect later changes, including any update of the cited ISO standards or the SB260 standard specification.",
     "Archived VLAREM II consolidation only (source SHA-256 1acee144…); the passage carries the marker 'vanaf 2019-10-01' but no verified end date, and VLAREM II has been amended many times since. Verify the current consolidated text, authentic publication in the Belgisch Staatsblad, the classification rubric and any permit-specific conditions before use.",
+    "LR5 improvement 2026-12-25: split by point of annex 5.53.1, chapter 4: points 2 (casing and tool depth), 3 (borehole water level in sand below groundwater) and 4 (sealing unless the contract documents state otherwise; immediate bottom-up backfilling) have separate triggers, and the contract-documents exception is worded for sealing only. Successors: lk-b1e36ba8-b287-4a03-b3e9-3d3fab43f93b, lk-162e76b4-d7f0-4d23-87bc-17a69dafc86b, lk-d0e95208-351f-439d-95fc-994af5bd74d0, lk-e7c36bd7-a464-4495-84d0-b7f399a96cdd. The original keeps its text and history.",
     "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
   "secondOpinions": [
@@ -98,14 +99,15 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "f6cde13aa18054c589ba9961c6a2cc68f2c05b8ad0b93963a824e1653f0736dc",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: chapter 4 of annex 5.53.1 (code of good practice for borings, version from 1 October 2019 and the only one listed) was read; the casing, water-level, sealing and backfilling rules are quoted exactly. It bears on a company that carries out or orders geotechnical borings on its sites."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record: annex 5.53.1, chapter 4, points 2 (casing and tool depth), 3 (borehole water level in sand below groundwater) and 4 (sealing unless the contract documents state otherwise, and immediate bottom-up backfilling) are separately numbered requirements with their own triggers, conditions and exception. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-b1e36ba8-b287-4a03-b3e9-3d3fab43f93b",
+      "lk-162e76b4-d7f0-4d23-87bc-17a69dafc86b",
+      "lk-d0e95208-351f-439d-95fc-994af5bd74d0",
+      "lk-e7c36bd7-a464-4495-84d0-b7f399a96cdd"
+    ]
   }
 }
