@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-94d3f7e78ed1e682d03c2503eece3c70e4265e184f817c71a16abf1033e6380f",
+        "assessmentSha256": "94d3f7e78ed1e682d03c2503eece3c70e4265e184f817c71a16abf1033e6380f",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json"
+      },
+      {
+        "assessmentId": "qa-aca47314a42e8e649cbb839072c9f8bac68f85093ae41e65ff76665e63326402",
+        "assessmentSha256": "aca47314a42e8e649cbb839072c9f8bac68f85093ae41e65ff76665e63326402",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-ddc25cb9e18412016ddcad73-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "620f2dde1f56ccf0c8c5b1199e8e37bec638308649de29539df539c0203b92d4",
+    "propositionId": "lk-a182b388-ef01-4da4-a88a-b2e55afbbdb6",
+    "results": [
+      {
+        "completedAt": "2026-12-24T21:47:17Z",
+        "disposition": "SPLIT",
+        "itemSha256": "7ac0badf66dd896065a48de84d550b91aceae9e4c387bb7ab37f4bb99759c350",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json",
+        "resultSha256": "67440c60c969f0c952b6fb260201a781814dba490d6af55e31ba7c6cb164c5e1",
+        "reviewerSession": "claude-20261224-rv365b"
+      },
+      {
+        "completedAt": "2026-12-17T16:33:25Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "72520418fc768aed2e2a60d480f8a21b5b9fc6bbc44a81e40bab7a772228b3c1",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-ddc25cb9e18412016ddcad73-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json",
+        "resultSha256": "206935a97c6d3374a0dfdc534e30cf69d0d07bb10a7395e6506ecd0981214b4e",
+        "reviewerSession": "gpt-lr7-energy-13-20261217"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-single-desk-premiums-decree-2022-02-04": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    }
+  },
+  "packageId": "lp-c77729b1cabbd1b7a75d1109",
+  "fence": 2496,
+  "reviewerSession": "claude-20261224-rc832d",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "VERIFIED_RECONCILIATION",
+  "differenceDimensions": ["REMEDIATION_STRATEGY", "EVIDENCE_AVAILABILITY"],
+  "scope": "Compared articles 1, 2 and 4 of the Flemish Government decree of 4 February 2022 on the single desk (archived consolidated text updated to 20 June 2025, VERIFIED). Not assessed: the amending decree of 23 May 2025, which is not archived. Whether its longer terms also cover applications from before 1 July 2025 is UNKNOWN.",
+  "conclusion": "The two reviews agree in substance. Both confirm the periods in the record, and article 4 contains all of them: one month for the acknowledgement, six months for the overview or refusal, one month to appeal, three months for the decision on appeal, ten months for payment and two years for keeping payment proofs. The only finding of the first review is that the record joins several actors, duties and remedies without their own triggers. The second review says the same and lists the steps. The text bears this out: the paragraphs of article 4 deal with separate steps, some for the desk and some for the applicant. One review called this INCOMPLETE and the other SPLIT, but the defect is the same. Both also note that the six and ten months come from an amendment that took effect on 1 July 2025 and that this decree was not read. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-ddc25cb9e18412016ddcad73-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json": "It confirmed every period and made one objection: separate duties and remedies are joined and their triggers are not stated, including the duty to show proofs at once on request. Article 4 confirms this. It chose INCOMPLETE, but its finding is about splitting.",
+    "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json": "It made the same main objection and chose SPLIT. It also rightly noted that the acknowledgement and the appeal run from receipt, which the record does not say, and that the appeal against a refusal is not quoted. One side remark is too narrow: the 2025 amendment marks stand not only in paragraphs 2 and 4 but also in paragraph 3, third subparagraph, and paragraph 5."
+  },
+  "evidence": [
+    {
+      "passageId": "p-9d167620e95f83a986da6e62",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b",
+      "versionId": "",
+      "provision": "Article 4 of the decree of 4 February 2022: procedure at the single desk",
+      "passageSha256": "3aed9549e7ca6d196522a8fedddf149465598332f454d2c56fa8a5afaf57ddeb"
+    },
+    {
+      "passageId": "p-37b28655a808fcbd443e7d0f",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b",
+      "versionId": "",
+      "provision": "Article 2 of the decree of 4 February 2022: who handles and pays",
+      "passageSha256": "2f722ac215fc08274ab292db021b1dc2175d5b7e3385f8de32cdf36a18eaa8f6"
+    }
+  ],
+  "blockers": []
+}

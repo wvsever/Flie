@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-7ddf7480cc49ce1b1b41ca073c5617bcb2d1d30b7f39cb203a65b84bfcd84daa",
+        "assessmentSha256": "7ddf7480cc49ce1b1b41ca073c5617bcb2d1d30b7f39cb203a65b84bfcd84daa",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json"
+      },
+      {
+        "assessmentId": "qa-f1270112341ce87ee646c54cef4dee2598711ae9952a1014b3cdb8913fdddd1d",
+        "assessmentSha256": "f1270112341ce87ee646c54cef4dee2598711ae9952a1014b3cdb8913fdddd1d",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-b6494cca92baa8a439809ddd-INITIAL_REVIEW-gpt62-lr7-agent19-20261217.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "297fa90b8ea1732dd6522b0bf6beaf07d1a32bfe390c9cfcca3b4ecbbf11ee69",
+    "propositionId": "lk-49b2896c-7f49-4c48-bef4-d61bb7fe8ea1",
+    "results": [
+      {
+        "completedAt": "2026-12-23T19:45:48Z",
+        "disposition": "REJECT",
+        "itemSha256": "b4ce97b2b7949f5e93052deabf4682e9b0db8c0402299aeea22545dfa3927816",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-269b0afffed343723ea34700-INITIAL_REVIEW-claude-20261223-rev832.json",
+        "resultSha256": "6f7498d280a4c5e171e4bc12132524bd327a23fb048e01d2a3facc8350b309ce",
+        "reviewerSession": "claude-20261223-rev832"
+      },
+      {
+        "completedAt": "2026-12-17T16:04:47.087Z",
+        "disposition": "REJECT",
+        "itemSha256": "b54556baaabc600e21f8259d6b29318bd191aa4bc8304ab79bccf74f56116caa",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-b6494cca92baa8a439809ddd-INITIAL_REVIEW-gpt62-lr7-agent19-20261217.json",
+        "resultSha256": "e00415e9f7159a4e354730270000997ac12fb3f187e3a8042f335482ff2bf5d6",
+        "reviewerSession": "gpt62-lr7-agent19-20261217"
+      },
+      {
+        "completedAt": "2026-12-24T21:36:28Z",
+        "disposition": "CORRECT",
+        "itemSha256": "220a604d669173f83b4c6094068757316967a117ebfd0da9b3f6bd60314c81a6",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json",
+        "resultSha256": "fa8c769320c8f664dc8a9e23d268068340637adc777483aa853062d66c3cb89b",
+        "reviewerSession": "claude-20261224-rv832b"
+      }
+    ],
+    "sourceDigests": {
+      "arei-amendment-royal-decree-2026-07-20": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62"
+    }
+  },
+  "packageId": "lp-b7802192e10a96de05468f63",
+  "fence": 2495,
+  "reviewerSession": "claude-20261224-rc832d",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["EVIDENCE_AVAILABILITY", "MATERIALITY", "SCOPE", "REMEDIATION_STRATEGY"],
+  "scope": "Compared article 25 of the royal decree of 20 July 2026 (archived Justel text, VERIFIED) and its articles 17 and 36 with point d.7 of subsection 7.1.6.3 of AREI Book 3, version 05 of 28 October 2024 (VERIFIED), which is the text before the change. Not assessed: the replacement tables of articles 31 and 33, possible changes to Book 3 between version 05 of 28 October 2024 and the 2026 decree, later corrections, and the effect on any real line.",
+  "conclusion": "The two REJECT labels answer whether the record is useful for a construction company; the CORRECT label answers whether its wording is right. The text supports the objections of the two later reviews. Article 25 changes the Dutch wording of the calculation clauses, but the old point d.7 already had the same one-fifth reduction for bolts in single shear, the same factor of 8/10 and the same safety factor of 3. \"Revises specified calculations\" is therefore misleading. The real change is that the exception for second-category lines with lattice towers goes, together with point d.7.2, which left their calculation method to the Minister. The record mentions that repeal only in a limitation. The first review could not see this because it did not have the Book 3 text. The later two saw the same defects and chose different remedies: keep the rejection, or correct the text. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-b6494cca92baa8a439809ddd-INITIAL_REVIEW-gpt62-lr7-agent19-20261217.json": "It confirmed the quoted changes and the repeal of d.7.2, but said that their technical meaning needed the full Book 3 text. That was a fair limit then; Book 3 is now archived and answers it. Its REJECT rests on relevance: the rules concern supports of overhead network lines. It did not test the word \"calculations\".",
+    "docs/legal-knowledge/review/results/lp-269b0afffed343723ea34700-INITIAL_REVIEW-claude-20261223-rev832.json": "It compared the old and new text and found that the cited calculation rules keep their content, that the scope changes, and that article 36 sets the date. The text confirms all three. It treated these as minor because it kept the REJECT on relevance.",
+    "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json": "It found the same two defects: no calculation value changes, and the repeal of d.7.2 is missing from the action. The text confirms both, and also that quotation e4 comes from article 17. It called them major and chose CORRECT because it judged the wording, not usefulness. Its remark that the old wording cannot be confirmed without the 2023 amending decree is too cautious: Book 3 version 05 lists that decree among the changes already worked in."
+  },
+  "evidence": [
+    {
+      "passageId": "p-871f20b189d407abda5374df",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 25, points 1 to 17, of the royal decree of 20 July 2026",
+      "passageSha256": "f8a6b0283cdc75c9e184237160ebbc70beee8f496796003f1b79669193da9fe7"
+    },
+    {
+      "passageId": "p-9e962b10a4ccd34d25c23d69",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 25, point 18: repeal of point d.7.2",
+      "passageSha256": "ed328c42c91c94a5010ce9c920e645b507ca8377b518e330cd07e7a6219d90f2"
+    },
+    {
+      "passageId": "p-f3582fc9841b941f41f82390",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "sourceSha256": "5da9ae88167fe3001b5931d3ad3311ed52eb145162ef40655632686ccecf71b9",
+      "versionId": "",
+      "provision": "AREI Book 3, end of point d.7.1 and point d.7.2, text before the change",
+      "passageSha256": "f1fe00f761e48fa621efa146cffa7bde96b21c1980c909d4283d7ea6b1bdc962"
+    },
+    {
+      "passageId": "p-023941382c71827971e97f83",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 17 of the royal decree of 20 July 2026: scope of points d.1 to d.10",
+      "passageSha256": "b83cbe20fd383f7dd79817679b267654eab00b40c553f3eb86a743c00f7a4541"
+    },
+    {
+      "passageId": "p-22a5f98a03a3ce1da345486c",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 36 of the royal decree of 20 July 2026: entry into force",
+      "passageSha256": "06d139073342cd86ebc11859b6665692758625e4bb2838ca5082ce5375247d1d"
+    }
+  ],
+  "blockers": []
+}
