@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-a57ad1e6-aa53-46f2-ade9-900a45b7f4d0",
+  "propositionDigest": "32b95cbf456ec54a9555cb81128459b492e4d8d865ee051f675b1990f6eecc2d",
+  "digestVersion": "2",
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-24",
+  "reviewerSession": "claude-20261224-rv365b",
+  "lifecycleStage": "REASSESSMENT",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "dimensions": {
+    "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "Terms, counting and the deemed grant match the text, but the applicant is described too generally.",
+      "reviewedScope": "Energiedecreet art. 4.1.27",
+      "evidenceRefs": ["e1", "e2", "e3", "e4", "e5", "e6"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "§ 1 decides which works and which applicant are meant; the record only refers to it.",
+      "reviewedScope": "Energiedecreet art. 4.1.27",
+      "evidenceRefs": ["p-f19bbe04f3a608980dd66e0b", "p-087d19dd62d67cb0224086aa"],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The six quotations cover all paragraphs of § 2.",
+      "reviewedScope": "Energiedecreet art. 4.1.27",
+      "evidenceRefs": ["e1", "e2", "e3", "e4", "e5", "e6"],
+      "missingSources": []
+    },
+    "atomicity": {
+      "value": "COMPOUND",
+      "rationale": "Four rules with three actors.",
+      "reviewedScope": "Energiedecreet art. 4.1.27",
+      "evidenceRefs": ["e1", "e2", "e3", "e4", "e5", "e6"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The two cases for the 30-day term are clear, but actor and rule are not paired.",
+      "reviewedScope": "Energiedecreet art. 4.1.27",
+      "evidenceRefs": ["e2", "e3", "e4"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "UNKNOWN",
+      "rationale": "The archived Codex text shows this version as current. That is publisher metadata; no binding text on the start date of this exact wording is bound to the record.",
+      "reviewedScope": "Energiedecreet art. 4.1.27",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "A search of the corpus on the cited passages and articles found no other record that states this rule.",
+      "reviewedScope": "Energiedecreet art. 4.1.27",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "Applies to works of the network operator on public domain; other applicants are not addressed.",
+      "reviewedScope": "Energiedecreet art. 4.1.27",
+      "evidenceRefs": ["e1"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Network operator that plans works on public domain or municipal roads",
+        "jurisdiction": "BE-VLG",
+        "facts": [
+          "The works need a domain authorisation",
+          "The works also need an environmental permit for urban planning acts"
+        ]
+      }
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "INDIRECT",
+      "rationale": "The network operator and the authorities carry the duties; the terms affect the planning of a contractor who does the works.",
+      "reviewedScope": "Belgian construction company active in Flanders",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "NON_ATOMIC"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "INCORRECT_ACTOR"
+    },
+    {
+      "findingId": "f3",
+      "subcode": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "findingId": "f4",
+      "subcode": "MISSING_CONTEXT"
+    }
+  ],
+  "resultReference": "docs/legal-knowledge/review/results/lp-5a9aa3513e4b5c76e7780b21-INITIAL_REVIEW-claude-20261224-rv365b.json",
+  "resultSha256": "af13f413cce99442fec9d5c30cc52c358da969c3f3d8d8341255d89d2009a5e2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+    "be-2023047706-gazette-article": "92a8dc605e9cc2fc3e5113011f6f8638b40ccfa2a9edac8abcadbd088454fb7c",
+    "flemish-energy-amending-decree-2021-12-17-codex": "dee294dd7ff6ebcaed23ba8bb5e897cf3ce4e0e10248b71c9c8c5f30cf02a499",
+    "flemish-energy-decree-2010-codex-2027-01-07": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+    "flemish-permit-decree-2014": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+  }
+}

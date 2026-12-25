@@ -1,0 +1,685 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-f8e5ff40d90009ff9a7a0478",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-rv832b"
+  },
+  "baseCommit": "606717b61716be963bbdce00ee953b55e0d2a2d8",
+  "startedAt": "2026-12-24T21:26:00Z",
+  "completedAt": "2026-12-24T21:36:28Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62"
+    },
+    {
+      "sourceId": "arei-amendment-royal-decree-2026-07-20-gazette",
+      "sourceSha256": "4097dbe280f487a4a7c5535ed40e7bc191ef2776c8b0af949ff34e455de8fe8c"
+    },
+    {
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "sourceSha256": "5da9ae88167fe3001b5931d3ad3311ed52eb145162ef40655632686ccecf71b9"
+    }
+  ],
+  "assigned": [
+    "lk-49b2896c-7f49-4c48-bef4-d61bb7fe8ea1",
+    "lk-6733a4fd-805b-458e-82de-a9de4349f4d0",
+    "lk-8c821449-f71c-44d4-b0aa-727d30648191",
+    "lk-90619c70-a9c9-454c-afb2-0fc26dcd3739",
+    "lk-bdd58f43-6933-4f82-b34f-4157b575d534",
+    "lk-c820c7bc-dce2-48f5-8ee3-1d3ac255ed67",
+    "lk-ec1d2af8-7452-42e5-bf1f-c91f7b26435f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-49b2896c-7f49-4c48-bef4-d61bb7fe8ea1",
+      "inputSha256": "297fa90b8ea1732dd6522b0bf6beaf07d1a32bfe390c9cfcca3b4ecbbf11ee69",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e5"],
+          "explanation": "The record says article 25 'revises specified calculations'. Compared with Book 3 as archived, the calculation clauses keep the same values, such as the one-fifth rule for bolts in single shear; only the Dutch wording and the table number change.",
+          "proposedCorrection": "Replace 'revises specified calculations and wording' by 'replaces the Dutch wording of the calculation clauses without changing their values'.",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Article 25 also repeals point d.7.2, under which the Minister set the calculation method for lattice supports of high-voltage lines of the second category. This is the substantive half of the same change as the removed exception, but the record names it only in a limitation.",
+          "proposedCorrection": "Add the repeal of d.7.2 and its content to the action, with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/evidenceIds",
+          "evidenceIds": ["e4"],
+          "explanation": "Evidence e4 quotes article 17, not article 25, although the action speaks only of article 25.",
+          "proposedCorrection": "State the scope of article 17 in the text, or drop e4 from the action.",
+          "rootCause": "OTHER",
+          "id": "f3",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "explanation": "One record combines a removed title, a replaced exception, a renumbered table and several wording changes.",
+          "proposedCorrection": "Separate the substantive change (exception and d.7.2) from the wording changes.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [],
+          "explanation": "The record leaves the start date open. Article 36 and the publication on 10 August 2026 settle it: the decree entered into force on 1 October 2026. The date in the Justel header is wrong.",
+          "proposedCorrection": "Add to /timing: in force since 1 October 2026 (article 36), and delete the note that this must still be verified.",
+          "rootCause": "STALE_NOTE",
+          "id": "f5",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-871f20b189d407abda5374df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023941382c71827971e97f83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 36: entry into force"
+        },
+        {
+          "passageId": "p-b0944917b2c6e77705a46f36",
+          "outcome": "CONTEXT_ONLY",
+          "note": "publication date"
+        },
+        {
+          "passageId": "p-167b966a860b20681e9a22bf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette copy of article 36"
+        },
+        {
+          "passageId": "p-87da42a2ae5a77c473cbf0b5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Book 3, d.7: earlier text"
+        },
+        {
+          "passageId": "p-ea433ac2ea7acff33d424773",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Book 3, d.7: earlier text"
+        },
+        {
+          "passageId": "p-9e962b10a4ccd34d25c23d69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 25: repeal of d.7.2"
+        },
+        {
+          "passageId": "p-186c6fdefa47d29a22a89dc5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette copy of article 25"
+        },
+        {
+          "passageId": "p-f3582fc9841b941f41f82390",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Book 3, d.7: earlier text"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 25 removes the d.7.1 title, replaces the introductory exception, renumbers table 7.10 and replaces Dutch wording. The record wrongly says that calculations are revised and leaves out the repeal of d.7.2 from the rule itself."
+    },
+    {
+      "propositionId": "lk-6733a4fd-805b-458e-82de-a9de4349f4d0",
+      "inputSha256": "b778ed79991a4b647816b98d834cb7309206ca97a18971fd889554100915b83b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The record gives a minimum of 1.25 without saying of what. Point d.10 of the archived Book 3 defines it: the stability coefficient against overturning, the ratio between the sum of the counteracting moments and the overturning moment. Without that, the rule cannot be used.",
+          "proposedCorrection": "Name the stability coefficient against overturning and its definition, with evidence from Book 3, d.10.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The record does not say that the earlier text also had a lower minimum of 1.00 for the exceptional maximum force and that this case is no longer in the new paragraph. That is the substance of the amendment.",
+          "proposedCorrection": "Describe the earlier paragraph and state which case was removed.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2"],
+          "explanation": "The scope of article 17 is cited as evidence but not written out: low voltage and high voltage of the first category; for the second category good workmanship applies.",
+          "proposedCorrection": "State the scope of article 17 in the text.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [],
+          "explanation": "The record leaves the start date open. Article 36 and the publication on 10 August 2026 settle it: the decree entered into force on 1 October 2026. The date in the Justel header is wrong.",
+          "proposedCorrection": "Add to /timing: in force since 1 October 2026 (article 36), and delete the note that this must still be verified.",
+          "rootCause": "STALE_NOTE",
+          "id": "f4",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6db403200fb7de955e2c989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023941382c71827971e97f83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 36: entry into force"
+        },
+        {
+          "passageId": "p-b0944917b2c6e77705a46f36",
+          "outcome": "CONTEXT_ONLY",
+          "note": "publication date"
+        },
+        {
+          "passageId": "p-167b966a860b20681e9a22bf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette copy of article 36"
+        },
+        {
+          "passageId": "p-5cdbb51bf76a0e6569c83a70",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Book 3, d.10: definition of the coefficient and earlier values"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 28 replaces the fourth paragraph of d.10 and sets a minimum of 1.25. The record does not say what must be at least 1.25, although the archived Book 3 defines it, and leaves out what changed."
+    },
+    {
+      "propositionId": "lk-8c821449-f71c-44d4-b0aa-727d30648191",
+      "inputSha256": "38fdef5820fcc64a1382077c10a2aa1eb6d13f78fe338d1fdd7102ca82ebe6b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "explanation": "The title says 'articles 2 to 8' and 'wording substitutions', but article 4 is a substantive change and is not covered by this record.",
+          "proposedCorrection": "Write 'articles 2, 3 and 5 to 8' in the title.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [],
+          "explanation": "The record leaves the start date open. Article 36 and the publication on 10 August 2026 settle it: the decree entered into force on 1 October 2026. The date in the Justel header is wrong.",
+          "proposedCorrection": "Add to /timing: in force since 1 October 2026 (article 36), and delete the note that this must still be verified.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8c15d628bfbb8220527bb507",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1f695b402d74d2c96e1d23d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-834d3f92542077d599b40ae9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c9f2b7ae1f4afcfd96acb31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28d3f08b96956e202ffe98f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19b7ee91aab76e3576f0d868",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 36: entry into force"
+        },
+        {
+          "passageId": "p-b0944917b2c6e77705a46f36",
+          "outcome": "CONTEXT_ONLY",
+          "note": "publication date"
+        },
+        {
+          "passageId": "p-167b966a860b20681e9a22bf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette copy of article 36"
+        },
+        {
+          "passageId": "p-8e019539eb8b91450c2e7f71",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 4: not covered by this record"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Articles 2, 3 and 5 to 8 replace Dutch wording in the subsections the record names, and article 5 keeps the value of four metres. The record rightly infers no new technical duty.",
+      "attestation": {
+        "propositionSha256": "38fdef5820fcc64a1382077c10a2aa1eb6d13f78fe338d1fdd7102ca82ebe6b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "In force since 1 October 2026 (article 36 with publication on 10 August 2026) for installations under chapter 7.1 of Book 3."
+      }
+    },
+    {
+      "propositionId": "lk-90619c70-a9c9-454c-afb2-0fc26dcd3739",
+      "inputSha256": "facfe4f89fefc4ec81924873d946078d3646c9721563e59b97e73b91e7cb8f05",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The value 1.45 is given for the listed conductors without the scope set by article 17: the rules in points d.1 to d.10 apply to low voltage and high voltage of the first category, while the second category follows good workmanship. Neither the text nor a limitation mentions this, so the value looks general.",
+          "proposedCorrection": "Add the scope of article 17 to the action and the quantity, with evidence from that article.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "'Design documentation' is not an actor.",
+          "proposedCorrection": "Describe the rule as a technical provision for the calculation of overhead lines.",
+          "rootCause": "OTHER",
+          "id": "f2",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2"],
+          "explanation": "The effect is not explained. The value 1.45 already applied to ordinary conductors; the change is that Z-shaped closed cables lose the separate, mostly lower values of the old table 7.6. Two other points of article 23 are not mentioned.",
+          "proposedCorrection": "Describe the effect on Z-shaped closed cables and mention the remaining points of article 23.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [],
+          "explanation": "The record leaves the start date open. Article 36 and the publication on 10 August 2026 settle it: the decree entered into force on 1 October 2026. The date in the Justel header is wrong.",
+          "proposedCorrection": "Add to /timing: in force since 1 October 2026 (article 36), and delete the note that this must still be verified.",
+          "rootCause": "STALE_NOTE",
+          "id": "f4",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1733c44866731c63e4306ee3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 36: entry into force"
+        },
+        {
+          "passageId": "p-b0944917b2c6e77705a46f36",
+          "outcome": "CONTEXT_ONLY",
+          "note": "publication date"
+        },
+        {
+          "passageId": "p-167b966a860b20681e9a22bf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette copy of article 36"
+        },
+        {
+          "passageId": "p-023941382c71827971e97f83",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 17: scope of points d.1 to d.10"
+        },
+        {
+          "passageId": "p-ad0eb3901db285a83294aee8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Book 3, d.5: earlier text with 1.45"
+        },
+        {
+          "passageId": "p-6fb4b40ba18b0e7e8222144c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Book 3, old table 7.6"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 23 sets 1.45 for active conductors, guard wires and earth conductors, removes the second dash and table 7.6 and renumbers two tables, as the record says. The record does not carry the scope limit of article 17 for that value."
+    },
+    {
+      "propositionId": "lk-bdd58f43-6933-4f82-b34f-4157b575d534",
+      "inputSha256": "33c6be93f47473ca5adf3a1852fd73da0d29ee24d900fb5a3324fcdd4c10f6b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "explanation": "The title says 'articles 10 to 18', but articles 14, 16 and 17 are not mere wording changes and are not covered by this record.",
+          "proposedCorrection": "Write 'articles 10 to 13, 15 and 18' in the title.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [],
+          "explanation": "The record leaves the start date open. Article 36 and the publication on 10 August 2026 settle it: the decree entered into force on 1 October 2026. The date in the Justel header is wrong.",
+          "proposedCorrection": "Add to /timing: in force since 1 October 2026 (article 36), and delete the note that this must still be verified.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b81f09fbddd13f13007c5fec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8889de344c86fd742ed3eb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e19af7943fe17db537b3a3f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-470e57b5780cfbd7ba7b882c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb300560ccaee39c4be39b42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43a419b99cb925f7dee013ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 36: entry into force"
+        },
+        {
+          "passageId": "p-b0944917b2c6e77705a46f36",
+          "outcome": "CONTEXT_ONLY",
+          "note": "publication date"
+        },
+        {
+          "passageId": "p-167b966a860b20681e9a22bf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette copy of article 36"
+        },
+        {
+          "passageId": "p-4dca679c7803382e7a285ffb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 14: not covered"
+        },
+        {
+          "passageId": "p-c6150b9715ee7f61d4ea7bac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 16: not covered"
+        },
+        {
+          "passageId": "p-023941382c71827971e97f83",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 17: scope rule, not covered"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Articles 10 to 13, 15 and 18 replace Dutch wording in existing provisions, as the record says. It rightly warns that this does not remove testing or protection duties.",
+      "attestation": {
+        "propositionSha256": "33c6be93f47473ca5adf3a1852fd73da0d29ee24d900fb5a3324fcdd4c10f6b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "In force since 1 October 2026 (article 36 with publication on 10 August 2026) for installations under chapter 7.1 of Book 3."
+      }
+    },
+    {
+      "propositionId": "lk-c820c7bc-dce2-48f5-8ee3-1d3ac255ed67",
+      "inputSha256": "99491c4c2438d56992d1441ee681ccbccb3b30bf285a92decfa6c89caee85da3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 17 limits points d.1 to d.10 to supports of low-voltage lines and first-category high-voltage lines; the record does not mention this.",
+          "proposedCorrection": "Mention the scope of article 17.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [],
+          "explanation": "The record leaves the start date open. Article 36 and the publication on 10 August 2026 settle it: the decree entered into force on 1 October 2026. The date in the Justel header is wrong.",
+          "proposedCorrection": "Add to /timing: in force since 1 October 2026 (article 36), and delete the note that this must still be verified.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8561c9d579ec47e868d24e1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7424b8cb0225f1f5d562c4dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 36: entry into force"
+        },
+        {
+          "passageId": "p-b0944917b2c6e77705a46f36",
+          "outcome": "CONTEXT_ONLY",
+          "note": "publication date"
+        },
+        {
+          "passageId": "p-167b966a860b20681e9a22bf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette copy of article 36"
+        },
+        {
+          "passageId": "p-023941382c71827971e97f83",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 17: scope of points d.1 to d.10"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Articles 22 and 27 change the Dutch wording of the effective dynamic pressure clause and the wooden-pole clauses, and article 22 keeps the value 0.25 qb. The record states this correctly.",
+      "attestation": {
+        "propositionSha256": "99491c4c2438d56992d1441ee681ccbccb3b30bf285a92decfa6c89caee85da3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "In force since 1 October 2026 (article 36 with publication on 10 August 2026) for installations under chapter 7.1 of Book 3."
+      }
+    },
+    {
+      "propositionId": "lk-ec1d2af8-7452-42e5-bf1f-c91f7b26435f",
+      "inputSha256": "b437b990856961cc2dc13aecab540e930b9906f164ad60835eaeff8b164bcc2b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e3"],
+          "explanation": "The record does not say what d.8.2 contained, so the effect of the repeal stays invisible: it treated second-category high-voltage lines of at most 70 kV as first-category lines for wind load.",
+          "proposedCorrection": "Describe the content of the repealed d.8.2 with evidence from Book 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2"],
+          "explanation": "Article 17 limits points d.1 to d.10 to supports of low-voltage lines and first-category high-voltage lines; the record does not mention this.",
+          "proposedCorrection": "Mention the scope of article 17.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [],
+          "explanation": "The record leaves the start date open. Article 36 and the publication on 10 August 2026 settle it: the decree entered into force on 1 October 2026. The date in the Justel header is wrong.",
+          "proposedCorrection": "Add to /timing: in force since 1 October 2026 (article 36), and delete the note that this must still be verified.",
+          "rootCause": "STALE_NOTE",
+          "id": "f3",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7d92c2a690729fd2be794ea1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 36: entry into force"
+        },
+        {
+          "passageId": "p-b0944917b2c6e77705a46f36",
+          "outcome": "CONTEXT_ONLY",
+          "note": "publication date"
+        },
+        {
+          "passageId": "p-167b966a860b20681e9a22bf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette copy of article 36"
+        },
+        {
+          "passageId": "p-f3582fc9841b941f41f82390",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Book 3, d.8.2: repealed text"
+        },
+        {
+          "passageId": "p-023941382c71827971e97f83",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 17: scope of points d.1 to d.10"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 26 removes the title of point 8.1, deletes the word 'moeten' and repeals d.8.2, as the record says.",
+      "attestation": {
+        "propositionSha256": "b437b990856961cc2dc13aecab540e930b9906f164ad60835eaeff8b164bcc2b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "In force since 1 October 2026 (article 36 with publication on 10 August 2026) for installations under chapter 7.1 of Book 3."
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 606717b61716be963bbdce00ee953b55e0d2a2d8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 17.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 606717b61716be963bbdce00ee953b55e0d2a2d8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.5
+    }
+  ],
+  "policyVersion": "2.1.0",
+  "notes": "Independent initial review from the blind bundle and the archived sources only."
+}

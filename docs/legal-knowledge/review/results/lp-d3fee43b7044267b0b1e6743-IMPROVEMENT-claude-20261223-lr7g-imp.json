@@ -1,0 +1,756 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d3fee43b7044267b0b1e6743",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "c2c0247fd767ac507147f992166f9aa88cdb560c",
+  "startedAt": "2026-12-25T00:08:12Z",
+  "completedAt": "2026-12-25T00:08:12Z",
+  "assigned": [
+    "lk-01e9b64d-0c9d-4ad2-91b5-ade8b4e10003",
+    "lk-109ab7f2-a8d1-42b7-9c3e-ace8f13b0004",
+    "lk-1af2d8c3-a37b-4ce2-9d81-b6c21f3a0000",
+    "lk-1c62a9ed-a16b-46c8-8d3f-7c9e24b10000",
+    "lk-24ec91c7-a39d-4c72-9b56-8e21d4f9a004",
+    "lk-2a91e703-0c9d-4ad2-91b5-ade8b4e10004",
+    "lk-3a61b2c9-a72c-4bd9-8e61-dc39a7b20000",
+    "lk-7b29f3c1-a72c-4bd9-8e61-dc39a7b20003",
+    "lk-891cfb40-5a92-49f9-ae0c-000000000007",
+    "lk-9f3c21a7-c48a-49e1-8d72-b7c1a6e20002",
+    "lk-a04364a2-b974-4cea-bb55-3d9d1128e961",
+    "lk-a1d3bf71-73d2-48b6-9fa1-fc7ab2e10002",
+    "lk-a51811ca-af35-4f11-8be3-53421237e655",
+    "lk-a67c4e92-c48a-49e1-8d72-b7c1a6e20005",
+    "lk-a81f3b7c-c7b1-48d3-9a2e-b7c1d9a30002",
+    "lk-a8d7e2c1-e8d2-4c71-9a3b-f1e7a9c20000",
+    "lk-a9e3b71c-e16a-4db8-9ac3-d0a3b7c10002",
+    "lk-bb354aa1-b5b0-4b8a-8f40-4f69c4e8fb38",
+    "lk-c1199f17-3760-4e31-bd8e-80f8403dc965",
+    "lk-c7bd5101-97ad-4b13-990e-46c633696aba",
+    "lk-d0937c1c-9f4f-4d86-b1a5-391a5ef4a38c",
+    "lk-d37908bd-6a41-47d8-a8bc-1290f2f47b2b",
+    "lk-d85d324a-cd81-47df-b44c-3cca93bb528b",
+    "lk-f8a39f8e-9f2d-4836-b58a-0052140d573c",
+    "lk-fe3532b2-0ae9-40b5-b054-3a47aa516c70"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-01e9b64d-0c9d-4ad2-91b5-ade8b4e10003",
+      "inputSha256": "18f0af774fc3b748b192e5fe41b9df2b332645db0de3b77b2519d4792af01f3e",
+      "outputSha256": "ebe8d380643930bd0c2bc1d7258ae73cdac2d3f43dcaeaaa24d8fc5b283519b2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Future rule: Art. 71(2) of Regulation (EU) 2024/2847 lets the Regulation apply from 11 December 2027, and Art. 13 with Annex I is not among the provisions that apply earlier (Art. 14 from 11 September 2026, Chapter IV from 11 June 2026). Products placed on the market before that date are covered as Art. 69 sets out. A later postponement was not checked.",
+          "resolutionEvidence": ["p-3ea3848bfd46c583fe14ae28", "p-90b34054b794b3e4673b4c87"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-109ab7f2-a8d1-42b7-9c3e-ace8f13b0004",
+      "inputSha256": "3b9459172dd398e91054d84162e89d8d787daff73ab416d5dcc5fd69c57a5a7f",
+      "outputSha256": "3fb470317ad252b50751b336ac8b28478ba2abb9a01c4a852af983e4dcb846e2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Future rule: Art. 71(2) of Regulation (EU) 2024/2847 lets the Regulation apply from 11 December 2027, and Art. 22 is not among the provisions that apply earlier (Art. 14 from 11 September 2026, Chapter IV from 11 June 2026). For the reporting duties of Art. 14, which apply from 11 September 2026, this provision may already matter before this date. Products placed on the market before that date are covered as Art. 69 sets out. A later postponement was not checked.",
+          "resolutionEvidence": ["p-3ea3848bfd46c583fe14ae28", "p-90b34054b794b3e4673b4c87"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1af2d8c3-a37b-4ce2-9d81-b6c21f3a0000",
+      "inputSha256": "9897e3706325a98d23fb36e5deacfbb9dffe979f18c249cbf7ce7ad3e7190212",
+      "outputSha256": "98bd6c62d25a76008225a8bd95092285faa17de64ac990753e3ca556cc66b5ed",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Future rule: Art. 71(2) of Regulation (EU) 2024/2847 lets the Regulation apply from 11 December 2027, and Art. 32 with Annex VIII is not among the provisions that apply earlier (Art. 14 from 11 September 2026, Chapter IV from 11 June 2026). Products placed on the market before that date are covered as Art. 69 sets out. A later postponement was not checked.",
+          "resolutionEvidence": ["p-3ea3848bfd46c583fe14ae28", "p-90b34054b794b3e4673b4c87"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1c62a9ed-a16b-46c8-8d3f-7c9e24b10000",
+      "inputSha256": "f89eda72ea1a3d79ecea59c7fb9e5d709ce0f69a07d5ef222f0dbb0cad2dcf7a",
+      "outputSha256": "17bb084d0cbf78b0729b6186a57cbfd2d2615a34c725321d0948ed80509828f1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Future rule: Art. 71(2) of Regulation (EU) 2024/2847 lets the Regulation apply from 11 December 2027, and Art. 4(3) is not among the provisions that apply earlier (Art. 14 from 11 September 2026, Chapter IV from 11 June 2026). Products placed on the market before that date are covered as Art. 69 sets out. A later postponement was not checked.",
+          "resolutionEvidence": ["p-3ea3848bfd46c583fe14ae28", "p-90b34054b794b3e4673b4c87"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-24ec91c7-a39d-4c72-9b56-8e21d4f9a004",
+      "inputSha256": "40e8500bbff8e23052132d2197794fb5f6549b207ecb70abfc1af19ca419470d",
+      "outputSha256": "7e127d74384bd9738a66bd88e9fc6a8f747341897d1145ad0da9ab42ed5ffb1d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 71(2), second subparagraph, of Regulation (EU) 2024/2847 lets Art. 14 apply from 11 September 2026, earlier than the general date of 11 December 2027. The definitions of Art. 3 are read together with Art. 14 from the same day; Art. 71(2) does not name them. Under Art. 69(3) the duty also covers products placed on the market before 11 December 2027. A later postponement was not checked.",
+          "resolutionEvidence": ["p-90b34054b794b3e4673b4c87"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2a91e703-0c9d-4ad2-91b5-ade8b4e10004",
+      "inputSha256": "cc47481d6fe68a431cd3c9d3a8085d84cf6471ba0ed8add8e1091376fae0bf4e",
+      "outputSha256": "8f225944c39ccf4a1ddc6389c2d31066468619d74184a2bee8d9f4e5e2f457db",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Future rule: Art. 71(2) of Regulation (EU) 2024/2847 lets the Regulation apply from 11 December 2027, and Art. 13 with Annex I is not among the provisions that apply earlier (Art. 14 from 11 September 2026, Chapter IV from 11 June 2026). Products placed on the market before that date are covered as Art. 69 sets out. A later postponement was not checked.",
+          "resolutionEvidence": ["p-3ea3848bfd46c583fe14ae28", "p-90b34054b794b3e4673b4c87"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3a61b2c9-a72c-4bd9-8e61-dc39a7b20000",
+      "inputSha256": "d14e8f092478ca214adbe21e13d5a73e5ad58558cdc8ad5ceab5b0f468bcec10",
+      "outputSha256": "de8fee4bb3114cdc646839acc198dd20c7836d2887cb94519b6cf1f1f8731850",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Future rule: Art. 71(2) of Regulation (EU) 2024/2847 lets the Regulation apply from 11 December 2027, and Art. 64 is not among the provisions that apply earlier (Art. 14 from 11 September 2026, Chapter IV from 11 June 2026). This also holds for fines for breaches of Art. 14, although the duties of Art. 14 start earlier. Products placed on the market before that date are covered as Art. 69 sets out. A later postponement was not checked.",
+          "resolutionEvidence": ["p-3ea3848bfd46c583fe14ae28", "p-90b34054b794b3e4673b4c87"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7b29f3c1-a72c-4bd9-8e61-dc39a7b20003",
+      "inputSha256": "a402f525fe51921cccbaa4ee868d38856795bae5c4638fa9edaab89a18215506",
+      "outputSha256": "3368da859a87e6d814e36ac5d342cb5cbca1919adab866e161a38e2eb00e8f70",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Future rule: Art. 71(2) of Regulation (EU) 2024/2847 lets the Regulation apply from 11 December 2027, and Art. 64(10) is not among the provisions that apply earlier (Art. 14 from 11 September 2026, Chapter IV from 11 June 2026). Products placed on the market before that date are covered as Art. 69 sets out. A later postponement was not checked.",
+          "resolutionEvidence": ["p-3ea3848bfd46c583fe14ae28", "p-90b34054b794b3e4673b4c87"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-891cfb40-5a92-49f9-ae0c-000000000007",
+      "inputSha256": "109bce7ae07691bdedade534c3aa15d677b028519819cf33312c2b0fb570a450",
+      "outputSha256": "4399f69a7112c4bac00693145d6ed414e7e723aa90bc8c2be183f29e54044da8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Annex I of Regulation (EU) 2024/3110 is among the provisions that Article 96, second paragraph, applies from 7 January 2025; most of the Regulation applies only from 8 January 2026. The archived text is the Official Journal version; corrigenda and amending acts are not archived.",
+          "resolutionEvidence": ["p-d092721a41fab0b38bc03787"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9f3c21a7-c48a-49e1-8d72-b7c1a6e20002",
+      "inputSha256": "c1c0afe74de7d1a721227a55d611bd69ed747da523729365b7ee3209aa5e5d04",
+      "outputSha256": "e1c0cd9725fab9cd17a52cd332fc89571f2e3627e7f3fe4787f74f2b25abcfae",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Future rule: Art. 71(2) of Regulation (EU) 2024/2847 lets the Regulation apply from 11 December 2027, and Art. 13 with Annex I is not among the provisions that apply earlier (Art. 14 from 11 September 2026, Chapter IV from 11 June 2026). Products placed on the market before that date are covered as Art. 69 sets out. A later postponement was not checked.",
+          "resolutionEvidence": ["p-3ea3848bfd46c583fe14ae28", "p-90b34054b794b3e4673b4c87"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a04364a2-b974-4cea-bb55-3d9d1128e961",
+      "inputSha256": "4e2080fc2933166bf5d3917cbf23655a98d5f7d90dfb1609d58a5f585e315620",
+      "outputSha256": "eb60390689d1c4e5c60c22dd0c673af78a30804147244497e8426310b16da4f0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Article 3 (definitions, point 1) of Regulation (EU) 2024/3110 is among the provisions that Article 96, second paragraph, applies from 7 January 2025; most of the Regulation applies only from 8 January 2026. The archived text is the Official Journal version; corrigenda and amending acts are not archived.",
+          "resolutionEvidence": ["p-d092721a41fab0b38bc03787"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a1d3bf71-73d2-48b6-9fa1-fc7ab2e10002",
+      "inputSha256": "9e788fad9036714d946b31c5dd625ac9191faaca407526336fa76f892dbd598d",
+      "outputSha256": "57650b99539e45d406d9b11f5be51ab4d84ac2b0cd4c3cbab521977b7080de1c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Future rule: Art. 71(2) of Regulation (EU) 2024/2847 lets the Regulation apply from 11 December 2027, and Art. 13 with Annex I is not among the provisions that apply earlier (Art. 14 from 11 September 2026, Chapter IV from 11 June 2026). Products placed on the market before that date are covered as Art. 69 sets out. A later postponement was not checked.",
+          "resolutionEvidence": ["p-3ea3848bfd46c583fe14ae28", "p-90b34054b794b3e4673b4c87"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a51811ca-af35-4f11-8be3-53421237e655",
+      "inputSha256": "3eab9e6694c83ad7e99488f75f0dacb210cc7f90ac3977f05933595e22a88d5d",
+      "outputSha256": "708c6444ab577b056262bd40195ed30c470b629ac7add07cde8e2309e3a9530a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Article 3 (definitions, point 44) of Regulation (EU) 2024/3110 is among the provisions that Article 96, second paragraph, applies from 7 January 2025; most of the Regulation applies only from 8 January 2026. Article 14, which the record mentions as a limit, applies from 8 January 2026. The archived text is the Official Journal version; corrigenda and amending acts are not archived.",
+          "resolutionEvidence": ["p-d092721a41fab0b38bc03787"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a67c4e92-c48a-49e1-8d72-b7c1a6e20005",
+      "inputSha256": "1236d8b00c39f4f977fdf5d818f1f8f9b5f70a1b2f1880c51d003ea1a9667ef4",
+      "outputSha256": "d8bbdec516d927b976b14c588593aad1a8594b77b6c2330846ccb965ceb09140",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Future rule: Art. 71(2) of Regulation (EU) 2024/2847 lets the Regulation apply from 11 December 2027, and Art. 13 with Annex I is not among the provisions that apply earlier (Art. 14 from 11 September 2026, Chapter IV from 11 June 2026). Products placed on the market before that date are covered as Art. 69 sets out. A later postponement was not checked.",
+          "resolutionEvidence": ["p-3ea3848bfd46c583fe14ae28", "p-90b34054b794b3e4673b4c87"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a81f3b7c-c7b1-48d3-9a2e-b7c1d9a30002",
+      "inputSha256": "0d40011da06061f21d5afd250bb64a47ef330d68b0cd839af64033519b279e02",
+      "outputSha256": "11c6eacbcfe6444ce3aa09c46a6c0eba87566aa7a158e2657da13183057443a3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Future rule: Art. 71(2) of Regulation (EU) 2024/2847 lets the Regulation apply from 11 December 2027, and Art. 11 is not among the provisions that apply earlier (Art. 14 from 11 September 2026, Chapter IV from 11 June 2026). The parts of Regulation (EU) 2023/988 to which it refers apply from 13 December 2024, which is earlier. Products placed on the market before that date are covered as Art. 69 sets out. A later postponement was not checked.",
+          "resolutionEvidence": ["p-3ea3848bfd46c583fe14ae28", "p-90b34054b794b3e4673b4c87"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a8d7e2c1-e8d2-4c71-9a3b-f1e7a9c20000",
+      "inputSha256": "c85bec26e71542d18b3154d57a6eafdc39d6ac1f1b414e3d7be05fccae205939",
+      "outputSha256": "f64e651452686410761d9979a228384ef426375a83a374a686cdba8872689ecd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Future rule: Art. 71(2) of Regulation (EU) 2024/2847 lets the Regulation apply from 11 December 2027, and Art. 33 is not among the provisions that apply earlier (Art. 14 from 11 September 2026, Chapter IV from 11 June 2026). Products placed on the market before that date are covered as Art. 69 sets out. A later postponement was not checked.",
+          "resolutionEvidence": ["p-3ea3848bfd46c583fe14ae28", "p-90b34054b794b3e4673b4c87"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a9e3b71c-e16a-4db8-9ac3-d0a3b7c10002",
+      "inputSha256": "2fe2115e65d37e35f9f0ad86b681296fff740bdefc6393e18ecd328eac35016c",
+      "outputSha256": "6f0da080ce94930d1a8adb079c6a8c84f097dedaceb4eb7d40fdb80523cfa675",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Future rule: Art. 71(2) of Regulation (EU) 2024/2847 lets the Regulation apply from 11 December 2027, and Art. 31 on the technical documentation is not among the provisions that apply earlier (Art. 14 from 11 September 2026, Chapter IV from 11 June 2026). Products placed on the market before that date are covered as Art. 69 sets out. A later postponement was not checked.",
+          "resolutionEvidence": ["p-3ea3848bfd46c583fe14ae28", "p-90b34054b794b3e4673b4c87"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-bb354aa1-b5b0-4b8a-8f40-4f69c4e8fb38",
+      "inputSha256": "fa18c9c39ae577de1fc1372841fa59730803f60e01e3ababf92a9f03f13c1f0e",
+      "outputSha256": "4a557a61777868a652357201f7e3ca06644ac26db6e7b3018baa53c833ad32dd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Article 3 (definitions, point 41) of Regulation (EU) 2024/3110 is among the provisions that Article 96, second paragraph, applies from 7 January 2025; most of the Regulation applies only from 8 January 2026. The archived text is the Official Journal version; corrigenda and amending acts are not archived.",
+          "resolutionEvidence": ["p-d092721a41fab0b38bc03787"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c1199f17-3760-4e31-bd8e-80f8403dc965",
+      "inputSha256": "9a8c0dfaaa8d4ae4ba97b92e45b01cf90213bdb63c814f44ab8bd5ba375d000b",
+      "outputSha256": "08623a33c432c89c18d369d3eca2ac49bed0412877668aad6548a8621d5b890a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Article 3 (definitions, point 42) of Regulation (EU) 2024/3110 is among the provisions that Article 96, second paragraph, applies from 7 January 2025; most of the Regulation applies only from 8 January 2026. Articles 5(8) and 6(1), to which the definition refers, apply only from 8 January 2026. The archived text is the Official Journal version; corrigenda and amending acts are not archived.",
+          "resolutionEvidence": ["p-d092721a41fab0b38bc03787"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c7bd5101-97ad-4b13-990e-46c633696aba",
+      "inputSha256": "4ac6372672cc5e6002ba776e30231c98a3ea7bbba29a6033871695e2ae4de8e9",
+      "outputSha256": "a5b6efebddc37160252d5be26835a25bf601108e6eac91fb77f18cbcd7c8441a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Article 3 (definitions, points 37 and 39) of Regulation (EU) 2024/3110 is among the provisions that Article 96, second paragraph, applies from 7 January 2025; most of the Regulation applies only from 8 January 2026. Articles 14 and 61, which the record mentions as a limit, apply from 8 January 2026. The archived text is the Official Journal version; corrigenda and amending acts are not archived.",
+          "resolutionEvidence": ["p-d092721a41fab0b38bc03787"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d0937c1c-9f4f-4d86-b1a5-391a5ef4a38c",
+      "inputSha256": "c44cba00e31c64e59966f07d33a82e1628f12495f99214138f6cfe39e257e763",
+      "outputSha256": "a5a9ed08f6293da794d3e5a168d6440549a2dd49b6f35cbf7c92588760d6afbe",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Article 3 (definitions, point 3) of Regulation (EU) 2024/3110 is among the provisions that Article 96, second paragraph, applies from 7 January 2025; most of the Regulation applies only from 8 January 2026. The archived text is the Official Journal version; corrigenda and amending acts are not archived.",
+          "resolutionEvidence": ["p-d092721a41fab0b38bc03787"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d37908bd-6a41-47d8-a8bc-1290f2f47b2b",
+      "inputSha256": "d28af52f920f9444841847bbe1a597ff9d76c461adb1c58cbebb371694eaf0ad",
+      "outputSha256": "45005c146f63568314158b8f830dc8ede9e44ce5dec02a1efc10571fa36e76e4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "General date of application in Article 96, second paragraph, of Regulation (EU) 2024/3110; Articles 61 and 14 are not among the exceptions. Article 61 is in Chapter VII, so Article 95(9), which covers Chapters I to III, does not name it. The technical documentation of Article 22(3), on which it relies, falls under Article 95(9) and starts later for each product family; practical use can therefore start later than this date. The archived text is the Official Journal version; corrigenda and amending acts are not archived.",
+          "resolutionEvidence": ["p-d092721a41fab0b38bc03787"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d85d324a-cd81-47df-b44c-3cca93bb528b",
+      "inputSha256": "b949bc9b83619088fbf33b7255f4597c6abc1464d719d31011baad409eb1cf7a",
+      "outputSha256": "402a7caed948377ccc478c4043e5eb42c659581557d6a1cb71a632835265b444",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "General date of application in Article 96, second paragraph, of Regulation (EU) 2024/3110; Article 94 is not among the exceptions. Article 94 also names 8 January 2026 as the date of the general repeal. The second stage, the repeal of the retained provisions, follows from 8 January 2040. The archived text is the Official Journal version; corrigenda and amending acts are not archived.",
+          "resolutionEvidence": ["p-d092721a41fab0b38bc03787"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f8a39f8e-9f2d-4836-b58a-0052140d573c",
+      "inputSha256": "1d7957375ea051640ec5f27bb7789111d9169d30578d3cdf1326614d5f23f1ce",
+      "outputSha256": "9911988e267d45b868a1972f31722cff8f9561f0dec4156da2020c594347407b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "General date of application in Article 96, second paragraph, of Regulation (EU) 2024/3110; Article 61 is not among the exceptions. The rule addresses the notified body or technical assessment body, not an economic operator. Practical use depends on Article 61(1) and on the product-family transition of Article 95(9). The archived text is the Official Journal version; corrigenda and amending acts are not archived.",
+          "resolutionEvidence": ["p-d092721a41fab0b38bc03787"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-fe3532b2-0ae9-40b5-b054-3a47aa516c70",
+      "inputSha256": "c68baa864d55303fd18bf454e32c02ad5e5ff97ca423c5834434e4280c23fa7f",
+      "outputSha256": "91871d57203ace8beda3c4b0e9aaf6f6642666a0ce9321f96ecb641a7028aa1a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "General date of application in Article 96, second paragraph, of Regulation (EU) 2024/3110; Article 95 is not among the exceptions. This dates the transition rule only. The start for a given product family or category depends on an implementing act under Article 5(8) or 6(1); none is archived. The archived text is the Official Journal version; corrigenda and amending acts are not archived.",
+          "resolutionEvidence": ["p-d092721a41fab0b38bc03787"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-2461f991-99b1-4943-a63e-a359643bd90a and validate.history fr-d2664611-d0ab-4f1a-a9fe-984084577659",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+}

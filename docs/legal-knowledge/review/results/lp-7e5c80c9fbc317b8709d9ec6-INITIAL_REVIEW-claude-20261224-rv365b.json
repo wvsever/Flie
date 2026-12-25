@@ -1,0 +1,780 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7e5c80c9fbc317b8709d9ec6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-rv365b"
+  },
+  "baseCommit": "a75bc59f2ff86d3aeb183d68965fa13c4b55dbb7",
+  "startedAt": "2026-12-24T21:41:20Z",
+  "completedAt": "2026-12-24T21:47:17Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "be-2023047706-gazette-article",
+      "sourceSha256": "92a8dc605e9cc2fc3e5113011f6f8638b40ccfa2a9edac8abcadbd088454fb7c"
+    },
+    {
+      "sourceId": "flemish-energy-amending-decree-2021-12-17-codex",
+      "sourceSha256": "dee294dd7ff6ebcaed23ba8bb5e897cf3ce4e0e10248b71c9c8c5f30cf02a499"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    },
+    {
+      "sourceId": "flemish-energy-premiums-amendment-ministerial-decree-2022-06-29",
+      "sourceSha256": "1ac80faf9713e797fb43f16fee02733aaacd5a2723763735aae372204724bbb5"
+    },
+    {
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    }
+  ],
+  "assigned": [
+    "lk-12e9d80a-49c7-4539-a84b-0984bdae25ad",
+    "lk-a182b388-ef01-4da4-a88a-b2e55afbbdb6",
+    "lk-ced3709d-cd82-46de-a66f-9f378cfa6a62",
+    "lk-d099e934-e4b1-4ad0-9bb4-24a4bf31fcf5",
+    "lk-d37e5fa9-e7c3-4ad6-a91b-d528398440b8",
+    "lk-e4215f9a-a030-433d-8be8-2c9c4aa3c66a",
+    "lk-e682a680-4854-4652-84d4-d13325a6e583",
+    "lk-e6e9eb9e-04fc-41eb-96ba-79548482bd24",
+    "lk-f69cbfb4-241c-4c94-b055-d292c2c26fa6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-12e9d80a-49c7-4539-a84b-0984bdae25ad",
+      "inputSha256": "79c054d81983c8020d8a81d41d8d80571381b23ffd4c681f7d49de9dbd74336d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins four rules: the entry into force (art. 50); the old rules for premiums requested from the network operators before 1 July 2022 (art. 46, first paragraph); no second premium for investments that already got one (art. 46, second paragraph); the old rules for renovation allowances requested before that date (art. 47). They concern different premiums, conditions and effects.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into entry into force, the two transition rules and the rule against a second premium.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The record says that the start date of arts. 11 and 21 was not found. It is archived: art. 1 of the ministerial decree of 29 June 2022 (flemish-energy-premiums-amendment-ministerial-decree-2022-06-29) puts arts. 11 and 21 into force, and art. 7 puts that decree into force on 1 July 2022. So these articles also started on 1 July 2022. The title and the third limitation leave this open.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State 1 July 2022 for arts. 11 and 21 and quote arts. 1 and 7 of the ministerial decree of 29 June 2022.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "explanation": "Art. 46, second paragraph, also excludes these investments from the renovation allowance of the Besluit Vlaamse Codex Wonen (book 5, part 5, title 3, chapter 1). The quotation stops before that part. The first paragraph also keeps arts. 12.3.7 and 12.3.27 of the Energiebesluit applicable, which is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Extend quotation e6 to the end of the sentence and add the allowance.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Quotations e5 and e7 contain replacement characters in \"vóór\", although the archived passage is readable. The limitation on lost symbols no longer describes the passages.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Quote \"vóór 1 juli 2022\".",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says that the current consolidated versions of the two amended decrees were not read. Both are now archived (flemish-energy-decree-2010-codex-2027-01-07 and flemish-housing-code-government-decree-2021), so this can be checked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-091a7cf9713ecef934f81249",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250dde50cbb83633d5dc0fbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14f01f8992b32758c8f7c356",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dee4fb58c51edc71683b352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc021088388a47010cf84a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4f54c41d235926833206d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1697e59ffd9b2af88223e8f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0426e206c5b8e46200ec9d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afc31f34b97574e3069d82d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdda53bcce9fe3086e8230d2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1: arts. 11 and 21 enter into force"
+        },
+        {
+          "passageId": "p-953f616ce88b177c22846374",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 7: in force on 1 July 2022"
+        },
+        {
+          "passageId": "p-d138e31253dc5e1ef661247a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 11"
+        },
+        {
+          "passageId": "p-4446943e673b5019ed2288f3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 21"
+        },
+        {
+          "passageId": "p-6f4848c2cc4d55170fd4bb4f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1"
+        },
+        {
+          "passageId": "p-aff4a50afdbfadac8a98c6c2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 12.3.27"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a182b388-ef01-4da4-a88a-b2e55afbbdb6",
+      "inputSha256": "620f2dde1f56ccf0c8c5b1199e8e37bec638308649de29539df539c0203b92d4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 4 has separate duties and rights with their own actor and trigger: acknowledgement (§ 1); overview or refusal (§ 2); appeal by the applicant and the decision on it (§ 3); payment (§ 4, first paragraph); keeping payment proofs (§ 4, second paragraph). § 2 and § 4 were amended separately from the rest in 2025. The record joins all of them under two actors.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into acknowledgement, decision term, appeal and its decision, payment term, and keeping of payment proofs.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "The starting points are missing for two terms: the acknowledgement follows within one month after receipt of the application; the appeal within one month after receipt of the overview or the refusal.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add both starting points.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The quotations support an appeal against the overview and against silence. The appeal against a refusal stands in § 3, second paragraph, but is not quoted. If the desk stays silent, the appeal must also be decided within three months; this is not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Quote § 3, second and third paragraphs.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "explanation": "The six- and ten-month terms come from the decree of 23 May 2025, in force on 1 July 2025 according to the Justel note. That decree is not archived, so it is UNKNOWN whether the new terms also cover applications from before 1 July 2025. The archived text was last updated on 20 June 2025; later changes are not checked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5"],
+          "missingSource": "Flemish Government decree of 23 May 2025 (dossier 2025-05-23/10), arts. 34 to 36 and transition rules"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac52bfad5e28fefa8e518381",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d167620e95f83a986da6e62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7955457a2ab84643a42f642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f4848c2cc4d55170fd4bb4f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1, allowance and premium"
+        },
+        {
+          "passageId": "p-37b28655a808fcbd443e7d0f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 2, who handles and pays"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 23 May 2025 (dossier 2025-05-23/10), arts. 34 to 36 and transition rules: not archived; it set the six- and ten-month terms and may limit them to certain applications"
+      ]
+    },
+    {
+      "propositionId": "lk-ced3709d-cd82-46de-a66f-9f378cfa6a62",
+      "inputSha256": "1c7576954a05d3af749a4f54dc104e9715e09796f554e9f67bb67397817103b8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title speaks of renovation; point 1° covers only major renovation (\"ingrijpende renovatie\"). The action states it correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Write \"major renovation\" in the title.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "The timing that the Government set is archived: Energiebesluit art. 3.1.52 § 1 requires digital meters for all active small-consumption connections by 1 July 2029 and sets special cases, such as an AMR meter above 80 A. Art. 3.1.55 sets terms for requests for new buildings. The record only says that the Government decides.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Link or name Energiebesluit arts. 3.1.52 and 3.1.55.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Points 4° (budget meters) and 6° (pilot meters) and the second paragraph (production meter at the cost of the user) are left out. The record says that its list is selective.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "explanation": "The record has no legalValidity. The archived Codex text shows this version as current, but its version date is publisher metadata. The start date from the amending instrument still has to be added.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b570010f067ea4409c2508a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea63dd46e505626028aa6840",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f2ee419e93a2262a686f4fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6cfb2918cc3854e564168b0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 3.1.52 § 1, roll-out"
+        },
+        {
+          "passageId": "p-a8c7449b26f0c4bc38fa4f51",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 3.1.55, requests"
+        },
+        {
+          "passageId": "p-45ebfb52dac74f3e4ba5991a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "definition of digital meter, 25°/2"
+        },
+        {
+          "passageId": "p-33f5f7bab4c49d41e140256f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "definition of network operator"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1c7576954a05d3af749a4f54dc104e9715e09796f554e9f67bb67397817103b8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the network operator for a connection below 56 kVA in a new building or major renovation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d099e934-e4b1-4ad0-9bb4-24a4bf31fcf5",
+      "inputSha256": "64b4c07dc3d478abcc07cd8a7abd5529e10c366a8986d04ff73bd2da0782a912",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins separate rules of § 3: limits on disability data; use of identification numbers; access only for assessment staff, with a list and a duty of confidentiality; security measures and their regular evaluation; and the division of the role of controller. Each has its own object and can change on its own.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into disability data, identification numbers, access and confidentiality, security measures, and controllers.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The rule on identification numbers (quotation e2) is quoted but not stated in any claim, including its purpose: unique identification in the automatic processing of the data.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/action/evidenceIds",
+          "explanation": "Every claim cites all seven quotations, so it is not visible which one supports which claim.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "explanation": "The record has no legalValidity. The archived Codex text shows this version as current, but its version date is publisher metadata. The start date from the amending instrument still has to be added.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9db00e05cf8d7cf30f223c69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35218e4af3ce3dedd082daad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdfd8764df95ba7b277d968",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fe1d97dee63739c89f28960",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 1"
+        },
+        {
+          "passageId": "p-5fe265e27ad2c0fee6a192e8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d37e5fa9-e7c3-4ad6-a91b-d528398440b8",
+      "inputSha256": "3402a3f944c8d8acad6fe910afeb44763b44c39fc31cac92e8164cf78255f9a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "§ 2 derogates from § 1, which lets authorised network operators expropriate except on the regional public domain. The record does not say this, so the reader does not see why the regional domain has its own rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that § 2 replaces expropriation on the regional public domain.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "explanation": "The record has no legalValidity. The archived Codex text shows this version as current, but its version date is publisher metadata. The start date from the amending instrument still has to be added.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1264e0de415deb31096f9318",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edcdce3b6fbc14d5990fd1b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41377e6e5d04cbb43b827612",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33f5f7bab4c49d41e140256f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "definition of network operator, 90°"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3402a3f944c8d8acad6fe910afeb44763b44c39fc31cac92e8164cf78255f9a9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The power belongs to the Flemish Government for the regional public domain.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e4215f9a-a030-433d-8be8-2c9c4aa3c66a",
+      "inputSha256": "00eb6fffe0fd8122de9629b033dff9a987942ecc5e027311e04aeebec6b0b1e6",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "§ 1, second paragraph, still refers to the general expropriation procedure or the procedure in urgent circumstances. The parallel art. 4.1.26 § 1 for electricity and gas has referred to the Vlaams Onteigeningsdecreet of 24 February 2017 since 1 January 2018. Which procedure now applies to a heat network operator, and whether that decree adds conditions to this power, cannot be settled because the decree is not archived. The record tells the reader to use \"the specified procedure\" without naming it or this problem.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "missingSource": "Vlaams Onteigeningsdecreet of 24 February 2017 (scope, competent bodies, procedure and transition rules)",
+          "proposedCorrection": "Archive the Vlaams Onteigeningsdecreet, name the procedure in the text, and state what applies now. Keep it UNKNOWN until then.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "For the excluded regional public domain, § 2 gives another route (domain authorisation, permit or concession). The record does not refer to it; lk-cbf5c816 holds that rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "explanation": "The record has no legalValidity. The archived Codex text shows this version as current, but its version date is publisher metadata. The start date from the amending instrument still has to be added.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-72b2eb98162eedd6fa3af3ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bd50d4cd71b20e17f90d157",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9defd775221b5d354d2f9b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1264e0de415deb31096f9318",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.1.26 § 1 refers to the Vlaams Onteigeningsdecreet"
+        },
+        {
+          "passageId": "p-f3e3270558aba6e7250f0ec6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "definition of heat or cooling network operator"
+        }
+      ],
+      "unreadSources": [
+        "Vlaams Onteigeningsdecreet of 24 February 2017 (scope, competent bodies, procedure and transition rules): not archived"
+      ]
+    },
+    {
+      "propositionId": "lk-e682a680-4854-4652-84d4-d13325a6e583",
+      "inputSha256": "41dc0b82ea4312c494f10c9b3db03d85aa63d3b509feebd254f1d1e15bd9eac3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor field names an activity (construction and installation), not a person or authority. The article names only the Flemish Government, for the extra conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the object in the action and use \"Flemish Government\" for the power, or say that the article names no actor.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "explanation": "The record has no legalValidity. The archived Codex text shows this version as current, but its version date is publisher metadata. The start date from the amending instrument still has to be added.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-39cfa0c7d54093ad31ab2522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfc7bc71d6f26e9d4a2a057a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-553a7ed8152b28d177ff3e60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "41dc0b82ea4312c494f10c9b3db03d85aa63d3b509feebd254f1d1e15bd9eac3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Covers the construction of renewable energy and cogeneration installations in Flanders.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e6e9eb9e-04fc-41eb-96ba-79548482bd24",
+      "inputSha256": "0a82d2c9ac3bc3900d3be795a2f066fd65f9f4bbe802053a60ad08dc128b8ee1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "§ 4 of the same article keeps the personal data for 30 years for scientific and statistical processing and then has them made anonymous. For contractors, who are named as data subjects, this matters and the record does not mention it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e9"],
+          "proposedCorrection": "Add § 4 as timing or link a record on it.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record joins the data categories, the data subjects, the controller and the power of the Government. They describe one platform in one paragraph, so this does not mislead.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e6", "e11"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/conditions/0/text",
+          "explanation": "The persons concerned are listed as a condition. They are data subjects, not a condition for the rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "explanation": "The record has no legalValidity. Art. 16 of the decree of 17 December 2021, which inserted art. 12.7.1, is archived and can support the start date.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4950db1090c4ccea0d54718a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff24569c72a9cdd62ed5752",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea7b3a4ea41623711cbfda3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-979b9656f610f671e1ea23e7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 4, 30 years"
+        },
+        {
+          "passageId": "p-52b5de5c8fce982a74c91c74",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2021 decree art. 16"
+        },
+        {
+          "passageId": "p-ecf7a5733f5a81c0974f696b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2021 decree art. 16, § 2"
+        },
+        {
+          "passageId": "p-d1927178c7088da4f9123d96",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2021 decree art. 24"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "0a82d2c9ac3bc3900d3be795a2f066fd65f9f4bbe802053a60ad08dc128b8ee1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VEKA processes the data; contractors involved in the building process are named as data subjects.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f69cbfb4-241c-4c94-b055-d292c2c26fa6",
+      "inputSha256": "579ebfc6fb4d8017300f1d3fbaedce98f5ee452423c4a203b7ba148e4ff9a54d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 4/1.1.13 § 2 holds separate rules with their own actor, trigger and time: the applicant files both applications together (first paragraph); the permit authority asks each domain manager within 10 days (second paragraph); the domain manager decides within 30 days, with one extension of 15 days in one of the two cases (points 1° and 2°), or the authorisation is deemed granted (third paragraph); the authority notifies the applicant (fourth paragraph). The record joins them under three actors.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into: joint filing; request to the domain managers within 10 days; decision term with the deemed grant; notification to the applicant.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "\"Applicant\" is too general. § 2 covers the works of § 1, which are works of the heat or cooling network operator. A contractor or building owner could wrongly read the rule as theirs.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the network operator as applicant.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/action/evidenceIds",
+          "explanation": "Every claim cites all six quotations, so it is not visible which paragraph supports which claim.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "explanation": "The record has no legalValidity. The Gazette text of the decree of 10 November 2023 (published 7 December 2023) is archived: art. 20 changed § 2 and art. 46 sets no special date for it. A corrected record can use it.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ec506c44a92fe106a3feb51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d18ae878df0162c81bbf12a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc0111287a8ad2bdcb606fa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be802dafea5ac372f5474c42",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 20 of the decree of 10 November 2023"
+        },
+        {
+          "passageId": "p-956818bc6db8c4f747c37df3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 46, entry into force"
+        },
+        {
+          "passageId": "p-f3e3270558aba6e7250f0ec6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "definition of heat or cooling network operator"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a75bc59f2ff86d3aeb183d68965fa13c4b55dbb7",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a75bc59f2ff86d3aeb183d68965fa13c4b55dbb7",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.2
+    }
+  ]
+}
