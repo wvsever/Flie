@@ -1,0 +1,104 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T05:18:25Z",
+  "executorCommit": "1ff93b67c13b4629059aa84c5377893bc3684525",
+  "requestCommit": "90fae45e7101be0ed0d83f6215a9c863504a131c",
+  "resourceUsage": {
+   "processCpuNanoseconds": 561522940,
+   "processPeakRssBytes": 944111616,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 561522349,
+   "waitedChildCpuNanoseconds": 4572000,
+   "waitedChildPeakRssBytes": 944111616
+  },
+  "runAttempt": "1",
+  "runId": "51730601677",
+  "startedAt": "2026-12-25T05:18:24Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-abbf2c15-89db-42ad-8e2b-5202d4d9e2dd",
+ "requestSha256": "9c088d2c2709b21d1ae9f6ebe9cbe7b55fb6a11e646134b6d84b11070bca3a89",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "17c483e6d7572471cb41ae5e4419ea041666871346abb642033ecacaf483af53",
+   "digestVersion": "2",
+   "executorCommit": "1ff93b67c13b4629059aa84c5377893bc3684525",
+   "mainCommit": "1ff93b67c13b4629059aa84c5377893bc3684525",
+   "propositionDigests": {
+    "lk-e8fb37cd-8e9a-4021-97b0-ea2dc891754f": "1e332b96d83ab7fe4c5404bf3675adddd9e4c8064b5cdd3108307901ac175a21"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "6555f137792853af995899bb5197bc2d238b9d1cb4bf6d59944e3840b9ff8efb",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "abad4fe06ab6d67027c9e829962502c75aea8f58be5de44f8c16c4ff2c233756",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest abad4fe06ab6; this record has 1e332b96d83a",
+      "propositionId": "lk-e8fb37cd-8e9a-4021-97b0-ea2dc891754f",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1e332b96d83ab7fe4c5404bf3675adddd9e4c8064b5cdd3108307901ac175a21",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e8fb37cd-8e9a-4021-97b0-ea2dc891754f",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
