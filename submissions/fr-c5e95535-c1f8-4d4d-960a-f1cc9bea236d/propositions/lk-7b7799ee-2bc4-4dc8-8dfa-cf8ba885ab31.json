@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31",
+  "kind": "financial",
+  "title": "Antwerp LEZ day pass and late registration fees",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+      "passageId": "p-8cc0195d918f2709bf13580e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor alle motorvoertuigen 45 euro per afgeleverde LEZ-dagpas."
+    },
+    {
+      "id": "e2",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+      "passageId": "p-08548d3c7884c36666f3d063",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "reglement, bedraagt voor alle motorvoertuigen 75 euro per registratie."
+    },
+    {
+      "id": "e3",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+      "passageId": "p-48b447cdbbf192925474d73d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De tarieven in dit reglement zijn exclusief btw"
+    }
+  ],
+  "actor": {
+    "text": "Applicant for a day pass or late registration in the scope of Articles 5 and 6.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "The day pass costs EUR 45 per issued pass; qualifying late registration costs EUR 75 per registration, with the Article 1 VAT caveat.",
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+    ]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "EUR 45 per issued LEZ day pass.",
+      "evidenceIds": [
+        "e1",
+        "e3"
+      ]
+    },
+    {
+      "text": "EUR 75 per late registration.",
+      "evidenceIds": [
+        "e2",
+        "e3"
+      ]
+    }
+  ],
+  "limitations": [
+    "Research package rq-edf0ec0c88b752d0b8626eefd8c175e0. Municipal decision 2025_GR_01030 of 15 December 2025. Only Antwerp LEZ, 2026–2027. Official five-page PDF visually cross-checked against the archived extraction.",
+    "Not an administrative fine or an unlimited admission entitlement. Check the cross-referenced LEZ regulation for eligibility, limits and deadlines.",
+    "Independent review required. No executable rule; empty collections do not imply absence.",
+    "LR5 improvement 2026-12-25: split into lk-0d7638cf-46a8-4963-8bd3-efc28064f58a (art. 5 day-pass fee) and lk-b43240ac-5d39-4fab-9abe-19606bedc483 (art. 6 late-registration fee) because it combined two separately amendable fees; the successors also name the art. 9 debtors."
+  ],
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Arts. 5 and 6 of the Antwerp LEZ price regulation 2026-2027 set two fees with different triggers (an issued day pass under chapter 5 of the LEZ regulation; a late registration under its arts. 3.4, § 2 and 6.3, § 2). Two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-e5c269652853e73804760f7b) asked for a split. Successors: lk-0d7638cf-46a8-4963-8bd3-efc28064f58a (art. 5 day-pass fee); lk-b43240ac-5d39-4fab-9abe-19606bedc483 (art. 6 late-registration fee).",
+    "successorIds": [
+      "lk-0d7638cf-46a8-4963-8bd3-efc28064f58a",
+      "lk-b43240ac-5d39-4fab-9abe-19606bedc483"
+    ]
+  }
+}
