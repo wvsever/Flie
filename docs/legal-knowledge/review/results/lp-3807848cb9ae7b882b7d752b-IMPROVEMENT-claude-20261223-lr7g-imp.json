@@ -1,0 +1,800 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3807848cb9ae7b882b7d752b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "0a134e19173cd49e3bf483114763eb6cc993b9a7",
+  "startedAt": "2026-12-25T03:17:11Z",
+  "completedAt": "2026-12-25T03:17:11Z",
+  "assigned": [
+    "lk-0509c83b-e62c-4e0d-b6e4-2a13753d98a1",
+    "lk-0dae53ba-b891-4acc-917a-91bb5adc9269",
+    "lk-1003630e-be6b-4083-b403-bde12e3a647f",
+    "lk-15d6c77e-d75f-4406-b4e0-b24457b63ac4",
+    "lk-219f41cb-f037-4619-a0e1-71faa4b464fc",
+    "lk-22741d4b-a464-4839-a0a4-c3f626ea8cab",
+    "lk-24f81270-21fa-4cce-97f3-4c6fc0ee5925",
+    "lk-2b09051b-99e8-4eef-9626-773bec983aac",
+    "lk-3dcb2224-a729-4056-852f-fdc1c60917f0",
+    "lk-47955aa1-8f2f-41ad-8941-36955ab1ab04",
+    "lk-5dc70d0b-7a98-4442-bf97-f7b7f9cc8784",
+    "lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4",
+    "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+    "lk-7368c528-355c-4fa9-8f98-f4a73e8753d5",
+    "lk-738f8d47-b135-4a65-ba46-42fbef72f6c0",
+    "lk-78ea0afe-fcec-4587-8031-63462a9dc683",
+    "lk-89fd86ba-7db0-45dc-901f-e6a6d189e857",
+    "lk-ac6abf37-43f5-46e0-8ab2-c676aa24bb50",
+    "lk-bda29778-fa3e-451d-9818-d1842019ef25",
+    "lk-bf8ce04c-8404-4908-8409-78eaef6dc3f5",
+    "lk-d2d29385-e7e0-4b73-afc3-e60fb1dbccfb",
+    "lk-ee2abb0e-2006-4add-9c2c-d7a004c9d746",
+    "lk-f386f890-6de1-4aec-931c-1f300c10c705",
+    "lk-f94c098d-3b39-4c9e-93ba-138f5b78125b",
+    "lk-f9f373e8-83ab-4e9a-8d0a-ae7d76eb6d33"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0509c83b-e62c-4e0d-b6e4-2a13753d98a1",
+      "inputSha256": "fa07553e593a9a4e8a37f9230cecee6575132e5d906cc486b0fe4db48b4fa5d8",
+      "outputSha256": "3b6a53fb5a0cc742c1c42cfe62f51311049c530981be6b004fc1c567a13fc871",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-07-01. Art. 35/6/9 of the Wage Protection Act of 12 April 1965 was inserted by art. 153 of the Act of 15 May 2024. Art. 179 of that Act sets 1 July 2025 as the latest start, and Justel gives 1 July 2025 under the article. No archived decree sets an earlier date.",
+          "resolutionEvidence": ["p-1915bca820ae2350d3c96c62", "p-c302716a84d153a3d55b4b29"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c302716a84d153a3d55b4b29",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-0dae53ba-b891-4acc-917a-91bb5adc9269",
+      "inputSha256": "44ca3788ea2cfece9bf1bd4074fa0d07af005089c554c8be10f3a9cf54802c86",
+      "outputSha256": "12c4fcab94f370e6f5de4cb6258596bd620f1e2b3c8ee3be4249a8196610bd16",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2027-01-01. Start under art. 204 of the Act of 15 May 2024: chapter 12 starts on a date set by royal decree and at the latest on 1 January 2027. It inserts art. 30quinquies in the Act of 27 June 1969 (art. 201), and the French Justel text shows 1 January 2027 for that article. No archived decree sets an earlier date. This is a future rule until that day. An RSZ notice of 23 October 2026 (guidance, not law) says that some duties for removals are temporarily suspended; no archived legal text postpones the start.",
+          "resolutionEvidence": ["p-2d116f1cb6561a70e0193a9f", "p-ed06699d7ae481a01cdfcdba"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1003630e-be6b-4083-b403-bde12e3a647f",
+      "inputSha256": "6888ee51d5ddfe8fe09772e2566bcfac223c331658f6edd0790adbd0216bd98d",
+      "outputSha256": "79f18716637175ee570386c9e1b8d8d5ac6db63c60c667b487ee2b5f7344f96d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2027-01-01. Start under art. 204 of the Act of 15 May 2024: chapter 12 starts on a date set by royal decree and at the latest on 1 January 2027. Art. 202, which adds this § 4 to art. 12 of the Act of 27 June 1969, is part of that chapter. No archived decree sets an earlier date. This is a future rule until that day. An RSZ notice of 23 October 2026 (guidance, not law) says that some duties for removals are temporarily suspended; no archived legal text postpones the start.",
+          "resolutionEvidence": ["p-2d116f1cb6561a70e0193a9f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-15d6c77e-d75f-4406-b4e0-b24457b63ac4",
+      "inputSha256": "530435bc7233901cbdcd6da00a73dfcbe34c58bc434d8ba42175a9fb3ba6b980",
+      "outputSha256": "5d18ba81bcdf55d4fe56410e018fa79c4fd62d9f58274394adfd5551abf00357",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2027-01-01. Start under art. 204 of the Act of 15 May 2024: chapter 12 starts on a date set by royal decree and at the latest on 1 January 2027. It inserts art. 30quinquies in the Act of 27 June 1969 (art. 201), and the French Justel text shows 1 January 2027 for that article. No archived decree sets an earlier date. This is a future rule until that day. An RSZ notice of 23 October 2026 (guidance, not law) says that some duties for removals are temporarily suspended; no archived legal text postpones the start.",
+          "resolutionEvidence": ["p-2d116f1cb6561a70e0193a9f", "p-ed06699d7ae481a01cdfcdba"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-219f41cb-f037-4619-a0e1-71faa4b464fc",
+      "inputSha256": "30d6fb79c2826f67fc3182d078b6b659dd21fd7d7964bebdf12c38aa7b5d1330",
+      "outputSha256": "8859268fd8186a00c54076376116a13f03e32980b24ac16ef38eff1fd24a9ec7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2027-01-01. Start under art. 204 of the Act of 15 May 2024: chapter 12 starts on a date set by royal decree and at the latest on 1 January 2027. It inserts art. 30quinquies in the Act of 27 June 1969 (art. 201), and the French Justel text shows 1 January 2027 for that article. No archived decree sets an earlier date. This is a future rule until that day. An RSZ notice of 23 October 2026 (guidance, not law) says that some duties for removals are temporarily suspended; no archived legal text postpones the start.",
+          "resolutionEvidence": ["p-2d116f1cb6561a70e0193a9f", "p-ed06699d7ae481a01cdfcdba"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-22741d4b-a464-4839-a0a4-c3f626ea8cab",
+      "inputSha256": "baf5e142c02830e39d59e532f60a0619fddb6f3d8b49ddee2213372f82a5dd53",
+      "outputSha256": "b80a5531d557e94a56e8e752cccda5d1a877c573b2fdc948c6a145413c475b12",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest amendment of art. 6bis of Royal Decree no. 5 of 23 October 1978: Act of 17 March 2019, art. 16, from 1 March 2019. The register rules of the royal decree of 8 August 1980 used here date from 1 January 2003. An earlier wording applied before 2019.",
+          "resolutionEvidence": ["p-2721b2268f7c34ea0c131f7d", "p-340cfeac7f1cf70fba35bcbd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2721b2268f7c34ea0c131f7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-340cfeac7f1cf70fba35bcbd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-24f81270-21fa-4cce-97f3-4c6fc0ee5925",
+      "inputSha256": "6c329ecd0fd506a266d5af24cdd0476773b1c9b5b5097ab710b9653191d2190c",
+      "outputSha256": "eed3a4963e55625d181be2fd17f0e06d2d113c1ad9a236bd7af61c2b10e7ce06",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2022-04-01. Art. 206 of the Act of 15 May 2024: chapter 13, which contains art. 205, has effect from 1 April 2022. Justel gives the same date under art. 30bis of the Act of 27 June 1969. The change is retroactive: the Act was published only on 21 June 2024. The assimilation of contractors who work for their own account is older; the exclusions stated here start on this date.",
+          "resolutionEvidence": ["p-1ec08be3b2bb02b0975b313d", "p-424476065e5497d5fae724d0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ec08be3b2bb02b0975b313d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2b09051b-99e8-4eef-9626-773bec983aac",
+      "inputSha256": "44e552c3645307ddffcf8c5562ecf44d4734afca1f2551372903f3adf6dafeb0",
+      "outputSha256": "68c7cb2577f0ba3a8fbd8d99a33324944412b7c9b27ab43365d8a4ef53574a2a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2027-01-01. Future rule on 24 December 2026. Justel shows 1 January 2027 for art. 12, § 4 of the Act of 27 June 1969, inserted by art. 202 of the Act of 15 May 2024. Art. 204 of that Act lets the King set an earlier date, with 1 January 2027 as the latest; no such decree was found in the archive.",
+          "resolutionEvidence": ["p-c17d9b1881032ca4403351b9", "p-2d116f1cb6561a70e0193a9f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c17d9b1881032ca4403351b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3dcb2224-a729-4056-852f-fdc1c60917f0",
+      "inputSha256": "3fa1d6b6fdbcd1602c2042840fc9b0bd3d9c87a752d9559f8f4ea064852f11c7",
+      "outputSha256": "b8eda77badf3d3a8c5d6d01b37a5758d2ef3ede895c75f92366beeeb8741b579",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2022-04-01. Latest start among the parts of art. 30bis of the Act of 27 June 1969 used here: the present definition in § 7 of persons treated as the contractor, amended with effect from 1 April 2022 (Justel marker 14). The 5% sum of § 8, first paragraph is older and carries no marker; the thresholds of art. 31 of the royal decree of 27 December 2007 date from 1 January 2014 and the appeal term of § 9 from 1 September 2015. For ordinary contractors the rule therefore applied before this date.",
+          "resolutionEvidence": ["p-d256381376ae461ceb970f84", "p-424476065e5497d5fae724d0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-47955aa1-8f2f-41ad-8941-36955ab1ab04",
+      "inputSha256": "d8a785d5a376be3d9525cc811dc6290195de1e378a44dbde2e6437eb96bfac50",
+      "outputSha256": "8d696ffae71b90156dad6be3845110e5f257d14687fe9502f3003e1037a389e9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-07-01. Art. 35/6/8 of the Wage Protection Act of 12 April 1965 was inserted by art. 152 of the Act of 15 May 2024. Art. 179 of that Act sets 1 July 2025 as the latest start, and Justel gives 1 July 2025 under the article. No archived decree sets an earlier date. The wording has contained the 50% rate since that day, but that rate needs a withholding duty under art. 30quinquies of the Act of 27 June 1969, which starts on 1 January 2027 at the latest (art. 204); before then only 65% can apply.",
+          "resolutionEvidence": [
+            "p-1915bca820ae2350d3c96c62",
+            "p-e628128c617d74346879ad0d",
+            "p-2d116f1cb6561a70e0193a9f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e628128c617d74346879ad0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5dc70d0b-7a98-4442-bf97-f7b7f9cc8784",
+      "inputSha256": "8f7c71639853f83e7e92be9563daf637fca03dfc17383c24ab9e7b908241e2c0",
+      "outputSha256": "37c80db907906cd3949ead30558e12a5615c2fec7c4735903bdd249af7fbf66f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2017-01-01. Start of the latest amended part of art. 12 of the Act of 27 June 1969 used here: the payment-plan rule of § 3, second paragraph, which also covers enforcement orders since 1 January 2017 (Justel marker 2). The databases and the debt certificate of § 2 apply since 1 July 2012 (marker 1).",
+          "resolutionEvidence": ["p-62f5b1b07e136da829f175aa"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4",
+      "inputSha256": "113db774002e04ba487ef4665e22d43651d4b42060b2a37a4429c80bf0daf837",
+      "outputSha256": "1b7db885788046800ae5c24e3aea450915a7accbbdaf100dbe60ef951d1b4be3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts: the reference period in art. 20bis Labour Act, quoted for the keeping of the notice, stands in the wording from 1 February 2017. Art. 202 Social Penal Code shows no amendment and is in force since 1 July 2011.",
+          "resolutionEvidence": ["p-3187d811727ce7eb439c21fa", "p-cf172df9f62b1f56735e4528"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf172df9f62b1f56735e4528",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+      "inputSha256": "f10e1060f16a8897dc85fa30e49cba765204c32de33ef29ae951ebf05c9650d3",
+      "outputSha256": "32df882b1e8d9a5151f06107923f48b5f5d18f2e4a9a2aa7072eecb45c908e22",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2026-06-11. Start of the latest wording that this record states: art. 10 of the Act of 18 May 2026 changed § 2 and § 5 of art. 39ter. The right to the budget of EUR 1,800 and its yearly indexation are older: they apply from 1 April 2025, to dismissals from that date (art. 143 of the Act of 15 May 2024; Justel).",
+          "resolutionEvidence": ["p-20783b362f9a378287671cab", "p-8a0f7a3ef613eb49b427f769"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a0f7a3ef613eb49b427f769",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7368c528-355c-4fa9-8f98-f4a73e8753d5",
+      "inputSha256": "dd34f7cf5679b0ced071aacc76085fddedf22eafa6fe612b8d1d9ef80b7f66b8",
+      "outputSha256": "ebf64bc2cc1fc1585572f8d13b910b23471ea70c18da625eca60f562ab96fa68",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2015-09-01. Latest start among the parts used here: the three-month appeal term in art. 30bis, § 9 of the Act of 27 June 1969 applies since 1 September 2015 (Justel marker 9; Justel also refers to art. 9 of the Act of 20 July 2015, which was not read). The 5% sum of § 8, second paragraph is older and carries no marker; the relief rule in art. 29 of the royal decree of 27 December 2007 was last changed on 1 September 2013.",
+          "resolutionEvidence": ["p-d256381376ae461ceb970f84", "p-424476065e5497d5fae724d0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-738f8d47-b135-4a65-ba46-42fbef72f6c0",
+      "inputSha256": "76cd978c2b6ec3030195921cbadc9a6b60992637575fe0db4d631706c682d0db",
+      "outputSha256": "9d2eabab4d155ca6cda4fef49ea554c00cf02fce7e4a8dd7864c1e3a06bd4fcb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Added the start date 2003-01-01 with its archived proof and a note on what it covers and what stays uncertain.",
+          "resolutionEvidence": ["p-8ec18c7969b3c96608f8d7e6", "p-340cfeac7f1cf70fba35bcbd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ec18c7969b3c96608f8d7e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-340cfeac7f1cf70fba35bcbd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-78ea0afe-fcec-4587-8031-63462a9dc683",
+      "inputSha256": "e520506dd7ab42111e865c43f0bedd844acbde91bf027e4c149d24933161d4b1",
+      "outputSha256": "ff4a7d7f7d830083ad58253834c8682c4ca89346a34ecf0566d29eeece904894",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2019-04-01. Start of the present rules on who is, or is not, regarded as a debtor in art. 30bis, § 3, seventh paragraph and § 3/1 of the Act of 27 June 1969 (Justel marker 11, Act of 21 December 2018, art. 45). The definition of own social debts is older (marker 9, 1 September 2015), and so is the payment-plan rule of art. 12, § 3 (1 January 2017).",
+          "resolutionEvidence": ["p-2e81f493b150b2b7a3791242", "p-424476065e5497d5fae724d0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-89fd86ba-7db0-45dc-901f-e6a6d189e857",
+      "inputSha256": "7564c6bbf3d15e519d6ecec2b580fb6cd4c578ea66a08e4796004ca35fb05825",
+      "outputSha256": "ddd2c6b47aec1d4a59d9aaa775166b9bef862df7a1d02a43912d0a480b2406fa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2015-09-01. Start of the latest amended part of art. 30 of the Act of 27 June 1969: the appeal term of three months and the reference to art. 29 (Justel marker 1; Justel also refers to art. 9 of the Act of 20 July 2015, which was not read). The fixed fee itself applies since 16 February 1999 and the King's power to grant remission since 1 January 2004.",
+          "resolutionEvidence": ["p-847566d99cea4f6023123711"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-847566d99cea4f6023123711",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ac6abf37-43f5-46e0-8ab2-c676aa24bb50",
+      "inputSha256": "a53424066255d286b41f4187bf0d44434445255e288d2c4718499212e54ca583",
+      "outputSha256": "e4702479b869e548ac1295ea01104b46aa4c7be52f8b4f409b4392c2d11092d2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Added the start date 2022-01-07 with its archived proof and a note on what it covers and what stays uncertain.",
+          "resolutionEvidence": ["p-8e32324d6420a081a27645cc", "p-62f5b1b07e136da829f175aa"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e32324d6420a081a27645cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-bda29778-fa3e-451d-9818-d1842019ef25",
+      "inputSha256": "fa50d561e098f34304b510444d8eb3b472b224517d2b54a59fda3a465db66eef",
+      "outputSha256": "e9fac0e21f452eab1b6d0be50a5f30680011c96703abf744c1f7b7674159bcab",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2015-09-01. Latest amendment of the version of art. 29 of the Act of 27 June 1969 in force now (Justel marker 1). The conditions of the paragraph 3octies quoted of the Act of 29 June 1981 apply since 1 July 2005 (e15).",
+          "resolutionEvidence": ["p-35f772e8f248f90b23f82edb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35f772e8f248f90b23f82edb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-bf8ce04c-8404-4908-8409-78eaef6dc3f5",
+      "inputSha256": "a87ccca7251105bd2ed084751d783771968b18199c59418844aa6aca4416c58c",
+      "outputSha256": "c67abe84cf9d5137e04c47ddef72db1d07898654964270a15c47f8e0ccdcd769",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2008-01-01. Start of art. 30bis of the Act of 27 June 1969 as replaced by the Programme Act of 27 April 2007, art. 55. The quoted second paragraph of § 7 carries no later amendment marker in the archived consolidation. This dates the duty in the Act; the report to the King, published on 31 December 2007, only explains it and lays down no rule. The report says that the duty existed before.",
+          "resolutionEvidence": ["p-932230bae82cddc3a1f7442d", "p-e912ae67d2080c9e4ec2ce1c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d2d29385-e7e0-4b73-afc3-e60fb1dbccfb",
+      "inputSha256": "e8b732132623fd891d618fa4e8b08c553852b0b9a382da422de245402bab3bf8",
+      "outputSha256": "17b10ecc10ade343e4e34ebd580ec8ec60b5dc813bc9419aa77366747d40ccf0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2015-08-28. Start of the present wording of art. 30bis, § 3, fifth and sixth paragraphs of the Act of 27 June 1969, which since that date also names the principal ('of de opdrachtgever', Justel marker 8). For contractors an earlier wording applied before. What own social debts are changed later, on 1 September 2015 and 1 April 2019; that is another record.",
+          "resolutionEvidence": ["p-2e81f493b150b2b7a3791242", "p-424476065e5497d5fae724d0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ee2abb0e-2006-4add-9c2c-d7a004c9d746",
+      "inputSha256": "b79125e3dfe33c2e2fe2e72611917f5b3f1d7309e375a7354b23b01e0d99e1cd",
+      "outputSha256": "5f28386311b8114edb4f0114d13650affea5457931190e2cc60cee31c826d426",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest part: royal decree of 5 March 1986 art. 3, amended by the royal decree of 19 November 2026 from 26 November 2026. Wage Protection Act art. 5, § 6, was last amended from 1 January 2026. An earlier wording applied before this date.",
+          "resolutionEvidence": ["p-27861bf59b3c5ef04e7b34d0", "p-1c4839a7bdee55a6279a9b36"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27861bf59b3c5ef04e7b34d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c4839a7bdee55a6279a9b36",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f386f890-6de1-4aec-931c-1f300c10c705",
+      "inputSha256": "82be2c74c6bcb21bc239c8e8be56e429b6053231944b6345b161e90284b8a25f",
+      "outputSha256": "52684a8e97e69de01ad52b976759460cd65dde8b5a50be4f08e87cb5f20d83f2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest part: the road transport exceptions (Royal Decree no. 5 of 1978, arts. 6quater, 6septies and 6octies) from 11 July 2022, Act of 19 June 2022. The duty itself (art. 6bis, c) applies from 1 January 2007, with fewer exceptions before 2022.",
+          "resolutionEvidence": [
+            "p-4eba4fa6ee3364e37106d347",
+            "p-b04323817756abfdd55d3f4b",
+            "p-2721b2268f7c34ea0c131f7d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4eba4fa6ee3364e37106d347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b04323817756abfdd55d3f4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2721b2268f7c34ea0c131f7d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f94c098d-3b39-4c9e-93ba-138f5b78125b",
+      "inputSha256": "03345c8beaecba0644dbe6c187b62544b3eabe41df166395d289d1dc7b2550dd",
+      "outputSha256": "85706132bff89c51fa20eed75956c94fe484f83f97a7612e39a09202de08c0ea",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2003-01-01. Start of art. 21 of the Act of 27 June 1969 as replaced by the Act of 24 February 2003, art. 5; the archived consolidation shows no later amendment of it. The monthly data transfer of art. 21/2, mentioned as a related future duty, starts on 1 January 2027 and is not part of this claim.",
+          "resolutionEvidence": ["p-8e5ec0f9518e38143ae735d1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e5ec0f9518e38143ae735d1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f9f373e8-83ab-4e9a-8d0a-ae7d76eb6d33",
+      "inputSha256": "d7a453843c67945d817cd394d2c60ddf46921aa864aba9330553c77a5ff463d6",
+      "outputSha256": "370e8b36d9752555c17dd967a0f57448e4df240b7ad80b1e7d617cb5a45ec699",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the items of art. 201, § 2 in force: item 1°/1 was added by the Act of 15 May 2024, art. 107, in force on 1 July 2024. The other items are older. The amendment of 1 June 2026 concerns § 1 only, and the replacement of item 12° by the Act of 15 January 2018 is not in force; the record says both.",
+          "resolutionEvidence": ["p-bb8d0a8245be14c27905fe4f", "p-d09310e450ba4290581a0568"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bb8d0a8245be14c27905fe4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d09310e450ba4290581a0568",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-f3f720fa-d9b6-4069-ae61-c84107d1c88e and validate.history fr-ba872301-2acf-4a88-882b-7d33f899472d",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+}

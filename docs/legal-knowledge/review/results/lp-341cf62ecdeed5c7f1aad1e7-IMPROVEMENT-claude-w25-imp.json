@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-341cf62ecdeed5c7f1aad1e7",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "0a134e19173cd49e3bf483114763eb6cc993b9a7",
+  "startedAt": "2026-12-25T03:08:24Z",
+  "completedAt": "2026-12-25T03:15:57Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "assigned": [
+    "lk-25e3b817-a39d-4c72-9b56-8e21d4f9a00f",
+    "lk-74f1cdb6-a16b-46c8-8d3f-7c9e24b10007"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 76,
+      "detail": "exit 0; 9954 propositions (worktree at main 0a134e19173c with the corrections); no warning names a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9954 records, 4272 edges: 0 error(s), 60 warning(s), 0 dependency cycle(s); register 0 errors, 1 warning; no warning names a changed or new record"
+    },
+    {
+      "command": "validate.proposition fr-e76861d8-c630-4e0e-8ce8-7b73b0f6a543 and validate.history fr-2c2f4c65-9d3b-42b5-b708-ed16d5764476",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 4 records at main 5fff1f372648 (expectedDigests matched; only INFO DIFFERS_FROM_MAIN/NEW_RECORD/BASE_COMMIT_NOT_MAIN); history requires an IMPROVEMENT chain 57f8f345fb5f -> 09732e926f4b for lk-25e3b817; 2 new successor records"
+    }
+  ],
+  "notes": "lk-25e3b817 corrected (database exception limited to Art. 7(2)(a)); lk-74f1cdb6 split into two successors. Records with typed edges to the split original: none. Twin with the same defect: none found (lk-b7a910cd applies the exception to Art. 7(2)(b), inside the proviso).",
+  "items": [
+    {
+      "propositionId": "lk-25e3b817-a39d-4c72-9b56-8e21d4f9a00f",
+      "inputSha256": "57f8f345fb5f93cef2bc13c5a8c68cebd403c3cbb0da81b17c8ba0b4761187d6",
+      "outputSha256": "09732e926f4be3ffa181b7ed328b08b6c866ccd006c806b8735ccd16414e7ece",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e9", "e11"],
+          "explanation": "[Opus claude-w25-rev-b f1] In the archived text the competent-authority database proviso ('Tenzij de in lid 1 bedoelde gegevens in een door de bevoegde autoriteiten opgezette databank worden opgenomen, gelden de volgende regels:') governs only the list in Art. 7(2)(a)-(b) (five-year retention). The sentence 'De in lid 1 bedoelde gegevens worden op verzoek ter beschikking gesteld ...' is a separate subparagraph of Art. 7(2), outside that list (HTML line 1003). The record extends the database exception to availability on request, removing a duty the text does not make subject to the proviso.",
+          "proposedCorrection": "Limit the exception to the operator's five-year retention under Art. 7(2)(a); state the availability-on-request duty of Art. 7(2), second subparagraph, without the database exception (and move it out of the exception-dependent timing entry).",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived Dutch consolidation (eu-f-gas-regulation-2024-573.html, lines 980-1004): Art. 7(2) opens with the proviso 'Tenzij de in lid 1 bedoelde gegevens in een door de bevoegde autoriteiten opgezette databank worden opgenomen, gelden de volgende regels:' followed by points a) (operator keeps the data five years) and b) (servicing undertaking keeps a copy five years); the sentence 'De in lid 1 bedoelde gegevens worden op verzoek ter beschikking gesteld van de bevoegde autoriteit van de betrokken lidstaat of van de Commissie.' is a separate paragraph after point b). Claude-w25-rev-a passed the record, but the text structure supports rev-b. The exception now covers only the Art. 7(2)(a) retention (e9, e10), the timing entry holds only the retention, and availability on request moved into the action with e11 and without the exception. A dated limitation line records the change.",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "e11",
+            "p-aedb66dee82941a2b87665ca",
+            "p-b74e06c07974f48e5ea039e4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aedb66dee82941a2b87665ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74e06c07974f48e5ea039e4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) No 517/2014: not archived; its pre-2025 content is not assessed.",
+        "Authentic Official Journal text and other language versions of Regulation (EU) 2024/573, and any amendment after the archived Dutch consolidation: not archived or not checked.",
+        "Belgian federal and regional implementing, competent-authority and penalty legislation for Regulation (EU) 2024/573: not read for this package."
+      ],
+      "notes": "Only the scope of the database exception changed; register items, condition and legal validity unchanged. Twin check: lk-b7a910cd-e25a-4b13-8c40-8df9b31c000d applies the same exception to the Art. 7(2)(b) copy, which lies inside the proviso list, so it does not share the defect.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-74f1cdb6-a16b-46c8-8d3f-7c9e24b10007",
+      "inputSha256": "2d38b742c7341a7bbbf4d9ab854a7ca84208cb772e34e8b01d94d53d89d313d9",
+      "outputSha256": "2d38b742c7341a7bbbf4d9ab854a7ca84208cb772e34e8b01d94d53d89d313d9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins the Art. 13(14) pre-order derogation with two separate duties, the Art. 13(16) five-year documentation retention (already stated by the ACTIVE record lk-e9b302f1) and the Art. 13(17) notification on putting into operation, and presents them as conditions of the derogation; in the text the derogation depends only on the operator showing that the order was placed before 11 March 2024, while retention and notification are consequential obligations.",
+          "proposedCorrection": "Keep this record to Art. 13(14) (operator demonstrates order before 11 March 2024, so Art. 13(9) does not apply); remove conditions/0, refer to lk-e9b302f1 for Art. 13(16) retention, and state the Art. 13(17) notification duty (derogations of paragraphs 11, 12, 14 or 15) in its own record.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived text: Art. 13(14) reads 'Lid 9 is niet van toepassing indien de exploitant kan aantonen dat de bestelling voor de elektrische schakelinrichtingen vóór 11 maart 2024 is geplaatst.' with no further condition; Art. 13(16) and 13(17) are separate paragraphs imposing duties when a derogation applies. Both reviewers ask to remove the condition; no ACTIVE record holds Art. 13(17), so the record is split: lk-3acdccf1-658e-43b1-9ad5-d33206d6c528 holds the Art. 13(14) derogation alone (condition: the operator can demonstrate the order before 11 March 2024), lk-78f7d9bc-d571-4931-b2c1-23a227b6295b holds the Art. 13(17) notification duty for derogations of paragraphs 11, 12, 14 and 15, and the Art. 13(16) retention stays with the existing lk-e9b302f1-a16b-46c8-8d3f-7c9e24b10008 (referred to in a limitation, not duplicated). Original kept as SPLIT history.",
+          "resolutionEvidence": ["e1", "e2", "e3", "p-ef8ef78537b4c0dc2cbb41c4"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 13(14) disapplies Art. 13(9) where the operator can demonstrate that the order was placed before 11 March 2024; nothing else is required. The record makes the separate Art. 13(16) documentation duty and the Art. 13(17) notification duty conditions of the derogation, so that a failure to keep documents or to notify would wrongly remove the derogation and bring the commissioning ban into play. Those are distinct obligations (Art. 13(16) already has its own record, lk-e9b302f1), so the record is also not atomic.",
+          "proposedCorrection": "Remove the condition; keep 'operator demonstrates the order was placed before 11 March 2024' as the only condition, and refer to lk-e9b302f1 (Art. 13(16)) and a separate Art. 13(17) notification record as related duties.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as f1: the successor lk-3acdccf1-658e-43b1-9ad5-d33206d6c528 has as its only condition that the operator can demonstrate the order was placed before 11 March 2024 (e1, quoting Art. 13(14)); its limitations name lk-e9b302f1-a16b-46c8-8d3f-7c9e24b10008 (Art. 13(16)) and the new Art. 13(17) record lk-78f7d9bc-d571-4931-b2c1-23a227b6295b as separate duties, not conditions. The reviewers differ only on SPLIT versus CORRECT; a split was chosen because the separate Art. 13(17) record that rev-b refers to did not exist.",
+          "resolutionEvidence": ["e1", "e2", "e3", "p-ef8ef78537b4c0dc2cbb41c4"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus claude-w25-rev-b f2] The exception has no EXCEPTION_TO edge to the Art. 13(9) prohibition record.",
+          "proposedCorrection": "Add EXCEPTION_TO the Art. 13(9) record(s).",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "resolutionNote": "Not done: no proposition holds the Art. 13(9) ban on putting switchgear into operation (searched all records for the Art. 13(9) passage p-0544b893f398c4d415cb59fa and for switchgear terms; only derogation, retention and relocation records use it), so there is no target. The successor lk-3acdccf1 notes this in a limitation; an Art. 13(9) record is a coverage gap.",
+          "resolutionEvidence": ["p-0544b893f398c4d415cb59fa"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0544b893f398c4d415cb59fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef8ef78537b4c0dc2cbb41c4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) No 517/2014: not archived; its pre-2025 content is not assessed.",
+        "Authentic Official Journal text and other language versions of Regulation (EU) 2024/573, and any amendment after the archived Dutch consolidation: not archived or not checked.",
+        "Belgian federal and regional implementing, competent-authority and penalty legislation for Regulation (EU) 2024/573: not read for this package."
+      ],
+      "notes": "Split into lk-3acdccf1-658e-43b1-9ad5-d33206d6c528 (Art. 13(14) derogation) and lk-78f7d9bc-d571-4931-b2c1-23a227b6295b (Art. 13(17) notification, DEPENDS_ON lk-3acdccf1); the original keeps its text and history with lifecycle SPLIT (lifecycle is outside the digest, so outputSha256 equals inputSha256). No record has a typed edge to the original.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-3acdccf1-658e-43b1-9ad5-d33206d6c528",
+        "lk-78f7d9bc-d571-4931-b2c1-23a227b6295b"
+      ]
+    }
+  ]
+}
