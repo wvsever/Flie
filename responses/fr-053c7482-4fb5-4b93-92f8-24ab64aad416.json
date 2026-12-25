@@ -1,0 +1,121 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T10:12:40Z",
+  "executorCommit": "fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+  "requestCommit": "f64492b7e5f6df186346a384deb712c675c46db6",
+  "resourceUsage": {
+   "processCpuNanoseconds": 9982120,
+   "processPeakRssBytes": 45395968,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 9982420,
+   "waitedChildCpuNanoseconds": 22387895000,
+   "waitedChildPeakRssBytes": 1012563968
+  },
+  "runAttempt": "1",
+  "runId": "51768374129",
+  "startedAt": "2026-12-25T10:12:17Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 18739,
+   "path": "responses/fr-053c7482-4fb5-4b93-92f8-24ab64aad416/review-bundle-index.json",
+   "sha256": "206e84a23fe00bc53fd72879a283243edb455a8631bfae91ab0f7fc960ca5cfb"
+  },
+  {
+   "bytes": 152808,
+   "path": "responses/fr-053c7482-4fb5-4b93-92f8-24ab64aad416/review-bundle.md",
+   "sha256": "c5547b8ad0a7f74ff82af4b80dbe0cd12bde3cb515b394f18148bb69b033cdee"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-053c7482-4fb5-4b93-92f8-24ab64aad416",
+ "requestSha256": "2facbbece18df858302d8272e65f726228eab807a123c5c813e5f23d9c3c6bdf",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 13.0
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 7.9
+   }
+  ],
+  "knownReviewExposure": [],
+  "members": [
+   {
+    "digest": "bad446d05e18560641eeb6c6a7c205fdaa3a4fa2d7f873e8e54a8d4782b17df3",
+    "id": "lk-6c15974f-6a5a-45ed-9fa0-a73b44a90e95"
+   },
+   {
+    "digest": "6564e47c5e788ef15c44447214d8cae2d486a371e84eede409df23474222ff74",
+    "id": "lk-6ec2968b-65c2-48f0-aae2-1219cef529b5"
+   },
+   {
+    "digest": "a2ef9cc63c203ed068b0d4223beb46647bfbe5b94938c093ccd3e8bb80fad130",
+    "id": "lk-71b50e77-3d5a-45e8-aa3d-d52b72b40f31"
+   },
+   {
+    "digest": "7f1c2ecab0e9d7435caed698fa49d024b4fdba809706c00c42bd9bfa3c26de4c",
+    "id": "lk-73373899-6b59-43b0-b146-47bf46d465cb"
+   },
+   {
+    "digest": "4cb178398d9c9bba147e7494196f15439bfcf0b618ed8f90f35b949f1c4553cb",
+    "id": "lk-751591f6-c194-4360-91d9-d0f6760f6706"
+   },
+   {
+    "digest": "e227610deeec45d34f435ea88157d64050bc3a2cb5e519dce758707c83a31c2c",
+    "id": "lk-7812c760-17a2-479d-919d-3921be09d27c"
+   },
+   {
+    "digest": "1a63b4a387f37fb42b916e91988295e64562817c5a9cdec34de9404dc0db6956",
+    "id": "lk-789e0dd9-9b48-4409-8c6b-958874cefd6c"
+   },
+   {
+    "digest": "5c98779773fa6038fa36f51ae5716959bcc29581b63c1c21c613837ee29c3639",
+    "id": "lk-7ce605bc-2747-4e2f-a5e0-8c8a32715621"
+   },
+   {
+    "digest": "3201b568ec0d4284257f94b826ee94bbfe4d66d6d074c219ef489bb774596325",
+    "id": "lk-7d8b7182-9227-4b85-99bb-2b128d4d74f6"
+   },
+   {
+    "digest": "36ab73189ab7a520099d7fc12ce33d68bbaf675b66f4462ddee611d0fe260f02",
+    "id": "lk-81fca9fa-cd51-47f3-8701-f517d298266f"
+   },
+   {
+    "digest": "400089cfd64df1aec5faa15cdc5b7767f7a9f112c99299414fc648cd3cb3b197",
+    "id": "lk-8fabb0f2-4c21-4c10-ae36-e91134c3b252"
+   },
+   {
+    "digest": "43ac2e8f31e2eac698410f816d24fcf8183a91f6ea376dfb921356ae0f47665a",
+    "id": "lk-93968a4f-9fc2-4e7f-81f5-0ab672484756"
+   },
+   {
+    "digest": "b2a575932f2c51a10f9afe57ec626ad7c5019dc2d8082b26e5f39ef15e908fca",
+    "id": "lk-93e64d05-e69e-4eab-bc84-10c85051a9be"
+   },
+   {
+    "digest": "c707e3c3cb3d118e2a00609459d1b47f52df2a08518abd55cbf352673fd82b88",
+    "id": "lk-9bbba7ec-f92c-456f-a8df-e8bdb6460144"
+   },
+   {
+    "digest": "bd75d64e6bccf4601a417f7e30809b31efb308355a9432bf2007dc5096b213be",
+    "id": "lk-adc048e3-1d0f-43ee-8da2-3b1bdb303c99"
+   }
+  ],
+  "note": "review and secondOpinions are hidden; digest-bearing text remains intact. No detected exposure does not prove blindness; attest truthfully."
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-lr7-dates-210",
+ "status": "OK"
+}
