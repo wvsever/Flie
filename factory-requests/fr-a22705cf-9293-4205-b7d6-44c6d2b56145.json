@@ -1,0 +1,2842 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-a22705cf-9293-4205-b7d6-44c6d2b56145",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3101,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-192dad20f3d4ad38b5397f1a",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "0e399c6dbbf4d0dd43285f8e9e052b08b8194650",
+      "startedAt": "2026-12-25T22:17:02Z",
+      "completedAt": "2026-12-25T22:30:00Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "brussels-air-climate-energy-code-2013",
+          "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+        },
+        {
+          "sourceId": "brussels-air-climate-energy-code-2013-fr",
+          "sourceSha256": "1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a"
+        },
+        {
+          "sourceId": "brussels-brudalex-2016",
+          "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463"
+        }
+      ],
+      "assigned": [
+        "lk-0bbbee60-3d35-464b-b883-64106c39d2f8",
+        "lk-0e477f84-9dd6-4184-a93d-bdb75cd820e5",
+        "lk-5f6e1832-311f-4b6f-96d9-50b8e827d823",
+        "lk-70015619-4f26-4909-8d8f-ab850f25c646",
+        "lk-cc9dabfc-c795-4a70-9abf-4275a6f469cb"
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 10324 propositions in the worktree at main 0e399c6dbbf4 with the 5 changed records and 4 new successors"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "10324 records, 4725 edges, 0 errors, 0 dependency cycles, 67 warnings (none on the changed or new records)"
+        },
+        {
+          "command": "Factory validate.proposition fr-a685889e-4293-45a3-9a67-397d5993f3cd and validate.history fr-71505cae-cd2e-48a4-98ad-ec85da8090b8",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 9 records at main babb8865b7ee, all evidence valid, expectedDigests matched (no STALE); history requires the 5 IMPROVEMENT chains given here, successors are new records"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py validate --results <private staging folder>",
+          "result": "PASS",
+          "kind": "SCHEMA"
+        }
+      ],
+      "items": [
+        {
+          "propositionId": "lk-0bbbee60-3d35-464b-b883-64106c39d2f8",
+          "inputSha256": "d8bd521f4a8635a317475988ae17775e2bf40faac6b0256b20eca3a343e6e89c",
+          "outputSha256": "4d1b352fc3c9ea52f75ea4adfbb7f5ec7c61986d4f367e588b138298e2e6df5c",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e14",
+                "e15",
+                "e16",
+                "e21",
+                "e22",
+                "e23"
+              ],
+              "explanation": "[Opus claude-w25-rev-b f1] The record joins separately amendable rules with different actors and triggers: the holder's right to an extension keeping all spaces against the charge (13ter \u00a7 2, holder, during the running permit), the authority's discretionary power to issue a new permit at expiry with the Government's power to limit its duration and the unresolved NL/FR timing (13ter \u00a7 3, authority, at expiry), and the optional derogation request of 13ter \u00a7 4 together with the general application-file duties for any derogation under art. 2.3.54 \u00a7 4 (inserted arts. 48 \u00a7 1 and 62 \u00a7 3, 4\u00b0, and the more-than-ten-spaces impact assessment). Listing the derogation file duties under conditions makes them read as cumulative conditions of keeping excess spaces, although they apply only where a derogation is requested and apply to every derogation request, not only to 13ter holders.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Split into (a) art. 13ter \u00a7 2 (extension with all spaces kept against the art. 2.3.55 charge, with the art. 62 \u00a7 6 partial-refusal context), (b) art. 13ter \u00a7 3 (new permit at expiry, NL/FR divergence, Government duration limit), (c) art. 13ter \u00a7 4 (derogation may be invoked; number of spaces to reallocate; no \u00a7 3 duration limit for derogation spaces); keep the art. 48 \u00a7 1 / 62 \u00a7 3, 4\u00b0 / 2.3.54 \u00a7 4 report duties in a separate derogation-procedure record or as context only.",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Accepted after re-reading CoBrACE art. 4.1.1, \u00a7 4 (art. 13ter, p-c4e081732cb1019a5445fade; French p-b9624af50e97b094757a5d41) and \u00a7\u00a7 5-9 (p-c4e081732cb1019a5445fade, p-5369be22c8aada4a914f7689) and art. 2.3.54, \u00a7 4 (p-e429e9799c94a226938d932b): \u00a7 2 gives the holder an extension right (\"mag de houder ... de verlenging ervan aanvragen\"), \u00a7 3 gives the competent authority a discretionary power at expiry (\"kan de bevoegde overheid ... uitreiken\") with the Government duration limit, and \u00a7 4 lets holders invoke art. 2.3.54, \u00a7 4, with either request; the file duties of arts. 18, 26, 37, 48 and 62 as completed apply to any derogation request under art. 2.3.54, \u00a7 4. Split into lk-c61f3e83-26c1-4c6c-9c73-6e785a9ed0f6 (\u00a7 2, with the art. 62, \u00a7 6 context), lk-871ebc3b-ff97-4538-a1df-8fe2e0e9d9e3 (\u00a7 3, NL/FR divergence kept unresolved, Government duration limit), lk-bd4794eb-17cc-4341-af72-8449d9612044 (\u00a7 4: derogation invoked, number of spaces to reassign, no \u00a7 3 duration limit, derogation spaces not excess) and lk-f6425059-20b8-40e0-a9ef-825eb6638630 (derogation application-file content as its own record, not as conditions of keeping excess spaces). The original is SPLIT with successorIds; each successor carries SPLIT_FROM.",
+              "resolutionEvidence": [
+                "p-c4e081732cb1019a5445fade",
+                "p-5369be22c8aada4a914f7689",
+                "p-e429e9799c94a226938d932b",
+                "p-b9624af50e97b094757a5d41"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions/5",
+              "evidenceIds": [
+                "e21",
+                "e22",
+                "e24",
+                "e25"
+              ],
+              "explanation": "[Opus claude-w25-rev-b f2] Art. 4.1.1 also inserts derogation content duties into arts. 18 \u00a7 2, 26 and 37 of the 1997 ordinance (\u00a7\u00a7 5-7), including the recognised-person rule above ten spaces in art. 37; the record cites only arts. 48 \u00a7 1 and 62 \u00a7 3 as if they were the general permit-file rule, without stating which application types each article governs (the 1997 ordinance is not archived).",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Name arts. 18, 26 and 37 as well, or state that the article governing the file depends on the permit class and is not verified.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted: art. 4.1.1, \u00a7\u00a7 5-7 (p-c4e081732cb1019a5445fade) also complete arts. 18, \u00a7 2 (5\u00b0: mention of the derogation request and its reasons), 26, first paragraph (7\u00b0) and 37, second paragraph (7\u00b0: detailed description and assessment of the reasons), and art. 37 gets a third paragraph requiring an impact report by a recognised person above ten spaces. Successor lk-f6425059-20b8-40e0-a9ef-825eb6638630 names all five provisions with quotations and states that the ordinance of 5 June 1997 is not archived, so which application each of arts. 18, 26, 37 and 48 governs is unknown; art. 2.3.55, \u00a7 1 (p-97c4c86e8bb8712b1f6f278e) shows that art. 62 concerns the extension request.",
+              "resolutionEvidence": [
+                "p-c4e081732cb1019a5445fade",
+                "p-5369be22c8aada4a914f7689",
+                "p-97c4c86e8bb8712b1f6f278e"
+              ]
+            }
+          ],
+          "successorIds": [
+            "lk-c61f3e83-26c1-4c6c-9c73-6e785a9ed0f6",
+            "lk-871ebc3b-ff97-4538-a1df-8fe2e0e9d9e3",
+            "lk-bd4794eb-17cc-4341-af72-8449d9612044",
+            "lk-f6425059-20b8-40e0-a9ef-825eb6638630"
+          ],
+          "passages": [
+            {
+              "passageId": "p-c4e081732cb1019a5445fade",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 4.1.1, \u00a7 4 (art. 13ter) and \u00a7\u00a7 5-7 (arts. 18, 26, 37)"
+            },
+            {
+              "passageId": "p-5369be22c8aada4a914f7689",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 4.1.1, \u00a7\u00a7 8-9 (arts. 48 and 62)"
+            },
+            {
+              "passageId": "p-e429e9799c94a226938d932b",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 2.3.54, \u00a7 4"
+            },
+            {
+              "passageId": "p-b9624af50e97b094757a5d41",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "French art. 13ter, \u00a7 3"
+            },
+            {
+              "passageId": "p-440a7abdd1dc5ac721240cee",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "French arts. 48 and 62 as completed"
+            },
+            {
+              "passageId": "p-97c4c86e8bb8712b1f6f278e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 2.3.55, \u00a7 1: extension under art. 62"
+            },
+            {
+              "passageId": "p-9c63b938fd01460c91772054",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 2.3.52 scope and exclusions"
+            },
+            {
+              "passageId": "p-9548939a016bd318fac66902",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 2.3.51, 4\u00b0 definition"
+            },
+            {
+              "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "entry into force note"
+            },
+            {
+              "passageId": "p-8230b467ff4b6eb6a6b4466e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 4.3.1, \u00a7 3 transitional rule"
+            }
+          ],
+          "unreadSources": [
+            "Consolidated ordinance of 5 June 1997 on environmental permits: not archived; arts. 13ter, 18, 26, 37, 48 and 62 are read only as inserted or completed by CoBrACE art. 4.1.1.",
+            "Brussels ordinance of 6 July 2022 amending arts. 2.3.51 and 2.3.52 (named in the Justel amendment list): not archived.",
+            "Any Government decree limiting the duration of new permits under art. 13ter, \u00a7 3: not archived, not read."
+          ],
+          "dependencyDigests": {},
+          "notes": "LR5 improvement 2026-12-25: SPLIT into four successors by paragraph and actor (art. 13ter, \u00a7\u00a7 2, 3 and 4) plus the derogation application-file content (art. 2.3.54, \u00a7 4, and arts. 18, 26, 37, 48 and 62 as completed). No unassigned record has a typed edge to the split original; lk-6e6bba0c-c7b6-4e82-baac-59dde68d66f6 and lk-478cb13e-325a-4d0c-8934-898d5b272530 name it in a limitation line only (not edited). No ACTIVE record held the derogation file content before."
+        },
+        {
+          "propositionId": "lk-0e477f84-9dd6-4184-a93d-bdb75cd820e5",
+          "inputSha256": "d8684a7cfb70a8afa7e18f2810752fa174a5f0e207eb54d6cdecef9c0f854827",
+          "outputSha256": "1f213deb1f23b95f7d440ab9d40795ca7540acbd7d4fe831de0e39409b156665",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/relationships/1",
+              "explanation": "[Opus claude-w25-rev-a f1] The DEPENDS_ON edge targets lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa, which on current main is no longer ACTIVE: its lifecycle is SPLIT with successors lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1 \u00a7\u00a7 1-3, the chapter 8 scope this record relies on), lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 (\u00a7 4) and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (\u00a7 5). The edge note still calls the target 'the target record for \u00a7\u00a7 1-5'. The actual scope prerequisite is therefore not linked, a dependency digest can only bind a retired record, and a later change to the active scope record would not trigger a recheck of this record (graph DEPENDENCY_ON_INACTIVE). The legal content of the record itself matches the archived Brudalex text.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Retarget the DEPENDS_ON edge to lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1 \u00a7\u00a7 1-3) and, because the scope condition also relies on \u00a7 5, add DEPENDS_ON lk-ea1f6703-466f-4629-abd5-23a848b5a1a1; update the note (the \u00a7 6 and \u00a7 7 extension remains quoted in this record). No change to the legal statements is needed.",
+              "rootCause": "STALE_NOTE",
+              "resolutionNote": "Verified on main: lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa is SPLIT into lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1, \u00a7\u00a7 1-3), lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 (\u00a7 4) and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (\u00a7 5), all ACTIVE. Re-read archived art. 4.8.1 (p-988c73ae428f0b4152ed934a): \u00a7 1 sets the durable-use scope of chapter 8, \u00a7 5 allows temporary worksite use, \u00a7 6 extends the chapter (section 2 not excepted). The DEPENDS_ON edge now targets lk-1f2d4473 (evidence e2 for \u00a7 1 and e7 for \u00a7 6) and a second DEPENDS_ON targets lk-ea1f6703 (evidence e6 for \u00a7 5); the edge notes no longer call the target the record for \u00a7\u00a7 1-5. Legal statements unchanged; graph shows no DEPENDENCY_ON_INACTIVE warning for this record.",
+              "resolutionEvidence": [
+                "e2",
+                "e6",
+                "e7",
+                "p-988c73ae428f0b4152ed934a"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/relationships",
+              "explanation": "[Opus claude-w25-rev-b f1] The DEPENDS_ON edge for the chapter 8 scope points to lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa, which on main is itself retired (lifecycle SPLIT into lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a, lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1). The scope is restated here with quoted evidence (art. 4.8.1 \u00a7\u00a7 1, 5-7), so the rule itself is unaffected.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Repoint the scope edge to the active successors that hold art. 4.8.1 \u00a7\u00a7 1-3 and \u00a7 5.",
+              "rootCause": "STALE_NOTE",
+              "resolutionNote": "Verified on main: lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa is SPLIT into lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1, \u00a7\u00a7 1-3), lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 (\u00a7 4) and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (\u00a7 5), all ACTIVE. Re-read archived art. 4.8.1 (p-988c73ae428f0b4152ed934a): \u00a7 1 sets the durable-use scope of chapter 8, \u00a7 5 allows temporary worksite use, \u00a7 6 extends the chapter (section 2 not excepted). The DEPENDS_ON edge now targets lk-1f2d4473 (evidence e2 for \u00a7 1 and e7 for \u00a7 6) and a second DEPENDS_ON targets lk-ea1f6703 (evidence e6 for \u00a7 5); the edge notes no longer call the target the record for \u00a7\u00a7 1-5. Legal statements unchanged; graph shows no DEPENDENCY_ON_INACTIVE warning for this record.",
+              "resolutionEvidence": [
+                "e2",
+                "e6",
+                "e7",
+                "p-988c73ae428f0b4152ed934a"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-988c73ae428f0b4152ed934a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 4.8.1 \u00a7\u00a7 1-7 re-read for the retargeted scope edges"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a": "baec48de3d43124b259b4da8ec7e048140cb77afe3f009ec15c7dc0d1c577e45",
+            "lk-ea1f6703-466f-4629-abd5-23a848b5a1a1": "199f0cc60e347b7e86271044679686faaa65f917d287b193cbe8ccf040b828f7"
+          },
+          "notes": "LR5 improvement 2026-12-25: DEPENDS_ON lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa (SPLIT) replaced by DEPENDS_ON lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1, \u00a7\u00a7 1-3) and DEPENDS_ON lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (\u00a7 5); one dated limitation line added. No change to the legal statements."
+        },
+        {
+          "propositionId": "lk-5f6e1832-311f-4b6f-96d9-50b8e827d823",
+          "inputSha256": "090683db19db0398548d9e7d62fdc62c5ef623bdd86ad589487dbe6c9db7a0ba",
+          "outputSha256": "6a86a6c215c852d6f648ce31b94c788afcb97ef80d6712a8bd4a7e265542641b",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/relationships/1",
+              "explanation": "[Opus claude-w25-rev-a f1] The DEPENDS_ON edge targets lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa, which on current main is no longer ACTIVE: its lifecycle is SPLIT with successors lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1 \u00a7\u00a7 1-3, the chapter 8 scope this record relies on), lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 (\u00a7 4) and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (\u00a7 5). The edge note still calls the target 'the target record for \u00a7\u00a7 1-5'. The actual scope prerequisite is therefore not linked, a dependency digest can only bind a retired record, and a later change to the active scope record would not trigger a recheck of this record (graph DEPENDENCY_ON_INACTIVE). The legal content of the record itself matches the archived Brudalex text.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Retarget the DEPENDS_ON edge to lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1 \u00a7\u00a7 1-3) and, because the scope condition also relies on \u00a7 5, add DEPENDS_ON lk-ea1f6703-466f-4629-abd5-23a848b5a1a1; update the note (the \u00a7 6 and \u00a7 7 extension remains quoted in this record). No change to the legal statements is needed.",
+              "rootCause": "STALE_NOTE",
+              "resolutionNote": "Verified on main: lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa is SPLIT into lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1, \u00a7\u00a7 1-3), lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 (\u00a7 4) and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (\u00a7 5), all ACTIVE. Re-read archived art. 4.8.1 (p-988c73ae428f0b4152ed934a): \u00a7 1 sets the durable-use scope of chapter 8, \u00a7 5 allows temporary worksite use, \u00a7 6 extends the chapter (section 2 not excepted). The DEPENDS_ON edge now targets lk-1f2d4473 (evidence e3 for \u00a7 1 and e6 for \u00a7 6) and a second DEPENDS_ON targets lk-ea1f6703 (evidence e5 for \u00a7 5); the edge notes no longer call the target the record for \u00a7\u00a7 1-5. Legal statements unchanged; graph shows no DEPENDENCY_ON_INACTIVE warning for this record.",
+              "resolutionEvidence": [
+                "e3",
+                "e5",
+                "e6",
+                "p-988c73ae428f0b4152ed934a"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/relationships",
+              "explanation": "[Opus claude-w25-rev-b f1] The DEPENDS_ON edge for the chapter 8 scope points to lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa, which on main is itself retired (lifecycle SPLIT into lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a, lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1). The scope is restated here with quoted evidence (art. 4.8.1 \u00a7\u00a7 1, 5-7), so the rule itself is unaffected.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Repoint the scope edge to the active successors that hold art. 4.8.1 \u00a7\u00a7 1-3 and \u00a7 5.",
+              "rootCause": "STALE_NOTE",
+              "resolutionNote": "Verified on main: lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa is SPLIT into lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1, \u00a7\u00a7 1-3), lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 (\u00a7 4) and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (\u00a7 5), all ACTIVE. Re-read archived art. 4.8.1 (p-988c73ae428f0b4152ed934a): \u00a7 1 sets the durable-use scope of chapter 8, \u00a7 5 allows temporary worksite use, \u00a7 6 extends the chapter (section 2 not excepted). The DEPENDS_ON edge now targets lk-1f2d4473 (evidence e3 for \u00a7 1 and e6 for \u00a7 6) and a second DEPENDS_ON targets lk-ea1f6703 (evidence e5 for \u00a7 5); the edge notes no longer call the target the record for \u00a7\u00a7 1-5. Legal statements unchanged; graph shows no DEPENDENCY_ON_INACTIVE warning for this record.",
+              "resolutionEvidence": [
+                "e3",
+                "e5",
+                "e6",
+                "p-988c73ae428f0b4152ed934a"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-988c73ae428f0b4152ed934a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 4.8.1 \u00a7\u00a7 1-7 re-read for the retargeted scope edges"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a": "baec48de3d43124b259b4da8ec7e048140cb77afe3f009ec15c7dc0d1c577e45",
+            "lk-ea1f6703-466f-4629-abd5-23a848b5a1a1": "199f0cc60e347b7e86271044679686faaa65f917d287b193cbe8ccf040b828f7"
+          },
+          "notes": "LR5 improvement 2026-12-25: DEPENDS_ON lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa (SPLIT) replaced by DEPENDS_ON lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1, \u00a7\u00a7 1-3) and DEPENDS_ON lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (\u00a7 5); one dated limitation line added. No change to the legal statements."
+        },
+        {
+          "propositionId": "lk-70015619-4f26-4909-8d8f-ab850f25c646",
+          "inputSha256": "442c1471934ba5ebe72df9f65cc7f6c01faff53c0405e338acb9c7287e752014",
+          "outputSha256": "6f1e405119aaf7ebd8922620672e043296e3e03d9b57568c4ecbdbd0c24a5e8b",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/relationships/1",
+              "explanation": "[Opus claude-w25-rev-a f1] The DEPENDS_ON edge targets lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa, which on current main is no longer ACTIVE: its lifecycle is SPLIT with successors lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1 \u00a7\u00a7 1-3, the chapter 8 scope this record relies on), lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 (\u00a7 4) and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (\u00a7 5). The edge note still calls the target 'the target record for \u00a7\u00a7 1-5'. The actual scope prerequisite is therefore not linked, a dependency digest can only bind a retired record, and a later change to the active scope record would not trigger a recheck of this record (graph DEPENDENCY_ON_INACTIVE). The legal content of the record itself matches the archived Brudalex text.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Retarget the DEPENDS_ON edge to lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1 \u00a7\u00a7 1-3) and, because the scope condition also relies on \u00a7 5, add DEPENDS_ON lk-ea1f6703-466f-4629-abd5-23a848b5a1a1; update the note (the \u00a7 6 and \u00a7 7 extension remains quoted in this record). No change to the legal statements is needed.",
+              "rootCause": "STALE_NOTE",
+              "resolutionNote": "Verified on main: lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa is SPLIT into lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1, \u00a7\u00a7 1-3), lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 (\u00a7 4) and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (\u00a7 5), all ACTIVE. Re-read archived art. 4.8.1 (p-988c73ae428f0b4152ed934a): \u00a7 1 sets the durable-use scope of chapter 8, \u00a7 5 allows temporary worksite use, \u00a7 6 extends the chapter (section 2 not excepted). The DEPENDS_ON edge now targets lk-1f2d4473 (evidence e2 for \u00a7 1 and e6 for \u00a7 6) and a second DEPENDS_ON targets lk-ea1f6703 (evidence e5 for \u00a7 5); the edge notes no longer call the target the record for \u00a7\u00a7 1-5. Legal statements unchanged; graph shows no DEPENDENCY_ON_INACTIVE warning for this record.",
+              "resolutionEvidence": [
+                "e2",
+                "e5",
+                "e6",
+                "p-988c73ae428f0b4152ed934a"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/relationships",
+              "explanation": "[Opus claude-w25-rev-b f1] The DEPENDS_ON edge for the chapter 8 scope points to lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa, which on main is itself retired (lifecycle SPLIT into lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a, lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1). The scope is restated here with quoted evidence (art. 4.8.1 \u00a7\u00a7 1, 5-7), so the rule itself is unaffected.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Repoint the scope edge to the active successors that hold art. 4.8.1 \u00a7\u00a7 1-3 and \u00a7 5.",
+              "rootCause": "STALE_NOTE",
+              "resolutionNote": "Verified on main: lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa is SPLIT into lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1, \u00a7\u00a7 1-3), lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 (\u00a7 4) and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (\u00a7 5), all ACTIVE. Re-read archived art. 4.8.1 (p-988c73ae428f0b4152ed934a): \u00a7 1 sets the durable-use scope of chapter 8, \u00a7 5 allows temporary worksite use, \u00a7 6 extends the chapter (section 2 not excepted). The DEPENDS_ON edge now targets lk-1f2d4473 (evidence e2 for \u00a7 1 and e6 for \u00a7 6) and a second DEPENDS_ON targets lk-ea1f6703 (evidence e5 for \u00a7 5); the edge notes no longer call the target the record for \u00a7\u00a7 1-5. Legal statements unchanged; graph shows no DEPENDENCY_ON_INACTIVE warning for this record.",
+              "resolutionEvidence": [
+                "e2",
+                "e5",
+                "e6",
+                "p-988c73ae428f0b4152ed934a"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-988c73ae428f0b4152ed934a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 4.8.1 \u00a7\u00a7 1-7 re-read for the retargeted scope edges"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a": "baec48de3d43124b259b4da8ec7e048140cb77afe3f009ec15c7dc0d1c577e45",
+            "lk-ea1f6703-466f-4629-abd5-23a848b5a1a1": "199f0cc60e347b7e86271044679686faaa65f917d287b193cbe8ccf040b828f7"
+          },
+          "notes": "LR5 improvement 2026-12-25: DEPENDS_ON lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa (SPLIT) replaced by DEPENDS_ON lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1, \u00a7\u00a7 1-3) and DEPENDS_ON lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (\u00a7 5); one dated limitation line added. No change to the legal statements."
+        },
+        {
+          "propositionId": "lk-cc9dabfc-c795-4a70-9abf-4275a6f469cb",
+          "inputSha256": "fa41fb0bd898f0476e2d2b2a109d8a4796508f0b6af5bd20433c0c6c2c24ea49",
+          "outputSha256": "f7206dcb0622c967104cd4a1f8770ab85c632f3dc1646ffa8e6216d9902fcda8",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/relationships/1",
+              "explanation": "[Opus claude-w25-rev-a f1] The DEPENDS_ON edge targets lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa, which on current main is no longer ACTIVE: its lifecycle is SPLIT with successors lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1 \u00a7\u00a7 1-3, the chapter 8 scope this record relies on), lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 (\u00a7 4) and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (\u00a7 5). The edge note still calls the target 'the target record for \u00a7\u00a7 1-5'. The actual scope prerequisite is therefore not linked, a dependency digest can only bind a retired record, and a later change to the active scope record would not trigger a recheck of this record (graph DEPENDENCY_ON_INACTIVE). The legal content of the record itself matches the archived Brudalex text.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Retarget the DEPENDS_ON edge to lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1 \u00a7\u00a7 1-3) and, because the scope condition also relies on \u00a7 5, add DEPENDS_ON lk-ea1f6703-466f-4629-abd5-23a848b5a1a1; update the note (the \u00a7 6 and \u00a7 7 extension remains quoted in this record). No change to the legal statements is needed.",
+              "rootCause": "STALE_NOTE",
+              "resolutionNote": "Verified on main: lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa is SPLIT into lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1, \u00a7\u00a7 1-3), lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 (\u00a7 4) and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (\u00a7 5), all ACTIVE. Re-read archived art. 4.8.1 (p-988c73ae428f0b4152ed934a): \u00a7 1 sets the durable-use scope of chapter 8, \u00a7 5 allows temporary worksite use, \u00a7 6 extends the chapter (section 2 not excepted). The DEPENDS_ON edge now targets lk-1f2d4473 (evidence e2 for \u00a7 1 and e6 for \u00a7 6) and a second DEPENDS_ON targets lk-ea1f6703 (evidence e5 for \u00a7 5); the edge notes no longer call the target the record for \u00a7\u00a7 1-5. Legal statements unchanged; graph shows no DEPENDENCY_ON_INACTIVE warning for this record.",
+              "resolutionEvidence": [
+                "e2",
+                "e5",
+                "e6",
+                "p-988c73ae428f0b4152ed934a"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/relationships",
+              "explanation": "[Opus claude-w25-rev-b f1] The DEPENDS_ON edge for the chapter 8 scope points to lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa, which on main is itself retired (lifecycle SPLIT into lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a, lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1). The scope is restated here with quoted evidence (art. 4.8.1 \u00a7\u00a7 1, 5-7), so the rule itself is unaffected.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Repoint the scope edge to the active successors that hold art. 4.8.1 \u00a7\u00a7 1-3 and \u00a7 5.",
+              "rootCause": "STALE_NOTE",
+              "resolutionNote": "Verified on main: lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa is SPLIT into lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1, \u00a7\u00a7 1-3), lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 (\u00a7 4) and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (\u00a7 5), all ACTIVE. Re-read archived art. 4.8.1 (p-988c73ae428f0b4152ed934a): \u00a7 1 sets the durable-use scope of chapter 8, \u00a7 5 allows temporary worksite use, \u00a7 6 extends the chapter (section 2 not excepted). The DEPENDS_ON edge now targets lk-1f2d4473 (evidence e2 for \u00a7 1 and e6 for \u00a7 6) and a second DEPENDS_ON targets lk-ea1f6703 (evidence e5 for \u00a7 5); the edge notes no longer call the target the record for \u00a7\u00a7 1-5. Legal statements unchanged; graph shows no DEPENDENCY_ON_INACTIVE warning for this record.",
+              "resolutionEvidence": [
+                "e2",
+                "e5",
+                "e6",
+                "p-988c73ae428f0b4152ed934a"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-988c73ae428f0b4152ed934a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 4.8.1 \u00a7\u00a7 1-7 re-read for the retargeted scope edges"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a": "baec48de3d43124b259b4da8ec7e048140cb77afe3f009ec15c7dc0d1c577e45",
+            "lk-ea1f6703-466f-4629-abd5-23a848b5a1a1": "199f0cc60e347b7e86271044679686faaa65f917d287b193cbe8ccf040b828f7",
+            "lk-349a1333-7f41-4ac3-aee0-3d21d7aab860": "06c0c40276905ecff29028e91e6526bb234cce3d418083db0ee7fb410f09a1c0"
+          },
+          "notes": "LR5 improvement 2026-12-25: DEPENDS_ON lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa (SPLIT) replaced by DEPENDS_ON lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1, \u00a7\u00a7 1-3) and DEPENDS_ON lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (\u00a7 5); one dated limitation line added. No change to the legal statements."
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-192dad20f3d4ad38b5397f1a, fence 3101 (scope improvement:lp-3245295d405ffb42bd38c3b6), routed by improvement.plan fr-e11d242b-895d-4d01-8023-d464ba43dc76. Findings handled: the published blind Opus INITIAL_REVIEW results claude-w25-rev-a (four MAJOR GRAPH findings) and claude-w25-rev-b (one MAJOR ATOMICITY, one MINOR SCOPE, four MINOR GRAPH); all resolved, none dismissed. Split: lk-0bbbee60-3d35-464b-b883-64106c39d2f8 into lk-c61f3e83-26c1-4c6c-9c73-6e785a9ed0f6, lk-871ebc3b-ff97-4538-a1df-8fe2e0e9d9e3, lk-bd4794eb-17cc-4341-af72-8449d9612044, lk-f6425059-20b8-40e0-a9ef-825eb6638630."
+    },
+    "propositions": {
+      "lk-0bbbee60-3d35-464b-b883-64106c39d2f8": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-0bbbee60-3d35-464b-b883-64106c39d2f8",
+        "kind": "exception",
+        "title": "Brussels environmental permits, art. 13ter, \u00a7\u00a7 2 to 4 (inserted by CoBrACE): excess parking spaces may be kept through an extension, or through a new permit after expiry (Dutch and French texts differ on the moment), against payment of the yearly charge of art. 2.3.55",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De bepalingen van dit hoofdstuk zijn van toepassing op de aan te leggen parkings in het Brussels Hoofdstedelijk Gewest, evenals op de bestaande parkings die minstens drie overtollige plaatsen tellen in de zin van de artikel 2.3.51, 4\u00b0."
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1\u00b0 op de parkeerplaatsen bestemd voor een woonfunctie;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2\u00b0 op de parkeerplaatsen die fungeren als publieke parking;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3\u00b0 op de parkeerplaatsen die exclusief bestemd zijn voor ambachts-, nijverheids-, logistieke, opslagactiviteiten of voor activiteiten voor de vervaardiging van materi\u00eble diensten, voor handelszaken, voor groothandel, voor grote speciaalzaken, voor voorzieningen van collectief belang of van openbare dienst en voor hotelinrichtingen."
+          },
+          {
+            "id": "e5",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4\u00b0 op de parkeerplaatsen die exclusief bestemd zijn voor taxidiensten zoals gedefinieerd onder artikel 2, 1\u00b0 van de ordonnantie van 27 april 1995 betreffende de taxidiensten, voor de diensten voor het verhuren van voertuigen met chauffeur of voor een autodeeldienst."
+          },
+          {
+            "id": "e6",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9548939a016bd318fac66902",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "die het aantal toegestane plaatsen, zoals bepaald krachtens de artikelen 2.3.53 en 2.3.54, met inbegrip van \u00a7 4 van artikel 2.3.54 overschrijdt;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zolang hij niet heeft afgezien van de overtollige parkeerplaatsen, mag de houder van een milieuvergunning bedoeld in \u00a7 1 echter de verlenging ervan aanvragen mits behoud van alle toegestane of overtollige parkeerplaatsen op voorwaarde dat hij de belasting bedoeld in artikel 2.3.55 van het Brussels Wetboek van lucht, klimaat en energiebeheersing betaalt."
+          },
+          {
+            "id": "e8",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "kan de bevoegde overheid, bij het verstrijken van de vergunning en als de exploitant daarom verzoekt, een nieuwe milieuvergunning uitreiken die betrekking heeft op bestaande en voordien toegekende overtollige plaatsen, mits betaling van de belasting bedoeld in artikel 2.3.55"
+          },
+          {
+            "id": "e9",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In zover ze betrekking heeft op overtollige plaatsen in de zin van dit Wetboek, kan de Regering de duur van deze vergunning beperken vanaf de uitreiking ervan."
+          },
+          {
+            "id": "e10",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De houders van vergunningen bedoeld in \u00a7\u00a7 2 en 3 hiervoor mogen, naar aanleiding van hun vraag tot verlenging of aanvraag van een nieuwe milieuvergunning, de bepalingen van artikel 2.3.54, \u00a7 4"
+          },
+          {
+            "id": "e11",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "het aantal parkeerplaatsen opgeven dat opnieuw moet worden aangewend voor de functies bepaald in artikel 2.3.52, \u00a7 3, punt 3\u00b0,"
+          },
+          {
+            "id": "e12",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "is de duur van de nieuwe vergunning niet beperkt in toepassing van \u00a7 3 van onderhavig artikel."
+          },
+          {
+            "id": "e13",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-e429e9799c94a226938d932b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In dat geval, worden de parkeerplaatsen niet beschouwd als overtollige parkeerplaatsen."
+          },
+          {
+            "id": "e14",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-e429e9799c94a226938d932b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze afwijking mag slechts worden verleend als ze afdoende gerechtvaardigd is"
+          },
+          {
+            "id": "e15",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-e429e9799c94a226938d932b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien die afwijking verband houdt met een overschrijding van meer dan tien bijkomende plaatsen ten opzichte van het aantal dat voortvloeit uit de toepassing van \u00a7 1 tot \u00a7 3, voegt de aanvrager die om een dergelijke afwijking verzoekt, bij zijn aanvraag van milieucertificaat of -vergunning een raming van de impact van de gevraagde overschrijding op het milieu."
+          },
+          {
+            "id": "e16",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-e429e9799c94a226938d932b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze beoordeling wordt onafhankelijk opgemaakt door een daartoe geregistreerde of erkende persoon"
+          },
+          {
+            "id": "e17",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-5369be22c8aada4a914f7689",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 6 wordt aangevuld met een nieuw tweede lid dat als volgt luidt : \" Onverminderd artikel 13ter, \u00a7 2 weigert de bevoegde overheid deels de verlenging voor het gedeelte van de milieuvergunning dat betrekking heeft op overtollige parkeerplaatsen in de zin van het Brussels Wetboek van Lucht, Klimaat en Energiebeheersing. \"."
+          },
+          {
+            "id": "e18",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(NOTA : Inwerkingtreding van art. 2.3.51 tot en met 2.3.61 en 2.5.1 vastgesteld op 05-02-2014, door BESL 2014-01-16/14, art. 13)"
+          },
+          {
+            "id": "e19",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-8230b467ff4b6eb6a6b4466e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "zijn slechts van toepassing op de aanvragen van milieuvergunning of -certificaat of op de aanvragen tot verlenging van vergunning waarvan de datum van het indieningsattest dat aan de aanvrager uitgereikt werd, na hun inwerkingtreding valt."
+          },
+          {
+            "id": "e20",
+            "sourceId": "brussels-air-climate-energy-code-2013-fr",
+            "sourceSha256": "1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a",
+            "passageId": "p-b9624af50e97b094757a5d41",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "l'autorit\u00e9 comp\u00e9tente peut d\u00e9livrer, \u00e0 l'expiration du permis et de sa prolongation et si l'exploitant en fait la demande, un nouveau permis d'environnement portant sur des emplacements de parcage exc\u00e9dentaires existants et pr\u00e9c\u00e9demment autoris\u00e9s"
+          },
+          {
+            "id": "e21",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-5369be22c8aada4a914f7689",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien de aanvraag een afwijking krachtens artikel 2.3.54, \u00a7 4 van het Brussels Wetboek van Lucht, Klimaat en Energiebeheersing behelst, bevat ze ook een effectenrapport opgemaakt door een daartoe erkende of geregistreerde persoon."
+          },
+          {
+            "id": "e22",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-5369be22c8aada4a914f7689",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4\u00b0 in voorkomend geval, een evaluatie opgemaakt door een daartoe erkende of geregistreerde persoon dat een gedetailleerde en nauwkeurige beschrijving bevat van de redenen die een afwijking krachtens artikel 2.3.54, \u00a7 4"
+          },
+          {
+            "id": "e23",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-5369be22c8aada4a914f7689",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Als de aanvraag een afwijking behelst die verband houdt met meer dan tien bijkomende plaatsen, moet de effectenevaluatie worden opgesteld door een te dien einde geregistreerd of erkend persoon."
+          },
+          {
+            "id": "e24",
+            "sourceId": "brussels-air-climate-energy-code-2013-fr",
+            "sourceSha256": "1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a",
+            "passageId": "p-440a7abdd1dc5ac721240cee",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "elle contient \u00e9galement un rapport d'incidences \u00e9tabli par une personne enregistr\u00e9e ou agr\u00e9\u00e9e \u00e0 cet effet."
+          },
+          {
+            "id": "e25",
+            "sourceId": "brussels-air-climate-energy-code-2013-fr",
+            "sourceSha256": "1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a",
+            "passageId": "p-440a7abdd1dc5ac721240cee",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4\u00b0 le cas \u00e9ch\u00e9ant, une \u00e9valuation, \u00e9tablie par une personne enregistr\u00e9e ou agr\u00e9\u00e9e \u00e0 cet effet, comportant une description et une \u00e9valuation d\u00e9taill\u00e9es et pr\u00e9cises des raisons justifiant une d\u00e9rogation"
+          },
+          {
+            "id": "e26",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De houder van een lopende milieuvergunning op de dag van de inwerkingtreding van artikelen 2.3.53 en 2.3.54 van het Brussels Wetboek van Lucht, Klimaat en Energiebeheersing die overtollige parkeerplaatsen in de zin van dat Wetboek toestaat"
+          },
+          {
+            "id": "e27",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-5369be22c8aada4a914f7689",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In zover ze verband houdt met het gedeelte van de milieuvergunning dat betrekking heeft op parkeerplaatsen die de normen vastgelegd in artikelen 2.3.53 en 2.3.54, \u00a7\u00a7 1 tot 3 van het Brussels Wetboek van Lucht, Klimaat en Energiebeheersing overschrijden, wordt de vergunning verlengd volgens de voorwaarden die in de verlengingsaanvraag zijn vermeld, onverminderd artikel 13ter, \u00a7 2."
+          }
+        ],
+        "actor": {
+          "text": "The holder of an environmental permit that was running on the day arts. 2.3.53 and 2.3.54 of the Code entered into force and that allows excess parking spaces, and the authority that decides on the permit.",
+          "evidenceIds": [
+            "e26",
+            "e7",
+            "e8"
+          ]
+        },
+        "action": {
+          "text": "As long as the holder has not given up the excess spaces, the holder may ask for an extension that keeps all allowed or excess spaces. After expiry, at the moment described under timing, the authority may, at the operator's request, issue a new permit for existing excess spaces that were granted before.",
+          "evidenceIds": [
+            "e7",
+            "e8",
+            "e20"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Scope of the chapter (art. 2.3.52, \u00a7 1): car parks still to be built in the Brussels-Capital Region, and existing car parks with at least three excess spaces.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "An excess space is a parking space above the number allowed under arts. 2.3.53 and 2.3.54, including a derogation under art. 2.3.54, \u00a7 4 (art. 2.3.51, 4\u00b0).",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "Both routes require payment of the charge of art. 2.3.55 of the Code.",
+            "evidenceIds": [
+              "e7",
+              "e8"
+            ]
+          },
+          {
+            "text": "Without prejudice to art. 13ter, \u00a7 2, the authority partly refuses the extension for the part of the permit that concerns excess spaces (art. 62, \u00a7 6). For the part of the permit that concerns spaces above the norms of arts. 2.3.53 and 2.3.54, \u00a7\u00a7 1 to 3, the permit is extended on the conditions stated in the extension application, also without prejudice to art. 13ter, \u00a7 2.",
+            "evidenceIds": [
+              "e17",
+              "e27"
+            ]
+          },
+          {
+            "text": "With the extension or new-permit application the holder may ask for the derogation of art. 2.3.54, \u00a7 4, and then states how many spaces will be used again for the functions of art. 2.3.52, \u00a7 3, 3\u00b0. The derogation needs sufficient justification.",
+            "evidenceIds": [
+              "e10",
+              "e11",
+              "e14"
+            ]
+          },
+          {
+            "text": "Impact assessment in the permit file, without a minimum number of spaces: under the inserted art. 48, \u00a7 1, second paragraph, an application that includes a derogation under art. 2.3.54, \u00a7 4, also contains an impact report by a recognised or registered person; under the inserted art. 62, \u00a7 3, first paragraph, 4\u00b0, an extension application contains, where applicable, an evaluation by such a person that describes the reasons for the derogation.",
+            "evidenceIds": [
+              "e21",
+              "e22",
+              "e24",
+              "e25"
+            ]
+          },
+          {
+            "text": "More than ten additional spaces compared with art. 2.3.54, \u00a7\u00a7 1 to 3: under art. 2.3.54, \u00a7 4, the applicant adds an assessment of the environmental impact, drawn up independently by a registered or recognised person; art. 62, \u00a7 3, 4\u00b0, repeats that such a person draws up the evaluation.",
+            "evidenceIds": [
+              "e15",
+              "e16",
+              "e23"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Outside the chapter (art. 2.3.52, \u00a7 3): spaces for housing; spaces that serve as a public car park; spaces exclusively for craft, industry, logistics, storage or the production of material services, shops, wholesale, large specialised stores, facilities of collective interest or public service and hotels; and spaces exclusively for taxis, hire with driver or car sharing.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "Spaces allowed by the derogation of art. 2.3.54, \u00a7 4, are not excess spaces, and the duration of the new permit is not limited under \u00a7 3 for them.",
+            "evidenceIds": [
+              "e13",
+              "e12"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "New permit, moment (art. 13ter, \u00a7 3): the Dutch text says when the permit expires (\"bij het verstrijken van de vergunning\"); the French text says on expiry of the permit and of its extension (\"\u00e0 l'expiration du permis et de sa prolongation\"). The difference is unresolved and no reading is chosen. For excess spaces the Government may limit the duration of the new permit from its issue.",
+            "evidenceIds": [
+              "e8",
+              "e20",
+              "e9"
+            ]
+          },
+          {
+            "text": "Arts. 2.3.51 to 2.3.61 of the Code entered into force on 5 February 2014 (Justel note).",
+            "evidenceIds": [
+              "e18"
+            ]
+          },
+          {
+            "text": "Under art. 4.3.1, \u00a7 3, arts. 2.3.51 to 2.3.62 and art. 4.1.1, \u00a7\u00a7 4 to 9, apply only to applications whose filing certificate is dated after their entry into force.",
+            "evidenceIds": [
+              "e19"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "More than ten additional spaces: art. 2.3.54, \u00a7 4, expressly requires an independent impact assessment. The inserted arts. 48, \u00a7 1, and 62, \u00a7 3, 4\u00b0, ask for a report or evaluation with a derogation request without stating this threshold for the duty itself.",
+            "evidenceIds": [
+              "e15",
+              "e16",
+              "e21",
+              "e22"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived Justel consolidations of the Brussels ordinance of 2 May 2013 (CoBrACE), Dutch and French text, the Dutch text updated to 28 March 2025. Later amendments were not checked. Justel's list of amendments names a Brussels ordinance of 6 July 2022 (published 8 September 2022) that amends arts. 2.3.51 and 2.3.52, but the archived articles show no footnote for it. That ordinance is not archived: whether it changed the definitions or exclusions quoted here is unknown.",
+          "Art. 13ter is quoted from the provision of the Code (art. 4.1.1) that inserts it into the ordinance of 5 June 1997 on environmental permits. The consolidated ordinance is not archived, so whether the inserted text still stands unchanged was not verified.",
+          "The Dutch and French texts of art. 13ter, \u00a7 3, differ on the moment from which a new permit is possible. Both are quoted; which one prevails is not settled by a text read here.",
+          "How the general duty of the inserted arts. 48, \u00a7 1, and 62, \u00a7 3, 4\u00b0, relates to the threshold of more than ten spaces is not explained in the texts read here: both provisions name a recognised or registered person in the general sentence and again above ten spaces. Whether a lighter form or another author is accepted up to ten spaces is not established.",
+          "The grounds that can justify a derogation are listed in art. 2.3.54, \u00a7 4, and are not repeated here.",
+          "Giving up the spaces: lk-6e6bba0c-c7b6-4e82-baac-59dde68d66f6. The yearly charge: lk-478cb13e-325a-4d0c-8934-898d5b272530.",
+          "Relevance to a construction company is indirect: an office car park of its own or of a client. The zone rules and the number of allowed spaces (arts. 2.3.53 and 2.3.54, \u00a7\u00a7 1 to 3) are not worked out here.",
+          "LR7-D correction 2026-12-23: split from lk-d5db7dd0-bca5-4dee-ba8f-707ea9123bae. Keeping excess parking spaces through an extension or a new permit (art. 13ter, \u00a7\u00a7 2 to 4).",
+          "Research proposition only, not validated, not legal advice and not an executable rule; it does not establish that a company, building or product is covered or that anyone complies. Empty arrays do not establish the absence of further conditions or exceptions.",
+          "LR5 improvement 2026-12-25: split into lk-c61f3e83-26c1-4c6c-9c73-6e785a9ed0f6 (art. 13ter, \u00a7 2), lk-871ebc3b-ff97-4538-a1df-8fe2e0e9d9e3 (\u00a7 3), lk-bd4794eb-17cc-4341-af72-8449d9612044 (\u00a7 4) and lk-f6425059-20b8-40e0-a9ef-825eb6638630 (application-file content for a derogation request under art. 2.3.54, \u00a7 4, including arts. 18, 26 and 37 as completed). The original text is kept for history and must not be used."
+        ],
+        "authorityType": "LEGISLATION",
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2014-02-05",
+            "evidenceIds": [
+              "e18",
+              "e19",
+              "e26"
+            ],
+            "note": "Start of arts. 2.3.51 to 2.3.61 of the Code, as shown by Justel. That note does not name art. 4.1.1, \u00a7 4, which inserts art. 13ter. The link is in the texts: art. 13ter, \u00a7 1, concerns permits running on the day arts. 2.3.53 and 2.3.54 entered into force, and art. 4.3.1, \u00a7 3, applies art. 4.1.1, \u00a7\u00a7 4 to 9, only to applications whose filing certificate is dated after their entry into force."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date in the archived consolidation; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        },
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-d5db7dd0-bca5-4dee-ba8f-707ea9123bae",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Keeping excess parking spaces through an extension or a new permit (art. 13ter, \u00a7\u00a7 2 to 4)."
+          }
+        ],
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record: art. 13ter, \u00a7\u00a7 2, 3 and 4, have different actors and triggers (the holder's extension request, the authority's new permit at expiry, the derogation invoked with either request), and the application-file duties apply to every derogation request under art. 2.3.54, \u00a7 4. Original meaning and history are kept.",
+          "successorIds": [
+            "lk-c61f3e83-26c1-4c6c-9c73-6e785a9ed0f6",
+            "lk-871ebc3b-ff97-4538-a1df-8fe2e0e9d9e3",
+            "lk-bd4794eb-17cc-4341-af72-8449d9612044",
+            "lk-f6425059-20b8-40e0-a9ef-825eb6638630"
+          ]
+        }
+      },
+      "lk-0e477f84-9dd6-4184-a93d-bdb75cd820e5": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-0e477f84-9dd6-4184-a93d-bdb75cd820e5",
+        "kind": "obligation",
+        "title": "Brudalex art. 4.8.3 \u00a7 5 (crushers, inserted by the decree of 24 October 2024, in force from 1 August 2025): before applying for an environmental permit or a registration, the operator of a crusher joins a registered management organisation, which approves beforehand the quality management system of art. 4.8.5 (itself in force only from 13 August 2027)",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-c7c04735-ee42-4472-93d3-adda0b5d6c4a",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-f0f9987fce4c41dd4bedde18",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De uitbater van een breker sluit, voorafgaand aan de milieuvergunnings- of de registratieaanvraag, aan bij een geregistreerde beheerorganisatie. Het kwaliteitbeheersysteem zoals bepaald in artikel 4.8.5 wordt voorafgaand goedgekeurd door de geregistreerde beheerorganisatie."
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-988c73ae428f0b4152ed934a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Art. 4.8.1. [1 \u00a7 1. Dit hoofdstuk is van toepassing op de productie en het gebruik van gerecycleerde granulaten die op duurzame wijze toegepast worden en die:\n1. verwerkt worden in een ander materiaal met behulp van een bindmiddel, of;\n2. zich niet vermengen met de bodem."
+          },
+          {
+            "id": "e3",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-f0f9987fce4c41dd4bedde18",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(1)<Ingevoegd bij BESL 2024-10-24/16, art. 2, 006; Inwerkingtreding : 01-08-2025>"
+          },
+          {
+            "id": "e4",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-b3e09bfb412663a20dd55ada",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Art. 4.8.5.TOEKOMSTIG_RECHT."
+          },
+          {
+            "id": "e5",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-b3e09bfb412663a20dd55ada",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(1)<Ingevoegd bij BESL 2024-10-24/16, art. 2, 006; Inwerkingtreding : 13-08-2027>"
+          },
+          {
+            "id": "e6",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-988c73ae428f0b4152ed934a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 5. Een tijdelijke toepassing van gerecycleerde granulaten op een werf is toegestaan op voorwaarde dat:"
+          },
+          {
+            "id": "e7",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-988c73ae428f0b4152ed934a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 6. De gerecycleerde granulaten toegepast volgens de bepalingen van hoofdstuk 9 van titel IV voldoen aan huidig hoofdstuk, met uitzondering van onderafdeling 1 van afdeling 4 en artikelen 4.8.16 en 4.8.17, en aan hoofdstuk 9."
+          },
+          {
+            "id": "e8",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-988c73ae428f0b4152ed934a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 7. Tenzij anders of specifiek bepaald, zijn titels I en III van toepassing.]1"
+          }
+        ],
+        "actor": {
+          "text": "Operator of a crusher applying for an environmental permit or a registration under art. 4.8.2.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Joins a registered management organisation before the permit or registration application; the organisation approves the art. 4.8.5 quality management system beforehand.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Applies before the environmental permit or registration application for a crusher under chapter 8.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Scope: chapter 8 of Title IV applies under art. 4.8.1 \u00a7 1 to the production and use of recycled aggregates applied durably that are either bound in another material with a binder or do not mix with the soil; \u00a7 5 also allows their temporary use on a worksite where they meet sections 4 and 5 of the chapter; and by \u00a7 6 recycled aggregates applied under chapter 9 of Title IV (use in or on the soil) also comply with chapter 8, except subsection 1 of section 4 and arts. 4.8.16-4.8.17. Section 2 (arts. 4.8.2-4.8.3, authorisations for producing recycled aggregates with a crusher) is not among the \u00a7 6 exceptions, so it also covers crushers producing aggregates for use in or on the soil under chapter 9. By \u00a7 7, titles I and III apply unless otherwise provided.",
+            "evidenceIds": [
+              "e2",
+              "e6",
+              "e7",
+              "e8"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "In force from 1 August 2025 (inserted by the decree of 24 October 2024, art. 2); affiliation precedes the permit or registration application.",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ]
+          },
+          {
+            "text": "Art. 4.8.5, to which \u00a7 5 refers for the quality management system, is future law in force only from 13 August 2027.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidation of the Brudalex decree of 1 December 2016 (SHA-256 97fb31bc\u2026; text updated to 13 February 2025 per its header), Dutch text. Whether the article is unchanged on 16 December 2026 was not verified beyond that consolidation; the own transitional provisions of the amending decree of 24 October 2024 are not in the consolidation and were not read.",
+          "How the prior approval of the art. 4.8.5 quality management system works between 1 August 2025 and 13 August 2027, while art. 4.8.5 is not yet in force, is not settled by the text. The registration of management organisations (other sections of chapter 8) was not read for this record.",
+          "LR5 improvement 2026-12-16: split from lk-f457ed41-dca2-4de8-b4e2-df6169a0e7b8 after both blind Opus initial reviews of package lp-874112277439f9c54183729c (run-lr5-opus-w20-8741-a f1 and -b f2, ATOMICITY) found that it joined the fixed-crusher permit, the registration of mobile and out-of-region crushers and the application requirements of art. 4.8.3; reviewer b (f1, SCOPE) found the chapter 8 scope of art. 4.8.1 \u00a7 1 missing, added here as a condition with a DEPENDS_ON edge to the scope record lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa. This record holds only art. 4.8.3 \u00a7 5 (prior affiliation and prior approval of the quality management system).",
+          "LR5 improvement 2026-12-16: the blind Opus final reviews run-lr5-opus-w20-g4-fa (f1, MAJOR) and -g4-fb (f1, MINOR) found the scope condition too narrow because it stated chapter 8 only through art. 4.8.1 \u00a7 1; verified in the archived art. 4.8.1 (passage p-988c73ae428f0b4152ed934a) that \u00a7 5 allows temporary worksite use and \u00a7 6 brings recycled aggregates applied under chapter 9 (in or on the soil) under chapter 8 except subsection 1 of section 4 and arts. 4.8.16-4.8.17, so section 2 (arts. 4.8.2-4.8.3) is not excepted. The scope condition now states \u00a7\u00a7 1, 5, 6 and 7 with quoted evidence and no longer leaves crushing for chapter 9 uses undecided.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+          "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from brussels-brudalex-2016 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed.",
+          "LR5 improvement 2026-12-25: the chapter 8 scope edge now points to the active records for art. 4.8.1, \u00a7\u00a7 1-3 (lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a) and \u00a7 5 (lk-ea1f6703-466f-4629-abd5-23a848b5a1a1) instead of lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa, which is split into those records and a record for \u00a7 4. The legal statements are unchanged."
+        ],
+        "authorityType": "LEGISLATION",
+        "legalValidity": {
+          "entryIntoForce": {
+            "status": "KNOWN",
+            "value": "2025-08-01",
+            "evidenceIds": [
+              "e3"
+            ],
+            "note": "Inserted by the Brussels Government decree of 24 October 2024, art. 2; Justel gives entry into force on 1 August 2025."
+          },
+          "verifiedOn": "2026-12-16"
+        },
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-f457ed41-dca2-4de8-b4e2-df6169a0e7b8",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 4.8.3 \u00a7 5 (prior affiliation with a registered management organisation)."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a",
+            "evidenceIds": [
+              "e2",
+              "e7"
+            ],
+            "note": "Chapter 8 scope (art. 4.8.1, \u00a7 1, durable use; target record for \u00a7\u00a7 1-3): the crusher duties concern the production of recycled aggregates covered by the chapter; \u00a7 6 (quoted here, not covered by the target) extends the chapter, including section 2, to aggregates applied under chapter 9."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-ea1f6703-466f-4629-abd5-23a848b5a1a1",
+            "evidenceIds": [
+              "e6"
+            ],
+            "note": "Chapter 8 scope (art. 4.8.1, \u00a7 5, temporary use of recycled aggregates on a worksite; target record): the scope condition stated here also relies on \u00a7 5."
+          }
+        ],
+        "review": null
+      },
+      "lk-5f6e1832-311f-4b6f-96d9-50b8e827d823": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-5f6e1832-311f-4b6f-96d9-50b8e827d823",
+        "kind": "obligation",
+        "title": "Brudalex art. 4.8.3 \u00a7\u00a7 1-4 (crushers, inserted by the decree of 24 October 2024, in force from 1 August 2025): an applicant for an environmental permit (or its renewal) for a fixed crusher under art. 4.8.2 \u00a7 1, or for a registration under art. 4.8.2 \u00a7 2, adds to the application the additional form made available by Bruxelles Environnement, whose minimum content is set in annex 20; an applicant for a permit or registration for crushing activities of recycled aggregates meets art. 3.1.3, while art. 3.1.4 \u00a7\u00a7 1 and 2 do not apply",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-c7c04735-ee42-4472-93d3-adda0b5d6c4a",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-f0f9987fce4c41dd4bedde18",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Art. 4.8.3. [1 Toelatingsaanvraag\n\u00a7 1. De aanvrager van een milieuvergunning of de verlenging ervan, zoals bepaald in artikel 4.8.2, \u00a7 1, voegt aan de aanvraag het bijkomend formulier toe dat Leefmilieu Brussel ter beschikking stelt.\n\u00a7 2. De aanvrager van een registratie, zoals bepaald in artikel 4.8.2, \u00a7 2, voegt aan de aanvraag het bijkomend formulier toe dat Leefmilieu Brussel ter beschikking stelt.\n\u00a7 3. De minimale inhoud van het formulier opgenomen in paragrafen 1 en 2 is vastgelegd in bijlage 20 van huidig besluit."
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-f0f9987fce4c41dd4bedde18",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De aanvrager van een milieuvergunning of een registratie met het oog op breekactiviteiten van gerecycleerde granulaten voldoet aan de bepalingen vermeld in artikel 3.1.3. Paragrafen 1 en 2 van artikel 3.1.4 zijn niet van toepassing."
+          },
+          {
+            "id": "e3",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-988c73ae428f0b4152ed934a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Art. 4.8.1. [1 \u00a7 1. Dit hoofdstuk is van toepassing op de productie en het gebruik van gerecycleerde granulaten die op duurzame wijze toegepast worden en die:\n1. verwerkt worden in een ander materiaal met behulp van een bindmiddel, of;\n2. zich niet vermengen met de bodem."
+          },
+          {
+            "id": "e4",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-f0f9987fce4c41dd4bedde18",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(1)<Ingevoegd bij BESL 2024-10-24/16, art. 2, 006; Inwerkingtreding : 01-08-2025>"
+          },
+          {
+            "id": "e5",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-988c73ae428f0b4152ed934a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 5. Een tijdelijke toepassing van gerecycleerde granulaten op een werf is toegestaan op voorwaarde dat:"
+          },
+          {
+            "id": "e6",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-988c73ae428f0b4152ed934a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 6. De gerecycleerde granulaten toegepast volgens de bepalingen van hoofdstuk 9 van titel IV voldoen aan huidig hoofdstuk, met uitzondering van onderafdeling 1 van afdeling 4 en artikelen 4.8.16 en 4.8.17, en aan hoofdstuk 9."
+          },
+          {
+            "id": "e7",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-988c73ae428f0b4152ed934a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 7. Tenzij anders of specifiek bepaald, zijn titels I en III van toepassing.]1"
+          }
+        ],
+        "actor": {
+          "text": "Applicant for an environmental permit or its renewal for a fixed crusher (art. 4.8.2 \u00a7 1), or for a registration of a mobile or out-of-region crusher (art. 4.8.2 \u00a7 2).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Adds Bruxelles Environnement's additional form (minimum content in annex 20) to the application and meets the conditions of art. 3.1.3.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The application concerns crushing activities of recycled aggregates under art. 4.8.2.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "text": "Scope: chapter 8 of Title IV applies under art. 4.8.1 \u00a7 1 to the production and use of recycled aggregates applied durably that are either bound in another material with a binder or do not mix with the soil; \u00a7 5 also allows their temporary use on a worksite where they meet sections 4 and 5 of the chapter; and by \u00a7 6 recycled aggregates applied under chapter 9 of Title IV (use in or on the soil) also comply with chapter 8, except subsection 1 of section 4 and arts. 4.8.16-4.8.17. Section 2 (arts. 4.8.2-4.8.3, authorisations for producing recycled aggregates with a crusher) is not among the \u00a7 6 exceptions, so it also covers crushers producing aggregates for use in or on the soil under chapter 9. By \u00a7 7, titles I and III apply unless otherwise provided.",
+            "evidenceIds": [
+              "e3",
+              "e5",
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Art. 3.1.4 \u00a7\u00a7 1 and 2 do not apply to these applicants.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "In force from 1 August 2025 (inserted by the decree of 24 October 2024, art. 2).",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidation of the Brudalex decree of 1 December 2016 (SHA-256 97fb31bc\u2026; text updated to 13 February 2025 per its header), Dutch text. Whether the article is unchanged on 16 December 2026 was not verified beyond that consolidation; the own transitional provisions of the amending decree of 24 October 2024 are not in the consolidation and were not read.",
+          "The form itself is guidance material of Bruxelles Environnement and is not archived; annex 20 (minimum content) is not in the archived copy, so its content is unknown. Art. 3.1.3 (same source, passage p-ffd2d005368bc30435023c4a, read, not quoted) sets the applicant conditions, transporters excepted: a legal person is incorporated under the law of an EEA member state, is entered in the Crossroads Bank for Enterprises or the trade or professional register of its country of establishment, and counts among its directors, managers, persons who can bind the company or persons responsible for waste management only persons not deprived of their civil or political rights and not finally convicted in the last ten years of an offence that by its nature affects their professional integrity; a natural person is an EEA national, is so registered, is not deprived of civil or political rights and has no such conviction in the last ten years. Art. 3.1.4 \u00a7\u00a7 1-2 were not restated.",
+          "LR5 improvement 2026-12-16: split from lk-f457ed41-dca2-4de8-b4e2-df6169a0e7b8 after both blind Opus initial reviews of package lp-874112277439f9c54183729c (run-lr5-opus-w20-8741-a f1 and -b f2, ATOMICITY) found that it joined the fixed-crusher permit, the registration of mobile and out-of-region crushers and the application requirements of art. 4.8.3; reviewer b (f1, SCOPE) found the chapter 8 scope of art. 4.8.1 \u00a7 1 missing, added here as a condition with a DEPENDS_ON edge to the scope record lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa. This record holds only art. 4.8.3 \u00a7\u00a7 1-4 (application content and applicant conditions).",
+          "LR5 improvement 2026-12-16: the blind Opus final review run-lr5-opus-w20-g5-fb (f1, MAJOR) found the scope condition too narrow because it stated chapter 8 only through art. 4.8.1 \u00a7 1; verified in the archived art. 4.8.1 (passage p-988c73ae428f0b4152ed934a) that \u00a7 5 allows temporary worksite use and \u00a7 6 brings recycled aggregates applied under chapter 9 (in or on the soil) under chapter 8 except subsection 1 of section 4 and arts. 4.8.16-4.8.17, so section 2 (arts. 4.8.2-4.8.3) is not excepted. The scope condition now states \u00a7\u00a7 1, 5, 6 and 7 with quoted evidence and no longer leaves crushing for chapter 9 uses undecided.",
+          "LR5 improvement 2026-12-16: the art. 3.1.3 summary in the limitations was incomplete (g5-fa f1, MINOR, and the MINOR part of g5-fb f1); it now lists all conditions of the archived article.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+          "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from brussels-brudalex-2016 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed.",
+          "LR5 improvement 2026-12-25: the chapter 8 scope edge now points to the active records for art. 4.8.1, \u00a7\u00a7 1-3 (lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a) and \u00a7 5 (lk-ea1f6703-466f-4629-abd5-23a848b5a1a1) instead of lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa, which is split into those records and a record for \u00a7 4. The legal statements are unchanged."
+        ],
+        "authorityType": "LEGISLATION",
+        "legalValidity": {
+          "entryIntoForce": {
+            "status": "KNOWN",
+            "value": "2025-08-01",
+            "evidenceIds": [
+              "e4"
+            ],
+            "note": "Inserted by the Brussels Government decree of 24 October 2024, art. 2; Justel gives entry into force on 1 August 2025."
+          },
+          "verifiedOn": "2026-12-16"
+        },
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-f457ed41-dca2-4de8-b4e2-df6169a0e7b8",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor: art. 4.8.3 \u00a7\u00a7 1-4 (application form and applicant conditions)."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a",
+            "evidenceIds": [
+              "e3",
+              "e6"
+            ],
+            "note": "Chapter 8 scope (art. 4.8.1, \u00a7 1, durable use; target record for \u00a7\u00a7 1-3): the crusher duties concern the production of recycled aggregates covered by the chapter; \u00a7 6 (quoted here, not covered by the target) extends the chapter, including section 2, to aggregates applied under chapter 9."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-ea1f6703-466f-4629-abd5-23a848b5a1a1",
+            "evidenceIds": [
+              "e5"
+            ],
+            "note": "Chapter 8 scope (art. 4.8.1, \u00a7 5, temporary use of recycled aggregates on a worksite; target record): the scope condition stated here also relies on \u00a7 5."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-cc9dabfc-c795-4a70-9abf-4275a6f469cb",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "\u00a7 1 applies to the permit application for a fixed crusher under art. 4.8.2 \u00a7 1 (target record)."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-70015619-4f26-4909-8d8f-ab850f25c646",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "\u00a7 2 applies to the registration application under art. 4.8.2 \u00a7 2 (target record)."
+          }
+        ],
+        "review": null
+      },
+      "lk-70015619-4f26-4909-8d8f-ab850f25c646": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-70015619-4f26-4909-8d8f-ab850f25c646",
+        "kind": "obligation",
+        "title": "Brudalex art. 4.8.2 \u00a7 2 (crushers, inserted by the decree of 24 October 2024, in force from 1 August 2025): within the scope of chapter 8 on recycled aggregates (art. 4.8.1 \u00a7\u00a7 1, 5 and 6, including aggregates for use in or on the soil under chapter 9), a natural or legal person who operates a mobile crusher on a building and demolition site in the Brussels-Capital Region, or a mobile or fixed crusher outside the Region and wants end-of-waste status for recycled aggregates used in the Region, registers under the conditions of the environmental-permits ordinance and of art. 4.8.3",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-c7c04735-ee42-4472-93d3-adda0b5d6c4a",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-4af54cb81c573440ef962d58",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 2. Laat zich registreren volgens de voorwaarden van de ordonnantie betreffende de milieuvergunningen en de voorwaarden van artikel 4.8.3, de natuurlijke of rechtspersoon die:\n1. een mobiele breker op een bouw- en sloopwerf uitbaat binnen het Brussels Hoofdstedelijk Gewest;\n2. een mobiele of vaste breker uitbaat buiten het Brussels Hoofdstedelijk Gewest en die de einde-afvalfase wil bekomen voor gerecycleerde granulaten voor gebruik in het Brussels Hoofdstedelijk Gewest.]1"
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-988c73ae428f0b4152ed934a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Art. 4.8.1. [1 \u00a7 1. Dit hoofdstuk is van toepassing op de productie en het gebruik van gerecycleerde granulaten die op duurzame wijze toegepast worden en die:\n1. verwerkt worden in een ander materiaal met behulp van een bindmiddel, of;\n2. zich niet vermengen met de bodem."
+          },
+          {
+            "id": "e3",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-88fa75306343117f24b960be",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Afdeling 2. [1 - Toelatingen voor de productie van gerecycleerde granulaten met behulp van een breker]1"
+          },
+          {
+            "id": "e4",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-f0f9987fce4c41dd4bedde18",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(1)<Ingevoegd bij BESL 2024-10-24/16, art. 2, 006; Inwerkingtreding : 01-08-2025>"
+          },
+          {
+            "id": "e5",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-988c73ae428f0b4152ed934a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 5. Een tijdelijke toepassing van gerecycleerde granulaten op een werf is toegestaan op voorwaarde dat:"
+          },
+          {
+            "id": "e6",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-988c73ae428f0b4152ed934a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 6. De gerecycleerde granulaten toegepast volgens de bepalingen van hoofdstuk 9 van titel IV voldoen aan huidig hoofdstuk, met uitzondering van onderafdeling 1 van afdeling 4 en artikelen 4.8.16 en 4.8.17, en aan hoofdstuk 9."
+          },
+          {
+            "id": "e7",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-988c73ae428f0b4152ed934a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 7. Tenzij anders of specifiek bepaald, zijn titels I en III van toepassing.]1"
+          }
+        ],
+        "actor": {
+          "text": "A natural or legal person operating a mobile crusher on a building and demolition site in Brussels (for example a demolition contractor), or operating a mobile or fixed crusher outside Brussels and seeking end-of-waste status for recycled aggregates used in Brussels.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Registers under the conditions of the environmental-permits ordinance and of art. 4.8.3.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Case 1: mobile crusher operated on a building and demolition site in the Brussels-Capital Region. Case 2: mobile or fixed crusher operated outside the Region, where the operator wants end-of-waste status for recycled aggregates for use in the Region.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Scope: chapter 8 of Title IV applies under art. 4.8.1 \u00a7 1 to the production and use of recycled aggregates applied durably that are either bound in another material with a binder or do not mix with the soil; \u00a7 5 also allows their temporary use on a worksite where they meet sections 4 and 5 of the chapter; and by \u00a7 6 recycled aggregates applied under chapter 9 of Title IV (use in or on the soil) also comply with chapter 8, except subsection 1 of section 4 and arts. 4.8.16-4.8.17. Section 2 (arts. 4.8.2-4.8.3, authorisations for producing recycled aggregates with a crusher) is not among the \u00a7 6 exceptions, so it also covers crushers producing aggregates for use in or on the soil under chapter 9. By \u00a7 7, titles I and III apply unless otherwise provided.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e5",
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "In force from 1 August 2025 (inserted by the decree of 24 October 2024, art. 2).",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidation of the Brudalex decree of 1 December 2016 (SHA-256 97fb31bc\u2026; text updated to 13 February 2025 per its header), Dutch text. Whether the article is unchanged on 16 December 2026 was not verified beyond that consolidation; the own transitional provisions of the amending decree of 24 October 2024 are not in the consolidation and were not read.",
+          "The registration conditions of the environmental-permits ordinance of 5 June 1997 are not archived. Art. 4.8.4 (future law from 13 August 2027, recorded in lk-41befcf4-e1af-4d46-a39e-77d89d33971a) adds that a mobile crusher on a building or demolition site processes only rubble from that site. The application requirements of art. 4.8.3 are separate records (lk-5f6e1832-311f-4b6f-96d9-50b8e827d823, lk-0e477f84-9dd6-4184-a93d-bdb75cd820e5).",
+          "LR5 improvement 2026-12-16: split from lk-f457ed41-dca2-4de8-b4e2-df6169a0e7b8 after both blind Opus initial reviews of package lp-874112277439f9c54183729c (run-lr5-opus-w20-8741-a f1 and -b f2, ATOMICITY) found that it joined the fixed-crusher permit, the registration of mobile and out-of-region crushers and the application requirements of art. 4.8.3; reviewer b (f1, SCOPE) found the chapter 8 scope of art. 4.8.1 \u00a7 1 missing, added here as a condition with a DEPENDS_ON edge to the scope record lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa. This record holds only art. 4.8.2 \u00a7 2.",
+          "LR5 improvement 2026-12-16: the blind Opus final reviews run-lr5-opus-w20-g4-fa (f1, MAJOR) and -g4-fb (f1, MINOR) found the scope condition too narrow because it stated chapter 8 only through art. 4.8.1 \u00a7 1; verified in the archived art. 4.8.1 (passage p-988c73ae428f0b4152ed934a) that \u00a7 5 allows temporary worksite use and \u00a7 6 brings recycled aggregates applied under chapter 9 (in or on the soil) under chapter 8 except subsection 1 of section 4 and arts. 4.8.16-4.8.17, so section 2 (arts. 4.8.2-4.8.3) is not excepted. The scope condition now states \u00a7\u00a7 1, 5, 6 and 7 with quoted evidence and no longer leaves crushing for chapter 9 uses undecided.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+          "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from brussels-brudalex-2016 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed.",
+          "LR5 improvement 2026-12-25: the chapter 8 scope edge now points to the active records for art. 4.8.1, \u00a7\u00a7 1-3 (lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a) and \u00a7 5 (lk-ea1f6703-466f-4629-abd5-23a848b5a1a1) instead of lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa, which is split into those records and a record for \u00a7 4. The legal statements are unchanged."
+        ],
+        "authorityType": "LEGISLATION",
+        "legalValidity": {
+          "entryIntoForce": {
+            "status": "KNOWN",
+            "value": "2025-08-01",
+            "evidenceIds": [
+              "e4"
+            ],
+            "note": "Inserted by the Brussels Government decree of 24 October 2024, art. 2; Justel gives entry into force on 1 August 2025."
+          },
+          "verifiedOn": "2026-12-16"
+        },
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-f457ed41-dca2-4de8-b4e2-df6169a0e7b8",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 4.8.2 \u00a7 2 (registration of mobile and out-of-region crushers)."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a",
+            "evidenceIds": [
+              "e2",
+              "e6"
+            ],
+            "note": "Chapter 8 scope (art. 4.8.1, \u00a7 1, durable use; target record for \u00a7\u00a7 1-3): the crusher duties concern the production of recycled aggregates covered by the chapter; \u00a7 6 (quoted here, not covered by the target) extends the chapter, including section 2, to aggregates applied under chapter 9."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-ea1f6703-466f-4629-abd5-23a848b5a1a1",
+            "evidenceIds": [
+              "e5"
+            ],
+            "note": "Chapter 8 scope (art. 4.8.1, \u00a7 5, temporary use of recycled aggregates on a worksite; target record): the scope condition stated here also relies on \u00a7 5."
+          }
+        ],
+        "review": null
+      },
+      "lk-cc9dabfc-c795-4a70-9abf-4275a6f469cb": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-cc9dabfc-c795-4a70-9abf-4275a6f469cb",
+        "kind": "obligation",
+        "title": "Brudalex art. 4.8.2 \u00a7 1 (crushers, inserted by the decree of 24 October 2024, in force from 1 August 2025): within the scope of chapter 8 on recycled aggregates (art. 4.8.1 \u00a7\u00a7 1, 5 and 6, including aggregates for use in or on the soil under chapter 9), operating a fixed crusher in the Brussels-Capital Region is subject to an environmental permit for rubric 48 of the classified-installations list of 4 March 1999",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-c7c04735-ee42-4472-93d3-adda0b5d6c4a",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-4af54cb81c573440ef962d58",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Art. 4.8.2. [1 \u00a7 1. De uitbating van een vaste breker binnen het Brussels Hoofdstedelijk Gewest is onderworpen aan milieuvergunning voor de rubriek 48 van het besluit van de Brusselse Hoofdstedelijke Regering van 4 maart 1999 tot vaststelling van de ingedeelde inrichtingen van klasse IB, IC, ID, II en III in uitvoering van artikel 4 van de ordonnantie van 5 juni 1997 betreffende de milieuvergunningen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-988c73ae428f0b4152ed934a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Art. 4.8.1. [1 \u00a7 1. Dit hoofdstuk is van toepassing op de productie en het gebruik van gerecycleerde granulaten die op duurzame wijze toegepast worden en die:\n1. verwerkt worden in een ander materiaal met behulp van een bindmiddel, of;\n2. zich niet vermengen met de bodem."
+          },
+          {
+            "id": "e3",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-88fa75306343117f24b960be",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Afdeling 2. [1 - Toelatingen voor de productie van gerecycleerde granulaten met behulp van een breker]1"
+          },
+          {
+            "id": "e4",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-f0f9987fce4c41dd4bedde18",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(1)<Ingevoegd bij BESL 2024-10-24/16, art. 2, 006; Inwerkingtreding : 01-08-2025>"
+          },
+          {
+            "id": "e5",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-988c73ae428f0b4152ed934a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 5. Een tijdelijke toepassing van gerecycleerde granulaten op een werf is toegestaan op voorwaarde dat:"
+          },
+          {
+            "id": "e6",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-988c73ae428f0b4152ed934a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 6. De gerecycleerde granulaten toegepast volgens de bepalingen van hoofdstuk 9 van titel IV voldoen aan huidig hoofdstuk, met uitzondering van onderafdeling 1 van afdeling 4 en artikelen 4.8.16 en 4.8.17, en aan hoofdstuk 9."
+          },
+          {
+            "id": "e7",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-988c73ae428f0b4152ed934a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 7. Tenzij anders of specifiek bepaald, zijn titels I en III van toepassing.]1"
+          }
+        ],
+        "actor": {
+          "text": "Operator of a fixed crusher in the Brussels-Capital Region producing recycled aggregates.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Holds an environmental permit for rubric 48 before operating the fixed crusher.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Scope: chapter 8 of Title IV applies under art. 4.8.1 \u00a7 1 to the production and use of recycled aggregates applied durably that are either bound in another material with a binder or do not mix with the soil; \u00a7 5 also allows their temporary use on a worksite where they meet sections 4 and 5 of the chapter; and by \u00a7 6 recycled aggregates applied under chapter 9 of Title IV (use in or on the soil) also comply with chapter 8, except subsection 1 of section 4 and arts. 4.8.16-4.8.17. Section 2 (arts. 4.8.2-4.8.3, authorisations for producing recycled aggregates with a crusher) is not among the \u00a7 6 exceptions, so it also covers crushers producing aggregates for use in or on the soil under chapter 9. By \u00a7 7, titles I and III apply unless otherwise provided.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e5",
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "In force from 1 August 2025 (inserted by the decree of 24 October 2024, art. 2).",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidation of the Brudalex decree of 1 December 2016 (SHA-256 97fb31bc\u2026; text updated to 13 February 2025 per its header), Dutch text. Whether the article is unchanged on 16 December 2026 was not verified beyond that consolidation; the own transitional provisions of the amending decree of 24 October 2024 are not in the consolidation and were not read.",
+          "Rubric 48 classes (mechanical treatment of non-hazardous waste by total motive power, class 2 from 2 to 20 kW, 1B above) are recorded from the 2016 table in lk-349a1333-7f41-4ac3-aee0-3d21d7aab860; the current consolidated classification list is not archived. The application requirements of art. 4.8.3 are separate records (lk-5f6e1832-311f-4b6f-96d9-50b8e827d823 application form and applicant conditions; lk-0e477f84-9dd6-4184-a93d-bdb75cd820e5 prior affiliation). Mobile crushers on building and demolition sites register under \u00a7 2 instead (lk-70015619-4f26-4909-8d8f-ab850f25c646).",
+          "LR5 improvement 2026-12-16: split from lk-f457ed41-dca2-4de8-b4e2-df6169a0e7b8 after both blind Opus initial reviews of package lp-874112277439f9c54183729c (run-lr5-opus-w20-8741-a f1 and -b f2, ATOMICITY) found that it joined the fixed-crusher permit, the registration of mobile and out-of-region crushers and the application requirements of art. 4.8.3; reviewer b (f1, SCOPE) found the chapter 8 scope of art. 4.8.1 \u00a7 1 missing, added here as a condition with a DEPENDS_ON edge to the scope record lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa. This record holds only art. 4.8.2 \u00a7 1.",
+          "LR5 improvement 2026-12-16: the blind Opus final reviews run-lr5-opus-w20-g4-fa (f1, MAJOR) and -g4-fb (f1, MINOR) found the scope condition too narrow because it stated chapter 8 only through art. 4.8.1 \u00a7 1; verified in the archived art. 4.8.1 (passage p-988c73ae428f0b4152ed934a) that \u00a7 5 allows temporary worksite use and \u00a7 6 brings recycled aggregates applied under chapter 9 (in or on the soil) under chapter 8 except subsection 1 of section 4 and arts. 4.8.16-4.8.17, so section 2 (arts. 4.8.2-4.8.3) is not excepted. The scope condition now states \u00a7\u00a7 1, 5, 6 and 7 with quoted evidence and no longer leaves crushing for chapter 9 uses undecided.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+          "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from brussels-brudalex-2016 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed.",
+          "LR5 improvement 2026-12-25: the chapter 8 scope edge now points to the active records for art. 4.8.1, \u00a7\u00a7 1-3 (lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a) and \u00a7 5 (lk-ea1f6703-466f-4629-abd5-23a848b5a1a1) instead of lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa, which is split into those records and a record for \u00a7 4. The legal statements are unchanged."
+        ],
+        "authorityType": "LEGISLATION",
+        "legalValidity": {
+          "entryIntoForce": {
+            "status": "KNOWN",
+            "value": "2025-08-01",
+            "evidenceIds": [
+              "e4"
+            ],
+            "note": "Inserted by the Brussels Government decree of 24 October 2024, art. 2; Justel gives entry into force on 1 August 2025."
+          },
+          "verifiedOn": "2026-12-16"
+        },
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-f457ed41-dca2-4de8-b4e2-df6169a0e7b8",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 4.8.2 \u00a7 1 (environmental permit for a fixed crusher)."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a",
+            "evidenceIds": [
+              "e2",
+              "e6"
+            ],
+            "note": "Chapter 8 scope (art. 4.8.1, \u00a7 1, durable use; target record for \u00a7\u00a7 1-3): the crusher duties concern the production of recycled aggregates covered by the chapter; \u00a7 6 (quoted here, not covered by the target) extends the chapter, including section 2, to aggregates applied under chapter 9."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-ea1f6703-466f-4629-abd5-23a848b5a1a1",
+            "evidenceIds": [
+              "e5"
+            ],
+            "note": "Chapter 8 scope (art. 4.8.1, \u00a7 5, temporary use of recycled aggregates on a worksite; target record): the scope condition stated here also relies on \u00a7 5."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-349a1333-7f41-4ac3-aee0-3d21d7aab860",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "The permit is required for rubric 48 of the classification list of 4 March 1999 (target record: rubric 48 row as inserted by Brudalex art. 5.1)."
+          }
+        ],
+        "review": null
+      },
+      "lk-c61f3e83-26c1-4c6c-9c73-6e785a9ed0f6": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-c61f3e83-26c1-4c6c-9c73-6e785a9ed0f6",
+        "kind": "exception",
+        "title": "Brussels environmental permits, art. 13ter, \u00a7 2 (inserted by CoBrACE): as long as the excess parking spaces have not been given up, the holder of an environmental permit that was running when arts. 2.3.53 and 2.3.54 entered into force may ask for its extension keeping all allowed or excess spaces, on condition of paying the yearly charge of art. 2.3.55",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De bepalingen van dit hoofdstuk zijn van toepassing op de aan te leggen parkings in het Brussels Hoofdstedelijk Gewest, evenals op de bestaande parkings die minstens drie overtollige plaatsen tellen in de zin van de artikel 2.3.51, 4\u00b0."
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1\u00b0 op de parkeerplaatsen bestemd voor een woonfunctie;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2\u00b0 op de parkeerplaatsen die fungeren als publieke parking;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3\u00b0 op de parkeerplaatsen die exclusief bestemd zijn voor ambachts-, nijverheids-, logistieke, opslagactiviteiten of voor activiteiten voor de vervaardiging van materi\u00eble diensten, voor handelszaken, voor groothandel, voor grote speciaalzaken, voor voorzieningen van collectief belang of van openbare dienst en voor hotelinrichtingen."
+          },
+          {
+            "id": "e5",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4\u00b0 op de parkeerplaatsen die exclusief bestemd zijn voor taxidiensten zoals gedefinieerd onder artikel 2, 1\u00b0 van de ordonnantie van 27 april 1995 betreffende de taxidiensten, voor de diensten voor het verhuren van voertuigen met chauffeur of voor een autodeeldienst."
+          },
+          {
+            "id": "e6",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9548939a016bd318fac66902",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "die het aantal toegestane plaatsen, zoals bepaald krachtens de artikelen 2.3.53 en 2.3.54, met inbegrip van \u00a7 4 van artikel 2.3.54 overschrijdt;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De houder van een lopende milieuvergunning op de dag van de inwerkingtreding van artikelen 2.3.53 en 2.3.54 van het Brussels Wetboek van Lucht, Klimaat en Energiebeheersing die overtollige parkeerplaatsen in de zin van dat Wetboek toestaat"
+          },
+          {
+            "id": "e8",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zolang hij niet heeft afgezien van de overtollige parkeerplaatsen, mag de houder van een milieuvergunning bedoeld in \u00a7 1 echter de verlenging ervan aanvragen mits behoud van alle toegestane of overtollige parkeerplaatsen op voorwaarde dat hij de belasting bedoeld in artikel 2.3.55 van het Brussels Wetboek van lucht, klimaat en energiebeheersing betaalt."
+          },
+          {
+            "id": "e9",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-5369be22c8aada4a914f7689",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 6 wordt aangevuld met een nieuw tweede lid dat als volgt luidt : \" Onverminderd artikel 13ter, \u00a7 2 weigert de bevoegde overheid deels de verlenging voor het gedeelte van de milieuvergunning dat betrekking heeft op overtollige parkeerplaatsen in de zin van het Brussels Wetboek van Lucht, Klimaat en Energiebeheersing. \"."
+          },
+          {
+            "id": "e10",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-5369be22c8aada4a914f7689",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In zover ze verband houdt met het gedeelte van de milieuvergunning dat betrekking heeft op parkeerplaatsen die de normen vastgelegd in artikelen 2.3.53 en 2.3.54, \u00a7\u00a7 1 tot 3 van het Brussels Wetboek van Lucht, Klimaat en Energiebeheersing overschrijden, wordt de vergunning verlengd volgens de voorwaarden die in de verlengingsaanvraag zijn vermeld, onverminderd artikel 13ter, \u00a7 2."
+          },
+          {
+            "id": "e11",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(NOTA : Inwerkingtreding van art. 2.3.51 tot en met 2.3.61 en 2.5.1 vastgesteld op 05-02-2014, door BESL 2014-01-16/14, art. 13)"
+          },
+          {
+            "id": "e12",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-8230b467ff4b6eb6a6b4466e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "zijn slechts van toepassing op de aanvragen van milieuvergunning of -certificaat of op de aanvragen tot verlenging van vergunning waarvan de datum van het indieningsattest dat aan de aanvrager uitgereikt werd, na hun inwerkingtreding valt."
+          }
+        ],
+        "actor": {
+          "text": "The holder of an environmental permit that was running on the day arts. 2.3.53 and 2.3.54 of the Code entered into force and that allows excess parking spaces.",
+          "evidenceIds": [
+            "e7"
+          ]
+        },
+        "action": {
+          "text": "As long as the holder has not given up the excess spaces, the holder may ask for the extension of the permit keeping all allowed or excess spaces, on condition of paying the charge of art. 2.3.55 of the Code.",
+          "evidenceIds": [
+            "e8"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Scope of the chapter (art. 2.3.52, \u00a7 1): car parks still to be built in the Brussels-Capital Region, and existing car parks with at least three excess spaces.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "An excess space is a parking space above the number allowed under arts. 2.3.53 and 2.3.54, including a derogation under art. 2.3.54, \u00a7 4 (art. 2.3.51, 4\u00b0).",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "The holder has not given up the excess spaces (art. 13ter, \u00a7 1).",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "The holder pays the charge of art. 2.3.55 of the Code.",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "Context in the extension procedure (art. 62, \u00a7 6, of the ordinance of 5 June 1997 as completed by art. 4.1.1, \u00a7 9): without prejudice to art. 13ter, \u00a7 2, the authority partly refuses the extension for the part of the permit that concerns excess spaces; for the part of the permit that concerns spaces above the norms of arts. 2.3.53 and 2.3.54, \u00a7\u00a7 1 to 3, the permit is extended on the conditions stated in the extension application, also without prejudice to art. 13ter, \u00a7 2.",
+            "evidenceIds": [
+              "e9",
+              "e10"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Outside the chapter (art. 2.3.52, \u00a7 3): spaces for housing; spaces that serve as a public car park; spaces exclusively for craft, industry, logistics, storage or the production of material services, shops, wholesale, large specialised stores, facilities of collective interest or public service and hotels; and spaces exclusively for taxis, hire with driver or car sharing.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Arts. 2.3.51 to 2.3.61 of the Code entered into force on 5 February 2014 (Justel note).",
+            "evidenceIds": [
+              "e11"
+            ]
+          },
+          {
+            "text": "Under art. 4.3.1, \u00a7 3, arts. 2.3.51 to 2.3.62 and art. 4.1.1, \u00a7\u00a7 4 to 9, apply only to applications whose filing certificate is dated after their entry into force.",
+            "evidenceIds": [
+              "e12"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidations of the Brussels ordinance of 2 May 2013 (CoBrACE), Dutch text, updated to 28 March 2025. Later amendments were not checked. Justel's list of amendments names a Brussels ordinance of 6 July 2022 (published 8 September 2022) that amends arts. 2.3.51 and 2.3.52, but the archived articles show no footnote for it. That ordinance is not archived: whether it changed the definitions or exclusions quoted here is unknown.",
+          "Art. 13ter is quoted from the provision of the Code (art. 4.1.1) that inserts it into the ordinance of 5 June 1997 on environmental permits. The consolidated ordinance is not archived, so whether the inserted text still stands unchanged was not verified.",
+          "A new permit after expiry (art. 13ter, \u00a7 3) is lk-871ebc3b-ff97-4538-a1df-8fe2e0e9d9e3; invoking the derogation of art. 2.3.54, \u00a7 4, with the extension request (art. 13ter, \u00a7 4) is lk-bd4794eb-17cc-4341-af72-8449d9612044. Giving up the spaces: lk-6e6bba0c-c7b6-4e82-baac-59dde68d66f6. The yearly charge: lk-478cb13e-325a-4d0c-8934-898d5b272530.",
+          "Relevance to a construction company is indirect: an office car park of its own or of a client. The zone rules and the number of allowed spaces (arts. 2.3.53 and 2.3.54, \u00a7\u00a7 1 to 3) are not worked out here.",
+          "LR5 improvement 2026-12-25: split from lk-0bbbee60-3d35-464b-b883-64106c39d2f8 by paragraph and actor: art. 13ter, \u00a7 2 (extension, holder: lk-c61f3e83-26c1-4c6c-9c73-6e785a9ed0f6), \u00a7 3 (new permit at expiry, authority: lk-871ebc3b-ff97-4538-a1df-8fe2e0e9d9e3), \u00a7 4 (derogation invoked with the request: lk-bd4794eb-17cc-4341-af72-8449d9612044), and the application-file content for any derogation request under art. 2.3.54, \u00a7 4 (lk-f6425059-20b8-40e0-a9ef-825eb6638630). This record holds only art. 13ter, \u00a7 2.",
+          "Research proposition only, not validated, not legal advice and not an executable rule; it does not establish that a company, building or product is covered or that anyone complies. Empty arrays do not establish the absence of further conditions or exceptions."
+        ],
+        "authorityType": "LEGISLATION",
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2014-02-05",
+            "evidenceIds": [
+              "e11",
+              "e12",
+              "e7"
+            ],
+            "note": "Start of arts. 2.3.51 to 2.3.61 of the Code, as shown by Justel. That note does not name art. 4.1.1, \u00a7 4, which inserts art. 13ter. The link is in the texts: art. 13ter, \u00a7 1, concerns permits running on the day arts. 2.3.53 and 2.3.54 entered into force, and art. 4.3.1, \u00a7 3, applies art. 4.1.1, \u00a7\u00a7 4 to 9, only to applications whose filing certificate is dated after their entry into force."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date in the archived consolidation; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        },
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-0bbbee60-3d35-464b-b883-64106c39d2f8",
+            "evidenceIds": [
+              "e8"
+            ],
+            "note": "Art. 13ter, \u00a7 2: extension keeping all allowed or excess spaces against the charge of art. 2.3.55."
+          }
+        ]
+      },
+      "lk-871ebc3b-ff97-4538-a1df-8fe2e0e9d9e3": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-871ebc3b-ff97-4538-a1df-8fe2e0e9d9e3",
+        "kind": "exception",
+        "title": "Brussels environmental permits, art. 13ter, \u00a7 3 (inserted by CoBrACE): for installations covered by an environmental permit that was running when arts. 2.3.53 and 2.3.54 entered into force, the competent authority may, at the operator's request and on expiry (Dutch and French texts differ on the moment), issue a new permit for existing and previously granted excess parking spaces against payment of the charge of art. 2.3.55; the Government may limit its duration for the excess spaces",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De bepalingen van dit hoofdstuk zijn van toepassing op de aan te leggen parkings in het Brussels Hoofdstedelijk Gewest, evenals op de bestaande parkings die minstens drie overtollige plaatsen tellen in de zin van de artikel 2.3.51, 4\u00b0."
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1\u00b0 op de parkeerplaatsen bestemd voor een woonfunctie;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2\u00b0 op de parkeerplaatsen die fungeren als publieke parking;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3\u00b0 op de parkeerplaatsen die exclusief bestemd zijn voor ambachts-, nijverheids-, logistieke, opslagactiviteiten of voor activiteiten voor de vervaardiging van materi\u00eble diensten, voor handelszaken, voor groothandel, voor grote speciaalzaken, voor voorzieningen van collectief belang of van openbare dienst en voor hotelinrichtingen."
+          },
+          {
+            "id": "e5",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4\u00b0 op de parkeerplaatsen die exclusief bestemd zijn voor taxidiensten zoals gedefinieerd onder artikel 2, 1\u00b0 van de ordonnantie van 27 april 1995 betreffende de taxidiensten, voor de diensten voor het verhuren van voertuigen met chauffeur of voor een autodeeldienst."
+          },
+          {
+            "id": "e6",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9548939a016bd318fac66902",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "die het aantal toegestane plaatsen, zoals bepaald krachtens de artikelen 2.3.53 en 2.3.54, met inbegrip van \u00a7 4 van artikel 2.3.54 overschrijdt;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De houder van een lopende milieuvergunning op de dag van de inwerkingtreding van artikelen 2.3.53 en 2.3.54 van het Brussels Wetboek van Lucht, Klimaat en Energiebeheersing die overtollige parkeerplaatsen in de zin van dat Wetboek toestaat"
+          },
+          {
+            "id": "e8",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "kan de bevoegde overheid, bij het verstrijken van de vergunning en als de exploitant daarom verzoekt, een nieuwe milieuvergunning uitreiken die betrekking heeft op bestaande en voordien toegekende overtollige plaatsen, mits betaling van de belasting bedoeld in artikel 2.3.55"
+          },
+          {
+            "id": "e9",
+            "sourceId": "brussels-air-climate-energy-code-2013-fr",
+            "sourceSha256": "1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a",
+            "passageId": "p-b9624af50e97b094757a5d41",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "l'autorit\u00e9 comp\u00e9tente peut d\u00e9livrer, \u00e0 l'expiration du permis et de sa prolongation et si l'exploitant en fait la demande, un nouveau permis d'environnement portant sur des emplacements de parcage exc\u00e9dentaires existants et pr\u00e9c\u00e9demment autoris\u00e9s"
+          },
+          {
+            "id": "e10",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In zover ze betrekking heeft op overtollige plaatsen in de zin van dit Wetboek, kan de Regering de duur van deze vergunning beperken vanaf de uitreiking ervan."
+          },
+          {
+            "id": "e11",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(NOTA : Inwerkingtreding van art. 2.3.51 tot en met 2.3.61 en 2.5.1 vastgesteld op 05-02-2014, door BESL 2014-01-16/14, art. 13)"
+          },
+          {
+            "id": "e12",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-8230b467ff4b6eb6a6b4466e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "zijn slechts van toepassing op de aanvragen van milieuvergunning of -certificaat of op de aanvragen tot verlenging van vergunning waarvan de datum van het indieningsattest dat aan de aanvrager uitgereikt werd, na hun inwerkingtreding valt."
+          }
+        ],
+        "actor": {
+          "text": "The competent authority deciding on a new environmental permit for installations covered by a permit that was running on the day arts. 2.3.53 and 2.3.54 of the Code entered into force and that allows excess parking spaces; the operator makes the request.",
+          "evidenceIds": [
+            "e7",
+            "e8"
+          ]
+        },
+        "action": {
+          "text": "May, at the operator's request, issue a new environmental permit for existing excess spaces that were granted before, against payment of the charge of art. 2.3.55 of the Code.",
+          "evidenceIds": [
+            "e8",
+            "e9"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Scope of the chapter (art. 2.3.52, \u00a7 1): car parks still to be built in the Brussels-Capital Region, and existing car parks with at least three excess spaces.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "An excess space is a parking space above the number allowed under arts. 2.3.53 and 2.3.54, including a derogation under art. 2.3.54, \u00a7 4 (art. 2.3.51, 4\u00b0).",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "The operator requests the new permit.",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "The charge of art. 2.3.55 of the Code is paid.",
+            "evidenceIds": [
+              "e8"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Outside the chapter (art. 2.3.52, \u00a7 3): spaces for housing; spaces that serve as a public car park; spaces exclusively for craft, industry, logistics, storage or the production of material services, shops, wholesale, large specialised stores, facilities of collective interest or public service and hotels; and spaces exclusively for taxis, hire with driver or car sharing.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Moment (art. 13ter, \u00a7 3): the Dutch text says when the permit expires (\"bij het verstrijken van de vergunning\"); the French text says on expiry of the permit and of its extension (\"\u00e0 l'expiration du permis et de sa prolongation\"). The difference is unresolved and no reading is chosen.",
+            "evidenceIds": [
+              "e8",
+              "e9"
+            ]
+          },
+          {
+            "text": "Insofar as the new permit concerns excess spaces, the Government may limit its duration from its issue.",
+            "evidenceIds": [
+              "e10"
+            ]
+          },
+          {
+            "text": "Arts. 2.3.51 to 2.3.61 of the Code entered into force on 5 February 2014 (Justel note).",
+            "evidenceIds": [
+              "e11"
+            ]
+          },
+          {
+            "text": "Under art. 4.3.1, \u00a7 3, arts. 2.3.51 to 2.3.62 and art. 4.1.1, \u00a7\u00a7 4 to 9, apply only to applications whose filing certificate is dated after their entry into force.",
+            "evidenceIds": [
+              "e12"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidations of the Brussels ordinance of 2 May 2013 (CoBrACE), Dutch and French text, the Dutch text updated to 28 March 2025. Later amendments were not checked. Justel's list of amendments names a Brussels ordinance of 6 July 2022 (published 8 September 2022) that amends arts. 2.3.51 and 2.3.52, but the archived articles show no footnote for it. That ordinance is not archived: whether it changed the definitions or exclusions quoted here is unknown.",
+          "Art. 13ter is quoted from the provision of the Code (art. 4.1.1) that inserts it into the ordinance of 5 June 1997 on environmental permits. The consolidated ordinance is not archived, so whether the inserted text still stands unchanged was not verified.",
+          "The Dutch and French texts of art. 13ter, \u00a7 3, differ on the moment from which a new permit is possible. Both are quoted; which one prevails is not settled by a text read here.",
+          "Whether the Government has limited the duration of such permits is not established: no implementing decree was read for this record. For spaces allowed by a derogation invoked under art. 13ter, \u00a7 4, the duration of the new permit is not limited under \u00a7 3: lk-bd4794eb-17cc-4341-af72-8449d9612044.",
+          "An extension keeping all spaces (art. 13ter, \u00a7 2) is lk-c61f3e83-26c1-4c6c-9c73-6e785a9ed0f6. Giving up the spaces: lk-6e6bba0c-c7b6-4e82-baac-59dde68d66f6. The yearly charge: lk-478cb13e-325a-4d0c-8934-898d5b272530.",
+          "Relevance to a construction company is indirect: an office car park of its own or of a client. The zone rules and the number of allowed spaces (arts. 2.3.53 and 2.3.54, \u00a7\u00a7 1 to 3) are not worked out here.",
+          "LR5 improvement 2026-12-25: split from lk-0bbbee60-3d35-464b-b883-64106c39d2f8 by paragraph and actor: art. 13ter, \u00a7 2 (extension, holder: lk-c61f3e83-26c1-4c6c-9c73-6e785a9ed0f6), \u00a7 3 (new permit at expiry, authority: lk-871ebc3b-ff97-4538-a1df-8fe2e0e9d9e3), \u00a7 4 (derogation invoked with the request: lk-bd4794eb-17cc-4341-af72-8449d9612044), and the application-file content for any derogation request under art. 2.3.54, \u00a7 4 (lk-f6425059-20b8-40e0-a9ef-825eb6638630). This record holds only art. 13ter, \u00a7 3.",
+          "Research proposition only, not validated, not legal advice and not an executable rule; it does not establish that a company, building or product is covered or that anyone complies. Empty arrays do not establish the absence of further conditions or exceptions."
+        ],
+        "authorityType": "LEGISLATION",
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2014-02-05",
+            "evidenceIds": [
+              "e11",
+              "e12",
+              "e7"
+            ],
+            "note": "Start of arts. 2.3.51 to 2.3.61 of the Code, as shown by Justel. That note does not name art. 4.1.1, \u00a7 4, which inserts art. 13ter. The link is in the texts: art. 13ter, \u00a7 1, concerns permits running on the day arts. 2.3.53 and 2.3.54 entered into force, and art. 4.3.1, \u00a7 3, applies art. 4.1.1, \u00a7\u00a7 4 to 9, only to applications whose filing certificate is dated after their entry into force."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date in the archived consolidation; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        },
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-0bbbee60-3d35-464b-b883-64106c39d2f8",
+            "evidenceIds": [
+              "e8"
+            ],
+            "note": "Art. 13ter, \u00a7 3: new permit at expiry for existing and previously granted excess spaces."
+          }
+        ]
+      },
+      "lk-bd4794eb-17cc-4341-af72-8449d9612044": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-bd4794eb-17cc-4341-af72-8449d9612044",
+        "kind": "exception",
+        "title": "Brussels environmental permits, art. 13ter, \u00a7 4 (inserted by CoBrACE): holders of the permits of art. 13ter, \u00a7\u00a7 2 and 3, may invoke the derogation of art. 2.3.54, \u00a7 4, with their extension or new-permit request, then state how many parking spaces are to be used again for the functions of art. 2.3.52, \u00a7 3, 3\u00b0; for spaces so allowed the duration of the new permit is not limited under \u00a7 3",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De bepalingen van dit hoofdstuk zijn van toepassing op de aan te leggen parkings in het Brussels Hoofdstedelijk Gewest, evenals op de bestaande parkings die minstens drie overtollige plaatsen tellen in de zin van de artikel 2.3.51, 4\u00b0."
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1\u00b0 op de parkeerplaatsen bestemd voor een woonfunctie;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2\u00b0 op de parkeerplaatsen die fungeren als publieke parking;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3\u00b0 op de parkeerplaatsen die exclusief bestemd zijn voor ambachts-, nijverheids-, logistieke, opslagactiviteiten of voor activiteiten voor de vervaardiging van materi\u00eble diensten, voor handelszaken, voor groothandel, voor grote speciaalzaken, voor voorzieningen van collectief belang of van openbare dienst en voor hotelinrichtingen."
+          },
+          {
+            "id": "e5",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4\u00b0 op de parkeerplaatsen die exclusief bestemd zijn voor taxidiensten zoals gedefinieerd onder artikel 2, 1\u00b0 van de ordonnantie van 27 april 1995 betreffende de taxidiensten, voor de diensten voor het verhuren van voertuigen met chauffeur of voor een autodeeldienst."
+          },
+          {
+            "id": "e6",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De houders van vergunningen bedoeld in \u00a7\u00a7 2 en 3 hiervoor mogen, naar aanleiding van hun vraag tot verlenging of aanvraag van een nieuwe milieuvergunning, de bepalingen van artikel 2.3.54, \u00a7 4"
+          },
+          {
+            "id": "e7",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "het aantal parkeerplaatsen opgeven dat opnieuw moet worden aangewend voor de functies bepaald in artikel 2.3.52, \u00a7 3, punt 3\u00b0,"
+          },
+          {
+            "id": "e8",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-e429e9799c94a226938d932b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In afwijking van \u00a7\u00a7 1 tot 3 van onderhavig artikel, mag de bevoegde overheid, op verzoek van de aanvrager, een milieucertificaat of een milieuvergunning of een verlenging van milieuvergunning uitreiken die een hoger aantal parkeerplaatsen toestaat dan dat wat voortvloeit uit de toepassing van \u00a7\u00a7 1 en 3."
+          },
+          {
+            "id": "e9",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-e429e9799c94a226938d932b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In dat geval, worden de parkeerplaatsen niet beschouwd als overtollige parkeerplaatsen."
+          },
+          {
+            "id": "e10",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-e429e9799c94a226938d932b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze afwijking mag slechts worden verleend als ze afdoende gerechtvaardigd is"
+          },
+          {
+            "id": "e11",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "is de duur van de nieuwe vergunning niet beperkt in toepassing van \u00a7 3 van onderhavig artikel."
+          },
+          {
+            "id": "e12",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De houder van een lopende milieuvergunning op de dag van de inwerkingtreding van artikelen 2.3.53 en 2.3.54 van het Brussels Wetboek van Lucht, Klimaat en Energiebeheersing die overtollige parkeerplaatsen in de zin van dat Wetboek toestaat"
+          },
+          {
+            "id": "e13",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(NOTA : Inwerkingtreding van art. 2.3.51 tot en met 2.3.61 en 2.5.1 vastgesteld op 05-02-2014, door BESL 2014-01-16/14, art. 13)"
+          },
+          {
+            "id": "e14",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-8230b467ff4b6eb6a6b4466e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "zijn slechts van toepassing op de aanvragen van milieuvergunning of -certificaat of op de aanvragen tot verlenging van vergunning waarvan de datum van het indieningsattest dat aan de aanvrager uitgereikt werd, na hun inwerkingtreding valt."
+          }
+        ],
+        "actor": {
+          "text": "The holder of a permit referred to in art. 13ter, \u00a7\u00a7 2 and 3 (a permit that was running on the day arts. 2.3.53 and 2.3.54 of the Code entered into force and that allows excess parking spaces) who asks for its extension or for a new environmental permit.",
+          "evidenceIds": [
+            "e12",
+            "e6"
+          ]
+        },
+        "action": {
+          "text": "May invoke art. 2.3.54, \u00a7 4, of the Code with the request for extension or for a new environmental permit; where applicable, states in the request the number of parking spaces to be used again for the functions of art. 2.3.52, \u00a7 3, 3\u00b0.",
+          "evidenceIds": [
+            "e6",
+            "e7"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Scope of the chapter (art. 2.3.52, \u00a7 1): car parks still to be built in the Brussels-Capital Region, and existing car parks with at least three excess spaces.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Under art. 2.3.54, \u00a7 4, first paragraph, the competent authority may, at the applicant's request and in derogation from \u00a7\u00a7 1 to 3, issue a certificate, permit or permit extension allowing more parking spaces than follow from the application of \u00a7\u00a7 1 and 3.",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "The derogation may be granted only if it is sufficiently justified on the grounds listed in art. 2.3.54, \u00a7 4, second paragraph.",
+            "evidenceIds": [
+              "e10"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Outside the chapter (art. 2.3.52, \u00a7 3): spaces for housing; spaces that serve as a public car park; spaces exclusively for craft, industry, logistics, storage or the production of material services, shops, wholesale, large specialised stores, facilities of collective interest or public service and hotels; and spaces exclusively for taxis, hire with driver or car sharing.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "Spaces allowed by the derogation of art. 2.3.54, \u00a7 4, are not excess spaces.",
+            "evidenceIds": [
+              "e9"
+            ]
+          },
+          {
+            "text": "Insofar as the new permit concerns spaces allowed under art. 13ter, \u00a7 4, its duration is not limited under art. 13ter, \u00a7 3.",
+            "evidenceIds": [
+              "e11"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Arts. 2.3.51 to 2.3.61 of the Code entered into force on 5 February 2014 (Justel note).",
+            "evidenceIds": [
+              "e13"
+            ]
+          },
+          {
+            "text": "Under art. 4.3.1, \u00a7 3, arts. 2.3.51 to 2.3.62 and art. 4.1.1, \u00a7\u00a7 4 to 9, apply only to applications whose filing certificate is dated after their entry into force.",
+            "evidenceIds": [
+              "e14"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidations of the Brussels ordinance of 2 May 2013 (CoBrACE), Dutch text, updated to 28 March 2025. Later amendments were not checked. Justel's list of amendments names a Brussels ordinance of 6 July 2022 (published 8 September 2022) that amends arts. 2.3.51 and 2.3.52, but the archived articles show no footnote for it. That ordinance is not archived: whether it changed the definitions or exclusions quoted here is unknown.",
+          "Art. 13ter is quoted from the provision of the Code (art. 4.1.1) that inserts it into the ordinance of 5 June 1997 on environmental permits. The consolidated ordinance is not archived, so whether the inserted text still stands unchanged was not verified.",
+          "The grounds that can justify a derogation are listed in art. 2.3.54, \u00a7 4, and are not repeated here. What the application file must contain when a derogation is requested is lk-f6425059-20b8-40e0-a9ef-825eb6638630.",
+          "Extension (art. 13ter, \u00a7 2): lk-c61f3e83-26c1-4c6c-9c73-6e785a9ed0f6. New permit at expiry (art. 13ter, \u00a7 3): lk-871ebc3b-ff97-4538-a1df-8fe2e0e9d9e3. Giving up the spaces: lk-6e6bba0c-c7b6-4e82-baac-59dde68d66f6. The yearly charge: lk-478cb13e-325a-4d0c-8934-898d5b272530.",
+          "Relevance to a construction company is indirect: an office car park of its own or of a client. The zone rules and the number of allowed spaces (arts. 2.3.53 and 2.3.54, \u00a7\u00a7 1 to 3) are not worked out here.",
+          "LR5 improvement 2026-12-25: split from lk-0bbbee60-3d35-464b-b883-64106c39d2f8 by paragraph and actor: art. 13ter, \u00a7 2 (extension, holder: lk-c61f3e83-26c1-4c6c-9c73-6e785a9ed0f6), \u00a7 3 (new permit at expiry, authority: lk-871ebc3b-ff97-4538-a1df-8fe2e0e9d9e3), \u00a7 4 (derogation invoked with the request: lk-bd4794eb-17cc-4341-af72-8449d9612044), and the application-file content for any derogation request under art. 2.3.54, \u00a7 4 (lk-f6425059-20b8-40e0-a9ef-825eb6638630). This record holds only art. 13ter, \u00a7 4.",
+          "Research proposition only, not validated, not legal advice and not an executable rule; it does not establish that a company, building or product is covered or that anyone complies. Empty arrays do not establish the absence of further conditions or exceptions."
+        ],
+        "authorityType": "LEGISLATION",
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2014-02-05",
+            "evidenceIds": [
+              "e13",
+              "e14",
+              "e12"
+            ],
+            "note": "Start of arts. 2.3.51 to 2.3.61 of the Code, as shown by Justel. That note does not name art. 4.1.1, \u00a7 4, which inserts art. 13ter. The link is in the texts: art. 13ter, \u00a7 1, concerns permits running on the day arts. 2.3.53 and 2.3.54 entered into force, and art. 4.3.1, \u00a7 3, applies art. 4.1.1, \u00a7\u00a7 4 to 9, only to applications whose filing certificate is dated after their entry into force."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date in the archived consolidation; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        },
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-0bbbee60-3d35-464b-b883-64106c39d2f8",
+            "evidenceIds": [
+              "e6"
+            ],
+            "note": "Art. 13ter, \u00a7 4: invoking the derogation of art. 2.3.54, \u00a7 4, with the extension or new-permit request."
+          }
+        ]
+      },
+      "lk-f6425059-20b8-40e0-a9ef-825eb6638630": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f6425059-20b8-40e0-a9ef-825eb6638630",
+        "kind": "obligation",
+        "title": "CoBrACE art. 2.3.54, \u00a7 4, and the provisions of the ordinance of 5 June 1997 on environmental permits as completed by CoBrACE art. 4.1.1, \u00a7\u00a7 5 to 9: an applicant who requests a derogation under art. 2.3.54, \u00a7 4, for more parking spaces states the request and its reasons in the application file and, depending on the application, adds a reasoned description or an impact report or evaluation by a recognised or registered person; above ten additional spaces an independent impact assessment by such a person is required, at the applicant's cost",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De bepalingen van dit hoofdstuk zijn van toepassing op de aan te leggen parkings in het Brussels Hoofdstedelijk Gewest, evenals op de bestaande parkings die minstens drie overtollige plaatsen tellen in de zin van de artikel 2.3.51, 4\u00b0."
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1\u00b0 op de parkeerplaatsen bestemd voor een woonfunctie;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2\u00b0 op de parkeerplaatsen die fungeren als publieke parking;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3\u00b0 op de parkeerplaatsen die exclusief bestemd zijn voor ambachts-, nijverheids-, logistieke, opslagactiviteiten of voor activiteiten voor de vervaardiging van materi\u00eble diensten, voor handelszaken, voor groothandel, voor grote speciaalzaken, voor voorzieningen van collectief belang of van openbare dienst en voor hotelinrichtingen."
+          },
+          {
+            "id": "e5",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-9c63b938fd01460c91772054",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4\u00b0 op de parkeerplaatsen die exclusief bestemd zijn voor taxidiensten zoals gedefinieerd onder artikel 2, 1\u00b0 van de ordonnantie van 27 april 1995 betreffende de taxidiensten, voor de diensten voor het verhuren van voertuigen met chauffeur of voor een autodeeldienst."
+          },
+          {
+            "id": "e6",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-e429e9799c94a226938d932b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In afwijking van \u00a7\u00a7 1 tot 3 van onderhavig artikel, mag de bevoegde overheid, op verzoek van de aanvrager, een milieucertificaat of een milieuvergunning of een verlenging van milieuvergunning uitreiken die een hoger aantal parkeerplaatsen toestaat dan dat wat voortvloeit uit de toepassing van \u00a7\u00a7 1 en 3."
+          },
+          {
+            "id": "e7",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-e429e9799c94a226938d932b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien die afwijking verband houdt met een overschrijding van meer dan tien bijkomende plaatsen ten opzichte van het aantal dat voortvloeit uit de toepassing van \u00a7 1 tot \u00a7 3, voegt de aanvrager die om een dergelijke afwijking verzoekt, bij zijn aanvraag van milieucertificaat of -vergunning een raming van de impact van de gevraagde overschrijding op het milieu."
+          },
+          {
+            "id": "e8",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-e429e9799c94a226938d932b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze beoordeling wordt onafhankelijk opgemaakt door een daartoe geregistreerde of erkende persoon"
+          },
+          {
+            "id": "e9",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-e429e9799c94a226938d932b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De houders van de erkenning die vereist is om een effectenbeoordeling uit te voeren, worden geacht erkend of geregistreerd te zijn met toepassing van deze bepaling."
+          },
+          {
+            "id": "e10",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-e429e9799c94a226938d932b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De kosten van de effectenbeoordeling vallen ten laste van de aanvrager."
+          },
+          {
+            "id": "e11",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 5. Aan artikel 18, \u00a7 2, van dezelfde ordonnantie, zoals gewijzigd door de ordonnantie van 7 juni 2007, wordt het volgende punt toegevoegd :"
+          },
+          {
+            "id": "e12",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5\u00b0 in voorkomend geval, de vermelding van een afwijkingsaanvraag krachtens artikel 2.3.54, \u00a7 4 van het Brussels Wetboek van Lucht, Klimaat en energiebeheersing alsook van de redenen die tot staving ervan worden ingeroepen;"
+          },
+          {
+            "id": "e13",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 6. Aan artikel 26, eerste lid van dezelfde ordonnantie, wordt het volgende punt toegevoegd :"
+          },
+          {
+            "id": "e14",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "7\u00b0 in voorkomend geval, de gedetailleerde en nauwkeurige beschrijving en beoordeling van de redenen die een afwijking krachtens artikel 2.3.54, \u00a7 4 van het Brussels Wetboek van Lucht, Klimaat en Energiebeheersing rechtvaardigen;"
+          },
+          {
+            "id": "e15",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 7. Artikel 37 van dezelfde ordonnantie wordt als volgt gewijzigd."
+          },
+          {
+            "id": "e16",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "a) Aan het tweede lid wordt de volgende bepaling toegevoegd :"
+          },
+          {
+            "id": "e17",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-c4e081732cb1019a5445fade",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Conform artikel 2.3.54, \u00a7 4, van het Brussels Wetboek voor Lucht, Klimaat en Energiebeheersing en als de aanvraag een afwijking behelst die verband houdt met meer dan tien bijkomende plaatsen, moet het in het vorige lid bedoelde effectenrapport worden opgemaakt door een daartoe erkende persoon."
+          },
+          {
+            "id": "e18",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-5369be22c8aada4a914f7689",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 8. Aan artikel 48, \u00a7 1, van dezelfde ordonnantie wordt een nieuw tweede lid toegevoegd dat als volgt luidt :"
+          },
+          {
+            "id": "e19",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-5369be22c8aada4a914f7689",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien de aanvraag een afwijking krachtens artikel 2.3.54, \u00a7 4 van het Brussels Wetboek van Lucht, Klimaat en Energiebeheersing behelst, bevat ze ook een effectenrapport opgemaakt door een daartoe erkende of geregistreerde persoon."
+          },
+          {
+            "id": "e20",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-5369be22c8aada4a914f7689",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Als de aanvraag een afwijking behelst die verband houdt met meer dan tien bijkomende plaatsen, moet de effectenevaluatie worden opgesteld door een te dien einde geregistreerd of erkend persoon."
+          },
+          {
+            "id": "e21",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-5369be22c8aada4a914f7689",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dat effectenrapport bevat een gedetailleerde en nauwkeurige beschrijving van de redenen die deze afwijking rechtvaardigen, van haar gevolgen voor het milieu en de mobiliteit en van de maatregelen om ze te vermijden, te verwijderen of te verminderen."
+          },
+          {
+            "id": "e22",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-5369be22c8aada4a914f7689",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 9. Artikel 62 van dezelfde ordonnantie wordt als volgt gewijzigd."
+          },
+          {
+            "id": "e23",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-5369be22c8aada4a914f7689",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4\u00b0 in voorkomend geval, een evaluatie opgemaakt door een daartoe erkende of geregistreerde persoon dat een gedetailleerde en nauwkeurige beschrijving bevat van de redenen die een afwijking krachtens artikel 2.3.54, \u00a7 4"
+          },
+          {
+            "id": "e24",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-5369be22c8aada4a914f7689",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "van haar gevolgen voor het milieu en de mobiliteit en van de maatregelen om ze te vermijden, te verwijderen of te verminderen. Als de aanvraag een afwijking behelst die verband houdt met meer dan tien bijkomende plaatsen"
+          },
+          {
+            "id": "e25",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-97c4c86e8bb8712b1f6f278e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "bij een aanvraag tot verlenging krachtens artikel 62 van de verordening van 5 juni 1997 betreffende de milieuvergunningen"
+          },
+          {
+            "id": "e26",
+            "sourceId": "brussels-air-climate-energy-code-2013-fr",
+            "sourceSha256": "1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a",
+            "passageId": "p-440a7abdd1dc5ac721240cee",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "elle contient \u00e9galement un rapport d'incidences \u00e9tabli par une personne enregistr\u00e9e ou agr\u00e9\u00e9e \u00e0 cet effet."
+          },
+          {
+            "id": "e27",
+            "sourceId": "brussels-air-climate-energy-code-2013-fr",
+            "sourceSha256": "1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a",
+            "passageId": "p-440a7abdd1dc5ac721240cee",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4\u00b0 le cas \u00e9ch\u00e9ant, une \u00e9valuation, \u00e9tablie par une personne enregistr\u00e9e ou agr\u00e9\u00e9e \u00e0 cet effet, comportant une description et une \u00e9valuation d\u00e9taill\u00e9es et pr\u00e9cises des raisons justifiant une d\u00e9rogation"
+          },
+          {
+            "id": "e28",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(NOTA : Inwerkingtreding van art. 2.3.51 tot en met 2.3.61 en 2.5.1 vastgesteld op 05-02-2014, door BESL 2014-01-16/14, art. 13)"
+          },
+          {
+            "id": "e29",
+            "sourceId": "brussels-air-climate-energy-code-2013",
+            "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+            "passageId": "p-8230b467ff4b6eb6a6b4466e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "zijn slechts van toepassing op de aanvragen van milieuvergunning of -certificaat of op de aanvragen tot verlenging van vergunning waarvan de datum van het indieningsattest dat aan de aanvrager uitgereikt werd, na hun inwerkingtreding valt."
+          }
+        ],
+        "actor": {
+          "text": "The applicant for an environmental certificate, an environmental permit or an extension of an environmental permit who requests a derogation under art. 2.3.54, \u00a7 4, of the Code.",
+          "evidenceIds": [
+            "e6"
+          ]
+        },
+        "action": {
+          "text": "Includes in the application the derogation content required by the provision that governs it (listed under conditions) and, above ten additional spaces, an assessment of the environmental impact of the requested excess drawn up independently by a registered or recognised person.",
+          "evidenceIds": [
+            "e7",
+            "e8",
+            "e19",
+            "e23"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Scope of the chapter (art. 2.3.52, \u00a7 1): car parks still to be built in the Brussels-Capital Region, and existing car parks with at least three excess spaces.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Art. 18, \u00a7 2, 5\u00b0 (inserted by art. 4.1.1, \u00a7 5): where applicable, the mention of a derogation request under art. 2.3.54, \u00a7 4, and of the reasons put forward for it.",
+            "evidenceIds": [
+              "e11",
+              "e12"
+            ]
+          },
+          {
+            "text": "Art. 26, first paragraph, 7\u00b0 (inserted by art. 4.1.1, \u00a7 6) and art. 37, second paragraph, 7\u00b0 (inserted by art. 4.1.1, \u00a7 7, a)): where applicable, the detailed and precise description and assessment of the reasons that justify a derogation under art. 2.3.54, \u00a7 4.",
+            "evidenceIds": [
+              "e13",
+              "e15",
+              "e16",
+              "e14"
+            ]
+          },
+          {
+            "text": "Art. 48, \u00a7 1, second paragraph (inserted by art. 4.1.1, \u00a7 8): an application that includes a derogation under art. 2.3.54, \u00a7 4, also contains an impact report by a recognised or registered person, with a detailed and precise description of the reasons that justify the derogation, of its effects on the environment and mobility and of the measures to avoid, remove or reduce them.",
+            "evidenceIds": [
+              "e18",
+              "e19",
+              "e26",
+              "e21"
+            ]
+          },
+          {
+            "text": "Art. 62, \u00a7 3, first paragraph, 4\u00b0 (inserted by art. 4.1.1, \u00a7 9), in the extension procedure (art. 2.3.55, \u00a7 1, refers to an extension request under art. 62): where applicable, an evaluation by a recognised or registered person with a detailed and precise description of the reasons that justify the derogation, of its effects on the environment and mobility and of the measures to avoid, remove or reduce them.",
+            "evidenceIds": [
+              "e22",
+              "e23",
+              "e27",
+              "e24",
+              "e25"
+            ]
+          },
+          {
+            "text": "More than ten additional spaces compared with the number that follows from art. 2.3.54, \u00a7\u00a7 1 to 3: under art. 2.3.54, \u00a7 4, third and fourth paragraphs, the applicant adds to the certificate or permit application an estimate of the environmental impact of the requested excess, drawn up independently by a registered or recognised person; art. 37, third paragraph (inserted by art. 4.1.1, \u00a7 7, b)), requires the impact report to be drawn up by a recognised person, and arts. 48, \u00a7 1, and 62, \u00a7 3, 4\u00b0, repeat that a registered or recognised person draws it up.",
+            "evidenceIds": [
+              "e7",
+              "e8",
+              "e17",
+              "e20"
+            ]
+          },
+          {
+            "text": "Holders of the recognition required to carry out an impact assessment are deemed recognised or registered for this purpose (art. 2.3.54, \u00a7 4, fifth paragraph).",
+            "evidenceIds": [
+              "e9"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Outside the chapter (art. 2.3.52, \u00a7 3): spaces for housing; spaces that serve as a public car park; spaces exclusively for craft, industry, logistics, storage or the production of material services, shops, wholesale, large specialised stores, facilities of collective interest or public service and hotels; and spaces exclusively for taxis, hire with driver or car sharing.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Arts. 2.3.51 to 2.3.61 of the Code entered into force on 5 February 2014 (Justel note).",
+            "evidenceIds": [
+              "e28"
+            ]
+          },
+          {
+            "text": "Under art. 4.3.1, \u00a7 3, arts. 2.3.51 to 2.3.62 and art. 4.1.1, \u00a7\u00a7 4 to 9, apply only to applications whose filing certificate is dated after their entry into force.",
+            "evidenceIds": [
+              "e29"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "More than ten additional spaces: art. 2.3.54, \u00a7 4, expressly requires an independent impact assessment. The inserted arts. 48, \u00a7 1, and 62, \u00a7 3, 4\u00b0, ask for a report or evaluation with a derogation request without stating this threshold for the duty itself.",
+            "evidenceIds": [
+              "e7",
+              "e8",
+              "e19",
+              "e23"
+            ]
+          },
+          {
+            "text": "Costs: the costs of the impact assessment are borne by the applicant (art. 2.3.54, \u00a7 4, sixth paragraph).",
+            "evidenceIds": [
+              "e10"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived Justel consolidations of the Brussels ordinance of 2 May 2013 (CoBrACE), Dutch and French text, the Dutch text updated to 28 March 2025. Later amendments were not checked. Justel's list of amendments names a Brussels ordinance of 6 July 2022 (published 8 September 2022) that amends arts. 2.3.51 and 2.3.52, but the archived articles show no footnote for it. That ordinance is not archived: whether it changed the definitions or exclusions quoted here is unknown.",
+          "The provisions of the ordinance of 5 June 1997 are quoted from the provision of the Code (art. 4.1.1) that completes them. The consolidated ordinance is not archived, so whether the inserted text still stands unchanged was not verified, and which application (class of installation, certificate, permit or extension) each of arts. 18, 26, 37 and 48 governs was not read and is unknown; only for art. 62 does art. 2.3.55, \u00a7 1, show that it concerns the extension request.",
+          "How the general duty of the inserted arts. 48, \u00a7 1, and 62, \u00a7 3, 4\u00b0, relates to the threshold of more than ten spaces is not explained in the texts read here: both provisions name a recognised or registered person in the general sentence and again above ten spaces. Whether a lighter form or another author is accepted up to ten spaces is not established.",
+          "The grounds that can justify a derogation and the authority's decision on it (art. 2.3.54, \u00a7 4, second paragraph; art. 62, \u00a7 6, first paragraph, as completed) are not covered here. Invoking the derogation with an extension or new-permit request under art. 13ter, \u00a7 4: lk-bd4794eb-17cc-4341-af72-8449d9612044.",
+          "Relevance to a construction company is indirect: an office car park of its own or of a client, or a client's permit application. The zone rules and the number of allowed spaces (arts. 2.3.53 and 2.3.54, \u00a7\u00a7 1 to 3) are not worked out here.",
+          "LR5 improvement 2026-12-25: split from lk-0bbbee60-3d35-464b-b883-64106c39d2f8 by paragraph and actor: art. 13ter, \u00a7 2 (extension, holder: lk-c61f3e83-26c1-4c6c-9c73-6e785a9ed0f6), \u00a7 3 (new permit at expiry, authority: lk-871ebc3b-ff97-4538-a1df-8fe2e0e9d9e3), \u00a7 4 (derogation invoked with the request: lk-bd4794eb-17cc-4341-af72-8449d9612044), and the application-file content for any derogation request under art. 2.3.54, \u00a7 4 (lk-f6425059-20b8-40e0-a9ef-825eb6638630). This record holds only the application-file content for a derogation request under art. 2.3.54, \u00a7 4.",
+          "Research proposition only, not validated, not legal advice and not an executable rule; it does not establish that a company, building or product is covered or that anyone complies. Empty arrays do not establish the absence of further conditions or exceptions."
+        ],
+        "authorityType": "LEGISLATION",
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2014-02-05",
+            "evidenceIds": [
+              "e28",
+              "e29"
+            ],
+            "note": "Start of arts. 2.3.51 to 2.3.61 of the Code, as shown by Justel. Under art. 4.3.1, \u00a7 3, art. 4.1.1, \u00a7\u00a7 4 to 9, which complete the ordinance of 5 June 1997, applies only to applications whose filing certificate is dated after their entry into force."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date in the archived consolidation; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        },
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-0bbbee60-3d35-464b-b883-64106c39d2f8",
+            "evidenceIds": [
+              "e6",
+              "e19",
+              "e23"
+            ],
+            "note": "Application-file content for a derogation request under art. 2.3.54, \u00a7 4 (art. 4.1.1, \u00a7\u00a7 5 to 9)."
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "0e399c6dbbf4d0dd43285f8e9e052b08b8194650",
+  "createdAt": "2026-12-25T22:30:10Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
