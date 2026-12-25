@@ -1671,6 +1671,19 @@ export const pagesNl: PageMessages = {
   'claimStatement.signature': 'Naam en handtekening van de aannemer:',
   'claimStatement.source':
     'Koninklijk besluit van 14 januari 2013, art. 95, § 1; geen specialist heeft dit nagekeken. De overheid kijkt de staat na en kan hem verbeteren. Je opdrachtdocumenten kunnen een andere vorm vragen.',
+  'claimAccepted.title': 'Wat de overheid aanvaardde',
+  'claimAccepted.hint':
+    'De overheid kan je staat verbeteren. Haar proces-verbaal vermeldt welke werken zij aanvaardt en welk bedrag volgens haar verschuldigd is; zij vraagt je een factuur voor dat bedrag (koninklijk besluit van 14 januari 2013, art. 95, § 2). Vul alleen de regels in die zij verbeterde, zonder btw. Je schuldvordering en het document blijven zoals ze zijn.',
+  'claimAccepted.line': '{name}: gevraagd {amount}, aanvaard (€)',
+  'claimAccepted.bad': 'Vul een bedrag in, bijvoorbeeld 1250,00.',
+  'claimAccepted.less': '{amount} minder dan gevraagd',
+  'claimAccepted.more': '{amount} meer dan gevraagd',
+  'claimAccepted.same': 'evenveel als gevraagd',
+  'claimAccepted.none': 'Geen verbetering genoteerd.',
+  'claimAccepted.total':
+    'Met de andere regels zoals gevraagd is {amount} aanvaard: {difference}. Vergelijk dit met het bedrag in het proces-verbaal.',
+  'claimAccepted.save': 'Verbeteringen opslaan',
+  'claimAccepted.saved': 'Verbeteringen opgeslagen; de schuldvordering zelf blijft {amount}.',
   'tender.title': 'Openbare aanbesteding',
   'tender.intro':
     'Voor een offerte die u bij een overheid indient. Neem de dagen over uit de uitnodiging en de brieven, en Flie berekent voor elke stap de laatste dag. Flie dient geen offerte in, verstuurt niets en noemt geen enkele prijs normaal.',

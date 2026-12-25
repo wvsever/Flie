@@ -1641,6 +1641,19 @@ export const pagesEn = {
   'claimStatement.signature': 'Name and signature of the contractor:',
   'claimStatement.source':
     'Royal decree of 14 January 2013, art. 95, § 1; no specialist has checked this. The authority checks the statement and may correct it. Your contract documents can ask for another form.',
+  'claimAccepted.title': 'What the authority accepted',
+  'claimAccepted.hint':
+    'The authority can correct your statement. Its written record names the works it accepts and the amount it says is due; it asks you for an invoice for that amount (royal decree of 14 January 2013, art. 95, § 2). Type only the lines it corrected, without VAT. Your claim and its document stay as they are.',
+  'claimAccepted.line': '{name}: claimed {amount}, accepted (€)',
+  'claimAccepted.bad': 'Type an amount, for example 1250.00.',
+  'claimAccepted.less': '{amount} less than claimed',
+  'claimAccepted.more': '{amount} more than claimed',
+  'claimAccepted.same': 'the same as claimed',
+  'claimAccepted.none': 'No correction noted.',
+  'claimAccepted.total':
+    'With the other lines as claimed, {amount} is accepted: {difference}. Compare it with the amount in the record.',
+  'claimAccepted.save': 'Save the corrections',
+  'claimAccepted.saved': 'Corrections saved; the claim itself stays {amount}.',
   'tender.title': 'Public tender',
   'tender.intro':
     'For a quotation you submit to a public authority. Copy the days from the invitation and the letters, and Flie works out the last day for each step. It files no tender, sends nothing and calls no price normal.',

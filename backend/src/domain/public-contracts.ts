@@ -205,6 +205,8 @@ export interface ClaimLine {
   /** For a revision only: the coefficient times 100 000, and the amount it applies to. */
   readonly revisionFactor: number | null;
   readonly revisionBaseCents: number | null;
+  /** What the authority's record accepts for this line; null when no correction is noted. */
+  readonly acceptedCents: number | null;
 }
 export interface ClaimStatement {
   /** The claim's amount without VAT, which the statement supports. */
@@ -242,6 +244,9 @@ function readClaimLine(raw: unknown): Read<ClaimLine> {
   const quantityThousandths = body['quantityThousandths'];
   if (!whole(quantityThousandths, -MAX_THOUSANDTHS, MAX_THOUSANDTHS) || quantityThousandths === 0)
     return bad('quantityThousandths', 'range');
+  const acceptedCents = body['acceptedCents'] ?? null;
+  if (acceptedCents !== null && !whole(acceptedCents, -MAX_CENTS, MAX_CENTS))
+    return bad('acceptedCents', 'range');
   return {
     ok: true,
     fields: {
@@ -254,6 +259,7 @@ function readClaimLine(raw: unknown): Read<ClaimLine> {
       quantityThousandths,
       revisionFactor,
       revisionBaseCents,
+      acceptedCents,
     },
   };
 }

@@ -1689,6 +1689,19 @@ export const pagesFr: PageMessages = {
   'claimStatement.signature': 'Nom et signature de l’entrepreneur :',
   'claimStatement.source':
     'Arrêté royal du 14 janvier 2013, art. 95, § 1er ; aucun spécialiste n’a vérifié ceci. L’autorité vérifie l’état et peut le corriger. Vos documents du marché peuvent demander une autre forme.',
+  'claimAccepted.title': 'Ce que l’autorité a accepté',
+  'claimAccepted.hint':
+    'L’autorité peut corriger votre état. Son procès-verbal mentionne les travaux qu’elle accepte et le montant qu’elle estime dû ; elle vous demande une facture de ce montant (arrêté royal du 14 janvier 2013, art. 95, § 2). Indiquez seulement les lignes corrigées, hors TVA. Votre déclaration et son document restent inchangés.',
+  'claimAccepted.line': '{name} : demandé {amount}, accepté (€)',
+  'claimAccepted.bad': 'Indiquez un montant, par exemple 1250,00.',
+  'claimAccepted.less': '{amount} de moins que demandé',
+  'claimAccepted.more': '{amount} de plus que demandé',
+  'claimAccepted.same': 'autant que demandé',
+  'claimAccepted.none': 'Aucune correction notée.',
+  'claimAccepted.total':
+    'Avec les autres lignes telles que demandées, {amount} est accepté : {difference}. Comparez avec le montant du procès-verbal.',
+  'claimAccepted.save': 'Enregistrer les corrections',
+  'claimAccepted.saved': 'Corrections enregistrées ; la déclaration elle-même reste à {amount}.',
   'tender.title': 'Marché public : la soumission',
   'tender.intro':
     'Pour un devis que vous remettez à une autorité publique. Recopiez les jours de l’invitation et des lettres, et Flie calcule le dernier jour pour chaque étape. Flie ne dépose aucune offre, n’envoie rien et ne dit d’aucun prix qu’il est normal.',
