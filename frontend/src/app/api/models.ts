@@ -1878,7 +1878,7 @@ export interface OrderInvoice {
   readonly lines: readonly { readonly orderLine: number; readonly quantityThousandths: number }[];
 }
 
-/** A received invoice against its purchase order (BC13); the server compares them. */
+/** A received invoice against its purchase orders (BC13); the server compares them. */
 export interface InvoiceMatch {
   readonly invoice: {
     readonly id: string;
@@ -1889,18 +1889,26 @@ export interface InvoiceMatch {
     readonly issuedOn: string;
     readonly netCents: number;
   };
-  readonly match: OrderInvoice | null;
-  readonly order: PurchaseOrder | null;
+  /** The state of the whole document; null until an order was chosen. */
+  readonly match: Pick<
+    OrderInvoice,
+    'state' | 'reason' | 'approvedByName' | 'approvedAt' | 'version'
+  > | null;
+  readonly orders: readonly InvoiceOrderPart[];
+  readonly amount: { readonly expectedCents: number | null; readonly differs: boolean } | null;
+  readonly needsReason: boolean;
+}
+
+/** One order of a received invoice: what the document charges on it, compared with what arrived. */
+export interface InvoiceOrderPart {
+  readonly order: PurchaseOrder;
+  readonly lines: OrderInvoice['lines'];
+  readonly excess: readonly {
+    readonly orderLine: number;
+    readonly invoicedThousandths: number;
+    readonly receivedThousandths: number;
+  }[];
   readonly others: readonly OrderInvoice[];
-  readonly comparison: {
-    readonly lines: readonly {
-      readonly orderLine: number;
-      readonly invoicedThousandths: number;
-      readonly receivedThousandths: number;
-    }[];
-    readonly expectedCents: number | null;
-    readonly amountDiffers: boolean;
-  } | null;
 }
 
 /** A defect the customer reported, in their own words (BC64, ADR 0193). */

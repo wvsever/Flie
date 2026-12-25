@@ -1,5 +1,5 @@
 import type { OrderInvoice, PurchaseInvoiceStore } from '../../application/purchase-invoices';
-import type { InvoiceMatchState } from '../../domain/purchase-invoices';
+import type { ChosenOrder, InvoiceMatchState } from '../../domain/purchase-invoices';
 import type { DeliveredLine } from '../../domain/purchases';
 import type { SupplierInvoiceKind } from '../../domain/supplier-invoices';
 
@@ -18,13 +18,21 @@ interface Row {
   lines: string;
 }
 
-const SELECT = `SELECT m.invoice_id, m.order_id, i.kind, i.number, i.issued_on, i.net_cents, m.state,
+/** Every line a document charges, with its order; `first` for the order chosen first. */
+const LINES = `SELECT l.invoice_id, h.order_id, l.order_line, l.quantity_thousandths, 1 AS first
+    FROM supplier_invoice_order_lines l JOIN supplier_invoice_orders h ON h.invoice_id = l.invoice_id
+  UNION ALL SELECT invoice_id, order_id, order_line, quantity_thousandths, 0
+    FROM supplier_invoice_more_lines`;
+/** One row per document and order. */
+const documents = (where: string, order: string): string => `
+  SELECT m.invoice_id, a.order_id, i.kind, i.number, i.issued_on, i.net_cents, m.state,
     m.reason, u.display_name AS approved_by_name, m.approved_at, m.version,
-    (SELECT json_group_array(json_object('orderLine', l.order_line,
-       'quantityThousandths', l.quantity_thousandths)) FROM supplier_invoice_order_lines l
-     WHERE l.invoice_id = m.invoice_id) AS lines
-  FROM supplier_invoice_orders m JOIN supplier_invoices i ON i.id = m.invoice_id
-    LEFT JOIN users u ON u.id = m.approved_by`;
+    json_group_array(json_object('orderLine', a.order_line,
+      'quantityThousandths', a.quantity_thousandths)) AS lines
+  FROM (${LINES}) a JOIN supplier_invoice_orders m ON m.invoice_id = a.invoice_id
+    JOIN supplier_invoices i ON i.id = m.invoice_id
+    LEFT JOIN users u ON u.id = m.approved_by
+  WHERE ${where} GROUP BY a.invoice_id, a.order_id ORDER BY ${order}`;
 
 const toMatch = (r: Row): OrderInvoice => ({
   invoiceId: r.invoice_id,
@@ -55,20 +63,22 @@ export class D1PurchaseInvoiceStore implements PurchaseInvoiceStore {
     if (orderIds.length === 0) return [];
     const rows = await this.db
       .prepare(
-        `${SELECT} WHERE m.order_id IN (SELECT value FROM json_each(?))
-         ORDER BY i.issued_on, i.id`,
+        documents(
+          'a.order_id IN (SELECT value FROM json_each(?))',
+          'i.issued_on, i.id, a.order_id',
+        ),
       )
       .bind(JSON.stringify(orderIds))
       .all<Row>();
     return rows.results.map(toMatch);
   }
 
-  async match(invoiceId: string): Promise<OrderInvoice | null> {
-    const row = await this.db
-      .prepare(`${SELECT} WHERE m.invoice_id = ?`)
+  async match(invoiceId: string): Promise<OrderInvoice[]> {
+    const rows = await this.db
+      .prepare(documents('a.invoice_id = ?', 'max(a.first) DESC, a.order_id'))
       .bind(invoiceId)
-      .first<Row>();
-    return row === null ? null : toMatch(row);
+      .all<Row>();
+    return rows.results.map(toMatch);
   }
 
   /** Written after its change, only when that change happened. */
@@ -84,14 +94,16 @@ export class D1PurchaseInvoiceStore implements PurchaseInvoiceStore {
   async save(
     match: {
       readonly invoiceId: string;
-      readonly orderId: string;
-      readonly lines: readonly DeliveredLine[];
+      readonly orders: readonly ChosenOrder[];
     },
     version: number,
     actorId: string,
     at: string,
   ): Promise<boolean> {
-    const { invoiceId, orderId } = match;
+    const { invoiceId } = match;
+    const [first, ...more] = match.orders;
+    if (first === undefined) return false;
+    const { orderId } = first;
     const head =
       version === 0
         ? this.db
@@ -124,7 +136,22 @@ export class D1PurchaseInvoiceStore implements PurchaseInvoiceStore {
            SELECT ?1, value ->> 'orderLine', value ->> 'quantityThousandths' FROM json_each(?5)
            WHERE ${mine}`,
         )
-        .bind(...guard, JSON.stringify(match.lines)),
+        .bind(...guard, JSON.stringify(first.lines)),
+      this.db
+        .prepare(`DELETE FROM supplier_invoice_more_lines WHERE invoice_id = ?1 AND ${mine}`)
+        .bind(...guard),
+      this.db
+        .prepare(
+          `INSERT INTO supplier_invoice_more_lines (invoice_id, order_id, order_line, quantity_thousandths)
+           SELECT ?1, value ->> 'orderId', value ->> 'orderLine', value ->> 'quantityThousandths'
+           FROM json_each(?5) WHERE ${mine}`,
+        )
+        .bind(
+          ...guard,
+          JSON.stringify(
+            more.flatMap((each) => each.lines.map((line) => ({ orderId: each.orderId, ...line }))),
+          ),
+        ),
     ]);
     return (changed?.meta.changes ?? 0) === 1;
   }
@@ -158,13 +185,16 @@ export class D1PurchaseInvoiceStore implements PurchaseInvoiceStore {
 
   async clear(invoiceId: string, version: number, actorId: string, at: string): Promise<boolean> {
     // The lines go first: a cascade would count in the number of rows deleted.
-    const [, changed] = await this.db.batch([
+    const lines = ['supplier_invoice_order_lines', 'supplier_invoice_more_lines'].map((table) =>
       this.db
         .prepare(
-          `DELETE FROM supplier_invoice_order_lines WHERE invoice_id IN (
+          `DELETE FROM ${table} WHERE invoice_id IN (
              SELECT invoice_id FROM supplier_invoice_orders WHERE invoice_id = ? AND version = ?)`,
         )
         .bind(invoiceId, version),
+    );
+    const [, , changed] = await this.db.batch([
+      ...lines,
       this.db
         .prepare('DELETE FROM supplier_invoice_orders WHERE invoice_id = ? AND version = ?')
         .bind(invoiceId, version),

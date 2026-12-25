@@ -5931,10 +5931,14 @@ export const pagesEn = {
   'invoiceOrder.openNamed': 'Match {number} to an order',
   'invoiceOrder.title': 'Invoice and order',
   'invoiceOrder.hint':
-    'Choose the order this document belongs to and what it charges. Flie compares it with what arrived and with the prices of the order. Approving pays and books nothing.',
+    'Choose the order this document belongs to and what it charges. Add the other orders of a monthly invoice. Flie compares it with what arrived and with the prices ordered. Approving pays and books nothing.',
   'invoiceOrder.back': 'Back to supplier invoices',
   'invoiceOrder.toPurchases': 'Purchases',
   'invoiceOrder.choose': 'Order',
+  'invoiceOrder.chooseNext': 'Order {number}',
+  'invoiceOrder.add': 'Add another order',
+  'invoiceOrder.remove': 'Leave out order {number}',
+  'invoiceOrder.amountMatches': 'The amount matches the prices ordered.',
   'invoiceOrder.none': 'Choose an order',
   'invoiceOrder.sameSupplier': 'Orders from this supplier',
   'invoiceOrder.others': 'Other orders',
@@ -5951,8 +5955,9 @@ export const pagesEn = {
   'invoiceOrder.approvedBy': 'Approved by {name}, {date}',
   'invoiceOrder.excess': '{item}: {invoiced} invoiced in all, {received} arrived',
   'invoiceOrder.amount':
-    'The document asks {asked} without VAT; these quantities cost {expected} at the prices of the order.',
-  'invoiceOrder.noPrice': 'The order has no price for every line, so the amount was not compared.',
+    'The document asks {asked} without VAT; these quantities cost {expected} at the prices ordered.',
+  'invoiceOrder.noPrice':
+    'Not every line has a price on its order, so the amount was not compared.',
   'invoiceOrder.matches': 'The quantities and the amount match.',
   'invoiceOrder.quantitiesMatch': 'No more was invoiced than arrived.',
   'invoiceOrder.otherDocuments': 'Other documents for this order',
@@ -5960,7 +5965,7 @@ export const pagesEn = {
   'invoiceOrder.reasonNeeded': 'Something differs. Say why you approve it anyway.',
   'invoiceOrder.approve': 'Approve',
   'invoiceOrder.reopen': 'Take the approval back',
-  'invoiceOrder.clear': 'Take off this order',
+  'invoiceOrder.clear': 'Take off its orders',
   'invoiceOrder.saved': 'Saved.',
   'deliveries.title': 'Deliveries',
   'deliveries.cardHint':
