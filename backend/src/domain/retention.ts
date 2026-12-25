@@ -186,6 +186,8 @@ export const AUDIT_RECORD_TYPES = [
   'project',
   'worksite',
   'assignment',
+  // The mark that weeks were given to payroll (BC53, ADR 0199), while its first week has approvals.
+  'payroll-week',
   'shift',
   'absence',
   'absence-request',
@@ -266,6 +268,7 @@ export const AUDIT_RECORD_TYPES = [
   'inspection-visit',
   // Complaints after handover (BC64), money held back (BC68) and maintenance contracts (BC76).
   'after-sales-file',
+  'letter-mail',
   'held-amount',
   'maintenance-contract',
   // The office's registers about workers (ADRs 0141 to 0144).

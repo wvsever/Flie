@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-17bd01f4-20bc-4d93-b1f4-82cfb2bb1f67",
   "kind": "deadline",
   "title": "CPR Article 95(4): European assessment documents listed under Regulation (EU) No 305/2011 by 8 January 2026 remain valid until 9 January 2031 unless they lapse earlier; the effect of the date 9 January 2036 for products based on their European technical assessments is unresolved",
@@ -55,6 +55,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Omwille van de rechtszekerheid moet worden verduidelijkt hoelang producten die in de handel zijn gebracht op basis van Europese technische beoordelingen die zijn verstrekt overeenkomstig Europese beoordelingsdocumenten uit hoofde van Verordening (EU) nr. 305/2011, op de markt mogen worden aangeboden."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+      "passageId": "p-d092721a41fab0b38bc03787",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zij is van toepassing met ingang van 8 januari 2026"
     }
   ],
   "actor": {
@@ -83,6 +93,10 @@
   ],
   "timing": [
     {
+      "text": "Article 95 applies from 8 January 2026, the general date of application in Article 96; it is not among the provisions with another date.",
+      "evidenceIds": ["e6"]
+    },
+    {
       "text": "EAD validity: until 9 January 2031, unless it has lapsed for other reasons.",
       "evidenceIds": ["e1"]
     },
@@ -100,8 +114,20 @@
     "UNRESOLVED: the choice between reading A and reading B of the second sentence of Article 95(4). Only the Dutch text is archived; the other official language versions were not read. Until they are checked, derive no rule from either reading, and in particular do not treat an ETA as usable after 9 January 2036 because it was issued before that date.",
     "The lists of references published under Regulation (EU) No 305/2011 were not read; whether a given EAD was listed by 8 January 2026 is unverified.",
     "Draft reading of archived CPR Dutch text as published; package rq-db3a4a62ac3baba2696fa378f5967364. Verify authentic publication, amendments, referenced annexes and role-specific applicability.",
-    "Article 20 scope, Article 95 product-family transition and implementing acts, and Article 96 dates require separate verification. No verified product-specific effective period or executable rule. Empty arrays do not establish absence of conditions or exceptions.",
-    "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b39-im3): the two readings of the 2036 date, recital (109), Article 95(5) and the person placing the product on the market were added. Not yet independently reviewed."
+    "Article 20 scope, Article 95 product-family transition and implementing acts, and Article 96 dates require separate verification. No verified product-specific effective period or executable rule. Empty arrays do not establish absence of conditions or exceptions."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-08",
+      "evidenceIds": ["e6"],
+      "note": "General date of application in Article 96, second paragraph, of Regulation (EU) 2024/3110; Article 95 is not among the exceptions."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The transitional rule itself has no end date. The validity it gives to the listed European assessment documents ends on 9 January 2031, or earlier if they lapse; the archived text says \"tot 9 januari 2031\" and does not settle whether that day is included. Its second sentence works with the later date of 9 January 2036, whose effect is unresolved."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

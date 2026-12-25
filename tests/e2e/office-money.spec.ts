@@ -41,6 +41,19 @@ test('an administrator keeps a file for a claim, as a company choice', async ({ 
   });
   await expect(page.locator('[data-payment]')).toContainText('€12.50 · Customer Example');
   await expectNoAxeViolations(page);
+  // A CSV export, whose columns the office confirms (BC66, ADR 0178).
+  await page.getByLabel('Statement file of your bank').setInputFiles({
+    name: 'export.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from(
+      `Boekingsdatum;Bedrag;Naam tegenpartij;Mededeling\n${today};7,25;Customer Example;Floor (demo)`,
+    ),
+  });
+  const columns = page.getByRole('region', { name: 'Which column is what?' });
+  await expect(columns).toContainText('€7.25 · Customer Example · Floor (demo)');
+  await expectNoAxeViolations(page);
+  await columns.getByRole('button', { name: 'The columns are right' }).click();
+  await expect(page.locator('[data-payment]')).toContainText('€7.25 · Customer Example');
 
   await page.goto('/invoices/bankruptcies');
   const name = `Shop ${String(Date.now())} (demo)`;

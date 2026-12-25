@@ -774,7 +774,10 @@ export interface LogSweepLimits {
   readonly signsBefore: LocalDate;
   /** Records of sites archived before this day; null while ended records are kept for good. */
   readonly archivedBefore: LocalDate | null;
-  /** Files of permits whose last day is before this day (ADR 0167). */
+  /**
+   * Files of permits whose last day is before this day (ADR 0167), and photos of a signed fire
+   * permission added before it (ADR 0189).
+   */
   readonly permitFilesBefore: LocalDate;
 }
 export interface SweptLogs {
@@ -783,6 +786,8 @@ export interface SweptLogs {
   readonly signs: readonly string[];
   /** Permits whose file goes, with its key; the permit itself follows its own period. */
   readonly permitFiles: readonly Pick<LogPhoto, 'id' | 'objectKey'>[];
+  /** Attached files nobody finished, whose record is gone, or past their period (ADR 0189). */
+  readonly attached: readonly Pick<LogPhoto, 'id' | 'objectKey'>[];
 }
 
 export const logSweepLimits = (

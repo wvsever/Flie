@@ -19,6 +19,8 @@ export interface TeamPerson {
   readonly workerId: string;
   readonly workerName: string;
   readonly employer: 'own' | 'agency' | 'other' | null;
+  /** The temporary agency; absent from an older server's answer. */
+  readonly agency?: { readonly id: string; readonly name: string } | null;
   readonly startsOn: string;
   readonly endsOn: string | null;
 }
@@ -130,7 +132,8 @@ export interface OpenSiteDay {
 }
 
 /**
- * Every site and day with time of the company's own workers that nobody answered for yet, by date.
+ * Every site and day with time of the company's own workers that nobody answered for yet, by date,
+ * and those where an agency worker was there with somebody: the agency needs a statement.
  * A 'separate' or 'unsure' answer covers all of a member's time there; a team covers its minutes.
  */
 export function openSiteDays(month: TeamWorkMonth): OpenSiteDay[] {
@@ -166,18 +169,12 @@ export function openSiteDays(month: TeamWorkMonth): OpenSiteDay[] {
         return [{ workerId, open: left, together: Math.min(left, beside) }];
       },
     );
-    const own = candidates.some((c) => employerOn(month.people, c.workerId, date) === 'own');
-    if (!own) continue;
-    open.push({
-      worksiteId,
-      date,
-      candidates,
-      together:
-        candidates.length > 1 &&
-        candidates.some(
-          (c) => c.together > 0 && employerOn(month.people, c.workerId, date) === 'own',
-        ),
-    });
+    const employers = candidates.map((c) => employerOn(month.people, c.workerId, date));
+    const together =
+      candidates.length > 1 &&
+      candidates.some((c, i) => c.together > 0 && ['own', 'agency'].includes(employers[i] ?? ''));
+    if (!employers.includes('own') && !together) continue;
+    open.push({ worksiteId, date, candidates, together });
   }
   return open.sort(
     (a, b) => a.date.localeCompare(b.date) || a.worksiteId.localeCompare(b.worksiteId),

@@ -12,6 +12,7 @@ import {
 import { Api } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import { Session } from '../session/session.service';
 import {
   photoUrl,
   type AccessNotice,
@@ -19,6 +20,8 @@ import {
   type ConditionRound,
   type SiteCondition,
 } from '../shared/site-condition';
+import { localToday } from '../shared/today';
+import { LetterMail } from './letter-mail';
 import { permitName } from './site-permits';
 import type { SitePermit } from './site-permit-rules';
 
@@ -31,11 +34,12 @@ export type ConditionDocument =
 
 /**
  * The papers of BC54 (ADR 0127), printed through the browser's own dialog. The person signs and
- * sends them. The access notice is in the client's name, because the right is the neighbouring
+ * sends them; an administrator can e-mail the invitation where the company chose that (ADR 0190). The access notice is in the client's name, because the right is the neighbouring
  * owner's (Civil Code, art. 3.67, § 2). Nothing typed here is kept.
  */
 @Component({
   selector: 'flie-site-condition-print',
+  imports: [LetterMail],
   changeDetection: ChangeDetectionStrategy.OnPush,
   // The print rules hide the rest of the page, so they cannot be scoped to this component.
   encapsulation: ViewEncapsulation.None,
@@ -71,6 +75,11 @@ export type ConditionDocument =
     @media print {
       body.printing-condition * {
         visibility: hidden;
+      }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-condition:has(.condition-doc)
+        :not(:has(.condition-doc), .condition-doc, .condition-doc *) {
+        display: none;
       }
       body.printing-condition .condition-doc,
       body.printing-condition .condition-doc * {
@@ -199,14 +208,7 @@ export type ConditionDocument =
         </div>
       } @else if (doc().kind === 'invitation') {
         <p>{{ i18n.t('siteCondition.letter.to', { address: '……………………………' }) }}</p>
-        <p>
-          {{
-            i18n.t('siteCondition.invite.body', {
-              date: visitOn() === '' ? '……………' : i18n.formatLocalDate(visitOn()),
-              time: visitAt() === '' ? '……' : visitAt(),
-            })
-          }}
-        </p>
+        <p>{{ inviteBody() }}</p>
         <p>{{ i18n.t('siteCondition.invite.present') }}</p>
         <p>{{ i18n.t('siteCondition.invite.contact') }}</p>
       } @else {
@@ -218,11 +220,21 @@ export type ConditionDocument =
         <p>{{ i18n.t('siteCondition.invite.contact') }}</p>
       }
     </article>
+    @if (doc().kind === 'invitation' && session.isAdmin()) {
+      <flie-letter-mail
+        kind="street-invitation"
+        [subjectId]="siteId()"
+        [title]="mailTitle()"
+        [paragraphs]="mailText()"
+        [writtenOn]="today()"
+      />
+    }
   `,
 })
 export class SiteConditionPrint implements OnInit {
   protected readonly i18n = inject(I18n);
   protected readonly company = inject(CompanyProfile);
+  protected readonly session = inject(Session);
   private readonly api = inject(Api);
   readonly siteId = input.required<string>();
   readonly site = input.required<SiteCondition>();
@@ -237,6 +249,25 @@ export class SiteConditionPrint implements OnInit {
   protected readonly url = photoUrl;
   protected readonly visitOn = signal('');
   protected readonly visitAt = signal('');
+  protected readonly today = computed(() => localToday(this.company.timeZone()));
+  protected readonly mailTitle = computed(() =>
+    `${this.i18n.t('siteCondition.invitation')}: ${this.site().siteLabel}`.slice(0, 200),
+  );
+  /** The invitation as text. What is dotted, the office fills in. */
+  protected readonly mailText = computed((): string[] => [
+    [this.company.name(), this.site().siteLabel, this.site().address]
+      .filter((line) => line !== '')
+      .join('\n'),
+    this.inviteBody(),
+    this.i18n.t('siteCondition.invite.present'),
+    this.i18n.t('siteCondition.invite.contact'),
+  ]);
+  protected readonly inviteBody = computed(() =>
+    this.i18n.t('siteCondition.invite.body', {
+      date: this.visitOn() === '' ? '……………' : this.i18n.formatLocalDate(this.visitOn()),
+      time: this.visitAt() === '' ? '……' : this.visitAt(),
+    }),
+  );
   protected readonly permits = signal<readonly SitePermit[]>([]);
   protected readonly report = computed(() => {
     const doc = this.doc();

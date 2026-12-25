@@ -61,6 +61,10 @@ interface PrintedRow {
       body.printing-claim * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-claim:has(.claim-doc) :not(:has(.claim-doc), .claim-doc, .claim-doc *) {
+        display: none;
+      }
       body.printing-claim .claim-doc,
       body.printing-claim .claim-doc * {
         visibility: visible;

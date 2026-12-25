@@ -23,7 +23,7 @@ Flie already knew which waste removals have no receipt, which privacy request is
 - A supervisor gets none of these reminders, though they can record a receipt.
 - The weekly e-mail can come too late for a 72-hour moment. It promises nothing about that; the Overview shows the moment.
 - Equipment nobody recorded before the work gives no note.
-- Not built: a monthly reminder about empty columns of the Flemish waste register; a note for Flanders, where the lists follow the installation; and a note for Wallonia, where no duty of the installer was found.
+- Not built: a note for Flanders, where the lists follow the installation; and a note for Wallonia, where no duty of the installer was found.
 - The Dutch and French texts need a native speaker's review.
 
 ## Alternatives considered
@@ -42,4 +42,45 @@ Accepted by the agent, for parts the project owner accepted with [BC49](../belgi
 - **Visits are opened in memory with the installation's key** ([ADR 0159](0159-inspection-visits.md)), only for the count and only when this week's e-mail was not sent yet. Without the key, or with another one, they are not counted and the e-mail goes on.
 - **No extra database call:** the three reads join the same batch.
 
-An e-mail a week can come too late for a tender's date or a letter with fifteen days; the Overview shows them at once. Not built: a reminder for other safety qualifications, and one for supervisors.
+An e-mail a week can come too late for a tender's date or a letter with fifteen days; the Overview shows them at once. Not built: a reminder for supervisors. Other safety qualifications followed on 25 December, see below.
+
+## Amendment, 24 December 2026: contracts with private customers
+
+Accepted by the agent within [BC24](../belgian-construction/bc24.md); no migration. Evidence: [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](../evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md). The Overview and the weekly e-mail also count dates of contracts with private customers: a Breyne guarantee whose proof was not given, a release that was asked for, during 15 days after the request, and a repayment, during 14 days after a withdrawal. Only the number is given, without a customer's name, and the link opens **Quotations**.
+
+## Amendment, 24 December 2026: empty columns of the Flemish waste register
+
+Accepted by the agent, for a part the project owner accepted with [BC52](../belgian-construction/bc52.md). No migration, no new record and no new legal reading.
+
+- **What counts:** a removal on a site in Flanders with an empty column of the register, by the same columns the site's own list points at. It counts from the first day of the next month, because the register is completed at least monthly (VLAREMA, art. 7.2.1.1), until a year after the removal. What the company drove away itself has no collector to fill in.
+- **Where:** the Overview names five sites, each with a link, and counts the others; the weekly e-mail holds the number. Only while `wasteRegister` is on, and for administrators.
+- **Not elsewhere:** a site in Brussels or Wallonia, or without a region recorded, gives no reminder.
+- **It says that columns are empty,** never that the company had to keep a register or that a register is complete.
+- **No extra database call:** the count joins the statement that already reads the open paperwork. A test compares it with the browser's `emptyFields`, column by column.
+
+## Amendment, 24 December 2026: own asbestos removal
+
+While `asbestosCheck` and `asbestosRemoval` are on ([ADR 0198](0198-own-asbestos-removal-and-coordinator-file.md)), the Overview names up to five work orders with an open notice, each with its last day, from two weeks before that day. It also counts active workers whose last asbestos training ends within 30 days or has ended. The weekly mail holds one number for both, never a title.
+
+## Amendment, 25 December 2026: other safety qualifications
+
+Accepted by the agent. No migration, no new record and no new legal reading.
+
+- **What counts:** every other safety qualification or exemption with a last day, such as a forklift or first-aid certificate, of an active worker: from 30 days before that day until 90 days after it. One per worker and kind; for "other" one per name. A later one of the same kind, or a withdrawal, ends it.
+- **Why it stops after 90 days:** a company may choose not to renew, for example when someone no longer drives a forklift. The dossier still shows that the certificate has ended. The diisocyanate and asbestos trainings keep their own lines, without that limit.
+- **Where:** a number with a link to the dossier on the Overview, for administrators, and a number in the weekly e-mail.
+- **Flie does not say that a renewal is required.** It repeats the last day the office typed.
+- **No extra database call:** the count joins the statement that already reads the open paperwork.
+
+## Amendment, 25 December 2026: pollution and invoices that did not go out
+
+Accepted by the agent, for the reminders that [ADR 0150](0150-pollution-log.md) and [ADR 0184](0184-handing-invoices-to-a-peppol-provider.md) left open. No migration, no new record and no new legal reading.
+
+- **Pollution we caused** ([BC84](../belgian-construction/bc84.md)), while that log is on: each event of the last 90 days in Belgium without a notice to the authority, or in Wallonia to the authority, client or operator. The line names the site and day and says to report at once; the site's page says whom to tell. Pollution that was found is not counted: who reports it is often not the contractor.
+- **Invoices over Peppol** ([BC38](../belgian-construction/bc38.md)): how many had their last sending refused, or have no answer from the provider, in the last 30 days. After that the office has dealt with them another way. An installation without a provider has none.
+- **Where:** the Overview, for administrators, and a number in the weekly e-mail. The e-mail never names a site.
+- **No extra database call:** both join the statement that already reads the open paperwork.
+
+## Amendment, 25 December 2026: risk assessments to look at again
+
+The review day the company itself set for a site's risk assessment ([ADR 0089](0089-site-safety-records.md)) joins the Overview and the weekly e-mail, for active sites only. It joins the statement that already reads the open paperwork, so there is no extra database call.

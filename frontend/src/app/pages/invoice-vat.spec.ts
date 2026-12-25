@@ -138,6 +138,31 @@ describe('InvoiceVat (BC10, ADR 0165)', () => {
     );
   });
 
+  it('starts from the last invoice to this customer until a line here is confirmed', async () => {
+    const vatBefore: InvoiceDetail['vatBefore'] = {
+      number: '2026-0003',
+      issuedOn: '2026-11-30',
+      treatments: ['normal', 'renovation'],
+    };
+    const page = await render({ ...invoice(), vatBefore });
+    expect(page.control('vat-customer').value).toBe('end-user');
+    // The building and the work can differ, so nothing is suggested or confirmed yet.
+    expect(page.control('vat-job').value).toBe('');
+    expect(page.control('vat-treatment-l1').value).toBe('');
+    expect(page.confirm().disabled).toBe(true);
+    expect(page.element.querySelector('[data-vat-before]')?.textContent).toContain('2026-0003');
+    TestBed.resetTestingModule();
+    const confirmed = await render({ ...invoice({}, RENOVATION), vatBefore });
+    expect(confirmed.element.querySelector('[data-vat-before]')).toBeNull();
+    TestBed.resetTestingModule();
+    // The normal rate alone says nothing about the customer.
+    const plain = await render({
+      ...invoice(),
+      vatBefore: { ...vatBefore, treatments: ['normal'] },
+    });
+    expect(plain.element.querySelector('[data-vat-before]')).toBeNull();
+  });
+
   it('asks again for a treatment confirmed in an earlier year', async () => {
     const page = await render(
       invoice(

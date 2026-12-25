@@ -99,6 +99,11 @@ const ADVICE_LABEL: Readonly<Record<ChoiceAdvice, MessageKey>> = {
       body.printing-economic * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-economic:has(.economic-print)
+        :not(:has(.economic-print), .economic-print, .economic-print *) {
+        display: none;
+      }
       body.printing-economic .economic-print,
       body.printing-economic .economic-print * {
         visibility: visible;

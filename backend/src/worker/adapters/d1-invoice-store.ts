@@ -13,6 +13,7 @@ import type {
   InvoiceLineView,
   InvoiceSettings,
   InvoiceStore,
+  VatBefore,
   InvoiceSummary,
   Issue,
   QuotationLineFacts,
@@ -275,6 +276,34 @@ export class D1InvoiceStore implements InvoiceStore {
       .bind(projectId, invoiceId, before)
       .first<{ claimed: number }>();
     return row?.claimed ?? 0;
+  }
+
+  async vatBefore(invoiceId: string): Promise<VatBefore | null> {
+    // Another customer of the same project can be treated differently, so the name must match.
+    const { results } = await this.db
+      .prepare(
+        `SELECT DISTINCT p.number, p.issued_on AS issuedOn, v.treatment
+         FROM invoice_line_vat v JOIN invoice_lines l ON l.id = v.line_id
+           JOIN invoices p ON p.id = l.invoice_id
+         WHERE p.id = (
+           SELECT e.id FROM invoices i JOIN invoices e ON e.project_id = i.project_id
+           WHERE i.id = ?1 AND e.id <> i.id AND e.kind = 'invoice' AND e.state = 'issued'
+             AND lower(trim(e.bill_to_name)) = lower(trim(i.bill_to_name))
+             AND EXISTS (SELECT 1 FROM invoice_line_vat x JOIN invoice_lines m ON m.id = x.line_id
+               WHERE m.invoice_id = e.id)
+           ORDER BY e.issued_at DESC, e.id LIMIT 1)
+         ORDER BY v.treatment`,
+      )
+      .bind(invoiceId)
+      .all<{ number: string; issuedOn: string; treatment: VatTreatment }>();
+    const [first] = results;
+    return first === undefined
+      ? null
+      : {
+          number: first.number,
+          issuedOn: first.issuedOn,
+          treatments: results.map(({ treatment }) => treatment),
+        };
   }
 
   async earlierProgressDocuments(

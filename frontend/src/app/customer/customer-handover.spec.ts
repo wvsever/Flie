@@ -69,4 +69,42 @@ describe('CustomerHandover (BC40, BC18, ADR 0164)', () => {
     expect(must(root().querySelector('[data-received]')).textContent).toContain('4 Dec 2026');
     expect(root().textContent).not.toContain('I have received this file');
   });
+
+  it('offers a shared document while the office still has it (ADR 0188)', async () => {
+    const [held, removed] = ['0f0e0d0c-0b0a-4908-8706-050403020100', '1f0e0d0c-0b0a-4908-8706-0'];
+    const sheet = (key: string, name: string): DossierLine => ({
+      section: 'documents',
+      key,
+      name,
+      state: 'present',
+      detail: 'product · insulation',
+    });
+    await open({
+      handover: {
+        ...HANDOVER,
+        sections: ['documents'],
+        lines: [sheet(held, 'Roof boards'), sheet(removed, 'Old sheet')],
+        documents: [held],
+      },
+      previous: null,
+    });
+    const links = [...root().querySelectorAll('a')].map((link) => link.getAttribute('href'));
+    expect(links).toEqual([`/api/v1/customer/projects/p1/documents/${held}`]);
+    expect(root().textContent).toContain('Product document · Insulation');
+    expect(root().textContent).toContain('No longer available');
+    // One download holds what can still be opened (ADR 0195).
+    expect(root().textContent).toContain('with the documents you can open: 1.');
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:synthetic');
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+    must(root().querySelector<HTMLButtonElement>('flie-file-bundle button')).click();
+    await settle(fixture);
+    http
+      .expectOne(`/api/v1/customer/projects/p1/documents/${held}`)
+      .flush(new ArrayBuffer(1), { headers: { 'content-type': 'image/png' } });
+    await settle(fixture);
+    expect(must(root().querySelector('[data-bundle-status]')).textContent).toContain(
+      'Saved flie-handover-2-2026-12-03.zip.',
+    );
+    vi.restoreAllMocks();
+  });
 });

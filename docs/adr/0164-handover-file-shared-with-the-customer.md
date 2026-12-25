@@ -35,3 +35,11 @@ A shared version holds the texts of the dossier, in which somebody may have type
 ## Amendment: energy evidence (24 December 2026)
 
 The office can also share the energy section of the dossier ([ADR 0172](0172-links-between-papers.md)).
+
+## Amendment: documents (24 December 2026)
+
+The office can also share documents, each one ticked or left out ([ADR 0188](0188-documents-of-a-project.md)). The customer opens them from the shared version. The version keeps the document's title, not the file: a document removed later stays named and says that it is no longer available.
+
+## Amendment: one download (24 December 2026)
+
+The customer can download a shared version with the documents they can open in one ZIP file ([ADR 0195](0195-handover-files-in-one-download.md)).

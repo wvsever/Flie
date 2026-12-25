@@ -28,6 +28,7 @@ const LINE: VisitLine = {
   dueOn: '2027-01-19',
   doneOn: null,
   place: null,
+  itemId: null,
 };
 const VISIT: InspectionVisitFields = {
   worksiteId: 's1',

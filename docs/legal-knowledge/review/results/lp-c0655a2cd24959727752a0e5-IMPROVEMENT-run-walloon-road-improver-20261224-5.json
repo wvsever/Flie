@@ -1,0 +1,314 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c0655a2cd24959727752a0e5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-walloon-road-improver-20261224-5",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c7e45ea69b75cc99b91a7947b9d0218729ea2b4c",
+  "startedAt": "2026-12-24T19:08:29Z",
+  "completedAt": "2026-12-24T19:09:56Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "walloon-road-works-decree-2009",
+      "sourceSha256": "95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b"
+    }
+  ],
+  "assigned": [
+    "lk-5857f75e-244c-4f26-9899-9fb6ee8b5f8d",
+    "lk-75469581-41da-4951-a192-887e41753b5c",
+    "lk-0a178ba0-0920-48af-bbe0-d95680b21948",
+    "lk-aa861ba6-a95f-46ae-8710-87a3d9beef61"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5857f75e-244c-4f26-9899-9fb6ee8b5f8d",
+      "inputSha256": "74a35d20a3c2ff972cf22162a9b920197b5956a79d248cfa542f7e7f4228647e",
+      "outputSha256": "a823deb0e4fd582bfb799494f3a82b20010e0af85c6525389ec88928ccb0e96b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-walloon-road-20261224-e f1] The record joins two duties of two actors with different triggers and periods: the manager notifies the decision within thirty days of the acknowledgement or of the end of the art. 22 periods, and the pilot coordinator sends a registered reminder within seven days after that period expires. The second duty, with the deemed refusal that follows it, is the one a construction company may have to carry out itself. The protocol asks for one main actor, trigger and consequence per record, and the record gives no reason for keeping them together.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) the manager notifies the decision within thirty days, with the school-holiday extension of paragraph 3 (e1, e4, e5); and (b) if no decision is notified in that period, the pilot coordinator sends the manager a registered letter within seven days asking for the decision within fifteen days of receipt, and without an answer the authorisation is deemed refused (e2, e3, e5), DEPENDS_ON (a). Keep the dependency on the art. 21 record at (a).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-95b0a8d4-20fa-4cd7-bcc6-6e98eb390a8c and lk-35945ea0-67ff-4ab6-bf79-fd26ae52326f because it combined two duties of different actors.",
+          "resolutionEvidence": [
+            "p-c6cad1700d1f0ebf47248893",
+            "p-1d19aa3ae462c528f8a594f6",
+            "p-141e0df94b7c6c6b0fa4d4c0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-opus-walloon-road-20261224-e f2] The title and action apply the periods to every authorisation. Art. 17 leaves, for a simplified file (no coordination required, or no positive answer to the coordination request), both the handling of the file and the arrangements for notifying the decision of art. 23 to a regulation. Art. 24 governs that same notification and starts from the acknowledgement of art. 21, whose period is tied to the common file. The archived regulation of 20 March 2015 (arts. 9 and 11) gives only the content of the simplified file and of the decision, no period. Whether the thirty days and the deemed refusal apply to a simplified file is therefore not settled by the archived texts. The limitation mentions only the unknown sender of the reminder and so suggests that the rest applies. The art. 21 record already states the corresponding limit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Replace the first limitation, in both successor records, by: 'Art. 17 leaves the handling of a simplified file (a site without coordination) and the notification of the decision on it to a regulation; the archived regulation of 20 March 2015 gives no period. Whether the periods and the deemed refusal of art. 24 apply to such a file is not settled here. For the reminder the article names only the pilot coordinator.' Do not state the opposite, that art. 24 is excluded, as a fact.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-95b0a8d4-20fa-4cd7-bcc6-6e98eb390a8c and lk-35945ea0-67ff-4ab6-bf79-fd26ae52326f because it combined two duties of different actors.",
+          "resolutionEvidence": [
+            "p-c6cad1700d1f0ebf47248893",
+            "p-1d19aa3ae462c528f8a594f6",
+            "p-141e0df94b7c6c6b0fa4d4c0"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-opus-walloon-road-20261224-e f3] Paragraph 3 extends 'le délai visé au § 1er' (singular), while paragraph 1 contains periods of thirty, seven and fifteen days. The title attaches the extension to the thirty days, which is the natural reading, but the exception says only 'the period' and no limitation records that this is a reading. The title says 'in the school holidays', while the text requires that the period starts or ends in the school-holiday months, which the decree does not define.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Exception: 'The thirty-day period is fifteen days longer when it starts or ends in the school-holiday months.' Title: 'extended by fifteen days when that period starts or ends in the school-holiday months'. Add the limitation: 'Paragraph 3 speaks of the period of paragraph 1 in the singular; it is read here as the thirty-day period. The decree does not define the school-holiday months.'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-95b0a8d4-20fa-4cd7-bcc6-6e98eb390a8c and lk-35945ea0-67ff-4ab6-bf79-fd26ae52326f because it combined two duties of different actors.",
+          "resolutionEvidence": [
+            "p-c6cad1700d1f0ebf47248893",
+            "p-1d19aa3ae462c528f8a594f6",
+            "p-141e0df94b7c6c6b0fa4d4c0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c6cad1700d1f0ebf47248893",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d19aa3ae462c528f8a594f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-95b0a8d4-20fa-4cd7-bcc6-6e98eb390a8c",
+        "lk-35945ea0-67ff-4ab6-bf79-fd26ae52326f"
+      ]
+    },
+    {
+      "propositionId": "lk-75469581-41da-4951-a192-887e41753b5c",
+      "inputSha256": "de7ce8ca8de61d60597676b3079cc9c3487ddb54e0b84d87bbb90c34690ee8d6",
+      "outputSha256": "395816007aeb7463337acce2496d28b3687a5c104675976c0bedf1a268cd18f7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus run-opus-walloon-road-20261224-b f1] The kind is \"reference\", but \"ne peut être refusée que\" limits what the manager may do.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Change the kind to prohibition (no refusal on other grounds).",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. The kind is now a prohibition, art. 22, § 3 is mentioned, and the relationship points to the successor on the deemed refusal.",
+          "resolutionEvidence": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus run-opus-walloon-road-20261224-b f2] Art. 22, § 3, provides for a partial or full refusal when a consulted manager gives an unfavourable opinion and the managers do not agree. The record says \"only\" and does not refer to that rule (lk-91ca667c); how the two fit together is not stated in the decree.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that refers to art. 22, § 3 (lk-91ca667c) and leaves the relation open.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The kind is now a prohibition, art. 22, § 3 is mentioned, and the relationship points to the successor on the deemed refusal.",
+          "resolutionEvidence": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d5df10078e56ca83bd12b29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a63abf4eb48dedac3c1ec60a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-805e320200d853112addb742",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-0a178ba0-0920-48af-bbe0-d95680b21948",
+      "inputSha256": "86fe9f0165178ed1cf3425dd99d36ff589457356dfdf496cf113d5de28ccf862",
+      "outputSha256": "1ec1e7b4b9794d9b62f6944674c8db4895ef1b0a0a5aeec0fae7be6c318b536e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-walloon-road-20261224-c f1] Two deadlines with different actors and triggers are combined: the appellant has thirty days from receipt (art. 26), and the Commission sixty or seventy-five days from receipt of the appeal, with deemed confirmation (art. 27). Both are stated correctly and form one procedure, but the actor field names only the art. 8 persons.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Split art. 27, §§ 1 and 2, into its own record, or name the Commission as actor of the second period and note why the procedure is kept together.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. The Commission's period is stated as a period for notification, silence is limited to art. 24, and the relationship points to the successor on the deemed refusal.",
+          "resolutionEvidence": [
+            "p-87425f423ad5e19401b9687a",
+            "p-e2403c56ef088d374ecd3aec",
+            "p-25d4c729ed8ccd3aa5c3d8d8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-walloon-road-20261224-c f2] Art. 27 counts notification, not decision: the Commission \"notifie sa décision\" within the period, and confirmation follows \"à défaut de notification\". Title, condition 3 and timing say \"decide\" or \"decision\", so a decision taken in time but notified late would be misread.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Use \"if the Commission does not notify its decision within sixty days (seventy-five when the parties are heard), the manager's decision is deemed confirmed\", also in condition 3 and timing.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. The Commission's period is stated as a period for notification, silence is limited to art. 24, and the relationship points to the successor on the deemed refusal.",
+          "resolutionEvidence": [
+            "p-87425f423ad5e19401b9687a",
+            "p-e2403c56ef088d374ecd3aec",
+            "p-25d4c729ed8ccd3aa5c3d8d8"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-opus-walloon-road-20261224-c f3] \"Silence on the application\" is wider than \"défaut de réponse prévue à l'article 24\". Under art. 24, § 1, the authorisation is deemed refused only when the registered reminder also stays unanswered for fifteen days; the dependency covers this but the condition does not say so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Condition 2: \"also against the lack of an answer under art. 24, that is after the registered reminder has stayed unanswered for fifteen days\".",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The Commission's period is stated as a period for notification, silence is limited to art. 24, and the relationship points to the successor on the deemed refusal.",
+          "resolutionEvidence": [
+            "p-87425f423ad5e19401b9687a",
+            "p-e2403c56ef088d374ecd3aec",
+            "p-25d4c729ed8ccd3aa5c3d8d8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-87425f423ad5e19401b9687a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2403c56ef088d374ecd3aec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25d4c729ed8ccd3aa5c3d8d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a87e54ccd66d3c942662c86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbc1e8970bf3f3f996c1e4f2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-aa861ba6-a95f-46ae-8710-87a3d9beef61",
+      "inputSha256": "b798b5ec0b0f5f4efcb01fe7a566cccb80ce2e307dcfbc94d164e4b6beb30489",
+      "outputSha256": "bd96d625e71364546bb6cf8f5e146af61192d62388f19d5b81ec8bae22116327",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-walloon-road-20261224-c f1] Art. 28, second paragraph, has the Commission set the terms of this appeal in a regulation approved by the Government. The record does not mention it; the archived technical regulation of 20 March 2015 covers arts. 8, 11, 14 to 17, 23 and 29, not art. 28, so further formalities may exist.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition or limitation: \"The Commission sets the terms of this appeal in a regulation (art. 28, second paragraph); no such regulation is archived and further formalities were not checked\".",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The regulation on the terms of the appeal and the ban of art. 9 are now mentioned.",
+          "resolutionEvidence": ["e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus run-opus-walloon-road-20261224-c f2] Art. 9, third paragraph, sends the appeal against the three-year ban for failure to register to the Government in application of art. 28. The record does not mention this second use of the route, although lk-0a178ba0-0920-48af-bbe0-d95680b21948 does.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing p-dbc1e8970bf3f3f996c1e4f2 and a relationship to lk-a0c5dd3a-2f00-4ac2-889c-fb8db4abb23e.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The regulation on the terms of the appeal and the ban of art. 9 are now mentioned.",
+          "resolutionEvidence": ["e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e3686ec04047e88aadf3ce25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbc1e8970bf3f3f996c1e4f2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session is also the session that authored the records; it reviewed nothing and attests nothing. The changed records need a fresh independent review. No claim was taken in the shared ledger."
+}

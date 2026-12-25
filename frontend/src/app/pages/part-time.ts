@@ -55,6 +55,11 @@ const CONDITIONS = ['times', 'moment', 'consult', 'kept', 'union'] as const;
       body.printing-part-time * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-part-time:has(.part-time-print)
+        :not(:has(.part-time-print), .part-time-print, .part-time-print *) {
+        display: none;
+      }
       body.printing-part-time .part-time-print,
       body.printing-part-time .part-time-print * {
         visibility: visible;

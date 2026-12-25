@@ -13,6 +13,8 @@ export class HandoverText {
   /** A listed certificate shows its name; everything else is as somebody wrote it. */
   name(line: DossierLine): string {
     if (line.section === 'energy') return this.word('energy.part', line.name);
+    if (line.section === 'documents' && line.state !== 'present')
+      return this.word('documents.kind', line.name);
     if (line.section !== 'certificates') return line.name;
     const [, kind = '', label = ''] = /^([a-z-]+)(?:: ([^]*))?$/.exec(line.name) ?? [];
     const text = this.word('certificates.kind', kind);
@@ -33,6 +35,14 @@ export class HandoverText {
           ...facts,
           this.i18n.t('handover.proofs', { count: proofs }),
         ].join(' · ');
+      }
+      case 'documents': {
+        const [kind = '', part = ''] = line.detail.split(' · ');
+        return line.state === 'present'
+          ? [this.word('documents.kind', kind), this.word('energy.part', part)]
+              .filter((text) => text !== '' && !text.endsWith('.'))
+              .join(' · ')
+          : this.word('handover.state', line.state);
       }
       case 'work':
         return `${this.word('workOrderState', line.state)} · ${this.day(line.detail)}`;

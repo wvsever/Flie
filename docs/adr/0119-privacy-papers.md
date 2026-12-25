@@ -30,3 +30,11 @@ The Overview and the weekly office e-mail warn of an open request or incident an
 - **Storing the finished papers.** The company completes and signs them outside Flie; a second copy would go out of date.
 - **Suggesting a legal basis per kind.** It depends on the company, and a wrong suggestion would be copied unread.
 - **Counting the month and the 72 hours in working time.** Regulation 1182/71 can move a last day that falls in a weekend. The earlier day is the safe one to show.
+
+## Amendment: a notice for customers (24 December 2026)
+
+A fourth draft tells customers what is kept about them. It gives what articles 13 and 14 ask, because the data can come from the customer or from whoever asked for the work on their behalf, such as an architect or a property manager. It lists only the kinds of records about customers, and leaves out recipients that receive nothing about them.
+
+Whether a customer must give the data is a blank of its own (`customerDuty`), because the answer for workers is another one. It is stored with the other answers, without a migration.
+
+The processing record now also names customers when the company keeps after-sales files or a maintenance register or e-mails letters, and says that a photo of the work can show the customer's home. The notification form of the authority is still not built.

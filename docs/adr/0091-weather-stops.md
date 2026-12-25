@@ -76,3 +76,12 @@ Status: accepted by the agent on 24 December 2026 on the same terms, for the las
 - **Encrypted.** That somebody was reported for temporary unemployment is a fact about a person, so the month and the number are sealed as in [ADR 0153](0153-encrypted-personal-records.md), in `sealed_worker_records`. Readable without the key: whose record it is, that it is such a number, and its year. Without a key the card says that numbers cannot be shown or kept.
 - **One per worker and month.** The table cannot compare sealed months, so the server reads the list first and answers `already-there`. Two requests at the same instant could both pass; the card then shows one of them.
 - **Deleted** by the administrator, on erasure of the worker with the audit events, and by the nightly run with ended records, counted from the end of the year of the notice. The person's data export opens it.
+
+## Amendment, 24 December 2026: a reminder about the control card
+
+Accepted by the agent within [BC6](../belgian-construction/bc6.md); no migration. Evidence: [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](../evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md).
+
+- **A company choice, off by default** (`weatherReturn`, a row of `company_choice_values`), which needs the choice for whole days not worked too.
+- **On Today**, a worker whose last whole day not worked because of the weather lies at most 31 days back sees a reminder about the control card. It goes away once time was recorded on a later day, or when the worker closes it on that phone.
+- **`GET /me/weather-return`** gives the signed-in worker their own last day and nothing else. Nothing new is stored on the server.
+- **Sources:** royal decree of 25 November 1991, arts. 71 and 71ter, and the RVA's leaflet T71, which is guidance and not law. This is an AI reading; no lawyer checked it.

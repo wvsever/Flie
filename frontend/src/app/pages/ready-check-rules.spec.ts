@@ -1184,6 +1184,10 @@ describe('work planned while the customer can still withdraw (BC79)', () => {
     expect(readyCheck(inputs({ withdrawals: [uninformed] })).items).toMatchObject([
       { code: 'early-start-uninformed', quotationId: 'q1' },
     ]);
+    const long = { ...uninformed, signedOn: shiftDays(DAY, -60) };
+    expect(readyCheck(inputs({ withdrawals: [long] })).items).toMatchObject([
+      { code: 'early-start-never-informed', quotationId: 'q1' },
+    ]);
   });
 });
 // BC80, ADR 0149: who gives first aid on a temporary or mobile site.
@@ -1239,5 +1243,62 @@ describe('readyCheck for first aid', () => {
 
   it('is silent where the site is not recorded as temporary or mobile', () => {
     expect(codes({ safety: { requirements: [], qualifications: [] } })).toEqual([]);
+  });
+});
+
+describe('readyCheck, own asbestos removal (BC48, ADR 0198)', () => {
+  const order = {
+    workOrderId: 'w1',
+    title: 'Roof',
+    worksiteId: 's1',
+    worksiteLabel: 'Harbour',
+    method: 'simple',
+    noticeSentOn: null,
+    noticeStartOn: null,
+    agreedOn: null,
+  } as const;
+  const codes = (over: Partial<ReadyInputs>): string[] =>
+    readyCheck(inputs(over))
+      .items.filter((item) => item.code.startsWith('asbestos'))
+      .map((item) => `${item.kind} ${item.subject} ${item.code}`);
+
+  it('asks for the notice, a written agreement and news of another start', () => {
+    expect(codes({ removals: [order] })).toEqual(['unknown order asbestos-notice']);
+    const { date } = inputs({});
+    const sent = { ...order, noticeSentOn: shiftDays(date, -14), noticeStartOn: date };
+    expect(codes({ removals: [sent] })).toEqual(['unknown order asbestos-notice-short']);
+    expect(codes({ removals: [{ ...sent, agreedOn: date }] })).toEqual([]);
+    const moved = { ...sent, noticeStartOn: shiftDays(date, 1) };
+    expect(codes({ removals: [moved] })).toEqual(['unknown order asbestos-notice-moved']);
+    expect(readyCheck(inputs({ removals: [moved] })).readySites).toEqual([]);
+  });
+
+  it('asks for the training that the strictest work of the day needs', () => {
+    const { date, shifts } = inputs({});
+    const [workerId] = shifts.map((shift) => shift.workerId);
+    const told = { ...order, noticeSentOn: shiftDays(date, -15), noticeStartOn: date };
+    const record = (kind: 'asbestos-simple-training' | 'asbestos-training', ago: number) => ({
+      workerId: workerId ?? '',
+      kind,
+      obtainedOn: shiftDays(date, -ago),
+      validUntil: null,
+    });
+    const with_ = (
+      qualifications: ReturnType<typeof record>[],
+      method: 'simple' | 'other' = 'simple',
+    ): string[] =>
+      codes({
+        shifts: shifts.slice(0, 1).map((shift) => ({ ...shift, worksiteId: 's1' })),
+        removals: [told, { ...told, workOrderId: 'w2', method }],
+        safety: { qualifications, requirements: [] },
+      });
+    expect(with_([])).toEqual(['unknown worker asbestos-training']);
+    expect(with_([record('asbestos-simple-training', 10)])).toEqual([]);
+    expect(with_([record('asbestos-simple-training', 10)], 'other')).toEqual([
+      'unknown worker asbestos-training',
+    ]);
+    expect(with_([record('asbestos-training', 400)], 'other')).toEqual([
+      'unknown worker asbestos-refresher',
+    ]);
   });
 });

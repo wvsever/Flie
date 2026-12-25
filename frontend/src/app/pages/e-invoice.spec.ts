@@ -116,6 +116,7 @@ function issued(
     credited: null,
     creditNotes: [],
     earlierDocuments: [],
+    vatBefore: null,
     ...over,
   };
 }

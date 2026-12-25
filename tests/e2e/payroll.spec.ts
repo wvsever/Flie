@@ -62,8 +62,15 @@ test('an administrator maps payroll codes, and approved leave exports as a recon
   await mapping.getByLabel('Name of the payroll format').fill('Example payroll CSV');
   await mapping.getByLabel('Hours worked', { exact: true }).fill('EX-100');
   await mapping.getByLabel('Holiday', { exact: true }).fill('EX-200');
+  // What the file would hold with these codes, on a made-up week, before anything is saved.
+  await mapping.getByText('Try the codes with an example').click();
+  await mapping.locator('[data-code="EX-100"] input').fill('1:00');
+  await expect(mapping.locator('[data-code="EX-100"] [data-state="different"]')).toBeVisible();
+  await expectNoAxeViolations(admin);
   await mapping.getByRole('button', { name: 'Save as new version' }).click();
-  await expect(mapping.getByRole('status')).toContainText(/Version \d+ saved\./);
+  await expect(
+    mapping.getByRole('status').filter({ hasText: /Version \d+ saved\./ }),
+  ).toBeVisible();
   await expect(mapping).toContainText('Holiday: EX-200');
   await expectNoAxeViolations(admin);
 

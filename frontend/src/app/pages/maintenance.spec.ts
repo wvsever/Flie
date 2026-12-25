@@ -26,6 +26,7 @@ const visit = (over: Partial<ApplianceVisit>): ApplianceVisit => ({
   gasOrigin: null,
   gasSource: null,
   findings: null,
+  parts: null,
   reportedOn: null,
   recordedAt: `${TODAY}T08:00:00Z`,
   ...over,
@@ -209,6 +210,34 @@ describe('ApplianceDetail', () => {
     expect(root.querySelector('[role="status"] a')?.getAttribute('href')).toBe('/sites/s1');
   });
 
+  it('works out the leak loss of the year, and counts a Brussels boiler', async () => {
+    const topUps = ['2026-02-01', '2026-06-01'].map((doneOn) =>
+      visit({ id: doneOn, kind: 'refrigerant-added', doneOn, quantityGrams: 150 }),
+    );
+    const unit = appliance({
+      kind: 'air-conditioner',
+      fuel: null,
+      powerWatts: null,
+      gasGroup: 'hfc',
+      co2eKg: 6_000,
+      chargeGrams: 4_000,
+      sealed: false,
+      visits: topUps,
+    });
+    const { root } = await detail(unit);
+    expect(root.textContent).toContain('leak loss in 2026: 7.5%');
+    expect(root.textContent).toContain('Above 5% in 2026');
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    const boiler = await detail(
+      appliance({ worksiteId: 's2', visits: [visit({ doneOn: '2026-03-10' })] }),
+    );
+    expect(boiler.root.textContent).toContain('A periodic check every 24 months');
+    expect(boiler.root.textContent).toContain('Send the certificate of this visit to Brussels');
+  });
+
   it('prints the owner’s copy with what is missing marked', async () => {
     const print = vi.spyOn(window, 'print').mockImplementation(() => undefined);
     const topUp = visit({ kind: 'refrigerant-added', refrigerant: 'R-32', quantityGrams: 300 });
@@ -228,7 +257,9 @@ describe('ApplianceDetail', () => {
     expect(document.body.classList.contains('printing-appliance')).toBe(false);
     const copy = root.querySelector('.appliance-copy')?.textContent ?? '';
     expect(copy).toContain('0.3 kg');
-    expect(copy.match(/fill in by hand/g)).toHaveLength(4);
+    // The charge is not recorded, so the leak loss is left to fill in as well.
+    expect(copy).toContain('Relative leak loss');
+    expect(copy.match(/fill in by hand/g)).toHaveLength(5);
     print.mockRestore();
   });
 });

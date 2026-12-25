@@ -561,6 +561,17 @@ export function logSweepStatements(db: D1Database, limits: LogSweepLimits): D1Pr
          ORDER BY valid_until, id LIMIT ${SWEPT_PER_NIGHT}`,
       )
       .bind(permitFilesBefore),
+    // Attached files (ADRs 0188 and 0189): an upload nobody finished, a record that is gone, and
+    // the photo of a signed fire permission past its period.
+    db
+      .prepare(
+        `SELECT id, object_key AS objectKey FROM attached_files
+         WHERE (state = 'reserved' AND created_at < ?1)
+           OR (public_event_id IS NULL AND work_order_id IS NULL AND project_id IS NULL)
+           OR (work_order_id IS NOT NULL AND created_at < ?2)
+         ORDER BY created_at, id LIMIT ${SWEPT_PER_NIGHT * 5}`,
+      )
+      .bind(reservedBefore, permitFilesBefore),
   ];
 }
 
@@ -574,6 +585,7 @@ export function readSweptLogs(results: readonly D1Result<Record<string, string>>
     pollution: ids(1),
     signs: ids(2),
     permitFiles: files(3),
+    attached: files(4),
   };
 }
 
@@ -602,6 +614,10 @@ export function deleteSweptLogs(db: D1Database, swept: SweptLogs): D1PreparedSta
       `UPDATE site_permits SET object_key = NULL, size_bytes = NULL, file_stored_at = NULL
        WHERE object_key ${listed}`,
       swept.permitFiles.map(({ objectKey }) => objectKey),
+    ),
+    run(
+      `DELETE FROM attached_files WHERE id ${listed}`,
+      swept.attached.map(({ id }) => id),
     ),
   ];
 }

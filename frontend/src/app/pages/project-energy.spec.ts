@@ -32,7 +32,7 @@ const RECORDS: EnergyEvidence['records'] = [
   },
 ];
 
-async function render(answer: EnergyEvidence) {
+async function render(answer: EnergyEvidence, documents: readonly object[] = []) {
   TestBed.configureTestingModule({
     providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
   });
@@ -43,6 +43,9 @@ async function render(answer: EnergyEvidence) {
   http.expectOne('/api/v1/projects').flush({ projects: [{ id: 'p1', label: 'Harbour' }] });
   await settle(fixture);
   http.expectOne(URL).flush(answer);
+  await settle(fixture);
+  if (answer.file !== null)
+    http.expectOne('/api/v1/projects/p1/documents').flush({ documents, ready: true });
   await settle(fixture);
   return { http, fixture, root: fixture.nativeElement as HTMLElement };
 }
@@ -123,5 +126,38 @@ describe('ProjectEnergy', () => {
     expect(sheet?.querySelector('img')?.getAttribute('src')).toBe(
       '/api/v1/work-orders/w1/photos/f1',
     );
+  });
+
+  it('keeps data sheets per part, and names them on the sheet (ADR 0188)', async () => {
+    const line = {
+      part: 'glazing',
+      product: 'Triple glass',
+      thicknessMm: null,
+      links: [],
+    } as const;
+    const stored = {
+      id: 'd1',
+      title: 'Triple glass sheet',
+      contentType: 'application/pdf',
+      sizeBytes: 9000,
+      addedAt: '2026-06-01T10:00:00Z',
+    };
+    const { root } = await render(
+      {
+        enabled: true,
+        file: { askedOn: null, givenOn: null, version: 1, parts: [line] },
+        records: [],
+      },
+      [
+        { ...stored, kind: 'product', part: 'glazing' },
+        { ...stored, id: 'd2', title: 'Plan', kind: 'as-built', part: null },
+      ],
+    );
+    expect(root.querySelectorAll('[data-document]')).toHaveLength(1);
+    const parts = root.querySelectorAll('#field-document-part option');
+    expect([...parts].map((part) => part.getAttribute('value'))).toEqual(['', 'glazing']);
+    const sheet = root.querySelector('.energy-sheet');
+    expect(sheet?.textContent).toContain('Data sheet: Triple glass sheet');
+    expect(sheet?.textContent).not.toContain('Plan');
   });
 });

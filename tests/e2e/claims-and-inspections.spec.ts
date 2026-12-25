@@ -58,6 +58,14 @@ test('the foreman repairs what an inspection ordered, and the office follows the
   await signInAs(page, /Alex Admin/);
   await choose(page, ['Visits by an inspector'], /^Yes/);
   await page.goto('/sites');
+  await page.getByRole('link', { name: 'Harbour Lane 12 (demo)' }).click();
+  const snag = `Stairs ${String(Date.now())}`;
+  const snags = page.getByRole('region', { name: 'Snag list' });
+  await snags.getByLabel('Where').fill(snag);
+  await snags.getByLabel('What is wrong').fill('Loose rail (demo)');
+  await snags.getByRole('button', { name: 'Record snag' }).click();
+  await expect(snags.getByRole('listitem').filter({ hasText: snag })).toBeVisible();
+  await page.goto('/sites');
   await page.getByRole('link', { name: 'Inspections and stop orders' }).click();
   const rail = `Guard rail ${String(Date.now())} (demo)`;
   await page.getByLabel('Site', { exact: true }).selectOption({ label: 'Harbour Lane 12 (demo)' });
@@ -72,11 +80,16 @@ test('the foreman repairs what an inspection ordered, and the office follows the
   await second.getByLabel('What', { exact: true }).fill('Training proofs (demo)');
   await second.getByLabel('By when').selectOption({ label: 'A set day' });
   await second.getByLabel('Last day').fill(day(-1));
+  await second.getByLabel('Where the proof is in Flie').selectOption({ label: 'The site’s snags' });
+  await second.getByLabel('Which snag').selectOption({ label: `${snag}: Loose rail (demo)` });
   await expectNoAxeViolations(page);
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   const visit = page.locator('[data-visit]').filter({ hasText: rail });
   await expect(visit).toContainText('Overdue');
   await expect(visit).toContainText('Training proofs (demo): overdue');
+  await visit.getByRole('link', { name: `${snag}: Loose rail (demo)` }).click();
+  await expect(page.locator('li.snag').filter({ hasText: snag })).toBeInViewport();
+  await expect(page).toHaveURL(/#snag-[0-9a-f-]+$/);
 
   const context = await browser.newContext();
   const foreman = await context.newPage();

@@ -40,6 +40,8 @@ export interface VisitLine {
   readonly doneOn: LocalDate | null;
   /** Where in Flie the proof is. */
   readonly place: 'dossier' | 'equipment' | 'snags' | null;
+  /** The one snag or equipment inspection that is the proof, when the office picked it. */
+  readonly itemId: string | null;
 }
 export interface VisitLetter {
   readonly id: string;
@@ -102,6 +104,11 @@ const readLine =
     const doneOn = pastDay(body, 'doneOn', today);
     if ((dueOn !== null && dueOn < visitedOn) || (doneOn !== null && doneOn < visitedOn))
       return refuse('lines', 'order');
+    const place = oneOf(body, 'place', ['dossier', 'equipment', 'snags'] as const);
+    const itemId = uuid(body, 'itemId');
+    // The dossier is one page, so there is no item in it to name.
+    if (itemId !== null && place !== 'equipment' && place !== 'snags')
+      return refuse('lines', 'place');
     return {
       id: required('id', uuid(body, 'id')),
       kind: required('kind', oneOf(body, 'kind', ['papers', 'repair', 'other'] as const)),
@@ -110,7 +117,8 @@ const readLine =
       atOnce,
       dueOn,
       doneOn,
-      place: oneOf(body, 'place', ['dossier', 'equipment', 'snags'] as const),
+      place,
+      itemId,
     };
   };
 

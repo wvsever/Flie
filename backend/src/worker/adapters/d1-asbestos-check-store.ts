@@ -2,12 +2,15 @@ import type {
   AsbestosCheckStore,
   AsbestosOutcome,
   AsbestosRecord,
+  AsbestosRemoval,
+  PlannedRemoval,
   Stamp,
 } from '../../application/asbestos-check-ports';
 import type {
   AsbestosAnswer,
   AsbestosAnswerFields,
   AsbestosOutcomeFields,
+  AsbestosRemovalFields,
   AsbestosResult,
 } from '../../domain/asbestos-check';
 
@@ -186,5 +189,88 @@ export class D1AsbestosCheckStore implements AsbestosCheckStore {
         ),
     ]);
     return (result?.meta.changes ?? 0) === 1 ? 'saved' : 'stale';
+  }
+
+  async getRemoval(workOrderId: string): Promise<AsbestosRemoval | null> {
+    return this.db
+      .prepare(
+        `SELECT r.method, r.notice_sent_on AS noticeSentOn, r.notice_start_on AS noticeStartOn,
+           r.notice_reference AS noticeReference, r.agreed_on AS agreedOn, r.version,
+           u.display_name AS updatedByName, r.updated_at AS updatedAt
+         FROM work_order_asbestos_removals r JOIN users u ON u.id = r.updated_by
+         WHERE r.work_order_id = ?`,
+      )
+      .bind(workOrderId)
+      .first<AsbestosRemoval>();
+  }
+
+  async saveRemoval(
+    workOrderId: string,
+    fields: AsbestosRemovalFields,
+    stamp: Stamp,
+  ): Promise<'saved' | 'stale'> {
+    const values = [
+      fields.method,
+      fields.noticeSentOn,
+      fields.noticeStartOn,
+      fields.noticeReference,
+      fields.agreedOn,
+      stamp.version,
+      stamp.actorUserId,
+      stamp.at,
+    ];
+    const [result] = await this.db.batch([
+      stamp.version === 1
+        ? this.db
+            .prepare(
+              `INSERT INTO work_order_asbestos_removals (work_order_id, method, notice_sent_on,
+                 notice_start_on, notice_reference, agreed_on, version, updated_by, updated_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (work_order_id) DO NOTHING`,
+            )
+            .bind(workOrderId, ...values)
+        : this.db
+            .prepare(
+              `UPDATE work_order_asbestos_removals SET method = ?, notice_sent_on = ?,
+                 notice_start_on = ?, notice_reference = ?, agreed_on = ?, version = ?,
+                 updated_by = ?, updated_at = ?
+               WHERE work_order_id = ? AND version = ?`,
+            )
+            .bind(...values, workOrderId, stamp.version - 1),
+      this.db
+        .prepare(
+          `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+           SELECT ?, ?, 'asbestos-removal.save', 'work-order', ?, ?,
+             json_object('version', ?, 'method', ?, 'notice', ?)
+           WHERE changes() = 1`,
+        )
+        .bind(
+          this.newId(),
+          stamp.actorUserId,
+          workOrderId,
+          stamp.at,
+          stamp.version,
+          fields.method,
+          fields.noticeSentOn === null ? 0 : 1,
+        ),
+    ]);
+    return (result?.meta.changes ?? 0) === 1 ? 'saved' : 'stale';
+  }
+
+  async removalsOn(date: string): Promise<PlannedRemoval[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT o.id AS workOrderId, o.title, o.worksite_id AS worksiteId, s.label AS worksiteLabel,
+           r.method, r.notice_sent_on AS noticeSentOn, r.notice_start_on AS noticeStartOn,
+           r.agreed_on AS agreedOn
+         FROM work_order_asbestos_removals r
+         JOIN work_orders o ON o.id = r.work_order_id
+         JOIN worksites s ON s.id = o.worksite_id
+         WHERE o.planned_on = ? AND o.state <> 'accepted' AND r.method IS NOT NULL
+           AND s.country = 'BE'
+         ORDER BY o.created_at LIMIT 500`,
+      )
+      .bind(date)
+      .all<PlannedRemoval>();
+    return rows.results;
   }
 }

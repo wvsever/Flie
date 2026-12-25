@@ -44,6 +44,8 @@ export interface AfterSalesFields {
 export interface AfterSalesFile extends AfterSalesFields {
   readonly id: string;
   readonly version: number;
+  /** The customer who reported it from their own area (ADR 0193); absent from an older server. */
+  readonly customerName?: string | null;
   readonly siteLabel: string | null;
   readonly siteAddress: string | null;
   readonly siteArchived: boolean;

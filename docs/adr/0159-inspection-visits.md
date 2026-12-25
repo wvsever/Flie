@@ -27,5 +27,14 @@ A further part of the dossier, which is not stored and which more people may pri
 - No worker is linked, so erasing a person does not reach a visit; an administrator removes the photo or the visit.
 - The visit does not feed the weather rules ([BC6](../belgian-construction/bc6.md)) and stops nothing in the planning.
 - The weekly office e-mail counts visits with a last day that is near or past ([ADR 0171](0171-open-paperwork-reminders.md#amendment-24-december-2026-safety-tenders-vehicle-fines-and-inspections)).
-- Not built: links to one snag or one inspection (a line names only the page), photos taken offline.
+- Not built: photos taken offline.
 - For a specialist: whether the day of presentation counts, how the confirmation days are counted in Wallonia and Brussels, the ground for keeping data about offences (GDPR, art. 10; Act of 30 July 2018, art. 10) and the years. The Dutch and French texts need a native speaker's review.
+
+## Amendment, 24 December 2026: one snag or inspection as proof
+
+Accepted by the agent within [BC92](../belgian-construction/bc92.md). No migration: the link is part of the encrypted text.
+
+- **A line whose proof is a snag or an equipment inspection can name which one** (`itemId`). The office picks it from the site's snags or from the register of equipment inspections ([ADR 0111](0111-equipment-inspections.md)); the list of visits then links to that item. Without a pick, or for the dossier, the line names only the page, as before.
+- **The server accepts only what exists:** a snag of the visit's own site, or any line of the register, because equipment moves between sites.
+- **The link holds nothing back.** A snag or an inspection is still deleted when its own rules say so. The visit then shows only the page again, and can still be changed.
+- **For administrators.** A supervisor's list of repairs does not show the link.

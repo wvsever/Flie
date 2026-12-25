@@ -87,6 +87,10 @@ const PARTS: Readonly<Record<TenderLetterKind, readonly string[]>> = {
       body.printing-tender * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-tender:has(.tender-doc) :not(:has(.tender-doc), .tender-doc, .tender-doc *) {
+        display: none;
+      }
       body.printing-tender .tender-doc,
       body.printing-tender .tender-doc * {
         visibility: visible;

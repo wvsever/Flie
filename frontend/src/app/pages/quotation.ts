@@ -2,10 +2,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
   input,
   signal,
-  type OnInit,
+  untracked,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
@@ -49,6 +50,7 @@ import {
   typedPremium,
   type TypedPremium,
 } from './quotation-premium';
+import { QuotationMeasures } from './quotation-measures';
 import { SafetyPlanForm, SafetyPlanPapers } from './quotation-safety-plan';
 import { QuotationVat } from './quotation-vat';
 import { RenovationLoanCard } from './renovation-loan';
@@ -100,6 +102,7 @@ type Parsed = TotalsLine & {
     TenderCard,
     QuotationExtraCard,
     QuotationHolds,
+    QuotationMeasures,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
@@ -154,6 +157,10 @@ type Parsed = TotalsLine & {
     @media print {
       body.printing-quotation * {
         visibility: hidden;
+      }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-quotation:has(.quote-copy) :not(:has(.quote-copy), .quote-copy, .quote-copy *) {
+        display: none;
       }
       body.printing-quotation .quote-copy,
       body.printing-quotation .quote-copy * {
@@ -533,6 +540,11 @@ type Parsed = TotalsLine & {
           [grossCents]="totals().grossCents"
           (answered)="load()"
         />
+        @if (shown.state === 'accepted' && shown.safetyPlan.requested && taggedLines() > 0) {
+          @for (each of [shown]; track each.id) {
+            <flie-quotation-measures [detail]="detail()!" [shown]="each" [taxCodes]="taxCodes()" />
+          }
+        }
         @if (project(); as project) {
           <flie-quotation-asbestos [projectId]="project.id" />
         }
@@ -618,7 +630,7 @@ type Parsed = TotalsLine & {
     </div>
   `,
 })
-export class QuotationPage implements OnInit {
+export class QuotationPage {
   readonly id = input.required<string>();
   protected readonly i18n = inject(I18n);
   protected readonly company = inject(CompanyProfile);
@@ -707,8 +719,19 @@ export class QuotationPage implements OnInit {
     return quotationTotals(this.parsed().filter((line): line is Parsed => line !== null));
   });
 
-  ngOnInit(): void {
-    void this.load();
+  constructor() {
+    // Also when a link opens another quotation: the router keeps this page for it.
+    effect(() => {
+      this.id();
+      untracked(() => {
+        this.detail.set(null);
+        this.contract.set(null);
+        this.shownId.set(null);
+        this.notice.set(null);
+        this.dirty.set(false);
+        void this.load();
+      });
+    });
   }
 
   protected show(id: string): void {

@@ -1,0 +1,183 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-451798eff368fbbc157b2b0f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0a134e19173cd49e3bf483114763eb6cc993b9a7",
+  "startedAt": "2026-12-25T03:08:23Z",
+  "completedAt": "2026-12-25T03:16:01Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9"
+    }
+  ],
+  "assigned": [
+    "lk-c1b779b8-8bc2-41a0-859b-4d054b46736c",
+    "lk-dd05f7d5-5633-4607-8d56-c9313b0b2e82"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c1b779b8-8bc2-41a0-859b-4d054b46736c",
+      "inputSha256": "264e5cf06bd23357be12699a90c85ffb7485440afa5be4ae4bdf01583ad3185b",
+      "outputSha256": "3cc56599697342867a8a7ab3ca2b31c5b45f18e55645fa85aefcba904d9bc3c3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e7", "e8", "e9", "e10"],
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 197/19 § 1, second subparagraph, limits chapter IIIter for property covered by art. 123/2 § 1, 3° (on the safeguard list, protected or under a listing or protection procedure) to solar applications (1°) only, so heat-pump-only and combined solar/heat-pump applications on such heritage property still go to the fire service under art. 177 § 2; the exception states the 1° to 3° carve-out without this restriction and so wrongly exempts those heritage applications from the mandatory consultation.",
+          "proposedCorrection": "Quote the art. 197/19 § 1, second subparagraph, and limit the exception: for property under art. 123/2 § 1, 3°, only applications exclusively for solar installations of 100 kW or less escape the consultation; heat-pump and combined applications on such property remain subject to it.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them: art. 197/19 § 1, second subparagraph, reads 'In het geval van een goed bedoeld in artikel 123/2, § 1, 3°, zijn de bepalingen van hoofdstuk IIIter slechts van toepassing voor zover zij betrekking hebben op de aanvragen bedoeld in 1°' (p-854df7ed0e3b3575aea4aa98), and art. 123/2 § 1, 3° covers applications concerning wholly or partly a property on the safeguard list, protected or under a listing or protection procedure (p-e89b27fae240e9dcd9310bea). Added both quotations (e13, e14), limited the art. 197/21 exception so that heat-pump-only and combined applications for such property keep the fire service consultation, and qualified the title.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "p-854df7ed0e3b3575aea4aa98",
+            "p-e89b27fae240e9dcd9310bea"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The exception is overstated: art. 197/19 § 1, second paragraph, provides that for a property under art. 123/2 § 1, 3° (listed, protected or under a listing or protection procedure) chapter IIIter applies only to 1° applications (solar up to 100 kW). Heat-pump-only and combined applications for such heritage property therefore stay under art. 177 § 2 and the fire service must still be consulted; the record says they are not.",
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Qualify the exception: for property listed, protected or under a listing/protection procedure (art. 123/2 § 1, 3°) only solar-only applications of 100 kW or less escape the consultation (art. 197/19 § 1, second paragraph); heat-pump and combined applications on such property keep the fire service consultation. Quote that paragraph from p-854df7ed0e3b3575aea4aa98 and align the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as for the first reviewer's f1: the exception now states the art. 197/19 § 1, second subparagraph, restriction for property under art. 123/2 § 1, 3° (only solar-only applications fall under chapter IIIter) with quotations e13 and e14, and the title is aligned.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "p-854df7ed0e3b3575aea4aa98",
+            "p-e89b27fae240e9dcd9310bea"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e907d820578e7b925178f6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a51994d0af8062373c35767f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-854df7ed0e3b3575aea4aa98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e89b27fae240e9dcd9310bea",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT/BWRO), equally authentic: not archived, not read.",
+        "Government decree listing works exempt from consultation and the 60-day fire-service cases: not read.",
+        "Government decree of 9 July 2026 (BESL 2026-07-09/28) inserting chapter IIIter: only the archived Justel consolidation was read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: added the art. 197/19 § 1, second subparagraph, heritage restriction (art. 123/2 § 1, 3°) to the chapter IIIter exception and the title."
+    },
+    {
+      "propositionId": "lk-dd05f7d5-5633-4607-8d56-c9313b0b2e82",
+      "inputSha256": "32e0340ad7d00e798daced0ece7eee254663689af7100521a6043cec00d9e620",
+      "outputSha256": "88d79252f38bb80f4ca7d3a3bfed328f7901aaaacffd44d9658ac73b3ed2fbbb",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two separate rules: the exemption lists of art. 98 § 2 and § 2/1 (the Government may exempt minor works, the general list not applying to heritage property, and a separate heritage list after the Royal Commission's opinion) and art. 98 § 3 (an urban planning regulation may impose a permit for acts and works not listed in § 1, but not for works on the §§ 2 and 2/1 lists or in a heritage management plan). § 3 extends the permit duty rather than excepting from it, has a different source of obligation (regulations) and can be amended separately.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) art. 98 §§ 2 and 2/1 exemption lists with the heritage non-application, and (b) art. 98 § 3 permit requirement imposed by an urban planning regulation and its limit for listed works.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after checking the text: art. 98 § 2 and § 2/1 let the Government adopt lists of acts and works that need no permit (the general list not applying to heritage property, a separate heritage list after the Royal Commission's opinion), while art. 98 § 3 is a different rule: 'De bepalingen van dit Wetboek zijn van toepassing op de niet in § 1 opgesomde handelingen en werken, wanneer een stedenbouwkundige verordening voor de uitvoering ervan een vergunning voorschrijft', with its own limit for works on the §§ 2 and 2/1 lists (p-4eb6a2c67b298a1830db9b7a). It extends the permit duty through regulations rather than exempting from it and is separately amendable (its own Justel markers 1 and 3). The other blind review passed the record without findings but raised no point against the split. Split into lk-702735d2-b750-4d73-9d41-eddc3d656850 (§§ 2 and 2/1) and lk-9d974b1f-41fe-4f7c-8cb7-070d4c9f90fd (§ 3); the original is marked SPLIT and keeps its text.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "p-4eb6a2c67b298a1830db9b7a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4eb6a2c67b298a1830db9b7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d0ba2fd86af8d37ad8771e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2bc4e221690bf85da1fb34a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT/BWRO), equally authentic: not archived, not read.",
+        "Government decree of 13 November 2008 on works exempt from a permit (archived): not re-read; the lists themselves are not stated.",
+        "Ordinances of 14 May 2009 and 15 March 2013 amending art. 98 and their transitional rules: not archived, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-702735d2-b750-4d73-9d41-eddc3d656850 (art. 98 §§ 2 and 2/1) and lk-9d974b1f-41fe-4f7c-8cb7-070d4c9f90fd (art. 98 § 3); original marked SPLIT.",
+      "successorIds": [
+        "lk-702735d2-b750-4d73-9d41-eddc3d656850",
+        "lk-9d974b1f-41fe-4f7c-8cb7-070d4c9f90fd"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9954 propositions, worktree at main 0a134e191973 with the corrections and 2 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9954 records, 4271 edges, 0 errors, 0 dependency cycles, 60 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-3d6f2973-1fb2-4955-87a1-74cfa48347df and validate.history fr-f375f248-66ad-4616-a577-3c83eca62611",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 4 records at main 5fff1f372648, 0 errors, 0 warnings in validate.proposition; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-451798eff368fbbc157b2b0f, fence 2621 (scope improvement:lp-d4c1d2332d3845fdaca51e34), routed by improvement.plan fr-bc4d5a77-b4e0-4336-b883-472b18b159a6. Findings handled: the blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all three MAJOR findings resolved, none dismissed. lk-dd05f7d5 split into lk-702735d2-b750-4d73-9d41-eddc3d656850 and lk-9d974b1f-41fe-4f7c-8cb7-070d4c9f90fd (review null, no secondOpinions); lk-c1b779b8 corrected. No typed edge in the corpus points to lk-dd05f7d5. Twin not edited (outside the package): lk-cfe26579-a09c-42a8-9621-a45ddd3f75b3 (Brussels Mobility consultation, art. 177 § 2, 3°) states the same art. 197/21 exception for art. 197/19, 1° to 3° without the art. 197/19 § 1, second subparagraph, heritage restriction; lk-d1debbad-1d85-4564-8893-8d95e5736f30 (art. 237) states the derogation without it as well and should be checked."
+}

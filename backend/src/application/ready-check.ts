@@ -45,12 +45,10 @@ import type { SitePermit } from '../domain/site-permits';
 import { HOME_COUNTRY, type SiteRegion, type Worksite } from '../domain/sites';
 import { effectiveEvents } from '../domain/time';
 import { addDays, weekStart } from '../domain/timesheets';
+import { removalChosen } from './asbestos-check';
+import type { AsbestosCheckStore, PlannedRemoval } from './asbestos-check-ports';
 import type { ChainStore } from './chain';
-import {
-  WITHDRAWAL_LOOKBACK_DAYS,
-  type ContractCheckStore,
-  type OpenWithdrawal,
-} from './contract-checks';
+import { openWithdrawals, type ContractCheckStore, type OpenWithdrawal } from './contract-checks';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import { limosaSeenDays, type DossierStore } from './dossier';
 import type { FirePermissionStore, PlannedFireWork } from './fire-permissions';
@@ -93,6 +91,7 @@ export interface ReadyCheckDeps extends TimesheetDeps {
   readonly contractChecks: Pick<ContractCheckStore, 'openWithdrawals'>;
   readonly facilities: Pick<SiteFacilitiesStore, 'firstAid'>;
   readonly devices: Pick<InstalledDeviceStore, 'untoldOn'>;
+  readonly asbestos: Pick<AsbestosCheckStore, 'removalsOn'>;
 }
 
 /**
@@ -270,6 +269,8 @@ export interface ReadyCheckAnswer {
   readonly groundPlansNote: boolean;
   /** Orders on Belgian sites to ask about, only while the choice asbestosCheck is on. */
   readonly asbestos?: readonly ReadyAsbestos[];
+  /** The day's own removal work, while the company records it (ADR 0198). */
+  readonly removals?: readonly PlannedRemoval[];
   /** Administrators only, and only while the company switched the check on (ADR 0045). */
   readonly chainChecks?: readonly ReadyChainCheck[];
   /** Administrators only, while the company keeps its installer's notices (BC56, ADR 0122). */
@@ -517,9 +518,7 @@ export async function readyCheckInputs(
       currentChoices(deps.choices),
       limosaSeenDays(deps),
       deps.firePermissions.plannedOn(date),
-      admin
-        ? deps.contractChecks.openWithdrawals(addDays(date, -WITHDRAWAL_LOOKBACK_DAYS))
-        : Promise.resolve(null),
+      admin ? openWithdrawals(deps.contractChecks, date) : Promise.resolve(null),
     ]);
 
   // BC27, ADR 0069: the day's marked orders in the caller's scope, with their site's region.
@@ -670,6 +669,13 @@ export async function readyCheckInputs(
               worksiteLabel: order.worksiteLabel,
               doubt: order.asbestos?.answer === 'doubt',
             })),
+        }
+      : {}),
+    ...(removalChosen(choices)
+      ? {
+          removals: (await deps.asbestos.removalsOn(date)).filter(
+            (order) => scope === null || scope.has(order.worksiteId),
+          ),
         }
       : {}),
     ...(chainChecks === null ? {} : { chainChecks }),

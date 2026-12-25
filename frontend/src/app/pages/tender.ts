@@ -147,6 +147,7 @@ const EMPTY: Readonly<Record<FieldName, string>> = {
                   {{ i18n.t('tender.before.debts') }}
                   <a routerLink="/withholding-checks">{{ i18n.t('tender.before.debtsLink') }}</a>
                 </li>
+                <li>{{ i18n.t('tender.before.ownDebts') }}</li>
                 <li>{{ i18n.t('tender.before.safety') }}</li>
               </ul>
             }

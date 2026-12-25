@@ -13,6 +13,8 @@ import { I18n } from '../i18n/i18n.service';
 import { formatEuro } from '../shared/expense-receipts';
 import { FormField, type FieldOption } from '../shared/form-field';
 import { amountText, parseAmountCents } from '../shared/quotations';
+import { readTable, type BankTable } from './bank-csv';
+import { BankCsvColumns } from './bank-csv-columns';
 import {
   BANK_FILE_MAX_BYTES,
   decodeBankFile,
@@ -47,7 +49,7 @@ interface Choice {
  */
 @Component({
   selector: 'flie-bank-file',
-  imports: [FormField, RouterLink],
+  imports: [BankCsvColumns, FormField, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     li.row {
@@ -99,6 +101,9 @@ interface Choice {
         >
           {{ message.text }}
         </p>
+      }
+      @if (table(); as table) {
+        <flie-bank-csv-columns [table]="table" (confirmed)="take($event)" />
       }
       @if (read(); as read) {
         <section class="card" aria-labelledby="bank-payments">
@@ -175,6 +180,8 @@ export class BankFilePage implements OnInit {
   /** Null until the server answered. */
   protected readonly listed = signal<CustomerPayments | null>(null);
   protected readonly read = signal<readonly ReadPayment[] | null>(null);
+  /** A CSV file whose columns the office has not confirmed yet. */
+  protected readonly table = signal<BankTable | null>(null);
   protected readonly skipped = signal(0);
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
@@ -282,22 +289,26 @@ export class BankFilePage implements OnInit {
     this.busy.set(true);
     this.message.set(null);
     this.read.set(null);
+    this.table.set(null);
     this.choices.set({});
     try {
+      const content =
+        file.size > BANK_FILE_MAX_BYTES ? null : decodeBankFile(await file.arrayBuffer());
       const result =
-        file.size > BANK_FILE_MAX_BYTES
-          ? { problem: 'too-large' as BankFileProblem }
-          : readBankFile(decodeBankFile(await file.arrayBuffer()));
+        content === null ? { problem: 'too-large' as BankFileProblem } : readBankFile(content);
       if ('problem' in result) {
+        const table =
+          content !== null && result.problem === 'not-a-statement' && !/^\s*</.test(content)
+            ? readTable(content)
+            : null;
+        if (table !== null) {
+          this.table.set(table);
+          return;
+        }
         this.say(`bankFile.problem.${result.problem}`, true);
         return;
       }
-      this.skipped.set(result.skipped);
-      this.read.set(
-        await Promise.all(
-          result.payments.map(async (payment) => ({ payment, ids: await partIds(payment) })),
-        ),
-      );
+      await this.take(result);
     } catch {
       this.say('bankFile.problem.damaged', true);
     } finally {
@@ -305,6 +316,19 @@ export class BankFilePage implements OnInit {
       input.value = '';
       this.busy.set(false);
     }
+  }
+
+  /** The payments of the file, each with the ids its parts are recorded under. */
+  protected async take(file: {
+    readonly payments: readonly BankPayment[];
+    readonly skipped: number;
+  }): Promise<void> {
+    const read = await Promise.all(
+      file.payments.map(async (payment) => ({ payment, ids: await partIds(payment) })),
+    );
+    this.table.set(null);
+    this.skipped.set(file.skipped);
+    this.read.set(read);
   }
 
   protected async record(event: Event, key: string): Promise<void> {

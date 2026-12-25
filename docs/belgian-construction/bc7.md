@@ -16,6 +16,8 @@ Daily worksite summary of hours, crew, work, weather, quantities/deliveries and 
 
 **Legal review, 24 December 2026:** an AI specialist agent compared the built rules with the official texts and a second one checked its findings; no lawyer did. What was checked, corrected and left open: [first check](../legal-review-2026-12-24/04-safety.md), [second check](../legal-review-2026-12-24/04-second-check.md).
 
+**Checked against the code, 24 December 2026:** the inspection dossier now says, under a recorded declaration of works, that a copy belongs on the site ([ADR 0110](../adr/0110-inspection-dossier.md#note-24-december-2026-the-copy-of-the-declaration), [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](../evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md)). Flie asks for no confirmation and records none. Older "not built" notes on this page describe the day they were written.
+
 ## Acceptance evidence
 
 Two sites and multiple employers; inspector export excludes unrelated sensitive records and clearly labels missing or unconfirmed evidence.

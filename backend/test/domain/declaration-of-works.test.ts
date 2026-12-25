@@ -229,6 +229,7 @@ describe('counting subcontractors from the chain', () => {
     evidenceReportedOn: null,
     wageStatementSignedOn: null,
     wageStatementReference: null,
+    contractClauses: [],
     version: 1,
     ...over,
   });

@@ -6,6 +6,8 @@ import {
   type ExtraAnswerKind,
   type ExtraCustomer,
   type ExtraMark,
+  type ExtraMeasure,
+  type MeasureExtra,
   type QuotationExtraStore,
   type ShownRevision,
 } from '../../application/quotation-extras';
@@ -61,7 +63,8 @@ export class D1QuotationExtraStore implements QuotationExtraStore {
   async get(quotationId: string): Promise<ExtraMark | null> {
     return this.db
       .prepare(
-        'SELECT customer_id AS customerId, version FROM quotation_extras WHERE quotation_id = ?',
+        `SELECT customer_id AS customerId, measure_line_id AS measureLineId, version
+         FROM quotation_extras WHERE quotation_id = ?`,
       )
       .bind(quotationId)
       .first<ExtraMark>();
@@ -96,24 +99,57 @@ export class D1QuotationExtraStore implements QuotationExtraStore {
     return rows.results;
   }
 
+  async measure(lineId: string): Promise<(ExtraMeasure & { projectId: string }) | null> {
+    return this.db
+      .prepare(
+        `SELECT l.id AS lineId, l.description, q.id AS quotationId, r.title,
+           q.project_id AS projectId
+         FROM quotation_lines l JOIN quotation_revisions r ON r.id = l.revision_id
+           JOIN quotations q ON q.id = r.quotation_id
+         WHERE l.id = ? AND l.prevention = 1 AND r.safety_plan = 1 AND r.state = 'accepted'`,
+      )
+      .bind(lineId)
+      .first<ExtraMeasure & { projectId: string }>();
+  }
+
+  async ordered(quotationId: string): Promise<MeasureExtra[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT e.measure_line_id AS lineId, e.quotation_id AS quotationId, n.title, n.state,
+           (SELECT coalesce(sum(x.net_cents), 0) FROM quotation_lines x
+            WHERE x.revision_id = n.id) AS netCents
+         FROM quotation_revisions r JOIN quotation_lines l ON l.revision_id = r.id
+           JOIN quotation_extras e ON e.measure_line_id = l.id
+           JOIN quotation_revisions n ON n.quotation_id = e.quotation_id
+             AND n.number = (SELECT max(m.number) FROM quotation_revisions m
+               WHERE m.quotation_id = e.quotation_id)
+         WHERE r.quotation_id = ? ORDER BY n.created_at, n.id`,
+      )
+      .bind(quotationId)
+      .all<MeasureExtra>();
+    return rows.results;
+  }
+
   async save(quotationId: string, mark: ExtraMark, actorId: string, at: string): Promise<boolean> {
     const [result] = await this.db.batch([
       // A new row only for version 1; a change only over the version before it.
       this.db
         .prepare(
-          `INSERT INTO quotation_extras (quotation_id, customer_id, version, created_at, updated_at)
-           SELECT ?1, ?2, ?3, ?4, ?4
+          `INSERT INTO quotation_extras (quotation_id, customer_id, version, created_at, updated_at,
+             measure_line_id)
+           SELECT ?1, ?2, ?3, ?4, ?4, ?5
            WHERE ?3 = 1 OR EXISTS (SELECT 1 FROM quotation_extras WHERE quotation_id = ?1)
            ON CONFLICT (quotation_id) DO UPDATE SET customer_id = excluded.customer_id,
-             version = excluded.version, updated_at = excluded.updated_at
+             version = excluded.version, updated_at = excluded.updated_at,
+             measure_line_id = excluded.measure_line_id
            WHERE quotation_extras.version = excluded.version - 1`,
         )
-        .bind(quotationId, mark.customerId, mark.version, at),
+        .bind(quotationId, mark.customerId, mark.version, at, mark.measureLineId),
       this.audit(
         'quotation',
         'extra-saved',
         quotationId,
-        { version: mark.version, customerId: mark.customerId },
+        { version: mark.version, customerId: mark.customerId, measureLineId: mark.measureLineId },
         actorId,
         at,
       ),

@@ -122,6 +122,10 @@ describe('letterTerm', () => {
     expect(letterTerm(invoice(), '2026-12-23')).toBe(consumerTerm('2026-12-23', 'post').until);
   });
 
+  it('gives a first reminder that is e-mailed the shorter term it is then recorded with', () => {
+    expect(letterTerm(invoice(), '2026-12-23', 'electronic')).toBe('2027-01-06');
+  });
+
   it('keeps the first term in a second reminder until it has ended', () => {
     // Sent electronically on 23 December: 24 December to 6 January.
     expect(letterTerm(reminded(), '2026-12-30')).toBe('2027-01-06');

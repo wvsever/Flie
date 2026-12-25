@@ -181,7 +181,8 @@ const SECTIONS: readonly Section[] = [
     name: 'timesheetApprovals',
     by: 'worker',
     sql: `SELECT a.id, a.week_start AS weekStart, a.sequence, a.revision, a.snapshot, ua.display_name AS approvedBy,
-            a.approved_at AS approvedAt, ur.display_name AS reopenedBy, a.reopened_at AS reopenedAt, a.reopen_reason AS reopenReason
+            a.approved_at AS approvedAt, ur.display_name AS reopenedBy, a.reopened_at AS reopenedAt, a.reopen_reason AS reopenReason,
+            a.payroll_given_at AS givenToPayrollAt
           FROM timesheet_approvals a LEFT JOIN users ua ON ua.id = a.approved_by LEFT JOIN users ur ON ur.id = a.reopened_by
           WHERE a.worker_id = ?1 ORDER BY a.week_start, a.sequence`,
   },
@@ -250,6 +251,15 @@ const SECTIONS: readonly Section[] = [
     sql: `SELECT work_order_id AS workOrderId, answer, answered_on AS answeredOn, reference,
             updated_at AS updatedAt
           FROM work_order_asbestos WHERE updated_by = ?1 ORDER BY updated_at`,
+  },
+  {
+    // The company's own removal work and its notice, as the person last saved them (ADR 0198).
+    name: 'asbestosRemovals',
+    by: 'user',
+    sql: `SELECT work_order_id AS workOrderId, method, notice_sent_on AS noticeSentOn,
+            notice_start_on AS noticeStartOn, notice_reference AS noticeReference,
+            agreed_on AS agreedOn, updated_at AS updatedAt
+          FROM work_order_asbestos_removals WHERE updated_by = ?1 ORDER BY updated_at`,
   },
   {
     // The analysis and the decision to resume after a find, as the person recorded them.
@@ -680,7 +690,7 @@ const SECTIONS: readonly Section[] = [
     name: 'applianceVisits',
     by: 'worker',
     sql: `SELECT id, appliance_id AS applianceId, done_on AS doneOn, kind,
-            worker_number AS workerNumber, reason, findings, created_at AS recordedAt
+            worker_number AS workerNumber, reason, findings, parts, created_at AS recordedAt
           FROM appliance_visits WHERE worker_id = ?1 ORDER BY done_on, id`,
   },
   {

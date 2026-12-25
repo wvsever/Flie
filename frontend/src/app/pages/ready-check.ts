@@ -388,6 +388,11 @@ export class ReadyCheckSection {
       case 'ground-region-unknown':
       case 'asbestos-open':
       case 'asbestos-doubt':
+      case 'asbestos-notice':
+      case 'asbestos-notice-short':
+      case 'asbestos-notice-moved':
+      case 'asbestos-training':
+      case 'asbestos-refresher':
         return this.i18n.t(`ready.code.${item.code}`, { site: item.site ?? '' });
       // BC27, ADR 0090: what has no day recorded, and the last day to phone where that is open.
       case 'pipeline-steps': {
@@ -464,6 +469,7 @@ export class ReadyCheckSection {
         });
       case 'early-start':
       case 'early-start-uninformed':
+      case 'early-start-never-informed':
         return this.i18n.t(`ready.code.${item.code}`, {
           until: item.endedOn === undefined ? '' : this.i18n.formatLocalDate(item.endedOn),
         });
@@ -530,7 +536,7 @@ export class ReadyCheckSection {
   }
 
   protected link(item: ReadyItem): string {
-    if (item.code === 'asbestos-open' || item.code === 'asbestos-doubt')
+    if (item.subject === 'order' && item.code.startsWith('asbestos-'))
       return `/work-orders/${item.id}/asbestos`;
     if (item.code.startsWith('fire-')) return `/work-orders/${item.id}/fire-permission`;
     if (item.code.startsWith('operator-')) return `/work-orders/${item.id}/installed-devices`;
@@ -543,8 +549,7 @@ export class ReadyCheckSection {
   }
 
   protected linkKey(item: ReadyItem): MessageKey {
-    if (item.code === 'asbestos-open' || item.code === 'asbestos-doubt')
-      return 'ready.openAsbestos';
+    if (item.subject === 'order' && item.code.startsWith('asbestos-')) return 'ready.openAsbestos';
     if (item.code.startsWith('fire-')) return 'ready.openFire';
     if (item.code.startsWith('operator-')) return 'ready.openDevices';
     if (item.subject === 'order') return 'ready.openGroundWorks';

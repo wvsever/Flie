@@ -29,3 +29,7 @@ Photos of a delivery note can show a supplier's prices or a name: the office see
 ## Amendment: in the handover dossier (24 December 2026)
 
 The parts are a section of the handover dossier ([ADR 0172](0172-links-between-papers.md)).
+
+## Amendment: data sheets as files (24 December 2026)
+
+The page keeps product data sheets, per part or for none in particular, and the printed sheet names them ([ADR 0188](0188-documents-of-a-project.md)). A data sheet does not make a part "present": only a delivery, booked material or a photo does.

@@ -19,7 +19,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Legal sources for the top complaints, with a download script | [docs/legal-sources.md](legal-sources.md) |
 | Edited reference texts, not official sources and not citable | [docs/reference-texts/README.md](reference-texts/README.md) |
 | Legal knowledge navigation by source, topic, article and paragraph | [docs/legal-knowledge/README.md](legal-knowledge/README.md) |
-| Belgian legal knowledge scope, quality dimensions and rejection remediation (LR7-A/B validated; LR7-E retrieval implemented; two LR7-G audits run; further phases open) | [ADR 0061](adr/0061-belgian-legal-knowledge-quality.md) · [LR7 implementation contract](legal-knowledge/review/quality-dimensions.md) · [Assessment tooling and execution](legal-knowledge/review/lr7-b-quality-assessments.md) · [Retrieval modes](legal-knowledge/review/lr7-e-retrieval.md) · [Scenario audit](legal-knowledge/review/lr7-g-scenario-audit.md) |
+| Belgian legal knowledge scope, quality dimensions and rejection remediation (LR7-A/B validated; LR7-E retrieval implemented; LR7-G audits and end tests run; further phases open) | [ADR 0061](adr/0061-belgian-legal-knowledge-quality.md) · [LR7 implementation contract](legal-knowledge/review/quality-dimensions.md) · [Assessment tooling and execution](legal-knowledge/review/lr7-b-quality-assessments.md) · [Retrieval modes](legal-knowledge/review/lr7-e-retrieval.md) · [Scenario audit](legal-knowledge/review/lr7-g-scenario-audit.md) |
 | Custom merge queue (personal GitHub account) | [Merge queue](merge-queue.md) |
 | CI routing of dispatched runs and recovery from infrastructure failures | [ADR 0062](adr/0062-ci-routing-and-infrastructure-recovery.md) · [CI/CD](deployment.md#cicd) · [Merge queue](merge-queue.md#ci-failures-and-recovery) |
 | Running the legal review factory through GitHub Actions (for sessions with only GitHub access) | [docs/legal-knowledge/review/remote-execution.md](legal-knowledge/review/remote-execution.md) |
@@ -75,6 +75,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Public demo mode decision | [docs/adr/0016-public-demo-mode.md](adr/0016-public-demo-mode.md) |
 | Official attendance ports decision | [docs/adr/0017-official-attendance-ports.md](adr/0017-official-attendance-ports.md) |
 | Qualify the CIaO connection in simulation (runbook) | [docs/ciao-qualification.md](ciao-qualification.md) |
+| Qualify the Catena connection in simulation (runbook) | [docs/catena-qualification.md](catena-qualification.md) |
 | Qualify the BillRetainment connection in simulation (runbook) | [docs/billretainment-qualification.md](billretainment-qualification.md) |
 | CIaO adapter decision | [docs/adr/0018-ciao-adapter.md](adr/0018-ciao-adapter.md) |
 | Restricted official identifiers decision | [docs/adr/0019-official-identifiers.md](adr/0019-official-identifiers.md) |
@@ -177,10 +178,23 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Interest and costs on a late payment decision | [docs/adr/0177-interest-and-costs-on-late-payment.md](adr/0177-interest-and-costs-on-late-payment.md) |
 | Matching a bank file decision | [docs/adr/0178-matching-a-bank-file.md](adr/0178-matching-a-bank-file.md) |
 | Handing invoices to a Peppol provider decision | [docs/adr/0184-handing-invoices-to-a-peppol-provider.md](adr/0184-handing-invoices-to-a-peppol-provider.md) |
+| Invoices waiting at the Peppol provider decision | [docs/adr/0185-invoices-waiting-at-the-peppol-provider.md](adr/0185-invoices-waiting-at-the-peppol-provider.md) |
+| Declaring subcontractors in Catena decision | [docs/adr/0187-declaring-subcontractors-in-catena.md](adr/0187-declaring-subcontractors-in-catena.md) |
+| Documents of a project decision | [docs/adr/0188-documents-of-a-project.md](adr/0188-documents-of-a-project.md) |
+| Photos of events and signed papers decision | [docs/adr/0189-photos-of-events-and-signed-papers.md](adr/0189-photos-of-events-and-signed-papers.md) |
+| Letters e-mailed from Flie decision | [docs/adr/0190-letters-by-email.md](adr/0190-letters-by-email.md) |
+| Handover files in one download decision | [docs/adr/0195-handover-files-in-one-download.md](adr/0195-handover-files-in-one-download.md) |
+| Later orders of a prevention measure decision | [docs/adr/0196-later-orders-of-a-prevention-measure.md](adr/0196-later-orders-of-a-prevention-measure.md) |
 | Payment file for the bank decision | [docs/adr/0179-payment-file-for-the-bank.md](adr/0179-payment-file-for-the-bank.md) |
 | One worker record fills in another decision | [docs/adr/0180-links-between-worker-records.md](adr/0180-links-between-worker-records.md) |
 | Visits planned from a maintenance contract decision | [docs/adr/0181-visits-planned-from-a-contract.md](adr/0181-visits-planned-from-a-contract.md) |
 | Worksheet for catch-up rest and the limit of 143 hours decision | [docs/adr/0182-recovery-worksheet.md](adr/0182-recovery-worksheet.md) |
+| Estimate of a job against its recorded cost decision | [docs/adr/0191-estimate-against-cost.md](adr/0191-estimate-against-cost.md) |
+| Defects reported by customers decision | [docs/adr/0193-defects-reported-by-customers.md](adr/0193-defects-reported-by-customers.md) |
+| Weeks given to payroll decision | [docs/adr/0199-weeks-given-to-payroll.md](adr/0199-weeks-given-to-payroll.md) |
+| Acceptance records per phase and signed on screen decision | [docs/adr/0194-acceptance-records.md](adr/0194-acceptance-records.md) |
+| Asbestos, pumped water, working hours and dewatering per region decision | [docs/adr/0197-more-regional-rules.md](adr/0197-more-regional-rules.md) |
+| Own asbestos removal and the coordinator's file decision | [docs/adr/0198-own-asbestos-removal-and-coordinator-file.md](adr/0198-own-asbestos-removal-and-coordinator-file.md) |
 | Acceptance and guarantee dates decision | [docs/adr/0129-acceptance-dates.md](adr/0129-acceptance-dates.md) |
 | Complaints and repairs after handover decision | [docs/adr/0130-after-sales.md](adr/0130-after-sales.md) |
 | Money held back and guarantees decision | [docs/adr/0131-held-amounts.md](adr/0131-held-amounts.md) |

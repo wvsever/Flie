@@ -55,7 +55,12 @@ import { addDays, isoWeekday, isWorkday } from './demo-calendar.ts';
 const root = new URL('..', import.meta.url).pathname;
 const backend = join(root, 'backend');
 const wranglerBin = join(root, 'node_modules', '.bin', 'wrangler');
-const env = { ...process.env, WRANGLER_SEND_METRICS: 'false', NO_COLOR: '1' };
+const env = {
+  ...process.env,
+  WRANGLER_SEND_METRICS: 'false',
+  CLOUDFLARE_CF_FETCH_ENABLED: 'false',
+  NO_COLOR: '1',
+};
 const TZ = 'Europe/Brussels';
 
 const { values: options } = parseArgs({
@@ -2192,6 +2197,7 @@ async function lowEmissionZone(): Promise<number> {
       { fuel: 'diesel', categories: ['m1', 'n1'], access: 'minimum', minimumEuro: 'euro-6' },
       { fuel: 'petrol', categories: ['m1', 'n1'], access: 'minimum', minimumEuro: 'euro-2' },
       { fuel: 'electric', categories: ['m1', 'n1', 'n2', 'n3'], access: 'allowed' },
+      { fuel: 'diesel', categories: ['n3'], kind: 'mobile-crane', access: 'derogation' },
     ],
     dayPassesPerYear: 12,
   });
@@ -2738,6 +2744,8 @@ async function projectChain(): Promise<number> {
     instructionsClause: true,
     instructionsClauseOn: weeks[0],
     instructionsClauseReference: 'SYN-EL-2026-01',
+    // The attendance clauses are still to be checked (BC4).
+    contractClauses: ['safety-duties', 'safety-own-measures'],
   });
   return 4;
 }
@@ -3079,6 +3087,7 @@ async function companyChoices(): Promise<{
     workerEnergyPhoto: true,
     // Complaints and repairs after handover; also on here only (ADR 0130).
     afterSales: true,
+    customerDefects: true,
     // The installer's monthly and quarterly notices; also on here only (ADR 0122).
     installerNotices: true,
     // On in the demo only (ADR 0127).
@@ -3091,6 +3100,8 @@ async function companyChoices(): Promise<{
     publicSiteEvents: true,
     // A worker's own catch-up rest on Today; on in the demo only (ADR 0044).
     workerCatchUp: true,
+    // The note on the control card after bad weather; on in the demo only (ADR 0091).
+    weatherReturn: true,
     // On in the demo only (ADR 0128).
     vehicleLetters: true,
     // Customers' payments and bankruptcy files; also on here only (ADRs 0133, 0136).
@@ -3103,6 +3114,8 @@ async function companyChoices(): Promise<{
     weatherAbsences: true,
     // Work orders ask what is known about asbestos (BC48, ADR 0096).
     asbestosCheck: true,
+    // The company removes some asbestos itself: the notice and the trainings (ADR 0198).
+    asbestosRemoval: true,
     // Facts per worker for the payroll office (BC35, ADR 0118) and the log of privacy requests
     // and incidents (BC63, ADR 0119); on here only.
     paySpecialWork: true,
@@ -3122,6 +3135,10 @@ async function companyChoices(): Promise<{
     regionalFlemishWaste: true,
     regionalWalloonWaste: true,
     regionalFinds: true,
+    regionalFlemishAsbestos: true,
+    regionalFlemishDischarge: true,
+    regionalBrusselsHours: true,
+    regionalBrusselsDewatering: true,
     regionalEnergyPapers: true,
     // The size the advance on a public contract follows (BC81, ADR 0157); unknown at first.
     companySize: 'small',
@@ -3200,6 +3217,47 @@ async function teamWork(): Promise<number> {
       members: [...members].map(([workerId, minutes]) => ({ workerId, minutes })),
     });
   return both.length;
+}
+
+/**
+ * A day the agency worker worked in a team with the company's own people, so the month has a
+ * statement to print for the agency (BC51, ADR 0125 amendment). Returns the size of the team.
+ */
+async function agencyTeamWork(): Promise<number> {
+  for (const month of new Set([agencyFrom.slice(0, 7), agencyUntil.slice(0, 7)])) {
+    const { sessions } = await api<{
+      sessions: { workerId: string; date: string; worksiteId: string | null; minutes: number }[];
+    }>('admin', 'GET', `/payroll/team-work?month=${month}`);
+    const here = sessions.filter((session) => session.worksiteId === siteIds.mechelen);
+    for (const { date } of here.filter((session) => session.workerId === agencyIds.worker)) {
+      const members = new Map<string, number>();
+      for (const session of here.filter((one) => one.date === date))
+        members.set(session.workerId, (members.get(session.workerId) ?? 0) + session.minutes);
+      if (members.size < 3) continue;
+      await api('admin', 'POST', '/payroll/team-work', {
+        id: randomUUID(),
+        worksiteId: siteIds.mechelen,
+        date,
+        outcome: 'team',
+        task: text.agencyTeamTask,
+        members: [...members].map(([workerId, minutes]) => ({ workerId, minutes })),
+      });
+      return members.size;
+    }
+  }
+  return 0;
+}
+
+/** The week two weeks back is marked as given to payroll, last week is not (BC53, ADR 0199). */
+async function payrollGiven(): Promise<number> {
+  const { weeks: approved } = await api<{
+    weeks: { workerId: string; weekStart: string; approvedAt: string | null }[];
+  }>('admin', 'GET', `/payroll/given?week=${twoWeeksAgo}`);
+  const approvals = approved.flatMap(({ workerId, weekStart, approvedAt }) =>
+    approvedAt === null ? [] : [{ workerId, weekStart, approvedAt }],
+  );
+  await api('admin', 'POST', '/payroll/given', { given: true, approvals });
+  return approvals.length;
 }
 
 /**
@@ -4665,7 +4723,12 @@ async function appliances(): Promise<number> {
       fuel: 'gas',
       powerWatts: 24_000,
     },
-    { kind: 'full-service', doneOn: addDays(today, -12), reference: 'SYNTH-CERT-0001' },
+    {
+      kind: 'full-service',
+      doneOn: addDays(today, -12),
+      reference: 'SYNTH-CERT-0001',
+      parts: text.maintenance.boilerParts,
+    },
   );
   const heatPump = await add(
     {
@@ -4747,6 +4810,14 @@ async function afterHandover(): Promise<number> {
     reservations: text.afterHandover.reservation,
     finalOn: null,
     guaranteeEndsOn: addDays(today, 40),
+  });
+  // The garden was accepted on its own, on paper: a drawing would need a key the demo lacks.
+  await api('admin', 'POST', `/projects/${projectIds.house}/acceptance-records`, {
+    id: randomUUID(),
+    part: text.afterHandover.phase,
+    kind: 'provisional',
+    acceptedOn: addDays(today, -300),
+    outcome: 'without',
   });
   const heldId = randomUUID();
   await api('admin', 'POST', '/held-amounts', {
@@ -5727,7 +5798,8 @@ async function groundWorksNotes(): Promise<{ klip: boolean; pipeline: boolean; w
  * The asbestos check (BC48, ADR 0096). At the Gent flats a roof order for tomorrow has no answer, so
  * the ready-to-start check asks; the two trenches there touch nothing that already stood. At the
  * Bruges house the crew found a broken board behind the boiler and the office told the customer;
- * the analysis is still to come.
+ * the analysis is still to come. In twenty days the company takes asbestos cement sheets away
+ * itself: the notice is still to be sent, and one worker followed the training (ADR 0198).
  */
 async function asbestosCheck(): Promise<{ asked: boolean; told: boolean }> {
   const content = ASBESTOS[language];
@@ -5760,6 +5832,20 @@ async function asbestosCheck(): Promise<{ asked: boolean; told: boolean }> {
     });
   const open = await order(siteIds.ghent, content.openTitle, tomorrow);
   const kitchen = await order(siteIds.bruges, content.title, today, content.description);
+  const removal = await order(siteIds.bruges, content.removalTitle, addDays(today, 20));
+  await api('admin', 'PUT', `/work-orders/${removal}/asbestos-removal`, {
+    version: 0,
+    method: 'simple',
+  });
+  await api('admin', 'POST', '/safety-qualifications', {
+    id: randomUUID(),
+    workerId: workerOf('e3'),
+    kind: 'asbestos-simple-training',
+    issuer: text.safety.issuer,
+    reference: 'SYNTH-AS-E3',
+    obtainedOn: addDays(today, -60),
+    validUntil: addDays(today, 304),
+  });
   await api('admin', 'PUT', `/work-orders/${kitchen}/asbestos`, {
     version: 0,
     answer: 'identified',
@@ -5892,6 +5978,7 @@ const NOT_IN_SNAPSHOT = new Set([
 ]);
 const DATE_COLUMNS = new Set([
   // After-sales, acceptances, guarantees and held money (BC64 to BC68), and payments (BC66).
+  'accepted_on',
   'contract_on',
   'guarantee_ends_on',
   'held_on',
@@ -6111,7 +6198,8 @@ const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
   'schedule_revisions.shifts': 'plan',
   'schedule_revision_parts.shifts': 'plan',
   'audit_events.metadata': 'audit',
-  // A week's audit events name it as `<workerId>/<week start>`; retention matches on it.
+  // A week's audit events name it as `<workerId>/<week start>`, or as the week start alone when
+  // they are about several workers (ADR 0199); retention matches on it.
   'audit_events.resource_id': 'week-suffix',
   // An invoice line billing approved hours names the week the same way (B3, ADR 0068).
   'invoice_lines.source_key': 'week-suffix',
@@ -6214,11 +6302,13 @@ async function writeSnapshot(file: string): Promise<string> {
       }
       if (json === 'audit') {
         const at = `json_extract(${c}, '$.occurredAt')`;
-        return `CASE WHEN ${at} IS NULL THEN ${c} ELSE json_set(${c}, '$.occurredAt', ${timestamp(at)}) END`;
+        // Weeks marked as given to payroll are a list of Mondays (ADR 0199).
+        const weeksMoved = `(SELECT json_group_array(date(w.value, '{{DAYS}} days')) FROM json_each(${c}, '$.weeks') AS w)`;
+        return `CASE WHEN json_type(${c}, '$.weeks') = 'array' THEN json_set(${c}, '$.weeks', json(${weeksMoved})) WHEN ${at} IS NULL THEN ${c} ELSE json_set(${c}, '$.occurredAt', ${timestamp(at)}) END`;
       }
       if (json === 'week-suffix') {
         const slash = `instr(${c}, '/')`;
-        return `CASE WHEN ${slash} = 0 THEN ${c} ELSE substr(${c}, 1, ${slash}) || date(substr(${c}, ${slash} + 1), '{{DAYS}} days') END`;
+        return `CASE WHEN ${c} GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' THEN date(${c}, '{{DAYS}} days') WHEN ${slash} = 0 THEN ${c} ELSE substr(${c}, 1, ${slash}) || date(substr(${c}, ${slash} + 1), '{{DAYS}} days') END`;
       }
       if (table === 'leave_allowances' && column === 'year') {
         // The year the demo's current week moves to (BC71).
@@ -6252,7 +6342,7 @@ async function writeSnapshot(file: string): Promise<string> {
           const at = (JSON.parse(value) as { occurredAt?: string }).occurredAt;
           if (at !== undefined) dates.add(at.slice(0, 10));
         } else if (json === 'week-suffix') {
-          if (DATE_LIKE.test(value) && !/^[^/]+\/\d{4}-\d{2}-\d{2}$/.test(value)) {
+          if (DATE_LIKE.test(value) && !/^([^/]+\/)?\d{4}-\d{2}-\d{2}$/.test(value)) {
             throw new Error(`Unexpected date in ${table}.${column}: ${value}`);
           }
         } else if (json === undefined && !DATE_COLUMNS.has(column) && DATE_LIKE.test(value)) {
@@ -6374,6 +6464,8 @@ async function main(): Promise<void> {
       await api<{ country: string }>('admin', 'GET', `/worksites/${abroad.site}`)
     ).country;
     const agency = await agencyInvoices();
+    const agencyTeam = await agencyTeamWork();
+    const givenWeeks = await payrollGiven();
     const billed = await invoices(quoted.codes);
     const money = await officeMoney();
     const safe = await safety();
@@ -6788,6 +6880,8 @@ async function main(): Promise<void> {
       ['an accident to declare and one with first aid only', accidents === 2],
       ['a part-time shift announced late', partTimeLate],
       ['one day of team work and one of separate tasks confirmed', teamDays === 2],
+      ['the agency worker in a confirmed team of three or more', agencyTeam >= 3],
+      ['the week two weeks back marked as given to payroll', givenWeeks > 1],
       [
         "the office's lists: a certificate to send, holiday days, two trainings, an apprentice",
         registers === '1,6,2,1',

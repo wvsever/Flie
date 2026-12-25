@@ -1,7 +1,7 @@
 import { localToday, shiftDays } from '../shared/today';
 import { API, render } from '../testing/office-page';
 import { settle } from '../testing/settle';
-import { codaFile, codaMovement } from '../testing/synthetic-bank-file';
+import { codaFile, codaMovement, csvFile } from '../testing/synthetic-bank-file';
 import { syntheticUbl } from '../testing/synthetic-ubl';
 import { BankFilePage } from './bank-file';
 import { CustomerPaymentsPage } from './customer-payments';
@@ -76,6 +76,11 @@ describe('interest and costs on a late invoice', () => {
       expect(page.text('[data-costs]')).toContain('€40.00');
       expect(page.text('flie-late-claim article')).toContain('Late payment of invoice 2026-0001');
     }
+    // The page only asks whether letters can be e-mailed (ADR 0190).
+    page.http.expectOne({
+      method: 'GET',
+      url: '/api/v1/letter-mails?kind=payment-reminder&subjectId=i1',
+    });
     page.http.verify();
   });
 
@@ -112,6 +117,42 @@ describe('BankFilePage', () => {
     codaMovement({ cents: 100_000, payer: 'Customer Example', text: 'Invoice 2026-0001' }),
     codaMovement({ sequence: 2, cents: 2_500, payer: 'Somebody Else' }),
   ]);
+
+  it('asks which column is what in a CSV file, and shows the payments after that', async () => {
+    const page = await render(BankFilePage, ['/customer-payments', listed(invoice())]);
+    await chooseFiles(
+      page,
+      '#bank-file',
+      csvFile([
+        ['01/12/2026', '1.000,00', 'Customer Example', 'BE00000000000000', 'Invoice 2026-0001'],
+        ['02/12/2026', '-25,00', 'Shop Example', 'BE00000000000000', ''],
+      ]),
+    );
+    const column = (field: string): string =>
+      page.root.querySelector<HTMLSelectElement>(`#field-column-${field}`)?.value ?? 'none';
+    expect(['day', 'amount', 'payer', 'text', 'status'].map(column)).toEqual([
+      '0',
+      '1',
+      '2',
+      '4',
+      '',
+    ]);
+    expect(page.text('[data-csv-preview]')).toContain('1 Dec 2026 · €1,000.00 · Customer Example');
+    expect(page.text('[data-csv-preview]')).not.toContain('no negative amounts');
+    expect(page.text()).not.toContain('BE0000');
+    expect(page.root.querySelector('[data-payment]')).toBeNull();
+
+    page.fill('#field-column-day', '4', 'change');
+    expect(page.text('[data-csv-preview]')).toContain('cannot read “Invoice 2026-0001” as a day');
+    expect(page.button('The columns are right').disabled).toBe(true);
+    page.fill('#field-column-day', '0', 'change');
+    page.click('The columns are right');
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    await settle(page.fixture);
+    expect(page.root.querySelector('flie-bank-csv-columns')).toBeNull();
+    expect(page.text('[data-payment]')).toContain('The message names this invoice.');
+    page.http.verify();
+  });
 
   it('proposes the invoice, records what the office confirms and never sends the file', async () => {
     const page = await render(BankFilePage, ['/customer-payments', listed(invoice())]);
@@ -151,7 +192,7 @@ describe('BankFilePage', () => {
   it('says what is wrong with a file', async () => {
     const page = await render(BankFilePage, ['/customer-payments', listed()]);
     await chooseFiles(page, '#bank-file', 'day;amount');
-    expect(page.text('[role=alert]')).toContain('not a CODA or camt.053 file');
+    expect(page.text('[role=alert]')).toContain('not a CODA, camt.053 or CSV file');
     await chooseFiles(page, '#bank-file', statement.slice(0, 400));
     expect(page.text('[role=alert]')).toContain('not complete');
   });

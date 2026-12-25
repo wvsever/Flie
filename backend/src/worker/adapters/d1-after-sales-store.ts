@@ -59,13 +59,16 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
         `SELECT f.*, s.label AS site_label, s.address AS site_address, s.state AS site_state,
            s.project_id, p.label AS project_label, e.display_name AS employer_name,
            COALESCE(c.provisional_on, a.provisional_on) AS provisional_on,
-           COALESCE(c.final_on, a.final_on) AS final_on, a.guarantee_ends_on
+           COALESCE(c.final_on, a.final_on) AS final_on, a.guarantee_ends_on,
+           k.display_name AS customer_name
          FROM after_sales_files f
          LEFT JOIN worksites s ON s.id = f.worksite_id
          LEFT JOIN projects p ON p.id = s.project_id
          LEFT JOIN project_acceptances a ON a.project_id = p.id
          LEFT JOIN public_contracts c ON c.project_id = p.id
          LEFT JOIN employers e ON e.id = f.employer_id
+         LEFT JOIN customer_defect_reports d ON d.file_id = f.id
+         LEFT JOIN customers k ON k.id = d.customer_id
          ORDER BY f.reported_on DESC, f.created_at DESC, f.id LIMIT ${String(AFTER_SALES_MAX)}`,
       ),
       this.db.prepare(
@@ -106,6 +109,7 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
       const file = this.read(row);
       return {
         ...file,
+        customerName: text(row, 'customer_name'),
         siteLabel: text(row, 'site_label'),
         siteAddress: text(row, 'site_address'),
         siteArchived: row['site_state'] === 'archived',

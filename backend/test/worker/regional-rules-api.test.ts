@@ -81,6 +81,39 @@ describe('regional rules on a site', () => {
     }
   });
 
+  it('shows the Flemish asbestos and discharge rules, and the Brussels hours and dewatering', async () => {
+    const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    const fields = [
+      'regionalFlemishAsbestos',
+      'regionalFlemishDischarge',
+      'regionalBrusselsHours',
+      'regionalBrusselsDewatering',
+    ];
+    // Off until an administrator switches them on.
+    for (const field of fields) expect(current).toHaveProperty(field, false);
+    const save = (body: object) =>
+      call('/api/v1/company-choices', { method: 'PUT', cookie: admin, body });
+    const on = Object.fromEntries(fields.map((field) => [field, true]));
+    const saved = await save({ ...current, regionalDust: false, ...on });
+    expect(saved.status).toBe(200);
+    const stored = await json<{ version: number; changes: { regionalRules: unknown } }>(saved);
+    expect(stored).toMatchObject(on);
+    expect(stored.changes.regionalRules).not.toBeNull();
+    for (const [region, shown] of [
+      ['flanders', ['flemish-asbestos', 'flemish-discharge']],
+      ['brussels', ['brussels-hours', 'brussels-dewatering']],
+      ['wallonia', []],
+      [null, []],
+    ] as const) {
+      await set('region', region);
+      expect(await rules()).toEqual(shown);
+    }
+    // A page saved before these choices existed leaves them as they are.
+    const older = { ...stored, ...Object.fromEntries(fields.map((field) => [field, undefined])) };
+    expect(await json(await save(older))).toMatchObject(on);
+    expect((await save({ ...stored, regionalBrusselsHours: 'yes' })).status).toBe(422);
+  });
+
   it('follows the region and the company’s choices, each rule on its own', async () => {
     await set('region', null);
     expect(await rules()).toEqual([]);

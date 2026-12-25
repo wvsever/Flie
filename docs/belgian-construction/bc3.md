@@ -18,6 +18,8 @@ Counterparty checks with timestamp and official evidence; fresh check before app
 
 **Advice before a payment, built locally on 6 December 2026** ([ADR 0053](../adr/0053-advice-before-a-payment.md), accepted by the agent): an administrator's **Before a payment** page, linked from Withholding checks, takes a counterparty and the day of the payment and shows, worked out in the browser from the recorded checks, the check that counts (the latest on or before that day), how many days before the payment it was made, and advice: no check, stale after the company's period, from an earlier day, an obligation reported (no amount computed), or no answer from the service; checks after that day are counted, not used. Nothing is stored, nothing blocks and no funds move; the stale period stays the company's setting. Payments recorded by hand, each with the check that counted on its day, were accepted by the owner and built locally on 23 December 2026 ([as built](../adr/0053-advice-before-a-payment.md#as-built-23-december-2026)).
 
+**Checked against the code, 24 December 2026:** the suggested check for a company in the chain and the page **Before a payment** are built ([ADR 0041](../adr/0041-counterparty-withholding-checks.md), [ADR 0053](../adr/0053-advice-before-a-payment.md)). The fourth outcome "not in scope" stays out, as the owner decided. Older "not built" notes on this page describe the day they were written.
+
 ## Acceptance evidence
 
 Test no obligation, multiple obligations, partial invoice, stale and unavailable responses; no cleared status on failure.

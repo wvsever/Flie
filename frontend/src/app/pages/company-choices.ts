@@ -72,6 +72,8 @@ export type ChoiceCard =
   | 'afterSales'
   | 'workerItems'
   | 'officeMail'
+  | 'letterMails'
+  | 'customerDefects'
   | PayrollChoiceCard
   | PeopleChoiceCard
   | LetterChoiceCard
@@ -219,6 +221,10 @@ export interface CompanyChoices
   readonly regionalFlemishWaste?: boolean;
   readonly regionalWalloonWaste?: boolean;
   readonly regionalFinds?: boolean;
+  readonly regionalFlemishAsbestos?: boolean;
+  readonly regionalFlemishDischarge?: boolean;
+  readonly regionalBrusselsHours?: boolean;
+  readonly regionalBrusselsDewatering?: boolean;
   readonly regionalEnergyPapers?: boolean;
   /** Whether the ready-to-start check names the Flemish chain check; off by default. */
   readonly chainCheck?: boolean;
@@ -234,6 +240,8 @@ export interface CompanyChoices
   readonly afterSalesYears?: number;
   readonly workerItems?: boolean;
   readonly officeMail?: boolean;
+  readonly letterMails?: boolean;
+  readonly customerDefects?: boolean;
   readonly changes: Readonly<Partial<Record<ChoiceCard, ChoiceChange | null>>>;
   readonly version: number;
 }
@@ -322,6 +330,8 @@ const REGISTERS = [
   { field: 'afterSales', key: 'afterSales', link: '/after-sales' },
   { field: 'workerItems', key: 'workerItems', link: '/worker-items' },
   { field: 'officeMail', key: 'officeMail', link: '/company-papers' },
+  { field: 'letterMails', key: 'letterMails', link: '/quotations/follow-up' },
+  { field: 'customerDefects', key: 'customerDefects', link: '/after-sales' },
 ] as const;
 type RegisterField = (typeof REGISTERS)[number]['field'];
 const WASTE_REGISTER: readonly Option<boolean>[] = [
@@ -800,6 +810,42 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
                   (change)="draftFinds.set($any($event.target).checked)"
                 />
                 <span>{{ i18n.t('choices.regional.finds') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="regionalFlemishAsbestos"
+                  [checked]="draftFlemishAsbestos()"
+                  (change)="draftFlemishAsbestos.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.flemishAsbestos') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="regionalFlemishDischarge"
+                  [checked]="draftFlemishDischarge()"
+                  (change)="draftFlemishDischarge.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.flemishDischarge') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="regionalBrusselsHours"
+                  [checked]="draftBrusselsHours()"
+                  (change)="draftBrusselsHours.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.brusselsHours') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="regionalBrusselsDewatering"
+                  [checked]="draftBrusselsDewatering()"
+                  (change)="draftBrusselsDewatering.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.brusselsDewatering') }}</span>
               </label>
               <label class="choice">
                 <input
@@ -1642,6 +1688,10 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftFlemishWaste = signal(false);
   protected readonly draftWalloonWaste = signal(false);
   protected readonly draftFinds = signal(false);
+  protected readonly draftFlemishAsbestos = signal(false);
+  protected readonly draftFlemishDischarge = signal(false);
+  protected readonly draftBrusselsHours = signal(false);
+  protected readonly draftBrusselsDewatering = signal(false);
   protected readonly draftEnergyPapers = signal(false);
   protected readonly draftNoticeCount = signal<EconomicNoticeCount | null>(null);
   protected readonly draftNoticeAdvice = signal<ChoiceAdvice | null>(null);
@@ -1677,6 +1727,8 @@ export class CompanyChoicesPage implements OnInit {
     afterSales: false,
     workerItems: false,
     officeMail: false,
+    letterMails: false,
+    customerDefects: false,
   });
   protected readonly draftWasteRegister = signal(false);
   protected readonly receiptYears = signal<number | null>(null);
@@ -1845,6 +1897,10 @@ export class CompanyChoicesPage implements OnInit {
     this.draftFlemishWaste.set(choices.regionalFlemishWaste === true);
     this.draftWalloonWaste.set(choices.regionalWalloonWaste === true);
     this.draftFinds.set(choices.regionalFinds === true);
+    this.draftFlemishAsbestos.set(choices.regionalFlemishAsbestos === true);
+    this.draftFlemishDischarge.set(choices.regionalFlemishDischarge === true);
+    this.draftBrusselsHours.set(choices.regionalBrusselsHours === true);
+    this.draftBrusselsDewatering.set(choices.regionalBrusselsDewatering === true);
     this.draftEnergyPapers.set(choices.regionalEnergyPapers === true);
     this.draftNoticeCount.set(choices.economicNoticeCount ?? null);
     this.draftNoticeAdvice.set(choices.economicNoticeAdvice ?? null);
@@ -1879,6 +1935,8 @@ export class CompanyChoicesPage implements OnInit {
       afterSales: choices.afterSales ?? false,
       workerItems: choices.workerItems ?? false,
       officeMail: choices.officeMail ?? false,
+      letterMails: choices.letterMails ?? false,
+      customerDefects: choices.customerDefects ?? false,
     });
     this.draftAfterSalesYears.set(choices.afterSalesYears ?? 10);
     this.draftWasteRegister.set(choices.wasteRegister ?? false);
@@ -1951,6 +2009,10 @@ export class CompanyChoicesPage implements OnInit {
           regionalFlemishWaste: this.draftFlemishWaste(),
           regionalWalloonWaste: this.draftWalloonWaste(),
           regionalFinds: this.draftFinds(),
+          regionalFlemishAsbestos: this.draftFlemishAsbestos(),
+          regionalFlemishDischarge: this.draftFlemishDischarge(),
+          regionalBrusselsHours: this.draftBrusselsHours(),
+          regionalBrusselsDewatering: this.draftBrusselsDewatering(),
           regionalEnergyPapers: this.draftEnergyPapers(),
           chainCheck: this.draftChainCheck(),
           ...this.draftRegisters(),

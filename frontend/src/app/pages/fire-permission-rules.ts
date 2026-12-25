@@ -49,7 +49,11 @@ export interface FirePermissionPage {
   };
   readonly record: FirePermission | null;
   readonly otherContractors: boolean;
+  /** Photos of the signed paper (ADR 0189); null or missing while the company keeps none. */
+  readonly signedCopy?: { readonly photos: readonly string[]; readonly ready: boolean } | null;
 }
+/** As many as the server takes: a signed paper has a few pages. */
+export const SIGNED_COPY_PHOTOS = 4;
 
 export const NO_FIRE_PERMISSION: FirePermissionFields = {
   inBusiness: false,

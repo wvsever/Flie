@@ -139,7 +139,7 @@ Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6e
 ### Known limits and unknowns
 
 - A draft line keeps the version it was added from. If a newer version is accepted before the invoice is issued, the invoice can still be issued.
-- A progress claim and a quotation line can bill the same work. Flie does not compare them.
+- A progress claim and a quotation line can bill the same work. Flie does not compare them; since 25 December 2026 it gives a note (see the last amendment).
 - Whether several invoices for parts of one quotation line are "dezelfde handeling" of royal decree no. 1, art. 5, § 1, 11° is unknown. `earlierDocuments` is unchanged and lists progress claims only.
 
 ## Amendment: what the invoice must state (23 December 2026)
@@ -181,3 +181,7 @@ An AI reading, not validated by a specialist; no migration.
 ## Amendment: extra work on an invoice (24 December 2026)
 
 Lines of extra work are billed as any accepted quotation line ([ADR 0163](0163-extra-work-approved-by-the-customer.md)). The page names the day and version of the customer's approval, or that none is recorded, and never refuses the line for it. **Add all unbilled lines** bills what is left of a quotation, one line per request, and stops at the first refusal. No migration for the invoice tables.
+
+## Amendment: a contract billed both ways (25 December 2026)
+
+When a project's invoices, with the line being added, bill both a part of the contract value and lines of a quotation, the draft shows a note to check that the same work isn't billed twice ([BC10](../belgian-construction/bc10.md)). Extra work doesn't count, because it comes on top of the contract. The note refuses nothing: Flie cannot see which work a progress claim covers. It is worked out in the browser from what the page already reads.

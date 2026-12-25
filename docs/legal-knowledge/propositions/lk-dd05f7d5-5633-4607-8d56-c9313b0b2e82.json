@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-dd05f7d5-5633-4607-8d56-c9313b0b2e82",
   "kind": "exception",
   "title": "Brussels Planning Code art. 98 §§ 2-3: the Government may list works that need no permit because of their minor importance, but that list does not apply to protected or listed heritage (a separate heritage list needs the opinion of the Royal Commission for Monuments and Sites); an urban planning regulation may require a permit for works not listed in § 1, except for works on those lists",
@@ -45,6 +45,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Dergelijke verordening kan evenwel geen betrekking hebben op handelingen en werken die voorkomen [1 op de lijsten bedoeld in � 2 en � 2/1."
+    },
+    {
+      "id": "e5",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-4eb6a2c67b298a1830db9b7a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(6)<ORD 2017-11-30/19, art. 78, 025; Inwerkingtreding : 01-09-2019>"
     }
   ],
   "actor": {
@@ -81,6 +91,7 @@
     "Archived Justel consolidation of the Brussels Planning Code (BWRO/CoBAT, ordinance of 9 April 2004) in Dutch, SHA-256 35ad18cc…, text updated to 27 October 2026; the passages carry no version ID. Whether the quoted wording is still in force on 9 December 2026, later amendments and the equally authentic French text were not verified.",
     "The lists themselves are not in this source. The government decree of 13 November 2008 on exempt works is archived as source brussels-permit-architect-exemption-decree-2008-11-13 (propositions lk-0e443b7a and lk-74bd296f read its architect rules); it was not re-read for this proposition. The end of the last sentence of § 3 (heritage management plan under chapter VIbis of title V) is garbled in the consolidation and is not quoted.",
     "Flie should not present a job as exempt without the user's own check of the decree, the heritage status and any municipal regulation.",
+    "LR5 improvement 2026-12-25: split into lk-702735d2-b750-4d73-9d41-eddc3d656850 (art. 98 §§ 2 and 2/1 exemption lists and their heritage rule) and lk-9d974b1f-41fe-4f7c-8cb7-070d4c9f90fd (art. 98 § 3 permits imposed by an urban planning regulation and their limit), as the blind Opus initial review claude-w25-rev-b (package lp-d4c1d2332d3845fdaca51e34) found two separately amendable rules with different sources of obligation. This record keeps its text and history.",
     "The extractor renders the paragraph and degree signs (§, °) and some accented letters as U+FFFD; the quotes keep the extracted characters. Check the original before relying on the exact wording.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
@@ -92,14 +103,26 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "42b8cdc7cb05e9d130501b5da4cca518b9a7d4eb44b93d1b5e03eeef8465b197",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): main's added quote and exception (a municipal regulation cannot cover the acts and works on the §§ 2 and 2/1 lists) is in art. 98 § 3; the Government's lists are still stated as powers."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2019-09-01",
+      "evidenceIds": ["e5"],
+      "note": "Start that Justel shows for Art. 98 §§ 2 and 2/1 of the Brussels Planning Code (CoBAT/BWRO) as changed by the ordinance of 30 November 2017. An earlier wording may have applied before. The transitional rules of that ordinance are not archived, so the position of applications and permits pending on that date is not verified."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  },
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the Government's permit-exemption lists of art. 98 §§ 2 and 2/1 with the separate art. 98 § 3 rule on permits imposed by an urban planning regulation; a blind Opus initial review (claude-w25-rev-b, package lp-d4c1d2332d3845fdaca51e34) asked for a split by paragraph. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-702735d2-b750-4d73-9d41-eddc3d656850",
+      "lk-9d974b1f-41fe-4f7c-8cb7-070d4c9f90fd"
+    ]
   }
 }

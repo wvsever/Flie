@@ -1,0 +1,1156 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d985ef2b10aed1093ed3a029",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-135"
+  },
+  "baseCommit": "4cae66be428cbbafababf25eeb485408e78a602b",
+  "startedAt": "2026-12-24T20:15:20Z",
+  "completedAt": "2026-12-24T20:28:00Z",
+  "assigned": [
+    "lk-05d437e1-cc45-4f66-b178-1580205c754c",
+    "lk-06fb7ff5-6abb-43d3-a52f-6e9fe93c9496",
+    "lk-1047a272-376a-499f-8d51-6bd4d2dc9235",
+    "lk-1a03bbd5-2088-4173-8b97-1de00f8663f1",
+    "lk-1af2efda-2c47-43b9-ad74-e0cc497d7367",
+    "lk-1fdbd7b4-b263-4a2d-9a2d-117c87016339",
+    "lk-9f1b2fae-9c5f-4a53-9ba0-5ea424a96a00",
+    "lk-a06d2f80-2afd-4ded-b225-aefc0d143dfd",
+    "lk-b68e7a09-68b0-43c6-a185-755829fa64f7",
+    "lk-bf145eca-9b34-403e-9e5f-a8b836a99397",
+    "lk-c0332389-1c02-4a20-803d-6cf748788e47",
+    "lk-c2469084-dcf0-4553-b949-e02e568f41a6",
+    "lk-c848b3ce-0bb0-466d-9312-39d4b8b84f54",
+    "lk-cd078988-1990-40e1-b673-275acc2a4cc0",
+    "lk-ce77620e-6d5e-4508-b7ea-494cb080cab9",
+    "lk-e756d723-a00b-47e0-bbfa-98e99aca33d9",
+    "lk-ec7e2a54-22ad-477b-b32c-25b671c25430",
+    "lk-f29bf17a-351c-480d-be8d-daf55b620ea2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05d437e1-cc45-4f66-b178-1580205c754c",
+      "inputSha256": "34d8b23003d7105570bd6042d00c855505f2398b6ac5296a7abd5c6a72fe742c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6c3a5a796689cd9026f09878",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4d9c72d026feba0b73018b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a80914146890347bdb8b39e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f32d216ce5d18a35607c7f36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81b4393afa584d062d51658b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a522126a276668ca13d2bfa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26e3d923dbdf881764266403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06b51c28954ff75ffe09610",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette originals and texts not archived in the repository were not consulted online."
+      ],
+      "notes": "The complete archived articles with their change markers and the archived change list or amending act were read. Not blind: the limitations text of the record mentions earlier review results.",
+      "attestation": {
+        "propositionSha256": "34d8b23003d7105570bd6042d00c855505f2398b6ac5296a7abd5c6a72fe742c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General VAT rule for taxable persons in Belgium; construction companies registered for VAT are covered.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-06fb7ff5-6abb-43d3-a52f-6e9fe93c9496",
+      "inputSha256": "7b28bb0ba2c850d10aad50f2ac1d972fa40af166716cf2a7f04f0c601d867016",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date 1 December 2025 is the start of a change to art. 7, § 1, first indent, of royal decree no. 7 only. The record quotes art. 7, § 2, not that indent. The latest start of the parts it quotes is 1 July 2021 (art. 5, § 1). The date is later than necessary; it does not hide the rule today and the note is open about it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 2021-07-01, or quote art. 7, § 1, first indent, in the record.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e11", "e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-318c3bbddf21c2cd19625114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-438615809ea8189c9384fcc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-690f76a43af3372e175fc2a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e95179e4daab693c0d3daa62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49b5abd89cb1a18285cb9e9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3592ac0a84f548cd6022d226",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a31d85bce4f133c1f2f3614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7db1baaa279066044fc67f10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f52833e3e663e87424465544",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49920c5381e52abb68ac4a9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2383cd38fa26357f05ac868",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85df159a46fefb2d4568ddee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a6eb3f4f433569347d7f6d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-674da04b5cd044c355157305",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b557e5c7378437665ed2893",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1d51391d5175782e3d1810",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f080fa8c8dc37d549af57322",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette originals and texts not archived in the repository were not consulted online."
+      ],
+      "notes": "The complete archived articles with their change markers and the archived change list or amending act were read. Not blind: the limitations text of the record mentions earlier review results.",
+      "attestation": {
+        "propositionSha256": "7b28bb0ba2c850d10aad50f2ac1d972fa40af166716cf2a7f04f0c601d867016",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General VAT rule for taxable persons in Belgium; construction companies registered for VAT are covered.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-1047a272-376a-499f-8d51-6bd4d2dc9235",
+      "inputSha256": "64954a84b5d56ef448780e658df18a041f47988655bedccdf22a92fe4994a9f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The change of 29 July 2025 inserted rubric XXXI, § 4, 3°, which the record does not use. The latest start among the quoted parts is 1 January 2024 (rubric XXXIII, § 1). The note also dates the quoted rubric XXXI statement from 1 January 2022, but the archived Dutch history shows \"vijftien jaar\" from that date and \"ten minste tien jaar\" only from 3 November 2022 (Act of 16 October 2022, art. 24). The date is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 2024-01-01 and state in the note that the ten-year wording of rubric XXXI applies from 3 November 2022.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e19", "e20", "e21"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f64f791b73d7098f91e37e86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a188ce5641f9866f023146a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b2428f0edff55728a43f562",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2155df82c96cc6c66329206",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c556d50e3e3e8ddfbb290de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e8c4ad337125be5a0cf0861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e15c94525a8e2f85026b45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dcf479a63bfc06b9638b523",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a12d6a8ccbb8932b0bdee247",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27fedc935397f5f955433953",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa002979271ad281f5ccb8f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e44a3123e3631afb13bbbb40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81db1d0359b655e9aa2cd765",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e34ad3b039afca59c7b70466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-befa5963b606e185aa395c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e868aaadc8be0eb66e83cd45",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette originals and texts not archived in the repository were not consulted online."
+      ],
+      "notes": "The complete archived articles with their change markers and the archived change list or amending act were read. Not blind: the limitations text of the record mentions earlier review results.",
+      "attestation": {
+        "propositionSha256": "64954a84b5d56ef448780e658df18a041f47988655bedccdf22a92fe4994a9f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rate rule applies to immovable work or dwelling supplies, or sets the rates in general, and so concerns construction companies.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-1a03bbd5-2088-4173-8b97-1de00f8663f1",
+      "inputSha256": "f9198cf629450f8cfabeff4729bdfaaf763a98dfbdc68167eb58f1d882b0625a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dadccee36c77188614aa7084",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8034927e497771840db3bb3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d25aa88322c644cc7617833d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b91e61049310f3d04325f324",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4e67538d675d6755c3383f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette originals and texts not archived in the repository were not consulted online."
+      ],
+      "notes": "The complete archived articles with their change markers and the archived change list or amending act were read. Not blind: the limitations text of the record mentions earlier review results.",
+      "attestation": {
+        "propositionSha256": "f9198cf629450f8cfabeff4729bdfaaf763a98dfbdc68167eb58f1d882b0625a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General VAT rule for taxable persons in Belgium; construction companies registered for VAT are covered.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-1af2efda-2c47-43b9-ad74-e0cc497d7367",
+      "inputSha256": "bd0ab7fa23f5d3d52284ab4730fad53d20d6ac20cf9c6c4ebc8f30fe8d52f00a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The change of 1 July 2022 to royal decree no. 4 concerned art. 9, §§ 2 and 3. The record quotes art. 9, § 1. The latest start of the parts it quotes is 1 April 2019 (arts. 6, 13 and 14). The date is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 2019-04-01 and correct the note.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e10", "e11", "e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc3fd80f846872cb6a417034",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d47da74da3c79055fb91f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f07d36a767a253068fa105d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f40f4ac7c0c54d7c1fe3402b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdf610e908a9116c8b785e1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a808bf4c20e25aaf271ab99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a961626093e2bc80300ce0a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1028fb8aa26fa375e6698fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd1dd0ddc0f50a00950dc06c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90cc1d0dab3d9bc6fcc2bdec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f193e6e479ea39362c7b560",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette originals and texts not archived in the repository were not consulted online."
+      ],
+      "notes": "The complete archived articles with their change markers and the archived change list or amending act were read. Not blind: the limitations text of the record mentions earlier review results.",
+      "attestation": {
+        "propositionSha256": "bd0ab7fa23f5d3d52284ab4730fad53d20d6ac20cf9c6c4ebc8f30fe8d52f00a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General VAT rule for taxable persons in Belgium; construction companies registered for VAT are covered.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-1fdbd7b4-b263-4a2d-9a2d-117c87016339",
+      "inputSha256": "ff9f014bb0956294c048ef3980068be8054b90c321c0940ea854f355db0fa434",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-356fc8a60f945f949721fe48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b39ac10f935bbe31eccbdbdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-218ab7d96c20f307e1509ece",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76dba0e00e4a99ee3ccddb86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc9023f6ded618ada551c22a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad5b376242fb0b5116ac3ab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e1b693d6fa0fe71ae6dbd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1478ea7b84df41c2221b92bf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette originals and texts not archived in the repository were not consulted online."
+      ],
+      "notes": "The complete archived articles with their change markers and the archived change list or amending act were read. Not blind: the limitations text of the record mentions earlier review results.",
+      "attestation": {
+        "propositionSha256": "ff9f014bb0956294c048ef3980068be8054b90c321c0940ea854f355db0fa434",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General VAT rule for taxable persons in Belgium; construction companies registered for VAT are covered.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-9f1b2fae-9c5f-4a53-9ba0-5ea424a96a00",
+      "inputSha256": "93d439145cbee6986c44357560c987f68335c59311c052e3a87efb155104e6fb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8a20c6c79a2692f828fea34e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b07af960c3392cd5c77418c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-def6ad8cdfdaa49ee81d8424",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7c5a4c45d5e9d88b22bd4dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette originals and texts not archived in the repository were not consulted online."
+      ],
+      "notes": "The complete archived articles with their change markers and the archived change list or amending act were read. Not blind: the limitations text of the record mentions earlier review results.",
+      "attestation": {
+        "propositionSha256": "93d439145cbee6986c44357560c987f68335c59311c052e3a87efb155104e6fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General VAT rule for taxable persons in Belgium; construction companies registered for VAT are covered.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a06d2f80-2afd-4ded-b225-aefc0d143dfd",
+      "inputSha256": "80ef332603eec204f4253b9e00d069306cae5e7dd05efa9d94bfcde9435de554",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3ccd374d0a85ceb5fa1d11d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c6765130b3fe433306a5fec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52c1f31e13e0c2695d9172e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a31c7e1581abbd546cd69e2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4bb6d596aaa40bb947acde1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b90e52e3caeedf4b80665f62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a4a4576c251256c16cd56cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30443adcd3e7263ffa111c65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d92e9d8e6bb36917069d1f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48445c5e7dbca5a043e5a67a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-290839df8e4912b3201c878f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette originals and texts not archived in the repository were not consulted online."
+      ],
+      "notes": "The complete archived articles with their change markers and the archived change list or amending act were read. Not blind: the limitations text of the record mentions earlier review results.",
+      "attestation": {
+        "propositionSha256": "80ef332603eec204f4253b9e00d069306cae5e7dd05efa9d94bfcde9435de554",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General VAT rule for taxable persons in Belgium; construction companies registered for VAT are covered.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b68e7a09-68b0-43c6-a185-755829fa64f7",
+      "inputSha256": "17cff6913947acb0f856ec77e1a02df2706eec68b8764809eb191bf4c6012808",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4e113f74759e7e2e57f1a68f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f335057a1d01b2c3a2adc7c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a39ea699d1d6f307a0b8ce63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e8204acd40d9c8b529a5714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8830166444428cbb674d8c4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecaac85ae3a872b49a845c6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15f80c1e3ca89d620df78b63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e160e49746aaae7caf3eebbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9297b53f86ef70b63e8403b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60b2fe31ad61302678134aec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-366a776c4664c6d9debe0bb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette originals and texts not archived in the repository were not consulted online."
+      ],
+      "notes": "The complete archived articles with their change markers and the archived change list or amending act were read. Not blind: the limitations text of the record mentions earlier review results.",
+      "attestation": {
+        "propositionSha256": "17cff6913947acb0f856ec77e1a02df2706eec68b8764809eb191bf4c6012808",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General VAT rule for taxable persons in Belgium; construction companies registered for VAT are covered.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-bf145eca-9b34-403e-9e5f-a8b836a99397",
+      "inputSha256": "deffea95b2660cbb551cbe073927eca2470513e22146ad4674c1aa251db2303f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6a17553c9ba56dd27cdbc6eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a4ae6293fc8ec3a5e3c8267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e27a06c6a7859215e23da0f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07fbe2da04a5fee8cd46a6f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette originals and texts not archived in the repository were not consulted online."
+      ],
+      "notes": "The complete archived articles with their change markers and the archived change list or amending act were read. Not blind: the limitations text of the record mentions earlier review results.",
+      "attestation": {
+        "propositionSha256": "deffea95b2660cbb551cbe073927eca2470513e22146ad4674c1aa251db2303f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General VAT rule for taxable persons in Belgium; construction companies registered for VAT are covered.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-c0332389-1c02-4a20-803d-6cf748788e47",
+      "inputSha256": "ee6e0edc95db6f98784f62c6e652da1c02b6bcf40559e8614a1872112eeb3a0a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4e113f74759e7e2e57f1a68f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f335057a1d01b2c3a2adc7c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a39ea699d1d6f307a0b8ce63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0206eed09bdd7a66095fd298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9eb900ce133a2644c65ee883",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e160e49746aaae7caf3eebbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e8204acd40d9c8b529a5714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9297b53f86ef70b63e8403b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60b2fe31ad61302678134aec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-366a776c4664c6d9debe0bb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette originals and texts not archived in the repository were not consulted online."
+      ],
+      "notes": "The complete archived articles with their change markers and the archived change list or amending act were read. Not blind: the limitations text of the record mentions earlier review results.",
+      "attestation": {
+        "propositionSha256": "ee6e0edc95db6f98784f62c6e652da1c02b6bcf40559e8614a1872112eeb3a0a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General VAT rule for taxable persons in Belgium; construction companies registered for VAT are covered.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-c2469084-dcf0-4553-b949-e02e568f41a6",
+      "inputSha256": "14f95c939caa30c7f704603fe1b889c2c979e31c14294fe9acf020ea74749156",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-933cb9c3ba62f7088d9522c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6e05fab88fc1d9dded70856",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed16a020aecb5a423713e95b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03e02251a563f83662166220",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efa6c346355cc68da82a03c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71544cfb96ea595e46ca3f3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c7a46c0c15d2d8fd6d2382",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette originals and texts not archived in the repository were not consulted online."
+      ],
+      "notes": "The complete archived articles with their change markers and the archived change list or amending act were read. Not blind: the limitations text of the record mentions earlier review results.",
+      "attestation": {
+        "propositionSha256": "14f95c939caa30c7f704603fe1b889c2c979e31c14294fe9acf020ea74749156",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General VAT rule for taxable persons in Belgium; construction companies registered for VAT are covered.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-c848b3ce-0bb0-466d-9312-39d4b8b84f54",
+      "inputSha256": "d6367f582bc6e9c95922ed2391716bbb8a01c1bdd95fd0cde2c3f91541b8bd38",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-efa6c346355cc68da82a03c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec071fd810d3d78b2664b83e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f028739cbb30f13af5a38456",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f82a8698ac2f95bb6c4152",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e02251a563f83662166220",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette originals and texts not archived in the repository were not consulted online."
+      ],
+      "notes": "The complete archived articles with their change markers and the archived change list or amending act were read. Not blind: the limitations text of the record mentions earlier review results.",
+      "attestation": {
+        "propositionSha256": "d6367f582bc6e9c95922ed2391716bbb8a01c1bdd95fd0cde2c3f91541b8bd38",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General VAT rule for taxable persons in Belgium; construction companies registered for VAT are covered.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-cd078988-1990-40e1-b673-275acc2a4cc0",
+      "inputSha256": "20c0b3ee10231f32b6c79c0cafb1bb6c9bc1e644b9e861e73e739272eaca636a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e7ffb5dbd2713ae788cabe24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6a5d0a5941dc6a4bae4b48d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c7d6e582e22a7441163463",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a17553c9ba56dd27cdbc6eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a4ae6293fc8ec3a5e3c8267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bed6a4138af7f903fe35306",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette originals and texts not archived in the repository were not consulted online."
+      ],
+      "notes": "The complete archived articles with their change markers and the archived change list or amending act were read. Not blind: the limitations text of the record mentions earlier review results.",
+      "attestation": {
+        "propositionSha256": "20c0b3ee10231f32b6c79c0cafb1bb6c9bc1e644b9e861e73e739272eaca636a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General VAT rule for taxable persons in Belgium; construction companies registered for VAT are covered.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ce77620e-6d5e-4508-b7ea-494cb080cab9",
+      "inputSha256": "1e0d245320d082d5ec06bdba58986e3b7e408be9bccd3b48e494416d9c01ac1e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-599ea006efc01c22d788d40c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-130e82c07914090e3eba3078",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1217386f61821d99bac18c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7aa01d120d3d5ec68ca58d4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbf508876d0d8471419a933e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b2faffdc329d8048e5794e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-335762c2347866f117593430",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b759e9d21fd65b3cd5946c95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60b2fe31ad61302678134aec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-366a776c4664c6d9debe0bb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4511c83df1f8a6ae82ab4ea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette originals and texts not archived in the repository were not consulted online."
+      ],
+      "notes": "The complete archived articles with their change markers and the archived change list or amending act were read. Not blind: the limitations text of the record mentions earlier review results.",
+      "attestation": {
+        "propositionSha256": "1e0d245320d082d5ec06bdba58986e3b7e408be9bccd3b48e494416d9c01ac1e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General VAT rule for taxable persons in Belgium; construction companies registered for VAT are covered.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-e756d723-a00b-47e0-bbfa-98e99aca33d9",
+      "inputSha256": "69ca93d88ffe88886e16ace381daf25308f01ca640a62d4be3176ff08595a999",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8c1c6dc76e5e99c17b14fd8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c5229b2dca3cb476f6c131a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbcef8d964173aa61ffc9366",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a20c6c79a2692f828fea34e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b07af960c3392cd5c77418c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c7776019885b982f6f4598c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9297b53f86ef70b63e8403b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60b2fe31ad61302678134aec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-366a776c4664c6d9debe0bb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette originals and texts not archived in the repository were not consulted online."
+      ],
+      "notes": "The complete archived articles with their change markers and the archived change list or amending act were read. Not blind: the limitations text of the record mentions earlier review results.",
+      "attestation": {
+        "propositionSha256": "69ca93d88ffe88886e16ace381daf25308f01ca640a62d4be3176ff08595a999",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General VAT rule for taxable persons in Belgium; construction companies registered for VAT are covered.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ec7e2a54-22ad-477b-b32c-25b671c25430",
+      "inputSha256": "f39430bd2d141c03661769ddec3b05d0a49823cc3b37b270bea816a603252687",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e27a06c6a7859215e23da0f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07fbe2da04a5fee8cd46a6f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ddbe09acc8c7ed1f0d867e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4877b1eacf1f90c821de6c99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db337d65d26a0b09a8da8b24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ab068acc0109526a21a1709",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96e5c53838d8badc82bf7844",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f2d4a351db405ca734254d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9297b53f86ef70b63e8403b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60b2fe31ad61302678134aec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-366a776c4664c6d9debe0bb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20d17cb868755a1af80b38ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5b2eea4771183055b2031ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52d8c04a67113936adb40c8c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette originals and texts not archived in the repository were not consulted online."
+      ],
+      "notes": "The complete archived articles with their change markers and the archived change list or amending act were read. Not blind: the limitations text of the record mentions earlier review results.",
+      "attestation": {
+        "propositionSha256": "f39430bd2d141c03661769ddec3b05d0a49823cc3b37b270bea816a603252687",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General VAT rule for taxable persons in Belgium; construction companies registered for VAT are covered.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f29bf17a-351c-480d-be8d-daf55b620ea2",
+      "inputSha256": "b4aa8d4742e90f2a6b2270889b351a50f7c51e779f1cd80e86b5b9df511ef211",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fb248562aa689b69141f5ab2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3580d28231d604597bce8926",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9297b53f86ef70b63e8403b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette originals and texts not archived in the repository were not consulted online."
+      ],
+      "notes": "The complete archived articles with their change markers and the archived change list or amending act were read. Not blind: the limitations text of the record mentions earlier review results.",
+      "attestation": {
+        "propositionSha256": "b4aa8d4742e90f2a6b2270889b351a50f7c51e779f1cd80e86b5b9df511ef211",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General VAT rule for taxable persons in Belgium; construction companies registered for VAT are covered.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4cae66be428cbbafababf25eeb485408e78a602b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4cae66be428cbbafababf25eeb485408e78a602b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.8
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "programme-act-2025-07-18",
+      "sourceSha256": "285f1f74b665807e81ffec4a26c47557ad2ef6c3aadf671bd2cbcede71c33810"
+    },
+    {
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "sourceSha256": "5aa080be6cdb28392a4e7d1f0dcdda25f4d5f54a95dfd3d1b8bc80976e739034"
+    },
+    {
+      "sourceId": "vat-act-2026-02-10",
+      "sourceSha256": "7ebe749abba7f864283644c9a0677ebc1672f9d90cb50b1c938afb48713e0a87"
+    },
+    {
+      "sourceId": "vat-revisions-royal-decree-2019-05-12",
+      "sourceSha256": "8a99da9011ab67147f92751614f46b7b22d44dfc9381b74878d1142168d475aa"
+    },
+    {
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32"
+    },
+    {
+      "sourceId": "vat-royal-decree-3",
+      "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb"
+    },
+    {
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472"
+    }
+  ]
+}

@@ -35,7 +35,13 @@ export interface PublicEvent {
   /** The site a supervisor recorded it from; null when the office did. */
   readonly siteLabel: string | null;
   readonly version: number;
+  /** The ids of its stored photos (ADR 0189); missing in a page kept before there were any. */
+  readonly photos?: readonly string[];
 }
+
+/** As many photos as the server takes with one event. */
+export const EVENT_PHOTOS = 10;
+export const eventPhotoOwner = (id: string): string => `/public-events/${id}`;
 
 /** Arts. 38/14 and 38/15: days to report facts and, in brief, what they do to time and cost. */
 export const REPORT_DAYS = 30;

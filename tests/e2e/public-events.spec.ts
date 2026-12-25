@@ -1,6 +1,11 @@
 import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
+const PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+  'base64',
+);
+
 // BC43, ADR 0097: the office records an oral order on public works, sees the 48 hours and drafts
 // the letter.
 test('an oral order shows its 48 hours and a draft letter', async ({ page }, info) => {
@@ -101,9 +106,15 @@ test('a supervisor records an oral order on site without a signal, and the offic
   const recorded = sam.locator('[data-event]').filter({ hasText: what });
   await expect(recorded).toContainText('waiting to be sent');
   await expect(recorded).toContainText('by 5 Mar 2026 at 10:00 (48 hours)');
+  // A photo waits with the event it belongs to (ADR 0189).
+  await recorded
+    .getByLabel('Add photo')
+    .setInputFiles({ name: 'drain.png', mimeType: 'image/png', buffer: PNG });
+  await expect(recorded).toContainText('Photo waiting to upload.');
   await samContext.setOffline(false);
   await sam.evaluate(() => window.dispatchEvent(new Event('online')));
   await expect(recorded).not.toContainText('waiting to be sent', { timeout: 30_000 });
+  await expect(recorded.getByRole('img')).toBeVisible({ timeout: 30_000 });
   await sam.reload();
   await expect(recorded).toHaveCount(1);
   expect(
@@ -124,7 +135,8 @@ test('a supervisor records an oral order on site without a signal, and the offic
   const event = row.locator('[data-event]').filter({ hasText: what });
   await expect(event).toHaveCount(1);
   await expect(event).toContainText('Recorded on site: Harbour Lane 12 (demo)');
-  await event.getByRole('button', { name: /^Remove/ }).click();
+  await expect(event.getByRole('img')).toBeVisible();
+  await event.getByRole('button', { name: /^Remove: |^Remove$|^Remove(?! photo)/ }).click();
   await expect(event).toHaveCount(0);
   // Leaves the project as it was, unless another run still has events on it.
   await admin.evaluate(

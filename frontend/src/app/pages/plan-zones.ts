@@ -473,6 +473,7 @@ export class PlanZones {
               ? ''
               : euroLabel(vehicle.euroStandard),
       });
+    if (criterion.access === 'derogation') return this.i18n.t('planZones.why.derogation', { date });
     return this.i18n.t('planZones.why.banned', {
       date,
       fuel: this.i18n.t(fuelKey(criterion.fuel)),

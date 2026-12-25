@@ -1,0 +1,1026 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-33e272f15db2d36c55bc7bf4",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-176"
+  },
+  "baseCommit": "726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+  "startedAt": "2026-12-25T01:56:37Z",
+  "completedAt": "2026-12-25T02:06:56Z",
+  "assigned": [
+    "lk-9acb01e6-73d2-48b6-9fa1-fc7ab2e10006",
+    "lk-9f21e4c7-a6c2-48f1-9bd3-d1e7a3b20002",
+    "lk-a2d8c3f1-a6c2-48f1-9bd3-d1e7a3b20003",
+    "lk-a83c907e-e25a-4b13-8c40-8df9b31c0007",
+    "lk-b5f38d72-a16b-46c8-8d3f-7c9e24b10001",
+    "lk-b6d3c8a1-a6c2-48f1-9bd3-d1e7a3b20005",
+    "lk-b72a98d1-73d2-48b6-9fa1-fc7ab2e10007",
+    "lk-b745e90c-a39d-4c72-9b56-8e21d4f9a009",
+    "lk-bde4318c-e25a-4b13-8c40-8df9b31c0008",
+    "lk-c39f11a7-e25a-4b13-8c40-8df9b31c0009",
+    "lk-c81d2fa0-e16a-4db8-9ac3-d0a3b7c10001",
+    "lk-c8a9d1f6-a6c2-48f1-9bd3-d1e7a3b20001",
+    "lk-ca3b61e4-0c9d-4ad2-91b5-ade8b4e10001",
+    "lk-d04f27ab-e25a-4b13-8c40-8df9b31c0005",
+    "lk-d1b3a5f8-73d2-48b6-9fa1-fc7ab2e10005",
+    "lk-d1b3c72e-e17b-4a6c-9d32-f8b2a1c90003"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9acb01e6-73d2-48b6-9fa1-fc7ab2e10006",
+      "inputSha256": "612713ba3bbd6c4103ec4fdf354e749a2b7ab618b52ec7d55a56d51738cb56e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date is the consolidation date, an upper bound, and is later than necessary. The quoted wording comes from Regulation (EU) 2020/1054, published on 31 July 2020. A summary of the legislation.gov.uk copy of that Regulation says that it entered into force on the twentieth day after publication, so about 20 August 2020; only point 15 of Article 1 and point 12 of Article 2 start on 31 December 2024. I did not read that clause verbatim and it is not archived. The note is honest about the upper bound and the rule is not hidden today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Archive Regulation (EU) 2020/1054 and, once Article 3 is confirmed, use its entry-into-force date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f4f37bb7faea5ce62cab6e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e91e318ee20845929306966",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5498413ebd51948f8f2f01d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the consolidation of 31 December 2024",
+        "Regulation (EU) 2020/1054 (not archived; EUR-Lex page returned no article text)"
+      ],
+      "notes": "Article read with its amendment markers in the archived consolidation; see the finding on the date.",
+      "attestation": {
+        "propositionSha256": "612713ba3bbd6c4103ec4fdf354e749a2b7ab618b52ec7d55a56d51738cb56e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company that runs vehicles within its scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9f21e4c7-a6c2-48f1-9bd3-d1e7a3b20002",
+      "inputSha256": "584c4b66bbd11603105d5f3f2bef16c816060b0feb14392fedffc1dabd8729fe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the consolidation of 31 December 2024"
+      ],
+      "notes": "Marker checked in the archived consolidation: the quoted text is original (B). Article 29 gives 11 April 2007 and does not except this provision.",
+      "attestation": {
+        "propositionSha256": "584c4b66bbd11603105d5f3f2bef16c816060b0feb14392fedffc1dabd8729fe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company that runs vehicles within its scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a2d8c3f1-a6c2-48f1-9bd3-d1e7a3b20003",
+      "inputSha256": "bdde3b5a4a4bd9b046546b1735847a5e34c5fca9fc77cb8f4870789f9a896708",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the consolidation of 31 December 2024"
+      ],
+      "notes": "Marker checked in the archived consolidation: the quoted text is original (B). Article 29 gives 11 April 2007 and does not except this provision.",
+      "attestation": {
+        "propositionSha256": "bdde3b5a4a4bd9b046546b1735847a5e34c5fca9fc77cb8f4870789f9a896708",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company that runs vehicles within its scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a83c907e-e25a-4b13-8c40-8df9b31c0007",
+      "inputSha256": "a5d13edd7a705553cdbf1c512df629a55c3eed2c194a4a98495d221912be3380",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "1 July 2026 is the start of one scope limb only (goods vehicles above 2.5 tonnes in international transport or cabotage). The daily rest rule itself is original text in force since 11 April 2007 for goods vehicles above 3.5 tonnes. The date is late for the main rule; the note says so and the rule is not hidden today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e46"],
+          "proposedCorrection": "Consider a separate record for the 2.5 tonne limb, so that the main rule can carry its own earlier date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6bbf35cc84010e87882d6657",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-049ebe81938ca8b78a3398aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4455dd00a60f7c85e5ad38fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e60dff5f537b72c9c446f65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345226454060e9557c296290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c562f964167e98419e6f45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d96c1641e3841350bc57929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a694eb58040964469d49c634",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09a4cf69ec9516bcb5d89211",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc58449cd239f4a6ffd73dcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57ee29088d55ec48907a3ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6316fc95ea0abb21d980d630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c229ad25139764327c724ff8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f4f37bb7faea5ce62cab6e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ff0c1e7397c9c4c9bb49df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdd2c8e75b666f73db082cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8523fa06c755b5e67b95210d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcce1177c6d43776cb12719f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba841f428c0b5094a4612144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e91e318ee20845929306966",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5498413ebd51948f8f2f01d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the consolidation of 31 December 2024",
+        "Regulation (EU) 2020/1054 (not archived; EUR-Lex page returned no article text)"
+      ],
+      "notes": "Article read with its amendment markers in the archived consolidation; see the finding on the date.",
+      "attestation": {
+        "propositionSha256": "a5d13edd7a705553cdbf1c512df629a55c3eed2c194a4a98495d221912be3380",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company that runs vehicles within its scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b5f38d72-a16b-46c8-8d3f-7c9e24b10001",
+      "inputSha256": "d09fe8072b06c3abde03229143a718bde3fc0fe160bd3c44c912b6f847ea91c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e617ee7b741313f1d1130d7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-031606a623d029d7b553eb17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89157d453c5f447969795d2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the consolidation of 31 December 2024"
+      ],
+      "notes": "Marker checked in the archived consolidation: the quoted text is original (B). Article 29 gives 11 April 2007 and does not except this provision.",
+      "attestation": {
+        "propositionSha256": "d09fe8072b06c3abde03229143a718bde3fc0fe160bd3c44c912b6f847ea91c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company that runs vehicles within its scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b6d3c8a1-a6c2-48f1-9bd3-d1e7a3b20005",
+      "inputSha256": "7d2e994147ab64add2a2c62d0e460aed133593f4c60d97cc7cbcca4d5a97139f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-09a4cf69ec9516bcb5d89211",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc58449cd239f4a6ffd73dcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57ee29088d55ec48907a3ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the consolidation of 31 December 2024"
+      ],
+      "notes": "Marker checked in the archived consolidation: the quoted text is original (B). Article 29 gives 11 April 2007 and does not except this provision.",
+      "attestation": {
+        "propositionSha256": "7d2e994147ab64add2a2c62d0e460aed133593f4c60d97cc7cbcca4d5a97139f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company that runs vehicles within its scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b72a98d1-73d2-48b6-9fa1-fc7ab2e10007",
+      "inputSha256": "9655877755c2485f11dc15629ed81d256e0480ffba9a939ef7d04e086c720e3c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date is the consolidation date, an upper bound, and is later than necessary. The quoted wording comes from Regulation (EU) 2020/1054, published on 31 July 2020. A summary of the legislation.gov.uk copy of that Regulation says that it entered into force on the twentieth day after publication, so about 20 August 2020; only point 15 of Article 1 and point 12 of Article 2 start on 31 December 2024. I did not read that clause verbatim and it is not archived. The note is honest about the upper bound and the rule is not hidden today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Archive Regulation (EU) 2020/1054 and, once Article 3 is confirmed, use its entry-into-force date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4e0ba37c246db2f8ff62221",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe02e3bd2085c3b741d9608b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dc1967ce4e34520ac468825",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e91e318ee20845929306966",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5498413ebd51948f8f2f01d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the consolidation of 31 December 2024",
+        "Regulation (EU) 2020/1054 (not archived; EUR-Lex page returned no article text)"
+      ],
+      "notes": "Article read with its amendment markers in the archived consolidation; see the finding on the date.",
+      "attestation": {
+        "propositionSha256": "9655877755c2485f11dc15629ed81d256e0480ffba9a939ef7d04e086c720e3c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company that runs vehicles within its scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b745e90c-a39d-4c72-9b56-8e21d4f9a009",
+      "inputSha256": "8758765400d6732d53d66fbbb6430bbcf278178f3f50df0030dc4ce45cc10fd9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-692f602701e8a677534ade7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4f7fe687f7fd7a1768902ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bbf35cc84010e87882d6657",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the consolidation of 31 December 2024"
+      ],
+      "notes": "Marker checked in the archived consolidation: the quoted text is original (B). Article 29 gives 11 April 2007 and does not except this provision.",
+      "attestation": {
+        "propositionSha256": "8758765400d6732d53d66fbbb6430bbcf278178f3f50df0030dc4ce45cc10fd9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company that runs vehicles within its scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bde4318c-e25a-4b13-8c40-8df9b31c0008",
+      "inputSha256": "04b822ece6d24a83f3becac72e5704852e649e8ae3d791d2b60473cddad04198",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6bbf35cc84010e87882d6657",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-049ebe81938ca8b78a3398aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4455dd00a60f7c85e5ad38fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the consolidation of 31 December 2024"
+      ],
+      "notes": "Marker checked in the archived consolidation: the quoted text is original (B). Article 29 gives 11 April 2007 and does not except this provision.",
+      "attestation": {
+        "propositionSha256": "04b822ece6d24a83f3becac72e5704852e649e8ae3d791d2b60473cddad04198",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company that runs vehicles within its scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c39f11a7-e25a-4b13-8c40-8df9b31c0009",
+      "inputSha256": "eba3d617c6134560da6ae631ec2ec2520d5418af2177cfe6fdd54f8e74c0aff4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a694eb58040964469d49c634",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09a4cf69ec9516bcb5d89211",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc58449cd239f4a6ffd73dcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the consolidation of 31 December 2024"
+      ],
+      "notes": "Marker checked in the archived consolidation: the quoted text is original (B). Article 29 gives 11 April 2007 and does not except this provision.",
+      "attestation": {
+        "propositionSha256": "eba3d617c6134560da6ae631ec2ec2520d5418af2177cfe6fdd54f8e74c0aff4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company that runs vehicles within its scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c81d2fa0-e16a-4db8-9ac3-d0a3b7c10001",
+      "inputSha256": "3923077b737afad9fdc5e9ba66e302ee54062cfb6f901786b2800110aea45ef3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f35a479a4a1a4154b9473965",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18602c49d135914bb55807d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d58d4c99c8b96a7c326aac81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived consolidation of 20 November 2024 (corrigenda C1 and C2 included)"
+      ],
+      "notes": "Articles 69 and 71 and the quoted provision read. 11 December 2027 is the general date; the provision is not in Article 14 or Chapter IV, which start earlier. A web search on 25 December 2026 showed no postponement (a law firm page of July 2026 repeats the dates); not checked in the Official Journal.",
+      "attestation": {
+        "propositionSha256": "3923077b737afad9fdc5e9ba66e302ee54062cfb6f901786b2800110aea45ef3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company only if it makes, imports, sells or substantially modifies covered digital products.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c8a9d1f6-a6c2-48f1-9bd3-d1e7a3b20001",
+      "inputSha256": "b388cfbd18bcfc2707bc3ee5e94574ccc5ce2f5a5ffc79a9fc4e7c5e1c6c28fc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date is the consolidation date, an upper bound, and is later than necessary. The quoted wording comes from Regulation (EU) 2020/1054, published on 31 July 2020. A summary of the legislation.gov.uk copy of that Regulation says that it entered into force on the twentieth day after publication, so about 20 August 2020; only point 15 of Article 1 and point 12 of Article 2 start on 31 December 2024. I did not read that clause verbatim and it is not archived. The note is honest about the upper bound and the rule is not hidden today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Archive Regulation (EU) 2020/1054 and, once Article 3 is confirmed, use its entry-into-force date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e91e318ee20845929306966",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5498413ebd51948f8f2f01d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the consolidation of 31 December 2024",
+        "Regulation (EU) 2020/1054 (not archived; EUR-Lex page returned no article text)"
+      ],
+      "notes": "Article read with its amendment markers in the archived consolidation; see the finding on the date.",
+      "attestation": {
+        "propositionSha256": "b388cfbd18bcfc2707bc3ee5e94574ccc5ce2f5a5ffc79a9fc4e7c5e1c6c28fc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company that runs vehicles within its scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ca3b61e4-0c9d-4ad2-91b5-ade8b4e10001",
+      "inputSha256": "9adc4eae38210ac90ac1164554b96c0ddd4526769ce713982dd0011836b8f025",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5b0479adce21af9418bb085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived consolidation of 20 November 2024 (corrigenda C1 and C2 included)"
+      ],
+      "notes": "Articles 69 and 71 and the quoted provision read. 11 December 2027 is the general date; the provision is not in Article 14 or Chapter IV, which start earlier. A web search on 25 December 2026 showed no postponement (a law firm page of July 2026 repeats the dates); not checked in the Official Journal.",
+      "attestation": {
+        "propositionSha256": "9adc4eae38210ac90ac1164554b96c0ddd4526769ce713982dd0011836b8f025",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company only if it makes, imports, sells or substantially modifies covered digital products.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d04f27ab-e25a-4b13-8c40-8df9b31c0005",
+      "inputSha256": "9c37849f5831721416d8d98adb42192b77ff9cf9741f7d8b8da5642d8f33e5f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d445853fecedb4d36358a8b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-024cd3fb60c54c8281103724",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a64c4fd7451e46c5aa055a30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived consolidation of 20 November 2024 (corrigenda C1 and C2 included)"
+      ],
+      "notes": "Articles 69 and 71 and the quoted provision read. 11 December 2027 is the general date; the provision is not in Article 14 or Chapter IV, which start earlier. A web search on 25 December 2026 showed no postponement (a law firm page of July 2026 repeats the dates); not checked in the Official Journal.",
+      "attestation": {
+        "propositionSha256": "9c37849f5831721416d8d98adb42192b77ff9cf9741f7d8b8da5642d8f33e5f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company only if it makes, imports, sells or substantially modifies covered digital products.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d1b3a5f8-73d2-48b6-9fa1-fc7ab2e10005",
+      "inputSha256": "d97c88f654341296eeece3ec3332b43742d31a66c958f4f8f67d9813cfdfa208",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date is the consolidation date, an upper bound, and is later than necessary. The quoted wording comes from Regulation (EU) 2020/1054, published on 31 July 2020. A summary of the legislation.gov.uk copy of that Regulation says that it entered into force on the twentieth day after publication, so about 20 August 2020; only point 15 of Article 1 and point 12 of Article 2 start on 31 December 2024. I did not read that clause verbatim and it is not archived. The note is honest about the upper bound and the rule is not hidden today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Archive Regulation (EU) 2020/1054 and, once Article 3 is confirmed, use its entry-into-force date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-57ee29088d55ec48907a3ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09a4cf69ec9516bcb5d89211",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc58449cd239f4a6ffd73dcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e91e318ee20845929306966",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5498413ebd51948f8f2f01d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the consolidation of 31 December 2024",
+        "Regulation (EU) 2020/1054 (not archived; EUR-Lex page returned no article text)"
+      ],
+      "notes": "Article read with its amendment markers in the archived consolidation; see the finding on the date.",
+      "attestation": {
+        "propositionSha256": "d97c88f654341296eeece3ec3332b43742d31a66c958f4f8f67d9813cfdfa208",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company that runs vehicles within its scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d1b3c72e-e17b-4a6c-9d32-f8b2a1c90003",
+      "inputSha256": "6ad07d97e58f1b83e0ab710297095d8b125a81c618e5864dad8124335402461a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "4 January 2025 is the consolidation date of the EU-UK agreement, which only an exception quotes. The main rule, Article 2(3)(a), is original text in force since 11 April 2007. The date is an upper bound and later than necessary; the note says so and the rule is not hidden today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15", "e16"],
+          "proposedCorrection": "Establish the actual start of the EU-UK agreement from an archived notice and use that date for the exception."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e60dff5f537b72c9c446f65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee1d6d2d7898596b18cc5e34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d19caa3ae5911eeec2c972f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-483fc1b4e70cb7186dd01e09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66b639eaab12fb48807e7b47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba029f5fd98afc8ee61667b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0db17f2263a90993e3322299",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ff0c1e7397c9c4c9bb49df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdd2c8e75b666f73db082cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d32df367b4c59817aa3c709f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91ef9306fc5b68509d78631d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44e38440c95a93735c4bd24d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca7511be35c6543ff4599218",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89adca8cc4e020f8f2bb30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the consolidation of 31 December 2024",
+        "Regulation (EU) 2020/1054 (not archived; EUR-Lex page returned no article text)"
+      ],
+      "notes": "Article read with its amendment markers in the archived consolidation; see the finding on the date.",
+      "attestation": {
+        "propositionSha256": "6ad07d97e58f1b83e0ab710297095d8b125a81c618e5864dad8124335402461a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company that runs vehicles within its scope.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.4
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    },
+    {
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+    },
+    {
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "sourceSha256": "4ff076f13a5a4428d89b6b1e2e9b743c23b07b6470da65e60d35b1accdab2516"
+    },
+    {
+      "sourceId": "tachograph-royal-decree-2016",
+      "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425"
+    }
+  ]
+}

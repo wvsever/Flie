@@ -211,3 +211,23 @@ Accepted by the agent on 24 December 2026 with [ADR 0176](0176-technicians-job-p
 ## Amendment: a worker's own catch-up rest (24 December 2026)
 
 Accepted by the agent on 24 December 2026 with the amendment of [ADR 0044](0044-working-time-advice.md). One more card, off by default: whether workers see their own catch-up rest for Sunday and public-holiday work on Today (`workerCatchUp`, a row of `company_choice_values`). A body without the field keeps its stored value.
+
+## Amendment: photos of a signed fire permission (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0189](0189-photos-of-events-and-signed-papers.md). One more card, off by default: whether the company keeps photos of a signed fire permission (`signedPaperPhotos`, a row of `company_choice_values`). A body without the field keeps its stored value.
+
+## Amendment: letters by e-mail (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0190](0190-letters-by-email.md). One more card, off by default: whether administrators e-mail letters from Flie (`letterMails`, a row of `company_choice_values`). A body without the field keeps its stored value.
+
+## Amendment: a reminder about the control card (24 December 2026)
+
+Accepted by the agent with the amendment of [ADR 0091](0091-weather-stops.md). One more card, off by default: whether a worker who comes back after a weather day sees a reminder about the control card (`weatherReturn`, a row of `company_choice_values`). A body without the field keeps its stored value.
+
+## Amendment: defects reported by customers (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0193](0193-defects-reported-by-customers.md). One more card, off by default: whether a customer reports a defect from their own area (`customerDefects`, a row of `company_choice_values`). It needs `afterSales` too. A body without the field keeps its stored value.
+
+## Amendment: own asbestos removal (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0198](0198-own-asbestos-removal-and-coordinator-file.md). One more card, off by default: whether the company records asbestos it removes itself (`asbestosRemoval`, a row of `company_choice_values`). It needs `asbestosCheck` too. A body without the field keeps its stored value.

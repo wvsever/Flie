@@ -58,6 +58,7 @@ describe('public events', () => {
         id,
         worksiteId: null,
         siteLabel: null,
+        photos: [],
       },
     ]);
     expect(await refusal(await put(path, facts({ description: 'Other' })))).toEqual([
@@ -212,6 +213,7 @@ describe('public events recorded on site', () => {
     expect(shown[0]).toEqual({
       ...seen(id, { description: 'Move the manhole (synthetic)', effect: null }),
       sentOn: '2026-01-06',
+      photos: [],
     });
     // Switched off, the site reads and adds nothing; a repeat is still confirmed.
     await choose(false);

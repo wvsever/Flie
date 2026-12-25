@@ -4,6 +4,7 @@ import {
   dueState,
   type InspectionVisit,
   type SiteRepair,
+  type VisitItem,
   type VisitLetter,
   type VisitLine,
 } from './inspection-visit-rules';
@@ -14,6 +15,10 @@ export function dueText(line: VisitLine | SiteRepair, today: string, i18n: I18n)
   const day = line.doneOn ?? line.dueOn;
   return i18n.t(`visitsBy.due.${state}`, { day: day === null ? '' : i18n.formatLocalDate(day) });
 }
+
+/** The snag or equipment inspection a line names as its proof. */
+export const itemText = ({ label, day }: VisitItem, i18n: I18n): string =>
+  day === null ? label : `${label}, ${i18n.formatLocalDate(day)}`;
 
 /** What a letter about a fine asks, and by when. */
 export function letterLines(letter: VisitLetter, i18n: I18n): string[] {

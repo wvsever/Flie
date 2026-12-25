@@ -3,6 +3,7 @@ import type {
   InspectionVisitStore,
   ListedVisits,
   PlannedShift,
+  ProofItem,
   VisitPhoto,
   VisitPhotoView,
 } from '../../application/inspection-visits';
@@ -92,6 +93,23 @@ export class D1InspectionVisitStore
       .bind(worksiteId)
       .first();
     return row !== null;
+  }
+
+  async proofItems(ids: readonly string[]): Promise<ProofItem[]> {
+    if (ids.length === 0) return [];
+    const { results } = await this.db
+      .prepare(
+        `SELECT id, 'snags' AS place, worksite_id AS worksiteId,
+           location || ': ' || substr(description, 1, 80) AS label, NULL AS day
+         FROM snags WHERE id IN (SELECT value FROM json_each(?1))
+         UNION ALL
+         SELECT id, 'equipment', worksite_id,
+           equipment || CASE WHEN identifier IS NULL THEN '' ELSE ' ' || identifier END, inspected_on
+         FROM equipment_inspections WHERE id IN (SELECT value FROM json_each(?1))`,
+      )
+      .bind(JSON.stringify(ids))
+      .all<ProofItem>();
+    return results;
   }
 
   async shiftsFrom(worksiteId: string, from: string): Promise<PlannedShift[]> {

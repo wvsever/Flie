@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-34d263a6c855aba6f7942527",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-flemish-improver-20261224-8",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a0b428b9ef6a5a46d81ca01010b614ee68cb7acf",
+  "startedAt": "2026-12-24T19:50:24Z",
+  "completedAt": "2026-12-24T19:51:11Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-housing-code-decree-amendment-2026-09-04",
+      "sourceSha256": "a08a8b8b7695785308da6ed9f17518aa5dae19dcb518f4c6387ff3d1180fc90e"
+    },
+    {
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+    }
+  ],
+  "assigned": [
+    "lk-584104d7-bb6b-473a-92f4-d55c04729799",
+    "lk-b901365a-3103-4107-96ce-9992eaeef073"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-584104d7-bb6b-473a-92f4-d55c04729799",
+      "inputSha256": "f38e3fbeb4445598c5594544fb4a036076f3f02a54c2ccacad05ea51f34a1bf1",
+      "outputSha256": "33bd38782eb3717acabf25ffd97cfe68c1392f25a49235ec56fc1f868f5cc7e7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round6-20261224-d f1] The record lists the conditions for the art. 5.51 § 1 premium but leaves out eligibility conditions for exactly the works it covers, and says nowhere that they are missing. (1) Art. 5.52, first paragraph (p-0f3a6052d2fa7de8b3f4ac99): for permit-requiring renovation, dismantling and rebuilding the company qualifies for the art. 5.51 amounts only if the urban-planning rules, the EPB requirements and conditions 7° to 14° are met. Condition 7° also governs the heat pumps for which the record states increases of EUR 3,000 to 6,400; the record asks only that they be newly installed by a contractor. (2) Art. 5.49, fourth paragraph (p-429e2602aec6ba7f0bd51c67): a rebuilding qualifies only with a demolition follow-up plan (for single-family dwellings the VMSW template, fifth paragraph), a location outside flood-prone area or proof of flood-safe building, and proof that at least 70% of the non-hazardous waste is prepared for reuse or recycled. The title reduces art. 5.49 to '(label C or A after the works, budget)'. A reader would take works to be eligible that are not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e15", "e16"],
+          "proposedCorrection": "Add two conditions with quotes: 'For permit-requiring renovation, dismantling and rebuilding, the urban-planning rules, the EPB requirements of the Energiebesluit and the technical conditions of art. 5.52, second paragraph, 7° to 14° are met (for a heat pump, art. 3, 2° of the ministerial decree of 20 May 2022)' and 'For a rebuilding, the demolition follow-up plan or VMSW template, the flood condition and the 70% reuse or recycling proof of art. 5.49, fourth and fifth paragraphs also apply'. Name both in the title and link lk-4eee22a4-ec53-4c68-9161-a2cb0b29f035 (art. 5.52), lk-3ec3fcd7-e74e-488d-90dd-382ad30c7b79, lk-11bfd28a-e9e7-4a29-8c69-4a80c2e9a1cb and lk-79006e0b-a530-4655-89db-580291d939a6 (art. 5.49). Mention art. 5.53 § 1 (application before the works are ordered; lk-d006e1f0-21d3-4a9e-bbf7-74e72565deb3) in a limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The conditions of art. 5.49, fourth and fifth paragraphs, and art. 5.52 are added, and the links point to the current records.",
+          "resolutionEvidence": ["e23", "e24", "e25", "e26", "e27", "e28"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships/0",
+          "explanation": "[Opus run-opus-round6-20261224-d f2] The DEPENDS_ON target lk-6a42d6e9-2f06-4aa0-a2ec-3ab98b960d82 has lifecycle state SPLIT, and the note says it 'holds the general conditions of art. 5.49'. It covers the first to third paragraphs, the fourth paragraph, 2° and the sixth paragraph, not the fourth paragraph, 1° and 3° or the fifth paragraph; the sixth paragraph concerns § 2 premiums only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15", "e16"],
+          "proposedCorrection": "Point the dependency at the successors lk-68851958-996d-434d-a657-c9145198df51 (EPC label and budget) and lk-11bfd28a-e9e7-4a29-8c69-4a80c2e9a1cb (flood condition), and correct the note.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Accepted after reading the archived text. The conditions of art. 5.49, fourth and fifth paragraphs, and art. 5.52 are added, and the links point to the current records.",
+          "resolutionEvidence": ["e23", "e24", "e25", "e26", "e27", "e28"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus run-opus-round6-20261224-d f3] Art. 5.51 § 1 gives the single-family amounts also per non-stacked room or basiskot dwelling, and the apartment amounts also per stacked room or basiskot dwelling; the same holds for the project-size and label A increases and the starting label. The title, conditions and quantities name only single-family dwellings and apartments.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7", "e9", "e10"],
+          "proposedCorrection": "Say once in a condition: 'Non-stacked room or basiskot dwellings follow the single-family amounts and stacked ones the apartment amounts', and shorten the title accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The conditions of art. 5.49, fourth and fifth paragraphs, and art. 5.52 are added, and the links point to the current records.",
+          "resolutionEvidence": ["e23", "e24", "e25", "e26", "e27", "e28"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36a969a9d0d51b1050f922bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acb582ff4037c2ca3df403d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-429e2602aec6ba7f0bd51c67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d6b0d509f8696a2e42d3185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98d5a84e15f9e4cf7077ac81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6ccfdc752996e6e4dccc946",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3a6052d2fa7de8b3f4ac99",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-b901365a-3103-4107-96ce-9992eaeef073",
+      "inputSha256": "ef7e403529ee552b04e2568e051f30b96bbc44e5c51423b149d62164f91e2f3c",
+      "outputSha256": "8e71feed330332107ec235b512d204f061edb2b31a015ead6c5e505029bc0233",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus run-opus-round6-20261224-e f1] Two conditions that decide the amount appear only in the quotes. Ventilation: EUR 1,500 is for a demand-controlled system with free supply and mechanical extraction with a reduction factor from 0.90 to 0.79, EUR 2,000 for one from 0.79 or for balanced ventilation with heat recovery. Heat network: the premium is for connecting an existing building.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a condition: 'Ventilation: EUR 1,500 for a demand-controlled system with free supply and mechanical extraction and a reduction factor from 0.90 to 0.79; EUR 2,000 for such a system from 0.79 or for mechanical supply and extraction with heat recovery', and say 'connection of an existing building to a heat network'.",
+          "evidenceIds": ["e13", "e7"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The conditions of art. 5.49, fourth to sixth paragraphs, and art. 5.52 and the ventilation limits are added, and the links point to the current records.",
+          "resolutionEvidence": ["e22", "e23", "e24", "e25", "e26", "e27", "e28", "e29", "e30"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d637a185824b0143cf0c75f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6633d980500b69e86fff6b70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f86b5523aa86580114ad792",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acb582ff4037c2ca3df403d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-429e2602aec6ba7f0bd51c67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d6b0d509f8696a2e42d3185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3a6052d2fa7de8b3f4ac99",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records need a fresh independent review. No claim was taken in the shared ledger."
+}

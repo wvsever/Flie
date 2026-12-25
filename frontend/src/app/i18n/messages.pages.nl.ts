@@ -1132,6 +1132,18 @@ export const pagesNl: PageMessages = {
   'quotes.plan.coordinatorFailed':
     'Het bedrijf van de coördinator kon niet van de werven gelezen worden. Laad de pagina opnieuw voor u afdrukt.',
   'quotes.plan.print': 'Beide stukken afdrukken',
+  'extras.measure': 'Bestelt meer van de preventiemaatregel “{description}” in',
+  'measures.title': 'Later bestelde preventiemaatregelen',
+  'measures.intro':
+    'Bestelt de klant meer van een aangeduide maatregel, start dan hier het meerwerk. Het wordt een aparte offerte aan de prijs van de lijn, die de klant kan goedkeuren. De aanvaarde versie verandert niet.',
+  'measures.quoted': 'In deze versie: {amount} zonder btw',
+  'measures.quantity': 'Later besteld ({unit})',
+  'measures.start': 'Meerwerk starten',
+  'measures.startNamed': 'Meerwerk starten: {description}',
+  'measures.newTitle': 'Meerwerk: {description}',
+  'measures.noQuantity': 'Vul in hoeveel er besteld is.',
+  'measures.noTaxCode':
+    'De btw-code van deze lijn is uitgeschakeld en geen andere heeft hetzelfde tarief. Voeg er eerst een toe.',
   'contract.title': 'Particuliere klant: contractcontrole',
   'contract.intro':
     'Voor een contract met een particuliere klant. Advies op basis van de wetteksten hieronder, niet nagekeken door een jurist. Niets hier houdt de offerte of een factuur tegen.',
@@ -1349,7 +1361,7 @@ export const pagesNl: PageMessages = {
   'copy.error.unavailable': 'De maildienst was niet bereikbaar; probeer later opnieuw.',
   'catena.title': 'Vergelijken met Catena (RSZ)',
   'catena.hint':
-    'Leest de aangiften van je bedrijf bij de RSZ en vergelijkt ze met de keten hierboven. Er wordt niets bewaard, en bij de RSZ wordt niets aangegeven of gewijzigd.',
+    'Haalt de aangiften van je bedrijf op bij de RSZ en vergelijkt ze met de keten hierboven. Ophalen bewaart niets en wijzigt niets bij de RSZ.',
   'catena.mock': 'Testgegevens: niets komt van de RSZ',
   'catena.simulation': 'Simulatie van de RSZ',
   'catena.fetch': 'Ophalen uit Catena',
@@ -1388,6 +1400,63 @@ export const pagesNl: PageMessages = {
     '{flie} zonder btw in Flie, {catena} in Catena, dat niet zegt of de btw inbegrepen is.',
   'catena.differs.hiredBy':
     'Ingeschakeld door {flie} in Flie, door ondernemingsnummer {catena} in Catena.',
+  'catenaDeclare.sent': 'Naar Catena gestuurd',
+  'catenaDeclare.title': 'Als onderaannemer aangeven in Catena',
+  'catenaDeclare.start': 'Aangeven in Catena',
+  'catenaDeclare.startFor': '{name} aangeven in Catena',
+  'catenaDeclare.hirerFirst':
+    'het bedrijf dat het inschakelde staat niet in deze aangifte; geef dat eerst aan.',
+  'catenaDeclare.notContractor':
+    'Alleen de aannemer die deze werken aangaf, kan onderaannemers toevoegen. Meld de jouwe aan die aannemer voordat ze beginnen.',
+  'catenaDeclare.under': 'Ingeschakeld door {hirer} onder',
+  'catenaDeclare.startsOn': 'Eerste dag van het werk',
+  'catenaDeclare.endsOn': 'Laatste dag van het werk (verplicht als de werken een einde hebben)',
+  'catenaDeclare.activities': 'Wat het doet (minstens één, uit de lijst van de RSZ)',
+  'catenaDeclare.risks': 'Risico’s van het werk (uit de lijst van de RSZ)',
+  'catenaDeclare.check': 'Nakijken voor het versturen',
+  'catenaDeclare.period': 'van {from} tot en met {to}',
+  'catenaDeclare.confirm':
+    'De RSZ melden dat {hirer} {name} ({number}) inschakelde voor de werken met aangifte {reference}?',
+  'catenaDeclare.noUndo':
+    'Flie verstuurt dit één keer en kan het niet terugnemen. Wijzigen of schrappen doe je in de dienst van de RSZ zelf.',
+  'catenaDeclare.yes': 'Ja, aangeven',
+  'catenaDeclare.change': 'Iets wijzigen',
+  'catenaDeclare.state.declared': 'aangegeven, contract {reference}.',
+  'catenaDeclare.state.unconfirmed':
+    'geen duidelijk antwoord van de RSZ, dus misschien aangegeven en misschien niet. Zoek het op voordat je iets anders doet.',
+  'catenaDeclare.state.refused': 'de RSZ weigerde het ({code}). Er is niets aangegeven.',
+  'catenaDeclare.state.noToken': 'de RSZ gaf geen toegang, dus er is niets verstuurd.',
+  'catenaDeclare.state.absent': 'je zocht het op en Catena had het niet.',
+  'catenaDeclare.lookUp': 'Opzoeken',
+  'catenaDeclare.lookUpFor': '{name} opzoeken in Catena',
+  'catenaDeclare.foundLine': 'Catena heeft dit bedrijf, {period}.',
+  'catenaDeclare.thisOne': 'Dat is deze',
+  'catenaDeclare.notFound':
+    'Catena toont het nu niet. Een melding kan later aankomen, dus bevestig dit pas na tien minuten.',
+  'catenaDeclare.absent': 'Het staat er niet',
+  'catenaDeclare.error.notInCatena': 'Catena toont dit niet meer. Haal het opnieuw op.',
+  'catenaDeclare.error.hirer':
+    'In Catena staat een ander bedrijf op de plaats van wie dit bedrijf inschakelde. Haal de aangifte opnieuw op en verbeter eerst de keten.',
+  'catenaDeclare.error.alreadyThere':
+    'Catena heeft dit bedrijf hier al. Haal de aangifte opnieuw op.',
+  'catenaDeclare.error.alreadySent': 'Dit bedrijf is al eens verstuurd. Zoek dat eerst op.',
+  'catenaDeclare.error.otherReference':
+    'Volgens de keten is dit bedrijf onder een andere referentie aangegeven. Verbeter dat eerst.',
+  'catenaDeclare.error.delivery':
+    'Flie doet geen aangifte voor leveringen van beton. Gebruik de dienst van de RSZ zelf.',
+  'catenaDeclare.error.tooSoon':
+    'Het is minder dan tien minuten geleden verstuurd. Kijk later opnieuw.',
+  'catenaDeclare.error.outside':
+    'Deze dagen vallen buiten de periode die Catena heeft voor het bedrijf dat het inschakelde.',
+  'catenaDeclare.error.start': 'Vul de eerste dag in.',
+  'catenaDeclare.error.end': 'Deze werken hebben een einde, dus de RSZ vraagt de laatste dag.',
+  'catenaDeclare.error.order': 'De laatste dag valt voor de eerste.',
+  'catenaDeclare.error.activity': 'Kies minstens één activiteit.',
+  'catenaDeclare.error.refused': 'De RSZ weigerde de vraag ({code}). Er is niets verstuurd.',
+  'catenaDeclare.error.unavailable':
+    'Catena kon niet worden gelezen, dus er is niets verstuurd. Je kunt opnieuw proberen.',
+  'catenaDeclare.error.unread':
+    'Wat eerder naar Catena ging, kon niet worden gelezen. Laad de pagina opnieuw.',
   'handover.back': 'Projecten & werven',
   'handover.title': 'Opleverdossier',
   'handover.loading': 'De lijsten van het project worden gelezen…',
@@ -1405,8 +1474,23 @@ export const pagesNl: PageMessages = {
   'handover.gone': 'Niet meer in het dossier. Voordien: {before}',
   'handover.changed': 'Voordien: {before}. Nu: {now}',
   'handover.none': 'Niets vastgelegd.',
+  'handover.bundle': 'Alles in één download',
+  'handover.bundleHint':
+    'Eén ZIP-bestand met het dossier, een lijst van de bestanden en wat u hier aanvinkt. Op foto’s kunnen mensen staan en een handtekening bevat een naam, dus kijk ze na voor u het bestand doorgeeft.',
+  'handover.bundleWith': 'In het bestand zetten',
+  'customerHandover.bundleHint':
+    'Of alles in één ZIP-bestand, met de documenten die u kunt openen: {count}.',
+  'bundle.download': 'Downloaden als één bestand (ZIP)',
+  'bundle.working': 'Bestand {done} van {total} lezen…',
+  'bundle.done': '{name} is opgeslagen. Bestanden erin, naast de lijsten: {count}.',
+  'bundle.missing': '{count} bestanden staan niet meer in Flie. files.csv noemt ze ook:',
+  'bundle.tooLarge':
+    'De bestanden zijn samen groter dan {max} MB, meer dan dit toestel in één bestand zet.',
+  'bundle.offline': 'Er is niets opgeslagen: geen verbinding. Probeer opnieuw als u online bent.',
+  'bundle.failed':
+    'Er is niets opgeslagen, omdat een bestand niet gelezen kon worden. Probeer opnieuw.',
   'handover.notHeld':
-    'Niet in Flie: plannen en as-builttekeningen, productdocumenten van de materialen en het postinterventiedossier van de coördinator. Voeg die zelf toe.',
+    'Niet in Flie: plannen die niemand hierboven toevoegde en alles waarvan hier geen bestand is. Voeg die zelf toe.',
   'handover.open': 'Opleverdossier openen',
   'handover.photos': 'Foto’s: {count}',
   'handover.proofs': 'Gekoppelde leveringen, materiaal en foto’s: {count}',
@@ -1418,6 +1502,7 @@ export const pagesNl: PageMessages = {
   'handover.section.photos': 'Foto’s van het werk',
   'handover.section.materials': 'Gebruikte materialen',
   'handover.section.energy': 'Bewijzen voor de energieprestatieaangifte',
+  'handover.section.documents': 'Product-, as-built- en onderhoudsdocumenten',
   'handover.section.snags': 'Opleverpunten',
   'handover.state.present': 'Aanwezig',
   'handover.state.not-applicable': 'Niet van toepassing',
@@ -1564,6 +1649,7 @@ export const pagesNl: PageMessages = {
   'claimStatement.document': 'Schuldvordering met gedetailleerde staat',
   'claimStatement.saveFirst': 'Sla je wijzigingen op om de staat af te drukken.',
   'claimStatement.print': 'Afdrukken',
+  'claimStatement.download': 'Downloaden als CSV',
   'claimStatement.to': 'Aan: {authority}',
   'claimStatement.reference': 'Referentie van de opdracht: {reference}',
   'claimStatement.column.listed': 'Voorzien',
@@ -1655,6 +1741,8 @@ export const pagesNl: PageMessages = {
   'tender.before.noRecognition': 'geen opgenomen voor die dag',
   'tender.before.debts': 'Onderaannemers die u noemt: bekijk hun laatste schuldcontrole.',
   'tender.before.debtsLink': 'Open de schuldcontroles',
+  'tender.before.ownDebts':
+    'Uw eigen onderneming: kijk na of er geen schuld van meer dan € 3.000 openstaat voor sociale zekerheid, en ook niet voor belastingen, tenzij u uitstel kreeg en stipt afbetaalt. De overheid zoekt dit zelf op; na haar melding hebt u één keer vijf werkdagen om dit recht te zetten (wet van 17 juni 2016, art. 68; koninklijk besluit van 18 april 2017, art. 62 en 63).',
   'tender.before.safety':
     'Veiligheids- en gezondheidsplan: kijk of de documenten papieren bij uw prijs vragen.',
   'tender.counting':
@@ -2406,6 +2494,30 @@ export const pagesNl: PageMessages = {
     'Overal in België kan een aannemer ook aangesproken worden voor loon dat zijn rechtstreekse onderaannemer verschuldigd is, tenzij die onderaannemer schriftelijk bevestigde dat hij geen illegaal verblijvende onderdanen van derde landen tewerkstelt en zal tewerkstellen. Dat is een andere verklaring dan deze, en ze beschermt je niet meer zodra je weet dat ze niet klopt (zelfde wet, art. 35/9 tot 35/11). Vraag je adviseur hoe dit voor jouw keten geldt.',
   'chainWages.source':
     'Wet van 12 april 1965 betreffende de bescherming van het loon, art. 35/6/1 tot 35/6/3. Niet nagekeken door een specialist.',
+  'chainClauses.title':
+    'Bepalingen in contracten met onderaannemers: {count} van {total} contracten met een niet-geregistreerde bepaling',
+  'chainClauses.intro':
+    'De wet vraagt deze bepalingen in het contract met elke onderaannemer. Vink aan wat je in het ondertekende contract vond. Flie leest of bewaart het contract niet.',
+  'chainClauses.none': 'geen bepaling geregistreerd',
+  'chainClauses.all': 'alle vier de bepalingen geregistreerd',
+  'chainClauses.some': 'niet geregistreerd: {clauses}',
+  'chainClauses.record': 'Bepalingen registreren',
+  'chainClauses.recordFor': 'Bepalingen van het contract met {name} registreren',
+  'chainClauses.safety-duties':
+    'De onderaannemer verbindt zich ertoe zijn verplichtingen over veiligheid en gezondheid op de werf na te leven',
+  'chainClauses.safety-own-measures':
+    'Doet die dat niet, dan mag de andere partij de veiligheidsmaatregelen op zijn kosten nemen, in de gevallen die het contract noemt',
+  'chainClauses.attendance-duty':
+    'Aanwezigheden moeten correct geregistreerd en naar de gegevensbank van de overheid gestuurd worden, met vermelding van de artikelen 28 en 32 van de AVG, en de opdrachtgevende aannemer verbindt zich tot hetzelfde',
+  'chainClauses.attendance-means': 'Welke registratiemiddelen op de werf gebruikt kunnen worden',
+  'chainClauses.short.safety-duties': 'veiligheidsverplichtingen',
+  'chainClauses.short.safety-own-measures': 'maatregelen op zijn kosten',
+  'chainClauses.short.attendance-duty': 'aanwezigheden registreren',
+  'chainClauses.short.attendance-means': 'registratiemiddelen',
+  'chainClauses.threshold':
+    'De twee bepalingen over aanwezigheden zijn alleen verplicht als de werf groot genoeg is voor de aanwezigheidsregistratie.',
+  'chainClauses.source':
+    'Welzijnswet van 4 augustus 1996, art. 29, 2°; koninklijk besluit van 11 februari 2014, art. 12 en 16. Een AI-lezing; geen jurist keek ze na.',
   'chain.request.open': 'Brief om ze op te vragen',
   'chain.request.openFor': 'Brief om de verklaring en documenten op te vragen bij {name}',
   'chain.request.language': 'Taal van de brief',
@@ -2991,12 +3103,15 @@ export const pagesNl: PageMessages = {
   'leaving.absences': 'Afwezigheden gepland na de laatste dag: {days}.',
   'leaving.weeks': 'Weken met uren die niet goedgekeurd zijn, beginnend op: {days}.',
   'leaving.rest': 'Inhaalrust nog niet gegeven, voor werk op: {days}.',
+  'leaving.notGiven':
+    'Goedgekeurde weken die niet gemarkeerd zijn als gegeven aan de loonadministratie, beginnend op: {days}.',
+  'leaving.givenPart': 'weken gegeven aan de loonadministratie',
   'leaving.restPart': 'inhaalrust',
   'leaving.vehicle': 'Voertuig nog toegewezen: {vehicle}.',
   'leaving.login': 'De werknemer kan nog aanmelden.',
   'leaving.unread': 'Kon niet gelezen worden: {parts}.',
   'leaving.openHint':
-    'Flie kijkt naar de planning van de twee maanden na de laatste dag, naar de laatste zes weken met uren, en naar inhaalrust voor werk in de laatste zes weken.',
+    'Flie kijkt naar de planning van de twee maanden na de laatste dag, naar de laatste zes weken met uren, en naar inhaalrust voor werk in de laatste zes weken. Weken die niet aan de loonadministratie gegeven zijn, staan er pas vanaf de eerste week die je bedrijf bij Loonexport markeerde.',
   'leaving.printFacts': 'Deze pagina afdrukken',
   'leaving.certificate': 'Getuigschrift van tewerkstelling',
   'leaving.certificateHint':
@@ -3400,6 +3515,49 @@ export const pagesNl: PageMessages = {
   'payroll.kind.rest-day': 'Rustdag in een vakantie (PC 124)',
   'payroll.kind.construction-catch-up-rest': 'Inhaalrust bouw (PC 124)',
   'payroll.kind.weather-stop': 'Slecht weer na aanvang van het werk (bouw)',
+  'payrollGiven.title': 'Aan de loonadministratie gegeven',
+  'payrollGiven.count':
+    '{given} van de {total} goedgekeurde weken in dit bestand zijn gemarkeerd als gegeven aan de loonadministratie.',
+  'payrollGiven.open': 'Niet gemarkeerd: {names}.',
+  'payrollGiven.changed':
+    'Heropend nadat ze aan de loonadministratie gegeven was: {names}. De loonadministratie heeft misschien nog de vorige uren; laat weten wat er veranderde.',
+  'payrollGiven.mark': 'Deze week markeren als gegeven',
+  'payrollGiven.markPeriod':
+    'Markeren als gegeven aan de loonadministratie: {count} goedgekeurde weken',
+  'payrollGiven.unmark': 'Markering weghalen',
+  'payrollGiven.marked': 'Gemarkeerd als gegeven aan de loonadministratie.',
+  'payrollGiven.unmarked': 'De markering is weggehaald.',
+  'payrollGiven.weekChanged':
+    'Een week is intussen heropend of opnieuw goedgekeurd, dus er is niets gemarkeerd. Laad de pagina opnieuw en download het bestand opnieuw.',
+  'payrollGiven.hint':
+    'Druk hierop nadat je het bestand doorgegeven hebt; downloaden markeert niets. De pagina voor wie uit dienst gaat, toont dan de weken zonder markering.',
+  'payrollGiven.periodHint':
+    'Druk hierop nadat je het bestand doorgegeven hebt. Elke week die in deze periode eindigt, wordt gemarkeerd. Een week die erna doorloopt, markeer je bij het volgende bestand.',
+  'payrollCheck.title': 'De codes uitproberen met een voorbeeld',
+  'payrollCheck.intro':
+    'Flie maakt een bestand van één verzonnen week, met drie mensen die niet bestaan en elke soort uren. Laat je loonprogramma of loonbureau het als test inlezen, zonder iemand te betalen, voordat je echte uren doorstuurt.',
+  'payrollCheck.which': 'Welke codes?',
+  'payrollCheck.form': 'De codes in het formulier hierboven, nog niet bewaard',
+  'payrollCheck.broken':
+    'Het voorbeeld van Flie zelf klopt niet. Gebruik dit bestand niet en meld de fout.',
+  'payrollCheck.shared':
+    'Eén code voor meer soorten: {codes}. De loonadministratie kan die uren niet aan de code onderscheiden.',
+  'payrollCheck.without':
+    'Geen code: {kinds}. Deze lijnen staan in het bestand met een lege code. Laat dat zo als je ze nooit gebruikt.',
+  'payrollCheck.download': 'Voorbeeldbestand downloaden',
+  'payrollCheck.type':
+    'Typ daarna per code de uren die de loonadministratie inlas, zoals 36:32 of 36,53. Flie vergelijkt ze en bewaart niets.',
+  'payrollCheck.row': '{code}: {hours} verwacht',
+  'payrollCheck.same': 'Hetzelfde.',
+  'payrollCheck.different': 'Verschillend. Kijk deze code na met je loonbureau.',
+  'payrollCheck.unreadable': 'Typ uren zoals 36:32 of 36,53.',
+  'payrollCheck.differs': 'Codes met andere uren dan het voorbeeld: {count}.',
+  'payrollCheck.allSame': 'De loonadministratie las elke code zoals in het voorbeeld.',
+  'payrollCheck.progress': '{done} van {total} vergeleken en hetzelfde.',
+  'payrollCheck.wholeDay':
+    'Een hele dag verlof is 24:00 in het bestand, met “yes” in de kolom whole_day. Leest de loonadministratie dat als 24 te betalen uren, vraag dan je loonbureau hoe het hele dagen wil krijgen.',
+  'payrollCheck.limits':
+    'Het voorbeeld toont of de codes en uren aankomen. Het toont niet of het loon juist is.',
   'payroll.mappingTitle': 'Loonkoppeling',
   'payroll.mappingIntro':
     'Vul per soort uren de code in die je loonverwerker gebruikt; Flie kent de codes van geen enkele verwerker. Een bewaarde versie verandert nooit: om een code te wijzigen bewaar je een nieuwe versie vanaf een latere maandag.',
@@ -3765,7 +3923,7 @@ export const pagesNl: PageMessages = {
   'emissions.summary': 'Uitstoot: {facts}',
   'emissions.notRecorded': 'niet ingevuld',
   'emissions.hint':
-    'Uit het inschrijvingsbewijs. Vul een hybride in volgens zijn verbrandingsmotor, zoals Vlaanderen en Brussel hem beoordelen. Het Waalse decreet laat een hybride van ten hoogste 50 g CO2 per km toe, wat zijn motor ook is; Flie legt geen CO2 vast, dus controleer dat zelf.',
+    'Uit het inschrijvingsbewijs. Vul een hybride in volgens zijn verbrandingsmotor, zoals Vlaanderen en Brussel hem beoordelen. Het Waalse decreet laat een hybride van ten hoogste 50 g CO2 per km toe, wat zijn motor ook is; vul daarvoor de CO₂ in.',
   'emissions.fuel': 'Brandstof',
   'emissions.category': 'Categorie',
   'emissions.euro': 'Euronorm',
@@ -3910,6 +4068,28 @@ export const pagesNl: PageMessages = {
   'planZones.dayPassDone': 'Dagpas ingevuld.',
   'planZones.why.n1-class':
     'de regel van {zone} deelt bestelwagens op per gewichtsklasse en de klasse van het voertuig is niet ingevuld',
+  'planZones.why.n2-mass':
+    'de regel van {zone} splitst N2-vrachtwagens op 2.610 kg en de referentiemassa van het voertuig is niet geregistreerd',
+  'planZones.why.derogation':
+    'De regel van {date} laat een mobiele kraan alleen met een afwijking toe, en voor deze dag is er geen geregistreerd.',
+  'emissions.n2Mass': 'Referentiemassa (N2-vrachtwagen)',
+  'emissions.n2Mass.light': 'tot 2.610 kg',
+  'emissions.n2Mass.heavy': 'boven 2.610 kg',
+  'emissions.crane': 'Mobiele kraan',
+  'emissions.craneHint':
+    'Alleen een voertuig van categorie N3 dat niet is uitgerust om goederen te vervoeren en een kraan heeft met een hefmoment van minstens 400 kNm. Een vrachtwagen met een laadkraan is er geen.',
+  'emissions.lettersHint':
+    'Op het certificaat van overeenstemming, vak 47, staat bij Euro VI van een vrachtwagen een letter. Kies Euro VI-D of VI-E als er D of E staat, en Euro 6 voor A, B of C.',
+  'emissions.hybridCo2': 'CO₂ in g/km (alleen hybride)',
+  'emissions.hybridShort': 'hybride, {co2} g CO₂/km',
+  'zones.hybridUpTo': 'hybrides tot {co2} g CO₂/km',
+  'zones.hybridMaxCo2': 'Alleen hybrides tot deze CO₂ in g/km (laat leeg voor elk voertuig)',
+  'zones.onlyCranes': 'Alleen mobiele kranen',
+  'zones.access.derogation': 'Alleen met een afwijking',
+  'zones.rule.derogation': '{fuel} — {categories}: alleen met een afwijking',
+  'zones.error.accessForKind':
+    'Een mobiele kraan mag binnen, mag niet binnen, of alleen met een afwijking.',
+  'zones.error.hybrid': 'Typ de CO₂ als een geheel getal van 0 tot 999.',
   'planZones.why.no-estimate':
     'de euronorm is niet ingevuld en kan voor {zone} niet geschat worden uit de datum van eerste inschrijving; lees ze van het inschrijvingsbewijs',
   'planZones.why.estimated':
@@ -4122,6 +4302,7 @@ export const pagesNl: PageMessages = {
   'installed.gap.inverter': 'vermogen omvormer',
   'installed.gap.panels': 'vermogen zonnepanelen',
   'installed.gap.capacity': 'bruikbare capaciteit',
+  'installed.gap.power': 'vermogen',
   'installed.gap.customer': 'naam of btw-nummer van de klant',
   'installed.gap.contact': 'e-mail of telefoon van de klant',
   'installed.error.stale': 'Iemand anders bewaarde dit toestel eerst. U ziet nu wat er bewaard is.',
@@ -4135,11 +4316,13 @@ export const pagesNl: PageMessages = {
   'installed.error.customerEmail': 'Het e-mailadres van de klant klopt niet.',
   'notices.title': 'Meldingen als installateur',
   'notices.hint':
-    'Wat u in Vlaanderen plaatste, per maand voor Fluvius en per kwartaal voor het energieagentschap VEKA. U verstuurt elke lijst zelf; Flie verstuurt niets.',
+    'Wat u plaatste: in Vlaanderen per maand voor Fluvius en per kwartaal voor het energieagentschap VEKA, in Brussel per opdracht voor Sibelga. In Wallonië ziet u wie nog zelf moet aangeven. U verstuurt alles zelf; Flie verstuurt niets.',
   'notices.elsewhere':
-    'Warmtepompen, laadpunten en toestellen in Brussel en Wallonië staan hier op geen lijst. Het blad voor de klant bij de werkbon zegt wat bekend is. Toestellen blijven {years} jaar bewaard.',
+    'Vlaamse warmtepompen en laadpunten staan hier niet, en stookolieketels buiten Vlaanderen ook niet. Het blad voor de klant op de werkopdracht zegt wat bekend is. Toestellen worden {years} jaar bewaard.',
   'notices.list.fluvius': 'Zonnepanelen en batterijen voor Fluvius: {period}',
   'notices.list.veka': 'Stookolieketels voor VEKA: {period}',
+  'notices.list.sibelga': 'Brussel, te melden aan Sibelga: {period}',
+  'notices.list.wallonia': 'Wallonië, de klant geeft zelf aan: {period}',
   'notices.period.none': 'nog geen dag',
   'notices.period.quarter': 'kwartaal {quarter} van {year}',
   'notices.noDay': 'Noteer de dag van plaatsing om ze op een lijst te zetten.',
@@ -4153,6 +4336,10 @@ export const pagesNl: PageMessages = {
     'Vergelijk het bestand eerst met de voorbeeldlijst in het portaal: Fluvius publiceert de precieze kolomnamen, datumvorm en scheidingstekens niet. Het rijksregisternummer blijft leeg, want Flie bewaart dat nooit. Bewaar het bestand niet in Excel: dat kan de EAN-codes veranderen.',
   'notices.veka':
     'VEKA vraagt de datum, de plaats en de installateur. Tweedehandse ketels en ketellichamen tellen ook mee.',
+  'notices.sibelga':
+    'Sibelga vraagt een melding per opdracht, geen lijst. Het Brusselse reglement noemt de installateur samen met de klant: zonnepanelen, laadpunten en voor de zekerheid batterijen vóór de plaatsing (art. 3.25, § 7, en 3.71, § 3), en alles vóór de indienststelling (art. 2.5). Datzelfde artikel noemt ook dertig dagen erna; wat voorgaat, is niet duidelijk. Is er nog niets gemeld, doe het dan meteen. Zonnepanelen boven 10,8 kW, een grotere batterij, en laadpunten boven 25 kVA samen of die terugleveren, vragen eerst een werkaanvraag.',
+  'notices.wallonia':
+    'In Wallonië vraagt het technisch reglement de melding aan de klant (art. I.15, § 1), vóór de ingebruikname: zonnepanelen, batterijen, laadpunten, en warmtepompen vanaf 4 kW warmtevermogen. Boven 10 kVA moet de netbeheerder de aansluiting eerst toestaan. Wij vonden geen plicht voor de installateur. Geef de klant het blad van de werkopdracht, en noteer hier de dag waarop de klant het aangaf. Volgens de CWaPE geldt deze tekst sinds 30 november 2026.',
   'notices.installer': 'Installateur: {name}',
   'notices.copy': 'Lijst kopiëren',
   'notices.copied': 'Gekopieerd.',
@@ -4160,16 +4347,19 @@ export const pagesNl: PageMessages = {
   'notices.download': 'Bestand voor Fluvius downloaden (zonnepanelen: {count})',
   'notices.linkFluvius': 'Pagina van Fluvius openen (nieuw tabblad)',
   'notices.linkVeka': 'Pagina van VEKA openen (nieuw tabblad)',
+  'notices.linkSibelga': 'De pagina van Sibelga openen (nieuw tabblad)',
   'notices.sentOn': 'Verstuurd op',
+  'notices.declaredOn': 'Door de klant aangegeven op',
   'notices.reference': 'Referentie (niet verplicht)',
   'notices.markSent': 'Markeren als verstuurd ({count})',
   'notices.marked': 'Gemarkeerd als verstuurd: {count}.',
   'notices.stale':
     'Iemand wijzigde ondertussen een toestel. Er is dus niets gemarkeerd. Controleer de lijst en probeer opnieuw.',
   'notices.none':
-    'Nog geen zonnepanelen, batterijen of stookolieketels in Vlaanderen. Voeg ze toe bij een werkbon, via de pagina van de werf.',
+    'Nog geen toestel dat op een lijst hoort. Voeg ze toe op een werkopdracht, vanaf de pagina van de werf.',
   'notices.due.fluvius': '{period}, voor Fluvius: lijst niet gemarkeerd als verstuurd ({count})',
   'notices.due.veka': '{period}, voor VEKA: lijst niet gemarkeerd als verstuurd ({count})',
+  'notices.due.sibelga': '{period}, voor Sibelga: niet als gemeld genoteerd ({count})',
   'notices.openPage': 'Lijsten openen',
   'fire.back': 'Terug naar de werf',
   'fire.title': 'Werken in het bedrijf van een klant',
@@ -4210,6 +4400,10 @@ export const pagesNl: PageMessages = {
   'fire.risksSentOn': 'Onze risico’s bezorgd aan de klant op',
   'fire.informationReceivedOn': 'Veiligheidsinformatie van de klant ontvangen op',
   'fire.crewToldOn': 'Doorgegeven aan de ploeg op',
+  'fire.tellCrew': 'Schrijf dit aan de ploeg',
+  'fire.tellCrewHint':
+    'Opent de ploegberichten van de werf met een eerste regel. Vul daar de instructies van de klant aan, verstuur het bericht en vul daarna hierboven de dag in. Bewaar deze pagina eerst.',
+  'fire.crewMessage': '{work}: veiligheids- en brandinstructies van de klant:\n',
   'fire.signedOn': 'Ondertekende vuurvergunning ontvangen op',
   'fire.signedInfoOn': 'Ondertekend blad ontvangen op',
   'fire.validFrom': 'Geldig van',
@@ -4229,6 +4423,7 @@ export const pagesNl: PageMessages = {
   'fire.sheet.language.nl': 'Nederlands',
   'fire.sheet.language.fr': 'Frans',
   'fire.sheet.language.en': 'Engels',
+  'fire.sheet.letter': 'Met een begeleidende brief die de klant vraagt om zijn deel in te vullen',
   'fire.sheet.print': 'Afdrukken',
   'fire.error.stale':
     'Iemand anders heeft dit eerst opgeslagen. Dit is wat die persoon opsloeg; doe uw wijziging opnieuw.',
@@ -4288,6 +4483,8 @@ export const pagesNl: PageMessages = {
     'Flie ontving deze vaststelling op {date}. De 24 uur lopen vanaf de ontdekking, die Flie niet kent.',
   'groundWorks.early':
     'Meer dan 40 werkdagen vóór de geplande dag aangevraagd; het KLIP-decreet vraagt de planaanvraag ten vroegste 40 werkdagen op voorhand (art. 8). Niet gevalideerd door een specialist.',
+  'groundWorks.registration':
+    'Geen plannen aanvragen, of te laat, kan ook leiden tot de schorsing of opheffing van de KLIP-registratie van een professionele planaanvrager (besluit van de Vlaamse Regering van 20 maart 2009, art. 4, § 2). Een AI-lezing; geen jurist keek ze na.',
   'snags.title': 'Opleverpunten',
   'snags.titleFor': 'Opleverpunten op {site}',
   'snags.cardTitle': 'Opleverpunten',
@@ -4879,6 +5076,78 @@ export const pagesNl: PageMessages = {
     'Voor die ingedeelde opslag: een leesbaar bord aan de ingang, een aangewezen verantwoordelijke, een werkplan, en een register of de verzamelde bonnen, bewaard tot minstens drie jaar na het einde van de werf.',
   'siteWaste.wallonia.source':
     'Waals decreet van 9 maart 2023 over afval en besluit van de Waalse regering van 27 mei 2004 over opslag op de werf (officieuze coördinatie), gelezen in de tekst die voor Flie is bewaard. Een selectie: vanaf welke hoeveelheid opslag ingedeeld is en de gedetailleerde sorteerregels zijn niet gelezen. Niet gevalideerd door een specialist.',
+  'siteRules.office': 'Wat het kantoor regelt',
+  'siteAsbestosFlanders.title': 'Asbest verwijderen (Vlaanderen)',
+  'siteAsbestosFlanders.release':
+    'Er mogen geen asbestvezels of asbeststof vrijkomen terwijl u het afval vervoert, laadt of lost. Verpak het of dek het af.',
+  'siteAsbestosFlanders.method':
+    'Maak het materiaal eerst nat of fixeer het. Neem de stukken één voor één weg, liefst met de hand en met handgereedschap, en alleen als het niet anders kan met traagdraaiend gereedschap. Gooi of breek ze niet, en bewaar ze in een gesloten verpakking. Draag een stofmasker P3 of een gelijkwaardig masker. Er mogen geen minderjarigen bij zijn.',
+  'siteAsbestosFlanders.tools':
+    'Gebruik op asbest nooit snel gereedschap zoals schuurschijven, slijpmachines of boormachines, en ook geen hogedrukreiniger of luchtcompressor.',
+  'siteAsbestosFlanders.apart': 'Bewaar asbest apart en meng het nooit met ander sloopafval.',
+  'siteAsbestosFlanders.who':
+    'Zonder gespecialiseerd bedrijf mag u alleen verwijderen wat met eenvoudige handelingen loskomt, zoals losschroeven: hechtgebonden asbest dat niet beschadigd is of geen losse vezels toont; beschadigd hechtgebonden asbest in een buitentoepassing, zonder derden in de buurt; en koorden, dichtingen, pakkingen en remvoeringen. De toestand van hechtgebonden asbest mag bij het verwijderen niet veranderen. Al de rest doet een gespecialiseerd bedrijf.',
+  'siteAsbestosFlanders.federal':
+    'De federale regels over de veiligheid van werknemers, zoals de inventaris, de melding en de opleiding, gelden ook. Ze kunnen strenger zijn.',
+  'siteAsbestosFlanders.source':
+    'VLAREM II, art. 6.4.0.1, zoals gelezen op 24 december 2026. De regels voor asbestafval en de asbestinventaris staan hier niet. Niet gevalideerd door een specialist. Flie meldt niets en legt geen werk stil.',
+  'siteDischarge.title': 'Opgepompt grondwater lozen (Vlaanderen)',
+  'siteDischarge.order':
+    'Loos alleen wat u niet minder kunt oppompen, niet weer in de grond kunt brengen en niet kunt gebruiken. Gebruik geen water van op of bij een mogelijk vervuild perceel. Niet in de riolering als oppervlaktewater of een regenwaterafvoer via openbaar domein bereikbaar is met een leiding van hoogstens 200 m, tenzij de vergunning anders bepaalt.',
+  'siteDischarge.surface':
+    'Elke niet-ingedeelde lozing, ook in een riolering, en elke ingedeelde lozing behalve in een riolering met een zuiveringsinstallatie: een pH van 6,5 tot 9, of de natuurlijke pH van het grondwater, hoogstens 60 mg/l zwevende stoffen en een BZV van hoogstens 25 mg/l. Zo’n ingedeelde lozing bevat ook hoogstens 0,5 ml/l bezinkbare stoffen, 5 mg/l oliën en gelijkaardige stoffen en 3 mg/l detergenten. De vergunning kan andere waarden opleggen.',
+  'siteDischarge.sewer':
+    'Ingedeeld, in een openbare riolering met een zuiveringsinstallatie: een pH van 6 tot 9,5, hoogstens 1 g/l zwevende stoffen en 0,5 g/l vet en olie, en niets dat rioolpersoneel in gevaar brengt, leidingen verstopt of beschadigt, of pompen en zuivering stoort.',
+  'siteDischarge.flow':
+    'Wilt u meer dan 10 m³ per uur lozen in een openbare riolering met een zuiveringsinstallatie, dan moet de exploitant daarvan eerst uitdrukkelijk akkoord gaan.',
+  'siteDischarge.measure':
+    'Bij een ingedeelde lozing worden het volume en de kwaliteit van het water gemeten.',
+  'siteDischarge.class':
+    'Lozen heeft een eigen klasse naast het oppompen zelf (rubriek 3.8). Of er een melding of vergunning nodig is, hangt onder meer af van gevaarlijke stoffen, het volume per dag en de duur.',
+  'siteDischarge.hazardous':
+    'Gevaarlijke stoffen (bijlage 2C) mag u alleen lozen binnen de grenzen van de vergunning, of onder de toetsingswaarde in bijlage 2.3.1, artikel 3. Laat het water analyseren in de buurt van een vervuild perceel.',
+  'siteDischarge.source':
+    'VLAREM II, art. 4.2.9.1 (sinds 8 april 2025), art. 5.53.6.1.3 en 6.2.2.1.2, § 5, en bijlage 1, rubriek 3.8 (versie van 3 november 2026), zoals gelezen op 24 december 2026. Een selectie. Niet gevalideerd door een specialist. Flie meet en meldt niets.',
+  'siteHours.title': 'Werkuren van een werf (Brussel)',
+  'siteHours.hours':
+    'Werk alleen van maandag tot vrijdag tussen 7 en 19 uur, en niet op feestdagen. Dat geldt ook voor leveringen en voor het opstarten van de werf.',
+  'siteHours.loud':
+    'Palen of damplanken heien, puin breken en drilboren: alleen tussen 7 en 16 uur.',
+  'siteHours.posted':
+    'Gelden er andere uren, dan hangt de beslissing of de aanvraag uit op de werf.',
+  'siteHours.trees':
+    'Te behouden bomen en hagen binnen het huizenblok: leg geen materiaal, manoeuvreer niet en plaats geen werfketen boven de wortels, en bescherm wortels, stam en kruin.',
+  'siteHours.scope':
+    'Deze uren gelden niet voor particulieren die met normale hinder aan hun eigen woning werken, voor spoor-, metro- en tramsporen, en ook niet voor werken die onder de regels voor werven op de openbare weg vallen.',
+  'siteHours.other':
+    'Andere uren zijn mogelijk voor een werf buiten de bewoonde zones, voor werk zonder geluidshinder, en voor werk dat om technische redenen, voor de veiligheid of voor het verkeer niet onderbroken kan worden. Heeft de werf een milieuvergunning, kijk dan daarin.',
+  'siteHours.request':
+    'De bouwheer vraagt andere uren met een aangetekende brief aan de burgemeester, minstens tien werkdagen vooraf. Komt er binnen zeven werkdagen geen beslissing, dan gelden de gevraagde uren alleen als het werk echt een van die gevallen is.',
+  'siteHours.permit':
+    'Sommige werven vragen vóór de start ook een milieuaangifte bij de gemeente (klasse 3): onder meer met meer dan 50 kW geïnstalleerd vermogen, of als meer dan 500 m² wordt verbouwd of gesloopt in een gebouw, kunstwerk of leiding met een vergunning van vóór 1 oktober 1998. Zie rubriek 28-1 van de Brusselse lijst.',
+  'siteHours.source':
+    'Gewestelijke Stedenbouwkundige Verordening van 21 november 2006, titel III, zoals gelezen op 24 december 2026. Het Gewest werkt aan een nieuwe verordening: ga na of die al geldt. De gemeente of de vergunning kan meer vragen. Niet gevalideerd door een specialist. Flie verstuurt niets.',
+  'siteWaterBrussels.title': 'Grondwater verlagen (Brussel)',
+  'siteWaterBrussels.before':
+    'Start geen motorpomp om het grondwater voor werken te verlagen voordat de aangifte of vergunning in orde is. Er is geen minimumvolume.',
+  'siteWaterBrussels.follow':
+    'Volg de vergunning: het hoogste volume per dag, de meterstanden, waar het water naartoe gaat, de duur en wat er op het einde moet gebeuren. Let op putten, leidingen en gebouwen in de buurt.',
+  'siteWaterBrussels.meter':
+    'Pomp via een meter die aan de regels voldoet, en houd de standen bij. Een mobiele meter wordt elk jaar gekeurd door een erkende instelling.',
+  'siteWaterBrussels.which':
+    'Het dossier gaat altijd naar Leefmilieu Brussel, niet naar de gemeente: een aangifte (klasse 1C), of een vergunning (klasse 1D) in een Natura 2000-gebied of een natuur- of bosreservaat. Het volume maakt geen verschil (rubriek 62-1).',
+  'siteWaterBrussels.outside':
+    'Buiten deze regels vallen: oppompen zonder motor, vervuild grondwater behandelen, en pompen die de kelder droog houden van een gebouw dat er op 1 april 2019 al stond. Voor vervuild grondwater gelden eigen regels: een bodemverontreinigingsdeskundige moet eerst het dossier opstellen.',
+  'siteWaterBrussels.file':
+    'Het dossier bevat onder meer een plan met de exacte punten, het aantal putten en hun diepte, het grondwaterpeil dat op de werf gemeten is, de verwachte verlaging, het hoogste volume per dag met de berekening, de analyse van de ondergrond door een geoloog, gekende vervuiling in de buurt, waar het water naartoe gaat, de maatregelen voor de omgeving en de planning.',
+  'siteWaterBrussels.consent':
+    'Staat de pomp op het perceel van iemand anders, voeg dan het schriftelijke akkoord van de eigenaar toe.',
+  'siteWaterBrussels.polluted':
+    'Staat het perceel in categorie 3 of 4 van de bodeminventaris, schakel dan eerst een bodemverontreinigingsdeskundige in.',
+  'siteWaterBrussels.driller':
+    'Een erkend boorbedrijf wordt pas verplicht vanaf een datum die de minister nog moet bepalen, volgens de uitleg die gelezen is.',
+  'siteWaterBrussels.source':
+    'Brussels besluit van 8 november 2018 over grondwaterwinning (van kracht sinds 1 april 2019, de lijst van klassen en uitleg van Leefmilieu Brussel, zoals gelezen op 24 december 2026. Latere wijzigingen zijn niet nagekeken. Niet gevalideerd door een specialist. Flie legt niets vast en dient niets in.',
   'siteFinds.jump': 'Archeologische vondsten',
   'siteFinds.stop':
     'Iets in de grond gevonden dat archeologisch kan zijn, zoals een oude muur, een graf, aardewerk of munten? Stop op die plek en verwittig meteen uw werfleider. Dit advies en deze voorbeelden zijn van Flie; de regels hieronder komen uit de tekst.',
@@ -5436,6 +5705,7 @@ export const pagesNl: PageMessages = {
     'Voor dit voertuig zijn al 50 documenten geregistreerd. Verwijder eerst oude.',
   'vehiclePapers.reminder': 'Voertuigdocumenten die binnen {days} dagen verlopen: {count}.',
   'vehiclePapers.reminderItem': '{name} van {vehicle} verloopt op {date}.',
+  'vehiclePapers.derogation': 'Afwijking of vergunning voor de lage-emissiezone {zone}',
   'vehiclePapers.openVehicles': 'Voertuigen openen',
   'vehiclePapers.notesTitle': 'Voertuigen gepland na het einde van hun keuringsbewijs',
   'vehiclePapers.note':
@@ -6271,6 +6541,14 @@ export const pagesNl: PageMessages = {
   'equipment.result.clear': 'Geen opmerkingen',
   'equipment.result.remarks': 'Opmerkingen op te volgen',
   'equipment.result.out-of-use': 'Niet te gebruiken',
+  'equipment.tool': 'Uit de lijst met gereedschap (optioneel)',
+  'equipment.noTool': 'Niet uit de lijst',
+  'equipment.toolHint':
+    'Vult de naam, het nummer en de werf in. De volgende dag uit het verslag komt dan ook in de lijst met gereedschap.',
+  'equipment.savedTool':
+    'Keuring genoteerd. De lijst met gereedschap heeft de volgende dag uit het verslag, tenzij er een recenter verslag is.',
+  'equipment.savedToolFailed':
+    'Keuring genoteerd, maar de lijst met gereedschap kon niet gewijzigd worden. Pas de volgende keuring daar zelf aan.',
   'equipment.site': 'Werf (optioneel)',
   'equipment.noSite': 'Geen werf',
   'equipment.reference': 'Waar het verslag bewaard wordt (optioneel)',
@@ -6409,7 +6687,6 @@ export const pagesNl: PageMessages = {
   'accidents.formOnly.employer': 'nummers, adres en bankrekening van het bedrijf',
   'accidents.formOnly.person':
     'rijksregisternummer, adres, taal, beroep en contract van de werknemer',
-  'accidents.formOnly.hours': 'de werkuren van die dag',
   'accidents.formOnly.injury': 'het letsel, de verzorging en de gevolgen',
   'accidents.formOnly.witnesses': 'namen en adressen van getuigen en van een aansprakelijke derde',
   'accidents.formOnly.pay': 'loon',
@@ -6425,6 +6702,71 @@ export const pagesNl: PageMessages = {
   'accidents.future': 'Kies vandaag of een eerdere dag.',
   'accidents.before': 'Deze dag kan niet voor het ongeval vallen.',
   'accidents.stale': 'Iemand heeft deze regel intussen gewijzigd. Open hem opnieuw.',
+  'accidentNext.look': 'Zoek de uren van die dag op',
+  'accidentNext.planned': 'Geplande uren die dag',
+  'accidentNext.recorded': 'Geregistreerde tijd die dag',
+  'accidentNext.committee': 'Paritair comité',
+  'accidentNext.time.start': 'begin',
+  'accidentNext.time.break': 'pauze',
+  'accidentNext.time.resume': 'weer aan het werk',
+  'accidentNext.time.stop': 'einde',
+  'accidentNext.title': 'Wat vraagt de wet nog?',
+  'accidentNext.hint': 'Uw antwoorden blijven op dit scherm. Flie bewaart en verstuurt ze niet.',
+  'accidentNext.outcome': 'Wat het ongeval veroorzaakte',
+  'accidentNext.outcome.unknown': 'Nog niet bekend',
+  'accidentNext.outcome.death': 'De werknemer is overleden',
+  'accidentNext.outcome.permanent': 'Een blijvend letsel',
+  'accidentNext.outcome.listed': 'Een tijdelijk letsel uit de lijst hieronder',
+  'accidentNext.outcome.other': 'Een ander tijdelijk letsel, of geen',
+  'accidentNext.injuries': 'Tijdelijke letsels op de lijst',
+  'accidentNext.injury.wound':
+    'een wonde met verlies van weefsel en meerdere dagen arbeidsongeschiktheid',
+  'accidentNext.injury.fracture': 'een botbreuk',
+  'accidentNext.injury.amputation': 'een amputatie',
+  'accidentNext.injury.internal':
+    'een schudding of inwendig letsel dat zonder behandeling levensbedreigend kan zijn',
+  'accidentNext.injury.electricity':
+    'schade door elektriciteit en meerdere dagen arbeidsongeschiktheid',
+  'accidentNext.injury.burn':
+    'een brandwonde met meerdere dagen arbeidsongeschiktheid, een chemische of inwendige verbranding, of een bevriezing',
+  'accidentNext.injury.poisoning': 'een acute vergiftiging',
+  'accidentNext.injury.suffocation': 'verstikking of verdrinking',
+  'accidentNext.injury.radiation':
+    'straling, andere dan warmte, en meerdere dagen arbeidsongeschiktheid',
+  'accidentNext.onList': 'Staat wat er gebeurde, of een betrokken voorwerp, op de lijst?',
+  'accidentNext.lists': 'De gebeurtenissen en voorwerpen op de lijst',
+  'accidentNext.event.electric': 'een elektrische storing, ontploffing of brand',
+  'accidentNext.event.spill': 'iets dat overliep, kantelde, lekte of vrijkwam',
+  'accidentNext.event.collapse': 'iets dat brak, weggleed, viel of instortte',
+  'accidentNext.event.control':
+    'verlies van controle over een machine, voertuig, handgereedschap of voorwerp',
+  'accidentNext.event.height': 'een val van hoogte',
+  'accidentNext.event.caught': 'gegrepen of meegesleept worden door een voorwerp',
+  'accidentNext.object.scaffold': 'een steiger of bovengrondse constructie',
+  'accidentNext.object.trench': 'een graafwerk, sleuf, put of tunnel',
+  'accidentNext.object.installation': 'een installatie',
+  'accidentNext.object.machine': 'een machine of toestel',
+  'accidentNext.object.conveyor': 'een systeem voor transport en opslag',
+  'accidentNext.object.vehicle': 'een voertuig voor vervoer over land',
+  'accidentNext.object.substance': 'een chemische, ontplofbare, radioactieve of biologische stof',
+  'accidentNext.object.safety': 'veiligheidssystemen of veiligheidsuitrusting',
+  'accidentNext.object.weapon': 'een wapen',
+  'accidentNext.object.animal': 'een dier, micro-organisme of virus',
+  'accidentNext.fourDays': 'De werknemer is of was vier dagen of meer arbeidsongeschikt',
+  'accidentNext.step.inspection-now':
+    'Meld het nu aan de inspectie Toezicht Welzijn op het Werk: naam en ondernemingsnummer van het bedrijf, naam van de werknemer, dag en plaats, de vermoedelijke gevolgen en kort wat er gebeurde (Codex, art. I.6-3).',
+  'accidentNext.step.report-ten-days':
+    'Laat uw preventiedienst het meteen onderzoeken. Het omstandig verslag moet uiterlijk op {date} bij de inspectie zijn (Welzijnswet, art. 94ter). Dat geldt voor elk ernstig ongeval.',
+  'accidentNext.step.inspection-maybe':
+    'Nog niet duidelijk. Bel vandaag uw preventiedienst: een overlijden, of een blijvend letsel met een gebeurtenis of voorwerp op de lijst, moet onmiddellijk aan de inspectie gemeld worden.',
+  'accidentNext.step.sheet':
+    'Vier dagen of meer: de preventiedienst stelt een arbeidsongevallensteekkaart op. Een volledig ingevuld formulier van de verzekeraar mag ze vervangen. Bewaar ze minstens tien jaar in de exploitatiezetel waarop ze slaat (Codex, art. I.6-12).',
+  'accidentNext.step.not-serious':
+    'Met deze antwoorden is het geen ernstig arbeidsongeval zoals de Codex het omschrijft (art. I.6-2). Uw preventiedienst kan dit bevestigen.',
+  'accidentNext.step.commuting':
+    'De regels voor ernstige ongevallen gelden voor de arbeidsplaats zelf, niet voor de weg naar of van het werk (Welzijnswet, art. 94bis). De aangifte bij de verzekeraar blijft.',
+  'accidentNext.source':
+    'Codex over het welzijn op het werk, art. I.6-2, I.6-3 en I.6-12 en bijlagen I.6-1 tot I.6-3. De pagina van Fedris, die geen wet is, zegt elk ernstig ongeval onmiddellijk te melden. Gelezen door AI; geen jurist heeft het nagekeken.',
   'choices.workerFields.title': 'Bonnetjes: leverancier en factuurnummer door werknemers',
   'choices.workerFields.question':
     'Vraagt het bonnetjesformulier op de telefoon van een werknemer naar de leverancier en het factuurnummer?',
@@ -6450,6 +6792,10 @@ export const pagesNl: PageMessages = {
   'choices.regional.flemishWaste': 'Vlaanderen: bouwafval',
   'choices.regional.walloonWaste': 'Wallonië: bouwafval',
   'choices.regional.finds': 'Elk gewest: een archeologische vondst tijdens de werken',
+  'choices.regional.flemishAsbestos': 'Vlaanderen: zelf asbest verwijderen',
+  'choices.regional.flemishDischarge': 'Vlaanderen: opgepompt grondwater lozen',
+  'choices.regional.brusselsHours': 'Brussel: werkuren van een werf',
+  'choices.regional.brusselsDewatering': 'Brussel: grondwater verlagen',
   'choices.regional.gasProof': 'Nieuwe gasinstallatie: wat de netbeheerder vraagt',
   'choices.regional.energyPapers': 'Energieprestatie: wat de aannemer bezorgt',
   'choices.regional.asbestos': 'België: asbest voor en tijdens de werken',
@@ -6763,6 +7109,10 @@ export const pagesNl: PageMessages = {
     'Twee soorten werk uit hetzelfde artikel. Voor dezelfde tijd telt maar één toeslag (art. 4).',
   'payRecords.note.over-half':
     'Samen meer dan 50%. Voor dezelfde tijd stoppen toeslagen voor bijzonder werk bij 50% van het normale loon (art. 4).',
+  'payRecords.note.longer-than-approved':
+    'Langer dan de goedgekeurde tijd die op deze dag begon. Kijk beide na.',
+  'payRecords.note.none-approved':
+    'Er begon geen goedgekeurde tijd op deze dag. Keur eerst de week goed, of kijk de dag na.',
   'payRecords.hoursSource':
     'Cao van 12 juni 2014 (nr. 123049/CO/124), gelezen op 23 december 2026. Flie berekent geen loon en vergelijkt deze uren niet met de goedgekeurde tijd. Niet gecontroleerd door een specialist: vraag het uw sociaal secretariaat.',
   'payRecords.toolsTitle': 'Eigen gereedschap',
@@ -6802,7 +7152,7 @@ export const pagesNl: PageMessages = {
   'privacyPapers.linkHint':
     'Ontwerpen van uw verwerkingsregister en privacyverklaringen, uit uw instellingen',
   'privacyPapers.intro':
-    'Flie maakt een ontwerp van uw verwerkingsregister en twee privacyverklaringen uit wat deze installatie bewaart. U vult aan, kijkt na, keurt goed en deelt ze zelf uit.',
+    'Flie maakt een ontwerp van uw verwerkingsregister en privacyverklaringen voor werknemers, klanten en anderen uit wat deze installatie bewaart. U vult aan, kijkt na, keurt goed en deelt ze zelf uit.',
   'privacyPapers.changed': 'Instellingen gewijzigd sinds uw ontwerp',
   'privacyPapers.change': '{name}: van {before} naar {after}',
   'privacyPapers.changeOther': 'Een andere instelling',
@@ -6818,6 +7168,8 @@ export const pagesNl: PageMessages = {
   'privacyPapers.transfers': 'Doorgifte buiten de Europese Economische Ruimte, met de waarborgen',
   'privacyPapers.duty':
     'Of werknemers hun gegevens moeten geven, en wat er gebeurt als ze dat niet doen',
+  'privacyPapers.customerDuty':
+    'Of klanten hun gegevens moeten geven, en wat er gebeurt als ze dat niet doen',
   'privacyPapers.measures': 'Uw eigen beveiligingsmaatregelen',
   'privacyPapers.bases': 'Rechtsgrond per soort gegevens',
   'privacyPapers.basesHint': 'Vraag het aan uw adviseur. Flie stelt er geen voor.',
@@ -6828,6 +7180,7 @@ export const pagesNl: PageMessages = {
   'privacyPapers.paper.record': 'Verwerkingsregister',
   'privacyPapers.paper.workers': 'Verklaring voor uw eigen werknemers',
   'privacyPapers.paper.others': 'Verklaring voor mensen van wie de gegevens via anderen kwamen',
+  'privacyPapers.paper.customers': 'Verklaring voor uw klanten',
   'privacyPapers.language': 'Taal van het document',
   'privacyPapers.language.nl': 'Nederlands',
   'privacyPapers.language.fr': 'Frans',
@@ -7169,6 +7522,8 @@ export const pagesNl: PageMessages = {
   'inspection.time.partly': 'Een werktijd die niet gestopt werd',
   'inspection.exempt': 'vrijstelling ingevuld',
   'inspection.item.declaration': 'Aangifte van werken',
+  'inspection.copyOnSite':
+    'Ga na of er een kopie op de werf ligt die iedereen kan lezen (cao van PC 124 van 4 december 2014, art. 4). Flie registreert dit niet.',
   'inspection.item.engagement': 'Werkgever',
   'inspection.item.posting': 'Of de persoon naar België gedetacheerd is',
   'inspection.item.time': 'Werktijd',
@@ -7716,6 +8071,27 @@ export const pagesNl: PageMessages = {
     'Eerdere facturen voor hetzelfde werk, als die er zijn: Flie vindt alleen eerdere vorderingen op het contract',
   'invoices.particular.other-statements':
     'Vermeldingen die andere btw-regels vragen, zoals bij btw verlegd op bouwwerk en bij 6% voor renovatie',
+  'inbox.title': 'Van je Peppol-aanbieder',
+  'inbox.hint':
+    'Flie vraagt het aan je aanbieder als je op de knop drukt en bewaart geen kopie. Open een factuur om ze in het formulier hieronder in te lezen; er wordt niets genoteerd voor je opslaat.',
+  'inbox.mock': 'Dit is een testaanbieder met verzonnen facturen.',
+  'inbox.look': 'Nieuwe facturen zoeken',
+  'inbox.none': 'Geen nieuwe facturen bij je aanbieder.',
+  'inbox.more': 'Dit zijn de eerste {count}. Noteer ze of leg ze opzij om de rest te zien.',
+  'inbox.from': 'Van onderneming {number}',
+  'inbox.unknownSender': 'Afzender onbekend',
+  'inbox.open': 'Openen',
+  'inbox.openNamed': '{reference} openen',
+  'inbox.aside': 'Opzijleggen',
+  'inbox.asideNamed': '{reference} opzijleggen',
+  'inbox.confirm':
+    '{reference} opzijleggen? Flie toont ze niet meer. Je aanbieder houdt ze, en de leverancier krijgt geen bericht.',
+  'inbox.error.unauthorized':
+    'Je aanbieder aanvaardde de toegang van deze installatie niet. Controleer de instellingen met wie ze beheert.',
+  'inbox.error.rate-limited': 'Je aanbieder vraagt om even te wachten.',
+  'inbox.error.unavailable':
+    'Je aanbieder antwoordde niet. Er kunnen nieuwe facturen op je wachten.',
+  'inbox.error.switched-off': 'Deze installatie heeft geen aanbieder meer.',
   'eInvoice.title': 'Gestructureerde e-factuur',
   'eInvoice.noVatNumber':
     'Op deze factuur staat geen btw-nummer van de klant, dus biedt Flie geen gestructureerd bestand aan. Het btw-nummer van een zakelijke klant vul je in bij de klantgegevens voordat je de factuur uitreikt.',
@@ -7817,6 +8193,8 @@ export const pagesNl: PageMessages = {
   'invoices.statement.copy':
     'Kopieer de tekst naar de opmerking op de factuur. Vraag bij twijfel je boekhouder.',
   'invoiceVat.title': 'Btw-regeling per lijn',
+  'invoiceVat.before':
+    'Wat factuur {number} van {date} aan deze klant toont, is al ingevuld. Kijk na of het nog klopt.',
   'invoiceVat.intro':
     'Beantwoord de vragen over de klant, het gebouw en het werk. Flie stelt per lijn een btw-regeling voor; jij bevestigt ze of kiest een andere.',
   'invoiceVat.choose': 'Kies',
@@ -8102,6 +8480,8 @@ export const pagesNl: PageMessages = {
   'invoices.quotedOtherUnit':
     'Een vroegere versie van deze lijn werd in een andere eenheid aangerekend. Die hoeveelheid telt hier niet mee.',
   'invoices.quotedQuantityHint': 'Leeg rekent de hoeveelheid aan die nog niet werd aangerekend.',
+  'invoices.billedBothWays':
+    'Dit project rekent zowel een deel van de contractwaarde als regels van een offerte aan. Kijk na of hetzelfde werk niet twee keer aangerekend wordt.',
   'invoices.overQuoted':
     'Dit is {over} meer dan geoffreerd. Je kan het toch aanrekenen; kijk na wat je met de klant afsprak.',
   'invoices.quotedAllBilled':
@@ -8436,6 +8816,8 @@ export const pagesNl: PageMessages = {
     'Hulpverleners volgen elk jaar een bijscholing, of om de twee jaar als uw risicoanalyse en uw preventiedienst dat toelaten (Codex welzijn op het werk, art. I.5-9). Vul de dag in waarop de volgende nodig is.',
   'safety.basicSafetyWhere':
     'Op werven waar een veiligheidscoördinator verplicht is, betekent basisveiligheid een VCA-diploma of een gelijkwaardige opleiding bij een door Constructiv erkend centrum. Elders kan minstens acht uur opleiding in het bedrijf volstaan (cao van 12 mei 2022 van paritair comité 124, art. 4 en 5; vrijstellingen in art. 6).',
+  'safety.mayCount':
+    'Voor u de opleiding van acht uur plant: heeft deze werknemer een geldig VCA-attest, vijf jaar ervaring in de bouw in de laatste tien jaar, of een vergelijkbare opleiding uit een ander EU-land? Dat kan in de plaats tellen (cao PC 124, art. 6 en 7). Vink dan de vrijstelling aan en bewaar het bewijs.',
   'ready.code.diisocyanate-training':
     '{products} op {site} bevat diisocyanaten en er is geen geldige opleiding diisocyanaten geregistreerd. Wie ermee werkt of toezicht houdt op dat werk, heeft de opleiding nodig: kijk het na voor het werk of geef de taak aan iemand die opgeleid is. Flie’s lezing van de regel, niet nagekeken door een specialist.',
   'ready.code.diisocyanates-unknown':
@@ -8726,7 +9108,7 @@ export const pagesNl: PageMessages = {
   'maintenance.todo': 'Te doen',
   'maintenance.todo.none': 'Niets te doen voor de genoteerde toestellen.',
   'maintenance.task.service': 'Volledige onderhoudsbeurt',
-  'maintenance.task.report': 'De beurt melden aan het Vlaams Energie- en Klimaatagentschap',
+  'maintenance.task.report': 'De beurt melden aan het gewest',
   'maintenance.task.leak-check': 'Lekcontrole',
   'maintenance.task.recheck': 'Opnieuw controleren na een lekherstelling',
   'maintenance.task.unknown': 'Volgende dag niet bekend',
@@ -8777,17 +9159,19 @@ export const pagesNl: PageMessages = {
   'maintenance.facts': 'Het toestel',
   'maintenance.next': 'Wat uit de regels volgt',
   'maintenance.service.no-rule':
-    'Flie heeft geen regel voor ketels op deze werf: het telt alleen dagen als het gewest van de werf als Vlaanderen genoteerd is. Ontbreekt het gewest, noteer het dan bij de werf.',
+    'Flie heeft geen regel voor ketels op deze werf: het telt alleen dagen als het gewest van de werf als Vlaanderen of Brussel genoteerd is. Ontbreekt het gewest, noteer het dan bij de werf.',
   'maintenance.service.brussels':
-    'Brussel vraagt minstens om de twee jaar een periodieke controle van gasketels en gaswaterverwarmers, en elk jaar bij stookolie of vaste brandstof, ongeacht het vermogen (besluit van 21 juni 2018, art. 2.2.1). Ook een controle als een gaswaterverwarmer geplaatst of vervangen wordt en na elk werk aan het verbrandingsdeel. Een gas- of stookolieketel die geplaatst of vervangen wordt, heeft ook een EPB-oplevering nodig binnen een maand na de ingebruikname (art. 2.1.1). Het attest gaat binnen 30 dagen naar Leefmilieu Brussel. Gelezen in de versie van november 2024; Flie telt voor Brussel geen dagen, en latere wijzigingen zijn niet nagekeken.',
+    'Brussel vraagt minstens om de twee jaar een periodieke controle van gasketels en gaswaterverwarmers, en elk jaar bij stookolie of vaste brandstof, ongeacht het vermogen (besluit van 21 juni 2018, art. 2.2.1). Ook een controle als een gaswaterverwarmer geplaatst of vervangen wordt en na elk werk aan het verbrandingsdeel. Een gas- of stookolieketel die geplaatst of vervangen wordt, heeft ook een EPB-oplevering nodig binnen een maand na de ingebruikname (art. 2.1.1). Het attest gaat binnen 30 dagen naar Leefmilieu Brussel. De eigenaar laat de controle doen, of de huurder als het schriftelijke huurcontract niets anders zegt. Flie telt een volledige onderhoudsbeurt als periodieke controle en een eerste keuring als EPB-oplevering: noteer ze alleen zo als er een attest is. Gelezen in de versie van november 2024; latere wijzigingen zijn niet nagekeken.',
   'maintenance.service.unknown':
-    'De termijn hangt af van de brandstof en het vermogen, en een ervan is niet genoteerd.',
+    'De termijn hangt af van de brandstof, en in Vlaanderen ook van het vermogen. Wat hier beslist, is niet genoteerd.',
   'maintenance.service.no-interval':
     'Het Vlaamse besluit noemt geen termijn voor gas of vloeibare brandstof onder 20 kW. De handleiding van de fabrikant misschien wel.',
   'maintenance.service.no-visit':
     'Om de {months} maanden een volledige onderhoudsbeurt. Er is geen beurt of eerste keuring genoteerd, dus is de volgende dag niet bekend.',
   'maintenance.service.due':
     'Om de {months} maanden een volledige onderhoudsbeurt: de volgende op {due}, ten laatste op {latest}. Een latere dag binnen die drie maanden verschuift de volgende niet.',
+  'maintenance.service.dueBrussels':
+    'Om de {months} maanden een periodieke controle: de volgende uiterlijk op {due}. Brussel geeft geen extra maanden.',
   'maintenance.service.fromInspection':
     'Geteld vanaf de eerste keuring, want er is geen volledige beurt genoteerd.',
   'maintenance.service.source':
@@ -8809,6 +9193,25 @@ export const pagesNl: PageMessages = {
     'Wallonië kan meer vragen dan deze EU-verordening. Flie heeft de Waalse regels voor koeling niet: vraag het aan de Waalse administratie.',
   'maintenance.leak.source':
     'Verordening (EU) 2024/573, art. 4 en 5. Registers worden minstens vijf jaar bewaard (art. 7).',
+  'maintenance.loss.year':
+    'Relatief lekverlies in {year}: {percent} ({added} bijgevuld op een vulling van {charge}).',
+  'maintenance.loss.atLeast':
+    'Relatief lekverlies in {year}: minstens {percent} ({added} bijgevuld op een vulling van {charge}). Bij een bijvulling ontbreekt de hoeveelheid.',
+  'maintenance.loss.noCharge':
+    'Er is bijgevuld in {year}, maar het lekverlies is niet te berekenen: de vulling van het toestel is niet genoteerd.',
+  'maintenance.loss.perhaps':
+    'Meer dan 5% in {years}. Of die grens hier geldt, hangt af van het soort koelmiddel, het CO₂-equivalent of de afdichting, en dat is niet genoteerd of niet zeker.',
+  'maintenance.loss.over5':
+    'Meer dan 5% in {years}, het hoogste verlies per kalenderjaar. Het koeltechnisch bedrijf laat dat de eigenaar of beheerder schriftelijk weten en stelt maatregelen voor.',
+  'maintenance.loss.over5Brussels': 'Meer dan 5% in {years}, het hoogste verlies per kalenderjaar.',
+  'maintenance.loss.twice':
+    'Meer dan 10% in {years}, twee kalenderjaren na elkaar: de eigenaar neemt de installatie buiten bedrijf binnen 12 maanden na de vaststelling, en meldt het binnen 14 dagen schriftelijk aan de afdeling milieuhandhaving. Die afdeling kan op gemotiveerde aanvraag een afwijking toestaan.',
+  'maintenance.loss.twiceBrussels':
+    'Meer dan 10% in {years}, twee kalenderjaren na elkaar: de installatie gaat binnen 12 maanden buiten dienst en wordt ontmanteld, tenzij Leefmilieu Brussel een afwijking geeft. De 12 maanden lopen vanaf de bijvulling die in het tweede jaar boven 10% uitkwam.',
+  'maintenance.loss.over100':
+    'Meer dan 100% verlies in {years} bij een vulling boven 30 kg: ook dat meldt de eigenaar binnen 14 dagen schriftelijk aan de afdeling milieuhandhaving.',
+  'maintenance.loss.source':
+    'Alle bijvullingen van het kalenderjaar gedeeld door de nominale vulling (VLAREM II, art. 1.1.2; gids van Leefmilieu Brussel van 6 maart 2025). Telt alleen wat in Flie genoteerd is. Koelmiddel dat voor een herstelling is afgetapt en teruggezet, is geen lek: tel het niet mee. Heeft het toestel meer kringen, reken dan per kring.',
   'maintenance.plan': 'Een werkbon plannen',
   'maintenance.plan.title': '{task}: {name}',
   'maintenance.planned': 'Werkbon gemaakt voor {date}.',
@@ -8842,8 +9245,11 @@ export const pagesNl: PageMessages = {
   'maintenance.visit.gasSource':
     'Naam, adres en certificaatnummer van wie het recycleerde of regenereerde',
   'maintenance.visit.findings': 'Wat er gecontroleerd, vastgesteld of gedaan is',
+  'maintenance.visit.parts': 'Gebruikte onderdelen',
   'maintenance.visit.reportBy':
     'Wie deze beurt deed, meldt ze uiterlijk op {date} aan het Vlaams Energie- en Klimaatagentschap, in de webtoepassing daarvan. Flie verstuurt ze niet.',
+  'maintenance.visit.reportByBrussels':
+    'Bezorg het attest van deze beurt uiterlijk op {date} aan Leefmilieu Brussel: via EPB-Desk, of per e-mail bij vaste brandstof. Flie verstuurt het niet.',
   'maintenance.visit.markReported': 'Vandaag gemeld',
   'maintenance.visit.reported': 'Genoteerd als gemeld op {date}',
   'maintenance.visit.undoReported': 'Toch niet gemeld',
@@ -8860,8 +9266,9 @@ export const pagesNl: PageMessages = {
   'maintenance.copy.title': 'Kopie voor de eigenaar of beheerder van de installatie',
   'maintenance.copy.company': 'Bedrijf',
   'maintenance.copy.missing': 'Niet genoteerd: met de hand invullen',
+  'maintenance.copy.loss': 'Relatief lekverlies dit kalenderjaar, tot en met deze beurt',
   'maintenance.copy.note':
-    'Gemaakt met wat het bedrijf noteerde. In Vlaanderen berekent het koeltechnisch bedrijf na elke bijvulling ook het relatief lekverlies (VLAREL, art. 53/7); Flie doet dat niet, dus staat het hier niet.',
+    'Gemaakt met wat het bedrijf noteerde. Het relatief lekverlies telt alleen de bijvullingen die in Flie staan, en rekent met de genoteerde vulling.',
   'maintenance.error.future': 'Kies vandaag of een eerdere dag.',
   'maintenance.error.kind':
     'Een toestel met beurten blijft een ketel, of blijft koeling. Verwijder eerst de beurten.',
@@ -8922,7 +9329,7 @@ export const pagesNl: PageMessages = {
   'energy.notRecorded': 'niet genoteerd',
   'energy.noProduct': 'Product niet genoteerd',
   'energy.sheetNote':
-    'Dit blad geeft weer wat het bedrijf noteerde. Het berekent geen energieprestatie en bewijst niet dat aan een eis voldaan is. Technische fiches van de producten worden apart bijgevoegd.',
+    'Dit blad geeft weer wat het bedrijf noteerde. Het berekent geen energieprestatie en bewijst niet dat aan een eis voldaan is. De technische fiches die hier staan, zijn bestanden in Flie; stuur ze apart mee.',
   'energy.photoAlt': 'Foto van {name}, {date}',
   'energy.photoTip':
     'Tip: fotografeer isolatie en het etiket voor ze bedekt wordt. Geen regel in Flie vraagt het, maar nadien ziet niemand het nog.',
@@ -9231,8 +9638,43 @@ export const pagesNl: PageMessages = {
   'teamWork.proof.declared': 'Aangifte van werken: {reference}',
   'teamWork.proof.notRequired': 'Genoteerd als niet verplicht: {reason}',
   'teamWork.proof.none': 'Geen bewijs genoteerd. Voeg de aangifte toe op de pagina van de werf.',
+  'teamWork.statement.title': 'Verklaring voor het uitzendkantoor',
+  'teamWork.statement.hint':
+    'Het uitzendkantoor vraagt de vrijstelling voor zijn uitzendkrachten zelf. Na het werk heeft het een verklaring van u nodig, voordat het de vrijstelling in zijn aangifte toepast. Er staat alleen ploegwerk op dat u hierboven bevestigde. Vink uit wat er niet op hoort.',
+  'teamWork.statement.warning':
+    'Onderteken alleen wat u kunt bewijzen, zoals wie met wie aan welke taak werkte, en bewaar dat bewijs. U hebt ook een schriftelijke overeenkomst met het uitzendkantoor over de vrijstelling nodig. Daarin moet staan wie de schade betaalt als u ploegwerk verklaarde en het niet kunt bewijzen. Flie gaat niet na of die overeenkomst bestaat.',
+  'teamWork.statement.line': '{date}, {name}, {site}: {hours} uur, {task}',
+  'teamWork.statement.unclear':
+    'Niet aangevinkt: zonder de uitzendkracht telde deze ploeg minder dan twee eigen mensen. Geen enkele tekst zegt of dat meetelt. Vraag het uw loonadministratie of het uitzendkantoor voordat u het aanvinkt.',
+  'teamWork.statement.nothing':
+    'Geen bevestigd ploegwerk van uitzendkrachten van dit kantoor in deze maand.',
+  'teamWork.statement.waiting':
+    'Uren in weken die niet goedgekeurd zijn, staan er niet op: {names}.',
+  'teamWork.statement.noProof':
+    'Voor deze werven is geen werfmelding geregistreerd, en ook geen reden waarom ze niet nodig is: {sites}. Het uitzendkantoor heeft dat bewijs per werf nodig.',
+  'teamWork.statement.none': 'geen werfmelding vermeld',
+  'teamWork.statement.paper':
+    'Verklaring over in ploegverband verrichte werken in onroerende staat op locatie',
+  'teamWork.statement.between': 'Van {company} aan {agency}, voor {month}.',
+  'teamWork.statement.declares':
+    '{company} stelt vast dat deze uitzendkrachten de onderstaande werken daadwerkelijk bij ons in ploegverband hebben verricht, als werken in onroerende staat op locatie in de zin van art. 275/5, § 5 van het Wetboek van de inkomstenbelastingen 1992. De prestaties zijn uitgevoerd.',
+  'teamWork.statement.date': 'Datum',
+  'teamWork.statement.worker': 'Uitzendkracht',
+  'teamWork.statement.site': 'Werf',
+  'teamWork.statement.task': 'Gezamenlijke taak',
+  'teamWork.statement.hours': 'Uren',
+  'teamWork.statement.total':
+    '{name}: {team} uur in ploegverband op locatie, van {total} uur die deze maand bij ons via dit uitzendkantoor geregistreerd zijn.',
+  'teamWork.statement.totalWaiting':
+    'Een deel van de uren van deze maand is nog niet goedgekeurd en telt niet mee.',
+  'teamWork.statement.proof':
+    '{company} bevestigt dat zij in de mogelijkheid is om het bewijs te leveren dat voor deze prestaties aan de toepassingsvoorwaarden van het in ploegverband werken in onroerende staat op locatie is voldaan.',
+  'teamWork.statement.made': 'Opgemaakt op {date}.',
+  'teamWork.statement.sign': 'Naam en handtekening voor {company}:',
+  'teamWork.statement.source':
+    'WIB 92, art. 275/5, § 5; KB/WIB 92, art. 95 4/2, voor lonen vanaf 1 januari 2025. Het besluit legt geen vorm op en noemt geen handtekening; Flie voegt er een toe. De circulaire van de fiscus uit 2021 rekent het derde van de uren per bedrijf waar de uitzendkracht werkt, dus het totaal hier geldt alleen voor uw bedrijf. Gelezen door AI; geen jurist keek het na. Flie bewaart en verstuurt geen verklaring.',
   'teamWork.agency':
-    'Voor uitzendkrachten vraagt het uitzendkantoor de vrijstelling. Zij staan niet in deze lijst.',
+    'Voor uitzendkrachten vraagt het uitzendkantoor de vrijstelling. Zij staan niet in deze lijst; de verklaring die het kantoor nodig heeft, verschijnt op deze pagina zodra er in de maand uitzendkrachten zijn.',
   'teamWork.source':
     'WIB 92, art. 275/5, § 5; KB/WIB 92, bijlage IIIter, V/3; hof van beroep Antwerpen, 6 mei 2025, 2023/AR/1570. Niet nagekeken door een specialist. Het minimumuurloon van € 17,64 geldt voor 2026 en mag niet voor 2027 dienen: dat bedrag wordt op 1 januari aangepast aan de gezondheidsindex van september en is nog niet gepubliceerd.',
   'choices.customerPayments.title': 'Betalingen van klanten',
@@ -9330,7 +9772,7 @@ export const pagesNl: PageMessages = {
   'customerPayments.disputedSince': 'Betwist sinds',
   'customerPayments.letter': 'Tekst van de herinnering',
   'customerPayments.letterHint':
-    'Kijk de tekst na en verstuur hem zelf. De termijn rekent met een brief die vandaag gepost wordt. Noteer daarna hierboven dat je de herinnering verstuurde.',
+    'Kijk de tekst na en verstuur hem zelf. De termijn rekent met een brief die vandaag gepost wordt. Noteer daarna hierboven dat je de herinnering verstuurde. Mail je ze vanuit Flie, dan wordt dat vanzelf genoteerd.',
   'customerPayments.clause': 'Schadebeding in je voorwaarden: bedrag en rente (optioneel)',
   'customerPayments.clauseHint':
     'Hebben je voorwaarden een schadebeding, dan is de eerste herinnering aan een particulier pas volledig met het bedrag dat je eist als hij niet op tijd betaalt. Ze noemt ook het werk en de vervaldag: vul aan wat ontbreekt (art. XIX.2, § 3). Art. XIX.4 beperkt het bedrag; vraag bij twijfel je adviseur. Flie bewaart niet wat je hier typt.',
@@ -9402,7 +9844,8 @@ export const pagesNl: PageMessages = {
   'followUps.save': 'Bewaren',
   'followUps.saved': 'Bewaard.',
   'followUps.message': 'Vraag aan de klant',
-  'followUps.messageHint': 'Kopieer de tekst naar een mail of bericht. Flie verstuurt niets.',
+  'followUps.messageHint':
+    'Kopieer de tekst naar een mail of bericht. Flie verstuurt niets vanzelf.',
   'followUps.none': 'Geen offertes die op antwoord wachten.',
   'followUps.stale': 'Iemand anders wijzigde dit intussen. Open het opnieuw.',
   'followUps.failed': 'Dat lukte niet. Probeer opnieuw.',
@@ -9536,7 +9979,7 @@ export const pagesNl: PageMessages = {
     'Open het afschriftbestand van je bank en zie voor welke factuur elke betaling is.',
   'bankFile.choose': 'Afschriftbestand van je bank',
   'bankFile.chooseHint':
-    'Een CODA-bestand of een camt.053-bestand (XML). Je maakt het in je online bankieren, of vraag het je bank.',
+    'Een CODA-bestand of een camt.053-bestand (XML). Je maakt het in je online bankieren, of vraag het je bank. Een CSV-bestand kan ook, als je de kolommen controleert.',
   'bankFile.private':
     'Het bestand blijft op dit toestel en is weg als je de pagina verlaat. Flie toont geen rekeningnummers en bewaart er geen. Alleen een betaling die je noteert wordt bewaard, met dag en bedrag.',
   'bankFile.payments': 'Geld dat binnenkwam',
@@ -9561,11 +10004,32 @@ export const pagesNl: PageMessages = {
   'bankFile.typed': 'Misschien typte iemand deze betaling al in: zie {number}.',
   'bankFile.reused': 'Iemand noteerde deze betaling intussen. De lijst is weer bijgewerkt.',
   'bankFile.problem.not-a-statement':
-    'Dit is geen CODA- of camt.053-bestand. Vraag je bank om een van deze twee.',
+    'Dit is geen CODA-, camt.053- of CSV-bestand met kolomnamen. Vraag je bank om een van deze.',
   'bankFile.problem.damaged':
     'Het bestand is niet volledig of de totalen kloppen niet. Download het opnieuw bij je bank.',
   'bankFile.problem.not-euro': 'De rekening in dit bestand is niet in euro.',
   'bankFile.problem.too-large': 'Het bestand is groter dan 10 MB. Download een kortere periode.',
+  'bankCsv.title': 'Welke kolom is wat?',
+  'bankCsv.hint':
+    'Elke bank maakt haar CSV-bestand op haar eigen manier. Flie koos kolommen op basis van hun naam. Controleer ze met de betalingen hieronder.',
+  'bankCsv.column.day': 'Dag',
+  'bankCsv.column.amount': 'Ontvangen bedrag',
+  'bankCsv.column.payer': 'Naam van de betaler',
+  'bankCsv.column.text': 'Mededeling',
+  'bankCsv.column.moreText': 'Tweede mededeling',
+  'bankCsv.column.currency': 'Munt',
+  'bankCsv.column.status': 'Status',
+  'bankCsv.noColumn': 'Niet in het bestand',
+  'bankCsv.nameless': 'Kolom {number}',
+  'bankCsv.preview': 'Ontvangen betalingen met deze kolommen: {count}. De eerste:',
+  'bankCsv.unsigned':
+    'Deze kolom heeft geen negatieve bedragen. Staat er ook geld in dat buitenging, ga dan niet verder: kies de kolom met alleen ontvangen geld, of gebruik een CODA- of camt.053-bestand.',
+  'bankCsv.noCurrency': 'Zonder kolom met de munt leest Flie elk bedrag als euro.',
+  'bankCsv.confirm': 'De kolommen kloppen',
+  'bankCsv.problem.columns': 'Kies de kolommen met de dag en het bedrag.',
+  'bankCsv.problem.csv-day': 'Flie kan “{value}” niet als dag lezen. Kies een andere kolom.',
+  'bankCsv.problem.csv-amount':
+    'Flie weet niet welk bedrag “{value}” is. Kies een andere kolom, of gebruik een CODA- of camt.053-bestand.',
   'paymentFile.title': 'Betaalbestand voor de bank',
   'paymentFile.hint':
     'Vink de facturen aan die je wilt betalen en maak één bestand met alle overschrijvingen.',
@@ -9781,6 +10245,44 @@ export const pagesNl: PageMessages = {
   'acceptance.doc.repairBy': 'De aannemer werkt de opmerkingen weg tegen: {date}',
   'acceptance.doc.signClient': 'Handtekening van de opdrachtgever',
   'acceptance.doc.signContractor': 'Handtekening van de aannemer',
+  'acceptanceRecords.title': 'Verslagen van oplevering',
+  'acceptanceRecords.hint':
+    'Voor alle werken samen, of per fase of gebouw. Een verslag verandert achteraf niet; verwijder een fout verslag en maak een nieuw. Flie geeft er geen juridisch gevolg aan.',
+  'acceptanceRecords.none': 'Nog geen verslag.',
+  'acceptanceRecords.whole': 'Alle werken samen',
+  'acceptanceRecords.record': 'Bewaard verslag van oplevering',
+  'acceptanceRecords.open': 'Toon het verslag',
+  'acceptanceRecords.use': 'Gebruik deze dag hierboven',
+  'acceptanceRecords.outcome': 'Resultaat',
+  'acceptanceRecords.outcome.without': 'Aanvaard',
+  'acceptanceRecords.outcome.with': 'Aanvaard met voorbehoud',
+  'acceptanceRecords.outcome.refused': 'Geweigerd',
+  'acceptanceRecords.says.without': 'De opdrachtgever aanvaardt de werken zonder voorbehoud.',
+  'acceptanceRecords.says.with': 'De opdrachtgever aanvaardt de werken met dit voorbehoud:',
+  'acceptanceRecords.says.refused': 'De opdrachtgever weigert de oplevering, omdat:',
+  'acceptanceRecords.paper': 'op papier getekend, zoals het kantoor het noteerde',
+  'acceptanceRecords.screen': 'op het scherm getekend',
+  'acceptanceRecords.signedAt': 'Getekend op {time}.',
+  'acceptanceRecords.digest': 'Controlecode: {digest}',
+  'acceptanceRecords.day': 'Dag van het gezamenlijke bezoek: {date}',
+  'acceptanceRecords.visit': 'Dag van het gezamenlijke bezoek',
+  'acceptanceRecords.new': 'Maak een verslag',
+  'acceptanceRecords.part': 'Fase of gebouw',
+  'acceptanceRecords.partHint': 'Laat leeg voor alle werken samen.',
+  'acceptanceRecords.reason': 'Reden van de weigering',
+  'acceptanceRecords.snags': 'Open opleverpunten voor het verslag',
+  'acceptanceRecords.toSign': 'Teken op dit scherm',
+  'acceptanceRecords.fromPaper': 'Bewaar: op papier getekend',
+  'acceptanceRecords.noKey':
+    'Tekenen op het scherm vraagt de sleutel die persoonsgegevens versleutelt. De beheerder van de installatie stelt die in.',
+  'acceptanceRecords.check': 'Lees dit samen en teken dan',
+  'acceptanceRecords.name': 'Naam',
+  'acceptanceRecords.privacy':
+    'Het bedrijf bewaart beide namen en handtekeningen versleuteld bij dit project, als bewijs van de oplevering. Een beheerder kan ze verwijderen.',
+  'acceptanceRecords.missing': 'Beide namen en beide handtekeningen zijn nodig.',
+  'acceptanceRecords.back': 'Terug naar het formulier',
+  'acceptanceRecords.confirmRemove':
+    'Dit verslag met de handtekeningen verwijderen? Dit kan niet ongedaan worden gemaakt.',
   'afterSales.title': 'Klachten en herstellingen',
   'afterSales.hint': 'Wat klanten na de oplevering melden, wat er dan gebeurt en tegen wanneer.',
   'afterSales.off': 'Het bedrijf houdt klachten en herstellingen niet bij in Flie.',
@@ -10164,6 +10666,8 @@ export const pagesNl: PageMessages = {
   'officeYear.title': 'Het kantoorjaar',
   'officeYear.hint':
     'Wat elk jaar terugkomt. Vink een regel af als die klaar is, met de dag en waar het bewijs ligt.',
+  'officeYear.early': '{count} van je eigen regels voor {year} moeten binnenkort klaar zijn.',
+  'officeYear.early.one': '1 van je eigen regels voor {year} moet binnenkort klaar zijn.',
   'officeYear.list': 'Regels voor {year}',
   'officeYear.before': 'Terug naar {year}',
   'officeYear.after': 'Naar {year}',
@@ -10399,7 +10903,7 @@ export const pagesNl: PageMessages = {
   'choices.officeMail.off': 'Nee: het Overzicht toont ze',
   'choices.officeMail.on': 'Ja: hoogstens één mail per week',
   'choices.officeMail.what':
-    'Hoeveel bedrijfspapieren, jaarlijkse taken, gereedschap en schadedossiers na te kijken zijn, en hoeveel dossierdocumenten, keuringen van arbeidsmiddelen en erkenningen binnenkort aflopen of voorbij zijn. Ook afvalafvoeren zonder ontvangstbewijs, privacyvragen en incidenten om te beantwoorden, of instellingen wijzigden sinds het ontwerp van de privacypapieren, verstreken termijnen voor een onderaannemer of leverancier, gevaarlijke producten en opleidingen diisocyanaten om na te kijken, data van offertes voor overheidsopdrachten, brieven over verkeersboetes en inspectiebezoeken. Alleen aantallen, geen namen. De mail gaat naar de mailbox van het bedrijf, en alleen als deze installatie mails kan sturen.',
+    'Hoeveel bedrijfspapieren, jaarlijkse taken, gereedschap en schadedossiers na te kijken zijn, en hoeveel dossierdocumenten, keuringen van arbeidsmiddelen en erkenningen binnenkort aflopen of voorbij zijn. Ook afvalafvoeren zonder ontvangstbewijs, privacyvragen en incidenten om te beantwoorden, of instellingen wijzigden sinds het ontwerp van de privacypapieren, verstreken termijnen voor een onderaannemer of leverancier, gevaarlijke producten en opleidingen diisocyanaten om na te kijken, data van offertes voor overheidsopdrachten, data in contracten met particuliere klanten, brieven over verkeersboetes en inspectiebezoeken. Alleen aantallen, geen namen. De mail gaat naar de mailbox van het bedrijf, en alleen als deze installatie mails kan sturen.',
   'choices.officeMail.law': 'Geen wet vraagt deze mail. De dagen zijn die van het kantoor.',
   'choices.officeMail.link': 'Bedrijfspapieren openen',
   'officeRecords.save': 'Bewaren',
@@ -10663,6 +11167,20 @@ export const pagesNl: PageMessages = {
   'choices.workerCatchUp.law':
     'Een dag rust binnen zes dagen na zondagswerk, en binnen zes weken na werk op een feestdag; een halve dag bij vier uur of minder (Arbeidswet, art. 16; Feestdagenwet, art. 11). Een AI-lezing; geen jurist keek ze na.',
   'choices.workerCatchUp.link': 'Open de lijst met inhaalrust',
+  'choices.weatherReturn.title': 'Controlekaart op Vandaag van de werknemer',
+  'choices.weatherReturn.question':
+    'Mogen werknemers na een dag niet werken door het weer één keer op Vandaag lezen dat ze hun controlekaart moeten invullen?',
+  'choices.weatherReturn.on': 'Ja, één keer na elke zulke periode',
+  'choices.weatherReturn.what':
+    'Niets. De melding gebruikt de niet-gewerkte dagen die het bedrijf op de weerpagina van de werf registreert; zonder die keuze verschijnt er niets. Dat een werknemer ze las, blijft op het eigen toestel.',
+  'choices.weatherReturn.law':
+    'Bouwvakarbeiders houden elke maand een controlekaart bij, ook zonder tijdelijke werkloosheid, en sinds 1 januari 2025 alleen elektronisch (koninklijk besluit van 25 november 1991, art. 71 en 71ter). De RVA zegt elke werkdag aan te duiden voor het werk begint. Een AI-lezing; geen jurist keek ze na.',
+  'choices.weatherReturn.link': 'Open de weerlijst',
+  'weatherReturn.title': 'Uw controlekaart',
+  'weatherReturn.text':
+    'Je hebt op {date} voor het laatst niet gewerkt door het weer. Werk je weer, duid dan voor die dag “Werk” aan op je elektronische controlekaart (eC3.2) voor je begint. Inchecken in Flie doet dat niet.',
+  'weatherReturn.link': 'De pagina van de RVA over de controlekaart',
+  'weatherReturn.read': 'Begrepen',
   'myCatchUp.planned': 'Rustdag gepland op {date}.',
   'myCatchUp.hint':
     'Berekend uit je geregistreerde uren. Klopt er iets niet? Vraag het aan het kantoor.',
@@ -10942,12 +11460,16 @@ export const pagesNl: PageMessages = {
     '{site}, {days}: de klant kan herroepen tot {until} en er is geen schriftelijke vraag om te starten geregistreerd.',
   'early.planLine.information':
     '{site}, {days}: de klant kan herroepen tot {until} of later, en er is geen dag geregistreerd voor de herroepingsinformatie. Zonder die informatie betaalt een klant die herroept niets voor dit werk, ook na de vraag om vroeger te starten.',
+  'early.planLine.never-informed':
+    '{site}, {days}: er is geen dag geregistreerd voor de herroepingsinformatie, dus de klant kan herroepen tot {until}. Doet die dat, dan betaalt die niets voor dit werk. Geef de informatie nu: vanaf die dag zijn er nog veertien dagen.',
   'early.planNote':
     'U kunt deze dagen plannen en werken. Herroept de klant zonder schriftelijk om de vroege start te hebben gevraagd, dan betaalt die niets voor dat werk. Het blad om te tekenen staat bij de offerte.',
   'ready.code.early-start':
     'De klant kan herroepen tot {until} en heeft niet schriftelijk gevraagd om te starten. Druk de vraag af (Wetboek van economisch recht, art. VI.65, § 2). Niet nagekeken door een specialist.',
   'ready.code.early-start-uninformed':
     'De klant kan herroepen tot {until} of later, en er is geen dag geregistreerd voor de herroepingsinformatie. Zonder die informatie betaalt een klant die herroept niets voor dit werk (Wetboek van economisch recht, art. VI.71, § 4). Niet nagekeken door een specialist.',
+  'ready.code.early-start-never-informed':
+    'Er is geen dag geregistreerd voor de herroepingsinformatie, dus de klant kan herroepen tot {until} en betaalt dan niets voor dit werk. Geef de informatie nu: vanaf die dag zijn er nog veertien dagen (Wetboek van economisch recht, art. VI.68 en VI.71, § 4). Niet nagekeken door een specialist.',
   'early.source':
     'Wetboek van economisch recht, art. VI.65, § 2, en VI.68 tot VI.73. Voor deze vraag bestaat geen officieel model en geen specialist heeft de tekst nagekeken.',
   'early.paper.title': 'Vraag om te starten tijdens de herroepingstermijn',
@@ -11066,6 +11588,31 @@ export const pagesNl: PageMessages = {
   'shortcoming.source':
     'Regels gelezen in het Burgerlijk Wetboek, boek 5 (van kracht sinds 1 januari 2023); oudere contracten kunnen het oude wetboek volgen. Niet nagekeken door een specialist. Flie verstuurt niets en zegt niet wie in fout is.',
   'stop.title': 'Werk stopgezet',
+  'costs.title': 'Raming en kosten',
+  'costs.back': 'Terug naar de werven',
+  'costs.noEstimate':
+    'Geen offerte van dit project is aanvaard, dus er is geen raming om mee te vergelijken.',
+  'costs.bought': 'Aangekochte goederen en werken',
+  'costs.planned.material': 'Geraamd: materiaal',
+  'costs.planned.machine': 'Geraamd: machines',
+  'costs.planned.other': 'Geraamd: andere',
+  'costs.plannedTotal': 'Geraamd zonder arbeid',
+  'costs.invoices': 'Leveranciersfacturen, zonder btw ({count})',
+  'costs.receipts': 'Goedgekeurde bonnen, met btw ({count})',
+  'costs.recordedTotal': 'Tot nu geregistreerd',
+  'costs.over': '{amount} meer dan geraamd',
+  'costs.left': '{amount} van de raming blijft over',
+  'costs.withoutCost': 'Offertelijnen zonder kostprijs, niet in de raming: {count}',
+  'costs.orders':
+    'Bestellingen op de werven van het project zonder gekoppelde factuur, niet in deze cijfers: {count}',
+  'costs.boughtHint':
+    'De raming is de kostprijs per eenheid op de aanvaarde offertes. Alleen facturen die aan dit project gekoppeld zijn tellen mee, ook die van een onderaannemer, ook als dat werk in de offerte als arbeid staat.',
+  'costs.hours': 'Uren',
+  'costs.plannedHours': 'Geraamde arbeid in uren',
+  'costs.approvedHours': 'Goedgekeurde uren op de werven van het project',
+  'costs.hoursPart': 'De opdracht duurt lang: alleen uren vanaf {date} tellen hier.',
+  'costs.hoursHint':
+    'Arbeid in dagen of als forfait zit niet in de geraamde uren. Flie bewaart geen loonkost, dus uren worden geen euro’s.',
   'stop.hint':
     'Wanneer een klant het werk stopzet: wat gedaan en gekocht is, wat nog gepland staat, en één blad voor de afrekening.',
   'stop.stopped': 'Het werk werd stopgezet op {date}.',
@@ -11498,6 +12045,9 @@ export const pagesNl: PageMessages = {
   'visitsBy.dueOn': 'Laatste dag',
   'visitsBy.doneOn': 'Gedaan op',
   'visitsBy.place': 'Waar het bewijs in Flie staat',
+  'visitsBy.item.snags': 'Welk opleverpunt',
+  'visitsBy.item.equipment': 'Welke keuring',
+  'visitsBy.item.none': 'Geen bepaalde',
   'visitsBy.place.none': 'Nergens',
   'visitsBy.place.dossier': 'Het inspectiedossier van de werf',
   'visitsBy.place.equipment': 'Keuringen van materieel',
@@ -11582,6 +12132,12 @@ export const pagesNl: PageMessages = {
   'visitsBy.finishNamed': 'Gedaan: {text}',
   'visitsBy.addPhotoNamed': 'Foto toevoegen: {text}',
   'records.error.notLifted': 'Noteer eerst wanneer de stopzetting is opgeheven.',
+  'officeReminder.declaration':
+    'Beslag bij jou als derde: de laatste dag voor je verklaring is {day}',
+  'officeReminder.declarationPassed':
+    'Beslag bij jou als derde: de laatste dag voor je verklaring was {day}',
+  'officeReminder.maintenance': 'Onderhoud: {count} taken te doen, de eerste tegen {day}',
+  'officeReminder.maintenance.one': 'Onderhoud: 1 taak te doen tegen {day}',
   'officeReminder.inspection': 'Inspectie: iets moet klaar zijn tegen {day}',
   'officeReminder.inspectionPassed': 'Inspectie: iets moest klaar zijn tegen {day}',
   'visitsBy.confirmOpen':
@@ -11901,7 +12457,24 @@ export const pagesNl: PageMessages = {
   'officeReminder.term':
     '{count} termijnen die je een onderaannemer of leverancier gaf, zijn verstreken',
   'officeReminder.term.one': '1 termijn die je een onderaannemer of leverancier gaf, is verstreken',
+  'officeReminder.contract': '{count} contracten met particuliere klanten hebben een uiterste dag',
+  'officeReminder.contract.one': '1 contract met een particuliere klant heeft een uiterste dag',
+  'officeReminder.toilets':
+    '{site}: {people} mensen samen gepland op {day}. De sector-cao vraagt dan meer: toiletten {toilets}, urinoirs {urinals}',
+  'officeReminder.review': '{site}: {count} risicoanalyses om opnieuw te bekijken',
+  'officeReminder.review.one': '{site}: 1 risicoanalyse om opnieuw te bekijken',
+  'officeReminder.reviewMore': 'Nog {count} werven met een risicoanalyse om opnieuw te bekijken',
   'officeReminder.receipts': '{site}: {count} afvalafvoeren zonder geregistreerd ontvangstbewijs',
+  'officeReminder.pollution':
+    '{site}: verontreiniging door ons op {day}, en er is nog geen melding aan de overheid of de klant genoteerd. Meld meteen; deze pagina zegt aan wie.',
+  'officeReminder.notSent':
+    '{count} facturen zijn geweigerd door de Peppol-provider of nog niet bevestigd',
+  'officeReminder.notSent.one':
+    '1 factuur is geweigerd door de Peppol-provider of nog niet bevestigd',
+  'officeReminder.certificate':
+    '{count} andere veiligheidsattesten van werknemers lopen binnenkort af of zijn pas afgelopen',
+  'officeReminder.certificate.one':
+    '1 ander veiligheidsattest van een werknemer loopt binnenkort af of is pas afgelopen',
   'officeReminder.training':
     '{count} werknemers van wie de opleiding diisocyanaten binnenkort afloopt of afgelopen is',
   'officeReminder.training.one':
@@ -11910,6 +12483,12 @@ export const pagesNl: PageMessages = {
     '{count} gevaarlijke producten in gebruik zonder veiligheidsinformatieblad, of zonder antwoord over diisocyanaten',
   'officeReminder.products.one':
     '1 gevaarlijk product in gebruik zonder veiligheidsinformatieblad, of zonder antwoord over diisocyanaten',
+  'officeReminder.register':
+    '{site}: {count} afvalafvoeren van een vorige maand met lege kolommen in het Vlaamse register',
+  'officeReminder.register.one':
+    '{site}: 1 afvalafvoer van een vorige maand met lege kolommen in het Vlaamse register',
+  'officeReminder.registerMore':
+    'Afvalafvoeren met lege registerkolommen op andere werven: {count}',
   'officeReminder.receipts.one': '{site}: 1 afvalafvoer zonder geregistreerd ontvangstbewijs',
   'officeReminder.receiptsMore':
     'Afvalafvoeren zonder geregistreerd ontvangstbewijs op andere werven: {count}',
@@ -12097,6 +12676,119 @@ export const pagesNl: PageMessages = {
     'Niets. De checklist is tekst om te lezen; er valt niets aan te vinken.',
   'choices.signalChecklist.law':
     'De wegcode laat de werfopzichter het verkeer stilleggen met een schijf. Op 1 juni 2027 beginnen nieuwe regionale regels; de checklist volgt het gewest van de werf en de datum. Een AI-lezing; geen jurist keek ze na.',
+  'attached.noKey':
+    'Je beheerder moet eerst de sleutel instellen die bestanden versleutelt. Tot dan kan hier niets bij.',
+  'documents.none': 'Nog geen documenten.',
+  'documents.hint':
+    'Technische fiches van producten, as-builtplannen, onderhoudshandleidingen en het postinterventiedossier van de veiligheidscoördinator. Alleen beheerders zien ze, en een klant alleen wat je deelt.',
+  'documents.kind': 'Wat het is',
+  'documents.kind.product': 'Productdocument',
+  'documents.kind.as-built': 'As-builtdocument',
+  'documents.kind.manual': 'Onderhoudsdocument',
+  'documents.kind.other': 'Ander document',
+  'documents.part': 'Voor welk onderdeel',
+  'documents.noPart': 'Geen bepaald onderdeel',
+  'documents.name': 'Naam van het document',
+  'documents.nameHint': 'Bijvoorbeeld het product, of wat het plan toont.',
+  'documents.file': 'Bestand',
+  'documents.fileHint':
+    'Een pdf of een foto, hoogstens 5 MB. Het wordt versleuteld bewaard. Voeg een groter bestand in delen toe.',
+  'documents.photo': 'Foto',
+  'documents.add': 'Document toevoegen',
+  'documents.added': 'Document toegevoegd.',
+  'documents.wrongType': 'Kies een pdf of een foto.',
+  'documents.confirmRemove':
+    '“{name}” verwijderen? Het bestand is dan definitief weg, ook voor een klant met wie je het deelde.',
+  'documents.choose': 'Documenten om te delen',
+  'documents.shareHint':
+    'De klant kan deze bestanden openen. Kijk ze eerst na op prijzen en namen van personen.',
+  'documents.gone': 'Niet meer beschikbaar. Vraag het aan het bedrijf.',
+  'energy.documents': 'Technische fiches van de producten',
+  'energy.documentsHint':
+    'Bewaar de technische fiche van wat gebruikt is. Ze staan ook in het opleverdossier.',
+  'energy.dataSheet': 'Technische fiche: {name}',
+  'fire.copy.title': 'Foto van het getekende blad',
+  'fire.copy.hint':
+    'Voor het kantoor en de werfleider. De foto wordt versleuteld bewaard en later verwijderd met de oude gegevens van het bedrijf, of na vijf jaar.',
+  'fire.copy.saveFirst': 'Bewaar eerst de vuurvergunning. Daarna kun je een foto toevoegen.',
+  'choices.signedPaperPhotos.title': 'Foto’s van een getekende vuurvergunning',
+  'choices.signedPaperPhotos.question': 'Bewaar je een foto van het getekende blad in Flie?',
+  'choices.signedPaperPhotos.on':
+    'Ja, hoogstens vier per werkbon, voor het kantoor en de werfleider.',
+  'choices.signedPaperPhotos.what':
+    'De foto’s, met de naam en de handtekening op het blad. Ze worden versleuteld bewaard en verwijderd met je oude gegevens of na vijf jaar. Zet je dit uit, dan kan niemand ze nog openen en verdwijnen ze pas na die termijn. Verwijder ze eerst als ze vroeger weg moeten.',
+  'choices.signedPaperPhotos.law':
+    'De Codex over het welzijn op het werk vraagt een schriftelijke vuurvergunning, geen foto ervan. Bewaar ook het blad. Een AI-lezing; geen jurist keek ze na.',
+  'handover.state.not-received': 'Niet ontvangen',
+  'documents.kind.post-intervention': 'Postinterventiedossier van de veiligheidscoördinator',
+  'safety.kind.asbestos-training': 'Asbestverwijdering, basisopleiding (32 uur)',
+  'safety.kind.asbestos-simple-training': 'Asbest, alleen eenvoudige handelingen (8 uur)',
+  'safety.kind.asbestos-refresher': 'Asbest, jaarlijkse bijscholing (8 uur)',
+  'safety.asbestosYear':
+    'De bijscholing is jaarlijks, dus Flie vult één jaar in; pas het aan als het attest iets anders zegt. Wie een bijscholing mist, volgt opnieuw de basisopleiding (codex over het welzijn op het werk, art. VI.3-67 en VI.3-68). De organisator moet op de lijst van de FOD Werkgelegenheid staan. Een AI-lezing; geen jurist keek ze na.',
+  'ready.code.asbestos-notice':
+    'Voor je eigen asbestverwijdering op {site} is geen melding aan de arbeidsinspectie geregistreerd. Die gebeurt ten laatste 15 kalenderdagen voor de start (codex over het welzijn op het werk, art. VI.3-27, § 2). Een AI-lezing; geen jurist keek ze na.',
+  'ready.code.asbestos-notice-short':
+    'De melding voor je eigen asbestverwijdering op {site} vertrok minder dan 15 kalenderdagen voor de start die erin staat, en er is geen schriftelijk akkoord van de inspectie geregistreerd (codex over het welzijn op het werk, art. VI.3-27, § 2). Een AI-lezing; geen jurist keek ze na.',
+  'ready.code.asbestos-notice-moved':
+    'De melding voor je eigen asbestverwijdering op {site} vermeldt een andere start dan de geplande dag. De inspectie moet een wijziging zo snel mogelijk vernemen, met de reden (codex over het welzijn op het werk, art. VI.3-27, § 2). Een AI-lezing; geen jurist keek ze na.',
+  'ready.code.asbestos-training':
+    'Je bedrijf verwijdert asbest op {site} en er is geen opleiding voor dat werk geregistreerd. Wie het doet, heeft eerst de opleiding nodig: kijk het na of geef de taak aan iemand die opgeleid is (codex over het welzijn op het werk, art. VI.3-67). Een AI-lezing; geen jurist keek ze na.',
+  'ready.code.asbestos-refresher':
+    'Je bedrijf verwijdert asbest op {site} en de geregistreerde asbestopleiding is afgelopen. Wie de jaarlijkse bijscholing mist, volgt opnieuw de basisopleiding voor dit werk (codex over het welzijn op het werk, art. VI.3-68). Een AI-lezing; geen jurist keek ze na.',
+  'officeReminder.asbestosNotice':
+    'Asbestverwijdering “{title}” op {start}: meld het ten laatste op {last} aan de arbeidsinspectie',
+  'officeReminder.asbestosNoticeLate':
+    'Asbestverwijdering “{title}” op {start}: geen melding geregistreerd, en de laatste dag was {last}',
+  'officeReminder.asbestosNoticeMoved':
+    'Asbestverwijdering “{title}” is nu op {start}: meld de wijziging aan de arbeidsinspectie',
+  'officeReminder.asbestosNoticesMore': 'Nog {count} asbestverwijderingen met een open melding',
+  'officeReminder.asbestosTraining':
+    '{count} werknemers van wie de asbestopleiding binnenkort afloopt of afgelopen is',
+  'officeReminder.asbestosTraining.one':
+    '1 werknemer van wie de asbestopleiding binnenkort afloopt of afgelopen is',
+  'choices.asbestosRemoval.title': 'Asbest dat je zelf verwijdert',
+  'choices.asbestosRemoval.question': 'Verwijdert je bedrijf zelf asbest?',
+  'choices.asbestosRemoval.on':
+    'Ja: volg de melding en de opleidingen op. Hiervoor is ook ‘Asbest: vragen voor elk werk’ nodig.',
+  'choices.asbestosRemoval.what':
+    'Op de asbestpagina van een werkbon: of het je eigen verwijdering is, de laatste dag voor de melding aan de arbeidsinspectie en de melding die je verstuurde. De controle ‘Klaar om te starten’ en het Overzicht tonen een open melding en mensen zonder geldige opleiding. Uitzetten verwijdert niets.',
+  'choices.asbestosRemoval.law':
+    'Codex over het welzijn op het werk, art. VI.3-27, VI.3-28, VI.3-67 en VI.3-68. Flie verstuurt geen melding, controleert geen erkenning en legt geen werk stil. Een AI-lezing; geen jurist keek ze na.',
+  'asbestosRemoval.title': 'Je eigen asbestverwijdering',
+  'asbestosRemoval.off':
+    'Je bedrijf registreert geen eigen asbestverwijdering. Een beheerder kan dit aanzetten bij de bedrijfskeuzes.',
+  'asbestosRemoval.method': 'Verwijder je zelf asbest bij dit werk?',
+  'asbestosRemoval.methodHint':
+    'Eenvoudige handelingen zijn die van de codex over het welzijn op het werk, bijlage VI.3-2, A.',
+  'asbestosRemoval.method.none': 'Nee, of niet bekend',
+  'asbestosRemoval.method.simple': 'Ja, alleen eenvoudige handelingen',
+  'asbestosRemoval.method.other': 'Ja, met een andere techniek',
+  'asbestosRemoval.lastDay':
+    'Gepland op {start}: de melding aan de arbeidsinspectie gebeurt ten laatste op {last}.',
+  'asbestosRemoval.sentOn': 'Melding verstuurd op',
+  'asbestosRemoval.startOn': 'Start die in de melding staat',
+  'asbestosRemoval.startHint':
+    'Verschuift het werk, meld dat dan aan de inspectie en pas daarna deze dag aan.',
+  'asbestosRemoval.reference': 'Referentie van de melding (optioneel)',
+  'asbestosRemoval.agreedOn': 'Schriftelijk akkoord voor dringend werk op (optioneel)',
+  'asbestosRemoval.agreedHint':
+    'Dringend werk mag alleen vroeger starten met het schriftelijke akkoord van de inspectie.',
+  'asbestosRemoval.sent': 'Melding verstuurd op {date}.',
+  'asbestosRemoval.notSent': 'Geen melding geregistreerd.',
+  'asbestosRemoval.issue.missing': 'Er is nog geen melding geregistreerd.',
+  'asbestosRemoval.issue.late':
+    'Er is geen melding geregistreerd en de laatste dag is voorbij. Verplaats het werk, of vraag de inspectie een schriftelijk akkoord als het dringend is.',
+  'asbestosRemoval.issue.short':
+    'De melding vertrok minder dan 15 kalenderdagen voor de start die erin staat, en er is geen schriftelijk akkoord geregistreerd.',
+  'asbestosRemoval.issue.moved':
+    'De melding vermeldt {start}, niet de geplande dag. Meld de wijziging zo snel mogelijk aan de inspectie, met de reden.',
+  'asbestosRemoval.before':
+    'Raadpleeg het comité, of anders de werknemers, voor de melding vertrekt. Geef een kopie aan de werkgever op de plaats en verwittig je preventieadviseurs.',
+  'asbestosRemoval.training':
+    'Wie het werk doet, heeft de basisopleiding gevolgd en elk jaar de bijscholing. Registreer beide in het Dossier.',
+  'asbestosRemoval.source':
+    'Codex over het welzijn op het werk, art. VI.3-27, VI.3-28, VI.3-67 en VI.3-68. Flie verstuurt niets en zegt niet dat het werk mag starten. Een AI-lezing; geen jurist keek ze na.',
   'choices.publicSiteEvents.title': 'Gebeurtenissen bij overheidsopdrachten, genoteerd op de werf',
   'choices.publicSiteEvents.question':
     'Mogen ploegleiders op de werf noteren wat tijd of geld kan kosten bij een overheidsopdracht?',
@@ -12251,4 +12943,85 @@ export const pagesNl: PageMessages = {
   'worksheet.unreadable': 'Vul in elk veld een aantal uren in, zoals 12:30 of 12,5.',
   'worksheet.source':
     'Alleen advies: op basis hiervan wordt niets geweigerd, ingediend of betaald. Een AI-lezing van de officiële teksten zoals bewaard tot 1 juni 2026; geen jurist keek ze na.',
+  'letterMail.title': 'Versturen per e-mail',
+  'letterMail.notConfigured':
+    'Deze installatie heeft geen e-maildienst, dus Flie kan deze brief niet versturen.',
+  'letterMail.write': 'Versturen per e-mail',
+  'letterMail.from': 'Vertrekt van {address}.',
+  'letterMail.to': 'E-mailadres',
+  'letterMail.subject': 'Onderwerp',
+  'letterMail.text': 'Tekst',
+  'letterMail.openPlaces': 'Vul eerst de plaatsen met puntjes in of haal ze weg.',
+  'letterMail.send': 'Versturen…',
+  'letterMail.confirm': 'Deze brief versturen naar {address}? Een e-mail kun je niet terughalen.',
+  'letterMail.yes': 'Ja, versturen',
+  'letterMail.back': 'Nog niet',
+  'letterMail.close': 'Sluiten',
+  'letterMail.earlier': 'Eerder gemaild',
+  'letterMail.retry': 'Opnieuw proberen',
+  'letterMail.remove': 'Verwijderen',
+  'letterMail.removeNamed': 'De e-mail verwijderen: {mail}',
+  'letterMail.confirmRemove':
+    'Deze e-mail uit Flie verwijderen? In de mailbox van wie hem kreeg, blijft hij staan: {mail}',
+  'letterMail.removed': 'Verwijderd uit Flie.',
+  'letterMail.state.unconfirmed':
+    'Geen antwoord van de e-maildienst. De brief is misschien wel, misschien niet verstuurd.',
+  'letterMail.state.sent': 'Verstuurd.',
+  'letterMail.failed.unauthorized':
+    'Niet verstuurd: de e-maildienst aanvaardt de sleutel van deze installatie niet.',
+  'letterMail.failed.rejected': 'Niet verstuurd: de e-maildienst weigerde hem. Kijk het adres na.',
+  'letterMail.failed.rate-limited':
+    'Niet verstuurd: de e-maildienst vraagt om te wachten. Probeer later.',
+  'letterMail.failed.unavailable': 'Niet verstuurd: de e-maildienst antwoordde niet.',
+  'letterMail.error.unread': 'Flie kon niet lezen welke e-mails verstuurd zijn.',
+  'letterMail.error.general': 'Dit lukte niet. Probeer opnieuw.',
+  'letterMail.error.recipient': 'Vul één geldig e-mailadres in.',
+  'letterMail.error.switched-off': 'Het bedrijf zette dit uit bij Bedrijfskeuzes.',
+  'letterMail.error.mail-not-configured': 'Deze installatie heeft geen e-maildienst.',
+  'letterMail.error.site-archived': 'Deze werf is gearchiveerd.',
+  'letterMail.error.not-waiting': 'Deze versie van de offerte wacht niet meer op een antwoord.',
+  'letterMail.error.not-renewing':
+    'Dit contract verlengt niet meer vanzelf, of de laatste dag om zich te verzetten is voorbij.',
+  'letterMail.error.disputed': 'De klant betwist deze factuur, dus er vertrekt geen herinnering.',
+  'letterMail.error.nothing-open': 'Op deze factuur staat niets meer open.',
+  'letterMail.error.too-many-records': 'Op deze factuur is geen plaats meer voor een notitie.',
+  'letterMail.error.too-many-mails': 'De grens van 50 brieven in 24 uur is bereikt.',
+  'letterMail.error.other-day':
+    'Deze brief is op een andere dag geschreven. Laad de pagina opnieuw en schrijf hem met de datum van vandaag.',
+  'letterMail.error.other-provider':
+    'De installatie gebruikt nu een andere e-maildienst. Schrijf de brief opnieuw.',
+  'customerDefects.title': 'Een gebrek melden',
+  'customerDefects.received': 'ontvangen',
+  'customerDefects.inProgress': '{company} werkt eraan',
+  'customerDefects.done': 'klaar',
+  'customerDefects.notTakenOn': 'niet aanvaard; vraag {company} waarom',
+  'customerDefects.where': 'Waar',
+  'customerDefects.choose': 'Kies een plaats',
+  'customerDefects.note': 'Wat is er mis?',
+  'customerDefects.hint':
+    'Beschrijf wat u ziet en in welke kamer. {company} leest het en neemt contact met u op. Bij gevaar, zoals een gasgeur, belt u meteen om hulp.',
+  'customerDefects.send': 'Naar het kantoor sturen',
+  'customerDefects.sent': 'Het kantoor heeft uw melding.',
+  'customerDefects.tooMany':
+    'Er staan nog tien meldingen van u open, of de lijst is vol. Neem contact op met het kantoor.',
+  'afterSales.byCustomer': 'gemeld door klant {name}',
+  'choices.customerDefects.title': 'Gebreken gemeld door klanten',
+  'choices.customerDefects.question': 'Mogen klanten een gebrek melden vanuit hun eigen pagina?',
+  'choices.customerDefects.off': 'Nee: ze bellen of schrijven',
+  'choices.customerDefects.on': 'Ja: elke melding opent een klachtendossier',
+  'choices.customerDefects.what':
+    'Een klant met toegang tot een project beschrijft wat er mis is. Dat opent een dossier onder Klachten en herstellingen; die keuze moet dus ook op Ja staan. De klant ziet de eigen woorden en hoever het staat, nooit je notities of waarom je weigerde. Flie zegt de klant niets over een waarborg en stuurt geen bericht. De woorden van de klant verdwijnen met het dossier, of wanneer je de klant wist; het dossier zelf blijft dan, dus verbeter of verwijder het als de klant er nog in staat.',
+  'choices.customerDefects.law':
+    'Geen wet vraagt dit. Een melding hier kan tellen als kennisgeving van een gebrek, dus bekijk de lijst vaak. Gelezen door AI; geen jurist keek het na.',
+  'choices.customerDefects.link': 'Klachten en herstellingen openen',
+  'choices.letterMails.title': 'Brieven per e-mail',
+  'choices.letterMails.question': 'Mogen beheerders brieven mailen vanuit Flie?',
+  'choices.letterMails.off': 'Nee: het kantoor drukt ze af of kopieert ze',
+  'choices.letterMails.on': 'Ja: een beheerder kijkt elke brief na en drukt op versturen',
+  'choices.letterMails.what':
+    'De uitnodiging om de straat te bekijken, de papieren over een klacht, de herinnering van een factuur, de vraag over een offerte en de verwittiging dat een onderhoudscontract verlengt. Per brief bewaart Flie het adres, de tekst, de dag en of hij verstuurd is. Alleen beheerders zien het. Een brief verdwijnt met het dossier waarover hij gaat, herinneringen en uitnodigingen ook na de jaren gekozen voor betalingen en voor foto’s van de straat. Er vertrekt niets vanzelf, en alleen als deze installatie mails kan sturen. Kies je later Nee, dan zijn de brieven verborgen, niet gewist.',
+  'choices.letterMails.law':
+    'Geen wet vraagt dit. De eerste herinnering aan een consument mag per e-mail: de veertien dagen beginnen dan de dag na het versturen (art. XIX.2 WER). Gelezen door AI; geen jurist keek het na.',
+  'choices.letterMails.link': 'Offertes zonder antwoord openen',
+  'followUps.mailSubject': 'Onze offerte: {title}',
 };

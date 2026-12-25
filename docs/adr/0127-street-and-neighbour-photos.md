@@ -38,3 +38,7 @@ A link from **Today**; blurring faces or number plates; sending the invitation o
 
 - **Reusing work-order photos.** Rejected: those belong to a task and the crew sees them.
 - **Always on.** Rejected: photos of other people's homes should be the company's own choice.
+
+## Amendment: by e-mail (24 December 2026)
+
+An administrator can e-mail the invitation from the same page, as a company choice that is off by default ([ADR 0190](0190-letters-by-email.md)).

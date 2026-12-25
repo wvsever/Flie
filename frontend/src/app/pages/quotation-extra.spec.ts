@@ -1,5 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { must } from '../testing/must';
 import { settle } from '../testing/settle';
@@ -31,7 +32,7 @@ describe('QuotationExtraCard (BC10, BC18, ADR 0163)', () => {
   };
   const open = async (page: object, state = 'in-review'): Promise<void> => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(QuotationExtraCard);
@@ -114,5 +115,23 @@ describe('QuotationExtraCard (BC10, BC18, ADR 0163)', () => {
     expect(text()).toContain('approved on paper on 4 Dec 2026');
     expect(text()).toContain('Binder 4 (demo)');
     expect(button('Correct the approval')).toBeDefined();
+  });
+
+  it('names the prevention measure it orders more of (BC59)', async () => {
+    await open({
+      extra: { customerId: null, measureLineId: 'l1', version: 1 },
+      customers,
+      answers: [],
+      measure: {
+        lineId: 'l1',
+        description: 'Edge protection',
+        quotationId: 'q0',
+        title: 'Roof (synthetic)',
+      },
+      ordered: [],
+    });
+    const measure = must(root().querySelector('[data-extra-measure]'));
+    expect(measure.textContent).toContain('“Edge protection”');
+    expect(measure.querySelector('a')?.getAttribute('href')).toBe('/quotations/q0');
   });
 });

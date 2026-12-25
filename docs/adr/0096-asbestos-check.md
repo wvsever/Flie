@@ -30,4 +30,4 @@ A company that mostly builds new gets a question per order, one tap each, once i
 
 ## Not built
 
-The 15-day notice, the training kinds and the yearly refresher for a company's own removal work, and a reminder when a customer does not answer.
+A reminder when a customer does not answer. The 15-day notice, the training kinds and the yearly refresher for a company's own removal work were built later that day ([ADR 0198](0198-own-asbestos-removal-and-coordinator-file.md)).

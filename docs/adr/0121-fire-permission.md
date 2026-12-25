@@ -30,3 +30,19 @@ Unknown: whether an electronic signature is enough. The Dutch and French texts n
 - **Holding the work until the paper is recorded.** Turning a rule into a block needs the owner and a specialist, and the customer may decide that no permission is needed.
 - **A default validity and watching time.** Insurers use different ones and the Code sets neither.
 - **Marking a customer or a site.** One site can hold both kinds of work; the paper is about one job.
+
+## Amendment: a photo of the signed copy (24 December 2026)
+
+Built as a company choice that starts off ([ADR 0189](0189-photos-of-events-and-signed-papers.md)). A covering letter and passing on the customer's instructions through crew messages are still not built.
+
+## Amendment: a covering letter (24 December 2026)
+
+The office can tick a covering letter that prints in front of the sheet, in the sheet's language. It names the works, the place and the planned day, asks the customer to fill in part 2 before the works begin, and with a fire risk to fill in and sign part 3. The customer's name and address and the company's contact are empty lines, because the work order does not hold them.
+
+The letter names the Code (arts. III.3-27 and III.3-28) only as "if you employ people there". It leaves that sentence out when the customer employs nobody there or the site is outside Belgium. With other contractors on the project it says that the site rules may apply instead. Nothing is stored or sent. Passing on the customer's instructions through crew messages is still not built.
+
+## Amendment: the customer's instructions to the crew (25 December 2026)
+
+On the planned day and the day before, the page links to the site's crew messages ([ADR 0034](0034-crew-messages.md)) with a safety note already started: the work's name and that instructions from the customer follow. The sender adds the instructions, any translations, and sends it. Crew messages go out for today or tomorrow only, so the link shows only then.
+
+The started text travels in the browser's history entry, is used once and is not in the address. Sending does not fill in "Passed on to the crew on": the person still records that day, because only they know that the note held the customer's instructions.

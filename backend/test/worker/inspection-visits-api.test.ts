@@ -125,6 +125,58 @@ const nightly = () =>
   );
 
 describe('visits by an inspectorate', () => {
+  it('names the snag or the equipment inspection that is the proof, until it is deleted', async () => {
+    await choose({ inspectionVisits: true, equipmentRegister: true });
+    const snag = crypto.randomUUID();
+    const report = crypto.randomUUID();
+    const done = async (path: string, body: Fields): Promise<void> => {
+      const response = await send('POST', path, body);
+      expect(response.status, await response.clone().text()).toBe(201);
+    };
+    await done(`/worksites/${SITE}/snags`, {
+      id: snag,
+      location: 'Stairs',
+      description: 'Rail is loose',
+    });
+    await done('/equipment-inspections', {
+      id: report,
+      kind: 'scaffold',
+      equipment: 'Tower (demo)',
+      identifier: 'T-1',
+      inspectedOn: ago(2),
+      inspectedBy: 'Synthetic service',
+      result: 'clear',
+    });
+    const lines = [
+      line({ place: 'equipment', itemId: report }),
+      rail({ place: 'snags', itemId: snag }),
+    ];
+    const post = (over: Fields) => send('POST', '/inspection-visits', visit(over));
+    for (const [over, reason] of [
+      [{ lines: [line({ place: 'dossier', itemId: snag })] }, 'place'],
+      [{ lines: [line({ place: 'equipment', itemId: snag })] }, 'unknown'],
+      [{ lines: [line({ place: 'snags', itemId: PHOTO })] }, 'unknown'],
+      // A snag of another site.
+      [{ lines, worksiteId: YARD }, 'unknown'],
+    ] as const)
+      expect(await refusal(await post(over))).toEqual([422, 'lines', reason]);
+    expect((await post({ lines })).status).toBe(201);
+    const shown = async () => (await list()).visits[0]?.lines;
+    expect(await shown()).toMatchObject([
+      { itemId: report, item: { label: 'Tower (demo) T-1', day: ago(2) } },
+      { itemId: snag, item: { label: 'Stairs: Rail is loose', day: null } },
+    ]);
+    const { results } = await env.DB.prepare('SELECT * FROM inspection_visits').all();
+    expect(JSON.stringify(results)).not.toContain(snag);
+
+    expect((await send('DELETE', `/equipment-inspections/${report}`)).ok).toBe(true);
+    const left = (await list()).visits[0];
+    expect(left?.lines[0]).toMatchObject({ place: 'equipment', itemId: null, item: null });
+    // What the page then sends back is accepted.
+    const again = { ...visit({ lines: left?.lines ?? [] }), version: 1 };
+    expect((await send('PUT', `/inspection-visits/${VISIT}`, again)).status).toBe(200);
+  });
+
   it('keeps nothing until the company chooses to', async () => {
     expect(await list()).toEqual({ enabled: false, years: 5, visits: [] });
     expect(await refusal(await send('POST', '/inspection-visits', visit()))).toEqual([
@@ -163,6 +215,7 @@ describe('visits by an inspectorate', () => {
         ...full,
         version: 1,
         siteLabel: 'Harbour Lane 12 (demo)',
+        lines: [line(), rail()].map((one) => ({ ...one, itemId: null, item: null })),
         letters: [{ ...letter, defenceBy: addDays(ago(3), 29), payBy: null, appealBy: null }],
         stopAppealBy: null,
         photos: [],

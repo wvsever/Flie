@@ -264,6 +264,123 @@ describe('extra work the customer approves', () => {
     await paper({ version: 4, answeredOn: day }, 409);
   });
 
+  it('orders more of a marked measure of an accepted quotation, and lists it there (BC59)', async () => {
+    const [plan, rev, tax, marked, plain] = Array.from({ length: 5 }, () => crypto.randomUUID());
+    await send('POST', '/tax-codes', { id: tax, label: 'Plan rate', rateBasisPoints: 2100 }, 201);
+    await send(
+      'POST',
+      '/quotations',
+      { id: plan, revisionId: rev, projectId: PROJECT, title: 'Roof (synthetic)' },
+      201,
+    );
+    const line = (id: unknown, description: string, prevention: boolean) => ({
+      id,
+      kind: 'other',
+      description,
+      quantityThousandths: 1000,
+      unit: 'day',
+      unitPriceCents: 9000,
+      unitCostCents: 7000,
+      taxCodeId: tax,
+      prevention,
+    });
+    await send('PUT', `/quotation-revisions/${String(rev)}`, {
+      version: 1,
+      safetyPlan: { requested: true, reference: null, parts: null, approach: null },
+      lines: [line(marked, 'Edge protection', true), line(plain, 'Roofing', false)],
+    });
+    const link = (measureLineId: unknown, version: number, status = 200) =>
+      send(
+        'PUT',
+        `/quotations/${quotation}/extra`,
+        { customerId: null, measureLineId, version },
+        status,
+      );
+    // Not while the version can still change.
+    await link(marked, 0, 422);
+    await send('PUT', `/quotation-revisions/${String(rev)}/state`, {
+      version: 2,
+      state: 'in-review',
+    });
+    await link(marked, 0, 422);
+    await send('PUT', `/quotation-revisions/${String(rev)}/state`, {
+      version: 3,
+      state: 'accepted',
+    });
+    // Neither a line without the mark nor a measure of the quotation itself.
+    await link(plain, 0, 422);
+    await send(
+      'PUT',
+      `/quotations/${String(plan)}/extra`,
+      { customerId: null, measureLineId: marked, version: 0 },
+      422,
+    );
+    await link(marked, 0);
+    expect(await send('GET', `/quotations/${quotation}/extra`)).toMatchObject({
+      extra: { measureLineId: marked, version: 1 },
+      measure: {
+        lineId: marked,
+        description: 'Edge protection',
+        quotationId: plan,
+        title: 'Roof (synthetic)',
+      },
+      ordered: [],
+    });
+    const ordered = async () => (await send('GET', `/quotations/${String(plan)}/extra`))['ordered'];
+    expect(await ordered()).toEqual([
+      {
+        lineId: marked,
+        quotationId: quotation,
+        title: 'Extra window (synthetic)',
+        state: 'in-review',
+        netCents: 30_000,
+      },
+    ]);
+    // Choosing the customer later leaves the measure; null takes it away.
+    await mark(dana.id, 1);
+    expect(await ordered()).toHaveLength(1);
+    await link(null, 2);
+    expect(await ordered()).toEqual([]);
+  });
+
+  it('names no measure of another project', async () => {
+    const { id: projectId } = await send('POST', '/projects', { label: 'Other (synthetic)' }, 201);
+    const [plan, rev, tax, marked] = Array.from({ length: 4 }, () => crypto.randomUUID());
+    await send('POST', '/tax-codes', { id: tax, label: 'Other rate', rateBasisPoints: 600 }, 201);
+    await send('POST', '/quotations', { id: plan, revisionId: rev, projectId, title: 'X' }, 201);
+    await send('PUT', `/quotation-revisions/${String(rev)}`, {
+      version: 1,
+      safetyPlan: { requested: true, reference: null, parts: null, approach: null },
+      lines: [
+        {
+          id: marked,
+          kind: 'other',
+          description: 'Scaffold',
+          quantityThousandths: 1000,
+          unit: 'day',
+          unitPriceCents: 100,
+          unitCostCents: 50,
+          taxCodeId: tax,
+          prevention: true,
+        },
+      ],
+    });
+    await send('PUT', `/quotation-revisions/${String(rev)}/state`, {
+      version: 2,
+      state: 'in-review',
+    });
+    await send('PUT', `/quotation-revisions/${String(rev)}/state`, {
+      version: 3,
+      state: 'accepted',
+    });
+    await send(
+      'PUT',
+      `/quotations/${quotation}/extra`,
+      { customerId: null, measureLineId: marked, version: 0 },
+      422,
+    );
+  });
+
   it('is for administrators, and names only a customer of the project', async () => {
     const outsider = await customer('Otto Outsider (synthetic)', false);
     await send(

@@ -239,7 +239,13 @@ describe('contract checks', () => {
     expect(await listed({ ...open, newOrConverted: 'yes' })).toEqual([]);
     expect(await listed({ ...open, offPremises: 'no' })).toEqual([]);
     expect(await listed({ ...open, withdrawnOn: today })).toEqual([]);
-    expect(await listed({ ...open, signedOn: old, withdrawalInfoOn: null })).toEqual([]);
+    expect(await listed({ ...open, signedOn: old, withdrawalInfoOn: old })).toEqual([]);
+    // Never informed: the customer keeps twelve months more.
+    const uninformed = (days: number) =>
+      listed({ ...open, signedOn: addDays(today, -days), withdrawalInfoOn: null });
+    expect(await uninformed(22)).toHaveLength(1);
+    expect(await uninformed(387)).toHaveLength(1);
+    expect(await uninformed(388)).toEqual([]);
     // Information given late starts the fourteen days again.
     expect(await listed({ ...open, signedOn: old })).toHaveLength(1);
 

@@ -4,10 +4,12 @@
  * file holds stable English codes whatever the interface language, and no person's name.
  */
 import type { DossierLine, Worksite, WorkOrder } from '../api/models';
+import { readCsvRows } from '../shared/csv-rows';
 import type { Snag } from '../shared/snags';
 import { quantityText } from '../shared/quantity-text';
 import { csvField } from '../shared/trip-csv';
 import type { PartEvidence } from './energy-rules';
+import { EXPECTED_KINDS, RECEIVED_KIND, type ProjectDocument } from './project-document-rules';
 import type { ProjectCertificate } from './project-certificates';
 
 export const SECTIONS = [
@@ -17,6 +19,7 @@ export const SECTIONS = [
   'photos',
   'materials',
   'energy',
+  'documents',
   'snags',
 ] as const satisfies readonly DossierLine['section'][];
 export type Section = DossierLine['section'];
@@ -42,6 +45,8 @@ export interface DossierSources {
   readonly materials: readonly BookedMaterial[];
   /** The trades' parts of the energy evidence (BC62), while the company keeps it. */
   readonly energy: readonly PartEvidence[];
+  /** Product, as-built and maintenance documents (ADR 0188). */
+  readonly documents: readonly ProjectDocument[];
   readonly snags: readonly Snag[];
 }
 
@@ -75,6 +80,29 @@ function energyLine(part: PartEvidence): DossierLine {
       .join(' · '),
   };
 }
+
+/**
+ * Each document, then the kinds a dossier expects of which there is none, and the coordinator's
+ * post-intervention file while nobody added it (ADR 0198).
+ */
+export const documentLines = (documents: readonly ProjectDocument[]): DossierLine[] => [
+  ...documents.map(({ id, kind, title, part }) => ({
+    section: 'documents' as const,
+    key: id,
+    name: title,
+    state: 'present',
+    detail: part === null ? kind : `${kind} · ${part}`,
+  })),
+  ...[...EXPECTED_KINDS, RECEIVED_KIND]
+    .filter((kind) => !documents.some((one) => one.kind === kind))
+    .map((kind) => ({
+      section: 'documents' as const,
+      key: kind,
+      name: kind,
+      state: kind === RECEIVED_KIND ? 'not-received' : 'not-recorded',
+      detail: '',
+    })),
+];
 
 /** Every line of the dossier, by section; what is not recorded is a line too, never left out. */
 export function dossierLines(sources: DossierSources): DossierLine[] {
@@ -138,6 +166,7 @@ export function dossierLines(sources: DossierSources): DossierLine[] {
       detail: quantityText(quantity),
     })),
     ...sources.energy.map(energyLine),
+    ...documentLines(sources.documents),
     ...sources.snags.map((snag) => ({
       section: 'snags' as const,
       key: snag.id,
@@ -167,36 +196,6 @@ export function dossierCsv(
   return `${[COLUMNS.map(csvField).join(','), ...rows].join('\r\n')}\r\n`;
 }
 
-/** Reads quoted or plain CSV fields, as a spreadsheet may save them again; ',' or ';'. */
-function readRows(text: string): string[][] {
-  const source = text.replace(/^\uFEFF/, '');
-  const separator = /^"?projectId"?;/.test(source) ? ';' : ',';
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let field = '';
-  let quoted = false;
-  for (let i = 0; i < source.length; i++) {
-    const char = source.charAt(i);
-    if (quoted) {
-      if (char !== '"') field += char;
-      else if (source.charAt(i + 1) === '"') {
-        field += '"';
-        i++;
-      } else quoted = false;
-    } else if (char === '"') quoted = true;
-    else if (char === separator) {
-      row.push(field);
-      field = '';
-    } else if (char === '\n') {
-      rows.push([...row, field.replace(/\r$/, '')]);
-      row = [];
-      field = '';
-    } else field += char;
-  }
-  if (field !== '' || row.length > 0) rows.push([...row, field]);
-  return rows;
-}
-
 /** `csvField` puts an apostrophe before a formula sign; taken off again to compare. */
 const plain = (value: string): string => value.replace(/^'(?=[=+\-@\t\r])/, '');
 
@@ -210,7 +209,8 @@ export function readDossierCsv(
   text: string,
   projectId: string,
 ): EarlierDossier | 'not-a-dossier' | 'other-project' {
-  const [header, ...rows] = readRows(text);
+  const separator = /^\uFEFF?"?projectId"?;/.test(text) ? ';' : ',';
+  const [header, ...rows] = readCsvRows(text, separator);
   if (header?.join() !== COLUMNS.join()) return 'not-a-dossier';
   const lines: DossierLine[] = [];
   let madeOn = '';

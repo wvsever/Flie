@@ -1,0 +1,604 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d4c1d2332d3845fdaca51e34",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "ea13c6262a7943e897a756a37853b492066cda4e",
+  "startedAt": "2026-12-24T23:57:37Z",
+  "completedAt": "2026-12-25T00:05:55Z",
+  "assigned": [
+    "lk-74ac8214-e3b5-4b52-a928-19a66cf1a2cb",
+    "lk-794713c5-a289-401b-b5cd-c7f986a1e16f",
+    "lk-9d18b865-dd40-4f00-9250-88f7a78b68e0",
+    "lk-b2c970c1-7804-4d19-a7c2-2bb7b87ce335",
+    "lk-bab03e64-b5f4-4431-b2f2-97666a04b421",
+    "lk-bd08bdf2-a975-4112-9314-e78c2afed52d",
+    "lk-c1b779b8-8bc2-41a0-859b-4d054b46736c",
+    "lk-d22378bb-cc9b-4783-9e04-b51919e8763d",
+    "lk-dd05f7d5-5633-4607-8d56-c9313b0b2e82",
+    "lk-f158739d-2da4-4bc4-95fe-e4a0080eadf6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-74ac8214-e3b5-4b52-a928-19a66cf1a2cb",
+      "inputSha256": "e29ea87f0cb898c6ac735bf405064e104a307e309e7af49120aba70be2b49d1d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 245 § 2 binds the permit holder only; the contractor is not named in the condition. A contractor is reached by the art. 300, 10° offence (anyone who prevents the surveys), not by the permit condition itself.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Say the duty rests on the permit holder; mention the contractor only via the art. 300, 10° offence ('wanneer iemand').",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3fbb203e3288de2a105cc253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be592589690f944d17368e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (BWRO/CoBAT), equally authentic (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e29ea87f0cb898c6ac735bf405064e104a307e309e7af49120aba70be2b49d1d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Planning Code rule governing urban planning permits, building works or works on heritage sites that a Belgian construction company carries out or plans in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Verified against art. 245 §§ 1-4, art. 244, art. 246 and art. 300, 9°-12° in the archived Justel text (sha 35ad18cc…); quotes match; no amendment marker on art. 245; applicationFrom 2010-01-01 follows the art. 300 marker (2)."
+    },
+    {
+      "propositionId": "lk-794713c5-a289-401b-b5cd-c7f986a1e16f",
+      "inputSha256": "10d9b99ad2bc900ab56df3bff97fb0e8f205784c57e74beb1cc6a2fa2d67cd4c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 101/1 derogates from art. 101 for permits executed in phases under art. 192 (the permit fixes when the lapse period starts for each later phase, at most three years between phase starts); art. 102 limited-duration permits do not lapse for non-start. The record does not point to these derogations (art. 101/1 is stated in active record lk-584b9c65-7343-4db3-ac87-0a9aa4fd6207).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a cross-reference to art. 101/1 (phased permits, record lk-584b9c65-7343-4db3-ac87-0a9aa4fd6207) and to art. 102 in the exceptions or limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3409117934461ffb4d492d91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3663205304eedc3b690c3f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8deedec846c6b5a8f2e42a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5918e3c8f40623e8bc7a8c60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (BWRO/CoBAT), equally authentic (not archived)",
+        "Transitional provisions of the ordinance of 30 November 2017 (ORD 2017-11-30/19) (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "10d9b99ad2bc900ab56df3bff97fb0e8f205784c57e74beb1cc6a2fa2d67cd4c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Planning Code rule governing urban planning permits, building works or works on heritage sites that a Belgian construction company carries out or plans in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Verified against art. 101 §§ 1-8, 101/1 and 102 in the archived text; quotes, three-year, one-year and two-month figures and the deemed-approval rule match."
+    },
+    {
+      "propositionId": "lk-9d18b865-dd40-4f00-9250-88f7a78b68e0",
+      "inputSha256": "1d596f3fef82b528211ef4a1e2bb2191addd30103ed86d11129499519945b5f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 236 makes all effects of protection, including the art. 232 prohibitions, apply to property under a protection procedure from publication of the decision opening it in the Belgian Official Gazette or its earlier notification to the owner. The condition names only protected heritage; the limitation mentions the pending-procedure extension only for the art. 300, 5° offence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: by art. 236 the prohibitions also apply to property for which a protection procedure is pending, from publication or earlier notification to the owner.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8db9b7e39a8df7f54213b013",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e92b45d5211460577d7ace8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8724f9e278cf9af9395e316",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8750464401ff9ab1eec40038",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (BWRO/CoBAT), equally authentic (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1d596f3fef82b528211ef4a1e2bb2191addd30103ed86d11129499519945b5f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Planning Code rule governing urban planning permits, building works or works on heritage sites that a Belgian construction company carries out or plans in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Verified against arts. 206, 231-236 and 300, 5° in the archived text; quotes match; last paragraph inserted by ORD 2009-05-14/09 from 1 January 2010."
+    },
+    {
+      "propositionId": "lk-b2c970c1-7804-4d19-a7c2-2bb7b87ce335",
+      "inputSha256": "75c452b1a0a04751f00ce74c80b0ee6762a6958a2dda44a4f0d72ed3ba23dde9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 197/21, third paragraph (inserted by BESL 2026-07-09/28, in force 20 August 2026), disapplies art. 191 for all chapter IIIter applications (solar up to 100 kW, heat pumps including geothermal). The record says so only in a limitation; it belongs in exceptions with its start date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move the art. 197/21, third paragraph, non-application (from 20 August 2026, art. 197/19 § 1, 1°-4° applications) into exceptions.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record states when the suspension starts but not when it ends: under § 4, second paragraph, it ends when the complete-file acknowledgement of the amended application is sent (§ 3, within 30 days of receipt), and under § 5 for non-minor changes the decision period runs only from that acknowledgement; § 3 also restarts the period if the acknowledgement is not sent in time.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5", "e6"],
+          "proposedCorrection": "Add the end of the suspension (§ 3 last paragraph, § 4 second paragraph, § 5 second paragraph) to timing.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8a756be5d69807e06d93d6ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7189edd1c71d96e5fd760930",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (BWRO/CoBAT), equally authentic (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "75c452b1a0a04751f00ce74c80b0ee6762a6958a2dda44a4f0d72ed3ba23dde9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Planning Code rule governing urban planning permits, building works or works on heritage sites that a Belgian construction company carries out or plans in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Verified against art. 191 §§ 1-6 and art. 197/21 in the archived text; quotes match."
+    },
+    {
+      "propositionId": "lk-bab03e64-b5f4-4431-b2f2-97666a04b421",
+      "inputSha256": "a7f9c6b9d8143bcc3c8ee009ceef0e8c2fde2ab4871ea7708ee813d63c59201f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1981bd5950ac40bdf5fd05dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-055b33bd8ce6ffc0df4cf4c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a51994d0af8062373c35767f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (BWRO/CoBAT), equally authentic (not archived)",
+        "Ordinance of 5 June 1997 on environmental permits (class 1A/1B classification) (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "a7f9c6b9d8143bcc3c8ee009ceef0e8c2fde2ab4871ea7708ee813d63c59201f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Planning Code rule governing urban planning permits, building works or works on heritage sites that a Belgian construction company carries out or plans in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Verified against art. 176/1, 1°-10°, art. 176 and art. 101 § 7 in the archived text; quotes, joint opinion, joint publicity and last-acknowledgement start match."
+    },
+    {
+      "propositionId": "lk-bd08bdf2-a975-4112-9314-e78c2afed52d",
+      "inputSha256": "a84360212da9d24fe3b861b90286bcfc04b5cc04e21e3a01e05d3961258c2637",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8c0fe34c6958923cd04a73ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a365ef4ac7f17a633c48b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36da89fedce9b53a4fb49a0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (BWRO/CoBAT), equally authentic (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a84360212da9d24fe3b861b90286bcfc04b5cc04e21e3a01e05d3961258c2637",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Planning Code rule governing urban planning permits, building works or works on heritage sites that a Belgian construction company carries out or plans in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Verified against arts. 105/1, 116/1, 116/2 and 117 and the parallel art. 101 § 5 in the archived text; quote and in-force date match."
+    },
+    {
+      "propositionId": "lk-c1b779b8-8bc2-41a0-859b-4d054b46736c",
+      "inputSha256": "264e5cf06bd23357be12699a90c85ffb7485440afa5be4ae4bdf01583ad3185b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception is overstated: art. 197/19 § 1, second paragraph, provides that for a property under art. 123/2 § 1, 3° (listed, protected or under a listing or protection procedure) chapter IIIter applies only to 1° applications (solar up to 100 kW). Heat-pump-only and combined applications for such heritage property therefore stay under art. 177 § 2 and the fire service must still be consulted; the record says they are not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Qualify the exception: for property listed, protected or under a listing/protection procedure (art. 123/2 § 1, 3°) only solar-only applications of 100 kW or less escape the consultation (art. 197/19 § 1, second paragraph); heat-pump and combined applications on such property keep the fire service consultation. Quote that paragraph from p-854df7ed0e3b3575aea4aa98 and align the title.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6dd4f68b464701299c775730",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e907d820578e7b925178f6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a66bcf47dd4333ca4a8ed9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-055b33bd8ce6ffc0df4cf4c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a51994d0af8062373c35767f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4763ce615c6465e17ca8d00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-924759a41fc0c37660bf7eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1eb7a260d242e6b55bb152d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-854df7ed0e3b3575aea4aa98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45e60a4412e27931ff99b63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e89b27fae240e9dcd9310bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12a635bc01d1ed120578f764",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (BWRO/CoBAT), equally authentic (not archived)",
+        "Government decree listing works exempt from consultation and the 60-day fire-service cases (not read)",
+        "Government decree of 9 July 2026 (BESL 2026-07-09/28) itself, inserting chapter IIIter (only the consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "264e5cf06bd23357be12699a90c85ffb7485440afa5be4ae4bdf01583ad3185b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Planning Code rule governing urban planning permits, building works or works on heritage sites that a Belgian construction company carries out or plans in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Verified against arts. 123/2, 125, 126 §§ 1-11, 177 §§ 1-4, 197/18-197/22 in the archived text; fire-service duty, 60-day and delay-extension rules and § 4 exemption list match; only the heritage carve-out of art. 197/19 § 1 is missing."
+    },
+    {
+      "propositionId": "lk-d22378bb-cc9b-4783-9e04-b51919e8763d",
+      "inputSha256": "1f7a91f8305bd4c81585d8965b23c2158fc243bc6e8e19eef29e169a1895316f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The Code's general rule on time limits is art. 12/1 (archived, same source): the expiry day counts and moves to the next working day when it falls on a Saturday, Sunday or public holiday. The limitation says the rule was not read; it can be cited (record lk-1d874fec-32ab-4712-ba4b-7f2a0ea4ac6e states it).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite art. 12/1 for counting the three days instead of describing it as unread.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ff89f29eaa1adf0fb208f5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6b0a1409dc6339dd6fad51e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e046f08c9b193c525444bec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a5ba7c3adb3bda19244ad5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be592589690f944d17368e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (BWRO/CoBAT), equally authentic (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1f7a91f8305bd4c81585d8965b23c2158fc243bc6e8e19eef29e169a1895316f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Planning Code rule governing urban planning permits, building works or works on heritage sites that a Belgian construction company carries out or plans in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Verified against arts. 206, 5° and 9°, 246 §§ 1-4, 247 and 300, 11° in the archived text; quotes match."
+    },
+    {
+      "propositionId": "lk-dd05f7d5-5633-4607-8d56-c9313b0b2e82",
+      "inputSha256": "32e0340ad7d00e798daced0ece7eee254663689af7100521a6043cec00d9e620",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "The record joins two separate rules: the exemption lists of art. 98 § 2 and § 2/1 (the Government may exempt minor works, the general list not applying to heritage property, and a separate heritage list after the Royal Commission's opinion) and art. 98 § 3 (an urban planning regulation may impose a permit for acts and works not listed in § 1, but not for works on the §§ 2 and 2/1 lists or in a heritage management plan). § 3 extends the permit duty rather than excepting from it, has a different source of obligation (regulations) and can be amended separately.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) art. 98 §§ 2 and 2/1 exemption lists with the heritage non-application, and (b) art. 98 § 3 permit requirement imposed by an urban planning regulation and its limit for listed works.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d0ba2fd86af8d37ad8771e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eb6a2c67b298a1830db9b7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a127ffc2c3f8cccb4f37750",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (BWRO/CoBAT), equally authentic (not archived)",
+        "Government decree of 13 November 2008 on works exempt from a permit (archived, not read for this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "32e0340ad7d00e798daced0ece7eee254663689af7100521a6043cec00d9e620",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Planning Code rule governing urban planning permits, building works or works on heritage sites that a Belgian construction company carries out or plans in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Quotes verified against art. 98 §§ 1-3 in the archived text; wording and 2017 amendment markers match."
+    },
+    {
+      "propositionId": "lk-f158739d-2da4-4bc4-95fe-e4a0080eadf6",
+      "inputSha256": "b67839803622d0d8b53a39a32ed1ccfc9180192a4fcfde3f0bbab9a7c77015e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3fbb203e3288de2a105cc253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be592589690f944d17368e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (BWRO/CoBAT), equally authentic (not archived)"
+      ],
+      "dependencyDigests": {
+        "lk-74ac8214-e3b5-4b52-a928-19a66cf1a2cb": "e29ea87f0cb898c6ac735bf405064e104a307e309e7af49120aba70be2b49d1d"
+      },
+      "attestation": {
+        "propositionSha256": "b67839803622d0d8b53a39a32ed1ccfc9180192a4fcfde3f0bbab9a7c77015e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Planning Code rule governing urban planning permits, building works or works on heritage sites that a Belgian construction company carries out or plans in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Verified against art. 245 § 3, arts. 244, 246, 247 and 300, 12° in the archived text; quotes and five-day period match; DEPENDS_ON target lk-74ac8214 bound at its current digest."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.1
+    }
+  ],
+  "effort": {
+    "toolCalls": 75
+  }
+}

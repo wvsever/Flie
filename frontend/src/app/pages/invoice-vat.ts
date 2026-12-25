@@ -79,6 +79,16 @@ type PerLine<T> = Readonly<Record<string, T>>;
         <h2 id="invoice-vat-heading">{{ i18n.t('invoiceVat.title') }}</h2>
         <p class="small">{{ i18n.t('invoiceVat.intro') }}</p>
         <form class="form" (submit)="$event.preventDefault(); confirm()">
+          @if (before(); as earlier) {
+            <p class="notice small" role="note" data-vat-before>
+              {{
+                i18n.t('invoiceVat.before', {
+                  number: earlier.number,
+                  date: i18n.formatLocalDate(earlier.issuedOn),
+                })
+              }}
+            </p>
+          }
           <flie-vat-questions [form]="form" (changed)="forget()" />
           @for (row of rows(); track row.line.id) {
             <fieldset class="vat-line" [attr.data-vat-line]="row.line.id">
@@ -221,10 +231,24 @@ export class InvoiceVat {
   });
   /** A draft gets today's date when it is issued. */
   protected readonly invoiceYear = computed(() => Number(localToday(this.timeZone()).slice(0, 4)));
+  private readonly given = computed(() =>
+    this.detail().lines.flatMap(({ vat }) => (vat === null ? [] : [vat.treatment])),
+  );
+  private readonly known = computed(() =>
+    knownAnswers(this.given().length > 0 ? this.given() : (this.before()?.treatments ?? [])),
+  );
+  /** The earlier invoice the first answers come from, while no line here is confirmed. */
+  protected readonly before = computed(() => {
+    const { vatBefore } = this.detail();
+    if (vatBefore === null || this.given().length > 0) return null;
+    return Object.values(knownAnswers(vatBefore.treatments)).some((answer) => answer !== null)
+      ? vatBefore
+      : null;
+  });
   protected readonly form = new VatForm(
     () => this.detail().lines,
     () => this.invoiceYear(),
-    () => knownAnswers(this.detail().lines),
+    () => this.known(),
   );
   protected readonly rows = computed<Row[]>(() =>
     this.detail().lines.map((line) => {

@@ -23,12 +23,13 @@ import {
   type InspectionVisit,
   type InspectionVisitFields,
   type InspectionVisits,
+  type ListedLine,
   type PlannedShift,
   type VisitLetter,
   type VisitLine,
   type VisitState,
 } from './inspection-visit-rules';
-import { dueText, letterLines, stopLines } from './inspection-visit-text';
+import { dueText, itemText, letterLines, stopLines } from './inspection-visit-text';
 
 const TONES: Readonly<Record<VisitState, string>> = {
   closed: 'active',
@@ -130,7 +131,9 @@ const TONES: Readonly<Record<VisitState, string>> = {
                           <li>
                             {{ line.text }}: {{ due(line) }}
                             @if (placeOf(visit, line); as place) {
-                              (<a [routerLink]="place.link">{{ place.label }}</a
+                              (<a [routerLink]="place.link" [fragment]="place.fragment">{{
+                                place.label
+                              }}</a
                               >)
                             }
                           </li>
@@ -313,8 +316,8 @@ export class InspectionVisitsPage implements OnInit {
 
   protected placeOf(
     visit: InspectionVisit,
-    line: VisitLine,
-  ): { readonly link: string; readonly label: string } | null {
+    line: ListedLine,
+  ): { readonly link: string; readonly fragment?: string; readonly label: string } | null {
     if (line.place === null) return null;
     const site = `/sites/${visit.worksiteId}`;
     const links = {
@@ -322,7 +325,14 @@ export class InspectionVisitsPage implements OnInit {
       equipment: '/equipment-inspections',
       snags: site,
     };
-    return { link: links[line.place], label: this.i18n.t(`visitsBy.place.${line.place}`) };
+    const link = links[line.place];
+    if (line.itemId !== null && line.item !== null)
+      return {
+        link,
+        fragment: `${line.place === 'snags' ? 'snag' : 'inspection'}-${line.itemId}`,
+        label: itemText(line.item, this.i18n),
+      };
+    return { link, label: this.i18n.t(`visitsBy.place.${line.place}`) };
   }
 
   protected shiftText(shift: PlannedShift): string {

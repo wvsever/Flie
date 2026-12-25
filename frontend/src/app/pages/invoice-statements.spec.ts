@@ -98,6 +98,7 @@ describe('InvoicePrint', () => {
       project: { label: 'Yard', contractValueCents: null, previousProgressCents: 0 },
       credited: null,
       earlierDocuments: [],
+      vatBefore: null,
     } as unknown as InvoiceDetail;
     fixture.componentRef.setInput('detail', {
       ...detail,

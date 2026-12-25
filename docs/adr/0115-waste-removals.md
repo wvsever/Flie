@@ -20,6 +20,6 @@ Status: accepted by the agent on 24 December 2026 under [D-5976a360-08f0-45f3-8a
 
 Photos count towards the storage limit. The nightly run may make fewer than 50 database calls, so it now reads the retention periods once for all its steps. The office still sorts, picks the code, checks the collector and gets the paper.
 
-Unknown, and for a specialist: who the producer is when a subcontractor makes the waste, how long Brussels papers must be kept, and whether the download is enough as a register. Not built: a site abroad's own rules, the official digital form, reading a collector's file, and a reminder to complete the register each month. The Overview reminds of missing receipts ([ADR 0171](0171-open-paperwork-reminders.md)). The Dutch and French texts need a native speaker's review.
+Unknown, and for a specialist: who the producer is when a subcontractor makes the waste, how long Brussels papers must be kept, and whether the download is enough as a register. Not built: a site abroad's own rules, the official digital form, and reading a collector's file. The Overview reminds of missing receipts and of register columns still empty when the month is over ([ADR 0171](0171-open-paperwork-reminders.md)). The Dutch and French texts need a native speaker's review.
 
 *24 December 2026:* a new load and the photo of its receipt can be recorded without a signal ([ADR 0175](0175-site-records-without-a-signal.md)).

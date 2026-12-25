@@ -26,6 +26,8 @@ Effective-dated joint committee, CBA and provider mappings; approved hours, over
 
 **Night minutes, 24 December 2026:** the payroll file also gives the minutes worked between 20:00 and 22:00 and between 22:00 and 06:00, from figures kept when a week is approved; they are empty for weeks approved earlier ([ADR 0023 amendment](../adr/0023-payroll-mappings.md#amendment-night-minutes-24-december-2026), [EV-3a1b94b5-1d45-4928-92a0-979011066f41](../test-and-release-evidence-details.md#ev-3a1b94b5-1d45-4928-92a0-979011066f41)).
 
+**Checked against the code, 24 December 2026:** the note for two drivers, the time facts and the night minutes are built, as the lines above say. The bicycle allowance and the rates of the 2011 and 2019 agreements stay proposals. Older "not built" notes on this page describe the day they were written.
+
 ## Acceptance evidence
 
 Rate boundary, driver/passenger, own vehicle, non-PC124, revisions, payroll reconciliation against approved synthetic examples.

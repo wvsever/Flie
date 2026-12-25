@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-ca3582d9-7def-4827-9915-ddbf7c47c311",
   "kind": "financial",
   "title": "Combined invoice withholding: RSZ/funds 35%, RSVZ 15%, together 50%; total across all regimes never exceeds 50% of the invoice excluding VAT",
@@ -148,6 +148,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "alsook de termijn en de nadere regels van terugbetaling van het eventueel saldo in de mate dat de stortingen het\nbedrag van de sociale schulden overschrijden."
+    },
+    {
+      "id": "e11",
+      "sourceId": "inasti-withholding-fr",
+      "sourceSha256": "643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317",
+      "passageId": "p-f853cdefd53d9341df4379cc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L'obligation de retenue dans le statut social des travailleurs indépendants sera d'application à partir du 30 octobre 2026."
+    },
+    {
+      "id": "e12",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-d1fd1bc5f33efbce48d7361d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<Ingevoegd bij W 2023-12-22/06, art. 65, 098; Inwerkingtreding : 01-07-2024>"
     }
   ],
   "secondOpinions": [
@@ -164,5 +184,18 @@
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-cross-check-of-new-texts-9-december-2026"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-10-30",
+      "evidenceIds": ["e11", "e12"],
+      "note": "Practical start: the 15 and 50 pct. scenarios exist only since RSVZ applies the withholding, from 30 October 2026 according to its page. This is guidance; no archived law sets that date. The law parts are older: art. 15/1 of royal decree no. 38 since 1 July 2024 and the 35 pct. rule of art. 30bis, § 4, of the Act of 27 June 1969 since 1 January 2008."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

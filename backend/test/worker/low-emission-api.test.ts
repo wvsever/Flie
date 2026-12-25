@@ -371,6 +371,50 @@ describe('the amendment of 5 December 2026: region, passes per year and vehicle 
     });
     expect(await json(cleared)).toMatchObject({ n1Class: null, firstRegisteredOn: null });
   });
+
+  // Migration 0258: the letter of a heavy Euro VI has its own column.
+  it('records a lorry’s mass, a crane, a hybrid’s CO₂ and the letter of its Euro VI', async () => {
+    const response = await call('/api/v1/vehicles', {
+      method: 'POST',
+      cookie: admin,
+      body: { label: 'Crane (demo)', unit: 'km', euroStandard: 'euro-vi-e', mobileCrane: true },
+    });
+    expect(response.status, await response.clone().text()).toBe(201);
+    const { id, version } = await json<{ id: string; version: number }>(response);
+    const stored = async () => {
+      const list = await json<{ vehicles: { id: string }[] }>(
+        await call('/api/v1/vehicles', { cookie: admin }),
+      );
+      return list.vehicles.find((vehicle) => vehicle.id === id);
+    };
+    expect(await stored()).toMatchObject({
+      euroStandard: 'euro-vi-e',
+      mobileCrane: true,
+      n2Mass: null,
+      hybridCo2: null,
+    });
+    const patch = (body: object) =>
+      call(`/api/v1/vehicles/${id}`, { method: 'PATCH', cookie: admin, body });
+    expect((await patch({ n2Mass: 'heavy', hybridCo2: 48, version })).status).toBe(200);
+    expect(await stored()).toMatchObject({ euroStandard: 'euro-vi-e', n2Mass: 'heavy' });
+    // Another standard clears the letter; null clears a crane.
+    const next = { euroStandard: 'euro-6', mobileCrane: null, version: version + 1 };
+    expect((await patch(next)).status).toBe(200);
+    expect(await stored()).toMatchObject({
+      euroStandard: 'euro-6',
+      mobileCrane: false,
+      hybridCo2: 48,
+    });
+    for (const [field, value] of [
+      ['n2Mass', 'middle'],
+      ['mobileCrane', 1],
+      ['hybridCo2', 1000],
+    ] as const)
+      expect(await json(await patch({ [field]: value, version: version + 2 }))).toMatchObject({
+        field,
+        reason: 'unknown-value',
+      });
+  });
 });
 
 describe('day passes', () => {

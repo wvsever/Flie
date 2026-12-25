@@ -81,6 +81,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'working-time-arrangement':
     'SELECT 1 FROM working_time_arrangements r WHERE r.id = a.resource_id',
   'wage-category': 'SELECT 1 FROM wage_categories r WHERE r.id = a.resource_id',
+  'payroll-week': 'SELECT 1 FROM timesheet_approvals r WHERE r.week_start = a.resource_id',
   'team-work-day': 'SELECT 1 FROM team_work_days r WHERE r.id = a.resource_id',
   'travel-day': 'SELECT 1 FROM travel_days r WHERE r.id = a.resource_id',
   'supplement-hours': 'SELECT 1 FROM supplement_hours r WHERE r.id = a.resource_id',
@@ -123,6 +124,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   shortcoming: 'SELECT 1 FROM shortcomings r WHERE r.id = a.resource_id',
   'payment-hold': 'SELECT 1 FROM payment_holds r WHERE r.id = a.resource_id',
   'inspection-visit': 'SELECT 1 FROM inspection_visits r WHERE r.id = a.resource_id',
+  'letter-mail': 'SELECT 1 FROM letter_mails r WHERE r.id = a.resource_id',
   'after-sales-file': 'SELECT 1 FROM after_sales_files r WHERE r.id = a.resource_id',
   'held-amount': 'SELECT 1 FROM held_amounts r WHERE r.id = a.resource_id',
   'maintenance-contract': 'SELECT 1 FROM maintenance_contracts r WHERE r.id = a.resource_id',
@@ -704,6 +706,21 @@ const ENDED_DELETES: readonly EndedDelete[] = [
     sql: `DELETE FROM shared_photos WHERE project_id IN (
      SELECT p.id FROM projects p WHERE p.state = 'archived' AND p.updated_at < ?2 LIMIT ?3)`,
   },
+  // What was declared in Catena goes just before the chain it names (BC33, ADR 0187).
+  {
+    sql: `DELETE FROM catena_submissions WHERE project_id IN (
+     SELECT p.id FROM projects p
+     WHERE p.state = 'archived' AND p.updated_at < ?2
+       AND NOT EXISTS (SELECT 1 FROM worksites t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM customer_project_access t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM project_links t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM visits t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM shared_photos t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM withholding_checks t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM quotations t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM invoices t WHERE t.project_id = p.id)
+     LIMIT ?3)`,
+  },
   // The chain of an archived project goes with it (BC2, ADR 0030), only when the project itself
   // goes in this run: nothing else still names it.
   {
@@ -756,6 +773,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
     'held_releases WHERE held_id IN (SELECT id FROM held_amounts WHERE project_id IN',
     'held_amounts WHERE (project_id IN',
     'project_acceptances WHERE (project_id IN',
+    // The acceptance records, signatures included (ADR 0194).
+    'acceptance_records WHERE (project_id IN',
     // How a job stopped (BC93, ADR 0147).
     'project_stops WHERE (project_id IN',
     // The handover file as it was shared (BC40, ADR 0164), with who received it.
@@ -823,6 +842,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM project_energy_files t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM public_contracts t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM project_acceptances t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM acceptance_records t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM project_stops t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM handover_shares t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM held_amounts t WHERE t.project_id = p.id)
@@ -1609,6 +1629,7 @@ export class D1RetentionStore implements RetentionStore {
       bind(`DELETE FROM work_order_ground_works WHERE work_order_id IN (${orders})`),
       // The asbestos check (BC48, ADR 0096): the office's answer, and what followed a find.
       bind(`DELETE FROM work_order_asbestos WHERE work_order_id IN (${orders})`),
+      bind(`DELETE FROM work_order_asbestos_removals WHERE work_order_id IN (${orders})`),
       bind(
         `DELETE FROM asbestos_finding_outcomes WHERE finding_id IN (
            SELECT id FROM ground_findings WHERE work_order_id IN (${orders}))`,
@@ -1641,6 +1662,7 @@ export class D1RetentionStore implements RetentionStore {
       materials,
       ,
       signatures,
+      ,
       ,
       ,
       ,
@@ -1927,6 +1949,15 @@ export class D1RetentionStore implements RetentionStore {
         .prepare(`DELETE FROM supplier_payment_file_lines WHERE invoice_id IN (${old})`)
         .bind(beforeDay, limit),
     );
+    // Which document at the provider they came from, and the ones set aside that long ago (ADR 0185).
+    matches.push(
+      this.db
+        .prepare(
+          `DELETE FROM e_invoice_receipts WHERE invoice_id IN (${old})
+             OR (invoice_id IS NULL AND substr(handled_at, 1, 10) < ?1)`,
+        )
+        .bind(beforeDay, limit),
+    );
     // An amount held back from one keeps standing without the link (BC68, ADR 0172).
     matches.push(
       this.db
@@ -1951,7 +1982,7 @@ export class D1RetentionStore implements RetentionStore {
       ORDER BY f.closed_on, f.id LIMIT ?2`;
     const statement = (sql: string): D1PreparedStatement =>
       this.db.prepare(sql).bind(beforeDay, limit);
-    const [, , , , , auditEvents, invoices, , entries, , , files, , shortcomings] =
+    const [, , , , , , auditEvents, invoices, , entries, , , files, , shortcomings] =
       await this.db.batch([
         ...matches,
         statement(`DELETE FROM supplier_invoice_settlements
@@ -1975,6 +2006,9 @@ export class D1RetentionStore implements RetentionStore {
         statement(`DELETE FROM audit_events
         WHERE resource_type = 'shortcoming' AND resource_id IN (${settled})`),
         statement(`DELETE FROM shortcomings WHERE id IN (${settled})`),
+        // Reminders e-mailed from Flie, counted from their own day (BC66, ADR 0190).
+        statement(`DELETE FROM letter_mails WHERE id IN (SELECT m.id FROM letter_mails m
+          WHERE m.invoice_id IS NOT NULL AND m.written_on < ?1 ORDER BY m.written_on, m.id LIMIT ?2)`),
       ]);
     return {
       invoices: changes(invoices),

@@ -20,8 +20,12 @@ export interface OfficeCounts {
   readonly recognitions: number;
   /** Letters still to send about something that happened on a public works contract. */
   readonly publicLetters: number;
+  /** Pumping jobs of last year whose return nobody checked, until 14 March (BC88). */
+  readonly pumping: number;
   /** Waste removals without a receipt recorded (BC52). */
   readonly receipts: number;
+  /** Flemish waste removals of an earlier month with an empty register column (BC52). */
+  readonly register: number;
   /** Privacy requests to finish and data incidents to decide about (BC63). */
   readonly privacyLog: number;
   /** 1 when a setting changed since the draft privacy papers (BC63). */
@@ -32,8 +36,20 @@ export interface OfficeCounts {
   readonly products: number;
   /** Diisocyanate trainings that end soon or have ended (BC49). */
   readonly trainings: number;
+  /** Other safety qualifications that end or ended lately. */
+  readonly certificates: number;
+  /** Pollution we caused without a report noted (BC84). */
+  readonly pollution: number;
+  /** Invoices the Peppol provider refused or has not answered about (BC38). */
+  readonly notSent: number;
+  /** Risk assessments of active sites whose review day has come (BC37). */
+  readonly assessments: number;
+  /** Notices for own asbestos removal and its trainings (BC48, ADR 0198). */
+  readonly asbestos: number;
   /** Dates of public tenders due within two weeks, or just missed (BC58). */
   readonly tenders: number;
+  /** Contracts with private customers with a last day to meet (BC24). */
+  readonly contracts: number;
   /** Letters about vehicle fines still to answer or to pay (BC60). */
   readonly letters: number;
   /** Visits by an inspectorate with a last day that is near or past (BC92). */
@@ -49,12 +65,20 @@ const KINDS = [
   'inspections',
   'recognitions',
   'publicLetters',
+  'pumping',
   'receipts',
+  'register',
   'privacyLog',
   'privacyPapers',
   'terms',
+  'contracts',
   'products',
   'trainings',
+  'certificates',
+  'pollution',
+  'notSent',
+  'assessments',
+  'asbestos',
   'tenders',
   'letters',
   'visits',
@@ -69,12 +93,20 @@ export const NOTHING_DUE: OfficeCounts = {
   inspections: 0,
   recognitions: 0,
   publicLetters: 0,
+  pumping: 0,
   receipts: 0,
+  register: 0,
   privacyLog: 0,
   privacyPapers: 0,
   terms: 0,
+  contracts: 0,
   products: 0,
   trainings: 0,
+  certificates: 0,
+  pollution: 0,
+  notSent: 0,
+  assessments: 0,
+  asbestos: 0,
   tenders: 0,
   letters: 0,
   visits: 0,
@@ -83,22 +115,49 @@ export const NOTHING_DUE: OfficeCounts = {
 /** The open paperwork as the e-mail counts it. */
 export const paperworkCounts = (open: {
   readonly wasteReceipts: readonly { readonly count: number }[];
+  readonly wasteRegister: readonly { readonly count: number }[];
   readonly privacyRequests: readonly unknown[];
   readonly privacyIncidents: readonly unknown[];
   readonly privacySettingsChanged: boolean;
   readonly termsPassed: number;
+  readonly contractDates: number;
   readonly productsToComplete: number;
   readonly trainingsEnding: number;
+  readonly certificatesEnding: number;
+  readonly pollution: readonly unknown[];
+  readonly invoicesNotSent: number;
+  readonly assessmentsToReview: readonly { readonly count: number }[];
+  readonly asbestosNotices: readonly unknown[];
+  readonly asbestosTrainings: number;
 }): Pick<
   OfficeCounts,
-  'receipts' | 'privacyLog' | 'privacyPapers' | 'terms' | 'products' | 'trainings'
+  | 'receipts'
+  | 'register'
+  | 'privacyLog'
+  | 'privacyPapers'
+  | 'terms'
+  | 'contracts'
+  | 'products'
+  | 'trainings'
+  | 'certificates'
+  | 'pollution'
+  | 'notSent'
+  | 'assessments'
+  | 'asbestos'
 > => ({
   receipts: open.wasteReceipts.reduce((sum, { count }) => sum + count, 0),
+  register: open.wasteRegister.reduce((sum, { count }) => sum + count, 0),
   privacyLog: open.privacyRequests.length + open.privacyIncidents.length,
   privacyPapers: open.privacySettingsChanged ? 1 : 0,
   terms: open.termsPassed,
+  contracts: open.contractDates,
   products: open.productsToComplete,
   trainings: open.trainingsEnding,
+  certificates: open.certificatesEnding,
+  pollution: open.pollution.length,
+  notSent: open.invoicesNotSent,
+  assessments: open.assessmentsToReview.reduce((sum, { count }) => sum + count, 0),
+  asbestos: open.asbestosNotices.length + open.asbestosTrainings,
 });
 
 export const officeTotal = (counts: OfficeCounts): number =>
@@ -128,12 +187,20 @@ const WORDS: Readonly<
       inspections: 'Equipment inspections',
       recognitions: 'Recognitions as a contractor',
       publicLetters: 'Letters still to send on public works',
+      pumping: 'Yearly returns for pumped groundwater to look at, before 15 March',
       receipts: 'Waste removals without a receipt recorded',
+      register: 'Waste removals in Flanders with empty register columns',
       privacyLog: 'Privacy requests and data incidents to answer',
       privacyPapers: 'Privacy papers to look at again, because settings changed',
       terms: 'Terms given to a subcontractor or supplier that have passed',
+      contracts: 'Contracts with private customers with a last day to meet',
       products: 'Hazardous products in use without a sheet or an answer about diisocyanates',
       trainings: 'Diisocyanate trainings that end or have ended',
+      certificates: 'Other safety certificates that end or ended lately',
+      pollution: 'Pollution we caused without a report noted',
+      notSent: 'Invoices refused or not confirmed by the Peppol provider',
+      assessments: 'Risk assessments to look at again',
+      asbestos: 'Notices and trainings for our own asbestos removal',
       tenders: 'Dates of public tenders',
       letters: 'Letters about vehicle fines to answer or pay',
       visits: 'Inspection visits with something still to do',
@@ -153,13 +220,21 @@ const WORDS: Readonly<
       inspections: 'Keuringen van arbeidsmiddelen',
       recognitions: 'Erkenningen als aannemer',
       publicLetters: 'Brieven die nog weg moeten bij overheidsopdrachten',
+      pumping: 'Jaarlijkse aangiften voor opgepompt grondwater om na te kijken, vóór 15 maart',
       receipts: 'Afvalafvoeren zonder geregistreerd ontvangstbewijs',
+      register: 'Afvalafvoeren in Vlaanderen met lege kolommen in het register',
       privacyLog: 'Privacyvragen en datalekken om te beantwoorden',
       privacyPapers: 'Privacypapieren om opnieuw te bekijken, omdat instellingen wijzigden',
       terms: 'Verstreken termijnen voor een onderaannemer of leverancier',
+      contracts: 'Contracten met particuliere klanten met een uiterste dag',
       products:
         'Gevaarlijke producten in gebruik zonder blad of zonder antwoord over diisocyanaten',
       trainings: 'Opleidingen diisocyanaten die aflopen of afgelopen zijn',
+      certificates: 'Andere veiligheidsattesten die aflopen of pas afgelopen zijn',
+      pollution: 'Verontreiniging door ons zonder genoteerde melding',
+      notSent: 'Facturen die de Peppol-provider weigerde of niet bevestigde',
+      assessments: 'Risicoanalyses om opnieuw te bekijken',
+      asbestos: 'Meldingen en opleidingen voor eigen asbestverwijdering',
       tenders: 'Data van offertes voor overheidsopdrachten',
       letters: 'Brieven over verkeersboetes om te beantwoorden of te betalen',
       visits: 'Inspectiebezoeken waarvoor nog iets moet gebeuren',
@@ -179,12 +254,20 @@ const WORDS: Readonly<
       inspections: 'Contrôles d’équipements',
       recognitions: 'Agréations comme entrepreneur',
       publicLetters: 'Lettres encore à envoyer pour des marchés publics',
+      pumping: 'Déclarations annuelles d’eau souterraine pompée à vérifier, avant le 15 mars',
       receipts: 'Évacuations de déchets sans reçu enregistré',
+      register: 'Évacuations de déchets en Flandre avec des colonnes vides dans le registre',
       privacyLog: 'Demandes et incidents liés aux données à traiter',
       privacyPapers: 'Documents de confidentialité à revoir, car des paramètres ont changé',
       terms: 'Délais dépassés donnés à un sous-traitant ou fournisseur',
+      contracts: 'Contrats avec des clients particuliers avec un dernier jour à respecter',
       products: 'Produits dangereux utilisés sans fiche ou sans réponse sur les diisocyanates',
       trainings: 'Formations aux diisocyanates qui se terminent ou sont expirées',
+      certificates: 'Autres attestations de sécurité qui se terminent ou viennent d’expirer',
+      pollution: 'Pollutions causées par nous sans signalement noté',
+      notSent: 'Factures refusées ou non confirmées par le prestataire Peppol',
+      assessments: 'Analyses des risques à revoir',
+      asbestos: 'Notifications et formations pour nos propres retraits d’amiante',
       tenders: 'Échéances d’offres pour des marchés publics',
       letters: 'Lettres sur des amendes de véhicules à traiter ou à payer',
       visits: 'Visites d’inspection avec quelque chose encore à faire',

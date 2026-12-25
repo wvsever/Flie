@@ -87,3 +87,15 @@ export function facilitySteps(planned: readonly PlannedDay[], others: number): F
   }
   return steps;
 }
+
+/** The first later day the plan asks more toilets or urinals than its first planned day. */
+export function moreToilets(planned: readonly PlannedDay[], others: number): FacilityStep | null {
+  const [now, ...later] = facilitySteps(planned, others);
+  return (
+    later.find(
+      ({ needs }) =>
+        now !== undefined &&
+        (needs.toilets > now.needs.toilets || needs.urinals > now.needs.urinals),
+    ) ?? null
+  );
+}

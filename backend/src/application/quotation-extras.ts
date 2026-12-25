@@ -32,7 +32,26 @@ export type ExtraAnswerKind = 'approved' | 'refused';
 export interface ExtraMark {
   /** The customer who sees the price and may answer; null when nobody does. */
   readonly customerId: string | null;
+  /** The marked line of an accepted quotation that this orders more of (BC59, ADR 0196). */
+  readonly measureLineId: string | null;
   readonly version: number;
+}
+
+/** A prevention measure of an accepted version, as another quotation refers to it. */
+export interface ExtraMeasure {
+  readonly lineId: string;
+  readonly description: string;
+  readonly quotationId: string;
+  readonly title: string;
+}
+
+/** An extra that orders more of a measure of this quotation, as its newest version is. */
+export interface MeasureExtra {
+  readonly lineId: string;
+  readonly quotationId: string;
+  readonly title: string;
+  readonly state: RevisionState;
+  readonly netCents: number;
 }
 
 export interface ExtraAnswer {
@@ -55,6 +74,10 @@ export interface ExtraPage {
   readonly extra: ExtraMark | null;
   readonly customers: readonly ExtraCustomer[];
   readonly answers: readonly ExtraAnswer[];
+  /** What this extra orders more of; null for any other. */
+  readonly measure: ExtraMeasure | null;
+  /** The extras that order more of this quotation's measures. */
+  readonly ordered: readonly MeasureExtra[];
 }
 
 /** A version as stored for one customer: sent, or answered by them. */
@@ -73,6 +96,9 @@ export interface QuotationExtraStore {
   get(quotationId: string): Promise<ExtraMark | null>;
   customers(projectId: string, today: LocalDate): Promise<ExtraCustomer[]>;
   answers(quotationId: string): Promise<ExtraAnswer[]>;
+  /** A line marked as a prevention measure in an accepted version, with its project. */
+  measure(lineId: string): Promise<(ExtraMeasure & { readonly projectId: string }) | null>;
+  ordered(quotationId: string): Promise<MeasureExtra[]>;
   /** Writes version `mark.version`; false when the stored one is not the version before it. */
   save(quotationId: string, mark: ExtraMark, actorId: string, at: string): Promise<boolean>;
   /** False when the version changed or the customer already answered one. */
@@ -131,15 +157,32 @@ export async function getExtra(
   if (!allowed.ok) return allowed;
   const quotation = UUID.test(quotationId) ? await deps.quotations.getQuotation(quotationId) : null;
   if (quotation === null) return fail({ kind: 'not-found' });
-  const [extra, customers, answers] = await Promise.all([
+  const [extra, customers, answers, ordered] = await Promise.all([
     deps.extras.get(quotationId),
     deps.extras.customers(quotation.projectId, await today(deps)),
     deps.extras.answers(quotationId),
+    deps.extras.ordered(quotationId),
   ]);
-  return ok({ extra, customers, answers });
+  const found =
+    extra === null || extra.measureLineId === null
+      ? null
+      : await deps.extras.measure(extra.measureLineId);
+  const measure =
+    found === null
+      ? null
+      : {
+          lineId: found.lineId,
+          description: found.description,
+          quotationId: found.quotationId,
+          title: found.title,
+        };
+  return ok({ extra, customers, answers, measure, ordered });
 }
 
-/** Marks a quotation as an extra, or changes who sees it; version 0 marks it for the first time. */
+/**
+ * Marks a quotation as an extra, or changes who sees it; version 0 marks it for the first time.
+ * A body without `measureLineId` leaves the measure as it is.
+ */
 export async function saveExtra(
   deps: ExtraDeps,
   actor: Actor | null,
@@ -153,12 +196,19 @@ export async function saveExtra(
   const body = asBody(raw);
   const version = versionOf(body['version'], 0);
   if (version === null) return noVersion;
-  const read = reading(() => uuid(body, 'customerId'));
-  if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
-  const customerId = read.fields;
   const stored = await deps.extras.get(quotationId);
+  const read = reading(() => ({
+    customerId: uuid(body, 'customerId'),
+    measureLineId:
+      body['measureLineId'] === undefined
+        ? (stored?.measureLineId ?? null)
+        : uuid(body, 'measureLineId'),
+  }));
+  if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
+  const { customerId, measureLineId } = read.fields;
   // The same request again changes nothing.
-  if (stored !== null && stored.customerId === customerId) return ok({ extra: stored });
+  if (stored?.customerId === customerId && stored.measureLineId === measureLineId)
+    return ok({ extra: stored });
   if (
     customerId !== null &&
     !(await deps.extras.customers(quotation.projectId, await today(deps))).some(
@@ -166,7 +216,12 @@ export async function saveExtra(
     )
   )
     return fail({ kind: 'invalid', field: 'customerId', reason: 'no-access' });
-  const extra = { customerId, version: version + 1 };
+  if (measureLineId !== null && measureLineId !== stored?.measureLineId) {
+    const measure = await deps.extras.measure(measureLineId);
+    if (measure?.projectId !== quotation.projectId || measure.quotationId === quotationId)
+      return fail({ kind: 'invalid', field: 'measureLineId', reason: 'unknown' });
+  }
+  const extra = { customerId, measureLineId, version: version + 1 };
   return (await deps.extras.save(quotationId, extra, allowed.value.userId, now(deps)))
     ? ok({ extra })
     : stale;

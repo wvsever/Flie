@@ -10,7 +10,7 @@ import { I18n } from '../i18n/i18n.service';
 
 /**
  * A text the office prints or copies: a reminder of an invoice (BC66), a question about a
- * quotation (BC69) or the list for a claim (BC77). Flie sends none of them. Printing uses the
+ * quotation (BC69) or the list for a claim (BC77). Flie sends none of them by itself. Printing uses the
  * browser's own dialog; the text itself is not stored.
  */
 @Component({
@@ -32,6 +32,11 @@ import { I18n } from '../i18n/i18n.service';
     @media print {
       body.printing-office * {
         visibility: hidden;
+      }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-office:has(.office-paper)
+        :not(:has(.office-paper), .office-paper, .office-paper *) {
+        display: none;
       }
       body.printing-office .office-paper,
       body.printing-office .office-paper * {

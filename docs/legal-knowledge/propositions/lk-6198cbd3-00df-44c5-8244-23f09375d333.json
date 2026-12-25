@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-6198cbd3-00df-44c5-8244-23f09375d333",
   "kind": "deadline",
-  "title": "Energy levy assessment roll and payment deadline",
+  "title": "Direct-line levy (Energy Decree art. 14.3.1): assessment roll before 1 April of the year after the levy year and payment by the direct-line operator within two months after the assessment notice is sent (art. 14.3.5 § 1)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
   "evidence": [
@@ -55,28 +55,96 @@
       "versionStart": "2019-01-01",
       "versionEnd": "",
       "quote": "De heffingsplichtige moet de heffing betalen binnen twee maanden nadat het aanslagbiljet is verzonden."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-3e2b0a82b11f536af92c9474",
+      "versionId": "1355425",
+      "versionStart": "2019-01-01",
+      "versionEnd": "",
+      "quote": "Er wordt een heffing ingesteld op de exploitatie van een toegelaten directe lijn die de grenzen van de eigen site overschrijdt, vermeld in artikel 4.5.1, § 2, en die gelegen is in het Vlaamse Gewest."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-3e2b0a82b11f536af92c9474",
+      "versionId": "1355425",
+      "versionStart": "2019-01-01",
+      "versionEnd": "",
+      "quote": "De beheerder van de directe lijn, vermeld in het eerste lid, die voor de toepassing van dit hoofdstuk de heffingsplichtige is, is de heffing verschuldigd."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-8855c8981be4759d9e9996f4",
+      "versionId": "1355429",
+      "versionStart": "2019-01-01",
+      "versionEnd": "",
+      "quote": "§ 2. Binnen een termijn van drie maanden nadat het aanslagbiljet is verzonden, kan de heffingsplichtige beroep aantekenen bij de Vlaamse Belastingdienst."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-ee9c48ce0b60fa4a9ba8a48f",
+      "versionId": "1355429",
+      "versionStart": "2019-01-01",
+      "versionEnd": "",
+      "quote": "§ 3. Als er door deze titel niet van wordt van afgeweken, zijn op deze heffing de bepalingen van titel III van de Vlaamse Codex Fiscaliteit van 13 december 2013 van overeenkomstige toepassing."
     }
   ],
   "actor": {
-    "text": "Designated assessment official and levy payer",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+    "text": "The official the Flemish Government designates (roll); the operator of an authorised direct line crossing the boundaries of its own site (art. 4.5.1, § 2) located in the Flemish Region, who is the levy payer (heffingsplichtige) for title XIV, chapter 3.",
+    "evidenceIds": ["e1", "e5", "e6", "e7"]
   },
   "action": {
-    "text": "Enter levy in assessment roll and declare enforceable; send assessment notice stating payment deadline and objection procedure; payer pays within statutory period.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+    "text": "Before 1 April of the year after the levy year, the designated official enters the direct-line levy in the assessment roll and declares it enforceable. Assessment notices are sent to the levy payers in execution of the roll; they state, among other things, the final payment date and the objection period, competent entity and formalities. The levy payer pays the levy within two months after the notice was sent.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Applies to the levy of art. 14.3.1 on operating an authorised direct line that crosses the boundaries of its own site (art. 4.5.1, § 2) and is located in the Flemish Region.",
+      "evidenceIds": ["e6"]
+    },
+    {
+      "text": "Unless title XIV derogates, the provisions of title III of the Flemish Tax Code of 13 December 2013 apply mutatis mutandis to this levy (art. 14.3.5 § 3).",
+      "evidenceIds": ["e9"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
-      "text": "Roll before 1 April of following year; payment within two months after dispatch of notice.",
-      "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+      "text": "Roll: before 1 April of the year following the levy year (official).",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Payment: within two months after the assessment notice was sent (levy payer).",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "Administrative appeal: the levy payer may lodge an appeal with the Flemish Tax Service within three months after the assessment notice was sent (art. 14.3.5 § 2).",
+      "evidenceIds": ["e8"]
     }
   ],
   "quantities": [],
   "limitations": [
-    "Article 14.3.5 §1. Verify levy type, complete notice requirements and objection procedure.",
+    "Article 14.3.5 §§ 1 to 3, for the direct-line levy of article 14.3.1 only. The other mandatory notice contents and the roll particulars are in lk-e3b9289d-a1a8-4ed9-8ee8-44f62d0db4aa (roll) or not stated; the formal requirements of the § 2 appeal and the detailed rules the Flemish Government sets for it were not read.",
+    "LR5 improvement 2026-12-24: after blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-1e858cfaa01add3f935b7109) the record is scoped to the art. 14.3.1 direct-line levy and its operator as levy payer, with the § 2 appeal period and the § 3 reference to title III of the Flemish Tax Code; the roll and payment deadlines stay together as one § 1 assessment sequence with the actor of each named.",
+    "LR5 improvement 2026-12-25: split into lk-a49b322a-b61d-4f3e-8b9d-5e3ade924afe (roll deadline of the designated official), lk-bda66716-9753-4478-a796-f77bb6d83823 (payment deadline of the levy payer) and lk-616698a5-b136-42a6-ae3c-3cb4d288b2b5 (administrative appeal, with the § 2 nullity requirements and the decision rules) after blind Opus final reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-d83497430b160cf16a1fd9a3) found the record compound. The original text is kept for history.",
     "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining three rules of art. 14.3.5 with different actors and modalities: the designated official's roll deadline (§ 1, first paragraph), the levy payer's payment deadline (§ 1, last paragraph) and the levy payer's administrative appeal (§ 2); blind Opus final reviews claude-w25-rev-a and claude-w25-rev-b (SPLIT) asked for separate records. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-a49b322a-b61d-4f3e-8b9d-5e3ade924afe",
+      "lk-bda66716-9753-4478-a796-f77bb6d83823",
+      "lk-616698a5-b136-42a6-ae3c-3cb4d288b2b5"
+    ]
+  }
 }

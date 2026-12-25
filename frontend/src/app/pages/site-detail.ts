@@ -32,6 +32,7 @@ import { SiteCrewMessages } from './site-crew-messages';
 import { SiteDeclarations } from './site-declarations';
 import { SiteDossierCard } from './site-dossier';
 import { SiteRegionalRules } from './site-regional-rules';
+import { RULE_CARDS, RULE_CARD_NAMES } from './site-rule-card';
 import { SitePublicContractCard } from './site-public-contract';
 import { SiteRegionCard } from './site-region';
 import { SiteSafetyCard } from './site-safety';
@@ -383,6 +384,10 @@ export class SiteDetail implements OnInit, OnDestroy {
       ...(this.regionalRules().includes('finds')
         ? [{ id: 'site-finds-heading', label: 'siteFinds.jump' as const }]
         : []),
+      ...RULE_CARD_NAMES.filter((rule) => this.regionalRules().includes(rule)).map((rule) => ({
+        id: `site-${rule}-heading`,
+        label: `${RULE_CARDS[rule].name}.title` as const,
+      })),
       ...(this.wasteRegister()
         ? [{ id: 'waste-removals-heading', label: 'waste.title' as const }]
         : []),

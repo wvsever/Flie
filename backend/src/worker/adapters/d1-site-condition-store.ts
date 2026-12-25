@@ -515,7 +515,7 @@ export class D1SiteConditionStore implements SiteConditionStore {
       WHERE r.taken_on < ?1 AND ${LATEST('r.worksite_id')} < ?1 ORDER BY r.taken_on, r.id LIMIT ?2`;
     const oldAccess = `SELECT n.id FROM site_access_notices n
       WHERE n.until_on < ?1 AND ${LATEST('n.worksite_id')} < ?1 ORDER BY n.until_on, n.id LIMIT 100`;
-    const [reserved, found, photos, , access, ...logRows] = await this.db.batch<
+    const [reserved, found, photos, , access, , ...logRows] = await this.db.batch<
       Record<string, string>
     >([
       this.db
@@ -537,6 +537,14 @@ export class D1SiteConditionStore implements SiteConditionStore {
         )
         .bind(beforeDay),
       this.db.prepare(`DELETE FROM site_access_notices WHERE id IN (${oldAccess})`).bind(beforeDay),
+      // Invitations e-mailed from Flie, counted from their own day (ADR 0190).
+      this.db
+        .prepare(
+          `DELETE FROM letter_mails WHERE id IN (SELECT m.id FROM letter_mails m
+             WHERE m.worksite_id IS NOT NULL AND m.written_on < ?1
+             ORDER BY m.written_on, m.id LIMIT 100)`,
+        )
+        .bind(beforeDay),
       ...logSweepStatements(this.db, logs),
     ]);
     const objects = (

@@ -27,3 +27,7 @@ An automatic message, the validity on the printed quotation, and a day filled in
 ## Amendment: on the printed quotation (24 December 2026)
 
 The customer's copy shows the last day of the price when one was recorded ([ADR 0172](0172-links-between-papers.md)).
+
+## Amendment: by e-mail (24 December 2026)
+
+An administrator can e-mail the question from the same page, as a company choice that is off by default ([ADR 0190](0190-letters-by-email.md)).

@@ -127,14 +127,18 @@ export function consumerTerm(
 }
 
 /**
- * The last day the reminder written today gives: that of the first reminder, also in a later one
+ * The last day the reminder written today and sent through `channel` gives: that of the first reminder, also in a later one
  * sent while its term still runs. Null when no such term runs: after it ended, and for a customer
  * who is not a private person.
  */
-export function letterTerm(invoice: CollectedInvoice, today: string): string | null {
+export function letterTerm(
+  invoice: CollectedInvoice,
+  today: string,
+  channel: Channel = 'post',
+): string | null {
   if (invoice.customerKind !== 'consumer' && invoice.customerKind !== 'unknown') return null;
   const [first] = remindersOf(invoice);
-  if (first === undefined) return consumerTerm(today, 'post').until;
+  if (first === undefined) return consumerTerm(today, channel).until;
   const { until } = consumerTerm(first.happenedOn, first.channel ?? 'post');
   return until < today ? null : until;
 }

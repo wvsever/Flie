@@ -25,6 +25,8 @@ import {
   TRAINING_LEVELS,
   exemptionReasonsFor,
   hasFixedValidity,
+  isAsbestosKind,
+  noExemption,
   pc124Refresher,
   safetyValidity,
   suggestedEnd,
@@ -218,7 +220,8 @@ const BADGE: Readonly<Record<Validity, string>> = {
               }
             </select>
           </label>
-        } @else {
+        }
+        @if (!noExemption(kind())) {
           <label class="check small">
             <input
               type="checkbox"
@@ -295,12 +298,18 @@ const BADGE: Readonly<Record<Validity, string>> = {
         @if (kind() === 'basic-safety' && !exempt()) {
           <p class="small muted">{{ i18n.t('safety.attestationDate') }}</p>
         }
+        @if (mayCount()) {
+          <p class="notice small" role="note" data-may-count>{{ i18n.t('safety.mayCount') }}</p>
+        }
         @if (kind() === 'basic-safety' && profile()?.pc124BlueCollar === true) {
           <p class="small muted">{{ i18n.t('safety.basicSafetyWhere') }}</p>
           <p class="small muted">{{ i18n.t('safety.refresher.newVca') }}</p>
         }
         @if (kind() === 'diisocyanate-training') {
           <p class="small muted">{{ i18n.t('safety.fiveYears') }}</p>
+        }
+        @if (isAsbestosKind(kind())) {
+          <p class="small muted">{{ i18n.t('safety.asbestosYear') }}</p>
         }
         @if (kind() === 'first-aid') {
           <p class="small muted">{{ i18n.t('safety.firstAidYear') }}</p>
@@ -348,12 +357,22 @@ export class SafetyQualifications {
   protected readonly newValidUntil = signal('');
 
   protected readonly kindKey = safetyKindKey;
+  protected readonly noExemption = noExemption;
+  protected readonly isAsbestosKind = isAsbestosKind;
   /** The decree's exemption reasons for the chosen kind; none for most kinds. */
   protected readonly reasons = computed(() =>
     exemptionReasonsFor(this.kind(), this.profile()?.pc124BlueCollar === true),
   );
   protected readonly fixedValidity = computed(() => hasFixedValidity(this.kind()));
   protected readonly ground = signal<ExemptionGround | null>(null);
+  /** A first basic safety training of a PC 124 worker, when an earlier one may count instead. */
+  protected readonly mayCount = computed(
+    () =>
+      this.kind() === 'basic-safety' &&
+      !this.exempt() &&
+      this.profile()?.pc124BlueCollar === true &&
+      !this.records().some((record) => record.kind === 'basic-safety'),
+  );
   protected readonly refresher = computed(() =>
     pc124Refresher(this.records(), this.profile(), this.today()),
   );
@@ -417,10 +436,10 @@ export class SafetyQualifications {
   protected asKind(event: Event): void {
     const value = this.value(event);
     const kind = SAFETY_KINDS.find((known) => known === value) ?? 'basic-safety';
-    // A suggested last day belongs to the diisocyanate training only.
+    // A suggested last day belongs to the kind it was suggested for.
     if (this.newValidUntil() === this.suggested()) this.newValidUntil.set('');
     this.kind.set(kind);
-    if (kind === 'diisocyanate-training') this.exempt.set(false);
+    if (noExemption(kind)) this.exempt.set(false);
     if (this.newValidUntil() === '') this.newValidUntil.set(this.suggested());
   }
 

@@ -9,6 +9,11 @@ import { composeOfficeMail, NOTHING_DUE, paperworkCounts } from '../../src/domai
 import { D1CompanyChoicesStore } from '../../src/worker/adapters/d1-company-choices-store';
 import { D1OfficeMailLog } from '../../src/worker/adapters/d1-office-mail-log';
 import worker from '../../src/worker/index';
+import {
+  emptyFields,
+  REGISTER_FIELDS,
+  type WasteRemoval,
+} from '../../../frontend/src/app/pages/waste-rules';
 import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
 
 // ADR 0171: paperwork that is still open (BC52, BC63, BC86), and BC56's note on the ready check.
@@ -18,10 +23,13 @@ const today = localDateIn(new Date(), 'Europe/Brussels');
 
 interface Reminders {
   wasteReceipts: { worksiteId: string; count: number }[];
+  wasteRegister: { worksiteId: string; count: number }[];
   privacyRequests: unknown[];
   privacyIncidents: string[];
   privacySettingsChanged: boolean;
   termsPassed: number;
+  contractDates: number;
+  assessmentsToReview: { worksiteId: string; count: number }[];
 }
 
 let admin = '';
@@ -70,6 +78,94 @@ describe('open paperwork on the Overview', () => {
     ]);
     await choose({ wasteRegister: false });
     expect((await reminders()).wasteReceipts).toEqual([]);
+  });
+
+  it('counts Flemish removals with an empty register column once their month is over', async () => {
+    await choose({ wasteRegister: true });
+    const lastMonth = addDays(`${today.slice(0, 7)}-01`, -1);
+    const base: WasteRemoval = {
+      id: '',
+      removedOn: lastMonth,
+      stream: 'rubble',
+      carrier: 'collector',
+      description: 'Bricks',
+      wasteCode: '170107',
+      kilograms: 1000,
+      transportMode: 'road',
+      collectorRole: 'collector',
+      collectorName: 'Collector (demo)',
+      collectorAddress: 'Example Street 1',
+      collectorNumber: '0876.543.210',
+      destinationName: 'Sorting (demo)',
+      destinationAddress: 'Example Street 2',
+      destinationNumber: '0876.543.211',
+      processing: 'sorting',
+      documentKind: null,
+      documentNumber: null,
+      paperPlace: null,
+      supplierInvoiceId: null,
+      hasPhoto: false,
+      version: 1,
+    };
+    const lines: WasteRemoval[] = [
+      base,
+      ...REGISTER_FIELDS.filter((field) => field !== 'removedOn' && field !== 'stream').flatMap(
+        (field) => [
+          { ...base, [field]: null },
+          { ...base, carrier: 'own' as const, [field]: null },
+        ],
+      ),
+    ];
+    const add = (line: WasteRemoval) =>
+      made('POST', `/worksites/${HARBOUR}/waste-removals`, { ...line, id: crypto.randomUUID() });
+    for (const line of lines) await add(line);
+    // Still this month, and longer ago than a year.
+    await add({ ...base, removedOn: today, wasteCode: null });
+    await add({ ...base, removedOn: addDays(today, -366), wasteCode: null });
+
+    // The same lines as the site's page points at (`emptyFields`).
+    const count = lines.filter((line) => emptyFields(line).length > 0).length;
+    const region = (value: string | null) =>
+      env.DB.prepare('UPDATE worksites SET region = ? WHERE id = ?').bind(value, HARBOUR).run();
+    await region('flanders');
+    expect((await reminders()).wasteRegister).toEqual([
+      { worksiteId: HARBOUR, worksiteLabel: expect.any(String) as string, count },
+    ]);
+    for (const other of ['brussels', null]) {
+      await region(other);
+      expect((await reminders()).wasteRegister).toEqual([]);
+    }
+    await region('flanders');
+    await choose({ wasteRegister: false });
+    expect((await reminders()).wasteRegister).toEqual([]);
+  });
+
+  it('counts assessments to look at again per active site, until a later one replaces them', async () => {
+    const assess = (subject: string, doneOn: string, reviewOn: string | null) =>
+      made('POST', `/worksites/${HARBOUR}/safety-records`, {
+        id: crypto.randomUUID(),
+        kind: 'risk-assessment',
+        subject,
+        reference: null,
+        doneOn,
+        reviewOn,
+      });
+    await env.DB.prepare('DELETE FROM site_safety_records').run();
+    const before = addDays(today, -40);
+    await assess('Roof (demo)', before, today);
+    await assess('Trench (demo)', before, addDays(today, -3));
+    await assess('Crane (demo)', before, addDays(today, 1));
+    await assess('Lift (demo)', before, null);
+    const due = (count: number) => [
+      { worksiteId: HARBOUR, worksiteLabel: expect.any(String) as string, count },
+    ];
+    expect((await reminders()).assessmentsToReview).toEqual(due(2));
+    await assess(' roof (DEMO)', today, null);
+    expect((await reminders()).assessmentsToReview).toEqual(due(1));
+    await env.DB.prepare("UPDATE worksites SET state = 'archived' WHERE id = ?")
+      .bind(HARBOUR)
+      .run();
+    expect((await reminders()).assessmentsToReview).toEqual([]);
   });
 
   it('lists open privacy requests and undecided incidents, only while the log is kept', async () => {
@@ -135,6 +231,41 @@ describe('open paperwork on the Overview', () => {
     expect((await reminders()).termsPassed).toBe(0);
     await file({ termOn: yesterday, sentOn });
     expect((await reminders()).termsPassed).toBe(1);
+  });
+
+  it('counts contracts with private customers while a last day runs (BC24)', async () => {
+    const project = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
+    const contract = async (facts: Record<string, string>): Promise<void> => {
+      const id = crypto.randomUUID();
+      const now = new Date().toISOString();
+      await env.DB.prepare(
+        'INSERT INTO quotations (id, project_id, created_by, created_at) VALUES (?, ?, ?, ?)',
+      )
+        .bind(id, project, DEMO.admin, now)
+        .run();
+      const columns = Object.keys(facts);
+      await env.DB.prepare(
+        `INSERT INTO quotation_contract_checks (quotation_id, updated_at, ${columns.join(', ')})
+         VALUES (?, ?, ${columns.map(() => '?').join(', ')})`,
+      )
+        .bind(id, now, ...Object.values(facts))
+        .run();
+    };
+    const long = addDays(today, -40);
+    await contract({ breyne: 'yes' });
+    await contract({ breyne: 'no', signed_on: long });
+    await contract({ breyne: 'yes', signed_on: long, guarantee_proof_on: today });
+    await contract({ breyne: 'yes', signed_on: long, withdrawn_on: addDays(today, -15) });
+    expect((await reminders()).contractDates).toBe(0);
+    await contract({ breyne: 'yes', signed_on: long });
+    await contract({ withdrawn_on: addDays(today, -14) });
+    await contract({
+      breyne: 'yes',
+      guarantee: 'deposit',
+      guarantee_proof_on: long,
+      first_release_on: addDays(today, -15),
+    });
+    expect((await reminders()).contractDates).toBe(3);
   });
 
   it('is for administrators only', async () => {

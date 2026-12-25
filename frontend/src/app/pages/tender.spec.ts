@@ -152,6 +152,7 @@ describe('TenderCard (BC58)', () => {
     expect(text('[data-tender-before]')).toContain('D');
     expect(text('[data-tender-before]')).not.toMatch(/\bE\b/);
     expect(text('[data-tender-before]')).toContain('needs class 2');
+    expect(text('[data-tender-before]')).toContain('no debt above €3,000');
   });
 
   it('says why the reasons have no date, and to call a lawyer', async () => {

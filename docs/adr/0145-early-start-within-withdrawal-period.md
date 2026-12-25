@@ -30,7 +30,7 @@ Not checked by a specialist. Source: `economic-law-code-2013`.
 
 ## Limits
 
-- The plan line looks at contracts signed, or informed, in the last 21 days. A contract whose information was never given can be withdrawn from for about a year; the quotation warns about that, the plan does not.
+- *Changed on 24 December 2026, see the amendment:* the plan line looked only at contracts signed, or informed, in the last 21 days.
 - Only a quotation whose project is linked to the planned site can show the line.
 - Work that counts mostly as a sale of goods, whose period starts at delivery, is not covered.
 - No official model exists for the request. The wording, and the Dutch and French texts, need a specialist and a native speaker.
@@ -39,3 +39,14 @@ Not checked by a specialist. Source: `economic-law-code-2013`.
 
 - **Blocking the shift.** Rejected: the work is allowed; the company bears the risk.
 - **An amount when the request is missing.** Rejected: the text gives the customer the work without cost in that case.
+
+## Amendment, 24 December 2026: the information was never given
+
+Accepted by the agent within [BC79](../belgian-construction/bc79.md). No migration and no new record.
+
+- **One more line in the plan and in the ready-to-start check.** After the first fourteen days, and until twelve months after them, a shift on the contract's site shows that no day is recorded for the withdrawal information, until when the customer can withdraw, and that giving the information now leaves fourteen days from that day (art. VI.68). Within the first fourteen days the lines stay as they were.
+- **It says nothing about the request to start.** Without the information the customer bears no cost, whether or not they asked to start (art. VI.71, § 4, 1°, a).
+- **The office clears it** by recording the day of the information. Like the other lines it blocks nothing and only administrators see it.
+- **The server gives contracts signed in the last 387 days** while that day is empty: a year, and the 21 days the shorter period may take. At most the newest 500 contracts.
+
+Whether the right also ends earlier because the work was fully done was not decided: the line stays until the year is over or the day is recorded.

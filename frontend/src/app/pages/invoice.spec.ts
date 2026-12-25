@@ -74,6 +74,7 @@ const detail = (over: Partial<InvoiceDetail['invoice']> = {}): InvoiceDetail => 
   credited: null,
   creditNotes: [],
   earlierDocuments: [],
+  vatBefore: null,
 });
 
 const OVERVIEW: InvoiceOverview = {
@@ -261,6 +262,8 @@ describe('invoice page', () => {
       select.dispatchEvent(new Event('change'));
       await settle(fixture);
     };
+    // These lines are extra work, on top of the contract: no doubt about billing twice (BC10).
+    expect(element.querySelector('[data-billed-twice]')).toBeNull();
     await choose('#line-kind', 'quotation');
     expect(element.querySelector('[data-extra]')?.textContent).toContain(
       'no approval by the customer is recorded for version 2',

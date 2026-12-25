@@ -20,7 +20,7 @@ The office types each customer payment by hand ([ADR 0133](0133-customer-payment
 ## Limits
 
 - The same payment read from a CODA and from a camt.053 file, or from a file in which the bank changed its reference, has another id. The hint about a payment typed by hand then still shows.
-- Not read: CSV exports, camt.052 and camt.054, card details, and money that went out.
+- Not read: camt.052 and camt.054, card details, and money that went out.
 - The layouts were tested with invented files, not with a file of a real bank. The camt.053 reading was not checked against the official schema.
 
 ## Alternatives considered
@@ -28,3 +28,17 @@ The office types each customer payment by hand ([ADR 0133](0133-customer-payment
 - **Recording a sure match without asking.** Rejected: a customer can name the wrong invoice.
 - **Reading the account over a bank connection.** Rejected: it needs a licensed provider, costs money and would hold bank credentials.
 - **Recognising a customer by account number.** Rejected: it means storing account numbers.
+
+## Amendment: CSV exports (24 December 2026)
+
+The page also reads a CSV export. No official layout was found: each bank names and orders its columns in its own way, and the exact columns of the Belgian banks could not be confirmed. Flie therefore claims to know no bank's file.
+
+- **The office confirms the columns.** Flie proposes the day, the amount, the payer, one or two messages, the currency and the status from Dutch, French and English column names. The page shows the first payments as they would be read. The list of payments appears only after the office confirms.
+- **Refused, not guessed.** A day is read with the day first or the year first; any other form stops the file. The decimal mark must follow from the whole column: "1.250" alone is refused. A row with more fields than names stops the file, because a separator inside a text moves the columns.
+- **Money that went out** is recognised by a negative amount. A column without any negative amount gets a warning, because some banks write the direction in another column.
+- **Left out:** payments that the bank refused or has not made yet, when the file says so. An amount in another currency than euro stops the file; without a currency column the page says that it reads euro.
+- **Account numbers** are taken out of every text that is shown, whichever column they stand in.
+- **The id of a payment** is a digest of its day, amount, payer and message, because a CSV file holds no reference that every bank gives. The digest is stored with a recorded payment. It cannot be read back, but somebody who already has all four facts could check a guess. The same payment read from a CODA file has another id; the hint about a payment typed by hand then shows.
+- Nothing is stored about the columns: they are proposed again for each file.
+
+Tested with invented files only.

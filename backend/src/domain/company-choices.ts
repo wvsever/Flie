@@ -209,6 +209,10 @@ export interface CompanyChoiceValues {
   readonly regionalFlemishWaste: boolean;
   readonly regionalWalloonWaste: boolean;
   readonly regionalFinds: boolean;
+  readonly regionalFlemishAsbestos: boolean;
+  readonly regionalFlemishDischarge: boolean;
+  readonly regionalBrusselsHours: boolean;
+  readonly regionalBrusselsDewatering: boolean;
   /** Per region, the papers for the energy performance declaration, beside the certificates (BC40). */
   readonly regionalEnergyPapers: boolean;
   /**
@@ -243,6 +247,10 @@ export interface CompanyChoiceValues {
   readonly workerItems: boolean;
   /** Whether a weekly e-mail says how much office work is due, as counts (BC67, ADR 0137). */
   readonly officeMail: boolean;
+  /** Whether administrators e-mail letters to customers and others from Flie (ADR 0190). */
+  readonly letterMails: boolean;
+  /** Whether a customer reports a defect from their own area (ADR 0193). */
+  readonly customerDefects: boolean;
   /**
    * Whether the office records what customers paid and which reminders it sent (BC66, ADR 0133). Off
    * by default; private customers' payments are personal data, kept as many years as `paymentYears`.
@@ -351,10 +359,16 @@ export interface CompanyChoiceValues {
    * Whether crews read the signal person's checklist beside a street permit (BC16, ADR 0167).
    */
   readonly signalChecklist: boolean;
+  /** Whether photos of a signed fire permission are kept, encrypted (BC61, ADR 0189). */
+  readonly signedPaperPhotos: boolean;
+  /** Whether the company removes asbestos itself and records the notice (BC48, ADR 0198). */
+  readonly asbestosRemoval: boolean;
   /** Whether supervisors record events on public works from the site (BC43, ADR 0097). */
   readonly publicSiteEvents: boolean;
   /** Whether workers see their own catch-up rest on Today (BC22, ADR 0044). */
   readonly workerCatchUp: boolean;
+  /** Whether workers read on Today, once, to fill in the control card after bad weather (BC6, ADR 0091). */
+  readonly weatherReturn: boolean;
   /**
    * Whether the overtime recovery year runs from 1 July, as PC 124 sets for installers of heating,
    * ventilation, air conditioning and sanitary fittings, instead of 1 April (BC22, ADR 0168).
@@ -459,6 +473,8 @@ export type ChoiceCard =
   | 'renovationLoans'
   | 'workerItems'
   | 'officeMail'
+  | 'letterMails'
+  | 'customerDefects'
   | 'sickPay'
   | 'partTime'
   | 'teamWork'
@@ -478,8 +494,11 @@ export type ChoiceCard =
   | 'signRounds'
   | 'pumpingLog'
   | 'signalChecklist'
+  | 'signedPaperPhotos'
+  | 'asbestosRemoval'
   | 'publicSiteEvents'
   | 'workerCatchUp'
+  | 'weatherReturn'
   | 'recoveryYear';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
@@ -513,6 +532,8 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'renovationLoans',
   'workerItems',
   'officeMail',
+  'letterMails',
+  'customerDefects',
   'sickPay',
   'partTime',
   'teamWork',
@@ -532,8 +553,11 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'signRounds',
   'pumpingLog',
   'signalChecklist',
+  'signedPaperPhotos',
+  'asbestosRemoval',
   'publicSiteEvents',
   'workerCatchUp',
+  'weatherReturn',
   'recoveryYear',
 ];
 
@@ -607,6 +631,10 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   regionalFlemishWaste: false,
   regionalWalloonWaste: false,
   regionalFinds: false,
+  regionalFlemishAsbestos: false,
+  regionalFlemishDischarge: false,
+  regionalBrusselsHours: false,
+  regionalBrusselsDewatering: false,
   regionalEnergyPapers: false,
   chainCheck: false,
   asbestosCheck: false,
@@ -619,6 +647,8 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   renovationLoans: false,
   workerItems: false,
   officeMail: false,
+  letterMails: false,
+  customerDefects: false,
   sickPaySize: null,
   sickPaySizeOn: null,
   sickPayOffice: null,
@@ -649,8 +679,11 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   signRoundYears: 5,
   pumpingLog: false,
   signalChecklist: false,
+  signedPaperPhotos: false,
+  asbestosRemoval: false,
   publicSiteEvents: false,
   workerCatchUp: false,
+  weatherReturn: false,
   recoveryYearJuly: false,
 };
 
@@ -688,6 +721,8 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     renovationLoans: null,
     workerItems: null,
     officeMail: null,
+    letterMails: null,
+    customerDefects: null,
     sickPay: null,
     partTime: null,
     teamWork: null,
@@ -707,8 +742,11 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     signRounds: null,
     pumpingLog: null,
     signalChecklist: null,
+    signedPaperPhotos: null,
+    asbestosRemoval: null,
     publicSiteEvents: null,
     workerCatchUp: null,
+    weatherReturn: null,
     recoveryYear: null,
   },
   version: 0,
@@ -770,8 +808,11 @@ type Added = Pick<
   | 'inspectionVisitYears'
   | SiteLogField
   | 'signalChecklist'
+  | 'signedPaperPhotos'
+  | 'asbestosRemoval'
   | 'publicSiteEvents'
   | 'workerCatchUp'
+  | 'weatherReturn'
   | 'recoveryYearJuly'
 >;
 
@@ -859,10 +900,16 @@ function readAddedChoices(
   if (typeof pumpingLog !== 'boolean') return { field: 'pumpingLog' };
   const signalChecklist = sent('signalChecklist');
   if (typeof signalChecklist !== 'boolean') return { field: 'signalChecklist' };
+  const signedPaperPhotos = sent('signedPaperPhotos');
+  if (typeof signedPaperPhotos !== 'boolean') return { field: 'signedPaperPhotos' };
+  const asbestosRemoval = sent('asbestosRemoval');
+  if (typeof asbestosRemoval !== 'boolean') return { field: 'asbestosRemoval' };
   const publicSiteEvents = sent('publicSiteEvents');
   if (typeof publicSiteEvents !== 'boolean') return { field: 'publicSiteEvents' };
   const workerCatchUp = sent('workerCatchUp');
   if (typeof workerCatchUp !== 'boolean') return { field: 'workerCatchUp' };
+  const weatherReturn = sent('weatherReturn');
+  if (typeof weatherReturn !== 'boolean') return { field: 'weatherReturn' };
   const recoveryYearJuly = sent('recoveryYearJuly');
   if (typeof recoveryYearJuly !== 'boolean') return { field: 'recoveryYearJuly' };
   return {
@@ -896,8 +943,11 @@ function readAddedChoices(
       signRoundYears,
       pumpingLog,
       signalChecklist,
+      signedPaperPhotos,
+      asbestosRemoval,
       publicSiteEvents,
       workerCatchUp,
+      weatherReturn,
       recoveryYearJuly,
     },
   };
@@ -908,8 +958,8 @@ function readAddedChoices(
  * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the notice count, `diaryTemperature`,
  * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`,
  * `asbestosCheck`, `wasteRegister`, the pay records, the
- * privacy log or its years, `maintenanceRegister`, `afterSales` or its years, `energyEvidence`, `workerItems`, `officeMail`, the equipment register, the
- * accident log or its years, the installer's notices or their years, the weather-list answer or a choice of BC50, BC51, BC55, BC81, BC82, BC92 or ADRs 0141 to 0144, 0150 to 0152, 0167 and 0168, from a page saved before that choice existed,
+ * privacy log or its years, `maintenanceRegister`, `afterSales` or its years, `energyEvidence`, `workerItems`, `officeMail`, `letterMails`, `customerDefects`, the equipment register, the
+ * accident log or its years, the installer's notices or their years, the weather-list answer or a choice of BC50, BC51, BC55, BC81, BC82, BC92 or ADRs 0141 to 0144, 0150 to 0152, 0167, 0168 and 0198, from a page saved before that choice existed,
  * keeps the current value; null clears the count to unknown.
  */
 export function readChoiceValues(
@@ -1064,6 +1114,17 @@ export function readChoiceValues(
   if (typeof walloonWaste !== 'boolean') return { ok: false, field: 'regionalWalloonWaste' };
   const finds = body['regionalFinds'] ?? current.regionalFinds;
   if (typeof finds !== 'boolean') return { ok: false, field: 'regionalFinds' };
+  const flemishAsbestos = body['regionalFlemishAsbestos'] ?? current.regionalFlemishAsbestos;
+  if (typeof flemishAsbestos !== 'boolean') return { ok: false, field: 'regionalFlemishAsbestos' };
+  const flemishDischarge = body['regionalFlemishDischarge'] ?? current.regionalFlemishDischarge;
+  if (typeof flemishDischarge !== 'boolean')
+    return { ok: false, field: 'regionalFlemishDischarge' };
+  const brusselsHours = body['regionalBrusselsHours'] ?? current.regionalBrusselsHours;
+  if (typeof brusselsHours !== 'boolean') return { ok: false, field: 'regionalBrusselsHours' };
+  const brusselsDewatering =
+    body['regionalBrusselsDewatering'] ?? current.regionalBrusselsDewatering;
+  if (typeof brusselsDewatering !== 'boolean')
+    return { ok: false, field: 'regionalBrusselsDewatering' };
   const energyPapers = body['regionalEnergyPapers'] ?? current.regionalEnergyPapers;
   if (typeof energyPapers !== 'boolean') return { ok: false, field: 'regionalEnergyPapers' };
   const chainCheck = body['chainCheck'] ?? current.chainCheck;
@@ -1094,6 +1155,10 @@ export function readChoiceValues(
   if (typeof workerItems !== 'boolean') return { ok: false, field: 'workerItems' };
   const officeMail = body['officeMail'] ?? current.officeMail;
   if (typeof officeMail !== 'boolean') return { ok: false, field: 'officeMail' };
+  const letterMails = body['letterMails'] ?? current.letterMails;
+  if (typeof letterMails !== 'boolean') return { ok: false, field: 'letterMails' };
+  const customerDefects = body['customerDefects'] ?? current.customerDefects;
+  if (typeof customerDefects !== 'boolean') return { ok: false, field: 'customerDefects' };
   const added = readAddedChoices(body, current);
   if ('field' in added) return { ok: false, field: added.field };
   const installerNotices = body['installerNotices'] ?? current.installerNotices;
@@ -1154,6 +1219,10 @@ export function readChoiceValues(
       regionalFlemishWaste: flemishWaste,
       regionalWalloonWaste: walloonWaste,
       regionalFinds: finds,
+      regionalFlemishAsbestos: flemishAsbestos,
+      regionalFlemishDischarge: flemishDischarge,
+      regionalBrusselsHours: brusselsHours,
+      regionalBrusselsDewatering: brusselsDewatering,
       regionalEnergyPapers: energyPapers,
       chainCheck,
       asbestosCheck,
@@ -1166,6 +1235,8 @@ export function readChoiceValues(
       renovationLoans,
       workerItems,
       officeMail,
+      letterMails,
+      customerDefects,
       ...added.values,
       installerNotices,
       installerNoticeYears,
@@ -1244,6 +1315,8 @@ export function changedCards(
   if (before.renovationLoans !== after.renovationLoans) changed.push('renovationLoans');
   if (before.workerItems !== after.workerItems) changed.push('workerItems');
   if (before.officeMail !== after.officeMail) changed.push('officeMail');
+  if (before.letterMails !== after.letterMails) changed.push('letterMails');
+  if (before.customerDefects !== after.customerDefects) changed.push('customerDefects');
   const differs = (...fields: readonly Field[]): boolean =>
     fields.some((field) => before[field] !== after[field]);
   if (differs('sickPaySize', 'sickPaySizeOn', 'sickPayOffice', 'sickPayOfficeUrl', 'sickPaySender'))
@@ -1271,8 +1344,11 @@ export function changedCards(
   if (differs('signRounds', 'signRoundYears')) changed.push('signRounds');
   if (differs('pumpingLog')) changed.push('pumpingLog');
   if (differs('signalChecklist')) changed.push('signalChecklist');
+  if (differs('signedPaperPhotos')) changed.push('signedPaperPhotos');
+  if (differs('asbestosRemoval')) changed.push('asbestosRemoval');
   if (differs('publicSiteEvents')) changed.push('publicSiteEvents');
   if (differs('workerCatchUp')) changed.push('workerCatchUp');
+  if (differs('weatherReturn')) changed.push('weatherReturn');
   if (differs('recoveryYearJuly')) changed.push('recoveryYear');
   return changed;
 }
@@ -1346,6 +1422,10 @@ export type RegionalRule =
   | 'flemish-waste'
   | 'walloon-waste'
   | 'finds'
+  | 'flemish-asbestos'
+  | 'flemish-discharge'
+  | 'brussels-hours'
+  | 'brussels-dewatering'
   | 'flemish-soil'
   | 'flemish-crusher'
   | 'asbestos';
@@ -1361,6 +1441,10 @@ export const REGIONAL_RULE_FIELDS = [
   'regionalFlemishWaste',
   'regionalWalloonWaste',
   'regionalFinds',
+  'regionalFlemishAsbestos',
+  'regionalFlemishDischarge',
+  'regionalBrusselsHours',
+  'regionalBrusselsDewatering',
   'federalAsbestos',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 
@@ -1381,6 +1465,10 @@ const REGIONAL_RULES: Readonly<
   regionalWalloonWaste: { rule: 'walloon-waste', region: 'wallonia' },
   // Each region has its own text, so a site without a recorded region shows none.
   regionalFinds: { rule: 'finds', region: EVERY_REGION },
+  regionalFlemishAsbestos: { rule: 'flemish-asbestos', region: 'flanders' },
+  regionalFlemishDischarge: { rule: 'flemish-discharge', region: 'flanders' },
+  regionalBrusselsHours: { rule: 'brussels-hours', region: 'brussels' },
+  regionalBrusselsDewatering: { rule: 'brussels-dewatering', region: 'brussels' },
   // Federal: in every region, and on a site whose region is not recorded.
   federalAsbestos: { rule: 'asbestos', region: null },
 };

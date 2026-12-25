@@ -207,6 +207,7 @@ export interface DemoText {
   readonly sickPayOffice: string;
   /** What the two at the house did together (BC51). */
   readonly teamTask: string;
+  readonly agencyTeamTask: string;
   readonly publicEvents: {
     readonly pipe: string;
     readonly pipeEffect: string;
@@ -422,6 +423,7 @@ export interface DemoText {
   /** Two invented appliances in service (BC57, ADR 0116) and a product (BC62, ADR 0117). */
   readonly maintenance: {
     readonly boiler: string;
+    readonly boilerParts: string;
     readonly heatPump: string;
     readonly job: string;
     readonly product: string;
@@ -429,6 +431,7 @@ export interface DemoText {
   /** A house handed over, a leak reported later and a contract that renews (BC64, 65, 68, 76). */
   readonly afterHandover: {
     readonly reservation: string;
+    readonly phase: string;
     readonly buyer: string;
     readonly customer: string;
     readonly leak: string;
@@ -635,6 +638,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     companyAgreement: 'Eigen cao over het gereedschap van arbeiders (demo)',
     sickPayOffice: 'Vereveningsdienst Voorbeeld (demo)',
     teamTask: 'Samen de dakgoot vernieuwd',
+    agencyTeamTask: 'Samen de gipswanden geplaatst',
     publicEvents: {
       pipe: 'Onder de gevel ligt een niet getekende leiding (demo)',
       pipeEffect: 'De steiger kan drie dagen later geplaatst worden',
@@ -780,12 +784,14 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     maintenance: {
       boiler: 'Gasketel stookplaats (demo)',
+      boilerParts: 'Ontstekingselektrode, dichting brander (demo)',
       heatPump: 'Warmtepomp dak (demo)',
       job: 'Warmtepomp op het dak nakijken (demo)',
       product: 'Isolatieplaat Voorbeeld 100 (demo)',
     },
     afterHandover: {
       reservation: 'Voegwerk aan de achtergevel nog af te werken (demo)',
+      phase: 'Fase 2: tuin en oprit (demo)',
       buyer: 'Koper woning (demo)',
       customer: 'Klant Voorbeeld (demo)',
       leak: 'Water aan het dakraam na hevige regen (demo)',
@@ -984,6 +990,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     companyAgreement: 'Convention d’entreprise sur l’outillage des ouvriers (démo)',
     sickPayOffice: 'Service de péréquation Exemple (démo)',
     teamTask: 'Remplacé ensemble la gouttière',
+    agencyTeamTask: 'Posé ensemble les cloisons en plâtre',
     publicEvents: {
       pipe: 'Une conduite non dessinée passe sous la façade (démo)',
       pipeEffect: 'L’échafaudage peut être monté trois jours plus tard',
@@ -1131,12 +1138,14 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     maintenance: {
       boiler: 'Chaudière gaz, chaufferie (démo)',
+      boilerParts: 'Électrode d’allumage, joint du brûleur (démo)',
       heatPump: 'Pompe à chaleur, toit (démo)',
       job: 'Contrôler la pompe à chaleur du toit (démo)',
       product: 'Panneau isolant Exemple 100 (démo)',
     },
     afterHandover: {
       reservation: 'Joints de la façade arrière à terminer (démo)',
+      phase: 'Phase 2 : jardin et allée (démo)',
       buyer: 'Acquéreur de la maison (démo)',
       customer: 'Client Exemple (démo)',
       leak: 'Infiltration au châssis de toit après de fortes pluies (démo)',
@@ -1372,6 +1381,8 @@ export const ASBESTOS: Record<
   DemoLanguage,
   {
     readonly openTitle: string;
+    /** Own removal work, weeks ahead (ADR 0198). */
+    readonly removalTitle: string;
     readonly title: string;
     readonly description: string;
     readonly note: string;
@@ -1381,6 +1392,7 @@ export const ASBESTOS: Record<
 > = {
   nl: {
     openTitle: 'Dakbedekking van het bijgebouw vernieuwen',
+    removalTitle: 'Asbestcement golfplaten van de berging wegnemen',
     title: 'Oude keuken en ketelkast uitbreken',
     description: 'Kasten, tegels en de plaat achter de ketel. Bouwjaar van de woning: 1968.',
     note: 'Grijze plaat achter de ketel, aan één hoek gebroken. Werk in de keuken stilgelegd.',
@@ -1389,6 +1401,7 @@ export const ASBESTOS: Record<
   },
   fr: {
     openTitle: 'Renouveler la couverture de l’annexe',
+    removalTitle: 'Enlever les plaques ondulées en amiante-ciment de la remise',
     title: 'Démonter l’ancienne cuisine et le placard de la chaudière',
     description: 'Armoires, carrelage et la plaque derrière la chaudière. Maison de 1968.',
     note: 'Plaque grise derrière la chaudière, cassée à un coin. Travail arrêté dans la cuisine.',

@@ -41,3 +41,9 @@ For an accountant: whether the first invoice or each invoice counts for the ten 
 - **Choosing the tax code without asking.** Flie cannot know the facts, and a silent choice would hide the reason.
 - **Storing the answers.** They would be new facts about private customers, for little use after the choice.
 - **Rules on the server.** They would block an office that knows better, and [ADR 0088](0088-renovation-premium-sheet.md) already keeps such advice in the browser.
+
+## Amendment: a next invoice starts from the last one, 24 December 2026
+
+Accepted by the agent. On a draft invoice where no line is confirmed yet, the questions start from what the treatments confirmed on the project's latest issued invoice to the same customer name show: who the customer is, and which special building it is. Flie names that invoice and asks the office to check it. The type of work and the age and use of the building are asked again, because they can differ, and nothing is confirmed without the office.
+
+The answers are still not stored. They are worked out from treatments Flie already keeps, so there is no migration and no new personal data. Another customer name on the same project gets nothing filled in.

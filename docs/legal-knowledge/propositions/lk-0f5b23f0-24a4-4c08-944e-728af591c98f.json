@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-0f5b23f0-24a4-4c08-944e-728af591c98f",
   "kind": "obligation",
   "title": "Ministerial decree of 25 February 2026 (Mijn VerbouwPremie), art. 3, 3°-4° and art. 6, 3°-4° (from 1 March 2026): for new insulation on the outside or inside of an outer wall, existing and finishing layers are not counted, lambda values come from ETA or CE/DoP, the premium area never exceeds the square metres bought, only heated spaces count and shared walls of semi-detached or terraced houses do not; for inside insulation the file also declares either that an architect registered with the Order of Architects supervised the works (with the architect's registration number) or that, at the time of the works, at least the manager or an employee of the contractor held a certificate of competence under art. 8.5.1, § 1, 8° of the Energiebesluit, with the certification number",
@@ -273,6 +273,7 @@
     "Follow-up 10 December 2026: the minimum values are quoted from art. 6.4.1/1, § 1, first paragraph of the Energiebesluit (flemish-energy-decree-2010, Codex version from 1 January 2026). In that version the article's premium rows cover applications filed up to 28 February 2026; for the housing premium art. 5.189, § 2, first paragraph of the Besluit Vlaamse Codex Wonen van 2021 (flemish-housing-code-government-decree-2021, version from 1 January 2026) refers to the criteria 'door of krachtens artikel 6.4.1/1, §1, eerste lid', and art. 6.4.1/2, § 2 of the Energiebesluit keeps the energy premiums for common parts of apartment buildings applied for from 1 March 2026. Which premium an application falls under depends on the applicant and the application date and was not established here. Art. 8.5.1, § 1, 8° of the Energiebesluit is quoted for what the certificate covers; how it is obtained (§§ 2 to 7) was read but not turned into claims.",
     "Second reading by Fable, 10 December 2026: art. 6.4.1/2, § 2 of the Energiebesluit (flemish-energy-decree-2010, version from 1 January 2026, p-2a6a4f4d9a382749bbaf7847, read but not quoted) concerns apartment buildings and, for applications filed from 1 March 2026, investments in the common parts of residential buildings; the opening words of art. 3, now quoted, tie its rules to those premiums. For other applicants from 1 March 2026 the rules of art. 6 (housing premium) are the relevant ones.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-24: split into lk-5672d69b-afc4-46a3-9214-48a49ab329ef, lk-0ebf1175-6fcd-4687-bda2-c974b674fd12 after the blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-ce44ec33361bd16013b1e915); this record is kept unchanged as the historical composite.",
     "Direct source evidence added for the two statutory routes. The separate quality-validation alternative in art. 6.4.1/1 §1 appears in the earlier tariff/conditions text; determine its applicability to each post-February scheme before deciding whether a third-party validation alone satisfies the 2026 attestation requirement. No entitlement or full application checklist established."
   ],
   "secondOpinions": [
@@ -283,5 +284,13 @@
       "report": "docs/legal-knowledge/research-results/p1-125-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining insulation on the outside (art. 3, 3° and art. 6, 3°) and on the inside (art. 3, 4° and art. 6, 4°) of an outer wall, separate premium categories with different minimum values and an inside-only declaration; the blind Opus initial review claude-w25-rev-a (package lp-ce44ec33361bd16013b1e915) asked for a split, claude-w25-rev-b called it optional. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-5672d69b-afc4-46a3-9214-48a49ab329ef",
+      "lk-0ebf1175-6fcd-4687-bda2-c974b674fd12"
+    ]
+  }
 }

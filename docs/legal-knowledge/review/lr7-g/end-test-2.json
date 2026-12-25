@@ -1,0 +1,2265 @@
+{
+  "schemaVersion": "1.0.0",
+  "test": 2,
+  "asOf": "2026-12-25",
+  "baseCommit": "a7fa2c33067a41a11af2931a37f8e1e34ffb01d6",
+  "status": "DIAGNOSTIC: not a Factory review result, attestation, finding closure or approval.",
+  "draw": {
+    "method": "random.Random('lr7-final-2').sample(sorted(ids), 400)",
+    "seed": "lr7-final-2",
+    "populationSize": 1257,
+    "populationSha256": "b7bd33aa4140178336bad7e09769921b67397e293039b277f4b13c58e2c4e297"
+  },
+  "passMark": "at most 1 record with a confirmed or undecided serious mistake",
+  "readerPairs": {
+    "OK / OK": 368,
+    "OK / REMARK": 21,
+    "REMARK / REMARK": 10,
+    "REMARK / SERIOUS": 1
+  },
+  "seriousRecords": 1,
+  "result": "PASSED",
+  "records": [
+    {
+      "id": "lk-2ffc63c9-f3c4-4120-bfba-e40422c4a5f3",
+      "digest": "a79f027f99f00308a32cf32ea15543a888639c7d4cca3043a76ce5f8cf94d783",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-d79e60a6-03ac-4260-92d3-dea8e7652dbf",
+      "digest": "f6d7d489feb0d92d5c7779bb52d30665142b754a8ecb57e4d6de71efd9ec4f6a",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-a05aabf4-fae8-46f0-bb33-38899d9405c4",
+      "digest": "47d314359b4ca69e42f2b1a8c7e7eb60d3560aba45c31ff608fdd12093b69608",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-79d6267b-5dee-412a-9b15-7b8944f007d2",
+      "digest": "ef1785040b4372e8fd75cd28b663f7a48c8d8a4b406a8ce5ac854056a44f5d71",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-1d6c1ef9-5a8c-48b7-b210-20b817ccd977",
+      "digest": "54335d2d11ebffd2229c3eca882bc7079a10f51a9f36817b17f87fcb39213ca9",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-9dc20ce4-17cb-46d4-9512-0acbc432b3c8",
+      "digest": "f135c459c0affd5cf7deb0a252b5129dcc893d86c9aa738fe42693b1c2e09e19",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-a1e63b42-1fe5-4517-8237-4d6dcf4c88ab",
+      "digest": "b704b664cce4c4619b1184d206ee93a1c3e7e7369b1575e20a3b3afe6cb68d5a",
+      "readers": ["OK", "REMARK"],
+      "remarks": [
+        {
+          "path": "quantities[0]",
+          "remark": "The amount is given as 'G21 equals EUR 2,000' without its unit: the reduction is an amount per quarter. No field states this, so the amount could be read as a one-off or annual sum."
+        }
+      ]
+    },
+    {
+      "id": "lk-028a8ada-23fe-4866-8297-3fb23e6ae0f3",
+      "digest": "65ac437fad9e8b2895616bb6daa89ab6cd537e19b826f05096ec8465e24cb4e5",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-372be03f-e5c3-4e21-ae38-c7298ab860b0",
+      "digest": "c1022608a8317a352a4c536084765c1d0deb86c630b6d98f2ecd88a62dd1aefa",
+      "readers": ["SERIOUS", "REMARK"],
+      "thirdReader": {
+        "verdict": "CONFIRMED",
+        "reason": "The record tells the new employer to pay single holiday pay minus a flat 90% of the gross daily wage, and lists only the cap and the option of an actual deduction as qualifications. Art. 48 of the royal decree of 30 March 1967 (as replaced by art. 2 of the decree of 28 September 2023, applied from holiday year 2024; the archived consolidated text has the same wording) makes the 90% only the first of two steps: in December of the holiday year, or at the earliest at the end of the contract, the employer must make any corrections for the difference with the single holiday pay really owed and report the amount on the payslip. The record mentions this nowhere: not in action, conditions, exceptions, timing, quantities or limitations, and it does not point to another record. The generic limitation about empty collections does not disclose it. The 90% statement is right for the moment the days are taken, but an employer who follows the record as the payment rule would treat the provisional flat deduction as final, omit a compulsory settlement and leave a wrong final amount whenever the flat deduction differs from the actual advance. Mitigating: lk-89086708 and lk-f4987886 do state the correction, but this record does not refer to them.",
+        "evidence": [
+          "holiday-royal-decree-2023-09-28 p-bd6827b9b3b661ca8f3fab1f",
+          "holiday-royal-decree-2023-09-28 p-bd6827b9b3b661ca8f3fab1f",
+          "holiday-royal-decree-2023-09-28 p-6820c2ee390f9b19f28d8d95"
+        ]
+      },
+      "remarks": [
+        {
+          "path": "action.text",
+          "remark": "Presents the flat 90% deduction without saying it is provisional: the same art. 48 has the employer make any correction in December or at the end of the contract. Neither the action nor the limitations mention it (a separate record, lk-89086708-f962-42dd-ad41-f5640f4891e1, does)."
+        }
+      ]
+    },
+    {
+      "id": "lk-f6b5eca5-515e-4c34-9d55-065ee539f3e6",
+      "digest": "24d46473129dc475c0f3273fa5e37444c3365d6e6b15b880b29108507752cae8",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-e54ebac6-a6f8-4ad6-8e2c-db85c0f01962",
+      "digest": "4185a67cf58ccc04aefd3aa06fdcf3b3ca2621d7a58dbe3273c58b00bd3f1137",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-a5ed4a2c-5eb9-4acc-98b1-c959d9500ebb",
+      "digest": "15fb8255ca4b79dfb1e87c015325a05541181c48443cd2b624bc3c2239581b59",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-dde67007-33be-4bfe-95bd-877b9ddb3d94",
+      "digest": "1dd0ae5af90ff280886e51f559c2d8cd28637fd79a8c122eb71c9b96cb70355f",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-1bd810b9-2e18-4806-bb5e-09238ad94274",
+      "digest": "deb3dbe4ed53416bf29d9fbeb416f290caa0881bab5258efd87130ec6135903b",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-07d042c8-9ab0-43dc-ba51-e224fb7afa8e",
+      "digest": "3e620fda3c7f1c260931f8ef71c4e1a41cc94143b7185c2447c0b71373d10a01",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-09e26db0-f0bc-462c-b461-385608a7dcd6",
+      "digest": "f80e86fc878015ba0f4db673705afa3a0584d2c9a4eb825c0273571e664297c1",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-7df82868-71fb-4d0c-abdf-8fe20f5c0d50",
+      "digest": "afeba389d33dad8894fa626a6f9b0c478bb9d7bb37aeec550761ded0364a5ad1",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-5c39045c-33e8-425e-9bf5-6930d5531c70",
+      "digest": "12ea430cf4bdc04ebdee0de03a987a89d80dcd50dd542347bfb3db77dc4a3bc6",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-8a076b7d-fc35-44fe-b4c8-4b2a8387ecc9",
+      "digest": "83dd897b20215543947998f16b78fbf8fe690ef6d6095005a03d697840d20f52",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-c81f3777-2fd5-4ad2-abf4-b8a314c5380a",
+      "digest": "35fe09fe8469385b2fd950f72e60275c0e895692a593f2de0bb83b509a474abb",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-30491791-cb74-4e13-a1c7-a16fa35a6506",
+      "digest": "ae3dfa868b83b31c0ef1f79b63345f5b9a126395576dda0dfac05175c00fd000",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-69882296-4808-4c03-b807-b7f99ead3b8d",
+      "digest": "d8ddb4ca164b316c6eee73e69f8e595d6e41b3106078f7b90d39fd49430d410a",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-214e5dd7-0a62-413c-bd69-45d4d9930a82",
+      "digest": "103ca554c413942a1cfc2b1df1ed9f60a208a76bd8c67fd3fd63a36f736bb192",
+      "readers": ["OK", "REMARK"],
+      "remarks": [
+        {
+          "path": "/limitations",
+          "remark": "The cross-check of 2026-12-08 says VAT Code art. 19 is not archived (only arts. 48, 49, 53 and 60); vat-code-art-19 is in the archive. The duty in the record is not affected."
+        }
+      ]
+    },
+    {
+      "id": "lk-9fd1fa4c-15a4-4b6f-a0a6-49d14ade7b63",
+      "digest": "6cae5081104347a9836e542030546a60b549ff4538c9ac2cc37c4bac20828213",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-d22a2c7f-a9e3-487a-9ff1-f7df2a03194c",
+      "digest": "db018001f67dee3c1f4c4500232d57a302d14bdd08dfb5b056426cf6ef66ee1d",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-f1119b6b-4a30-4a2b-8e88-6d476484df42",
+      "digest": "25d21e3725d0bd07023e2a04e424f07c0c69fc9f253e9949de047835f5fa71b7",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-35e6632a-8382-4615-93ea-23d3f29f188b",
+      "digest": "abeb0a9b5c91c0223f777a3be67471e1ce2ae48fa6f6dcd6b70119d9f4feb545",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-08bec99c-f91c-4f0d-8c1c-3bae8bc5648c",
+      "digest": "b24ac516cb8d28e4668c24e870b06bd2c6a6e87c88690efa3493e85acd745f71",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-d75ddb9f-48d7-4808-92a4-06e9ed8e8d6c",
+      "digest": "5f3402be7b2a15fc838b5fe19cf95e5d60106b94affe5f941c5e76ff5475ab14",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-0779cf71-3265-4015-9623-866e26f582de",
+      "digest": "b05c575b87219f0ac47b61833e4806914ea4453a838754ecebcddbd2638bbe63",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-f3badd61-a25b-4f29-967c-11da79a2c61d",
+      "digest": "b7130a07c7a1ddab36bcb5c1d0cea5537d12b0ed2c667efc8e194778e144cd82",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-26180a6f-3f31-484e-b4f5-a7f9f05fb71b",
+      "digest": "3252af26dffef6ffc7f36e01119888eb57ce36bd8d3d7a52fdf83496ec6ea836",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-503aa3b4-e817-4846-ab7d-fac9109ed463",
+      "digest": "998c82403d05366d91322a47f3a0f71f50d7b37e26051675f299875d8d7e0457",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-df7970ae-cc93-4ff3-b7e8-aa0c6708e87c",
+      "digest": "d32c77063567e575a06b765241c2a8a49a7e398c17b8ce315a247a4c04634956",
+      "readers": ["OK", "REMARK"],
+      "remarks": [
+        {
+          "path": "/exceptions/0/text",
+          "remark": "The exception describes the comparable benefit only as 'a home-country premium on top of normal pay'. The agreement requires that the employer is obliged to pay it under the rules in force in his own country. A premium paid voluntarily does not meet that definition, and the record does not say so."
+        }
+      ]
+    },
+    {
+      "id": "lk-47eacb02-0a9b-47d5-b6bf-b8ae66dcef11",
+      "digest": "bbabf4429a29a4b094a1f2a3eadc5439a5ee01200b49949b532422dbc15364cd",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-fbaf06b9-8d18-4f0c-8c5a-999a575ee15d",
+      "digest": "f0c540aa4ca5f02df5867fac98ac621397ee1ad2b2f8921022e6265613b30ae3",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-3d5b81a2-d57b-4f18-bb1f-5579f5402d0b",
+      "digest": "5dc897f0dedf9ac6da8afe655c21064f226ae2420f133454e14767ba3e256106",
+      "readers": ["REMARK", "OK"],
+      "remarks": [
+        {
+          "path": "/conditions/0",
+          "remark": "'Starts a career break' is broader than the text: only the career break of art. 100 of the Act of 22 January 1985 (full suspension) triggers the 15.34% settlement. A reduction of working hours is settled under art. 46, § 3. The record limits time credit to full-time but does not limit the career break."
+        }
+      ]
+    },
+    {
+      "id": "lk-29269499-1037-493c-b75c-c7bc59e7001d",
+      "digest": "c8589a62c862e093a56e410ff7ae3f6bfdc91ccaebb4d9e01410858208951e59",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-0f5d6242-89f2-4bc3-b80d-c0f433a14b56",
+      "digest": "93c6bbc89a05e5d44537e6b399b8a17ccc963ffd94e163679731422c217a2c11",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-a6a40b74-29b6-44c2-9ec8-530090aa4c19",
+      "digest": "23f21795c9b74b7a6d59b6ceb12c9fb94e69692e6383c720219f55f3e104b083",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-d42723d8-a053-4efa-a1dd-b5f4099ef4ca",
+      "digest": "15b68bf36dc155e17419f1104c023601b6c7d39bf2dca6a01876001487527fbb",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-09a5383a-cda6-4f87-96c4-98c2b6022850",
+      "digest": "03f4d6816b2cc9767f6ff147f6d2bc64f795965cd511f6ffbb08b90b7a804918",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-ee2abb0e-2006-4add-9c2c-d7a004c9d746",
+      "digest": "b79125e3dfe33c2e2fe2e72611917f5b3f1d7309e375a7354b23b01e0d99e1cd",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-92c4c905-8d17-4cfe-9291-8d4ade858ed7",
+      "digest": "05692f0ac2f70342b847a9e8773c80d638684ac9a1f0ff18dce1a272391bb7ef",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-1e61fc96-47f0-4145-9d78-6d4f291e2e8c",
+      "digest": "e3edb563a44b368fd34afcd44198a7da4ddfc217e19345f82ba06116bea80508",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-7aa80136-dffc-48cd-929e-284ce2efa039",
+      "digest": "6e2dd1c8cd746232d4b4560e2e99739e4d84e5f37b86271c25f58c6ad60437e5",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-3a60caae-c47c-45de-9958-a4f762dd081d",
+      "digest": "18d59862d2a652348a97a5836f34c3b22fe6caf750ac76093ea18b86d152b9ef",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-2db04352-87d9-4450-ab73-014b4bb1a78b",
+      "digest": "a706fe722c125bb990582088961d1d20213f579cb0bc7a64de5a0fe86be7ac86",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-03c0d229-8028-4ecc-8fed-83acfc4b1190",
+      "digest": "993970adc060d7fd1b4f0fbf46bca5d4fffe59830c8da7afdd9eb4b3339d63b5",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-c55d8418-e48e-475c-a095-feb18a8ac2e2",
+      "digest": "d2ae9b554566af043e2cbd47b9d0583f0784c2741f753cfe9cbdd03f160262b6",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-38d3de0b-d1fb-4004-ac00-42b3322d7405",
+      "digest": "2b7447d0a04c25d67ef74a6e2d33f4dd249cce6b46ab6b149f8716c53abbc397",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-61b93e1b-7163-406b-92c0-852892a1e742",
+      "digest": "22f151d61ca856590dcb60217c8f4a1eff8ab2282b20e96fb9f1809eabf1ad5f",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-506b6c2c-6180-44c1-8489-fe60bf28ba48",
+      "digest": "6e7559dcf8263016641a6a6772d6daf0c6966ab5e102419d7bd129454aa3e9ac",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-80e0eba0-01d0-41d6-871e-47eb74b488ea",
+      "digest": "827b0db964200ad348be9546719da437350c9b5921d7f29133faaadc0bee9ec6",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-581d76b9-3466-41bc-acbe-1a7546151bda",
+      "digest": "7d315fcaa347b540b0946afc2715f5cf0319a3f0d3695f6e2e0df5975de5b86c",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-55db2d4e-9368-4791-8cbd-e0f22d61e444",
+      "digest": "746f27e5e6b29cc693d297b9b97d13c4f150cab8afd6963696d7b5d2a37a238c",
+      "readers": ["OK", "REMARK"],
+      "remarks": [
+        {
+          "path": "/exceptions/1/text",
+          "remark": "The road-works exception gives the 280-hour limit to all manual workers of the qualifying companies. Art. 3 of agreement 155213 gives it only to workers employed on the works meant in art. 1, so a worker of such a company who is on other work stays at 143 hours. Title and quantities do say 'for certain road works'."
+        }
+      ]
+    },
+    {
+      "id": "lk-e05d5b78-5cb6-417a-8e41-1c2630b9e728",
+      "digest": "30519c7c1311f1271b3911e16c89fe7bc5d692109f3925f75fc0fd1bd58567f7",
+      "readers": ["OK", "REMARK"],
+      "remarks": [
+        {
+          "path": "/exceptions/0/text",
+          "remark": "The list of senders (insurer, Fedris, employer, authority, union) leaves out the payment institution, which sends the documents for strike-related unemployment, a cause the sentence names, and the National Employment Office (art. 21, § 1, 6°, 11° and 12°). The employer's own duty is not affected."
+        }
+      ]
+    },
+    {
+      "id": "lk-a39648c0-465e-4c5e-971e-76cae9a08cbf",
+      "digest": "b11db6e242c28bb9771afeb1ffc928fae8b973259ee6df9234f3cefca03344e1",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-b0fc10b2-0065-42e5-afa8-65c686772a74",
+      "digest": "ff3b63339b308da9afed52c67f0add823de21e0af536b62eadd5ac809c3dd598",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-1fc2cee0-c114-444d-9aed-bf836178dd1c",
+      "digest": "0e1b6353e267438e7abd0bc959a72a415f12f32ab2b27df8713e96008a01ec86",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-55e520df-e7c9-4dfb-baa9-4d809f04534d",
+      "digest": "794555659d2fe6c6679e49e4130589d8331352fe0610b4655da42e463d615a10",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-8d11ab0d-fdc4-4460-86a0-bbcbdcb0bed0",
+      "digest": "a4c0afdd8ef7d4fd976e21782d9de351111d0f238c1614239aabbd635fc2fed3",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-3dfbee39-2b7e-4685-9df5-34ecc66199cb",
+      "digest": "30e4178aa2bf9439f0aae7db524017879a0d3a21b802857e9b20af122159a74d",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-883752e0-a43d-432d-a5b7-f221dab1f76e",
+      "digest": "114ececa033392624f7961bd9b5808149cfeabd2b38abcdce3143d3bc15aab66",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-0509c83b-e62c-4e0d-b6e4-2a13753d98a1",
+      "digest": "fa07553e593a9a4e8a37f9230cecee6575132e5d906cc486b0fe4db48b4fa5d8",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-c2a518e1-854c-4fdb-9f7d-4a47514c5657",
+      "digest": "887d354d7122d7b84fa463f9fa0f2fe33a179e64b3cc02592e1552e42ba07ca9",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-c57b1226-2002-431e-b058-16c0da28ef1b",
+      "digest": "7f88a3468175b22bb74d0085123afcbde088653fc4fa86cc9d0a488e663b2cf7",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-fc723314-44ed-4915-8df0-a625117e7ab8",
+      "digest": "a562323db576da5f8f8435c35b1257b253f2a528bcd077f5e55e4eb263efd557",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-eae89cc0-71cd-4a11-a804-8c60dd0de86e",
+      "digest": "5a124f25699cdaa0dfb84d68e29632de4e3f41696bb3893d09d543f5d984fb4d",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-f8b1b9f3-0d86-4149-8c3e-6e973bd02356",
+      "digest": "c6d369b9b2ebf3c777ec294dc7d8abc844d3be8e26d3c414a3fd0dda401fc2ba",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-d068f894-2ae0-4532-91e4-256a26f1762c",
+      "digest": "615860ba416c1dc568a0e02f2b2382e3215eb0fb4d6eebf4cc7fcd20f7935933",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
+      "digest": "2710524d97d51ac1d67e74b78a33a67ef19ae3051382f37056c60b5bfd219f26",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-d7a38811-f2d3-4fae-a257-7ef92f4dc959",
+      "digest": "bc80ee770233331509337308e4656e63260323d020a6429bdec1e0fa02497b20",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-a6906751-21df-4b23-bc15-a6a134413e14",
+      "digest": "cc3ee6c0a6719c451e16b27ed4ffe319ad419564b609e56ebf1fc526fdaec116",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-9f951b8b-0e76-472d-a2ee-a0c01df27704",
+      "digest": "78345b7b3290e1a993bd6380ffa93801d65d3bd4e48e003424b11572b27f4674",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-4d073ff5-da6b-4c99-aa0b-4e2d1675767e",
+      "digest": "ce1315b95d1bec0612db816f6de111337e3a31d5866f1d32a018d032eeebc6cb",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-96341ae9-bc33-407f-9f6e-d04b1cca2ac0",
+      "digest": "a1bd05164708577f0754e8d46c7ca62a1e050486da9140bde318a64d2fa8172b",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-ec417d63-e13d-48b3-9f5e-51c63f25f35c",
+      "digest": "41f32932b3cc7034048481072100fdc1990b7344f57ff50d60f9eafd155abe99",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-069f8763-be82-40b5-8204-c5abfae8db9d",
+      "digest": "d6116596b956706210be1077f31a3ab5e7a4752c647bcf46ea2da1cf1b66169d",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-94ad8a63-4a81-46ca-8477-2859624c323b",
+      "digest": "31cd91201b49f92c866bd8030824118bd3868a9e7f34220b91523c3f8e78eec8",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-c22c285b-037f-49e7-a6b1-a942e23e4bd5",
+      "digest": "8efb707d8a203fd0c25e48d6d45af6e054b5e9ab73de5ebf304427f7d1fa3654",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-e50aead9-0b34-4d1d-8eb4-3c99fe1bc804",
+      "digest": "163ea7391c1974e5cbc8d46fa261c9d012af81c3f387a03d5f8e2f508c1b7fd3",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-39b8ad1f-1ddb-400d-807d-d98cae8550fd",
+      "digest": "c3f70bed629da28b1cbf92aefd502dd93ca5df2fc9cbbf368d4727570b2c31dc",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-a306012f-a61e-44cb-8120-efdb5cc5503b",
+      "digest": "55aca6a4f7330568501d10a5ab42d46b742df677d6d329761c89bd958ef7e89f",
+      "readers": ["REMARK", "REMARK"],
+      "remarks": [
+        {
+          "path": "/action",
+          "remark": "The action sends the whole social-part withholding to the RSZ account without marking this as guidance or excepting the RSVZ 15%, for which a royal decree prescribes payment only to the RSVZ account. The limitations state the conflict openly, and RSZ's own FAQ expressly directs payers to the RSZ account, so not serious."
+        },
+        {
+          "path": "/action/text",
+          "remark": "The action sends the whole social part to RSZ's account without a caveat. For the RSVZ 15% the royal decree prescribes RSVZ's own account only. The record discloses this conflict, but only in a limitation; the action itself follows the guidance. RSZ's current FAQ expressly tells payers not to pay RSVZ directly, so a payer following the record is not misled in practice."
+        }
+      ]
+    },
+    {
+      "id": "lk-c51b2965-6a0b-4883-a8c7-72f4e4777864",
+      "digest": "310272f75f1269c93252cdbb38b0bad0b7a5331ee7dd7196c7d23736f015464b",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-b9de5988-4bc6-458a-abab-43296e568523",
+      "digest": "121330a2155afbe30fba2449bdb71ff6f996e5e62abb10d766084d7d7767804f",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-bf478044-7b14-4bab-8cff-9b3541f0a269",
+      "digest": "5f31816ed52bca11cdbe7ee04560c090dc2d5690c14ce5c4d566f94ec4892cb8",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-96b3ada5-e8b0-479f-86ae-3bf444e4c5e1",
+      "digest": "81f5d460c19929bdec75e5eaeed662fecc164add49a9450dc3b0128e1cd2b154",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-7c9dc345-e1ee-4633-bda8-9234cb2c0e9d",
+      "digest": "675c82c3108015f92ce752cc2192c69c8d100d18815be06711d38db27090bc29",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-e8642c11-37a2-4f1c-8de3-3c9f61fb7c89",
+      "digest": "7e7016027c43159c4f64c919b07c1ffd9ebea0b512673b0b17398df37cb7ce7f",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-5654ec6f-922a-4032-b790-9da26377e845",
+      "digest": "6a976a67a58f8a7124beb8cd1d7a0974e9a2c8ab2f9eeb01e7a60a8f4bb3d55e",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-475ffa10-60fa-4a64-b10c-aa9f1985f58b",
+      "digest": "84415e28992cc0be87857b6a7efe618b34fec6bade8a5780d8c4e6edd08851e5",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-b5cc2297-8db3-40ef-b790-d1416d7de616",
+      "digest": "d4ad73325b29087bca0bd34cd366af83771e08ca1850f86c050276cddbae06f5",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-cb7b792b-8b19-403b-86ea-b9e0d5297994",
+      "digest": "682476b7a28ea876b8e83a90762edd0208db74cffb3f4b5f9699b54e1f843f8f",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-c044a2d8-f4bc-48e9-a55d-8cfe9aedb5bd",
+      "digest": "e15d02105f80e8f3dba05c4151b9d744f5d6b2aea231981dd51d514e6588828e",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-eb70b8c0-8ef3-4953-86a7-10193728baf3",
+      "digest": "9316fce2aaf05e0469554339c368bd58b3b4a8de112b4bad7ba0a421d3ff8aa7",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-f5160b47-311e-44eb-8a47-5bdfef88eb8a",
+      "digest": "9739dc3bf864bc44ae7a9691bde4abeb7dafc2a0dd822807e52e2213a35fd448",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-fb4173c4-70a9-4d37-96b0-5baf78f8b6b1",
+      "digest": "ef6a7539cf49bc7b8c2a190e26a91b669404bc0aea20c89880aa74f73e0f635c",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-20ece2fd-dda6-4d7a-bf4a-b2c020a80dca",
+      "digest": "90c40c10d1a091c40d3012715d90e54b36ed7bf56efd1ca983c3ff68e704107a",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-ca98e31f-d256-41b5-9c80-9f54e5ca6b0f",
+      "digest": "82735cd87244a35e52fba069a3ed5d55858252402ff5bf31a5898767f0ae3922",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-6c92090c-6c28-48df-b379-c858c73b7630",
+      "digest": "aabbbb6331358cf663d92b56d6026e111fdbf68e90adf73a80b133fc908b0128",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-c3dc6a5e-5961-48aa-a30c-6aa198fe2426",
+      "digest": "5ff16038b97c77184cffd72db2167e3c7dc74c066fe26f1ec79d7225e61a3b64",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-93775fe1-ceef-4825-9d10-0a111c8e9360",
+      "digest": "b02e73e3fcb4c4e55c1407746b5abfb5e1ed087fb20469036780212aa24c88a6",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-e8be9cca-d83c-4476-98b8-65ad54e11fde",
+      "digest": "fc20426a3f4ae36c34fded641a0c990e0c67d925963c43089b5a477e93ee069f",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-ac16d17a-5a40-4e3e-bf15-72269f4e045d",
+      "digest": "a1cd0489634195c3f203706cc6c8c4b229c0855cf66cdce8c0739fc45b261f27",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-c3a2db6e-4a5c-4610-97d6-057bd3843d7a",
+      "digest": "0dbe410de9afc3d929933bd2459673738b9dcc88dc4f06b8876d2e58c951357c",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-c9bcbdb4-8936-4522-8434-3b2cf0e07ba1",
+      "digest": "1c89b9ea60203982be9be7b3550ea34d0d0e6b28e82770d36cc024be67faaba7",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-62e29324-da47-4caf-824c-dee7f27924b9",
+      "digest": "b4b54b33ce7e0732d2da1c9f15c383427a6dd024ea02b97f5af976e2f4fea617",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-32ead0a0-8118-493b-ad1b-e234c970064b",
+      "digest": "ec888fe2a3983a8e4ead7a8670a331cc476a640b9ecc39fe81fa0f184e1a07ec",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-02ede33f-ccb9-4c86-b1f0-e6ffc5486cd5",
+      "digest": "572e2aa423746e28fc6dc9b2f4572aaf6bd4c501c8ae58a79c253b2341a5d492",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-c0b84be1-b3ef-4655-a6e8-f338ff45fb2d",
+      "digest": "6b43ad640c5831ead4f57f6c163d7322c855edeacc0f6a92bffdb34c1a17dc6e",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-d669b23c-e04d-46f2-95a1-aca2c01fd825",
+      "digest": "fdfa18fc716b5e8c9703766a387ab9346bf1a077090ec5cc34393e0e410182c9",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-504ab0db-b3cd-4992-a3ab-babb82100402",
+      "digest": "12c8dbc02004aadb9efe7e0eb5dc71f951a06eba917f8a8cf18ede7b18df03ca",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-1102bd6e-9b3d-4fcd-9d6b-dbdc1f0e9287",
+      "digest": "eb3272dd021ec22349dd607470363a29189688e11014cec8575eac4a41216d9a",
+      "readers": ["OK", "REMARK"],
+      "remarks": [
+        {
+          "path": "limitations[3]",
+          "remark": "Says the binding royal decrees for 80435 and 96323 are not in the copies; both are archived and the record's own timing relies on them. Stale note, no effect on the duty."
+        }
+      ]
+    },
+    {
+      "id": "lk-2108465c-10de-45e1-abc4-a21d1b6161dc",
+      "digest": "4385d219af7cb0e921b43b9d626004a5e960894e4deffa3e7cadb917f46442cb",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-32193c22-fd30-45be-a27c-93517e34b6f8",
+      "digest": "0220013d4718816b27229af52ce9ea2ad2c8b468eaac424142969fb6005eb7ab",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-9ecce8e0-f5cd-473e-835f-051eb03886f8",
+      "digest": "49dc7cec4daba97317611acb21d124f179994c15e4def52c6e26a1ea0a022cbf",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-26483e4d-0bd4-4e10-a242-5756205c0238",
+      "digest": "96bf579887e299d9abbb308169d68974f7e06402fb6c6252d79a746cfc517f93",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-2e634006-dfbf-4305-a627-793dff04b422",
+      "digest": "917b03d3e303996fcea46e34f1638fc0f6fbf88c7ed112e9eb756f5139b8ecf0",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-9a89874f-aa27-4171-a24e-8f5a687d0e5a",
+      "digest": "fc2b999dc92bb3647e6c23815bb4e5f0006999f46d5695b1c7ae3667ad56ed47",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-2e855129-66b8-459f-a097-dd8b58d67281",
+      "digest": "ceab19207d56a2c8672bb73868870736457d20184c878819c2e53d843ff6071c",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-7d87f71e-c260-4d16-9d37-aecc8cc9c4ba",
+      "digest": "ef54744d9657945cc291aa6f429ab925c2f5102914ec3d5ae1402db2799dfc15",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-8dc12d7b-8b69-4c87-abbb-215226c7fedc",
+      "digest": "311e5c59f80755e7dc12c438ec8d1778b403d0973d60ba1b68cc8183e6197d61",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-d3b40283-fe16-4362-945e-4a141fbf269f",
+      "digest": "0f95f50fabcbc78b7d44bf99e04864a3d75258c3b771a458dbede742c72dc2d4",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-f3301f6f-5024-499a-a2ca-7d4023749638",
+      "digest": "afbc0a3723c3de3f50958a10fb4110b04fe20a8adaf8f0c03aa78294ed3f3354",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-24f81270-21fa-4cce-97f3-4c6fc0ee5925",
+      "digest": "6c329ecd0fd506a266d5af24cdd0476773b1c9b5b5097ab710b9653191d2190c",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-8e2f3c9f-817c-40c0-b600-7a73bbea178c",
+      "digest": "c4cbe67011697fa99739a478d7935fe40a9b2ea5b70f1293065e40a17b2b84d4",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-94e7144e-621f-4435-9685-b63fd5a5b392",
+      "digest": "5c5457e595edccb90e644bd7f85b910a887dbce08477394d112118bffa57635d",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-7b9c29e6-c8f4-4a20-83d7-d614aa2883f8",
+      "digest": "51a0df2bbc69f9f3db07cd6decf7c2c0c174e238ec8f583b6a91004694938743",
+      "readers": ["OK", "REMARK"],
+      "remarks": [
+        {
+          "path": "/conditions/1/text",
+          "remark": "The record says that neither the Act of 10 August 2001 nor its decree is named in art. 62, and leaves open whether a reduction under agreement no. 103 is a partial career break. Neither its action nor this condition says that art. 62 also names sub-section 3bis of the Recovery Act. That sub-section, inserted by the Act of 10 August 2001, is precisely the one on the National Labour Council's time-credit agreement, so art. 62 points to time-credit reductions. The Recovery Act is archived, contrary to the limitation that its sub-sections are not saved. Not serious because the record openly says the point is unsettled."
+        }
+      ]
+    },
+    {
+      "id": "lk-042f87eb-a061-40cf-b0d0-143c00d0d6e0",
+      "digest": "82d45cb75046b3ca06cad0dad062ca178ed9c4bd25259798502303a3ed08060b",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-3f7d26fc-e47c-41cb-82ef-45180635a8fd",
+      "digest": "5ac81d7e16864f9269968b014d54a2356f6766f66c977ddcde4bca36f2dfbec5",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-bf99aa12-158b-4c4d-82be-4ec1163f95b7",
+      "digest": "c7e605f72d3423d4dd94259245d85f5966cc646e498fda6606ad229015977e21",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-07faa13f-d975-4d69-8ddb-e170c6e878f4",
+      "digest": "c8b7cadb2b9831e691fe70053e61f55edb80265454f99e8f1375dff5a518f42b",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-b5b70724-e258-4736-b8bb-5c9d82a94ef0",
+      "digest": "8060d5e70807a7e729900460cfc90a8a13d60e042122f9e6816a8465aab76d9b",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-4d1a9f30-79d6-4feb-8cf8-9cf6b76d2538",
+      "digest": "3d870684f26c95f9f09c62329f8f41e4897ff328f0e7540ad609283b3b7dcf72",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-77124784-cc81-4f00-9b92-220cc02f7285",
+      "digest": "02300134a7b6f0eae864112adec4258c7d1d3033839292ca138d8a553edf5a71",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-9292201f-6ad0-475f-b1c2-eee0cf0b99a3",
+      "digest": "7720ae3c20b9612d2f6cd3fdce55af1776f256748a51e856738b9754303e8d34",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-c03b8859-b6b8-4bd6-ba52-5a53312477cb",
+      "digest": "d55649844df11215a03bbb97ec1ff7d61b053581e7e5e581ebe53314ebef940e",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-47f4364c-db3f-4846-b262-8988321a843c",
+      "digest": "432759e67732a6d844a5395a3467c97a5a889f10491efdd81c2450a0be159e2f",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-58cb3cba-d2cc-4f21-acfc-f60f90f88e88",
+      "digest": "15ae8f9ea3656f7f7cc5165701a8048f927de7a36e4a36877ef85990d19faf19",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-9bd785b2-358f-4651-84cb-7854d815cefb",
+      "digest": "13faad597661daa0383012bd2dae75958bcd53780132a7ff2b7208920f9c54d6",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-c7abb21f-7150-4695-b9fb-c9532d36c318",
+      "digest": "ab974406f34706e55bc7b7b505ab009c25a80e2b29c258c814f0ca4ecf5fbee9",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-fa6818dd-73f2-4d08-8cb8-d459224bd6b1",
+      "digest": "5d606a453bdfda555bd1844d032861589808e6bb123937c82abf2c82616b82a5",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-3dfc6a1e-5bc7-4d9e-b128-c77549a267a4",
+      "digest": "eed72e36f898aeb2e8953e4ee381f2a3277c62eae86e08fe1bf88c50afefa1f0",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-1559ffd5-a45e-4195-b03e-a346a35ea557",
+      "digest": "5ab42c1f32e9fff80eff4f6713c43d8fd3f9e62dbed8818a37b7ee2062170ed8",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-43d6e13a-6804-4c36-8dba-924f704aadf3",
+      "digest": "7da2b49334460e697868913e841d273f6d6126a6027c633238caf602de2b4c2e",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-4f602d18-9019-42d6-aaf0-ff30bf4d5248",
+      "digest": "2494e170d77603b5c452b93bcce8e9a3efc3894e1b5c7ebc292db15fb0737242",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-9159858f-fae9-474e-9543-e38d9e618a83",
+      "digest": "1b17e58ea9171d36490ca873b1d560c42ac5f7f88536ee5d780e330fb385f964",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-5dc70d0b-7a98-4442-bf97-f7b7f9cc8784",
+      "digest": "8f7c71639853f83e7e92be9563daf637fca03dfc17383c24ab9e7b908241e2c0",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-51c5407f-502c-4548-b249-c351142e7a03",
+      "digest": "1bfaaeb578c94e8400d940803ae4a227097829d926725a108833f9c9b433ce24",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-0b0d6e78-56cf-4318-8c5a-3b84443ff9cf",
+      "digest": "62514afc00a3de2d1d517e5c60fca4e1b2add068a31f7c6ba5f34ae81b44ea66",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-e62edb64-2df1-4ce9-b953-29f7c59c1a02",
+      "digest": "c522cee147e6d132480a680a4fcc9245f0cb2ab307c04a1780cb4bd60218bc93",
+      "readers": ["OK", "REMARK"],
+      "remarks": [
+        {
+          "path": "/limitations/1",
+          "remark": "The limitation says the appeal procedure is in 'art. I.4-80 ff.'. That is the appeal in the reintegration trajectory (definitive unfitness, art. I.4-73). The appeal to which art. I.4-68 belongs is section 5 of chapter V, arts. I.4-62 to I.4-67. A reader sent to art. I.4-80 finds another procedure and time limit. The claims themselves are right."
+        }
+      ]
+    },
+    {
+      "id": "lk-37729e04-d652-4635-9d60-c67f5b99ee87",
+      "digest": "368a1454bee1c440142697f4b9fc724ae85fd881e3dc6bbd9acf7d9ab41e0d99",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-fc92807d-2576-445a-a9fe-c919678c198a",
+      "digest": "5317c9523c875a13e13f0dae642e0a0c456aff59150e797aa21d8c9f7d67bdb9",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-7db51bae-ff03-4731-b900-6f2ce2975612",
+      "digest": "7b26a94b305f2ae1123f694d3837c2118466b085571ff6f53b7b24eede638119",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-8f726ad9-f7ff-4677-a286-23a6e982c3e3",
+      "digest": "1158d7a359625876bb3f67adc3392d1da1543136995e214c03ad5718b70e65c4",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-d089d470-fc13-4907-9a6c-dc29d9598565",
+      "digest": "996a82a1a683f643d6ce7d08500a232f7d744db4fa9ebf0ec60456b23a918126",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-dcf73e89-d939-41ab-b2d9-b16ed0f5df99",
+      "digest": "42075af5a83861818e992b21718ade6e5ed3736a341c9796305b946a157cfd41",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-cfd1ec2e-8d3a-4e17-b679-19121ae87bbf",
+      "digest": "e14ef4d24c6ee8072fe87d58c82b110e3200ac239a88d8b9da912a901d8babb3",
+      "readers": ["REMARK", "REMARK"],
+      "remarks": [
+        {
+          "path": "/conditions/1",
+          "remark": "'Supplementary holiday' translates 'bijkomende vakantie' (extra days paid by the employer, DmfA code 3). The related records use 'supplementary holiday' for 'aanvullende vakantie' (art. 3bis, European holiday, DmfA code 14), which art. 36 does not name. The effect on holiday length is small."
+        },
+        {
+          "path": "/limitations/2",
+          "remark": "The actor is every employee (title I), but the record points only to the day-count table of art. 35, without saying that this table is in title II (manual workers). For white-collar workers the length is two days per month worked or assimilated (art. 60), with the assimilated days of art. 61. Art. 36 is correctly labelled as manual only."
+        }
+      ]
+    },
+    {
+      "id": "lk-e071eb6f-aa48-4112-bd4a-ea72324bf43f",
+      "digest": "7f2efccf50782af0ac5646ae558e29939e2330ce8a20987ef29f619d05f267b1",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-735d44a9-0610-4ffe-ae6e-695ce1aef55a",
+      "digest": "7fe5df1773dbfe8dbca7a74daa812fcd4fcbe177ac1a289b383c42bc8ab9dd5e",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-d8834d9f-1065-4251-bc28-88b037e5f2a0",
+      "digest": "eeb22fc5f3613ddf2a836376cbf327bd1646be78633ced6bb9a39148c12f0e38",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-04962908-1428-44b4-9c82-48a8430488b0",
+      "digest": "fc0aa2925fa1b62ec4da6c84be6e2f3cb64f656eb8ad5a926f393a014c8e60c0",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-1a1f621d-3936-4d87-bfbd-9c18ed0e2049",
+      "digest": "c2754dcc3b297847a3e962d771a34e43e860d493ad5765fb35d6e344bab228ae",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-b2072409-c6fe-4a83-93d1-021af40a2c79",
+      "digest": "9a8ffb337727097db8e865bc9885a12213bde8ce19c65e66ef83f252e4190106",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-ce65e6f4-3121-49d7-8e1a-220ec2dcd39f",
+      "digest": "f494d9f3165b153272acdd65f8c4290aad3415e424f6c67f67a92108b15fa7c5",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-47b5a245-85d7-4b93-bd9f-6cc4c5332ea0",
+      "digest": "9f0a3b6bd26952d63ecdda473de51e576306dabcd7634592fa6cb04255e88415",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-ff95a101-97b7-423b-ac4e-0a917e9acce0",
+      "digest": "83f0935c591e34701f31f533d1eee930d57a2bfd1a6016692c3a02170710cccf",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-accad90c-c18d-4d1d-b9e5-b9cfd1d8ab5a",
+      "digest": "defd7c5f5475582ef25a808efdde400c4519f082e275f1829b52ee630d8faa83",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-042bdc67-3661-43d1-91a6-9181240af3f3",
+      "digest": "b4119d4bc62cde04b27931e8ed8a937fe65ba728f093cf29ad1466ce56e741df",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-eb04a59f-9cf5-45af-b1dd-72aab7d836d9",
+      "digest": "f3bbdfb4259ab6423b75b41a8988210f79557242f8e871c534fc60167c080371",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-adfcfe59-cdef-4122-a768-9e101f422f08",
+      "digest": "9aae565ca36dcd20ee589226c84774835da0bbb714c7f76836b4e56654fc7015",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-0b74a1da-3ade-4dc6-914c-f42eb924b493",
+      "digest": "f915470e4c134825d4c876b7d5253431598335858a9a20d3ce887728ccd9c5dd",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-9b8dadc8-09b7-4df5-87a3-c5e812a76875",
+      "digest": "9228519ea9a0e234e198d54a6c8e94e3d60b52ef7c67a216dfebda0b7001b3fc",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-fa755712-94ea-4aa6-a70c-e3400a200bcf",
+      "digest": "427451dcf87cc4661d2f73ddd85578df644bb84a23ff4840f0bfb888040ccd13",
+      "readers": ["REMARK", "REMARK"],
+      "remarks": [
+        {
+          "path": "/exceptions/1/text",
+          "remark": "The exception refers to art. 6 of the agreement of 12 May 2022 as the list of accepted proofs of basic safety training, without saying that its third proof was tightened from 15 April 2023 (5 years of experience within the last 10 years, no longer 15). The two examples the record names (VCA, Constructiv certificate) are unchanged, so the stated rule itself is right."
+        },
+        {
+          "path": "/conditions/3",
+          "remark": "The condition names the royal decree of 3 May 1999 as the source of the ban on activities for students, as the 2014 agreement does, without saying that the rules now stand in book X, title 3 of the well-being code. The duty is stated correctly; only the reference is outdated and the derogation conditions for students are not pointed to."
+        }
+      ]
+    },
+    {
+      "id": "lk-00bdb5bb-4c66-4473-995d-4ae635f6144b",
+      "digest": "795fed9d1842e85f361f4691b2fd24052ab22938c0249032301e7ee0570a188c",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-3f6511ca-9903-4a0f-bfef-b31444533253",
+      "digest": "a7be79b6c73bcbf061d14104d9294f323c86d12fab89f4082fd13e9a7f0dd447",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-ad4c56da-5959-454d-9734-5628d781e87a",
+      "digest": "9d7a0e54f2713f02dd59fb6ce4968ad77fde86de0e911a6da375da26b580941a",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68",
+      "digest": "da612240067ae8b73e6dff0fb2bbdf2adf346a8b4e24069b1eb365d4017687c6",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-373f9a2c-9771-44ae-ae41-87b60fc6f60c",
+      "digest": "45833ebe17042b5dab1d4286ff9075a5c794f19cf9e2655b355a9ee705c2a2cf",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-d8f3e868-04ee-4855-a3bc-87dcdbce0232",
+      "digest": "863bb1a900dd6531832bea98a9575fe7b89505dc2dffa32b02bb6bbdb8442a1a",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-c95c3716-090a-4efb-ac3f-c7b6f0e69bf2",
+      "digest": "bf0ddbc7c29b7019f35f6e4700b19026c9cd3cfe9e3ff52fc9f5e372579ba228",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-d9eacadf-df53-4e65-b61e-03662c16d2c8",
+      "digest": "0e2b8c9efc82df50cc6b097ed3aca196c8db13509b310815321b766ce82db394",
+      "readers": ["REMARK", "REMARK"],
+      "remarks": [
+        {
+          "path": "exceptions[1].text",
+          "remark": "\"that manual worker\" reads as the unfit worker who is being replaced; art. 13 bars the person who would himself come back as the agency worker, if this undertaking dismissed him in the 12 months before the request."
+        },
+        {
+          "path": "/exceptions/1/text",
+          "remark": "The wording 'if the undertaking dismissed that manual worker in the 12 months before the request' reads as if it means the unfit worker being replaced. Art. 13 bars taking on as an agency worker a person whom the same undertaking dismissed in the previous 12 months."
+        }
+      ]
+    },
+    {
+      "id": "lk-839c9a72-6a92-4c64-995f-db19ae4c18dd",
+      "digest": "8c01e126519cf3caa2a563a99f8a8c9edb929abbe0010abd1d5493a44c0b0a6c",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-56491fea-1aad-4d88-b659-589244004378",
+      "digest": "e32c8de44ed0a0da93f17776234951b7791aae71f0883b5576e865364978918b",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-abca707e-abce-4eb0-89d6-ad5971efc74f",
+      "digest": "f0954757d18e44ebb946479c6b34927ed6f1d82e2ffb572db5c89807339117fb",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-75efdd4b-0fdb-4355-930b-32f15deacb75",
+      "digest": "b93fc9caaa66bfdd859e1b4284d103299f3c0d62959f436a855cc6de001440a9",
+      "readers": ["REMARK", "OK"],
+      "remarks": [
+        {
+          "path": "/limitations/2",
+          "remark": "The limitation says the provision signals that temporary-unemployment days, including bad weather (art. 50), are treated as assimilated days for manual workers' holiday pay. The text does not support this: the contribution finances only the assimilated days of art. 51 (economic causes); arts. 49 and 50 serve only as the calculation base. Art. 16, 14° of the RD of 30 March 1967 assimilates only unemployment for economic causes, and bad weather is not in its list. The action and quantities are right and the record imposes no employer action."
+        }
+      ]
+    },
+    {
+      "id": "lk-1d464a31-d961-4a1a-bb96-94b8707180e4",
+      "digest": "b447668ac30c7223ef3a241e029f4b5bed63be878589dea3e97e60f22a1b9294",
+      "readers": ["OK", "REMARK"],
+      "remarks": [
+        {
+          "path": "/action/text",
+          "remark": "'calibrated, marked or certified measuring instruments' reads as three alternatives. The law requires calibration in every case, plus either marks or a certificate proving it."
+        }
+      ]
+    },
+    {
+      "id": "lk-e5e17a16-fb69-4a32-9547-d3ce53bc262a",
+      "digest": "c5fc13c1d4f7c950095e8bd5e69e4b9d523c6792e285c37c4b22a28faca69d1d",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-dc69134c-7ddd-4499-a07d-0bf5ae5fcc5e",
+      "digest": "8b8a340dfc5abeb99a6eafbbf2ec8726d23eb9814398e1faccd04d098a71ceb1",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-b0f85255-cef9-4ca8-a3d1-3c61e7faf5ef",
+      "digest": "7fa9022e1e4295beed2ddfeca9533556af962eca5dce1b39b07785da07fe98c1",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-da21432f-bb3d-45d2-b8de-f4257d203351",
+      "digest": "2c486cb08530a5578d90cd11c3253e1e589d391c3fc6c3791ef0636faf7bdaeb",
+      "readers": ["REMARK", "OK"],
+      "remarks": [
+        {
+          "path": "/exceptions/0/text",
+          "remark": "The mobility-budget balance is correctly shown as excluded from the wage concept, but the record does not say that the balance paid in cash carries a special worker contribution of 38.07%, paid over by the employer, while the next exception does state the special contributions on the result-related benefits. The exclusion could be read as free of contributions."
+        }
+      ]
+    },
+    {
+      "id": "lk-a93c4693-b249-4546-8700-a35d53b47d5e",
+      "digest": "136108797397191f4b794290705393de31b81c160ca8bf7e1b94de03954c1ab7",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-ddbab3dc-97a1-4ecf-a319-6808f172b42d",
+      "digest": "24b3405ef4f8dc0c8382c587d42f64a416962a78bf248eaf9d7f0894d93f61c9",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-7e8dda2f-9dca-40fd-b1d5-af1691495977",
+      "digest": "b80e5ee3a6687eaa8166b4debb49cdc8cc103ac4c8def78a3eae01beaf59573f",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-805d9412-7638-4f5c-bc2a-66b157e7c063",
+      "digest": "3bb928e09c9d7d44a0654949a347d46f85fb6ea41eb8b9eae556f29fa134c43a",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-1a51d9e2-a924-4674-b52f-c5aa91d724a1",
+      "digest": "b0bc2f0ffce79bae98e41df0d765e107b402a5d4a674bce1c3c268ddbf9470cd",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-1dfab1b2-2825-4be3-87a1-200acc7966b2",
+      "digest": "63e13b6e1bb59f4e01d6885ad8fdaed074eff78d3370765d933de83b1751bf35",
+      "readers": ["OK", "REMARK"],
+      "remarks": [
+        {
+          "path": "limitations[4]",
+          "remark": "Says no archived text states the 50% cap as such; the record's own cited INASTI page states it. No effect on the rule."
+        }
+      ]
+    },
+    {
+      "id": "lk-8e96ee32-b28b-4cc0-a92c-d8ffc8ae219e",
+      "digest": "501a446a540230b068ad498583db000e539620e6c6f9241a04cb05c48bd4e410",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-142913a9-0634-4aa3-a4e1-80164f887643",
+      "digest": "bce170e1405e882f8f567c3a6661e79d6b0cac0573e50613f3e97413e7e0ae74",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-549362eb-1ca2-47ed-9b0a-dd4be7848b09",
+      "digest": "6337b636fd4e09749d655bd78b1623e2ea06c84de93e18f20e9063b5112f170b",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-c5d3d875-4102-4a46-9868-7628e0c4c1b0",
+      "digest": "6052614f3f9d682ad2dd38c6dad978b2547a0694088f77770a51fb58038bf278",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-fff87989-8275-4cd8-a142-e807c5cdade3",
+      "digest": "cb31d74f04216b05c96ed67f4bb8ed6d3e37753f784aaa02058296997841b131",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-020cdcb6-e8f2-4397-b781-e212327b8346",
+      "digest": "ae4b52b805e62f101d14dd41ccbd8bed616af18cfdc8cdd6698438941cba39ae",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-4c9b464a-55ea-419a-89fe-e1bffa26a585",
+      "digest": "7563a849250f51b587fb5629c1024f626b2260a9c1cf8e9bec0172fce97e3eb0",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-7b2e814c-591b-4a46-bced-9e38f8baa645",
+      "digest": "81e0511f7c3af53a53b3bc467ace7cbe3a93f0fd568c52292c8414d199fa30f6",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-a5bb68c1-4028-4e89-96b0-b049cb98868c",
+      "digest": "050b7e4408813ca8229e52e28b85e9129a5241bf0a65604a1b32840d85bc65a1",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-f32cc4e9-5fef-489f-9931-1da7e29b12db",
+      "digest": "51c5b25e596190491a2213209e0a517b100506d9cee3e27f176f2ca98c864594",
+      "readers": ["OK", "REMARK"],
+      "remarks": [
+        {
+          "path": "/legalValidity/applicationFrom/note",
+          "remark": "The note says general binding force can begin later, while the record's own timing entry concludes that the decree gave no general binding effect for the 2009-2010 term. The timing entry is right, so the reader is not misled."
+        }
+      ]
+    },
+    {
+      "id": "lk-b0f8e333-f0d2-41ee-80bc-1c4f661c8b62",
+      "digest": "5cbeeb0f27e371bce742ab4a82ee09db8df34942fb4c8c5719fcf294f46c5ebe",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-90f6f82f-df56-4590-9650-c7e870e2037c",
+      "digest": "69ddadb950a1f3b263a1aa6693228979f3cd4ba19df8be68fa6ba8890ec34a3e",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-f33dfd11-6b4d-457b-886c-d28f27dd2a04",
+      "digest": "da11067c9cc5d4edb9b0e8f22d9bbec3f7d7a380877b93c32d684aa5735ff5a2",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-1bfd87fe-7b67-436b-8c60-d93733da988d",
+      "digest": "25dd70390eaf1eafd349091814fc513f25fa96bdec14c533ce880b3b573196fe",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-012f3666-1a8b-4ede-b652-bfac6ad3360c",
+      "digest": "3dd6163c1e847161a4192aee9016e9c040dcf447c05dacabd3e30dc902a9ea45",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-9cadcb26-d791-40e3-82c3-62f6096c0b68",
+      "digest": "bb896a94b322fc97a128be6eef495438b7385c4fefcbb93c562584d43511e703",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-ce83c28d-5293-42c2-acc3-f4278fcfb23c",
+      "digest": "c366a308edd78a9964157533b8454ff1ed69c80f2b5ef7bb36068a8369fb2f91",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-bfd5e17d-99e7-4816-8556-21715c483ad5",
+      "digest": "c5b4790a0172e1d6671cd7a9be972d136dcf4fe27bc23b33e42869b944de33d1",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-c53a394b-c673-48db-abbd-352eef4d81d3",
+      "digest": "3687895cc4826439890a9cf46b644db27815057f22d3f3a909eed5ced11b082c",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-f1785e33-870e-43ae-80d2-94b6a7e40ba7",
+      "digest": "e938da0059c1d09a05378924b24b9dbecef990baea3c0500152ce6faeba9db39",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-2a2135ab-95dd-433b-9218-856ea3d5789a",
+      "digest": "a57aac7010acb4a9dd0474552788dce5c85408d49a0d7865724cacfef2deafb2",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-a7b1bf29-4ff3-4703-aa93-8973c3d4f741",
+      "digest": "6c66705e6e2777dec23ee96f78a02c510c8cd2a7be87b25189c8d90bde2b0a24",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-47888a71-8740-498c-8e8b-e25fb4cfd131",
+      "digest": "094703e566f40440de40288cc80530ac1ea00c32185c015b5aa43360877bcf0e",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-51c6054a-1ade-4048-b70d-b61128cc1b66",
+      "digest": "f059c63d042b52d31deec62f185d727ea684e1532fc271a1764c8eef9a57e0ef",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-d903f986-3746-4669-bc38-cacc8d055bae",
+      "digest": "0274d5d59ed7c6525e6d8d22bf58bd2692fba0aa182a62ef852ffc1f896b6f08",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-2d23fe78-1ae2-4d27-b4f4-3738baead418",
+      "digest": "23e70b0c93d31bd0f382f17d111dc39e6bdb03fa7827461c1c2d83056fa10ba0",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-520bc2fa-da5c-47fc-8302-c4b667390ee4",
+      "digest": "0cc3adece72fa4ff52144abbd00d17ab49161017fdfc5bebee4aeddcb687cfb5",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-64b2c2dc-bb57-4f69-9772-cae8ca950e07",
+      "digest": "cc60e19af402a1a9cafb67587d131447b59a60ee40d5fec6343a19cf51dde41c",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-348de22f-1c68-4f54-96cc-fb21a2683481",
+      "digest": "8d5835ebd3d07b29df8a2a6ba5ee76899cbc06441ec11dd50fbc16c9d10016ed",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-8626b0ce-f2c7-444a-828d-2202da3b4073",
+      "digest": "d8b85ae2129488171283a2a9ccdd560e66cb35e0d6f34331364eb2828370d1dc",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-7a9a4c94-4a40-4753-894b-7d5c39ca0197",
+      "digest": "2e4e43bb96165d1a71d804948a14be91ee394f144867287a217396db11a87e38",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-f6e5f11a-59c9-41a1-92f6-0fe10ff8d4ad",
+      "digest": "ea8eb3c1366a41651c4adecfa6501e3f0a903621e1400e9a42f63b8bb2ce0d4d",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-88434593-6337-457f-91b4-3de21c9dd3c0",
+      "digest": "26ace965e2f6f2f5973a0cd7ac78d10b903101c3947f20dd7aa5445aa9484f3f",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-15dbf51a-9b06-43b8-809e-5c39be5b0916",
+      "digest": "36a9827a41966a5d7bfc9613248510bffd189c06d8b53121862f804b107ca89c",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-d90aedcc-e5a2-4a6d-afa3-801a2fda39e7",
+      "digest": "c26a4dc3f0e39452648a4dbd3cc2e80e1f9625f84e5eb7324d7e3fb8e615a6b1",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-5ee4c2a3-c56e-4236-9e6c-8f4f43ec013a",
+      "digest": "6e2664e709966b44ae12fc4a9766a3ef256ce6a9ec9fd948b21f959fd23a2e02",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-9416e834-8d1c-4d22-897a-88eddb4c3862",
+      "digest": "e91f1b162e8e80cdc855382e6fc3d6381a408c0016c270e00404edf6a1feb1c1",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe",
+      "digest": "fcaeb1eec577a509914526d256154844fecad5105d6ab79f58680b967ebdf8bb",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-b1355821-143f-4629-9d53-10aeaf1b8eb7",
+      "digest": "c5ecb3b43a9ea25f56fbc3c51521d483e1ea744c3c97cc5767b7859a6dc15abf",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-63c6d09a-539b-4bd8-9a2a-add099d6575c",
+      "digest": "321db084bec3ed1bd5c91b9fba108b2d400752f2c01e351d0175be8ade74b437",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-9f7af976-41e0-4eb4-ab1f-06b866938182",
+      "digest": "834726cefb26b381a2715be2c68c832aae44e805c5d403c413807dfa0e8baf7b",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-66fc0ac5-4368-4838-9533-0a2cf8de4f7b",
+      "digest": "d03ec0bcdd9fe87008a4dc3b8a308cd5bb88ff1c6fe6c09a48b6f28b93277a19",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-2903c68b-2155-4ba4-aff8-0c869f27bea8",
+      "digest": "a5d022db74b9c84101e6860cd3f09809de5d98348ed0f98c339c0663d03721c8",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-2e2aca63-c412-4f4c-877f-2a95b418d83a",
+      "digest": "114ef7008eb62101f858e7d04dbd40f7424c834e21d39f710b59f628952ff69b",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-ce39ac78-7502-4dae-aad1-46bd6cbd6f33",
+      "digest": "0a85b6efb369fb2d28519360149f41b8661f0d701235a7c1608525fd04b4d96e",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-b426181c-df27-4fe4-ab00-f89406c6d538",
+      "digest": "7aef907f0a0c0d078b42beb68aca73085d4e5b167e3241646a5be2d1133ae18b",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-e67804d1-3e1d-4dbc-bbc1-d842a7a70134",
+      "digest": "a8e23a85be746710bca994b01ea3dae74fb99a8a11731de9297060b1e17ab958",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-655e75b9-e1e0-4dd0-9c69-c6c048be0be8",
+      "digest": "28603923cf5f0f704e6ff132d68d3209f8d6fcbdd90f3040e57311d0f910ad92",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-743f70c5-4d32-4360-8d6f-678420f71758",
+      "digest": "08fbbae2140523d81b4f95dd565202154a89528d4d9b7d8e550f87db4fa33226",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-77887598-62cb-4873-8ea4-a2f37c22e55c",
+      "digest": "52c1ef05093af0dd3535a8fa84319df32d16886f6360f1c397d0b4fa02247649",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-84ec16ed-c28b-4bca-ba2e-4292a90dd7dd",
+      "digest": "f09cea19b67eae876daa1b01760571044e586799371b1dc055d904c89e607a77",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-9a4b9d71-d7be-4442-a816-9feda8d5a654",
+      "digest": "7691099e02db19a8166cbbf055336c8c113154ef2dde938a25dcae831e6ec435",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-55bab137-79b8-4951-8d4d-8d053fce4ad9",
+      "digest": "430e329261886c078f76397012d323b94bf8825b21706061d8805dae57e76b8a",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-c0e7023b-c66d-43d7-90de-1431aba539ee",
+      "digest": "40e40e3d02f04d043cda1caf780e09895098b6379c8322748446634a2c4d0f7f",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-bc90678a-e18c-43b6-a186-198a98bc976c",
+      "digest": "e4e04fa722409da030d3f88991224254017a1cb83d809624b4e2155681a930b8",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-29ce1a3e-476f-4e7f-97f7-e1b9974304e3",
+      "digest": "cb59908d86742c735de5349d3b24af71bfa4852ed56556853b80737fe9449f2c",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-c5716e97-8b27-4189-a163-01d381b5eccd",
+      "digest": "83ded0460d890733ecefba591b53ea55a8445d2ac460977722d96a03e94660bf",
+      "readers": ["REMARK", "REMARK"],
+      "remarks": [
+        {
+          "path": "/quantities/0",
+          "remark": "States the cap at the co-contractor's debts but nowhere the certificate step: from an invoice of EUR 7,143 the payer must invite the co-contractor to produce a debt certificate, and must withhold the full 15% if none is produced within a month. The rate, base and cap given are correct, so the amount is not wrong, only the way to establish it is missing."
+        },
+        {
+          "path": "/quantities/0",
+          "remark": "The record caps the withholding at the co-contractor's debts but does not mention how the payer learns that amount: for an invoice of EUR 7,143 or more the payer invites the co-contractor to supply a debt certificate, and the full 15% applies if it is not supplied within one month. The rate and cap themselves are right."
+        }
+      ]
+    },
+    {
+      "id": "lk-28e482ad-0a19-4d5e-8b1c-74538a2bb8fe",
+      "digest": "06a47691f3707b2e06193a0645c0aff91ec293527f2c63a129a0b90485e4d8cd",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-db569018-5d31-4d40-a247-49a71adc4ff6",
+      "digest": "c17b509ef95e737ce01da4bee8a73a1261c2cfec9880f35607f7f5bbead542e9",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-125c40eb-b386-405a-9584-104d13e65065",
+      "digest": "1c08ed20a8f8a5effd56097e97bb56a0ef6b8ca3b9b0d7d15efda88f7084b7c2",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-1c4d7244-9aba-4fb7-a00a-7e3c5549fad5",
+      "digest": "3dcce301ee98f2de5ab6d6209b80bb426658c75655b6f4aababf63805a8ac070",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-59078b8f-b92b-4cb5-9a19-69b68d3c0550",
+      "digest": "a44c9212019ffb81116c6d497c79426fbe08797820ffe67e80df592c32efc430",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-b5cfa4a8-c35e-4b9b-ae41-b2d39c0fd043",
+      "digest": "4389a719e1579945930d9e235e072a21d6e9aa414a7497870919de8d73838edd",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-498e3469-f72f-4cb8-9afc-41b1f1b6a437",
+      "digest": "dccf788bc5ef8d475c82b0d09cb3d0a0145b551cbf26e206acd9a5194da05aa9",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-f386f890-6de1-4aec-931c-1f300c10c705",
+      "digest": "82be2c74c6bcb21bc239c8e8be56e429b6053231944b6345b161e90284b8a25f",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-d51aaf86-8ee3-4e4d-b162-8b300497703b",
+      "digest": "a95da6914b1ef072e015e7f542ab04fa6f0c4ee6b3cb4c9c349a83ba441cfd1c",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-76b74dc0-e13d-41f8-ac3a-e33b464706d6",
+      "digest": "dfca50a5fceefedee29add3faadb3ff1fe10a509b960d175eb47b1d82d233bae",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-09806f46-470f-4bb7-a006-ce4ceb6e07c5",
+      "digest": "5f78bdd8b6959b5925d4a575e277aabaef131443ef81e346b76d169f3556fff2",
+      "readers": ["REMARK", "OK"],
+      "remarks": [
+        {
+          "path": "/exceptions",
+          "remark": "For PC 124 manual workers, hours above the art. 19 limits worked under art. 7 of royal decree no. 213 (180 hours a year) carry normal pay plus catch-up rest or a 20% supplement, not at least 50%. The action, quantities and exceptions do not say so. The record does warn openly, in its limitations, that royal decree no. 213 may set other overtime rules and must be checked, so it is a declared gap and not a hidden error."
+        }
+      ]
+    },
+    {
+      "id": "lk-efb7fc26-3823-407e-8222-68619dcf73b5",
+      "digest": "b8388099b74179023c907fe0848ec0e30ca8ee225d63d1442bc7f8c8f5086329",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-cd2b9dbb-d6db-4063-b8f9-0933303b8ff0",
+      "digest": "abc917eac8a0a98fcceff823835c1fd89b4d210b0fc1dc20c1a34fbce6aac07d",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-7bb932a2-b8ab-471e-b5d6-6d2e211e48c7",
+      "digest": "631a43d360e9a69eff41b4a427cc7c35ec3f6dc5c4a3a410ee7947acabef263b",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-80c4b108-dbd6-41c3-a8a2-0fc74775b58d",
+      "digest": "ad20864f0fad82c05a3aaf8a4e556a6b4168e3d9ac4881a2e75faa16c65c258e",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-ddfde067-30f6-47a8-97f0-52e021e78750",
+      "digest": "9a0dbc981e70f686cc09de9517780063bd2d2a103070165883889900f6b5a635",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-2165a54e-e51f-460e-835f-105accf21097",
+      "digest": "db870e52cbac107c182e228393046d9a326c711451454ac5e67a354f3fe8a4e1",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-41b4413e-b2e0-4eb6-988c-dd250bb86702",
+      "digest": "0e44aa7f0fbdb7d2374dad8c0bdf2713085076ad67d6dfd2c4fbe2fa8007c632",
+      "readers": ["REMARK", "OK"],
+      "remarks": [
+        {
+          "path": "exceptions",
+          "remark": "Does not mention the certificate-free first day (twice a calendar year) of art. 31, § 2/1. Whether it also reaches homeworkers is open, because art. 119.9 replaces only art. 31, § 2, first and second paragraphs; the record says only that art. 31 was not read."
+        }
+      ]
+    },
+    {
+      "id": "lk-e6fb65d1-cea3-4e25-b85b-c5ceb66195aa",
+      "digest": "6cb89faf0045c1c6d44317eb301ffa526316d7a6f9a7fd1d6ae2d195969f3156",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-684a2e0a-a34e-43bc-96f9-35140f02993c",
+      "digest": "e4d826f4a33b320f80f73f43df28ec59d8d7f4995d2e251e006b003bccebdb34",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-849c8580-7c9d-4845-a986-e24a5e657d3e",
+      "digest": "d6628eeac2e507debec9f097614b1a453453fdad1932d02dddd05751f4e365d9",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-ffd44207-075e-4225-85eb-2c519d82b381",
+      "digest": "9d364800d67f579efc020f6aaef9025615b593eabe7a013f6c7664d40c5e91c3",
+      "readers": ["REMARK", "REMARK"],
+      "remarks": [
+        {
+          "path": "/conditions/2",
+          "remark": "The art. 49 employer notices are set out as if complete, but two are missing: notice to the works council (or union delegation) by the fourth day after the breakdown, and the separate electronic notice to the RVA of the first actual day of suspension in each calendar month (§ 2). The § 2 gap is only mentioned in the legalValidity note. The record defines art. 53 and the stated duties are correct, so this does not make the definition wrong."
+        },
+        {
+          "path": "/conditions/2/text",
+          "remark": "The condition lists the art. 49 notifications and their wage sanction but leaves out the separate duty of § 2: to notify the RVA at once, each calendar month, of the first day of actual suspension, with the same six-day wage sanction. It also leaves out the notice to the works council or union delegation by the fourth day. Only the legalValidity note mentions that § 2 is not stated. Not serious: the record is a definition, the art. 49 duties are context and the note discloses the § 2 gap."
+        }
+      ]
+    },
+    {
+      "id": "lk-56dbe30a-5d72-4170-8144-12602a9a96f3",
+      "digest": "76ad38ef106f6913458bb503387662dc6fcaba910d32699a49312c8cf699e8ae",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-2eab085c-b0dd-4224-921e-5f177ab0b614",
+      "digest": "654323650943ea93e056249d3c7c67c4e4a382f5df8ea194cfbd2b673f485686",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-ee7d2da9-22aa-48b6-8a04-109cae3c0b8e",
+      "digest": "fc09c56e17c2558242d1525e787c101dc6ba997686b1e2ba49f75e61bc308c6b",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-4c0e63fd-3e1b-4f3c-bc73-d31cd0f273f4",
+      "digest": "9276d90bfed749fe687ba9c3b0eb33c5d0000c1e17ab42213863d8b8e1a9ed74",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-54a13d0e-2324-4465-b1a9-44ce01c4e8c4",
+      "digest": "1c43a4015c703d14de459c693b514bf8a60c96d26f8e0781549f394878c5533c",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-2bcdce7f-c32b-4774-95c6-97d4f4f6df28",
+      "digest": "f910b8f04061ec3ac27cdbe02d0f8ca0cefd145a964551a4bb0b73e2ed45af77",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-f4abdc05-40aa-4d7a-81c8-d9e8b702e9b9",
+      "digest": "b61a92adf53a9c9ac727b073680a7fdc8d6d0ab008c7b7e78d99c7597ea4dfbb",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-04523751-5894-47a2-b9ed-f4882673993e",
+      "digest": "895ef960a995346d9ddba1b4c28da96a90a42ab46d34bbcc4b00608ccdfdc886",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-ab73aeef-314d-4919-ba48-1c6ebc06a9f1",
+      "digest": "53020f9288ba7410a750f8e5f09f890cb9b5bb96b2042bd1c634bc447c6fb73f",
+      "readers": ["REMARK", "OK"],
+      "remarks": [
+        {
+          "path": "/timing/0",
+          "remark": "States without qualification that compensatory rest and its wage are declared in the quarter the rest is taken. The source gives this for overtime recovered outside a working-time reduction. For working-time-reduction rest paid through a raised hourly wage (code 20, which the record covers) the wage is declared when the work is done."
+        }
+      ]
+    },
+    {
+      "id": "lk-0dd3bfbc-e2c5-4335-88f9-7a843cbdf592",
+      "digest": "320ec3d485d4c9336c1d9381d73dccdadd27ff25b27fe3a25888677fb7a79168",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-3a1a1a63-7bd5-411f-be27-e567c85388bf",
+      "digest": "fee2eb5cbaff121739329791d5d28c12bb0134500955bd6cb823925c0b5dd65a",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-251e81ce-8b55-458e-bb92-00471f68b53e",
+      "digest": "9506634380ba46f59409756178ada7c35d1542e0412aa66cf7dabf116a469c26",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-821f32b2-3562-4429-b7e9-448d63b90c84",
+      "digest": "265318996f3de16b4b7f42a4fb53df1d895b8a589b86121203da851f1daae184",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-1983b488-67dc-458e-af80-61a4e74a59df",
+      "digest": "d33d9ed26d285d118a5667033276e28a07b94a1093baa24f113a711d8c57a89d",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-2da07e43-376d-4864-9952-ed9a291ede43",
+      "digest": "22f77fcd77e687cf4253e6d610a7ccc160fea2ff49385a9e702745829cda1ce6",
+      "readers": ["REMARK", "OK"],
+      "remarks": [
+        {
+          "path": "/legalValidity/applicationFrom/note",
+          "remark": "The note calls the effect on employers outside the signatory organisations 'uncertain' without a royal decree, and the 4th limitation says the agreements bind Belgian employers only 'once binding'. The Act settles this: members are bound by art. 19; other employers in the scope are bound under art. 26, from fifteen days after the deposit notice (Gazette 1-4-2026), unless the individual written contract says otherwise. The EUR 0.32 and the start date are right."
+        }
+      ]
+    },
+    {
+      "id": "lk-bbe539e2-79d7-4141-9d1b-56bc772d16ea",
+      "digest": "ee9faee336e26ece5ced17792a9ad663278953931bd220ed05b2fde86cbb66c8",
+      "readers": ["REMARK", "OK"],
+      "remarks": [
+        {
+          "path": "/timing",
+          "remark": "The record gives no start of application anywhere. The RSVZ page it cites for the 2026 cap says that the withholding, whose omission is fined, applies only from 30 October 2026, so payments before that date are not distinguished. The present duty and the fine itself are stated correctly."
+        }
+      ]
+    },
+    {
+      "id": "lk-7f42eb38-afa4-4582-9a31-1f08e5d7b8e8",
+      "digest": "993b92c5d977d351d7cfd86032d74607d7cc911d990431ecf1d8c43dbaafd4bc",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-9132f0da-bb03-46cb-b092-680a282d0f9b",
+      "digest": "2d534aadabc1d62d4137748726a1fd0b42380ffc5de5b4bf337a866aacac7831",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-daf62e77-e8ca-40f6-b2dc-aba694ace59f",
+      "digest": "543d6e4a71da67278153d5e738c0521bca029770cbfac536dd08f6a39c046e74",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-65c5f8f4-794e-4220-9107-dac8a2359c7a",
+      "digest": "f81b413ffb6344a599798d683aa574c341a9530c525f6dfc9a994641f7905664",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-c0965c31-8f32-40eb-ba2a-b3f804540976",
+      "digest": "5a22cff2b9f628676012449d41d8b87effbaff5ff33d2b53a596569f19e31724",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-1f161aa2-3220-4a8b-989a-ada973200ea3",
+      "digest": "b9ceb27c64d7f1baa721162339b8daf013da0c77020c8dd203786f69f041030c",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-90bbca6b-f1dd-4fe5-aca3-9693e1b938c8",
+      "digest": "97691d01b6fd46596b401263c8fe5436721a4a5620e2ab2c3c00a71d53d14d4f",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-4aae1a0a-cf78-49f8-ada4-a8828b0e8906",
+      "digest": "00434fabc7ba69da201b30aff80553669422d7805cc325aa78dfe8a6f44e42ad",
+      "readers": ["REMARK", "REMARK"],
+      "remarks": [
+        {
+          "path": "/exceptions",
+          "remark": "The record states the wage-condition duty for every employer of a posted worker, without the exclusion of art. 6 (initial assembly or first installation by the supplier's own skilled workers, at most eight days: no wage conditions or annual-holiday rules) or the transport and seafaring exclusions of art. 4; nor do the limitations mention them. Not misleading for construction work itself, because art. 6 § 2 and art. 4 of the royal decree of 1 April 2007 keep construction activities under art. 5."
+        },
+        {
+          "path": "/exceptions",
+          "remark": "The art. 6 par. 1 exception (first assembly or installation, at most eight days) to art. 5 is neither listed nor named as a gap. It does not mislead construction employers, because art. 6 par. 2 excludes the construction activities set by the King."
+        }
+      ]
+    },
+    {
+      "id": "lk-bce06d57-3c25-4e3b-969a-e6a5c016af1b",
+      "digest": "fc71deb8e289657753e67aebff94b8ce8fe0b96befb08933e94198841d3228b6",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-b6b5e930-5159-4f3b-b24f-323ef0a41a30",
+      "digest": "963035063ef28d5a622aeaa630937b1fa5508136ef8a1088138f154c33fe0908",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-72064e21-63f7-4e94-a74c-ea15809960af",
+      "digest": "82f42095036ff4c4ae7713aa013eee7931703f50f9c343b9c848557200c7b10a",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-8c17c6ec-6ecd-452f-be3b-7c299b071967",
+      "digest": "ca292a1520da35c63fda8d9e829a2434f402bf4064890698bccabf150c385d9a",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-93aca0fd-b91d-4ec7-8e90-f3302597f91a",
+      "digest": "2ed63048230459214117e0cf5d37fd68bf1bcf0a31739d1c2d9c17ac097f2f4e",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-fa5c9cd3-bb9d-4bdb-b6ef-4ad087f11d54",
+      "digest": "a756975dce5babc3c787cb756a938b0f0d9f3567b8a2bf95f68ed644f02e3868",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-b3e1ccf6-9019-4555-b2b5-255b2de99b53",
+      "digest": "fabf7fc68b14d0479bb858e2516f4938b95d7cd712a3fc7c9225c0a866d9d8ce",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-b1388be4-9947-404f-a859-d782b12fab45",
+      "digest": "4ce0c3eb670605191ff3e37fb2936f129e2a586504cda9a0a7b99223690538e3",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-68d5aa35-5731-4370-89f9-3b42b02fc886",
+      "digest": "ee7540f0b41cfd28be33c47a15fbd6a8c5006e52abcf742989b2753bcf9e49b7",
+      "readers": ["REMARK", "REMARK"],
+      "remarks": [
+        {
+          "path": "/limitations/1",
+          "remark": "The limitation leaves it 'not verified' whether the RVA rule (let workers with too few rest days keep working and pay them) applies to construction rest days. The archived decree no. 213 settles this for PC 124: work on the fixed rest days is forbidden save for two exceptions, every worker has six days without accrual, and the fund bears the pay. The gap is disclosed, so not serious."
+        },
+        {
+          "path": "/limitations/1",
+          "remark": "The limitation leaves open ('may not apply ... not verified') whether the RVA rule fits construction rest days, although the archived decree settles it: for construction manual workers those days suspend the contract, and work on them is in principle prohibited (art. 3). The rule to keep staff working and paid therefore does not fit these days. The caveat is openly stated, so the reader is warned."
+        }
+      ]
+    },
+    {
+      "id": "lk-63cca143-8f82-4f71-9fe3-bd3a731f6dc3",
+      "digest": "3755df95f27f28310c5e85c09a29cb5ff3f904bb616b5e05c05c0edb21913b9b",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-4cdca7b6-f3cc-464e-8882-cf817b56965f",
+      "digest": "1a961003e4a8c7b0e0351de0a82ae9fe1a8e01b63d6d2343deeb6abbe89424f3",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-980b24a1-2a8e-4202-8cee-cfe65f348610",
+      "digest": "08b159ab235a586e05c1dd307638d3cb04c5bd952c99c6a903c8987ebf272bf7",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-29e349ed-9058-46d9-b9e7-bf8926cee4be",
+      "digest": "542b8cfe775dbd9cc1deb7f5863fe4c4fa6189d6b87b37ca3d2a32a55aa6b525",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-691244e4-fd56-445d-93fc-757e6ee5506c",
+      "digest": "f7678ba017b2e5e1f36eff9fe269d05d02d8fc5f0770ad65ee841d1eaf1cd342",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-446a819f-a18d-4bb3-9e3a-96a5c38989ef",
+      "digest": "109810921c522a993c722748f93a4951addc177bac3a6ba909e1f3f50112d940",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-2b169cbb-4b4c-4ad2-ba65-e84cdcf7a7e1",
+      "digest": "5c65c189f7145eea334a1b66faa00c5645d827185eb839662f1fdefa1be02a5b",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-267d0d16-dedc-4950-9b47-60cf7e3e4257",
+      "digest": "183d873281e3e4403d37ee1e519cf98de0d688615745958b1df9ffbc9dce2769",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-1546a5c3-a206-439a-8fb8-4fda384a9db8",
+      "digest": "d3ef9db4b3cbdcb135c67b49fb7c685dfc012b40f9e12cdddfd82333233f3cf2",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-4cd8d65e-70ee-4bb4-a8fd-880504c31a21",
+      "digest": "0bca76a224244ceca764cb362f9a301fa917bf7f75b452a5a55765e6c2478a30",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-2a6e913a-fe01-4e3d-84bb-299d11ed6b00",
+      "digest": "e48b2e5add41785ec255f5d0d65f7435028d7fe73c13cf4f29d4f6ec91b17de8",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-22741d4b-a464-4839-a0a4-c3f626ea8cab",
+      "digest": "baf5e142c02830e39d59e532f60a0619fddb6f3d8b49ddee2213372f82a5dd53",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-c488298d-5570-48e2-bc30-45b080afd54f",
+      "digest": "0f3cea36b50e967462712d6f74db304d35a68b0d060c1b5ea8f5d38715bab5bb",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-b8a1565d-56d8-401f-b010-ab69549d513a",
+      "digest": "25fe4c52fda6b7c1b2086652621ae87fb0188299c9810e3846b2961ceb008c6e",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-d27f9f02-4bbc-4aff-9622-51fc2c67052b",
+      "digest": "e5605a763714b4ad7b50af03c5588001480bac2815578e41d622329dee535cea",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-98faea8c-8908-472f-9fd8-abb8d891c3a0",
+      "digest": "dcf93cf2cb39c974a2bf0070cd61c7a0cc51ea4c42352059348fda2e0ccc2c53",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-106ac531-4d5f-4e2d-8e25-9d2ad005d7a6",
+      "digest": "cd23b9a1b93d3eab2f7b6b71b75ec435858b8abd48b5793adc1e9ba8ec2dd74c",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-fc876204-834e-4308-a492-f7c53de4dfde",
+      "digest": "8ea0f4897f9a3af4fe4c49592fb0390e79e6619d0944fc64b741d74e43226f24",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-d1a0d09a-3f1d-4aa0-9c69-e3bbbbfe5628",
+      "digest": "9f1b7ea05ded066db75adaa8f4de1ab384f60a89c8d08870362382299de2608e",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-e9e2edd6-2348-40be-80e8-20c20f4fed19",
+      "digest": "c7674e3797c7a85d55b7dddc5f6e6149c9c6d0a82255e3c5bb1679a76a9a3ec3",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-99e809c7-50ea-43eb-aaf9-82afb0a0f830",
+      "digest": "329c43c0ae391719e497d0bf4f30a1339e8aaa336d638ff32566131fd8aa9a78",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-deca7c41-a81c-4364-8a62-6d92a942a210",
+      "digest": "8af6ad194116467ce77b6e20e648a5f89169b5a00ccd0e6253bd3d414c539360",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-82254ddd-d871-43b6-9091-b0ea3756481f",
+      "digest": "fb8fbd3732b03dea171b655921911800a6901ace0bebd632b277cf2cd8baa078",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-a9fad893-c801-4aa7-bff6-4594d3333a84",
+      "digest": "21d43729daf8b6f60efd2da2e95493e9f335a89a40bbfa5d6c7014804234d266",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-ee8be655-010c-4ce4-8927-636e8c204e33",
+      "digest": "829aa8ab96d50f051de48b86e5444c5ea2eda281d98f26b69e40e06f0619ba52",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-a10072a8-40b0-4b22-b2f0-103714a036ec",
+      "digest": "098c987065f0b9455fad692d4f4f19619a3a6d9b3749819a1c3e4aaa0a53b15a",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-58c14b78-0579-4f36-a872-db8c61c46fba",
+      "digest": "062e465f21081380e6689aef0be5ebabb3870dae031132c186c50d9cd6e423a9",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-f887d4ab-8b6f-499d-8f86-9b56a3cb2d2f",
+      "digest": "1cdf66eb17c372f4fe630aab9717101ee547808b86e354cc4a35ee8ef9666f6c",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-5de874c9-0586-4b20-b126-c6261cc74b9c",
+      "digest": "976ec3f2a60e7b05dc90e4f6371b392a9d36823beed9a9724c1895e87948860e",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-43246147-c5d2-4f78-bd91-ed50c6db27ca",
+      "digest": "74f0d5013d5fcba36f3baddde2416890fb07a08b320583ba4938a5e3d8333dbd",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-e95ab155-b5e1-4728-994b-9bc65f1a8c12",
+      "digest": "c0f3ff7eca6295b915a4d5672a49fee20fd15ed930bc409e4bf05013b2233356",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-6ec025e0-e318-4bb7-8d97-4bf0acaaecef",
+      "digest": "dc7056ef0f8136c7b0944ab480f9eadd2899f2fe6b70e16b138e993e56a60fa0",
+      "readers": ["OK", "REMARK"],
+      "remarks": [
+        {
+          "path": "/legalValidity/applicationFrom/note",
+          "remark": "The note says general binding force can begin later, while the record's own timing entry concludes that the decree gave no general binding effect for the 2009-2010 term. The timing entry is right, so the reader is not misled."
+        }
+      ]
+    },
+    {
+      "id": "lk-16d62694-ee5e-4e65-82a1-2d4e837d7af8",
+      "digest": "7b133ad53f9592c2f0df3ec4c6f40c57cd4d238a8cc085fa2c9a372c2c419379",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-36a64107-8337-4258-b03c-b88e9eb77551",
+      "digest": "e2abe81bd419d81b4ee8a7be9b835300fe1680efc4f84392a66925fa396f7182",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-6d162466-df3d-4e21-9845-6769164a077a",
+      "digest": "60ae38006244cbed2b5c08641a31b86712696bd6db1c19fd818d5d9f5bb2fc55",
+      "readers": ["REMARK", "REMARK"],
+      "remarks": [
+        {
+          "path": "/limitations/4",
+          "remark": "The limitation says the Recovery Act of 22 January 1985 is not archived. The archive now holds its consolidated text (Codex version of 24 December 2026) with the career-break articles 100 and following, so the statement that who is entitled remains unknown here is out of date. The punished conduct is stated correctly."
+        },
+        {
+          "path": "/limitations/4",
+          "remark": "Says the Recovery Act of 22 January 1985 is not archived. It is archived (source recovery-act-social-provisions-1985-01-22, consolidated 24 December 2026), including the section on career breaks. The claims themselves are correct."
+        }
+      ]
+    },
+    {
+      "id": "lk-a7056964-5c7d-41c6-a4cc-2e73456f8eba",
+      "digest": "033c86c683705002ef66aa14260d3bb44c80b9e7d09ab362952ba0a9fea8c037",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-5ece8534-1b73-41a0-90b6-c92fa25ea447",
+      "digest": "9108635ce12286556c46d7618eb11f59119e74ff8261bac27d59ef7ce33fa871",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-77ffb7c5-b4af-4a79-84f4-55d2707a1f32",
+      "digest": "7129c827c21e740c331ba8acc516d16cd1491654debda7c780640fda67bb0aed",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-fd279b78-fb81-431d-8e12-d86f1b3e9cfd",
+      "digest": "4ebe597ce254c7b4bfa741cd962f0deaa9cb6690adb6a84336865b77abde42eb",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-d120a2ad-1e52-490c-8ebf-fb2f7e9ca76a",
+      "digest": "b81a9c6e61eca1ffb16569888876726ac1c8ceef39c7eb841c699598aa95a19c",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-e8a8e493-9a64-4ef9-ba45-18260654f134",
+      "digest": "39e4c77c5d3c785f32ffc261dfe47788e135b146729bf62b8756e13662ccbf8f",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-28388bba-2953-4dc7-b656-8c16251850da",
+      "digest": "2329cc86f6f34b8cf83193f180bd476cd67510007fe8459c59a62b5ee10e08a2",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-80abac44-1556-497d-8a44-b0268160292a",
+      "digest": "81ccee4c057a13db5bd74bedf417eef43b0e5a789e9f912dffa96fa81df09c4a",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-fc89900f-73c2-4a9a-aa86-b35699005c90",
+      "digest": "404afd978b5ea7d5192b685f7a855ca6e22977ef95ecf943ad798ad74a7b53ac",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-4490edba-5311-43c4-850e-102a492b2f1f",
+      "digest": "f2576dc90942261e9b45a18141cdd0f8fe52198c2a037c7aee4ea8a4b659b1f1",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-5f109a0e-b9df-433c-87d3-543fa10963b3",
+      "digest": "272ed81b16bf71cd9792cb296ddb0a3924a783913a3126e3cf850a1de0898338",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-ca3582d9-7def-4827-9915-ddbf7c47c311",
+      "digest": "337f2ca7d771ba82daf82722be09b500d0a0e4b202e528f34d9f9193e183ecee",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-e43c62b9-0e40-4c9a-86ab-810506fca10b",
+      "digest": "2a8f93cde40c9ca60c458a220c6769ad8364e3235034637be4ddc8fab14e3dc6",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-c4ab9a63-bd18-429e-872e-edd801514b85",
+      "digest": "81386b28857604690a824687a435203ef6f55b36c2454879865910d41db413b9",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-25faa330-b355-4bd4-ba1d-5d5eaacee39b",
+      "digest": "9753f79bfc70c0fbaf49f00746c209d57c56a64f9614cd4281e30465b8458b6f",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-b4552a84-842f-4813-997f-747275b481c4",
+      "digest": "eff85dbed4aa1f062b96bebb378affb2d64ea4c4eca28ced8ad04af1b2eba282",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-88d4d8b6-8a11-4971-bbbc-9d3778da5457",
+      "digest": "d9de57d0f2efb959dc4b82796a31a5c7ae7ebcba0f73d5ef3f4de7e095ad5c14",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-e28fad42-2512-4d0b-b508-050150199e3f",
+      "digest": "cb557226431ded0d9e72111216a6e9e3402843c90c275b85be44cc75d947a0bd",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-714e98fc-fb82-4ab6-91a1-3952f34bbd92",
+      "digest": "785c87f41edd51a7837810f663dd8da45e053f618eb0731e221fd2fdfdcae6f6",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-4f516d9d-fa95-46a2-809a-b8ec56cba63a",
+      "digest": "151cdb820e06303f7c2138c3e2ecaf2c551347c3c43d26ce10693767c82b360e",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-1e4b853c-8a5a-4037-ba42-c2f9bb5d4c43",
+      "digest": "a281154ff21f3660812bd3479edc1f629f23511e2c3380d2890913d817843d90",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-4da50b71-aa03-4c62-a61d-d3dfbc2ae778",
+      "digest": "567112743239bebcc5ee2cd8eeea90bff0951901d5e3f8962f30ded3dde13fe7",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-d5b958d4-79cc-40e5-8574-5932b00c1aab",
+      "digest": "f69a69b5b2827b82a9a64d40a9f5d9754d7445026a02a9443a5c38e16fb0e54d",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-b8c62e17-d86d-4673-86d4-9ed69327d93c",
+      "digest": "60559e8222cf371d2ce296690f69f4aa60446c9f35ff2da4fdc423e4ef760242",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-e53ded3a-6476-4e41-b038-181dc63802c4",
+      "digest": "7a7d0c90f5f01acd1bbd9be05cb99c676b0170bfcca80a12dd1b4e6098b576f6",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-8a1af178-38d3-4e88-8331-46b6aee0e99b",
+      "digest": "e2d6b0ce74d84522d25cf5c019d7151e8417c0f7374b989b0939add04a390d96",
+      "readers": ["REMARK", "OK"],
+      "remarks": [
+        {
+          "path": "/legalValidity/applicationUntil",
+          "remark": "The record ends the old regime on 1 April 2007 without the transitional rule of art. 164 of the Programme Act (I) of 27 December 2006, which kept earlier posting declarations effective until the posting end date they stated, for at most six months. Historical point only."
+        }
+      ]
+    },
+    {
+      "id": "lk-902015b6-faaa-461f-b8fd-f20bcf61e44e",
+      "digest": "060d07c5d394dc4c79d08a7eaeacbcbdd9e634e3f5df92bba93315669b0e86d1",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-d9ff6e24-f63a-4850-932c-370ca3669a23",
+      "digest": "f2dfef7d3d5c9285312a50656643918b1cd57ac929d8bccacd6ebfdac1cb5566",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-0751ac2f-79d3-4d63-b3c0-cc1401ffbd1e",
+      "digest": "958f2f930c72485d13adb97ea007ac22700255defdb71abe47ac47fe65f27af6",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd",
+      "digest": "95b34e893917bfd3e0a1eaf3e7ea588b1f10286a2c074c3d2b1f6a8b7fbbe184",
+      "readers": ["REMARK", "REMARK"],
+      "remarks": [
+        {
+          "path": "/action/text",
+          "remark": "For a deposit in cash or public funds the record gives interest under art. 69 § 1 on the amounts deposited, but leaves out that interest already paid by the Deposit and Consignment Office (or similar institution) is deducted."
+        },
+        {
+          "path": "/legalValidity/applicationFrom/note",
+          "remark": "The note says the amending decree is not archived and the point is unverified. The RD of 4 Sept 2023 is archived, and its art. 5 settles the start of application."
+        }
+      ]
+    },
+    {
+      "id": "lk-f19c68bc-a7bb-4e08-b13a-3dd5fd746acc",
+      "digest": "a5589afcc1d13e06f2cd923c424632e21d0f89c17087f1a94abf63e3ab245001",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-507fbf9d-acac-47e7-a222-9f87a936a573",
+      "digest": "eb43b828810ee5903a823590fa58e0df7534ac896f925ba478cfb015b1cb585b",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-14553973-172a-405f-8052-d792e3b71d08",
+      "digest": "bdcda798eb5148b97f2f00d204cd1b2eb7371304e9fcdac1f22683c2aca4367d",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-883c1b44-21a8-4a67-810e-20df01428899",
+      "digest": "3c9bd440d39958f851a460a057f5723396068511a543f97d65c0834f634f925b",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-fea7769b-043f-4b3f-9cb9-41f42bc18f89",
+      "digest": "b2cad5088051661c337334834eb77a7a4d3fdc18a1fecb95307c30e3afdd1c1c",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-4b84b0ee-711f-4b89-ab06-e85701bca69e",
+      "digest": "3d6d36cec7d739d448de5298d34cbbb79e49646e733a8841548f6211391fd6cb",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-ed2734d3-221d-4e7d-acb5-d4229fc4d207",
+      "digest": "d20fe21f5080f22be0530393b749866e642a26fa397f24c69db329ac5ebb8f17",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-52226f8a-807d-4e0d-8d62-238bcc6bdc78",
+      "digest": "a314da9abf16dc31d4dfdaac304de10d8fcd454de11d2701984f6e17c911c118",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-27d24a82-b8a7-42bf-b30d-ad16d5dae8c0",
+      "digest": "661f8bd7a7f9d48ab0d47bafc90bbd177984bbb38112e4aa547b7d2ff7cc243b",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-dcd39e1f-d108-4488-87e9-2ded9f293bc5",
+      "digest": "e4ab2edcf5718ca811fe19bfeed2bf0e139e7e8c98731a1ee5eb40b0c277f75b",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-aa1ec90e-95f6-4805-8dfc-0a5b353c2bd1",
+      "digest": "cc6c34e7d0d64c420f57f4f776fe26ce96969577536bd2e1f6c7f95659237f26",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-f6ddf51a-e53a-4013-a041-9ae7c9b16dbf",
+      "digest": "77811be5b659543a99694770f1495b02d5427bf3d293515a25acdd9765549f5f",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-640a0db1-87e2-4e0e-9acc-d52f1c5a9b73",
+      "digest": "d398a439723c36c215e4a8259c188a209c037bf0cf0c5ef81e81cdacdb8d15bd",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-ebfe48db-89f9-4599-bfdc-b71b168c6271",
+      "digest": "11662587e0cb62133da7e46e2bfc7dccebd10f0d2fbc841d20dd2cc5c755c885",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-719ccdda-fc9b-43f4-aa45-481e4d84f753",
+      "digest": "1d890c462c1afa81e4564f7922a02160e2498c1cf74b3430fe1aea6bda0a1e01",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-3c4cda48-264d-4540-9200-07570b9f7052",
+      "digest": "2059eda4d79737c25eb65cbc867da2ab18f36ac9597a60c095a543c7bdc71aa5",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-37e35779-fbdf-458a-8bb2-cbaf419c22de",
+      "digest": "8ba3a46f9f56e8fcbcf51b038cb4009434d4c01d43e2310614f078fe46811564",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-395ebcfb-170c-4284-b31e-ea557031a86b",
+      "digest": "98aa1e2d7fb432a3d4d99db9b7450a76d6a7574f0c472f753e41ea3e36a41497",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-ea436308-d21d-412c-b7c0-ca986c576a60",
+      "digest": "f8b64b096a157080aa116c5ba3b4e1919ea912a08569e912cfb92bbc2868333a",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-486ae3d4-ff65-45b0-969e-d76bc17de046",
+      "digest": "446fefd2a95daf21d6d5bff75524ebc76690ae6521011926e8f4cf89cfa91705",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-dc71afc9-dcf8-4124-b83e-682be982db41",
+      "digest": "be2272a36c7b4249c02c5f514971229fbabcb1685038cd8e1913b96264f1e3cd",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-1c2f746c-6179-489c-ad7e-5c066a231edd",
+      "digest": "f33e632fcec3bb50172841a17cb1f17ede3da51b027a4d45d05bc361abd1a304",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-20da07c3-f72b-41ab-b3c8-5cef954a4a14",
+      "digest": "31143925e9ef5e5297afd750a46c745d2764bc9458b700647d588a5352a5c7fc",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-72747e17-681b-444b-afae-a33dd8e23edc",
+      "digest": "59200026d80521e9874fadb88cfeebcd8a401549426e5ddb06d08f23326cb52d",
+      "readers": ["OK", "OK"]
+    },
+    {
+      "id": "lk-6700902e-a79d-45b2-b2df-d7b454b2a85b",
+      "digest": "46c787ea3cf4d015f51aa5c6d17a9714c6ee327e54fd0a3dbb8446b7c7b3e558",
+      "readers": ["OK", "OK"]
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2c646927-3d97-4588-bb72-4c4d832e8508",
   "kind": "financial",
-  "title": "Flemish enforcement decree art. 28 (version before 8 September 2026): range of the alternative administrative fine for offences: up to EUR 1,000 per month of maximum imprisonment, or half of the criminal fine for offences that carry only a fine",
+  "title": "Historical (8 September 2023 to 7 September 2026, replaced from 8 September 2026): Flemish enforcement decree art. 28, range of the alternative administrative fine for offences: up to EUR 1,000 per month of maximum imprisonment, or half of the criminal fine for offences that carry only a fine",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [],
   "evidence": [
@@ -105,6 +105,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Als de Vlaamse regelgeving bij de vaststelling van verzwarende omstandigheden voorziet in een verhoging van het minimum of het maximum van de vrijheidsstraf of de strafrechtelijke geldboete, wordt met die verhoging rekening gehouden bij het bepalen van het minimum en het maximum van de alternatieve bestuurlijke geldboete conform het eerste lid."
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-enforcement-framework-decree-2023",
+      "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e",
+      "passageId": "p-88397e6bff2ecebfddbbea12",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 8 september 2023"
+    },
+    {
+      "id": "e12",
+      "sourceId": "flemish-enforcement-framework-decree-2023",
+      "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e",
+      "passageId": "p-0c0612d99b277d19ae818b93",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<DVR 2026-06-05/07, art. 74, 006; Inwerkingtreding : 08-09-2026>"
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-enforcement-second-implementation-decree-2026",
+      "sourceSha256": "0ae68595297a6fa1dffd3d73503339af7b7668e5eccaf899d02e7ffa5330176f",
+      "passageId": "p-75636d087e62fe55d9bdc559",
+      "versionId": "1544548",
+      "versionStart": "2026-09-08",
+      "versionEnd": "",
+      "quote": "Dit decreet treedt in werking op 8 september 2026, met uitzondering van:"
+    },
+    {
+      "id": "e14",
+      "sourceId": "flemish-enforcement-second-implementation-decree-2026",
+      "sourceSha256": "0ae68595297a6fa1dffd3d73503339af7b7668e5eccaf899d02e7ffa5330176f",
+      "passageId": "p-f02edab05fadc3e003ea64e9",
+      "versionId": "1544621",
+      "versionStart": "2026-09-08",
+      "versionEnd": "",
+      "quote": "Artikel 28 van hetzelfde decreet wordt vervangen door wat volgt:"
     }
   ],
   "actor": {
@@ -112,8 +152,8 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Imposes an alternative administrative fine within the range derived from the criminal penalties.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Imposed, until 7 September 2026, an alternative administrative fine within the range derived from the criminal penalties. This wording no longer applies: art. 28 was replaced from 8 September 2026.",
+    "evidenceIds": ["e1", "e2", "e12", "e14"]
   },
   "conditions": [
     {
@@ -137,8 +177,8 @@
   ],
   "timing": [
     {
-      "text": "Justel's current version (not 'TOEKOMSTIG RECHT'); replaced from 8 September 2026 (separate proposition).",
-      "evidenceIds": ["e1"]
+      "text": "Applied from 8 September 2023 to 7 September 2026. Art. 74 of the decree of 5 June 2026 replaced art. 28 from 8 September 2026; the rule since then is in lk-75196dff-6918-45a3-8d9f-dcc8cfd81037 and lk-c4d3f2fb-6464-4c41-9dc6-cdd8c2ac6947.",
+      "evidenceIds": ["e11", "e12", "e13", "e14"]
     }
   ],
   "quantities": [
@@ -172,5 +212,20 @@
     "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from flemish-enforcement-framework-decree-2023 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed.",
     "Change on 23 December 2026: the separate calculation for offences that carry only a fine, art. 69 of the Criminal Code, aggravating circumstances and the scope rule of art. 3 are now stated."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2023-09-08",
+      "evidenceIds": ["e11", "e1"],
+      "note": "Entry into force of the framework decree of 14 July 2023 in the Justel title block; the archived old art. 28 carries no amendment marker. For a given body of Flemish regulation it applied only from when a decree declared the framework decree applicable (art. 3)."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2026-09-08",
+      "evidenceIds": ["e13", "e12", "e14"],
+      "note": "Exclusive. Art. 28 was replaced by art. 74 of the decree of 5 June 2026, in force on 8 September 2026 (art. 87 of that decree). Which version applies to offences committed before that date and sanctioned later was not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

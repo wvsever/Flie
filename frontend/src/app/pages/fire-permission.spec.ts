@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { I18n } from '../i18n/i18n.service';
+import { shiftDays } from '../shared/today';
 import { must } from '../testing/must';
 import { settle } from '../testing/settle';
 import FirePermissionPageComponent from './fire-permission';
@@ -134,6 +135,42 @@ describe('FirePermissionPage', () => {
     for (const text of Object.values(SHEET_TEXT)) expect(text.signFire).toHaveLength(3);
   });
 
+  it('puts a covering letter in front, which names the law only where it can apply', async () => {
+    const letter = () => root().querySelector('[data-fire-letter]')?.textContent ?? '';
+    await open(PAGE({ record: RECORD }));
+    expect(letter()).toBe('');
+    box('covering letter').click();
+    await settle(fixture);
+    expect(letter()).toContain('Replace a flue, Bakery (synthetic), Mill Lane 4, 9000 Gent');
+    expect(letter()).toContain('On 9 February 2027');
+    expect(letter()).toContain('sign part 3');
+    expect(letter()).toContain('art. III.3-28');
+    expect(letter()).not.toContain('{');
+    // Before the sheet, so it prints first.
+    expect(root().querySelector('.fire-print > :first-child')).toBe(
+      root().querySelector('[data-fire-letter]'),
+    );
+    box('can cause fire').click();
+    await settle(fixture);
+    expect(letter()).not.toContain('part 3');
+    expect(letter()).not.toContain('art. III.3-28');
+    TestBed.resetTestingModule();
+    await open(PAGE({ record: { ...RECORD, customerEmploys: 'no' } }));
+    box('covering letter').click();
+    await settle(fixture);
+    expect(letter()).not.toContain('Code of well-being');
+    TestBed.resetTestingModule();
+    await open(PAGE({ record: RECORD, otherContractors: true }));
+    box('covering letter').click();
+    await settle(fixture);
+    expect(letter()).toContain('rules for construction sites');
+    expect(letter()).not.toContain('Code of well-being');
+    for (const { letter: text } of Object.values(SHEET_TEXT)) {
+      expect(text.planned).toMatch(/\{day\}.*\{work\}.*\{place\}/);
+      expect(text.subject).toContain('{work}');
+    }
+  });
+
   it('saves from the version seen, and refers to the recorded risk assessment', async () => {
     await open(PAGE({ record: RECORD }), [
       { id: 'r2', kind: 'toolbox-talk', subject: 'Ladders', doneOn: '2027-02-02' },
@@ -160,6 +197,21 @@ describe('FirePermissionPage', () => {
     expect(root().querySelector('[role=status]')?.textContent).toContain('Saved.');
   });
 
+  it('starts a crew message only when the work is planned today or tomorrow', async () => {
+    const link = () => root().querySelector('a.btn[href="/sites/s1"]');
+    await open(PAGE({ record: RECORD }));
+    expect(link()).toBeNull();
+    TestBed.resetTestingModule();
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
+      new Date(),
+    );
+    const { workOrder } = PAGE();
+    await open(
+      PAGE({ record: RECORD, workOrder: { ...workOrder, plannedOn: shiftDays(today, 1) } }),
+    );
+    expect(link()?.textContent).toContain('Write this to the crew');
+  });
+
   it('shows what someone else saved first', async () => {
     await open(PAGE({ record: RECORD }));
     must(root().querySelector('form')).dispatchEvent(new Event('submit'));
@@ -175,5 +227,30 @@ describe('FirePermissionPage', () => {
     await settle(fixture);
     expect(root().querySelector('[role=alert]')?.textContent).toContain('Someone else saved');
     expect(root().querySelector<HTMLTextAreaElement>('#fire-risks')?.value).toBe('Theirs');
+  });
+
+  it('keeps photos of the signed paper only as a company choice, once it is saved', async () => {
+    await open(PAGE({ record: RECORD, signedCopy: null }));
+    expect(root().querySelector('#fire-copy-heading')).toBeNull();
+    TestBed.resetTestingModule();
+    await open(PAGE({ signedCopy: { photos: [], ready: true } }));
+    expect(root().textContent).toContain('Save the fire permission first');
+    expect(root().querySelector('input[type=file]')).toBeNull();
+    TestBed.resetTestingModule();
+    await open(PAGE({ record: RECORD, signedCopy: { photos: ['f1'], ready: true } }));
+    expect(root().querySelector('img')?.getAttribute('src')).toBe(`${PATH}/photos/f1`);
+    expect(root().querySelector('input[type=file]')).not.toBeNull();
+    // Removing one reads the photos again and leaves what is typed.
+    const risks = must(root().querySelector<HTMLTextAreaElement>('#fire-risks'));
+    risks.value = 'Typed, not saved';
+    risks.dispatchEvent(new Event('input'));
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    must(root().querySelector<HTMLButtonElement>('flie-site-log-photos .link-button')).click();
+    http.expectOne({ method: 'DELETE', url: `${PATH}/photos/f1` }).flush({ removed: true });
+    await settle(fixture);
+    http.expectOne(PATH).flush(PAGE({ record: RECORD, signedCopy: { photos: [], ready: true } }));
+    await settle(fixture);
+    expect(root().querySelector('img')).toBeNull();
+    expect(risks.value).toBe('Typed, not saved');
   });
 });
