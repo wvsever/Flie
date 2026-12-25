@@ -1,0 +1,649 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-56419a6382432254f682e71c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "ea13c6262a7943e897a756a37853b492066cda4e",
+  "startedAt": "2026-12-24T23:57:37Z",
+  "completedAt": "2026-12-25T00:01:48Z",
+  "assigned": [
+    "lk-13e180eb-6e26-4309-a46a-b70024a7049e",
+    "lk-22eb521c-3aed-40cf-ba36-641d8dc01eea",
+    "lk-2a87b1a9-dcc4-4628-807a-84245eb11c35",
+    "lk-9ba98842-8e9f-4fc4-818f-6dc6c0bf2897",
+    "lk-adc7b0c5-d352-47ac-82ce-c7950679437f",
+    "lk-ae7bda90-71ef-4cf4-aadd-7320459958d5",
+    "lk-afe43b6f-01e9-4c94-866f-5a2b578bd34b",
+    "lk-ba18c6a4-7756-431e-a216-e2fc795e10c7",
+    "lk-bda88f6e-c65f-4d2e-a5aa-3cf8a4d7828e",
+    "lk-eb38a7bb-5d31-48ee-99b3-8de4dd9a837f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-13e180eb-6e26-4309-a46a-b70024a7049e",
+      "inputSha256": "99a0cb2f2de7358002d8e8a49e7d76e3685210c07b3554a26b7f27aeffb2c5ed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "Art. 49, par. 1 is read correctly (all seven deferred items, French/Dutch Book VI/V discrepancy confirmed against the ordinance's table of contents: Book V is conciliation, Book VI appeals). The Justel note under ordinance art. 95 (archived recopy brussels-public-road-works-ordinance-2018-recopy-2026-12) also records that arts. 84, 85, 86, 91, 2° and 95 were put in force on 25 March 2019 by the government decree of 14 February 2019, art. 13 (not archived). The record and its applicationFrom note present 1 October 2019 as the ordinance's start without mentioning that earlier partial commencement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a limitation: per the Justel note under ordinance art. 95 (secondary), arts. 84-86, 91, 2° and 95 were already in force from 25 March 2019 under the decree of 14 February 2019 (not archived); art. 49, par. 1 covers the rest.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa835f8a2b7d16e6e1a3db11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels government decree of 14 February 2019 on flat-rate compensation for businesses (art. 13 commencement; not archived)",
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived, only listed on Justel)"
+      ],
+      "attestation": {
+        "propositionSha256": "99a0cb2f2de7358002d8e8a49e7d76e3685210c07b3554a26b7f27aeffb2c5ed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Commencement of the Brussels road-works ordinance determines which permit, execution and sanction duties bind a construction company working on the Brussels public road.",
+        "blind": false
+      },
+      "notes": "Checked against Justel decree art. 49 and Gazette bilingual text; no amending or commencement decree on the Justel lists."
+    },
+    {
+      "propositionId": "lk-22eb521c-3aed-40cf-ba36-641d8dc01eea",
+      "inputSha256": "74e45d44e566b5dd8f536bb6174e164d126619b29f4ddd360233fff470998dfa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d56568041a2ddd1d46127620",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ba0fad098a0c94bdefe2224",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc4387c6c884ff5acf503195",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d031aa7b9f9882b85b46a34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-beb6e2c8a3e25ba1809cd722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c2e835144c9d0acd0c51b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9b1619366e665f504fdf46b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette annex 4, title III (image; only the unproofread OCR copy exists)",
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived, only listed on Justel)"
+      ],
+      "attestation": {
+        "propositionSha256": "74e45d44e566b5dd8f536bb6174e164d126619b29f4ddd360233fff470998dfa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction sites on the Brussels public road that interrupt pedestrian or cycle routes must provide a bypass corridor or diversion.",
+        "blind": false
+      },
+      "notes": "Art. 38 par. 1 and art. 3 checked in Justel and Gazette; Dutch rijbaan discrepancy confirmed; ordinance art. 53/54 scope read in the Justel recopy."
+    },
+    {
+      "propositionId": "lk-2a87b1a9-dcc4-4628-807a-84245eb11c35",
+      "inputSha256": "964cfdfd3b081349e74cab2c5ab30d66b11f607b109ce10ae2f40231558fce2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5890ac06eba668a44e6d8d03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-652246d115230c01f58d55da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8a120525edae776bfdc9b2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea182ef7feb53ac1c6b58435",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9b1619366e665f504fdf46b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived, only listed on Justel)"
+      ],
+      "attestation": {
+        "propositionSha256": "964cfdfd3b081349e74cab2c5ab30d66b11f607b109ce10ae2f40231558fce2e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company applying for a Brussels site execution permit must include these items in the application file.",
+        "blind": false
+      },
+      "notes": "Art. 19 checked in Justel and Gazette; coordination-report item bounded by the commencement limitation."
+    },
+    {
+      "propositionId": "lk-9ba98842-8e9f-4fc4-818f-6dc6c0bf2897",
+      "inputSha256": "252eb72de3eb659c03ee20b0da7d2829adcac3ba45380ab703741e837780d915",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The record joins two independently amendable commencement rules for two instruments: art. 49, par. 1 (entry into force of the ordinance of 3 May 2018 and its deferred parts) and art. 49, par. 2 (entry into force of the decree of 4 April 2019, the 1 December 2020 date and its deferred parts). The par. 1 part (title, action, exceptions[0], evidence e1-e4) states the same rule as the ACTIVE record lk-13e180eb-6e26-4309-a46a-b70024a7049e, which records par. 1 completely, so this record partially duplicates it while listing only some of the par. 1 exceptions ('among others').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Narrow this record to art. 49, par. 2 (decree commencement 1 October 2019; art. 39, par. 1, 1° and 2°, a) from 1 December 2020; arts. 8, Book II title 4, 33 and 46, par. 2, 2° deferred) and drop the par. 1 claims from title, actor, action and exceptions[0], keeping only a cross-reference to lk-13e180eb-6e26-4309-a46a-b70024a7049e, which keeps par. 1.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "applicationFrom is set to 2020-12-01, the start of two items of art. 39, whereas the rule recorded (the decree's commencement) applies from 1 October 2019; the note explains this, but the value reads as the record's own start.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "After narrowing to par. 2, set applicationFrom to 2019-10-01 and keep 1 December 2020 as a timing item.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9b1619366e665f504fdf46b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived, only listed on Justel)"
+      ],
+      "attestation": {
+        "propositionSha256": "252eb72de3eb659c03ee20b0da7d2829adcac3ba45380ab703741e837780d915",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Commencement dates decide which parts of the Brussels road-works decree bind a construction company working on the public road.",
+        "blind": false
+      },
+      "notes": "Justel and Gazette wording verified; finding is on atomicity/overlap only."
+    },
+    {
+      "propositionId": "lk-adc7b0c5-d352-47ac-82ce-c7950679437f",
+      "inputSha256": "4d6ffa74e64fcc64a222df93846af7fb831554a301c04c3218986b9ff4c2e37a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a2e3401c55042ec27595fa55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9c14daf0807501e45b8d666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-858044432f0a2192f1583ca4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35259ad53c3f063a5bc1c26d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a9e5b525b0c717925ff43bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49c4ab4b4082373e128a8136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9b1619366e665f504fdf46b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived, only listed on Justel)"
+      ],
+      "attestation": {
+        "propositionSha256": "4d6ffa74e64fcc64a222df93846af7fb831554a301c04c3218986b9ff4c2e37a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company whose road site triggered ex officio measures must reimburse within the deadline or bear the 15 % surcharge.",
+        "blind": false
+      },
+      "notes": "Art. 42 checked in Justel and Gazette (FR/NL); ordinance arts. 69-70 read in the Justel recopy."
+    },
+    {
+      "propositionId": "lk-ae7bda90-71ef-4cf4-aadd-7320459958d5",
+      "inputSha256": "75d3438a068ca72177077211667ff3cf8374dbda8d8659ba5ff42caae14d31d4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1977135873f09a92ec9c79a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-681c50a4a9f7b687ecc81a1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29bb94a4656a6e71b33425b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88496abff0d920ab7642a225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-558dac9ec1ffc68b3dac5726",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7e9e5194e185cdb6c55af8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d031aa7b9f9882b85b46a34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-beb6e2c8a3e25ba1809cd722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c2e835144c9d0acd0c51b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9b1619366e665f504fdf46b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived, only listed on Justel)"
+      ],
+      "attestation": {
+        "propositionSha256": "75d3438a068ca72177077211667ff3cf8374dbda8d8659ba5ff42caae14d31d4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction sites on the Brussels public road must not disrupt public transport or waste collection, or must follow the opinion procedure.",
+        "blind": false
+      },
+      "notes": "Art. 36 and art. 3 checked in Justel and Gazette; the unresolved FR/NL reading of the lapse is correctly kept open."
+    },
+    {
+      "propositionId": "lk-afe43b6f-01e9-4c94-866f-5a2b578bd34b",
+      "inputSha256": "cd70241fc81b1daa58b0c01d16411ef044a6350d780b656a40c5187c9b6b9cb9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 25 binds impetrants to 'the obligations that this Book imposes'. Decree Book III executes ordinance Book III, whose art. 53 (Justel recopy) disapplies that Book, unless otherwise stated, to sites exempt from both the execution permit and particular execution conditions, and whose art. 54 puts the Book's duties on the lead applicant for coordinated sites. The record does not mention this scope limit, unlike the sibling records on arts. 36 and 38.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add a limitation noting ordinance arts. 53 and 54 and that whether art. 53 limits decree art. 25 for sites exempt from both permit and particular conditions is not stated in either text.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5559f915ee645ed02f63b79c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29de35a79bb893bb79193cb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f873e140c1824a1ac779e8f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9b1619366e665f504fdf46b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived, only listed on Justel)"
+      ],
+      "attestation": {
+        "propositionSha256": "cd70241fc81b1daa58b0c01d16411ef044a6350d780b656a40c5187c9b6b9cb9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies executing road sites in Brussels must ensure road-user and resident safety and place signage with minimal hindrance.",
+        "blind": true
+      },
+      "notes": "Art. 25 checked in Justel and Gazette (FR/NL)."
+    },
+    {
+      "propositionId": "lk-ba18c6a4-7756-431e-a216-e2fc795e10c7",
+      "inputSha256": "f447279da7c744b9813b59fbca5ae07f1e2898e7858ce268d8d99d167002dbf9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-106c812036e82ff6d54f4aa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3604488a2211f9f6d1f152ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d773254bb67ab25b2378959",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca836b5a026bc74a530ca3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d031aa7b9f9882b85b46a34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-beb6e2c8a3e25ba1809cd722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c2e835144c9d0acd0c51b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9b1619366e665f504fdf46b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette annexes 3 and 4 (image; not readable in the archived extraction)",
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived, only listed on Justel)"
+      ],
+      "attestation": {
+        "propositionSha256": "f447279da7c744b9813b59fbca5ae07f1e2898e7858ce268d8d99d167002dbf9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The content of a Brussels site execution permit determines the measures a construction company must apply on site and the costs it bears.",
+        "blind": false
+      },
+      "notes": "Art. 22 and art. 3 checked in Justel and Gazette; Dutch item 2 says the replacement is imposed by the verzoeker, which looks like a translation slip; French followed."
+    },
+    {
+      "propositionId": "lk-bda88f6e-c65f-4d2e-a5aa-3cf8a4d7828e",
+      "inputSha256": "72f1e9840134a1202c7b29f9645b00628cd13d058594e85161fa6dc2de48ebca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96d3175ceddcc2a727518b63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-858044432f0a2192f1583ca4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a2a07d7d8478d7442d84e68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20593c0c10ea16f25e8dde37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived, only listed on Justel)"
+      ],
+      "attestation": {
+        "propositionSha256": "72f1e9840134a1202c7b29f9645b00628cd13d058594e85161fa6dc2de48ebca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Administrative fines on Brussels road-works sites that a construction company may incur are indexed under this formula.",
+        "blind": true
+      },
+      "notes": "Ordinance art. 81 par. 8 (both archived copies) and decree art. 44 checked; these are administrative fines, so Criminal Code Book I art. 78 does not apply."
+    },
+    {
+      "propositionId": "lk-eb38a7bb-5d31-48ee-99b3-8de4dd9a837f",
+      "inputSha256": "ccecfebeb77a2656c7cde57e74f6373b50217608bee08ee85698e0f1aa507567",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0da4c91b12d19f9941dbdb11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-411b7fe409af21d55216db6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56cde1a44a0e46a953e0e810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9b1619366e665f504fdf46b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived, only listed on Justel)"
+      ],
+      "attestation": {
+        "propositionSha256": "ccecfebeb77a2656c7cde57e74f6373b50217608bee08ee85698e0f1aa507567",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company filing a Brussels site declaration that occupies reserved parking or stops must add these items.",
+        "blind": false
+      },
+      "notes": "Art. 23 par. 2 checked in Justel and Gazette (FR/NL); taxi-directorate-only wording confirmed in both languages."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.1
+    }
+  ],
+  "notes": "Read the full Justel French text of the decree of 4 April 2019, the Justel Dutch ordinance recopy (arts. 2, 53-55, 69-70, 81, 91, 95 and table of contents), both Justel implementing-decree lists and all bundle passages. Members in knownReviewExposure are attested blind false."
+}

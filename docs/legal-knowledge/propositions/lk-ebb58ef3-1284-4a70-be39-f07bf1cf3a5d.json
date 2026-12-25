@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-ebb58ef3-1284-4a70-be39-f07bf1cf3a5d",
+  "kind": "financial",
+  "title": "ITC 1992 art. 550, seventh paragraph: petrol or diesel costs of a plug-in hybrid bought, leased or hired from 1 January 2023 to 30 June 2023 are deductible at no more than 50 pct., for taxable periods starting on or after 1 January 2026",
+  "jurisdiction": "BE",
+  "regulatoryIds": [],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "sourceSha256": "5aa080be6cdb28392a4e7d1f0dcdda25f4d5f54a95dfd3d1b8bc80976e739034",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het in het eerste lid vastgestelde tarief kan niet hoger zijn dan 50 pct. voor wat betreft de benzine- of dieselkosten met betrekking tot het gebruik van een vanaf 1 januari 2023 tot 30 juni 2023 aangekocht, geleased of gehuurd oplaadbaar hybridevoertuig."
+    },
+    {
+      "id": "e2",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "sourceSha256": "5aa080be6cdb28392a4e7d1f0dcdda25f4d5f54a95dfd3d1b8bc80976e739034",
+      "passageId": "p-11cc97f496b772ab84fd1b2c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De artikelen 56 tot 58 hebben uitwerking vanaf 1 januari 2026 en zijn van toepassing vanaf het aanslagjaar 2027 verbonden aan een belastbaar tijdperk dat ten vroegste aanvangt op 1 januari 2026."
+    }
+  ],
+  "actor": {
+    "text": "A taxpayer deducting petrol or diesel costs of a plug-in hybrid bought, leased or hired from 1 January 2023 to 30 June 2023.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "May not deduct those fuel costs at more than 50 pct., even where the formula of the first paragraph gives a higher rate.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Applies from assessment year 2027 linked to a taxable period starting on or after 1 January 2026.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Maximum 50 pct.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Archived texts: art. 550 of the Income Tax Code 1992 (ITC) as replaced by art. 58 of the Act of 10 February 2026 (various-fiscal-provisions-act-2026-02-10), and arts. 11 and 12 of the consolidated Act of 25 November 2021 (mobility-greening-act-2021-11-25). Dutch text only; the French text was not compared.",
+    "Split on 25 December 2026 from the compound record lk-8f265af6-6cb0-4886-81ef-917736f32785, which joined rules of art. 550 with different periods.",
+    "UNKNOWN: art. 11 of the Act of 25 November 2021 was written for art. 550 as inserted by art. 10 of that Act. Art. 58 of the Act of 10 February 2026 later replaced art. 550 and does not mention art. 11. The paragraphs and words that art. 11 changes are still in the same place in the replaced text, but no consolidated art. 550 for income year 2027 or later is archived that confirms the result.",
+    "UNKNOWN: art. 198bis excludes the third and fifth paragraphs by number. Art. 11 of the Act of 25 November 2021 renumbers the paragraphs of art. 550 from 1 January 2028, and no matching change of art. 198bis is archived. Which paragraphs art. 198bis excludes from then on is not settled. By the new numbering the seventh paragraph would become the fifth.",
+    "The 2026 text says 'tot 30 juni 2023', where the version of the Act of 18 December 2025 said 'tot en met 30 juni 2023'. Whether 30 June 2023 itself is included in 'tot' is not settled by the archived texts.",
+    "Other costs of these vehicles follow the general rate in lk-721a06a2-a02c-4532-875d-0a28bc4ade88. This cap is separate from the cap for vehicles acquired from 1 July 2023 (lk-5e1340aa-ccf4-414d-87b2-84c34978b92d, lk-9dcc1211-b620-4c89-826f-6cfaf8cfa7d3).",
+    "Income-tax rule for the taxpayer's own return, not a payroll, reimbursement or mileage rate. Flie does not compute taxes. Not legal advice and not an executable rule; empty arrays do not establish that no other condition or exception exists."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-8f265af6-6cb0-4886-81ef-917736f32785",
+      "evidenceIds": ["e1"],
+      "note": "Art. 550, seventh paragraph."
+    },
+    {
+      "type": "EXCEPTION_TO",
+      "target": "lk-721a06a2-a02c-4532-875d-0a28bc4ade88",
+      "evidenceIds": ["e1"],
+      "note": "Lower maximum for the fuel costs of these plug-in hybrids."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e2"],
+      "note": "Art. 59 of the Act of 10 February 2026: with effect from 1 January 2026, from assessment year 2027 linked to a taxable period that starts on or after that date. The start of the taxable period decides, not the date of the cost."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end in the archived text. Art. 11 of the Act of 25 November 2021 does not change this paragraph."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}
