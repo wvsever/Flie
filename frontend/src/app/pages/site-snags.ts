@@ -135,6 +135,11 @@ function reasonKey(status: number, reason: string | null): MessageKey {
       body.printing-snags * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-snags:has(.snag-handover)
+        :not(:has(.snag-handover), .snag-handover, .snag-handover *) {
+        display: none;
+      }
       body.printing-snags .snag-handover,
       body.printing-snags .snag-handover * {
         visibility: visible;

@@ -28,6 +28,8 @@ export interface TeamEmployment {
   readonly workerId: string;
   readonly workerName: string;
   readonly employer: 'own' | 'agency' | 'other' | null;
+  /** The agency, for the statement it needs for its own claim; null for everyone else. */
+  readonly agency: { readonly id: string; readonly name: string } | null;
   readonly startsOn: LocalDate;
   readonly endsOn: LocalDate | null;
 }

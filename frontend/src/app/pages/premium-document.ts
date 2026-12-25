@@ -37,6 +37,15 @@ import type { PremiumContent } from './premium-rules';
       body.printing-premium * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-premium:has(.premium-doc.premium-printed)
+        :not(
+          :has(.premium-doc.premium-printed),
+          .premium-doc.premium-printed,
+          .premium-doc.premium-printed *
+        ) {
+        display: none;
+      }
       body.printing-premium .premium-doc.premium-printed,
       body.printing-premium .premium-doc.premium-printed * {
         visibility: visible;

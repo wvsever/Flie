@@ -6,7 +6,7 @@ import { addDays } from '../../src/domain/timesheets';
 import worker from '../../src/worker/index';
 import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
 
-// ADR 0190: letters an administrator e-mails from Flie (BC54, BC64, BC66, BC69). Synthetic records
+// ADR 0190: letters an administrator e-mails from Flie (BC54, BC64, BC66, BC69, BC76). Synthetic records
 // and addresses; the mock provider sends nothing.
 const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
 const SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
@@ -16,7 +16,12 @@ const MAIL = {
   MAIL_FROM: 'Synthetic office <office@example.invalid>',
 } as const;
 const today = localDateIn(new Date(), 'Europe/Brussels');
-type Kind = 'street-invitation' | 'after-sales' | 'payment-reminder' | 'quotation-question';
+type Kind =
+  | 'street-invitation'
+  | 'after-sales'
+  | 'payment-reminder'
+  | 'quotation-question'
+  | 'contract-renewal';
 type Fields = Record<string, unknown>;
 
 let admin = '';
@@ -90,6 +95,22 @@ async function complaint(): Promise<string> {
      VALUES (?1, 'Example Street 1', ?2, 'Draught (synthetic)', 'undecided', 'new', ?3, ?3)`,
     id,
     today,
+    `${today}T09:00:00.000Z`,
+  );
+  return id;
+}
+
+async function contract(objectBy: string, renewalMonths: number | null = 12): Promise<string> {
+  const id = crypto.randomUUID();
+  await run(
+    `INSERT INTO maintenance_contracts (id, worksite_id, label, customer_kind, starts_on, ends_on,
+       renewal_months, object_by, created_at, updated_at)
+     VALUES (?1, ?2, 'Boiler (synthetic)', 'consumer', '2025-01-01', ?3, ?4, ?5, ?6, ?6)`,
+    id,
+    SITE,
+    addDays(today, 60),
+    renewalMonths,
+    renewalMonths === null ? null : objectBy,
     `${today}T09:00:00.000Z`,
   );
   return id;
@@ -216,6 +237,41 @@ describe('letters by e-mail', () => {
     // A letter goes with its record.
     await run('DELETE FROM after_sales_files WHERE id = ?', file);
     expect(await count("letter_mails WHERE kind = 'after-sales'")).toBe(0);
+  });
+
+  it('reminds a customer that a contract renews, and records the first day on it', async () => {
+    const id = await contract(addDays(today, 30));
+    const reminded = () =>
+      env.DB.prepare('SELECT reminded_on, version FROM maintenance_contracts WHERE id = ?')
+        .bind(id)
+        .first();
+    expect(await reason(send(letter('contract-renewal', id)))).toEqual([409, 'switched-off']);
+    await choose({ maintenanceRegister: true });
+    expect((await read('contract-renewal', id)).suggested).toBeNull();
+    // Refused by the provider: nobody was reminded.
+    const refused = letter('contract-renewal', id, { recipient: 'ann@refuse.example.invalid' });
+    expect(await json(await send(refused))).toMatchObject({ mail: { state: 'failed' } });
+    expect(await reminded()).toMatchObject({ reminded_on: null });
+    expect((await send(letter('contract-renewal', id))).status).toBe(201);
+    expect(await reminded()).toMatchObject({ reminded_on: today });
+    expect((await read('contract-renewal', id)).suggested).toBe('ann@example.invalid');
+
+    // A later letter keeps the first day, which is the one that counts.
+    await run(
+      'UPDATE maintenance_contracts SET reminded_on = ? WHERE id = ?',
+      addDays(today, -3),
+      id,
+    );
+    const before = await reminded();
+    expect((await send(letter('contract-renewal', id))).status).toBe(201);
+    expect(await reminded()).toEqual(before);
+    expect(await count("audit_events WHERE action = 'maintenance-contract.updated'")).toBe(1);
+
+    for (const closed of [await contract(addDays(today, -1)), await contract(today, null)])
+      expect(await reason(send(letter('contract-renewal', closed)))).toEqual([409, 'not-renewing']);
+    expect((await send(letter('contract-renewal', await contract(today)))).status).toBe(201);
+    await run('DELETE FROM maintenance_contracts WHERE id = ?', id);
+    expect(await count(`letter_mails WHERE contract_id = '${id}'`)).toBe(0);
   });
 
   it('sends nothing while it is off, not configured or in the demo', async () => {

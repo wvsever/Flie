@@ -16,7 +16,11 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 
 export type LetterKind =
-  'street-invitation' | 'after-sales' | 'payment-reminder' | 'quotation-question';
+  | 'street-invitation'
+  | 'after-sales'
+  | 'payment-reminder'
+  | 'quotation-question'
+  | 'contract-renewal';
 
 interface SentLetter {
   readonly id: string;
@@ -41,6 +45,7 @@ const REFUSALS = [
   'mail-not-configured',
   'site-archived',
   'not-waiting',
+  'not-renewing',
   'disputed',
   'nothing-open',
   'too-many-records',
@@ -207,7 +212,7 @@ export class LetterMail {
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
   readonly kind = input.required<LetterKind>();
-  /** The site, complaint, invoice or quotation version the letter is about. */
+  /** The site, complaint, invoice, quotation version or contract the letter is about. */
   readonly subjectId = input.required<string>();
   /** The subject and the text to start from; the office may change both. */
   readonly title = input.required<string>();

@@ -3,6 +3,7 @@
  * helpers the page uses. Records only: nothing here says a job is safe or may start.
  */
 import type { OutboxAction } from '../offline/outbox';
+import type { AsbestosRemoval } from './asbestos-removal-rules';
 
 export const ASBESTOS_ANSWERS = [
   'inventory',
@@ -59,6 +60,8 @@ export interface AsbestosPage {
     readonly region?: 'flanders' | 'brussels' | 'wallonia' | null;
   };
   readonly record: AsbestosRecord | null;
+  /** Own removal work, to administrators and the site's supervisor while recorded (ADR 0198). */
+  readonly removal?: AsbestosRemoval | null;
   readonly finds: readonly AsbestosFind[];
   readonly canEdit: boolean;
   readonly canReport: boolean;

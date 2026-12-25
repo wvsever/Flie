@@ -21,6 +21,8 @@ export interface SiteChoices {
   readonly signalChecklist: boolean;
   /** Photos of a signed fire permission (BC61, ADR 0189). */
   readonly signedPaperPhotos: boolean;
+  /** Asbestos the company removes itself; needs the asbestos questions too (BC48, ADR 0198). */
+  readonly asbestosRemoval: boolean;
   /** What may cost time or money on public works, recorded on site (BC43, ADR 0097). */
   readonly publicSiteEvents: boolean;
   /** The recovery year from 1 July instead of 1 April (ADR 0168). */
@@ -39,14 +41,15 @@ const CARDS: readonly {
   { card: 'pumpingLog', field: 'pumpingLog', off: 'choices.people.off' },
   { card: 'signalChecklist', field: 'signalChecklist', off: 'choices.people.off' },
   { card: 'signedPaperPhotos', field: 'signedPaperPhotos', off: 'choices.people.off' },
+  { card: 'asbestosRemoval', field: 'asbestosRemoval', off: 'choices.people.off' },
   { card: 'publicSiteEvents', field: 'publicSiteEvents', off: 'choices.publicSiteEvents.off' },
   { card: 'recoveryYear', field: 'recoveryYearJuly', off: 'choices.recoveryYear.off' },
 ];
 
 /**
- * Seven cards of Company choices (ADR 0045), each on its default until an administrator changes it:
+ * Eight cards of Company choices (ADR 0045), each on its default until an administrator changes it:
  * pollution, the signs around the work, pumping, the signal person's checklist, photos of
- * signed papers, events on public works and the recovery year. The page reads `values()` when it saves.
+ * signed papers, own asbestos removal, events on public works and the recovery year. The page reads `values()` when it saves.
  */
 @Component({
   selector: 'flie-company-choices-site',
@@ -153,6 +156,7 @@ export class CompanyChoicesSite {
       pumpingLog: stored.pumpingLog ?? false,
       signalChecklist: stored.signalChecklist ?? false,
       signedPaperPhotos: stored.signedPaperPhotos ?? false,
+      asbestosRemoval: stored.asbestosRemoval ?? false,
       publicSiteEvents: stored.publicSiteEvents ?? false,
       recoveryYearJuly: stored.recoveryYearJuly ?? false,
     };

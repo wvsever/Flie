@@ -361,6 +361,8 @@ export interface CompanyChoiceValues {
   readonly signalChecklist: boolean;
   /** Whether photos of a signed fire permission are kept, encrypted (BC61, ADR 0189). */
   readonly signedPaperPhotos: boolean;
+  /** Whether the company removes asbestos itself and records the notice (BC48, ADR 0198). */
+  readonly asbestosRemoval: boolean;
   /** Whether supervisors record events on public works from the site (BC43, ADR 0097). */
   readonly publicSiteEvents: boolean;
   /** Whether workers see their own catch-up rest on Today (BC22, ADR 0044). */
@@ -493,6 +495,7 @@ export type ChoiceCard =
   | 'pumpingLog'
   | 'signalChecklist'
   | 'signedPaperPhotos'
+  | 'asbestosRemoval'
   | 'publicSiteEvents'
   | 'workerCatchUp'
   | 'weatherReturn'
@@ -551,6 +554,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'pumpingLog',
   'signalChecklist',
   'signedPaperPhotos',
+  'asbestosRemoval',
   'publicSiteEvents',
   'workerCatchUp',
   'weatherReturn',
@@ -676,6 +680,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   pumpingLog: false,
   signalChecklist: false,
   signedPaperPhotos: false,
+  asbestosRemoval: false,
   publicSiteEvents: false,
   workerCatchUp: false,
   weatherReturn: false,
@@ -738,6 +743,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     pumpingLog: null,
     signalChecklist: null,
     signedPaperPhotos: null,
+    asbestosRemoval: null,
     publicSiteEvents: null,
     workerCatchUp: null,
     weatherReturn: null,
@@ -803,6 +809,7 @@ type Added = Pick<
   | SiteLogField
   | 'signalChecklist'
   | 'signedPaperPhotos'
+  | 'asbestosRemoval'
   | 'publicSiteEvents'
   | 'workerCatchUp'
   | 'weatherReturn'
@@ -895,6 +902,8 @@ function readAddedChoices(
   if (typeof signalChecklist !== 'boolean') return { field: 'signalChecklist' };
   const signedPaperPhotos = sent('signedPaperPhotos');
   if (typeof signedPaperPhotos !== 'boolean') return { field: 'signedPaperPhotos' };
+  const asbestosRemoval = sent('asbestosRemoval');
+  if (typeof asbestosRemoval !== 'boolean') return { field: 'asbestosRemoval' };
   const publicSiteEvents = sent('publicSiteEvents');
   if (typeof publicSiteEvents !== 'boolean') return { field: 'publicSiteEvents' };
   const workerCatchUp = sent('workerCatchUp');
@@ -935,6 +944,7 @@ function readAddedChoices(
       pumpingLog,
       signalChecklist,
       signedPaperPhotos,
+      asbestosRemoval,
       publicSiteEvents,
       workerCatchUp,
       weatherReturn,
@@ -949,7 +959,7 @@ function readAddedChoices(
  * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`,
  * `asbestosCheck`, `wasteRegister`, the pay records, the
  * privacy log or its years, `maintenanceRegister`, `afterSales` or its years, `energyEvidence`, `workerItems`, `officeMail`, `letterMails`, `customerDefects`, the equipment register, the
- * accident log or its years, the installer's notices or their years, the weather-list answer or a choice of BC50, BC51, BC55, BC81, BC82, BC92 or ADRs 0141 to 0144, 0150 to 0152, 0167 and 0168, from a page saved before that choice existed,
+ * accident log or its years, the installer's notices or their years, the weather-list answer or a choice of BC50, BC51, BC55, BC81, BC82, BC92 or ADRs 0141 to 0144, 0150 to 0152, 0167, 0168 and 0198, from a page saved before that choice existed,
  * keeps the current value; null clears the count to unknown.
  */
 export function readChoiceValues(
@@ -1335,6 +1345,7 @@ export function changedCards(
   if (differs('pumpingLog')) changed.push('pumpingLog');
   if (differs('signalChecklist')) changed.push('signalChecklist');
   if (differs('signedPaperPhotos')) changed.push('signedPaperPhotos');
+  if (differs('asbestosRemoval')) changed.push('asbestosRemoval');
   if (differs('publicSiteEvents')) changed.push('publicSiteEvents');
   if (differs('workerCatchUp')) changed.push('workerCatchUp');
   if (differs('weatherReturn')) changed.push('weatherReturn');

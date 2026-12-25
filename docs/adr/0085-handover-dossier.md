@@ -40,3 +40,7 @@ The dossier has a section with the project's product, as-built and maintenance d
 ## Amendment: one download (24 December 2026)
 
 The dossier also downloads as one ZIP file with the documents, photos and signatures the office ticks ([ADR 0195](0195-handover-files-in-one-download.md)). The signatures name who signed; the dossier's own CSV still holds no person's name.
+
+## Amendment: the coordinator's post-intervention file (24 December 2026)
+
+The safety coordinator's post-intervention file is a line of the dossier: a document once somebody adds it, "Not received" until then ([ADR 0198](0198-own-asbestos-removal-and-coordinator-file.md)). The page no longer names it as something Flie does not hold.

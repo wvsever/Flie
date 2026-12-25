@@ -17,8 +17,17 @@ import {
   type Read,
 } from './record-fields';
 
-/** What a document is: of a product, of the work as built, how to maintain it, or another one. */
-export const DOCUMENT_KINDS = ['product', 'as-built', 'manual', 'other'] as const;
+/**
+ * What a document is: of a product, of the work as built, how to maintain it, the safety
+ * coordinator's post-intervention file (ADR 0198), or another one.
+ */
+export const DOCUMENT_KINDS = [
+  'product',
+  'as-built',
+  'manual',
+  'post-intervention',
+  'other',
+] as const;
 export type DocumentKind = (typeof DOCUMENT_KINDS)[number];
 export type FileType = PhotoType | 'application/pdf';
 

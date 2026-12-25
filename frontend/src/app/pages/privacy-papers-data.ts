@@ -886,9 +886,9 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       },
     ],
     fixed: {
-      nl: 'Andere brieven zolang de klacht of de offerte waarover ze gaan, bewaard wordt',
-      fr: 'Les autres lettres aussi longtemps que la plainte ou le devis dont elles parlent',
-      en: 'Other letters as long as the complaint or quotation they are about is kept',
+      nl: 'Andere brieven zolang de klacht, de offerte of het onderhoudscontract waarover ze gaan, bewaard wordt',
+      fr: 'Les autres lettres aussi longtemps que la plainte, le devis ou le contrat d’entretien dont elles parlent',
+      en: 'Other letters as long as the complaint, quotation or maintenance contract they are about is kept',
     },
   },
   counterparties: {

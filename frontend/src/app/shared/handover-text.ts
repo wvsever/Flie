@@ -13,7 +13,7 @@ export class HandoverText {
   /** A listed certificate shows its name; everything else is as somebody wrote it. */
   name(line: DossierLine): string {
     if (line.section === 'energy') return this.word('energy.part', line.name);
-    if (line.section === 'documents' && line.state === 'not-recorded')
+    if (line.section === 'documents' && line.state !== 'present')
       return this.word('documents.kind', line.name);
     if (line.section !== 'certificates') return line.name;
     const [, kind = '', label = ''] = /^([a-z-]+)(?:: ([^]*))?$/.exec(line.name) ?? [];

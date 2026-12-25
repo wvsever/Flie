@@ -108,6 +108,8 @@ it('assembles every part and names what is not recorded', () => {
     'energy / glazing / not-recorded / 0 · Glass (demo)',
     'documents / product / not-recorded / ',
     'documents / as-built / not-recorded / ',
+    // Somebody else draws the coordinator's file up (ADR 0198).
+    'documents / post-intervention / not-received / ',
   ]);
 });
 

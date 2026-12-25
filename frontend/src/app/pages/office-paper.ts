@@ -33,6 +33,11 @@ import { I18n } from '../i18n/i18n.service';
       body.printing-office * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-office:has(.office-paper)
+        :not(:has(.office-paper), .office-paper, .office-paper *) {
+        display: none;
+      }
       body.printing-office .office-paper,
       body.printing-office .office-paper * {
         visibility: visible;

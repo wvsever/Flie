@@ -10,6 +10,7 @@ export const LETTER_KINDS = [
   'after-sales',
   'payment-reminder',
   'quotation-question',
+  'contract-renewal',
 ] as const;
 export type LetterKind = (typeof LETTER_KINDS)[number];
 
