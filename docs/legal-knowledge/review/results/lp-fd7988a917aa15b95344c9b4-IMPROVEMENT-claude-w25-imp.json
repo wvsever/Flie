@@ -1,0 +1,669 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fd7988a917aa15b95344c9b4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "633ef812752dcac2d394d817dcdcd943e0278e5d",
+  "startedAt": "2026-12-25T15:17:34Z",
+  "completedAt": "2026-12-25T15:32:22Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    }
+  ],
+  "assigned": [
+    "lk-1f30ead0-ad14-4960-b144-4017b8d51c1f",
+    "lk-2004d9b3-c754-40de-aca5-6af1a7c49b23",
+    "lk-2120cfb3-6ecb-476a-ba64-ad80b8d51c1d",
+    "lk-220ba3ed-d12c-4a32-bfa0-17a2b8d51c02",
+    "lk-23094e71-cba3-420e-b667-b22bb8d51c27",
+    "lk-26697241-2698-43d3-ade2-bc06a7c49b08",
+    "lk-26697241-2698-43d3-ade2-bc06a7c49b09"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1f30ead0-ad14-4960-b144-4017b8d51c1f",
+      "inputSha256": "09ac71eba2d1e458fe52af75a4822c6442c124a9ddf6e310d8c620224ec9b992",
+      "outputSha256": "49c42171a33d2dc0888ffa26e5bed2056620f4b3bb29a65f321dc59966439440",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.41.1.5 sits in Afdeling 5.41.1 of Chapter 5.41 (Textiel), which art. 5.41.1.1 limits to installations in rubric 41 of the classification list; the record states the scope only through the article number.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the prohibition applies to operators of textile installations in rubric 41 (art. 5.41.1.1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; the text supports it: art. 5.41.1.1 applies chapter 5.41 (heading 'TEXTIEL' in the Codex copy) to installations in rubric 41 (p-5af6cfb3d03e79ae17c7e034, p-3f4dac1c096c19567b1e9141). Actor, title and a new condition now state that scope.",
+          "resolutionEvidence": ["e1", "e2", "e3", "p-5af6cfb3d03e79ae17c7e034"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The quote is art. 5.41.1.5, § 4 of chapter 5.41 (Textiel), which art. 5.41.1.1 limits to installations in rubric 41 of the classification list; the record (title, actor 'operator in scope of article 5.41.1.5', action) states no sector limit and reads as a general ban on discharging such process baths.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the article and scope: VLAREM II art. 5.41.1.5, § 4 (chapter 5.41 textile, version from 1 March 2009, still in force on 13 December 2026): operators of textile installations in rubric 41 (art. 5.41.1.1) may not discharge process baths containing brominated flame retardants or antimony; add a condition 'installation in rubric 41'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted, same correction: title names art. 5.41.1.5, § 4 and chapter 5.41; actor and condition limited to rubric 41 installations (art. 5.41.1.5 heading 'vanaf 2009-03-01'; Codex copy of 13 December 2026 lists '01/03/2009 - ...'), with that currency entry in timing.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f30ead0ad14996071444017",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5af6cfb3d03e79ae17c7e034",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2a5e9be407513beec617d45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f4dac1c096c19567b1e9141",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ee20e5ed501a245ef32253b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "Classification list (indelingslijst) of the rubrics named in the scope article: not read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: scope article 5.41.1.1 (rubric 41), chapter heading and Codex currency entry added; actor, title and condition limited to rubric 41 installations."
+    },
+    {
+      "propositionId": "lk-2004d9b3-c754-40de-aca5-6af1a7c49b23",
+      "inputSha256": "617f317d9964b023c01230773c9dff0ef7fb6161beff8267c0c25d5193683224",
+      "outputSha256": "607dfbb4889d242b115914b2c2c4a5921670471160fe5d4a80a7dac7508d76bd",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 6.5.3.4 is in Afdeling 6.5.3 (storage installations with underground tanks) of Chapter 6.5, which art. 6.5.1.1 (version from 1 January 2025) limits to private storage installations whose heating-oil tank holds less than 5,000 kg and serves heating of a building used mainly as a dwelling; the record states a general rule for any tank at uplift risk.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit actor and conditions to underground tanks of private heating-oil storage installations under 5,000 kg within Chapter 6.5 (art. 6.5.1.1, Afdeling 6.5.3); keep the uplift-risk condition.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted; art. 6.5.1.1 (version from 1 January 2025) limits chapter 6.5 to private storage installations whose heating-oil tank holds less than 5,000 kg serving a property used mainly as a dwelling, and the Codex heading of section 6.5.3 reads 'Bepalingen voor opslaginstallaties met ondergrondse houders' (p-0f774482b41e248fe316019b, p-2017aed61506e6027dc736dd). Title, actor and a scope condition now state this; the uplift-risk condition is kept. The existing-tank exception of art. 6.5.7.1 (tanks first filled before 1 August 1995) was added.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e6", "e7", "e8", "p-ad2057b3fb29f367f1e29850"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 6.5.3.4 sits in section 6.5.3 (installations with underground tanks) of chapter 6.5, which art. 6.5.1.1 (version from 1 January 2025) limits to private storage installations whose heating-oil tank holds less than 5,000 kg and which serve heating of a building used mainly as a dwelling. The record's title ('Fuel tank') and actor ('party installing a tank') extend it to any tank.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the scope: VLAREM II art. 6.5.3.4 (Part 6, chapter 6.5, version from 1 March 2009, in force on 13 December 2026) for underground or pit-placed tanks of private heating-oil storage installations under 5,000 kg serving mainly residential heating (art. 6.5.1.1, art. 6.5.3.1); the duty is on whoever places and keeps the installation, placement being supervised by a recognised technician or environmental expert (art. 6.5.4.1).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted; same scope correction. The actor names the person placing the installation and the supervision by a recognised technician or environmental expert (art. 6.5.4.1, p-8c947bf759a4d40ece351b1a); the article itself names no addressee, so no wider 'keeping' duty is stated.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2004d9b3c754b0decca56af1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2017aed61506e6027dc736dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c947bf759a4d40ece351b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cc892f45fc83f89f3ac4353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-130414d4b37045b82d239545",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "Annex 5.17.2 and the codes of good practice referred to in art. 6.5.1.1: not read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: scope article 6.5.1.1, section 6.5.3 heading, supervised placement (art. 6.5.4.1) and existing-tank exception (art. 6.5.7.1) added; title and actor limited to chapter 6.5 installations with underground tanks."
+    },
+    {
+      "propositionId": "lk-2120cfb3-6ecb-476a-ba64-ad80b8d51c1d",
+      "inputSha256": "3587955f85ed27c34e5bf66e7b2eff2b278ff5226e944044eca617855bb6c66d",
+      "outputSha256": "79c4ee2b50bec8f810b496fbaab3a3926cac68bdaee4898bc4a9dfce8d7d64df",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.9.11.1 is in Afdeling 5.9.11 (additional conditions on manure treatment and/or processing at stables) of Chapter 5.9, which art. 5.9.1.1 limits to installations in subrubrics 9.1 to 9.9 and attached manure stores (28.2); the record applies the register duty to any operator treating or processing manure, including stand-alone rubric 28 installations governed elsewhere.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the actor to operators of animal-housing installations (subrubrics 9.1-9.9) that treat and/or process manure at the stables (Afdeling 5.9.11, art. 5.9.1.1).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted; art. 5.9.1.1 (version from 26 November 2022) applies chapter 5.9 to subrubrics 9.1 to 9.9 and attached manure stores of subrubric 28.2, and the Codex heading of section 5.9.11 reads 'Bijkomende voorwaarden met betrekking tot mestbewerking en/of mestverwerking bij stallen' (p-e441ea997c66d07e30e989d8, p-e7fb8ed43c6d5f0885c7a6f8). Actor and conditions are limited accordingly; stand-alone processing outside chapter 5.9 is stated as not covered.",
+          "resolutionEvidence": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 5.9.11.1 is in section 5.9.11 'additional conditions for manure treatment and/or processing at stables' of chapter 5.9 (Dieren), which art. 5.9.1.1 limits to installations in subrubrics 9.1-9.9 and attached manure stores of subrubric 28.2. The actor 'operator treating or processing manure' extends it to any manure processor, including stand-alone installations governed elsewhere (chapter 5.28).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: operator of a livestock installation (subrubrics 9.1-9.9, art. 5.9.1.1) that treats or processes manure at the stables (section 5.9.11); cite VLAREM II art. 5.9.11.1, version from 1 March 2009, in force on 13 December 2026.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted; same correction, with the article version (from 1 March 2009, '01/03/2009 - ...' in the Codex copy of 13 December 2026) in timing.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2120cfb36ecbd76aaa64ad80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e441ea997c66d07e30e989d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7fb8ed43c6d5f0885c7a6f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d87f0afa2dd79037ba300f82",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "Classification list (indelingslijst) of the rubrics named in the scope article: not read.",
+        "VLAREM II chapter 5.28 (including arts. 5.28.3.4.2 and 5.28.3.5.1 to 5.28.3.5.3 referred to in art. 5.9.11.2): not read for this record."
+      ],
+      "notes": "LR5 improvement 2026-12-25: scope article 5.9.1.1 and section 5.9.11 heading added; actor limited to chapter 5.9 installations treating or processing manure at the stables."
+    },
+    {
+      "propositionId": "lk-220ba3ed-d12c-4a32-bfa0-17a2b8d51c02",
+      "inputSha256": "412d3eca7865d50dd50ce65e0413b72e22e9c80a86bbcb453d9775149ad175bb",
+      "outputSha256": "6f19bc84719b2f419915b87271ef5958812e1fad9fadb74aa31b01993bb03e01",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.32.6.1 makes Afdeling 5.32.6 apply only to installations in subrubric 32.6 of the classification list (model-aircraft take-off and landing terrains); the record states the ban for any party operating model aircraft.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the actor to operators of model-aircraft terrains classified under subrubric 32.6 (art. 5.32.6.1).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted; art. 5.32.6.1 applies section 5.32.6 ('Modelvliegtuigen') to installations in subrubric 32.6 (p-53fc571570c220c1f8f84a0f, p-0957185b5815d68252349708). Actor, title and a condition now state that scope.",
+          "resolutionEvidence": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f2] The title calls the ban 'archived', but art. 5.32.6.3 is still in force in the codex of 13 December 2026 (original version, no start date in the codex).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Drop 'Archived' from the title and record the version as the original text still in force.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted; 'Archived' dropped from the title. The article has no start date in either archived copy and the Codex copy of 13 December 2026 lists it as '(... - ...)', which the timing entry records.",
+          "resolutionEvidence": ["e1", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 5.32.6.3 belongs to section 5.32.6 (Modelvliegtuigen), which art. 5.32.6.1 limits to installations in subrubric 32.6 of the classification list. The record's actor ('party operating model aircraft') and action make it a general ban on anyone flying model aircraft in nature and forest areas, which this text does not lay down.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: operator of a classified model-aircraft installation (subrubric 32.6, art. 5.32.6.1); action: all activities with model aircraft of that installation are prohibited in the nature and forest areas meant in the royal decree of 28 December 1972, the forest decree of 13 July 1990 and the act of 12 July 1973; the article has no recorded start date in Codex and is still listed on 13 December 2026.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted; same scope correction; the action names the three area instruments as the text does.",
+          "resolutionEvidence": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f2] The cited area instruments (royal decree of 28 December 1972, forest decree of 1990, nature conservation act of 1973) are not archived, so which areas are covered today cannot be checked here; say so in the limitations.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Kept as an unknown: the royal decree of 28 December 1972, the forest decree of 13 July 1990 and the act of 12 July 1973 are not archived; a limitation now says which areas are covered today is unknown.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 gpt-p1019-sync2-20261213 f1] Art. 5.32.6.1 applies the section to installations within rubric 32.6. The current record reads as a blanket prohibition on all model aircraft, potentially including construction surveying drones.",
+          "proposedCorrection": "Add evidence and condition for the classified installation scope and verify nature/forest designation dependencies and other applicable aviation rules; avoid assuming the section applies to all survey drones.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the scope condition (subrubric 32.6, art. 5.32.6.1) was added, and a limitation states that model aircraft or drones flown outside a classified installation, and aviation rules, are not covered; the unarchived area instruments are recorded as unknown.",
+          "resolutionEvidence": ["e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-220ba3edd12c3a323fa017a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53fc571570c220c1f8f84a0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0957185b5815d68252349708",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3f1a437051261009d9bab88",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "Classification list (indelingslijst) of the rubrics named in the scope article: not read.",
+        "Royal decree of 28 December 1972 on regional plans, forest decree of 13 July 1990 and act of 12 July 1973 on nature conservation: not archived, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: scope article 5.32.6.1 and section heading added; actor, title and condition limited to subrubric 32.6 installations; unarchived area instruments recorded as unknown."
+    },
+    {
+      "propositionId": "lk-23094e71-cba3-420e-b667-b22bb8d51c27",
+      "inputSha256": "3f637b1043483b7c0e143a4693c80389c1d8d50e7f337fe6ef7c5feaaf7ba164",
+      "outputSha256": "4a213f0d7a18d548a41d94209d3e4dc4248b20ecbd9728584b7b13bcf79920de",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record combines two rules with different actors: paragraphs 1-2 of art. 2.3.1bis/1 designate the guideline values of annex 2.3.1bis/1 as basic environmental quality standards for water sediments and say they are not soil-remediation criteria or targets, while paragraph 3 is a separate duty of the Flemish Government to evaluate and adjust the standards at least at each river-basin plan revision. The timing entry belongs only to the second rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) a definition of the water-sediment basic quality standards and their non-remediation status (e1, e2) and (b) a Flemish Government evaluation duty with its own timing (e3).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; the three paragraphs of art. 2.3.1bis/1 (p-23094e71cba3420ea667b22b) hold two rules: paragraphs 1-2 fix the status of the guideline values in annex 2.3.1bis, paragraph 3 is an evaluation task of the Flemish Government with its own timing. Split into lk-2337827a-fa00-4e06-97ef-eff42185c73f (paragraphs 1-2, definition) and lk-1b766a60-1bdd-49cf-b54f-7617c7038741 (paragraph 3, Flemish Government, timing). The original is marked SPLIT.",
+          "resolutionEvidence": ["e1", "e2", "e3", "p-23094e71cba3420ea667b22b"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f2] The actor 'party assessing water sediment quality' is not in the text; the designation has no addressee, and the evaluation duty falls on the Flemish Government.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Use no private actor for the definition and the Flemish Government for the evaluation duty.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted; lk-2337827a-fa00-4e06-97ef-eff42185c73f names no addressee, lk-1b766a60-1bdd-49cf-b54f-7617c7038741 names the Flemish Government.",
+          "resolutionEvidence": ["e1", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 2.3.1bis/1 holds three rules with different actors and effects, all merged into one 'definition': (1) the guideline values of annex 2.3.1bis/1 are the basic environmental quality standards for water sediments, to be achieved or maintained as far as possible; (2) they are not remediation criteria or remediation objectives under the soil decree of 27 October 2006; (3) the Flemish Government evaluates and where needed adjusts the standards periodically and at least when the river basin management plans are revised. The actor 'party assessing water sediment quality' cannot carry rule (3), and the timing applies only to (3).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into: (a) definition, VLAREM II art. 2.3.1bis/1, first and second paragraphs (version from 21 January 2011, in force on 13 December 2026): annex 2.3.1bis/1 guideline values are the basic EQS for water sediments and are not soil-remediation criteria or objectives; (b) government obligation, third paragraph: the Flemish Government evaluates and adjusts the standards at least at each river basin management plan revision (DABM art. 2.2.3, § 4).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; same split. The text supports two rules rather than three separate records: the non-remediation sentence qualifies the same guideline values in the same paragraph as their meaning, so paragraphs 1-2 stay together in lk-2337827a-fa00-4e06-97ef-eff42185c73f. The annex is cited as 'bijlage 2.3.1bis' as the article says (the Codex copy lists it as annex 2.3.1bis/1). DABM art. 2.2.3, § 4 is quoted in lk-1b766a60-1bdd-49cf-b54f-7617c7038741 and DABM art. 2.2.4 in lk-2337827a-fa00-4e06-97ef-eff42185c73f (p-bae0fcdf3ef16f734e8ffc04, p-81dafd99be0255975f368b79).",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-bae0fcdf3ef16f734e8ffc04",
+            "p-81dafd99be0255975f368b79"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 2.3.1bis/1 is in Title II chapter 2.3 (environmental quality standards, policy tasks); it imposes no duty on a private party assessing sediment quality.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted; neither successor names a private actor, and lk-1b766a60-1bdd-49cf-b54f-7617c7038741 states that the task places no duty on a company or person assessing water sediments.",
+          "resolutionEvidence": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt-p1019-sync2-20261213 f1] The first two paragraphs define environmental guideline values and their distinction from remediation criteria. The third assigns a separate evaluation duty to the Flemish Government. Combining them misattributes timing to the party assessing sediment.",
+          "proposedCorrection": "Keep the guideline interpretation as contextual research; separate the government evaluation obligation, preserve the original historical links and cite the DABM provisions.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the evaluation task is separated into lk-1b766a60-1bdd-49cf-b54f-7617c7038741 and the guideline status kept in lk-2337827a-fa00-4e06-97ef-eff42185c73f; the original keeps its text and history, and the DABM provisions (arts. 2.2.3, § 4 and 2.2.4) are cited from the archived decree.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-bae0fcdf3ef16f734e8ffc04",
+            "p-81dafd99be0255975f368b79"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[GPT-6.2 gpt-p1019-sync2-20261213 f2] The plan-revision cadence applies to the Flemish Government, not a contractor or generic sediment assessor.",
+          "proposedCorrection": "Move the cadence to the government proposition. No direct construction remediation duty follows from the guideline.",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the river-basin-plan cadence is in lk-1b766a60-1bdd-49cf-b54f-7617c7038741 only, with the Flemish Government as actor.",
+          "resolutionEvidence": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-23094e71cba3420ea667b22b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738c0b6bfb58582ed58ae2a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bae0fcdf3ef16f734e8ffc04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81dafd99be0255975f368b79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d1e4cfb7cd8830db6f07240",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "Annex 2.3.1bis (guideline values) and the soil decree of 27 October 2006: not read for these records.",
+        "River basin management plans and their revision dates: not read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split by paragraph into lk-2337827a-fa00-4e06-97ef-eff42185c73f (paragraphs 1-2) and lk-1b766a60-1bdd-49cf-b54f-7617c7038741 (paragraph 3); original marked SPLIT.",
+      "successorIds": [
+        "lk-2337827a-fa00-4e06-97ef-eff42185c73f",
+        "lk-1b766a60-1bdd-49cf-b54f-7617c7038741"
+      ]
+    },
+    {
+      "propositionId": "lk-26697241-2698-43d3-ade2-bc06a7c49b08",
+      "inputSha256": "e9eaedbf396874af0452ed184515641ab6fe9c489ae8b67a3a55778a00c581aa",
+      "outputSha256": "76c8b4dc026974fdea15082eab3c8c334838c87e6767af7cd7dee6b40c6442da",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The quoted point 6.1 is in annex 4.4.5, part B.II (fibre-counting method) for measuring asbestos emissions to air; the same leak-test rule appears at B.I point 7.1 for the gravimetric method. The record does not say which method or annex part it covers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name annex 4.4.5, part B.II, point 6.1 (fibre-counting method), note the identical B.I point 7.1, and link to the provision that requires one of the two methods for asbestos emission measurement.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; the title and conditions now name annex 4.4.5, part B, II (counted-fibre method), point 6.1, and art. 4.4.4.2, § 2, which requires the gravimetric or the counted-fibre method of annex 4.4.5 for asbestos emissions (p-054c2c42b0d559d89f1089df); a limitation notes the identical leak test of part B, I, point 7.1 (p-356339e7db841da8fc21be10).",
+          "resolutionEvidence": ["e1", "e2", "e3", "e6", "p-356339e7db841da8fc21be10"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation asks to confirm the annex: the passage is VLAREM II annex 4.4.5 ('Lucht: monstername en analysemethode asbest'), part B, II (counted-fibre method), point 6.1; art. 4.4.4.2, § 2 makes annex 4.4.5 the method (gravimetric or counted-fibre) for measuring asbestos emissions. Name this and drop 'Archived' from the title, since the annex is still listed in force on 13 December 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite VLAREM II annex 4.4.5, B, II, point 6.1, applied through art. 4.4.4.2, § 2, when the counted-fibre method is used for asbestos emissions from an installation's discharge duct.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; annex 4.4.5 (Codex title 'Lucht: monstername en analysemethode asbest'), part B, II, point 6.1, applied through art. 4.4.4.2, § 2, for an air sample from a duct emitting asbestos dust; 'Archived' dropped from the title, and the blank start date of the annex is stated.",
+          "resolutionEvidence": ["e1", "e2", "e4", "e5", "e6", "e8"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence/0",
+          "explanation": "[GPT-6.2 gpt-p1019-sync2-20261213 f1] The extraction's inherited article label is unreliable. Official consolidated text identifies Annex 4.4.5 part II §6.1 for the fibre-counting method, rather than bathing water art. 2.3.7.9.1.",
+          "proposedCorrection": "Acquire correctly attributed annex evidence and verify the main-text applicability provision. Preserve the whole-line test, sealing the sampling head and operating the pump, and maximum 1% of normal sampling flow. Do not apply to ordinary worker exposure measurements.",
+          "evidenceIds": ["e1"],
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted as to the label; the passage ID itself is the correct generated text range of annex 4.4.5, part B, II, points 6 to 9 (p-26697241269883d3ade2bc06), and the quoted text matches it. The record now binds the annex heading, part B and part II headings and art. 4.4.4.2, §§ 2 and 4 as evidence, states that the 'Art. 2.3.7.9.1' label of the passage index is an extraction artefact, keeps the whole-line test, sealing and 1% limit, and says workplace or ambient measurements are not covered.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26697241269883d3ade2bc06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-304fc4986021f55039ae74ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-356339e7db841da8fc21be10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56c3bdc57df0cc3b765c7968",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e1ff4e96fbc29c823ef3fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-054c2c42b0d559d89f1089df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-381c7dbe6281b0b164472406",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8a8efde66e8b64ed8fea2b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "Directive 87/217/EEC ('de richtlijn') and Directive 83/477/EEC referred to in annex 4.4.5: not read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: annex 4.4.5 part B, II and art. 4.4.4.2 §§ 2 and 4 bound as evidence; title, actor and conditions name the annex and the counted-fibre method."
+    },
+    {
+      "propositionId": "lk-26697241-2698-43d3-ade2-bc06a7c49b09",
+      "inputSha256": "5b6f55fc52029411fb27efd81812c2de4af10e52df800519df846b2028ca3ed3",
+      "outputSha256": "b48a23b2b27dacd45e48480a7c48a3f688d0d246bc93c312e5c04cfd0c8d5aa2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Point 6.3 belongs to annex 4.4.5, part B.II (fibre-counting method); the 100-600 fibres/mm² loading applies only when that method is used, while the gravimetric method (B.I 7.3) uses a weighing-based duration rule. The record does not say so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the rule applies to sampling under the fibre-counting method of annex 4.4.5, part B.II.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; a condition states that the rule applies when the counted-fibre method of annex 4.4.5, part B, II is used, and a limitation notes that the gravimetric method uses a different duration rule (part B, I, point 7.3: enough material for weighing; p-356339e7db841da8fc21be10).",
+          "resolutionEvidence": ["e1", "e2", "e3", "e6", "p-356339e7db841da8fc21be10"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation asks to confirm the annex: the passage is VLAREM II annex 4.4.5 ('Lucht: monstername en analysemethode asbest'), part B, II (counted-fibre method), point 6.3; art. 4.4.4.2, § 2 makes annex 4.4.5 the method (gravimetric or counted-fibre) for measuring asbestos emissions. Name this and drop 'Archived' from the title, since the annex is still listed in force on 13 December 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite VLAREM II annex 4.4.5, B, II, point 6.3, applied through art. 4.4.4.2, § 2, when the counted-fibre method is used for asbestos emissions from an installation's discharge duct.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; annex 4.4.5, part B, II, point 6.3, applied through art. 4.4.4.2, § 2, for an air sample from a duct emitting asbestos dust; 'Archived' dropped from the title, and the blank start date of the annex is stated.",
+          "resolutionEvidence": ["e1", "e2", "e4", "e5", "e6", "e8"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence/0",
+          "explanation": "[GPT-6.2 gpt-p1019-sync2-20261213 f1] The extraction inherited an incorrect article label. The official text places this requirement in Annex 4.4.5 part II §6.3, an emission sampling procedure.",
+          "proposedCorrection": "Bind actual annex evidence and scope. Preserve the process and nozzle dependent sampling duration, representativeness and loading of 100–600 countable fibres/mm² on the filter; this is not an ambient or occupational concentration limit.",
+          "evidenceIds": ["e1"],
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted as to the label; the passage ID is the correct generated text range of annex 4.4.5, part B, II, points 6 to 9 (p-26697241269883d3ade2bc06). The record now binds the annex, part B and part II headings and art. 4.4.4.2, §§ 2 and 4, states the label artefact, keeps the process- and nozzle-dependent duration, representativeness and the 100 to 600 fibres/mm² loading, and says workplace or ambient measurements are not covered.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26697241269883d3ade2bc06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-304fc4986021f55039ae74ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-356339e7db841da8fc21be10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56c3bdc57df0cc3b765c7968",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e1ff4e96fbc29c823ef3fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-054c2c42b0d559d89f1089df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-381c7dbe6281b0b164472406",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8a8efde66e8b64ed8fea2b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "Directive 87/217/EEC ('de richtlijn') and Directive 83/477/EEC referred to in annex 4.4.5: not read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: annex 4.4.5 part B, II and art. 4.4.4.2 §§ 2 and 4 bound as evidence; title, actor and conditions name the annex and the counted-fibre method."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10164 propositions, worktree at main 633ef812752d with the corrections and 2 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10164 records, 4525 edges, 0 errors, 0 dependency cycles, 70 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-cd216b65-2e11-45d4-96e0-ce39887e9794 and validate.history fr-f078f344-f36a-4ee2-af3c-23d398e629cd",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 9 records at main 633ef812752d, no error or warning diagnostics; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-fd7988a917aa15b95344c9b4, fence 2951 (scope improvement:lp-b0ad4a1e752a35ee342f82e7), routed by improvement.plan fr-85cc6399-f340-4a7d-a0c8-6ea16f1d8e01. All MAJOR and MINOR findings of the published INITIAL_REVIEW results named in the plan handled; one bounded (unarchived area instruments), none dismissed. lk-23094e71 split into lk-2337827a-fa00-4e06-97ef-eff42185c73f and lk-1b766a60-1bdd-49cf-b54f-7617c7038741 (review null, no secondOpinions); six records corrected. No typed edge in the corpus points to lk-23094e71. Records not edited (outside the package) with the same missing scope: lk-48bcf631-5399-4706-a791-82abc9e62d12, lk-df5211b6-97bf-4147-a795-cc1bc9e62d13 and lk-d0738024-aea3-4d32-a4d4-e5b0c9e62d14 (art. 5.41.1.5 §§ 1-3, actor 'Operator within article 5.41.1.5 scope' without rubric 41) and lk-02d6e8b8-c0f9-4d5b-a19c-4436a7c49b1e (art. 5.32.6.2, without the subrubric 32.6 scope of art. 5.32.6.1)."
+}

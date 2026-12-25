@@ -1,0 +1,577 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3a26cb5886a0f7770d3837d0",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "633ef812752dcac2d394d817dcdcd943e0278e5d",
+  "startedAt": "2026-12-25T15:17:32Z",
+  "completedAt": "2026-12-25T15:34:13Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26",
+      "sourceSha256": "d2ce204830db6c30b638ba103436b8a9201d4a8b958864c1bb125f3665033a9b"
+    }
+  ],
+  "assigned": [
+    "lk-101f5dba-5413-4e65-b3c2-0ff9b8d51c1a",
+    "lk-1054aa7f-3fee-4a3a-9a35-68905d3d8f10",
+    "lk-12bff5a6-3d0f-468c-b815-4a56b8d51c03",
+    "lk-1a6cb9a1-435e-4806-ae6c-1553a7c49b1b",
+    "lk-1e20de52-7da9-406b-a457-2687c9e62d0c",
+    "lk-1e6df3ba-811c-4a32-b432-e45cfde73ec7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-101f5dba-5413-4e65-b3c2-0ff9b8d51c1a",
+      "inputSha256": "6bca2d78125e488228d1b4ee919c16b2c5becd2571c87b4da74bd72f488b0d15",
+      "outputSha256": "b030a193ad0a2ca336f5226114b3df8da84f49acb5db77656a23b2ab0f118771",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus a f1] Art. 5.2.5.1.1 (version from 23 February 2017, p-a141c62ce520c22f5603ea60) makes the rubric 2.3.7 a) installations (dredging-spoil monolandfills) meet the subsection conditions 'unless otherwise provided in the applicable regulations or in the environmental permit' and lets the permit derogate from the conditions of section 5.2.5 provided Directive 1999/31/EC is complied with. The record states the cost-charging duty without this reservation and permit derogation, so it overstates the duty as unconditional.",
+          "proposedCorrection": "Add an exception: unless otherwise provided in the applicable regulations or the environmental permit; the permit may derogate from section 5.2.5 if Directive 1999/31/EC is complied with (art. 5.2.5.1.1).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 5.2.5.1.1 (version from 23 February 2017) subjects rubric 2.3.7, a) installations to the subsection's conditions 'Tenzij anders bepaald in de toepasselijke reglementeringen of in de omgevingsvergunning' and lets the permit derogate from section 5.2.5 if Directive 1999/31/EC is complied with. Both added as exceptions (e5, e6).",
+          "resolutionEvidence": ["e5", "e6", "p-a141c62ce520c22f5603ea60"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus a f2] Art. 5.2.5.1.2 sits in section 5.2.5 'Monostortplaatsen voor baggerspecie afkomstig uit de oppervlaktewateren behorende tot het openbaar hydrografisch net' (rubric 2.3.7 a)); the record says 'Landfill operator' generally. The parallel duty for ordinary landfills is art. 5.2.4.0.2 (p-11f2cb39cdf57584964c7aad), which this record does not cite.",
+          "proposedCorrection": "Name the scope: operator of a monolandfill for dredging spoil (section 5.2.5, rubric 2.3.7 a)), cite art. 5.2.5.1.2 in the title, and leave ordinary landfills to art. 5.2.4.0.2.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actor and title now name the operator of a monolandfill for dredging spoil (section 5.2.5 heading quoted as e7; rubric 2.3.7, a) via e5) and cite art. 5.2.5.1.2; a limitation leaves landfills in general to art. 5.2.4.0.2, which states the same three cost components.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e7",
+            "p-a0b74376fdcf3c78108c966e",
+            "p-11f2cb39cdf57584964c7aad"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus b f1] Art. 5.2.5.1.2 sits in section 5.2.5 (monolandfills for dredging spoil from the public hydrographic network; scope art. 5.2.5.1.1, rubric 2.3.7 a)); the record says 'landfill operator' generally. The same cost rule for landfills in general is art. 5.2.4.0.2 (in force, not cited), so the substance holds but the evidence scope is narrower than the wording.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the dredging-spoil monolandfill scope (art. 5.2.5.1.1, rubric 2.3.7 a)) or add art. 5.2.4.0.2 as evidence for landfills in general.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same scope correction: dredging-spoil monolandfill scope named (art. 5.2.5.1.1, rubric 2.3.7, a), section 5.2.5 heading); art. 5.2.4.0.2 for landfills in general named in a limitation, not cited as evidence.",
+          "resolutionEvidence": ["e5", "e7", "p-a0b74376fdcf3c78108c966e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-101f5dba5413be6563c20ff9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a141c62ce520c22f5603ea60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b74376fdcf3c78108c966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11f2cb39cdf57584964c7aad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "Directive 1999/31/EC on the landfill of waste (and its amendment by Directive (EU) 2018/850): not archived, not read.",
+        "VLAREM II annex 1, rubric 2.3.7, a): not read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: scope narrowed to section 5.2.5 and the art. 5.2.5.1.1 reservation and permit derogation added."
+    },
+    {
+      "propositionId": "lk-1054aa7f-3fee-4a3a-9a35-68905d3d8f10",
+      "inputSha256": "c713f6da393056a700ecfe672334b1f491531dd9b3821482cad622991764939a",
+      "outputSha256": "e9714cd0cab296bb8805420c08751c1a651ed9a685cd04745d2f620c2473a6b4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f1] The 13 December 2026 Codex consolidation lists arts. 5.53.6.1.1 and 5.53.6.1.4 only in their version from 8 April 2025 without an end date, so the 'not verified' note can be narrowed.",
+          "proposedCorrection": "State that the version from 8 April 2025 is still shown as current in the Codex consolidation of 13 December 2026.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both successors state that the Codex consolidation of 13 December 2026 shows arts. 5.53.6.1.1 and 5.53.6.1.4 only in their version from 8 April 2025 (checked: one version each, 'vanaf 2025-04-08').",
+          "resolutionEvidence": ["p-de0cff12491d34fb83946353", "p-0e9109faa33135c3fdee6c26"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f2] Rubric 53.2 is in annex 1 (classification list) of VLAREM II, which is archived (p-e81a5ebb6b77c37ef6410193: 'bemaling die technisch noodzakelijk is voor de verwezenlijking van werken of de aanleg van nutsvoorzieningen'), not an unchecked VLAREM I text.",
+          "proposedCorrection": "Replace the VLAREM I note by a reference to VLAREM II annex 1, subrubric 53.2.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The VLAREM I note is replaced in both successors by VLAREM II annex 1, subrubric 53.2, quoted from p-e81a5ebb6b77c37ef6410193 ('bemaling die technisch noodzakelijk is voor de verwezenlijking van werken of de aanleg van nutsvoorzieningen ...').",
+          "resolutionEvidence": ["p-e81a5ebb6b77c37ef6410193"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] The venting-system rule derogates from art. 5.53.3.1 (tapping point before the meter), not from the per-aquifer volume measurement duty in the action; listing it as an exception to the action blurs the logic. Limitation 1 can now state that the Codex consolidation of 13 December 2026 still shows art. 5.53.6.1.4 in its version from 8 April 2025, open-ended.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Describe e4 as a derogation from art. 5.53.3.1 on what counts as a tapping point, and update the currency limitation.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The venting-system rule ('In afwijking van artikel 5.53.3.1 wordt een ontluchtingssysteem bij bovengrondse pompen niet beschouwd als een aftappunt') is now its own record, lk-bdd426a5-aed7-4e8d-bca6-57e3ae16156a, as a derogation from art. 5.53.3.1 (EXCEPTION_TO lk-33691ffe-4944-446a-9ff3-45331b83ccfe); the currency limitation is updated.",
+          "resolutionEvidence": ["p-de0cff12491d34fb83946353", "p-c6ae632584b3dad89292cb6d"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[GPT-6.2 chatgpt-p1020-20261214-2105 f1] The first paragraph requires measurement of two water volumes per aquifer in addition to art. 5.53.3.1; the second defines a conditional derogation from tapping-point treatment for an above-ground pump venting system. The latter is not an exception to the additional measurement duty.",
+          "proposedCorrection": "Separate the additional measurement requirement (including art. 5.53.3.2 meter type and permit exception) from the conditional venting-system rule under art. 5.53.3.1. Preserve both leak-tight sealing and attached grid/equivalent conditions, and put maximum 50 x 50 mm in structured quantities.",
+          "evidenceIds": ["e3", "e4"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the text supports it: the first paragraph (additional measurement per aquifer, 'Met behoud van de toepassing van artikel 5.53.3.1', with the art. 5.53.3.2 meter unless the permit states otherwise) and the second paragraph (venting system not a tapping point, 'In afwijking van artikel 5.53.3.1') have separate objects. Split into lk-fbb90ab0-1e1b-48d1-8452-4bcf1d9ab7b4 (first paragraph, with the art. 5.53.3.2 meter list) and lk-bdd426a5-aed7-4e8d-bca6-57e3ae16156a (second paragraph, both conditions kept, 50 x 50 mm in quantities). The original is marked SPLIT.",
+          "resolutionEvidence": ["p-de0cff12491d34fb83946353", "p-7ee5286c659bd263c4a4e843"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de0cff12491d34fb83946353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ee5286c659bd263c4a4e843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6ae632584b3dad89292cb6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e81a5ebb6b77c37ef6410193",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-33691ffe-4944-446a-9ff3-45331b83ccfe": "1bd22ec3abc438603e6ea70bb8e81372e19a9218786c53314437b6d2d5193647"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used."
+      ],
+      "successorIds": [
+        "lk-fbb90ab0-1e1b-48d1-8452-4bcf1d9ab7b4",
+        "lk-bdd426a5-aed7-4e8d-bca6-57e3ae16156a"
+      ],
+      "notes": "LR5 improvement 2026-12-25: split by paragraph into lk-fbb90ab0-1e1b-48d1-8452-4bcf1d9ab7b4 (first paragraph, additional measurement and meter type) and lk-bdd426a5-aed7-4e8d-bca6-57e3ae16156a (second paragraph, venting system not a tapping point); original marked SPLIT."
+    },
+    {
+      "propositionId": "lk-12bff5a6-3d0f-468c-b815-4a56b8d51c03",
+      "inputSha256": "3d36e3bb8a7c491431debdc02c6f5dcd1eb9a5955e8c3aeab788998a1f8ad8ac",
+      "outputSha256": "e61eac04e74bad8e065f62d5cdd95a82cf70d106a8982c8f04fb98bed02bb5ea",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[GPT-6.2 gpt-p1019-sync2-20261213 f1] Flemish art. 2.7.1.2 states annual permit-count reporting and triennial forwarding as part of art. 2.7.1.1; Directive (EU) 2018/850 replaced art. 15 of Directive 1999/31/EC with calendar-year data reporting. The two regimes must be reconciled, not automatically treated as repealed.",
+          "proposedCorrection": "Verify current consolidated Flemish arts. 2.7.1.1/2, Decision 2003/33/EC annex point 2 and amended EU art. 15 with implementing acts; distinguish the domestic OVAM obligation from EU Member State reporting. Preserve uncertainty regarding the domestic cadence until verified.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "STALE_VERSION",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The Flemish texts were checked: the Codex consolidation of 13 December 2026 still shows art. 2.7.1.2 only in its version from 1 August 2006 (annual report, three-yearly forwarding) and art. 2.7.1.1 in its version from 20 September 2013 (three-yearly report within nine months, § 2). Directive 1999/31/EC, its amendment by Directive (EU) 2018/850 and Decision 2003/33/EC are not archived, so whether the EU cadence changed is recorded as unknown in both successors; the record is not treated as repealed and the domestic OVAM duty is kept apart from EU Member State reporting.",
+          "resolutionEvidence": [
+            "p-12bff5a63d0fd68cf8154a56",
+            "p-84d4d6cac29cc2a747f53246",
+            "p-47dc5c3f1c8d1821cb3ae67d",
+            "p-568ce5b100224ef36e29b7f0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt-p1019-sync2-20261213 f2] The annual count of derogation permits and forwarding reports every three years are distinct reporting steps and cadences.",
+          "proposedCorrection": "Explicitly count permits issued pursuant to art. 5.2.4.1.6 §2 only, and separate forwarding obligation with its verified timing; neither is a direct contractor duty.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the two paragraphs of art. 2.7.1.2 are separate steps with their own cadence. Split into lk-62bb2f9c-7d54-4153-8be5-54cd99e2df7e (yearly report, counting only permits issued under art. 5.2.4.1.6 § 2, quoted as context) and lk-ed7cc86b-232b-4681-b7d5-4771d0411645 (three-yearly forwarding as part of the art. 2.7.1.1 report, with its nine-month deadline). Both state that this is an OVAM duty, not a duty of a landfill operator or a construction company. The original is marked SPLIT.",
+          "resolutionEvidence": [
+            "p-12bff5a63d0fd68cf8154a56",
+            "p-16f0a978c65455df75aa2af3",
+            "p-84d4d6cac29cc2a747f53246",
+            "p-47dc5c3f1c8d1821cb3ae67d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12bff5a63d0fd68cf8154a56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16f0a978c65455df75aa2af3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84d4d6cac29cc2a747f53246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47dc5c3f1c8d1821cb3ae67d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "Directive 1999/31/EC on the landfill of waste (and its amendment by Directive (EU) 2018/850): not archived, not read.",
+        "Council Decision 2003/33/EC (annex, point 2): not archived, not read.",
+        "Commission implementing acts on landfill reporting: not archived, not read."
+      ],
+      "successorIds": [
+        "lk-62bb2f9c-7d54-4153-8be5-54cd99e2df7e",
+        "lk-ed7cc86b-232b-4681-b7d5-4771d0411645"
+      ],
+      "notes": "LR5 improvement 2026-12-25: split by paragraph into lk-62bb2f9c-7d54-4153-8be5-54cd99e2df7e (yearly report) and lk-ed7cc86b-232b-4681-b7d5-4771d0411645 (three-yearly forwarding); original marked SPLIT."
+    },
+    {
+      "propositionId": "lk-1a6cb9a1-435e-4806-ae6c-1553a7c49b1b",
+      "inputSha256": "f481f1c0411aa462529456a504179c1e31ac5d0ba365207d02478a93db0c628c",
+      "outputSha256": "5144fd7196d46b6c33cd4eae225ffcb1d508138565153b326fe79ca4f0a66a2f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] Art. 5.2.5.1.1 (version from 23 February 2017, p-a141c62ce520c22f5603ea60) makes the rubric 2.3.7 a) installations (dredging-spoil monolandfills) meet the subsection conditions 'unless otherwise provided in the applicable regulations or in the environmental permit' and lets the permit derogate from the conditions of section 5.2.5 provided Directive 1999/31/EC is complied with. The minimum 30-year aftercare period is stated without the possibility of a permit derogation.",
+          "proposedCorrection": "Add an exception: the environmental permit may derogate from section 5.2.5 provided Directive 1999/31/EC is complied with (art. 5.2.5.1.1, second subparagraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the second paragraph of art. 5.2.5.1.1 lets the environmental permit derogate from the conditions of section 5.2.5 (which includes art. 5.2.5.6.3) if Directive 1999/31/EC is complied with; added as an exception (e3).",
+          "resolutionEvidence": ["e3", "p-a141c62ce520c22f5603ea60"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus a f2] Section 5.2.5 concerns monolandfills for dredging spoil from the public hydrographic network (rubric 2.3.7 a)); the actor 'party responsible' should be the operator, who under art. 5.2.5.6.1 § 6 (p-26dd741f6ad82f1f9da3c647) remains responsible for aftercare.",
+          "proposedCorrection": "Actor: operator of a dredging-spoil monolandfill (section 5.2.5); cite art. 5.2.5.6.3 § 1 in the title.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actor is now the operator of a dredging-spoil monolandfill (section 5.2.5 heading, e4), who remains responsible for aftercare under art. 5.2.5.6.1 § 6 (e2, passage p-8e03b3f10bf498a4c9662676; the reviewer's ID p-26dd741f6ad82f1f9da3c647 is the article heading only); the title cites art. 5.2.5.6.3 § 1.",
+          "resolutionEvidence": [
+            "e2",
+            "e4",
+            "p-8e03b3f10bf498a4c9662676",
+            "p-a0b74376fdcf3c78108c966e"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 5.2.5.6.3 is in section 5.2.5 (monolandfills for dredging spoil from the public hydrographic network); 'monolandfill' alone could be read to cover other monolandfills (e.g. asbestos cement) governed by section 5.2.4, whose aftercare rule for category 1-3 landfills also states at least 30 years.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say 'dredging-spoil monolandfill (VLAREM II section 5.2.5)'.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title now reads 'monolandfill for dredging spoil, section 5.2.5'; a limitation says other monolandfills and landfills fall under section 5.2.4.",
+          "resolutionEvidence": ["e4", "p-a0b74376fdcf3c78108c966e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a6cb9a1435e28069e6c1553",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e03b3f10bf498a4c9662676",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a141c62ce520c22f5603ea60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b74376fdcf3c78108c966e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "Directive 1999/31/EC on the landfill of waste (and its amendment by Directive (EU) 2018/850): not archived, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: scope narrowed to section 5.2.5, operator named as actor and the art. 5.2.5.1.1 permit derogation added."
+    },
+    {
+      "propositionId": "lk-1e20de52-7da9-406b-a457-2687c9e62d0c",
+      "inputSha256": "6a49e3cc496d586e9c9bfe92fb68204225d0c312d73548214c41649b77b8d001",
+      "outputSha256": "92edef24fbe146027ad169795b6f244a24314105d303e13f3fba35afb0aeeee7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus a f1] Point 1.2.9 of annex 5.2.4.1, appendix A, contains two separate rules: (1) waste may only be stored in an underground storage completely separated from mining activities (restated in point 2.4), and (2) acceptance of waste that contains or can generate dangerous substances harmful to human health, such as germs of contagious diseases, is not allowed (overlapping point 2.1 h)). They have different objects (site separation versus acceptance of waste) and are joined in one action.",
+          "proposedCorrection": "Split into one record for the separation from mining activities (points 1.2.9 and 2.4) and one for the acceptance ban on waste harmful to human health (points 1.2.9 and 2.1 h)).",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; point 1.2.9 holds two rules with different objects. Split into lk-8880ed40-780a-4e85-a44f-5efc8dbb895c (separation from mining activities, with point 2.4) and lk-18acbe6f-bf44-40eb-be35-50c557dffd72 (acceptance ban on waste harmful to human health, with point 2.1 and its item h)); each cites art. 5.2.4.1.11, which links acceptance to the annex 5.2.4.1 safety assessment. The original is marked SPLIT.",
+          "resolutionEvidence": [
+            "p-1e20de527da9e06bf4572687",
+            "p-fa2203a8e7942053626ee5ad",
+            "p-188d8e25c16e6961d869ba1a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f2] The passage is annex 5.2.4.1 (version from 1 August 2006), appendix A 'Veiligheidsbeoordeling voor het aanvaarden van afval in ondergrondse opslagplaatsen', point 1.2.9; the extraction label 'Art. 5.2.6.10.1 § 3' is wrong.",
+          "proposedCorrection": "Name annex 5.2.4.1, appendix A, point 1.2.9 as the location.",
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both successors name annex 5.2.4.1, appendix A ('Bijlage A', heading quoted from p-3213d60add37bf625fed6ff5), point 1.2.9, and state that the 'Art. 5.2.6.10.1 § 3' passage label is an extraction artefact; the original's lifecycle line says the same.",
+          "resolutionEvidence": ["p-3213d60add37bf625fed6ff5", "p-1e20de527da9e06bf4572687"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus b f1] Point 1.2.9 of annex 5.2.4.1, appendix A, holds two rules (separation from mining; no acceptance of waste with health-harming substances such as pathogens); the separation rule is repeated in point 2.4 and pathogens in 2.1 h). Small, but the record could name the annex point.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name annex 5.2.4.1, appendix A, point 1.2.9 (underground storage safety assessment) and, if kept together, say so.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Annex 5.2.4.1, appendix A, point 1.2.9 is named, and the two rules are no longer kept together (split as for the first finding).",
+          "resolutionEvidence": ["p-3213d60add37bf625fed6ff5", "p-1e20de527da9e06bf4572687"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e20de527da9e06bf4572687",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa2203a8e7942053626ee5ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3213d60add37bf625fed6ff5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-188d8e25c16e6961d869ba1a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "The 'richtlijn afvalstoffen' referred to in annex 5.2.4.1, point 2.1: not archived, not read."
+      ],
+      "successorIds": [
+        "lk-8880ed40-780a-4e85-a44f-5efc8dbb895c",
+        "lk-18acbe6f-bf44-40eb-be35-50c557dffd72"
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-8880ed40-780a-4e85-a44f-5efc8dbb895c (separation from mining activities) and lk-18acbe6f-bf44-40eb-be35-50c557dffd72 (acceptance ban on waste harmful to human health); original marked SPLIT."
+    },
+    {
+      "propositionId": "lk-1e6df3ba-811c-4a32-b432-e45cfde73ec7",
+      "inputSha256": "d2d6495c06ca9a332b53a2546d92280f893e46d0f1bbc3d6c579c9f127df430d",
+      "outputSha256": "dc1f92cce43fa25ea45a92132b6368920fa07ef931601a3104e209c49bf29b15",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus a f1] Art. 5.53.6.1/2.3 (no measuring device for subrubric 53.3 drainages, by derogation from art. 5.53.3.1) is a separate rule derogating from the meter duty of art. 5.53.3.1; it is not an exception to the art. 5.53.6.1/2.2 duty to build new drainages so that discharge can be controlled and stopped. Recording it as an exception of that duty joins two rules and misstates the logic.",
+          "proposedCorrection": "Keep this record for art. 5.53.6.1/2.2 (with scope art. 5.53.6.1/2.1) and move art. 5.53.6.1/2.3 into its own record as a derogation from art. 5.53.3.1.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e5"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; art. 5.53.6.1/2.3 ('In afwijking van artikel 5.53.3.1 geldt de opgelegde verplichting om te voorzien in een meetinrichting, niet voor draineringen ...') derogates from the meter duty and does not qualify the design duty of art. 5.53.6.1/2.2. Split into lk-33c871f6-53f9-4d7a-9acf-0db1e10da82c (art. 5.53.6.1/2.2 with scope art. 5.53.6.1/2.1) and lk-440f909f-6cb9-4470-8f39-052bc6265508 (art. 5.53.6.1/2.3, EXCEPTION_TO lk-33691ffe-4944-446a-9ff3-45331b83ccfe). The original is marked SPLIT.",
+          "resolutionEvidence": [
+            "p-ea4f02aaa79d9a12b535ce6c",
+            "p-64c0d467e1dd4c0c24f6dcdb",
+            "p-c6ae632584b3dad89292cb6d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f2] Arts. 5.53.6.1/2.1 to /2.3 are still shown only in their version from 6 October 2024 in the 13 December 2026 consolidation; rubric 53.3 is in archived VLAREM II annex 1 (not VLAREM I), and its version from 26 September 2027 splits historical drainage (3°) by distance to a habitat-directive area, which may change which drainages are classified.",
+          "proposedCorrection": "Update the limitations: cite annex 1 subrubric 53.3 and note the change of 53.3, 3° from 26 September 2027.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both successors state that the 13 December 2026 consolidation shows arts. 5.53.6.1/2.1 to /2.3 only in their version from 6 October 2024, cite VLAREM II annex 1, subrubric 53.3 (p-e81a5ebb6b77c37ef6410193) instead of VLAREM I, and note that the archived annex 1 version from 26 September 2027 splits point 3° (historical drainage) by distance to a habitat-directive area, changing the class, not the subrubric description.",
+          "resolutionEvidence": ["p-e81a5ebb6b77c37ef6410193", "p-4026e9f42b4fc21cec648144"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus a f3] 'In practice, the installer' is not in the text; the duty binds the operator of the classified drainage.",
+          "proposedCorrection": "Drop the installer remark or mark it as a non-binding practical note.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Installer remark dropped: both successors name only the operator of a subrubric 53.3 drainage.",
+          "resolutionEvidence": ["p-4026e9f42b4fc21cec648144", "p-ea4f02aaa79d9a12b535ce6c"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus b f1] The record joins two independent rules: art. 5.53.6.1/2.2 (controllable drainage design from 1 July 2025 in designated areas) and art. 5.53.6.1/2.3 (no flow meter for subrubric 53.3 drainages, a derogation from art. 5.53.3.1). The meter exemption is listed as an exception to the design duty, which it does not qualify, so the Boolean structure is wrong.",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "Split into one record for art. 5.53.6.1/2.2 (e1-e4) and one for art. 5.53.6.1/2.3 as a derogation from art. 5.53.3.1 (e1, e5).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same split: lk-33c871f6-53f9-4d7a-9acf-0db1e10da82c holds art. 5.53.6.1/2.2 (original e1 to e4) and lk-440f909f-6cb9-4470-8f39-052bc6265508 holds art. 5.53.6.1/2.3 (original e1 and e5) as a derogation from art. 5.53.3.1.",
+          "resolutionEvidence": ["p-ea4f02aaa79d9a12b535ce6c", "p-64c0d467e1dd4c0c24f6dcdb"]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus b f2] 'and, in practice, the installer' is not in the binding text; the operator is the addressee.",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Drop the installer gloss or move it to limitations.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Installer gloss dropped from both successors; the binding text addresses the operator.",
+          "resolutionEvidence": ["p-4026e9f42b4fc21cec648144"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4026e9f42b4fc21cec648144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea4f02aaa79d9a12b535ce6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64c0d467e1dd4c0c24f6dcdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6ae632584b3dad89292cb6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e81a5ebb6b77c37ef6410193",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-33691ffe-4944-446a-9ff3-45331b83ccfe": "1bd22ec3abc438603e6ea70bb8e81372e19a9218786c53314437b6d2d5193647"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "Ministerial designation of areas under art. 5.53.6.1/2.2, second paragraph: not archived, not read."
+      ],
+      "successorIds": [
+        "lk-33c871f6-53f9-4d7a-9acf-0db1e10da82c",
+        "lk-440f909f-6cb9-4470-8f39-052bc6265508"
+      ],
+      "notes": "LR5 improvement 2026-12-25: split by article into lk-33c871f6-53f9-4d7a-9acf-0db1e10da82c (art. 5.53.6.1/2.2) and lk-440f909f-6cb9-4470-8f39-052bc6265508 (art. 5.53.6.1/2.3); original marked SPLIT."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10170 propositions, worktree at main 633ef8127520 with the six corrections and 8 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10170 records, 4534 edges, 0 errors, 0 dependency cycles, 70 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-59c60d04-28bb-4292-a61d-0eb80ea56c3a and validate.history fr-5e82e45d-c3fb-4268-a18f-93e618f5c19a",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 14 records at main 633ef8127520, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests; 8 new records"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-3a26cb5886a0f7770d3837d0, fence 2950 (scope improvement:lp-49b774d2630501f1a1c815e4), routed by improvement.plan fr-3c72d283-424d-487e-b715-63ff665611e2. Findings handled: the two blind Opus INITIAL_REVIEW results of package lp-49b774d2630501f1a1c815e4 and the earlier GPT-6.2 results lp-c29b4ad85415e70630503916 (gpt-p1019-sync2-20261213) and lp-e8b15c60c368ffd302164134 (chatgpt-p1020-20261214-2105) for their records; all MAJOR and MINOR findings resolved except the CURRENCY finding on lk-12bff5a6 (bounded: EU texts not archived); none dismissed. Four records split into eight successors (review null, no secondOpinions); two corrected in place. No typed edge in the corpus points to any of the six records. Twins not edited (outside the package): lk-27e88419-b2eb-4cd2-adae-86f2c9e62d16 (art. 5.2.5.3.1), lk-a494f399-63e0-4718-a997-d67ca7c49b1c and lk-dc72be72-8b17-4b38-a5d2-b9d9a7c49b1d (art. 5.2.5.6.3 §§ 3 and 6) are section 5.2.5 records without the art. 5.2.5.1.1 reservation and permit derogation."
+}
