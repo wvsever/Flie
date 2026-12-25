@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2db8a480-5cf3-4ba9-9b41-527c78ed2f93",
   "kind": "deadline",
-  "title": "Brussels LEZ vehicle registration and conditional late application",
+  "title": "Brussels low-emission zone, vehicles with a foreign number plate (decree of 25 January 2018, art. 9): registration is requested electronically before the vehicle enters the zone or, if that was impossible, at the latest on the fifth day after the day of entry",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
   "evidence": [
@@ -75,23 +75,101 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Publicatie: 26 maart 2024"
+    },
+    {
+      "id": "e8",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+      "passageId": "p-376702a5e35ed2a1a0106489",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "is de registratie bij Brussel Fiscaliteit verplicht voor voertuigen met een buitenlandse nummerplaat"
+    },
+    {
+      "id": "e9",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+      "passageId": "p-376702a5e35ed2a1a0106489",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De registratie van de in het buitenland ingeschreven voertuigen is niet verplicht voor de nummerplaten ingeschreven in landen waarvan Brussel Fiscaliteit beschikt over de informatie die noodzakelijk is om de toegangscriteria te controleren, met name in het kader van internationale akkoorden. Deze landen worden aangeduid in het informaticaportaal van de aanvragen tot registratie."
+    },
+    {
+      "id": "e10",
+      "sourceId": "brussels-lez-decree-2024-03-14",
+      "sourceSha256": "deefea5e79e5dcc2bd50737c1e2ba04ac07679da62b87fc099438580408be85e",
+      "passageId": "p-dae1a769b48a1d947ffd58bf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "a) in het eerste lid worden de woorden \"met uitzondering van de voertuigen bedoeld in artikel 5, § 2, 1° \" opgeheven;"
+    },
+    {
+      "id": "e11",
+      "sourceId": "brussels-lez-decree-2024-03-14",
+      "sourceSha256": "deefea5e79e5dcc2bd50737c1e2ba04ac07679da62b87fc099438580408be85e",
+      "passageId": "p-1ded4343fc036942bf8fe52d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De artikelen 3, a), b) en c), en 6, a), treden in werking op 1 januari 2025."
+    },
+    {
+      "id": "e12",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba",
+      "passageId": "p-f2fc9059583bcdf96a96d108",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2° Brussel Fiscaliteit: Gewestelijke Overheidsdienst Brussel Fiscaliteit;"
+    },
+    {
+      "id": "e13",
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "sourceSha256": "2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882",
+      "passageId": "p-c3c607b823e188b555f77704",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "worden de woorden \"Gewestelijke Overheidsdienst Brussel Fiscaliteit\" vervangen door de woorden \"het departement Fiscale Diensten van Atlas.brussels\"."
+    },
+    {
+      "id": "e14",
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "sourceSha256": "2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882",
+      "passageId": "p-3c0ca8afe16d6b981922df71",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wordt bepaald door de minister die bevoegd is voor het openbaar Ambt of de minister die bevoegd is voor de Financiën, in uitvoering van artikel 23, § 2, van het voormelde besluit, of bij ontstentenis van dergelijke beslissing, op 1 januari 2027 in uitvoering van artikel 23, § 3, van het voormelde besluit."
     }
   ],
   "actor": {
-    "text": "Driver or applicant for a vehicle requiring LEZ registration.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Whoever brings a vehicle with a foreign number plate into the zone. Art. 9 does not say who must register; it names only the driver, for late registration.",
+    "evidenceIds": ["e8", "e1", "e2"]
   },
   "action": {
-    "text": "Apply electronically to the authority named in the archived amendment before entering the zone.",
-    "evidenceIds": ["e1"]
+    "text": "Request registration on the electronic form from Brussels Taxation (Brussel Fiscaliteit) before entering the zone. On 1 January 2027 at the latest the tax department of Atlas.brussels takes its place.",
+    "evidenceIds": ["e1", "e12", "e13", "e14"]
   },
   "conditions": [
+    {
+      "text": "The vehicle has a foreign number plate. Vehicles with a Belgian number plate do not have to be registered under art. 9.",
+      "evidenceIds": ["e8"]
+    },
     {
       "text": "Late application permitted where prior registration was impossible.",
       "evidenceIds": ["e2", "e3"]
     }
   ],
   "exceptions": [
+    {
+      "text": "Not required for number plates of countries for which Brussels Taxation has the information needed to check the access criteria. The registration portal names these countries.",
+      "evidenceIds": ["e9"]
+    },
     {
       "text": "Paper application in case of technical difficulty or impediment to electronic communication.",
       "evidenceIds": ["e4"]
@@ -109,22 +187,31 @@
     {
       "text": "Article 6(b) takes effect on publication, indicated as 26 March 2024.",
       "evidenceIds": ["e6", "e7"]
+    },
+    {
+      "text": "The change of authority takes place on the date set by the competent minister or, without such a decision, on 1 January 2027.",
+      "evidenceIds": ["e13", "e14"]
     }
   ],
   "quantities": [],
   "limitations": [
-    "Research package rq-0b68fdb1c90f27f68e4a88e850abf430; archived Brussels decree of 14 March 2024, NUMAC 2024002730, amending the LEZ decree of 25 January 2018. Verify authentic publication, current consolidated wording, later amendments and applicable exceptions before using this proposition.",
-    "No executable rule. Empty collections do not imply absence.",
-    "Verify which vehicles require registration, subsequent changes to the authority's designation, and the current application process. Do not assume all vehicles need registration."
+    "Sources: archived Brussels decree of 14 March 2024 (NUMAC 2024002730), which amends the decree of 25 January 2018, and the archived Justel consolidation of that decree up to 9 July 2026. Later amendments, other than the decree of 17 September 2026, and the French text were not checked.",
+    "The whole of art. 9, with the supporting documents, the five-year validity and the fine, is in lk-aa61d969-30ad-4aec-8338-6f8ca0e23ea6.",
+    "Registration does not give access to a vehicle that fails the access criteria. The list of exempt countries is only in the portal, which was not read. No decision of a minister with an earlier date for the change to Atlas.brussels is archived.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
-    "propositionSha256": "22ea04d2278607b05d6e0b15e6b7ad3e0698580e39b69aa6d13279aa7496f6cb",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read the decree of 14 March 2024 in full and art. 9 of the consolidated LEZ decree. Arts. 6, b) and 8 support the registration timing, which applies to foreign-registered vehicles used by a company or its subcontractors."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-01-01",
+      "evidenceIds": ["e8", "e6", "e10", "e11"],
+      "note": "Latest start among the quoted parts. Art. 6, a) of the decree of 14 March 2024 gave the first sentence of art. 9 its present wording from 1 January 2025 (its art. 8). The rule on the electronic form and the fifth day, art. 6, b), applies from 26 March 2024. The change of authority does not apply from this date but on 1 January 2027 at the latest."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date for the rule in the archived text; only the authority changes, on 1 January 2027 at the latest. Later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
   }
 }
