@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c53119ee6e0c4e589c8a7999",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "633ef812752dcac2d394d817dcdcd943e0278e5d",
+  "startedAt": "2026-12-25T15:17:34Z",
+  "completedAt": "2026-12-25T15:29:34Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-permit-annexes-ministerial-amendment-2025-11-21",
+      "sourceSha256": "b70ae8cbce8a9665782c21276e0c2457d643f2a2e1f34d8e028adac8bbba80c8"
+    },
+    {
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+    },
+    {
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0"
+    }
+  ],
+  "assigned": [
+    "lk-9357d3ca-2b90-4708-91bf-53b088598a04",
+    "lk-97593bd2-9af9-49e3-bf11-6beece4b87f2"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10166 propositions, worktree at main 633ef812752d with the two split originals and 4 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10166 records, 4529 edges, 0 errors, 0 dependency cycles, 70 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-f5486165-32c5-4241-8791-f117efadfdb8 and validate.history fr-d95fab6f-99b9-437f-83f1-aeddc36f624a",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 6 records at main 633ef812752d, 0 errors, 0 warnings, all evidence valid; expectedDigests matched; history: originals unchanged in digest (lifecycle only), successors NEW_RECORD"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9357d3ca-2b90-4708-91bf-53b088598a04",
+      "inputSha256": "850eeafa373a49d92ca2460911fc5095d826549433e71d3b6d2a7358ab548f2d",
+      "outputSha256": "850eeafa373a49d92ca2460911fc5095d826549433e71d3b6d2a7358ab548f2d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The exception 'a smaller facility may be proposed with reasons' comes only from form questions 24 and 28 of addendum B25a, which itself says it only summarises the Rainwater Regulation. Arts. 8 § 4 and 9 of the regulation (archived flemish-rainwater-decree-2023, versions from 2 October 2023) set fixed minimums with no such option; the only deviation route is an exception granted by the competent authority on reasoned request under art. 12. Stating the form wording as an exception presents a form summary as law.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Remove the exception or restate it as a form instruction (justify any shortfall in an attached document) and record art. 12 of the regulation as the legal route for a deviation.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Accepted: form question 24 (block 7086) and question 28 (block 7102) only ask for a reasoned document if the facility falls short ('toont u gemotiveerd aan dat de oplossing die u voorstelt, een afdoende ... capaciteit heeft'); art. 8 § 4 ('bedraagt minimaal 8%' / 'minimaal 33 liter') and art. 9 of the Rainwater Regulation 2023 set the sizes with no such option, and art. 12 gives the only deviation route ('Op gemotiveerd verzoek van de vergunningsaanvrager, kan de bevoegde overheid ... uitzonderingen toestaan'). In both successors the shortfall wording is now a condition labelled as a form instruction, not a derogation, and the only exception is art. 12 (quoted from the regulation, with form question 30). The original is marked SPLIT and keeps its text.",
+          "resolutionEvidence": [
+            "e6",
+            "p-eadbb54f4e2b1e31f758349d",
+            "p-c00a75c77bfe7fca58bfa324",
+            "p-e230f7c7fa07d865dd073e3a",
+            "p-ff03da5f38063fdd9f952554"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a f2] The buffer trigger in the form is 'groter dan 1000 m²' while art. 9 says 'groter dan of gelijk aan 1000 vierkante meter'; the limitation records it but the title and action still carry the form boundary without saying the regulation governs at exactly 1000 m².",
+          "resolution": "RESOLVED",
+          "rootCause": "OTHER",
+          "resolutionNote": "Buffer successor lk-c3f4bec7-a797-4768-b4d0-394e484ab431 quotes art. 9 ('groter dan of gelijk is aan 1000 vierkante meter') next to form question 22 ('groter is dan 1000 m²') and states in a condition and in the title that at exactly 1000 m² the regulation requires a buffer the form does not ask for, and that the regulation governs.",
+          "resolutionEvidence": ["p-c00a75c77bfe7fca58bfa324", "p-9f4c4da3c6656edeb33363b6"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f3] Two limitations describe arts. 8 and 9 inconsistently (one says the regulation is recorded in lk-67c68819, lk-827f6d2e and lk-40b5938b, the last says it was only read as context in another batch). The substantive sizing rules overlap with ACTIVE records lk-827f6d2e (art. 8 §§ 3-6) and lk-40b5938b (art. 9).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Drop the duplicated last limitation and link the regulation records.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Neither successor repeats the duplicated limitations; each has one limitation naming the binding regulation record and a DEPENDS_ON edge to it (infiltration successor to lk-827f6d2e-8ad9-45f7-b71c-033530861c5d, art. 8 §§ 3-6; buffer successor to lk-40b5938b-1243-48cf-b897-09b963cab401, art. 9), evidenced by the form's own words 'volgens de verordening' in questions 23 and 27. The successors keep only the form's content requirements; the regulation records are not edited.",
+          "resolutionEvidence": ["p-9f4c4da3c6656edeb33363b6", "p-740e8953309035019e1cdb5e"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two branches of the B25a form with different triggers and consequences: where infiltration is possible, questions 23-26 size the infiltration facility (33 l/m², 8 %, tests above 1000 m² and 50 cm, above-ground construction); where infiltration is technically impossible and Z exceeds 1000 m² (question 22 'ja'), questions 27-28 require a buffer facility (43 l/m², 5 l/s/ha). They mirror two separate binding articles (Rainwater Regulation 2023 arts. 8 and 9), which the corpus already holds as separate records (lk-827f6d2e-8ad9-45f7-b71c-033530861c5d and lk-40b5938b-1243-48cf-b897-09b963cab401), and they can be amended independently.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) B25a questions 23-26, infiltration facility sizing, tests and above-ground construction, linked to lk-827f6d2e; and (b) B25a questions 22 and 27-28, buffer facility where infiltration is technically impossible and Z exceeds 1000 m², linked to lk-40b5938b; keep the original as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted: question 22 routes 'nee' to question 23 (block 7078) and 'ja' with Z above 1000 m² to question 27, otherwise to remark 29 (block 7077); the two branches mirror art. 8 and art. 9 of the regulation. Split into lk-52be1a2a-50e5-4df6-aacf-57b2f1316c3f (questions 22 'no' to 26: infiltration minimums, tests, above-ground rule; DEPENDS_ON lk-827f6d2e-8ad9-45f7-b71c-033530861c5d) and lk-c3f4bec7-a797-4768-b4d0-394e484ab431 (questions 22 'yes', 27 and 28: buffer facility; DEPENDS_ON lk-40b5938b-1243-48cf-b897-09b963cab401). Both carry SPLIT_FROM to the original, which is marked SPLIT with the two successorIds.",
+          "resolutionEvidence": [
+            "p-9f4c4da3c6656edeb33363b6",
+            "p-740e8953309035019e1cdb5e",
+            "p-eadbb54f4e2b1e31f758349d",
+            "p-c00a75c77bfe7fca58bfa324"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The exceptions entry presents the form's option to propose a smaller facility with reasons (questions 24 and 28) without qualification, although arts. 8 and 9 of the Rainwater Regulation contain no such option and the regulation's route is an exception granted by the competent authority under art. 12 (also asked in form question 30). The limitation says so, but the exception text alone reads as a legal derogation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Qualify the exception as form text only and refer to art. 12 of the Rainwater Regulation for the binding exception route.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same correction as f1: the shortfall wording is a condition labelled as form instruction and the exception in both successors is art. 12 of the regulation, quoted from the regulation (e7/e6) with form question 30.",
+          "resolutionEvidence": ["p-e230f7c7fa07d865dd073e3a", "p-ff03da5f38063fdd9f952554"]
+        },
+        {
+          "id": "f6",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-b f3] The limitation says the form's figures match the regulation, but art. 9 states that the buffer volume 'bedraagt 43 liter' per m², while the form and the record say at least 43 litres. The two near-identical limitations about arts. 8 and 9 (indexes 2 and 5) also repeat each other.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Note the 'bedraagt' versus 'minimaal' difference and keep one of the two duplicate limitations.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Art. 9 says 'Het volume van de buffervoorziening bedraagt 43 liter per vierkante meter', the form 'bedraagt minimaal 43 liter'; the buffer successor's quantity now states both wordings. The duplicated limitations are not carried into the successors.",
+          "resolutionEvidence": ["p-c00a75c77bfe7fca58bfa324", "p-740e8953309035019e1cdb5e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-76849167ca202f83d6c86e9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f4c4da3c6656edeb33363b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-740e8953309035019e1cdb5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff03da5f38063fdd9f952554",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae27f9f84c4f58008ac03cef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4734a86157a8be54a1371b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e8423ac283d9964237eb30a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eadbb54f4e2b1e31f758349d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c00a75c77bfe7fca58bfa324",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e230f7c7fa07d865dd073e3a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-52be1a2a-50e5-4df6-aacf-57b2f1316c3f",
+        "lk-c3f4bec7-a797-4768-b4d0-394e484ab431"
+      ],
+      "unreadSources": [
+        "Arts. 15 and 52 of the Environmental Permit Decree of 25 April 2014 (competent authority named in art. 12 of the Rainwater Regulation 2023): not read.",
+        "Form questions 17 to 21 of addendum B25a (exclusion below 120 m² and calculation of Z): read only as context, not recorded."
+      ],
+      "notes": "Split by form branch; successors are new records with review null and no secondOpinions."
+    },
+    {
+      "propositionId": "lk-97593bd2-9af9-49e3-bf11-6beece4b87f2",
+      "inputSha256": "0f77d6486342c4740e7246d8877748f68456c58c5ba33a17bd61815f1c59090c",
+      "outputSha256": "0f77d6486342c4740e7246d8877748f68456c58c5ba33a17bd61815f1c59090c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Questions 9 (return underground) and 10 (useful use) have separate triggers in question 7 and separate adjustment options; acceptable as one form step but separable.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split, following the other review's MAJOR f1 (f2 below): question 9 and question 10 are separate branches of question 7.",
+          "resolutionEvidence": ["e6", "p-1e1387f6ab0fb476f20e5e6d"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Questions 9 and 10 are separate branches chosen in question 7 (block 601: returning water underground leads to questions 8 and 9; block 602: useful use leads to question 10), with different consequences: the return flow and quality, the quality study and the Q2 request for the return duty under art. 5.53.6.1.3 § 2 and art. 5.53.6.1/1.3 § 3 on one side, and the description of the useful use, the evidence for water from polluted parcels and the hindrance measures for the hours under art. 5.53.6.1.3 § 3 and art. 5.53.6.1/1.3 § 4 on the other. The triggers differ and each branch can be amended separately.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into (a) R53B question 9, returning dewatering water underground and the adjustment requests for its quality and the return duty, and (b) R53B question 10, useful use and the adjustment requests on water from polluted parcels and the hours; keep the question-list limitation (e7) in both; keep the original as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted: question 7 says 'weer in de ondergrond brengen. Vul vraag 8 en 9 in.' and 'nuttige aanwending van bemalingswater. Vul vraag 10 in.' (blocks 10085-10086); question 9 (blocks 10105-10108) and question 10 (blocks 10110-10113) name different VLAREM II adjustment options. Split into lk-4d20ec79-f562-4588-93fe-8b6808ce782e (question 9: minimum return flow, water quality, treatment installation where relevant, quality study and Q2 for art. 5.53.6.1.3 § 2 or 5.53.6.1/1.3 § 3, Q2 for the return duty under art. 5.53.6.1.3 § 2) and lk-b4268068-fa6c-4cde-9d98-9a2643991009 (question 10: description of the useful use, evidence for water from parcels with expected groundwater pollution, hindrance measures for the hours, and the Q2 request the form adds after both options). Both keep the question list (rubrics 53.2 and 53.5, not 53.1.1°) and carry SPLIT_FROM; the original is marked SPLIT with both successorIds.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "p-1e1387f6ab0fb476f20e5e6d",
+            "p-bf41269b50a6c999837ff4ac",
+            "p-ad48a4af4c997e9ac0b3dca8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c1f84f6cbdfd12e5ce64fdd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e1387f6ab0fb476f20e5e6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf41269b50a6c999837ff4ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-4d20ec79-f562-4588-93fe-8b6808ce782e",
+        "lk-b4268068-fa6c-4cde-9d98-9a2643991009"
+      ],
+      "unreadSources": [
+        "Amending act that made the 3 November 2026 Codex version of annex 2 of the Omgevingsvergunningsbesluit: not archived; transitional treatment of files lodged earlier unknown.",
+        "VLAREM II arts. 5.53.6.1.3 and 5.53.6.1/1.3: not re-read; the successors only record what the file must contain and point to the existing VLAREM II records."
+      ],
+      "notes": "Split by question; successors are new records with review null and no secondOpinions."
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-c53119ee6e0c4e589c8a7999, fence 2948 (scope improvement:lp-d264e86669c78619d5765593), routed by improvement.plan fr-041735e3-41dc-4d63-a212-f8c2293551e7. Findings handled: the published Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b on both members; all resolved, none dismissed. Splits: lk-9357d3ca-2b90-4708-91bf-53b088598a04 into lk-52be1a2a-50e5-4df6-aacf-57b2f1316c3f and lk-c3f4bec7-a797-4768-b4d0-394e484ab431; lk-97593bd2-9af9-49e3-bf11-6beece4b87f2 into lk-4d20ec79-f562-4588-93fe-8b6808ce782e and lk-b4268068-fa6c-4cde-9d98-9a2643991009. No other record has a typed edge to either split original. Possible twin with the same compound pattern, not edited: lk-d1e6c969-e8e8-4461-8b9c-0a19970c4f5c (R53B questions 13 and 14, separate triggers)."
+}

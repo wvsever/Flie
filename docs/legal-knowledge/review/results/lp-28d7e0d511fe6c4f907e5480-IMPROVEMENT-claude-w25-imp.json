@@ -1,0 +1,306 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-28d7e0d511fe6c4f907e5480",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "633ef812752dcac2d394d817dcdcd943e0278e5d",
+  "startedAt": "2026-12-25T15:17:32Z",
+  "completedAt": "2026-12-25T15:29:39Z",
+  "assigned": [
+    "lk-06108d05-439a-49ec-a8b4-557ba7c49b00",
+    "lk-09caff0e-076e-4cc5-aebe-028ca7c49b07",
+    "lk-ed07ae54-5fec-46f3-bb9c-8987a4f68d5d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06108d05-439a-49ec-a8b4-557ba7c49b00",
+      "inputSha256": "86baab860b5a45303f592285caa4d9db4df10438d3d41d0db2e3a99a44d04ed8",
+      "outputSha256": "da9952f1a42e0ea7152aaad45feb6867e2ef65181a7cb41ffa72dcbb7c53c346",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 lp-0f3a9921 f1] Art. 5.2.2.4.3 comprises separate storage, no processing except sorting, and prevention of fibre spread. The bundled action has independently testable requirements.",
+          "proposedCorrection": "Separate the requirements as linked successors while preserving the original ID and history; retain sorting exception and bonded-waste context.",
+          "evidenceIds": ["e1"],
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 5.2.2.4.3 (p-06108d05439a19ec28b4557b): three sentences with separate requirements ('dient gescheiden ... te worden opgeslagen'; 'Er mag geen enkele bewerking, andere dan het sorteren, ... worden uitgevoerd'; 'Alle nodige maatregelen moeten genomen worden om verspreiding van asbestvezels te voorkomen'). Split by sentence into lk-b772fc98-4d80-44da-80a6-1593c897dabc, lk-08fce15b-79e0-4ec4-9d27-9523aef0f3e3 and lk-35492122-e6e7-4656-9d04-8586dd17b29d, each with SPLIT_FROM; the sorting exception stays with the second sentence and the bonded-waste condition in all three.",
+          "resolutionEvidence": ["p-06108d05439a19ec28b4557b"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 lp-0f3a9921 f2] The article belongs to sectoral waste installation rules, not a blanket rule for all construction-site waste handling.",
+          "proposedCorrection": "Verify and cite the subafdeling scope in art. 5.2.2.4.1 and identify the operator of a covered facility. Keep separate construction-site, transport and occupational safety rules distinct.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 5.2.1.1 § 1 (p-577faf214a349a9bf2fde6ea) 'De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in rubriek 2 van de indelingslijst', and art. 5.2.2.4.3 sits under 'Subafdeling 5.2.2.4. Inrichtingen voor het opslaan en behandelen van ... ongevaarlijke vaste afvalstoffen' (p-b2ab1df428daa155fede2989). Each successor names as actor the operator of an establishment of rubric 2 under subsection 5.2.2.4 holding the collected bonded asbestos waste, cites both passages as conditions, and states in a limitation that subsections 5.2.2.1 (recycling parks, lk-9c7bcb2d) and 5.2.2.4bis have their own subsections and that a contractor's own site storage outside such an establishment is not addressed by this article. The original stays as the SPLIT record.",
+          "resolutionEvidence": [
+            "p-577faf214a349a9bf2fde6ea",
+            "p-b2ab1df428daa155fede2989",
+            "p-06108d05439a19ec28b4557b"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus lp-155037c1 review 1 f1] Art. 5.2.2.4.3 is in subafdeling 5.2.2.4 \"Inrichtingen voor het opslaan en behandelen van ongevaarlijke vaste afvalstoffen\" (classified waste-processing facilities). Title and actor (\"Operator handling collected bonded asbestos-containing construction and demolition waste\") state the rule as applying to anyone handling such waste, which would wrongly extend it to construction sites and contractors outside a classified waste storage/treatment facility. Recycling parks have their own parallel rule (art. 5.2.2.1.3 § 3, lk-9c7bcb2d) and site-specific C&D crushing facilities (rubric 2.2.2 h) their own subafdeling 5.2.2.4bis.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Title and actor: \"Operator of a classified facility for the storage and treatment of non-hazardous solid waste (VLAREM II subafdeling 5.2.2.4)\"; add a negative scenario: a contractor storing bonded asbestos waste on its own construction site is not covered by this article (other rules may apply).",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Verified: art. 5.2.1.1 § 1 (p-577faf214a349a9bf2fde6ea) 'De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in rubriek 2 van de indelingslijst', and art. 5.2.2.4.3 sits under 'Subafdeling 5.2.2.4. Inrichtingen voor het opslaan en behandelen van ... ongevaarlijke vaste afvalstoffen' (p-b2ab1df428daa155fede2989). Each successor names as actor the operator of an establishment of rubric 2 under subsection 5.2.2.4 holding the collected bonded asbestos waste, cites both passages as conditions, and states in a limitation that subsections 5.2.2.1 (recycling parks, lk-9c7bcb2d) and 5.2.2.4bis have their own subsections and that a contractor's own site storage outside such an establishment is not addressed by this article. The original stays as the SPLIT record.",
+          "resolutionEvidence": [
+            "p-577faf214a349a9bf2fde6ea",
+            "p-b2ab1df428daa155fede2989",
+            "p-06108d05439a19ec28b4557b"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus lp-155037c1 review 1 f2] No link to the parallel recycling-park rule; facility-scope heading not cited.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite subafdeling 5.2.2.4 heading and note lk-9c7bcb2d as the separate recycling-park rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The subsection 5.2.2.4 heading (p-b2ab1df428daa155fede2989) is cited as evidence in every successor, and lk-9c7bcb2d-59c2-41d0-a553-09296c0b559d (recycling parks, art. 5.2.2.1.3 § 3) is named in a limitation as the separate rule. No typed edge is added because the two rules have different scopes and neither depends on the other.",
+          "resolutionEvidence": ["p-b2ab1df428daa155fede2989"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus lp-155037c1 review 2 f1] Art. 5.2.2.4.3 is a sectoral condition in subafdeling 5.2.2.4 (establishments for storage and treatment of non-hazardous solid waste), within chapter 5.2 which applies to establishments in rubric 2 of the indelingslijst (art. 5.2.1.1). The actor \"operator handling collected bonded asbestos-containing C&D waste\" reads wider than that, e.g. as covering a demolition site; on-site temporary crushing installations have their own subafdeling 5.2.2.4bis.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: operator of a classified establishment for storage and treatment of non-hazardous solid waste (VLAREM II subafdeling 5.2.2.4, rubric 2) that accepts collected bonded asbestos waste.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: art. 5.2.1.1 § 1 (p-577faf214a349a9bf2fde6ea) 'De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in rubriek 2 van de indelingslijst', and art. 5.2.2.4.3 sits under 'Subafdeling 5.2.2.4. Inrichtingen voor het opslaan en behandelen van ... ongevaarlijke vaste afvalstoffen' (p-b2ab1df428daa155fede2989). Each successor names as actor the operator of an establishment of rubric 2 under subsection 5.2.2.4 holding the collected bonded asbestos waste, cites both passages as conditions, and states in a limitation that subsections 5.2.2.1 (recycling parks, lk-9c7bcb2d) and 5.2.2.4bis have their own subsections and that a contractor's own site storage outside such an establishment is not addressed by this article. The original stays as the SPLIT record.",
+          "resolutionEvidence": ["p-577faf214a349a9bf2fde6ea", "p-b2ab1df428daa155fede2989"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06108d05439a19ec28b4557b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2ab1df428daa155fede2989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-516a3862efc1c268a557b9e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM II annex 1, rubric 2 exceptions (archived, not analysed for this article)",
+        "Permit conditions of individual establishments (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-25: split by sentence into lk-b772fc98-4d80-44da-80a6-1593c897dabc (separate storage), lk-08fce15b-79e0-4ec4-9d27-9523aef0f3e3 (no operation other than sorting) and lk-35492122-e6e7-4656-9d04-8586dd17b29d (measures against fibre spread); successors cite the chapter 5.2 scope and the subsection 5.2.2.4 heading and limit the actor to the operator of a covered establishment.",
+      "successorIds": [
+        "lk-b772fc98-4d80-44da-80a6-1593c897dabc",
+        "lk-08fce15b-79e0-4ec4-9d27-9523aef0f3e3",
+        "lk-35492122-e6e7-4656-9d04-8586dd17b29d"
+      ]
+    },
+    {
+      "propositionId": "lk-09caff0e-076e-4cc5-aebe-028ca7c49b07",
+      "inputSha256": "d7a6f5952f202370b6bc81f42983c0b518c66006a87e6d869653224dc76c8567",
+      "outputSha256": "ec6da20070e1fb60df5777a411cd456d123dc8e28e0a845e52b5d84a8f2c2d67",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 lp-ee503323 f1] The permanent VMM reporting point is for bathing-water quality within the defined statutory regime, not all swimming facilities.",
+          "proposedCorrection": "Bind art. 2.3.7.1.1 exclusions and preserve the separate art. 2.3.7.2.2 procedure; explicitly retain public access through all possible communication means. Contextual rather than a construction compliance duty.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 2.3.7.1.1 § 2 (p-0b3c68a06d6e9aa2c15e8245) 'Deze afdeling is van toepassing op alle zwemwateren, aangewezen conform de bepalingen van deze afdeling' and § 3 (p-d46b0b6145524409905c326a) excludes 'zwembaden en gezondheidsbaden', therapeutic enclosed waters and artificial enclosed waters separated from surface and groundwater. Added as a condition and an exception with quotations. The art. 2.3.7.2.2 reservation stays as a condition, the action now states 'met alle mogelijke communicatiemiddelen' (p-09caff0e076eecc56ebe028c), and a limitation states that this is an agency duty and context only for construction work.",
+          "resolutionEvidence": [
+            "p-0b3c68a06d6e9aa2c15e8245",
+            "p-d46b0b6145524409905c326a",
+            "p-09caff0e076eecc56ebe028c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09caff0e076eecc56ebe028c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b3c68a06d6e9aa2c15e8245",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d46b0b6145524409905c326a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-25: scope of the bathing-water section (art. 2.3.7.1.1 §§ 2-3) added as condition and exception; communication means stated; agency duty, context only for construction."
+    },
+    {
+      "propositionId": "lk-ed07ae54-5fec-46f3-bb9c-8987a4f68d5d",
+      "inputSha256": "90247fa7289f1a3f2a39f4f8591efaa5178a4bb1fd5b6cf2fda5b1d3ce5806d2",
+      "outputSha256": "1d3a0046b9e13fb8b7c75bfbc50e5506a7445bab74322908aa644d18118ae84a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus lp-155037c1 review 1 f1] The record states the art. 7 § 1 tank duty as unconditional, but the regulation does not apply at all where the rainwater infiltrates on the own land in the unpaved zone (at least a quarter of the drained surface) without a drainage system other than gutters and downpipes (art. 4, first and second paragraphs), and does not apply to permit applications and notifications lodged before 2 October 2023 or to permit-exempt works started before that date (art. 21). These scope exclusions change whether a renovation or new build triggers the duty.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add exceptions: (1) art. 4 first paragraph: no duty where rainwater infiltrates on own land in the unpaved zone without a drainage system (gutters and downpipes excepted), unpaved zone at least one quarter of the drained surface of art. 8 § 2; (2) art. 21: not applicable to applications/notifications lodged, or exempt works started, before 2 October 2023. Cite p-4d314f3b8558fb42708b064a and the art. 4 passage.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Verified: art. 4, first paragraph (p-ee8b8648599b4ed5b6bd6ebb), 'Tenzij het hemelwater dat erop valt op eigen terrein in de onverharde zone infiltreert zonder dat hiervoor een afvoersysteem moet worden aangelegd, met uitzondering van dakgoten en standpijpen', with the unpaved zone of at least a quarter of the draining surface (second paragraph); art. 21 (p-4d314f3b8558fb42708b064a) excludes applications and notifications filed, and exempt acts started, before entry into force, which art. 22 (p-79831a29e6baba146fb84b03) sets at 2 October 2023; art. 12 (p-e230f7c7fa07d865dd073e3a) lets the competent authority grant exceptions on reasoned request. All three are added as exceptions with quotations, and DEPENDS_ON edges go to lk-278071f6 (art. 4) and lk-af24bb53 (arts. 21-22).",
+          "resolutionEvidence": [
+            "p-ee8b8648599b4ed5b6bd6ebb",
+            "p-4d314f3b8558fb42708b064a",
+            "p-79831a29e6baba146fb84b03",
+            "p-e230f7c7fa07d865dd073e3a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus lp-155037c1 review 1 f2] Art. 12 (the permitting authority may grant reasoned exceptions) and art. 7 § 5 (roof parts with a green roof need not be connected) and § 6 (surface counted for extensions) bear directly on the volume; they are mentioned only as read in context.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add art. 12 and art. 7 §§ 5-6 as linked exceptions or explicit dependency links.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 12 (p-e230f7c7fa07d865dd073e3a) added as an exception; art. 7 § 5 (p-80ac819dd79e2985fc3d1a7e) 'Voor de delen van het dakoppervlak die voorzien zijn van een groendak, is de aansluiting op een hemelwaterput niet verplicht' added as an exception; art. 7 § 6 (p-71f295c02bdfd03acc21c734) added as a quantity on the counted draining surface. The limitation that called §§ 5-6 'another batch' is corrected.",
+          "resolutionEvidence": [
+            "p-e230f7c7fa07d865dd073e3a",
+            "p-80ac819dd79e2985fc3d1a7e",
+            "p-71f295c02bdfd03acc21c734"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus lp-155037c1 review 2 f1] The record states the tank duty unconditionally, but the same instrument limits it. Art. 4, first paragraph: the regulation does not apply where the rainwater infiltrates on own land in the unpaved zone (at least a quarter of the drained surface) without a drainage system other than gutters and downpipes. Art. 12: the permitting authority may grant exceptions on reasoned request. Art. 21: applications and notifications filed before 2 October 2023, and exempt works started before then, are not covered. None of these is in the record or linked by a relationship.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 4 first-paragraph infiltration exclusion, the art. 12 exception power and the art. 21 transitional rule as exceptions/conditions (with archived evidence), or add DEPENDS_ON/EXCEPTION_TO relationships to the existing art. 4 and arts. 21-22 records, with an art. 12 record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 4, first paragraph (p-ee8b8648599b4ed5b6bd6ebb), 'Tenzij het hemelwater dat erop valt op eigen terrein in de onverharde zone infiltreert zonder dat hiervoor een afvoersysteem moet worden aangelegd, met uitzondering van dakgoten en standpijpen', with the unpaved zone of at least a quarter of the draining surface (second paragraph); art. 21 (p-4d314f3b8558fb42708b064a) excludes applications and notifications filed, and exempt acts started, before entry into force, which art. 22 (p-79831a29e6baba146fb84b03) sets at 2 October 2023; art. 12 (p-e230f7c7fa07d865dd073e3a) lets the competent authority grant exceptions on reasoned request. All three are added as exceptions with quotations, and DEPENDS_ON edges go to lk-278071f6 (art. 4) and lk-af24bb53 (arts. 21-22).",
+          "resolutionEvidence": [
+            "p-ee8b8648599b4ed5b6bd6ebb",
+            "p-4d314f3b8558fb42708b064a",
+            "p-79831a29e6baba146fb84b03",
+            "p-e230f7c7fa07d865dd073e3a"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus lp-155037c1 review 2 f2] The bands use the horizontal roof area to be counted under art. 7 § 6 (only the new, rebuilt or converted constructions; for an extension, the extension area plus at least twice that area, capped at the existing roof; green roofs with at least 50 l/m² halved). The record defers § 6 to another batch, so the roof-area figure can be misread as the whole roof.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say that the roof area is the counted area under art. 7 § 6, or link the art. 7 § 6 record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 7 § 6 (p-71f295c02bdfd03acc21c734): the counted surface is the horizontal roof area of the new, rebuilt or converted constructions or of the extension, plus at least twice that area for an extension of existing roofs but never more than the full roof of the existing construction, and green roofs of at least 50 l/m² count for half. Added as a quantity with three quotations.",
+          "resolutionEvidence": ["p-71f295c02bdfd03acc21c734"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-984a8ea5d8c4c9b46133884a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e230f7c7fa07d865dd073e3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80ac819dd79e2985fc3d1a7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71f295c02bdfd03acc21c734",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-25: art. 4 infiltration exclusion, art. 21 transitional rule, art. 12 exception power and art. 7 § 5 green-roof rule added as exceptions; art. 7 § 6 counted surface added as a quantity; DEPENDS_ON lk-278071f6 and lk-af24bb53; schema 1.2.0; formal review null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10165 propositions, including three new successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10165 records, 4528 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "validate.proposition fr-0df6fd92-a02a-4fc2-85f0-4c41b0918b33 and validate.history fr-74ffc894-721c-492a-8c78-906ba3d66f02",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for all 6 records; output digests as recorded"
+    }
+  ]
+}
