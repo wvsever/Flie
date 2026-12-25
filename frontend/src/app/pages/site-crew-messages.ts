@@ -25,6 +25,7 @@ import {
 } from '../shared/crew-messages';
 import { browserTranslator, canSuggest, suggestTranslation } from '../shared/browser-translator';
 import { localToday, shiftDays } from '../shared/today';
+import { takeCrewMessageDraft } from '../shared/crew-message-draft';
 import { formatVisitDate } from '../shared/visit-format';
 import { instructionsNote } from './instructions-note';
 
@@ -395,6 +396,13 @@ export class SiteCrewMessages {
   });
 
   constructor() {
+    // The fire permission page starts a safety note here; the sender finishes and sends it.
+    const draft = takeCrewMessageDraft();
+    if (draft !== null) {
+      this.setKind('safety');
+      this.tomorrow.set(draft.tomorrow);
+      this.body.set(draft.body);
+    }
     effect(() => {
       const siteId = this.siteId();
       untracked(() => void this.load(siteId));

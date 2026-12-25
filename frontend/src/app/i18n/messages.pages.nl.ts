@@ -1649,6 +1649,7 @@ export const pagesNl: PageMessages = {
   'claimStatement.document': 'Schuldvordering met gedetailleerde staat',
   'claimStatement.saveFirst': 'Sla je wijzigingen op om de staat af te drukken.',
   'claimStatement.print': 'Afdrukken',
+  'claimStatement.download': 'Downloaden als CSV',
   'claimStatement.to': 'Aan: {authority}',
   'claimStatement.reference': 'Referentie van de opdracht: {reference}',
   'claimStatement.column.listed': 'Voorzien',
@@ -4399,6 +4400,10 @@ export const pagesNl: PageMessages = {
   'fire.risksSentOn': 'Onze risico’s bezorgd aan de klant op',
   'fire.informationReceivedOn': 'Veiligheidsinformatie van de klant ontvangen op',
   'fire.crewToldOn': 'Doorgegeven aan de ploeg op',
+  'fire.tellCrew': 'Schrijf dit aan de ploeg',
+  'fire.tellCrewHint':
+    'Opent de ploegberichten van de werf met een eerste regel. Vul daar de instructies van de klant aan, verstuur het bericht en vul daarna hierboven de dag in. Bewaar deze pagina eerst.',
+  'fire.crewMessage': '{work}: veiligheids- en brandinstructies van de klant:\n',
   'fire.signedOn': 'Ondertekende vuurvergunning ontvangen op',
   'fire.signedInfoOn': 'Ondertekend blad ontvangen op',
   'fire.validFrom': 'Geldig van',
@@ -6536,6 +6541,14 @@ export const pagesNl: PageMessages = {
   'equipment.result.clear': 'Geen opmerkingen',
   'equipment.result.remarks': 'Opmerkingen op te volgen',
   'equipment.result.out-of-use': 'Niet te gebruiken',
+  'equipment.tool': 'Uit de lijst met gereedschap (optioneel)',
+  'equipment.noTool': 'Niet uit de lijst',
+  'equipment.toolHint':
+    'Vult de naam, het nummer en de werf in. De volgende dag uit het verslag komt dan ook in de lijst met gereedschap.',
+  'equipment.savedTool':
+    'Keuring genoteerd. De lijst met gereedschap heeft de volgende dag uit het verslag, tenzij er een recenter verslag is.',
+  'equipment.savedToolFailed':
+    'Keuring genoteerd, maar de lijst met gereedschap kon niet gewijzigd worden. Pas de volgende keuring daar zelf aan.',
   'equipment.site': 'Werf (optioneel)',
   'equipment.noSite': 'Geen werf',
   'equipment.reference': 'Waar het verslag bewaard wordt (optioneel)',
@@ -7096,6 +7109,10 @@ export const pagesNl: PageMessages = {
     'Twee soorten werk uit hetzelfde artikel. Voor dezelfde tijd telt maar één toeslag (art. 4).',
   'payRecords.note.over-half':
     'Samen meer dan 50%. Voor dezelfde tijd stoppen toeslagen voor bijzonder werk bij 50% van het normale loon (art. 4).',
+  'payRecords.note.longer-than-approved':
+    'Langer dan de goedgekeurde tijd die op deze dag begon. Kijk beide na.',
+  'payRecords.note.none-approved':
+    'Er begon geen goedgekeurde tijd op deze dag. Keur eerst de week goed, of kijk de dag na.',
   'payRecords.hoursSource':
     'Cao van 12 juni 2014 (nr. 123049/CO/124), gelezen op 23 december 2026. Flie berekent geen loon en vergelijkt deze uren niet met de goedgekeurde tijd. Niet gecontroleerd door een specialist: vraag het uw sociaal secretariaat.',
   'payRecords.toolsTitle': 'Eigen gereedschap',
@@ -12434,6 +12451,9 @@ export const pagesNl: PageMessages = {
   'officeReminder.term.one': '1 termijn die je een onderaannemer of leverancier gaf, is verstreken',
   'officeReminder.contract': '{count} contracten met particuliere klanten hebben een uiterste dag',
   'officeReminder.contract.one': '1 contract met een particuliere klant heeft een uiterste dag',
+  'officeReminder.review': '{site}: {count} risicoanalyses om opnieuw te bekijken',
+  'officeReminder.review.one': '{site}: 1 risicoanalyse om opnieuw te bekijken',
+  'officeReminder.reviewMore': 'Nog {count} werven met een risicoanalyse om opnieuw te bekijken',
   'officeReminder.receipts': '{site}: {count} afvalafvoeren zonder geregistreerd ontvangstbewijs',
   'officeReminder.pollution':
     '{site}: verontreiniging door ons op {day}, en er is nog geen melding aan de overheid of de klant genoteerd. Meld meteen; deze pagina zegt aan wie.',
