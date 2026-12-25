@@ -1,0 +1,460 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ff7c1c2398598e2f720da849",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-rv365c"
+  },
+  "baseCommit": "53460f639680da9e84d6d81d45dc589f2e31ae83",
+  "startedAt": "2026-12-24T22:13:49Z",
+  "completedAt": "2026-12-24T22:18:47Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62"
+    },
+    {
+      "sourceId": "arei-amendment-royal-decree-2026-07-20-gazette",
+      "sourceSha256": "4097dbe280f487a4a7c5535ed40e7bc191ef2776c8b0af949ff34e455de8fe8c"
+    },
+    {
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "sourceSha256": "5da9ae88167fe3001b5931d3ad3311ed52eb145162ef40655632686ccecf71b9"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "judicial-code-part-3-competence-1967",
+      "sourceSha256": "6e0192aae4cf1df5c73af84a6d3ea69fd37fd02ca24579a3785512d1098306c1"
+    }
+  ],
+  "assigned": [
+    "lk-40607c35-6cd6-4774-9450-860dff434c8e",
+    "lk-6733a4fd-805b-458e-82de-a9de4349f4d0",
+    "lk-e4215f9a-a030-433d-8be8-2c9c4aa3c66a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-40607c35-6cd6-4774-9450-860dff434c8e",
+      "inputSha256": "de231ec776f3e74df4a283fd1711929a830ab9ec675a8d39a8f7b6d5d50337b0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "dependencyDigests": {},
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record gives 1 January 2030 as the attainment date for the table 1 values without the derogation that applies to PM10 and PM2.5. Article 2.5.2.3.2, sixth paragraph, lets that date be postponed under article 2.5.2.4.1/1: for a specific zone the Flemish Minister may postpone it to 1 January 2040 (site-specific dispersion, orography, unfavourable climate, transboundary contributions, or replacement of a considerable part of household heating) or to 1 January 2035 (projections), with one further postponement of at most two years after the second kind, all subject to an air quality roadmap drawn up by 31 December 2028 and the other conditions of paragraphs 2 and 3. Both articles are in the cited decree (arts. 14 and 21; passages p-f02fc436399ae77cc42e4a90, p-2348d2295bdd2d5fe87eaf70, p-f336c767941fd9c75cf0cfea, p-c7e1742c350b913bf23817ed). The general note that empty arrays prove nothing does not disclose this.",
+          "proposedCorrection": "Add the postponement as an exception to the 1 January 2030 date, with exact quotations from articles 2.5.2.3.2 and 2.5.2.4.1/1, and say that it concerns table 1 only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record states the tables but not the provisions that give them effect: article 2.5.2.3.2 (levels in whole zones must not exceed the limit values), article 2.5.2.3.1, paragraph 1 (levels already below stay below), and the rules under which the Flemish Environment Agency may identify exceedances due to natural sources or, for PM10, winter sanding and salting (articles 2.5.2.3.5 and 2.5.2.3.6).",
+          "proposedCorrection": "Name these articles briefly, or link records that hold them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The note describes the articles as future versions on 9 December 2026. The decree has been in force since 11 December 2026 (art. 42), and an archived consolidated copy of 13 December 2026 holds the same annex and values. The next note (/limitations/4) also carries a review status inside the legal text of the record, which is not a legal limitation and exposes an earlier conclusion to later reviewers.",
+          "proposedCorrection": "State that the decree is in force since 11 December 2026 and remove the review status from the limitations. Keep that the authentic Gazette text and later corrections were not checked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/quantities",
+          "explanation": "The record combines two pollutants and two attainment dates. They sit in one annex, with one addressee and one kind of norm, and each date is tied to its own table, so a single record is workable. A split is not required.",
+          "proposedCorrection": "No change needed; optionally explain why it is not split.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6421ecf9b4749c9fd9549ba",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 28 replaces annex 2.5.3.1."
+        },
+        {
+          "passageId": "p-8e4e9c2364a21f1ef45e9a50",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Table 1, PM values confirmed."
+        },
+        {
+          "passageId": "p-851fce94a7bf3246faa99108",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Heading and date of table 2."
+        },
+        {
+          "passageId": "p-34ff4f1999c948f908f13343",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Table 2, PM values confirmed."
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Commencement 11 December 2026."
+        },
+        {
+          "passageId": "p-f02fc436399ae77cc42e4a90",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Duty for whole zones; postponement allowed."
+        },
+        {
+          "passageId": "p-2348d2295bdd2d5fe87eaf70",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Postponement, paragraph 1."
+        },
+        {
+          "passageId": "p-f336c767941fd9c75cf0cfea",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Postponement, conditions."
+        },
+        {
+          "passageId": "p-c7e1742c350b913bf23817ed",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Conditions during postponement."
+        },
+        {
+          "passageId": "p-51de493f733ea03a4772a511",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Levels below limit values are kept below."
+        },
+        {
+          "passageId": "p-cc3dc3d73a9979fa634a0a95",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Natural sources."
+        },
+        {
+          "passageId": "p-fd32e1b8adcf9b0c9c06a273",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Winter sanding and salting, PM10."
+        },
+        {
+          "passageId": "p-d94155f88de956bb924113cc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Definition of limit value."
+        },
+        {
+          "passageId": "p-7ee85cd1a6cdf5056db532c5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Definitions of air, PM2.5 and PM10; workplaces excluded."
+        },
+        {
+          "passageId": "p-abe61b33f1ef1f0216e24513",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Definition of zone."
+        },
+        {
+          "passageId": "p-a5ae1b8e5433ad8f0388f712",
+          "outcome": "CONTEXT_ONLY",
+          "note": "The agency assesses air quality in its zones."
+        },
+        {
+          "passageId": "p-05137fec9946590a6bb4d997",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Short-term plans may consider measures on construction works."
+        },
+        {
+          "passageId": "p-174b689b379f7c67c2f1555e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Consolidated table 1, same PM values."
+        },
+        {
+          "passageId": "p-36d787101fce6d71e4cc6449",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Consolidated table 2, same PM values."
+        },
+        {
+          "passageId": "p-0d53b49b49b7233990f62107",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Consolidated art. 2.5.2.3.2."
+        },
+        {
+          "passageId": "p-871d213e56e3a1e5a090ebc0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Consolidated art. 2.5.2.4.1/1."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette page of 1 December 2026 (NUMAC 2026008291): only the Codex text was read; a correction or erratum was not checked.",
+        "Whether any zone has a postponement decision: not found in the material read, UNKNOWN."
+      ],
+      "notes": "Not blind: a limitation in the digest-bearing text of this record states an earlier review outcome. No review result was opened. The findings rest on the archived decree only."
+    },
+    {
+      "propositionId": "lk-6733a4fd-805b-458e-82de-a9de4349f4d0",
+      "inputSha256": "b778ed79991a4b647816b98d834cb7309206ca97a18971fd889554100915b83b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "dependencyDigests": {},
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record gives no date and leaves commencement open, although the archive settles it. Article 36: the decree enters into force on the first day of the second month after the month of publication. The archived Gazette pages are dated 10 August 2026, so that day is 1 October 2026. The Justel header \"Inwerkingtreding : 10 augustus 2026\" is publisher metadata and cannot displace article 36. Without the date a reader cannot tell which text applies.",
+          "proposedCorrection": "Add the timing: in force from 1 October 2026, with quotations of article 36 and the publication date, and note that the Justel header differs. Drop the open remark in the limitations.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities/0/text",
+          "explanation": "The record says \"a minimum of 1.25\" without saying of what, and leaves the pronoun \"hij\" unresolved. The archived Book 3 text of d.10 (before the amendment) defines it in the preceding paragraph, which article 28 does not change: the stability coefficient against overturning is the ratio between the sum of the counteracting moments and the overturning moment. The counteracting moments come from the weight of the whole and the reactions of the ground. A bare number is not a usable threshold.",
+          "proposedCorrection": "State that the stability coefficient against overturning must be at least 1.25, give its definition with a quotation from passage p-5cdbb51bf76a0e6569c83a70, and name the wind load force meant.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The record speaks of overhead line supports in general. Article 17, which the record quotes as e2 but does not use, limits points d.1 to d.10 to supports of low-voltage overhead lines and high-voltage overhead lines of the 1st category. New supports, and changes to existing supports, of 2nd category high-voltage lines follow the rules of good workmanship; existing 2nd category supports may follow those of the time of their installation.",
+          "proposedCorrection": "State the scope and the exclusion of 2nd category high-voltage lines, with e2 and the two following paragraphs of article 17 as evidence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record does not say what the replacement changes. The former fourth paragraph had two values: 1.25 for normal maximum or reduced force, and 1.00 for exceptional maximum force. The new paragraph keeps the first and drops the second. Article 28, 1°, also changes the Dutch wording of the first paragraph.",
+          "proposedCorrection": "Say that 1.25 is unchanged and that the 1.00 criterion for exceptional maximum force is removed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor field names a set of provisions, not a person or a neutral subject. The amending text itself names no addressee.",
+          "proposedCorrection": "Name the subject (supports of the lines in scope) and say that article 28 names no addressee.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6db403200fb7de955e2c989",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 28."
+        },
+        {
+          "passageId": "p-023941382c71827971e97f83",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 17, scope of d.1 to d.10."
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 36, commencement."
+        },
+        {
+          "passageId": "p-b0944917b2c6e77705a46f36",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Publication 10 August 2026; differing header date."
+        },
+        {
+          "passageId": "p-1278d56836838c436c4b120b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 28 in the Gazette, Dutch and French."
+        },
+        {
+          "passageId": "p-167b966a860b20681e9a22bf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 36 in the Gazette."
+        },
+        {
+          "passageId": "p-5cdbb51bf76a0e6569c83a70",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Former d.10 with the definition and both values."
+        },
+        {
+          "passageId": "p-e93ce65b2ae657aaaaac973b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Voltage categories."
+        },
+        {
+          "passageId": "p-c75010924bcb5af24624f945",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Former wind load rule by category."
+        },
+        {
+          "passageId": "p-7da455f2ad6172d83b58a7a5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 29 repeals d.11."
+        }
+      ],
+      "unreadSources": [
+        "Official consolidated Book 3 after 1 October 2026: not archived; any erratum to the decree: not found, UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-e4215f9a-a030-433d-8be8-2c9c4aa3c66a",
+      "inputSha256": "00eb6fffe0fd8122de9629b033dff9a987942ecc5e027311e04aeebec6b0b1e6",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "dependencyDigests": {},
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record says the operator may expropriate \"using the specified expropriation procedure\". Article 4/1.1.10, paragraph 1, second subparagraph, names the ordinary-law expropriation procedure or the procedure in urgent circumstances. The archive shows that the Flemish Expropriation Decree of 24 February 2017 now governs parallel cases: article 4.1.26 of the same decree sends other network operators to it (version from 1 January 2018), and article 595 of the Judicial Code was changed for the Flemish Region by its article 81 from that date. Article 4/1.1.10 kept the older wording. Whether the two named procedures still exist for this power, or must be read as the 2017 decree, depends on that decree, including its repeal and transitional provisions, and its text is not archived. The current procedure is therefore UNKNOWN.",
+          "proposedCorrection": "Acquire the Flemish Expropriation Decree of 24 February 2017 and read its scope, repeal and transitional provisions. Until then say that the wording is that of article 4/1.1.10 and that the current procedure is unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Vlaams Onteigeningsdecreet of 24 February 2017 (scope, repeal and transitional provisions)"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "\"Public-purpose expropriation requirements\" does not say what the text requires. The property must be necessary for the direct achievement of the operator's purpose, the rules on expropriation in the public interest apply, and the procedure is one of two alternatives.",
+          "proposedCorrection": "Put each condition in its own entry and name the two alternative procedures.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The definitions that fix the actor are missing: a heat or cooling network operator is the operator of a heat or cooling network (art. 1.1.3, 133°/3), and such a network excludes networks on an industrial site (133°/2).",
+          "proposedCorrection": "Add the definitions, with the exclusion of industrial-site networks.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "For the excluded regional public domain, paragraph 2 gives another route: the Flemish Government may have domain permits, permits for private use or domain concessions granted. The corpus already holds this as lk-cbf5c816-2097-4a2d-bced-126078126cd8, but the record does not point to it.",
+          "proposedCorrection": "Link that record and mention paragraph 2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0/evidenceIds",
+          "explanation": "Quotation e2 is about procedure only. It does not support the exclusion of the regional public domain or the authorisation of the actor; e1 does.",
+          "proposedCorrection": "Cite e1 alone for the actor and the exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3bd50d4cd71b20e17f90d157",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 4/1.1.10, paragraph 1."
+        },
+        {
+          "passageId": "p-f9defd775221b5d354d2f9b2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Paragraph 2, regional public domain."
+        },
+        {
+          "passageId": "p-ce289a8c65f644aa07002043",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Definitions of network and operator."
+        },
+        {
+          "passageId": "p-2e2b6ba21ddeef2df7a124d2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Definition of district heating or cooling."
+        },
+        {
+          "passageId": "p-1264e0de415deb31096f9318",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 4.1.26, parallel power under the 2017 decree."
+        },
+        {
+          "passageId": "p-62fcdc5283200476b79a7424",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Judicial Code reference to the 2017 decree."
+        },
+        {
+          "passageId": "p-fb0b3eb77be3ccc9c231a772",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Judicial Code reference to the 2017 decree."
+        }
+      ],
+      "unreadSources": [
+        "Vlaams Onteigeningsdecreet of 24 February 2017: text not archived.",
+        "Any Flemish Government decision authorising a heat or cooling network operator: none found in the archive, UNKNOWN.",
+        "Authentic publication and commencement of article 4/1.1.10: only the Codex version date was available."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 53460f639680da9e84d6d81d45dc589f2e31ae83",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 53460f639680da9e84d6d81d45dc589f2e31ae83",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.9
+    }
+  ],
+  "notes": "No earlier review result, assessment or reconciliation was opened. The text of lk-40607c35 itself discloses an earlier outcome, so that item is not blind. No item is a PASS, so no attestation is given."
+}
