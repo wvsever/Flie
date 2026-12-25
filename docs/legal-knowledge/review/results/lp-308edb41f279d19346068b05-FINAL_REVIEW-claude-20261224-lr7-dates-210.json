@@ -1,0 +1,923 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-308edb41f279d19346068b05",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-210"
+  },
+  "baseCommit": "fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+  "startedAt": "2026-12-25T10:10:46Z",
+  "completedAt": "2026-12-25T10:24:14Z",
+  "assigned": [
+    "lk-48d73861-73f9-4685-834d-f7e6d4c94a41",
+    "lk-49c28c76-fae4-4862-aa8d-89324d7898d5",
+    "lk-49c8dc19-9d19-48a2-a12a-3b651b46305e",
+    "lk-4e675b1d-8572-4dd7-8fd3-af64a7d7a924",
+    "lk-4ec02145-37f6-4e98-b314-e0fbd685a999",
+    "lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a",
+    "lk-54fa9a26-09c0-4db0-b8ef-ed797e845331",
+    "lk-556e2f24-443e-488f-91e4-96bdcea8c163",
+    "lk-56143df6-ea03-4c15-8497-a063fcaeabde",
+    "lk-5fa4d5ba-eaeb-4bc7-a62b-204e5e2e2f9b",
+    "lk-601a2da3-a732-4ab4-a241-11732c6c6eda",
+    "lk-60e6d09b-9478-4269-a4fa-f5815f5f00a9",
+    "lk-67e6ec08-178c-44ac-92be-b66c99ff6c5a",
+    "lk-69869224-a6f5-4f2d-89ee-09a9752b7d39",
+    "lk-6a6add14-4ec8-489f-b15b-e15a72669f26",
+    "lk-6bb25ab1-48fd-4ca9-bb87-20f046216f90"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-48d73861-73f9-4685-834d-f7e6d4c94a41",
+      "inputSha256": "0ae5102a0bf1f45439a834471ac80caf16a2b9c75b78eff70d239aa0eb984556",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "20 July 2026 comes from the version of Energiebesluit art. 9.1.30 quoted for the derogation power in § 4. Art. 41 of the Government decree of 29 May 2026 changed only § 2 (five to six), not § 4. The rule on the period to file is in art. 11.1.8, § 1, in this wording since 1 March 2026.",
+          "proposedCorrection": "2026-03-01",
+          "resolution": "OPEN",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e7", "e1", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9fb54e94cb792bff29921f22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2ed84fcd3c122ab99417df9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5316a914f85d802719b99a05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae682ffec70ff4ff862bf4ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4ac82810b81b45132459c17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab220046569b68baec21c40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c337a17ec2744acc2a870ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c0a48dea3c8b4e60ca5f684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-590cd4b6ab19db68d5fd00f2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "The amending acts named in the notes as Codex open data are not archived here; I read them only on codex.opendata.api.vlaanderen.be, not in the Belgian Official Gazette.",
+        "Amending acts not named in the notes, and implementing Government rules or case law not named in the notes, were not read."
+      ],
+      "notes": "Art. 11.1.8 Energiedecreet and Energiebesluit art. 9.1.30 read in full. Art. 33 of the decree of 27 February 2026 starts on 1 March 2026 (its art. 75, Codex open data). Art. 41 of the archived Government decree of 29 May 2026 changes only § 2 of Energiebesluit art. 9.1.30. The quotations match the archived source. OPEN_ENDED is fair: neither the archive nor the official Codex open data show an end date or a later version of the cited articles. The recorded start is later than necessary, not too early, and the rule is in force today, so this does not block a pass. Not blind: a limitation of the record itself, in the bundle, tells what earlier reviewers concluded. I opened no review result.",
+      "attestation": {
+        "propositionSha256": "0ae5102a0bf1f45439a834471ac80caf16a2b9c75b78eff70d239aa0eb984556",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule. Concerns the party with the declaration duty and the EPB reporter for new buildings in the Flemish Region. Recorded start 2026-07-20; the cited text supports an earlier start, see f1.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-49c28c76-fae4-4862-aa8d-89324d7898d5",
+      "inputSha256": "8225489aaf3ad602d2313678e18666ae9f955710669c847ca05a4ce0cc50c481",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae189a9619895107a530e8d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-919799b66148ab8069308a60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3de825b086e947dd67c7336a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08a8ba7db2663d033679cf20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b70d20dddb72a9159bfc6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6cdeee525c1007ae2745f78",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-17409cbc-bcd5-4593-9c52-12a12ea69016": "49c4af4ffa3e27b0166fe30fcb692dc3c3ca1b762ede4007d4a2ced8ccd95136"
+      },
+      "unreadSources": [
+        "The amending acts named in the notes as Codex open data are not archived here; I read them only on codex.opendata.api.vlaanderen.be, not in the Belgian Official Gazette.",
+        "Amending acts not named in the notes, and implementing Government rules or case law not named in the notes, were not read."
+      ],
+      "notes": "Arts 13.4.10, § 3/1/1 and 11.2.1, § 1 Energiedecreet read in full. The fine itself dates from 17 December 2023; the quoted fourth paragraph of art. 11.2.1, § 1 comes from art. 35 of the decree of 27 February 2026 (Codex open data), so 21 March 2026 is right for the rule as recorded. The quotations match the archived source. OPEN_ENDED is fair: neither the archive nor the official Codex open data show an end date or a later version of the cited articles. Not blind: a limitation of the record itself, in the bundle, tells what earlier reviewers concluded. I opened no review result.",
+      "attestation": {
+        "propositionSha256": "8225489aaf3ad602d2313678e18666ae9f955710669c847ca05a4ce0cc50c481",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule. Concerns owners, holders of a real right and users of the buildings meant in art. 11.2.1, § 1 in the Flemish Region. Recorded start 2026-03-21, confirmed as described in the notes.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-49c8dc19-9d19-48a2-a12a-3b651b46305e",
+      "inputSha256": "ad409195958e3055414bdf51f93347f8f7d92a6a28e680ba36225def61c76b27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae189a9619895107a530e8d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "The amending acts named in the notes as Codex open data are not archived here; I read them only on codex.opendata.api.vlaanderen.be, not in the Belgian Official Gazette.",
+        "Amending acts not named in the notes, and implementing Government rules or case law not named in the notes, were not read."
+      ],
+      "notes": "Art. 13.4.10 Energiedecreet read in full. Art. 56, 2° of the decree of 27 February 2026 (Codex open data) changes this paragraph (inspectieprotocol), so 21 March 2026 is right for this wording. The quotations match the archived source. OPEN_ENDED is fair: neither the archive nor the official Codex open data show an end date or a later version of the cited articles. Not blind: a limitation of the record itself, in the bundle, tells what earlier reviewers concluded. I opened no review result.",
+      "attestation": {
+        "propositionSha256": "ad409195958e3055414bdf51f93347f8f7d92a6a28e680ba36225def61c76b27",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule. Concerns owners, users and agents who advertise a building in the Flemish Region. Recorded start 2026-03-21, confirmed as described in the notes.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-4e675b1d-8572-4dd7-8fd3-af64a7d7a924",
+      "inputSha256": "c4b14e5ba4a0c49fd6b94b28780d09762b8b4af59dece1e1109494c87073727a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e193d2346025027068b11802",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8bcc74ff7873c4df4fdd11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb6a1a2525d03ee23247fc14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d6cf7a4a65c8aee45d57f6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa7dc3bd9723640efdb3ae7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4959bda4b85366eb4ab6b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending acts not named in the notes, and implementing Government rules or case law not named in the notes, were not read."
+      ],
+      "notes": "Art. 11.1/1.3 Energiedecreet on oil boilers was read in full, with arts 30 and 46 of the decree of 10 November 2023 (Belgian Official Gazette text, archived). Art. 30 sets the text; art. 46 gives it no separate start, so the tenth day after publication on 7 December 2023 applies: 17 December 2023 is exact. The quotations match the archived source. OPEN_ENDED is fair: neither the archive nor the official Codex open data show an end date or a later version of the cited articles.",
+      "attestation": {
+        "propositionSha256": "c4b14e5ba4a0c49fd6b94b28780d09762b8b4af59dece1e1109494c87073727a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule. Concerns owners and installers who replace an oil boiler in an existing building in the Flemish Region. Recorded start 2023-12-17, confirmed as described in the notes.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4ec02145-37f6-4e98-b314-e0fbd685a999",
+      "inputSha256": "ac01627b55eecac79b111dabc62e49968d60d68500d6687b315a8c42eb8656f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "Point 1.9 has its present wording since art. 56 of the decree of 23 December 2022. Art. 45 of the decree of 10 November 2023 changed other points of the annex.",
+          "proposedCorrection": "2023-01-08",
+          "resolution": "OPEN",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d5a7db94426f6be2a769d04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038f77b021a70c7b45a68ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b6fd0d3ae6c2299b1d87e95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f518556dd1a1d8a00f16636",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c58c5847237e06471b869985",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-956818bc6db8c4f747c37df3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "The amending acts named in the notes as Codex open data are not archived here; I read them only on codex.opendata.api.vlaanderen.be, not in the Belgian Official Gazette.",
+        "Amending acts not named in the notes, and implementing Government rules or case law not named in the notes, were not read."
+      ],
+      "notes": "The annex to the Energiedecreet, part 1 read. Art. 56 of the decree of 23 December 2022 (Codex open data) and art. 45 of the decree of 10 November 2023 (archived Gazette text) were compared for point 1.9. The quotations match the archived source. OPEN_ENDED is fair: neither the archive nor the official Codex open data show an end date or a later version of the cited articles. The recorded start is later than necessary, not too early, and the rule is in force today, so this does not block a pass.",
+      "attestation": {
+        "propositionSha256": "ac01627b55eecac79b111dabc62e49968d60d68500d6687b315a8c42eb8656f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule. Concerns persons with the EPB declaration duty and VEKA, for buildings in the Flemish Region. Recorded start 2023-12-17; the cited text supports an earlier start, see f1.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a",
+      "inputSha256": "a6faf692a94113b9ab1cef7c10607469dabc6c270396fdee4d91a6775fa08e3d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6013fb08782c53bab94bd319",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3438f2c8ae1829df234f740a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61e16781b0dd0f7eda93262e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "The amending acts named in the notes as Codex open data are not archived here; I read them only on codex.opendata.api.vlaanderen.be, not in the Belgian Official Gazette.",
+        "Amending acts not named in the notes, and implementing Government rules or case law not named in the notes, were not read."
+      ],
+      "notes": "Art. 4.5.1 Energiedecreet on direct lines and pipes was read in full. The Codex open data name art. 82 of the decree of 19 April 2024 as the amending article of the version of 1 January 2025; I did not read the text of art. 82 itself. The quotations match the archived source. OPEN_ENDED is fair: neither the archive nor the official Codex open data show an end date or a later version of the cited articles.",
+      "attestation": {
+        "propositionSha256": "a6faf692a94113b9ab1cef7c10607469dabc6c270396fdee4d91a6775fa08e3d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule. Concerns whoever wants to build a direct line or pipe across the limits of the own site in the Flemish Region. Recorded start 2025-01-01, confirmed as described in the notes.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-54fa9a26-09c0-4db0-b8ef-ed797e845331",
+      "inputSha256": "9e49226d5c2850b22e1c47ce596455e2fb9b618c3fcad0433449e89abe34a5f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "13 August 2026 comes from an unrelated change in art. 1.1.3 (decree of 3 July 2026, art. 3: 74°/1, 78°/1, 92°/3/3). § 3, first paragraph has its current wording since the decree of 19 April 2024 (art. 115); the 2026 amendment of the article changed only § 3, second paragraph.",
+          "proposedCorrection": "2025-01-01",
+          "resolution": "OPEN",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e7", "e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-44d9a3176b968a432c400784",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c7d0d511f59456591a5afdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-293c5ad3ea4ae948ff32270f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad7652b616d794c381af4c29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8170d0b1b52659f492f9a480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-151898f73f0baf29dd0fcc02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33f5f7bab4c49d41e140256f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "The amending acts named in the notes as Codex open data are not archived here; I read them only on codex.opendata.api.vlaanderen.be, not in the Belgian Official Gazette.",
+        "Amending acts not named in the notes, and implementing Government rules or case law not named in the notes, were not read."
+      ],
+      "notes": "Art. 13.1.2 Energiedecreet read in full. I compared the changes of 2025 and 2026 and art. 115 of the decree of 19 April 2024 in the Codex open data. Art. 41 of the decree of 27 February 2026 changes only § 3, second paragraph. The quotations match the archived source. OPEN_ENDED is fair: neither the archive nor the official Codex open data show an end date or a later version of the cited articles. The recorded start is later than necessary, not too early, and the rule is in force today, so this does not block a pass. Not blind: a limitation of the record itself, in the bundle, tells what earlier reviewers concluded. I opened no review result.",
+      "attestation": {
+        "propositionSha256": "9e49226d5c2850b22e1c47ce596455e2fb9b618c3fcad0433449e89abe34a5f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule. Concerns market parties and the other named addressees in the Flemish Region; a construction company only if it falls under that list. Recorded start 2026-08-13; the cited text supports an earlier start, see f1.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-556e2f24-443e-488f-91e4-96bdcea8c163",
+      "inputSha256": "c66c64aa6bed5af79e0069cacb05df0cf6ae3545923c438289619f397e11712f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "Art. 52 of the decree of 27 February 2026 did not change the minimum of 250 euro. The paragraph has its present wording since the name VEKA replaced the former agency on 1 January 2021.",
+          "proposedCorrection": "No later than 2021-01-01; the first start of the 250 euro minimum was not established.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3769da145e3e7ec711719e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3453a663-643e-4742-badf-1a0853148f6f": "c499ab13413e6a583f018bcc6d8cbaa5fc4399b5e77105374e761a6e83a76f00"
+      },
+      "unreadSources": [
+        "The amending acts named in the notes as Codex open data are not archived here; I read them only on codex.opendata.api.vlaanderen.be, not in the Belgian Official Gazette.",
+        "Amending acts not named in the notes, and implementing Government rules or case law not named in the notes, were not read."
+      ],
+      "notes": "Art. 13.4.7 Energiedecreet read in full, with art. 23 of the decree of 17 February 2017 and art. 37 of the decree of 10 November 2023 (Belgian Official Gazette texts, archived) and art. 52 of the decree of 27 February 2026 (Codex open data). Art. 42 of the decree of 4 December 2020 (name VEKA) was read in the Codex open data. The quotations match the archived source. OPEN_ENDED is fair: neither the archive nor the official Codex open data show an end date or a later version of the cited articles. The recorded start is later than necessary, not too early, and the rule is in force today, so this does not block a pass. Not blind: a limitation of the record itself, in the bundle, tells what earlier reviewers concluded. I opened no review result.",
+      "attestation": {
+        "propositionSha256": "c66c64aa6bed5af79e0069cacb05df0cf6ae3545923c438289619f397e11712f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule. Concerns VEKA and the EPB reporters it fines, for buildings in the Flemish Region. Recorded start 2026-03-21; the cited text supports an earlier start, see f1.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-56143df6-ea03-4c15-8497-a063fcaeabde",
+      "inputSha256": "219aa8331a39193a6828320bca54eff9ae077c774cb7aeaee57f805356884f58",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "Art. 22 of the decree of 10 November 2023 changed only § 2. The period of six months to apply was added to § 1 by art. 25 of the decree of 23 December 2022.",
+          "proposedCorrection": "2023-01-08",
+          "resolution": "OPEN",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record does not mention the fee of 4,000 euro that § 1/1 requires before an application.",
+          "proposedCorrection": "Add the fee as a condition or name it in a limitation.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc0111287a8ad2bdcb606fa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac7b6205303a0c239b869569",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-825cb6ff052f0bb67672f56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a1ccb37dfbab76cfa207270",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca8b55fbfd2830184ffe97fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-681218fdbf94581fc99996fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "The amending acts named in the notes as Codex open data are not archived here; I read them only on codex.opendata.api.vlaanderen.be, not in the Belgian Official Gazette.",
+        "Amending acts not named in the notes, and implementing Government rules or case law not named in the notes, were not read."
+      ],
+      "notes": "Art. 7.1.1 Energiedecreet read in full; art. 22 of the decree of 10 November 2023 (archived Gazette text) and art. 25 of the decree of 23 December 2022 (Codex open data) compared. UNKNOWN as end is fair: no last day is stated. The quotations match the archived source. The recorded start is later than necessary, not too early, and the rule is in force today, so this does not block a pass.",
+      "attestation": {
+        "propositionSha256": "219aa8331a39193a6828320bca54eff9ae077c774cb7aeaee57f805356884f58",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule. Concerns owners of non-solar green power installations with a start date before 2013 in the Flemish Region. Recorded start 2023-12-17; the cited text supports an earlier start, see f1.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5fa4d5ba-eaeb-4bc7-a62b-204e5e2e2f9b",
+      "inputSha256": "152eace41845c8f1e13fbaf781eaaa5cbab41b0365f7782767d76fada501d3cd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The change of 1 January 2025 touched only § 2 (name of the regulator). The last change to the rule recorded here is the sentence on the twelve months of validity, added by art. 28 of the decree of 23 December 2022.",
+          "proposedCorrection": "2023-01-08",
+          "resolution": "OPEN",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a7789a63506edeb9833e0b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0004450c0e9527c825bd82c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b80aa551566400ce8ca12b07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "The amending acts named in the notes as Codex open data are not archived here; I read them only on codex.opendata.api.vlaanderen.be, not in the Belgian Official Gazette.",
+        "Amending acts not named in the notes, and implementing Government rules or case law not named in the notes, were not read."
+      ],
+      "notes": "Art. 7.1.7 Energiedecreet was read in full; the 2025 change (name of the regulator) and the decree of 23 December 2022 were read in the Codex open data. The quotations match the archived source. OPEN_ENDED is fair: neither the archive nor the official Codex open data show an end date or a later version of the cited articles. The recorded start is later than necessary, not too early, and the rule is in force today, so this does not block a pass.",
+      "attestation": {
+        "propositionSha256": "152eace41845c8f1e13fbaf781eaaa5cbab41b0365f7782767d76fada501d3cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule. Concerns owners of cogeneration installations who offer certificates at the minimum support in the Flemish Region. Recorded start 2025-01-01; the cited text supports an earlier start, see f1.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-601a2da3-a732-4ab4-a241-11732c6c6eda",
+      "inputSha256": "12ad8145552cc51e7335f382c5c74c9f49bc15ed6cf6d5b1055cbbe578111c8f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-783e506aad74562261f3dca9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4008760a7613849a8f92e98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-bd27c8b2-1b96-46c3-abb4-65bbd8950c1d": "5b7f6c8c846cece78d5952a7d09aacb65fafbb1b1d2b91c7674dc43aa3a92f03"
+      },
+      "unreadSources": [
+        "The amending acts named in the notes as Codex open data are not archived here; I read them only on codex.opendata.api.vlaanderen.be, not in the Belgian Official Gazette.",
+        "Amending acts not named in the notes, and implementing Government rules or case law not named in the notes, were not read."
+      ],
+      "notes": "Art. 11.2/2.1 § 1 Energiedecreet read in full. Its only version starts on 1 September 2026; art. 65 of the Flemish Government decree of 29 May 2026 (archived, read) starts art. 36 of the decree of 27 February 2026 on that day. I read art. 36 in the Codex open data: it changes § 1, including the wording of what triggers the obligation, so the date is right for this wording. The quotations match the archived source. OPEN_ENDED is fair: neither the archive nor the official Codex open data show an end date or a later version of the cited articles. Not blind: a limitation of the record itself, in the bundle, tells what earlier reviewers concluded. I opened no review result.",
+      "attestation": {
+        "propositionSha256": "12ad8145552cc51e7335f382c5c74c9f49bc15ed6cf6d5b1055cbbe578111c8f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule. Concerns co-owners who divorce or end cohabitation, for a building in the Flemish Region. Recorded start 2026-09-01, confirmed as described in the notes.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-60e6d09b-9478-4269-a4fa-f5815f5f00a9",
+      "inputSha256": "41be8b85d13ac929079768946a2e51e6206a97bb3e393b243f4d24b2f10f03be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "Point 1.8 (S-level) was added by art. 30, 2° of the decree of 17 February 2017, in force on 30 March 2017. The amendments of 2018, 2021, 2022 and 2023 did not change it.",
+          "proposedCorrection": "2017-03-30",
+          "resolution": "OPEN",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d5a7db94426f6be2a769d04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038f77b021a70c7b45a68ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b6fd0d3ae6c2299b1d87e95",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "The amending acts named in the notes as Codex open data are not archived here; I read them only on codex.opendata.api.vlaanderen.be, not in the Belgian Official Gazette.",
+        "Amending acts not named in the notes, and implementing Government rules or case law not named in the notes, were not read."
+      ],
+      "notes": "The annex to the Energiedecreet, part 1 read. Art. 30 of the decree of 17 February 2017 and art. 45 of the decree of 10 November 2023 were read in the archived Gazette texts; the changes of 2018, 2021 and 2022 in the Codex open data or the archive. The quotations match the archived source. OPEN_ENDED is fair: neither the archive nor the official Codex open data show an end date or a later version of the cited articles. The recorded start is later than necessary, not too early, and the rule is in force today, so this does not block a pass.",
+      "attestation": {
+        "propositionSha256": "41be8b85d13ac929079768946a2e51e6206a97bb3e393b243f4d24b2f10f03be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule. Concerns persons with the EPB declaration duty for buildings in the Flemish Region. Recorded start 2023-12-17; the cited text supports an earlier start, see f1.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-67e6ec08-178c-44ac-92be-b66c99ff6c5a",
+      "inputSha256": "80ab101be89c5f0c9f5472a7c03db03665000dbe4c02e421e99cd07f5b556c3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "Art. 22 of the decree of 10 November 2023 changed only § 2, and art. 25 of the decree of 23 December 2022 did not change the first two paragraphs of § 1 either.",
+          "proposedCorrection": "Earlier than 2023-01-08; the first start of this wording was not established.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The record does not mention the extensions of the support period in § 1, third to fifth paragraphs.",
+          "proposedCorrection": "Name the extensions or link the records that hold them.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc0111287a8ad2bdcb606fa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac7b6205303a0c239b869569",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-825cb6ff052f0bb67672f56b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "The amending acts named in the notes as Codex open data are not archived here; I read them only on codex.opendata.api.vlaanderen.be, not in the Belgian Official Gazette.",
+        "Amending acts not named in the notes, and implementing Government rules or case law not named in the notes, were not read."
+      ],
+      "notes": "Art. 7.1.1 Energiedecreet read in full; art. 22 of the decree of 10 November 2023 (archived Gazette text) and art. 25 of the decree of 23 December 2022 (Codex open data) compared. The quotations match the archived source. OPEN_ENDED is fair: neither the archive nor the official Codex open data show an end date or a later version of the cited articles. The recorded start is later than necessary, not too early, and the rule is in force today, so this does not block a pass.",
+      "attestation": {
+        "propositionSha256": "80ab101be89c5f0c9f5472a7c03db03665000dbe4c02e421e99cd07f5b556c3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule. Concerns owners of green power installations with a start date before 2013 in the Flemish Region. Recorded start 2023-12-17; the cited text supports an earlier start, see f1.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-69869224-a6f5-4f2d-89ee-09a9752b7d39",
+      "inputSha256": "128377da91c5fa6600cad5a8cfc59a25c7ba60478233c1d1306a2650f356f305",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The seventh paragraph was not changed by art. 100 of the decree of 19 April 2024 (1 January 2025) or by art. 27 of the decree of 23 December 2022.",
+          "proposedCorrection": "Earlier than 2023-01-08; the first start of this paragraph was not established.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e959b84101b275ac6d00454a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0a5c7d507d2bd49d672551",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d5b4aea00ddc653fe87a847",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "The amending acts named in the notes as Codex open data are not archived here; I read them only on codex.opendata.api.vlaanderen.be, not in the Belgian Official Gazette.",
+        "Amending acts not named in the notes, and implementing Government rules or case law not named in the notes, were not read."
+      ],
+      "notes": "Art. 7.1.6 Energiedecreet was read in full; art. 100 of the decree of 19 April 2024 and art. 27 of the decree of 23 December 2022 were read in the Codex open data. The quotations match the archived source. OPEN_ENDED is fair: neither the archive nor the official Codex open data show an end date or a later version of the cited articles. The recorded start is later than necessary, not too early, and the rule is in force today, so this does not block a pass.",
+      "attestation": {
+        "propositionSha256": "128377da91c5fa6600cad5a8cfc59a25c7ba60478233c1d1306a2650f356f305",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule. Concerns owners who extend a solar installation in the Flemish Region. Recorded start 2025-01-01; the cited text supports an earlier start, see f1.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6a6add14-4ec8-489f-b15b-e15a72669f26",
+      "inputSha256": "0609e03fa8cf4c91411dd21b154c99b57b4422091aa2c9d835b304229203545d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The recorded opening words have this wording since art. 41 of the decree of 4 December 2020 introduced the name VEKA. The later version start comes from another part of the article.",
+          "proposedCorrection": "2021-01-01",
+          "resolution": "OPEN",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee8bcc74ff7873c4df4fdd11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb6a1a2525d03ee23247fc14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29b0d3c668ddc8c562597b08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "The amending acts named in the notes as Codex open data are not archived here; I read them only on codex.opendata.api.vlaanderen.be, not in the Belgian Official Gazette.",
+        "Amending acts not named in the notes, and implementing Government rules or case law not named in the notes, were not read."
+      ],
+      "notes": "Art. 13.4.6 Energiedecreet on the VEKA fine was read in full; art. 41 of the decree of 4 December 2020 was read in the Codex open data. The quotations match the archived source. OPEN_ENDED is fair: neither the archive nor the official Codex open data show an end date or a later version of the cited articles. The recorded start is later than necessary, not too early, and the rule is in force today, so this does not block a pass.",
+      "attestation": {
+        "propositionSha256": "0609e03fa8cf4c91411dd21b154c99b57b4422091aa2c9d835b304229203545d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule. Concerns persons with the EPB declaration duty in the Flemish Region. Recorded start 2023-12-17; the cited text supports an earlier start, see f1.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6bb25ab1-48fd-4ca9-bb87-20f046216f90",
+      "inputSha256": "cfa29d2bd3933a782bc714a015609f20b7dea92ab10ebc076c67c80a9c467cc8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ab7b1c78f25d4610be07392a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f9964a88348a9a114559561",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da443c5837b97a3caffcd889",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "The amending acts named in the notes as Codex open data are not archived here; I read them only on codex.opendata.api.vlaanderen.be, not in the Belgian Official Gazette.",
+        "Amending acts not named in the notes, and implementing Government rules or case law not named in the notes, were not read."
+      ],
+      "notes": "Art. 11.1/1.4 Energiedecreet on reports by installers was read in full. The Codex open data show that the decree of 22 October 2021, art. 4 inserted it from 1 January 2022, but the text itself makes the duty start on 1 April 2022, so the recorded date is exact. The quotations match the archived source. OPEN_ENDED is fair: neither the archive nor the official Codex open data show an end date or a later version of the cited articles.",
+      "attestation": {
+        "propositionSha256": "cfa29d2bd3933a782bc714a015609f20b7dea92ab10ebc076c67c80a9c467cc8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule. Concerns installers of oil boilers in the Flemish Region, including construction companies that do this work. Recorded start 2022-04-01, confirmed as described in the notes.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.6,
+      "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 8.0,
+      "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "be-2017011332-gazette-article",
+      "sourceSha256": "98bb75491d46686a4ac153401b55776aea3487e948832076565299d4c66747eb"
+    },
+    {
+      "sourceId": "be-2023047706-gazette-article",
+      "sourceSha256": "92a8dc605e9cc2fc3e5113011f6f8638b40ccfa2a9edac8abcadbd088454fb7c"
+    },
+    {
+      "sourceId": "flemish-energy-amending-decree-2021-12-17-codex",
+      "sourceSha256": "dee294dd7ff6ebcaed23ba8bb5e897cf3ce4e0e10248b71c9c8c5f30cf02a499"
+    },
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ]
+}
