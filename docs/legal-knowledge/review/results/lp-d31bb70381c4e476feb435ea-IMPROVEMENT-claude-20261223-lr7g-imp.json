@@ -1,0 +1,539 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d31bb70381c4e476feb435ea",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "49bdceb7e7b13b8c6144261ab5cba2f419207bc5",
+  "startedAt": "2026-12-25T16:05:25Z",
+  "completedAt": "2026-12-25T16:05:25Z",
+  "assigned": [
+    "lk-1a672e2b-bb41-419d-a8cb-ca47a7c49b27",
+    "lk-307e7e57-9e3d-491c-a35d-11b6410f0aef",
+    "lk-76c807dd-9df4-4d7c-98b5-a226f334174b",
+    "lk-81e0bab0-38ba-4889-8a90-c2e98896e33e",
+    "lk-8ef552e0-68e2-417e-982f-d0d38536c638",
+    "lk-c3f4d968-00b7-4d56-94cd-a3daccbd17d9",
+    "lk-cdd56278-f35c-457d-8125-97b9d43531b1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1a672e2b-bb41-419d-a8cb-ca47a7c49b27",
+      "inputSha256": "fd309d91b430401a7393194a905144c7446ee1a0bdd01dae6716e8191e9d3585",
+      "outputSha256": "c283e50ca000219de1a0a3c50b95b0a4955134aa850fad8595d9039cbfca906f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title reads as a rule for all wood preservation, but the subsection covers only treatment in pressure vessels.",
+          "resolutionNote": "The title names the article, its version and the limit to pressure vessels.",
+          "resolutionEvidence": ["p-1a672e2bbb41219d98cbca47", "p-ee3b80a37c4f180be215d694"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor was \"within article 5.19.2.3.5 scope\", without saying that this scope is treatment in pressure vessels.",
+          "resolutionNote": "The actor is the operator of an installation that treats wood in pressure vessels.",
+          "resolutionEvidence": ["p-1a672e2bbb41219d98cbca47", "p-ee3b80a37c4f180be215d694"]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The word \"always\" of the article was missing.",
+          "resolutionNote": "The action says \"always\".",
+          "resolutionEvidence": ["p-1a672e2bbb41219d98cbca47"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The scope condition in art. 5.19.2.3.1 was missing, so the duty seemed to cover dipping at atmospheric pressure too.",
+          "resolutionNote": "Added the condition with its evidence.",
+          "resolutionEvidence": ["p-ee3b80a37c4f180be215d694"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The scope article and the heading with the version date were not quoted.",
+          "resolutionNote": "Added e2 (art. 5.19.2.3.1) and e3 (heading of art. 5.19.2.3.5).",
+          "resolutionEvidence": ["p-1a672e2bbb41219d98cbca47", "p-ee3b80a37c4f180be215d694"],
+          "evidenceIds": ["e2", "e3"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation called the record a draft whose scope still had to be checked; the scope is now stated.",
+          "resolutionNote": "The limitation says what is not covered and what was not checked.",
+          "resolutionEvidence": ["p-ee3b80a37c4f180be215d694"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2009-09-07, from the heading of the article in the Codex text; no end date shown.",
+          "resolutionEvidence": ["p-1a672e2bbb41219d98cbca47"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a672e2bbb41219d98cbca47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee3b80a37c4f180be215d694",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-307e7e57-9e3d-491c-a35d-11b6410f0aef",
+      "inputSha256": "3c9efe77fd8da0a2f5059b548797bf624448029024a2e568cec9011c5b306a58",
+      "outputSha256": "a4e2e60f53c46072d6f9814514025a9c0f86232e5669d78f74110ff44b38be9f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record holds an ended wording, but it had no start or end date, so search could show it as current law.",
+          "resolutionNote": "Start 2024-04-27 and exclusive end 2025-12-15 added, each with its archived passage.",
+          "resolutionEvidence": [
+            "p-77edff6124651ccc0d87333c",
+            "p-b6f2c08f8db2b3ab8b7bdbf2",
+            "p-a054d158df4241ca25d91d1a",
+            "p-4636eb36b2602903b8cccd3a",
+            "p-b310428ff76e687f962ed399"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "Read on its own, this condition looks like a requirement for a period from 2026, but the wording was replaced before that stage began.",
+          "resolutionNote": "The condition now says that the stage was planned and never applied, with the replacing decree as evidence.",
+          "resolutionEvidence": ["p-b6f2c08f8db2b3ab8b7bdbf2", "p-b310428ff76e687f962ed399"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "resolution": "RESOLVED",
+          "explanation": "Read on its own, this condition looks like a requirement for a period from 2026, but the wording was replaced before that stage began.",
+          "resolutionNote": "The condition now says that the stage was planned and never applied, with the replacing decree as evidence.",
+          "resolutionEvidence": ["p-b6f2c08f8db2b3ab8b7bdbf2", "p-b310428ff76e687f962ed399"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77edff6124651ccc0d87333c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a054d158df4241ca25d91d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4636eb36b2602903b8cccd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310428ff76e687f962ed399",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-76c807dd-9df4-4d7c-98b5-a226f334174b",
+      "inputSha256": "f48e3d602ac9ae25554c7db50dcb8aa166b94fea4d864aad19d827d64325021f",
+      "outputSha256": "e4e6921b3fab2729368cf3d22b3c121991f8fa78917a17168c30bed5030dc5fa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record holds an ended wording, but it had no start or end date, so search could show it as current law.",
+          "resolutionNote": "Start 2024-04-27 and exclusive end 2025-12-15 added, each with its archived passage.",
+          "resolutionEvidence": [
+            "p-77edff6124651ccc0d87333c",
+            "p-a054d158df4241ca25d91d1a",
+            "p-4636eb36b2602903b8cccd3a",
+            "p-b6f2c08f8db2b3ab8b7bdbf2",
+            "p-b310428ff76e687f962ed399"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "Read on its own, this condition looks like a requirement for a period from 2026, but the wording was replaced before that stage began.",
+          "resolutionNote": "The condition now says that the stage was planned and never applied, with the replacing decree as evidence.",
+          "resolutionEvidence": ["p-b6f2c08f8db2b3ab8b7bdbf2", "p-b310428ff76e687f962ed399"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "resolution": "RESOLVED",
+          "explanation": "Read on its own, this condition looks like a requirement for a period from 2026, but the wording was replaced before that stage began.",
+          "resolutionNote": "The condition now says that the stage was planned and never applied, with the replacing decree as evidence.",
+          "resolutionEvidence": ["p-b6f2c08f8db2b3ab8b7bdbf2", "p-b310428ff76e687f962ed399"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/4",
+          "resolution": "RESOLVED",
+          "explanation": "Read on its own, this condition looks like a requirement for a period from 2026, but the wording was replaced before that stage began.",
+          "resolutionNote": "The condition now says that the stage was planned and never applied, with the replacing decree as evidence.",
+          "resolutionEvidence": ["p-b6f2c08f8db2b3ab8b7bdbf2", "p-b310428ff76e687f962ed399"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/5",
+          "resolution": "RESOLVED",
+          "explanation": "Read on its own, this condition looks like a requirement for a period from 2026, but the wording was replaced before that stage began.",
+          "resolutionNote": "The condition now says that the stage was planned and never applied, with the replacing decree as evidence.",
+          "resolutionEvidence": ["p-b6f2c08f8db2b3ab8b7bdbf2", "p-b310428ff76e687f962ed399"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/6",
+          "resolution": "RESOLVED",
+          "explanation": "Read on its own, this condition looks like a requirement for a period from 2026, but the wording was replaced before that stage began.",
+          "resolutionNote": "The condition now says that the stage was planned and never applied, with the replacing decree as evidence.",
+          "resolutionEvidence": ["p-b6f2c08f8db2b3ab8b7bdbf2", "p-b310428ff76e687f962ed399"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77edff6124651ccc0d87333c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a054d158df4241ca25d91d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4636eb36b2602903b8cccd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310428ff76e687f962ed399",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-81e0bab0-38ba-4889-8a90-c2e98896e33e",
+      "inputSha256": "b2eda0d67a9f05995da3ea93a7cb47cfb66e8d7871085766c3c0f5c858be717c",
+      "outputSha256": "14968cb3a3756cd56ea8a132f434998b1764b4851d9a0b6a99e82a2cae75905a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record holds an ended wording, but it had no start or end date, so search could show it as current law.",
+          "resolutionNote": "Start 2024-05-16 and exclusive end 2025-12-15 added, each with its archived passage.",
+          "resolutionEvidence": [
+            "p-77edff6124651ccc0d87333c",
+            "p-ac52739bd3a3f411b4e55eb5",
+            "p-47047d7638a6f757253f78fa",
+            "p-a054d158df4241ca25d91d1a",
+            "p-4636eb36b2602903b8cccd3a",
+            "p-b6f2c08f8db2b3ab8b7bdbf2",
+            "p-b310428ff76e687f962ed399"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title gave 27 April 2024 as the start of the whole list, but points m) and n) started later.",
+          "resolutionNote": "The title gives the start of both groups.",
+          "resolutionEvidence": ["p-ac52739bd3a3f411b4e55eb5", "p-47047d7638a6f757253f78fa"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77edff6124651ccc0d87333c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac52739bd3a3f411b4e55eb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47047d7638a6f757253f78fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a054d158df4241ca25d91d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4636eb36b2602903b8cccd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310428ff76e687f962ed399",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8ef552e0-68e2-417e-982f-d0d38536c638",
+      "inputSha256": "ad49603b39326b6ca95fdd358834714e64b7074e5f86030fbf662802e8d52443",
+      "outputSha256": "13ee0506e208474d6fe358eb92eabb7048817e1b7420fee6fad2fa439a8ef6bb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record holds an ended wording, but it had no start or end date, so search could show it as current law.",
+          "resolutionNote": "Start 2024-04-27 and exclusive end 2025-12-15 added, each with its archived passage.",
+          "resolutionEvidence": [
+            "p-77edff6124651ccc0d87333c",
+            "p-a054d158df4241ca25d91d1a",
+            "p-4636eb36b2602903b8cccd3a",
+            "p-b6f2c08f8db2b3ab8b7bdbf2",
+            "p-b310428ff76e687f962ed399",
+            "p-a354e8a9fef68c3e5fc882bc"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The closing rule of the new § 1 was not quoted, so the record did not show that the same words still apply.",
+          "resolutionNote": "Added e7.",
+          "resolutionEvidence": ["p-a354e8a9fef68c3e5fc882bc"],
+          "evidenceIds": ["e7"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation said that the 2025 sentence was not compared.",
+          "resolutionNote": "It says that the 2025 sentence has the same words.",
+          "resolutionEvidence": ["p-a354e8a9fef68c3e5fc882bc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77edff6124651ccc0d87333c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a054d158df4241ca25d91d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4636eb36b2602903b8cccd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310428ff76e687f962ed399",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a354e8a9fef68c3e5fc882bc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c3f4d968-00b7-4d56-94cd-a3daccbd17d9",
+      "inputSha256": "900b243a4becfd078b6f063bf6f12f587f2832104fc98ade49c5ebf0b31bd2b3",
+      "outputSha256": "9a4f672e1d9b83790781781002935b73b124707b86030d6cef8e885f4003cc50",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The start was given as UNKNOWN although archived notes prove a date, so default search cannot tell whether the rule applies today.",
+          "resolutionNote": "Start 2017-01-23 with its archived passages.",
+          "resolutionEvidence": [
+            "p-3e7cb22a324b8c7f6f9c008c",
+            "p-4dfcdd07287c93158e825a6c",
+            "p-399537f03865a96254ff067e",
+            "p-8a8c23d6a792ded19845b76e",
+            "p-1ff815e6ea54b2455ddb6842"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The passages that prove the start date were not quoted.",
+          "resolutionNote": "Added e4, e5, e6, e7, e8.",
+          "resolutionEvidence": [
+            "p-4dfcdd07287c93158e825a6c",
+            "p-399537f03865a96254ff067e",
+            "p-8a8c23d6a792ded19845b76e",
+            "p-1ff815e6ea54b2455ddb6842"
+          ],
+          "evidenceIds": ["e4", "e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dfcdd07287c93158e825a6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399537f03865a96254ff067e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a8c23d6a792ded19845b76e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ff815e6ea54b2455ddb6842",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-cdd56278-f35c-457d-8125-97b9d43531b1",
+      "inputSha256": "df4dc70be0335548c43ee380c04486fa8b15040d9f920b103d2a24f99e35de77",
+      "outputSha256": "d6401cb17b11e088d65059bce91bf562fa1d69472f611043d6ab478bdfcfb380",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The start was given as UNKNOWN although archived notes prove a date, so default search cannot tell whether the rule applies today.",
+          "resolutionNote": "Start 2025-08-01 with its archived passages.",
+          "resolutionEvidence": ["p-8a8c23d6a792ded19845b76e", "p-8965177a059f3d222a656328"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation said that the start date is UNKNOWN.",
+          "resolutionNote": "It now says only what is still not established: a separate start for single streams.",
+          "resolutionEvidence": ["p-8a8c23d6a792ded19845b76e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8a8c23d6a792ded19845b76e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8965177a059f3d222a656328",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-f60b4acc-c866-4cca-a271-41bffcf4f9a9 and validate.history fr-c366faba-d44c-4311-a56c-dc16557cdebd",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}
