@@ -1,0 +1,3202 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-8b1a820a-64a4-4009-bf3d-2ce53f739c6e",
+  "sessionId": "claude-20261223-lr7g-imp",
+  "operation": "validate.proposition",
+  "parameters": {
+    "propositions": {
+      "lk-601a2da3-a732-4ab4-a241-11732c6c6eda": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-601a2da3-a732-4ab4-a241-11732c6c6eda",
+        "kind": "exception",
+        "title": "Energiedecreet art. 11.2/2.1, § 1 (version from 1 September 2026): no obligation under the first paragraph arises for a sale, exchange, gift or contribution to a legal person in full ownership of part of the full ownership of a residential building, made in the context of divorce or the end of a legal or de facto cohabitation between natural persons who all already own the building, at least one of whom has and keeps the main residence there",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+            "versionId": "1540861",
+            "versionStart": "2026-09-01",
+            "versionEnd": "",
+            "quote": "Als er in het kader van echtscheiding of de beëindiging van een al dan niet wettelijke samenwoning een verkoop, ruil, schenking of inbreng in een rechtspersoon in volle eigendom van een deel van die volle eigendom plaatsvindt tussen natuurlijke personen die allen reeds eigenaar zijn van het residentieel gebouw en waarbij minstens een van hen daar zijn hoofdverblijfplaats heeft en behoudt, dan is er geen verplichting, vermeld in het eerste lid."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+            "versionId": "1540861",
+            "versionStart": "2026-09-01",
+            "versionEnd": "",
+            "quote": "§ 1. De Vlaamse Regering kan bepalen dat residentiële gebouwen en niet-residentiële gebouwen of gebouweenheden bij een verkoop, ruil, schenking of inbreng in een rechtspersoon in volle eigendom, of bij het vestigen of overdragen van een opstalrecht of erfpacht op een residentieel gebouw of niet-residentieel gebouw of de niet-residentiële gebouweenheid, binnen een gestelde termijn na het verlijden van de authentieke akte aan een minimaal energieprestatieniveau voldoen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+            "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c",
+            "passageId": "p-d4008760a7613849a8f92e98",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 36 van het decreet van 27 februari 2026 houdende diverse bepalingen inzake energie en klimaat treedt in werking op 1 september 2026."
+          }
+        ],
+        "actor": {
+          "text": "Natural persons who all already own the residential building, in a transaction made in the context of a divorce or the end of a legal or de facto cohabitation (al dan niet wettelijke samenwoning).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "No obligation under § 1, first paragraph, arises from the sale, exchange, gift or contribution to a legal person in full ownership of part of the full ownership.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The transaction takes place in the context of a divorce or the end of a legal or de facto cohabitation.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "It concerns part of the full ownership of a residential building and takes place between natural persons who all already own that building.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "At least one of them has the main residence (hoofdverblijfplaats) in the building and keeps it.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: Energiedecreet (flemish-energy-decree-2009), art. 11.2/2.1, § 1, Codex Vlaanderen version 1540861 from 1 September 2026, the only archived version of the article; earlier wording and the Belgian Official Gazette text were not read.",
+          "Residential buildings only; the text does not extend this case to non-residential buildings or units, nor to the creation or transfer of a building right or long lease.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8, which blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b88f2eb9394531726e861e5c) and the GPT-6.2 initial review chatgpt-p1-011-20261214-review (package lp-8d57a4f8e615a97c7eaed0f2) found joined separate rules of art. 11.2/2.1, § 1 with different actors, triggers and consequences; this record states the no-obligation case for divorce or end of cohabitation between existing co-owners (§ 1, sixth paragraph). Quotations re-checked against the archived text. The original keeps its text and history.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: the no-obligation case for divorce or end of cohabitation between existing co-owners (§ 1, sixth paragraph)"
+          },
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-bd27c8b2-1b96-46c3-abb4-65bbd8950c1d",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "States a case in which there is 'geen verplichting, vermeld in het eerste lid'."
+          }
+        ],
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-09-01",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of Art. 11.2/2.1 of the Energy Decree. It fits Art. 65 of the Flemish Government decree of 29 May 2026, which starts Art. 36 of the decree of 27 February 2026 on that day; that last decree is not archived, so it is not certain that its Art. 36 changed this article. The case of divorce or the end of cohabitation between co-owners may have stood in an earlier version."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date and no later version of the article is archived; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-60e6d09b-9478-4269-a4fa-f5815f5f00a9": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-60e6d09b-9478-4269-a4fa-f5815f5f00a9",
+        "kind": "reference",
+        "title": "EPB declarant S-level deviation",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-038f77b021a70c7b45a68ea0",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "1.8. Afwijking bij niet-conformiteit met de EPB-eisen op het vlak van het S-peil"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-038f77b021a70c7b45a68ea0",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "Als in de EPB-aangifte wordt opgegeven dat niet voldaan is aan een of meer eisen met betrekking tot het S-peil, wordt voor elke overschrijding de overeenkomstige afwijking op het vlak van het S-peil, uitgedrukt in kWh, als volgt bepaald:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-038f77b021a70c7b45a68ea0",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "(Saangifte-Seis)Abol,aangifte"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-038f77b021a70c7b45a68ea0",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "Saangifte de in de EPB-aangifte vermelde waarde van het S-peil, in kWh/m²;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-038f77b021a70c7b45a68ea0",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "Seis de maximaal toegestane waarde van het S-peil voor de betreffende bestemming, in kWh/m²;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-038f77b021a70c7b45a68ea0",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "Abol,aangifte de in de EPB-aangifte vermelde equivalente boloppervlakte die hoort bij het betreffende S-peil, in m²."
+          }
+        ],
+        "actor": {
+          "text": "Authority calculating administrative fine for EPB declarant",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        "action": {
+          "text": "Determine S-level exceedance deviation in kWh as declared minus maximum S-level multiplied by declared equivalent sphere area.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "EPB declaration indicates one or more unmet S-level requirements.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Annex part 1 section 1.8; verify original mathematical notation and applicable fine multiplier.",
+          "Archived wording only; verify authentic publication, operative dates, cross-references, calculation notation, units and implementing provisions. Evidence extraction preserves flattened text, not mathematical layout. Independent legal and technical review required; not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2023-12-17",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of the annex, part 1, to the Energy Decree. Point 1.8 is older: art. 30, 2° of the decree of 17 February 2017 inserted it in the same words, in force on 30 March 2017. The version of 17 December 2023 follows from the decree of 10 November 2023, whose art. 45 only added points 1.7.11 and 2.7.11. Wordings between those dates were not compared."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-67e6ec08-178c-44ac-92be-b66c99ff6c5a": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-67e6ec08-178c-44ac-92be-b66c99ff6c5a",
+        "kind": "financial",
+        "title": "Legacy renewable electricity certificate allocation",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-ac7b6205303a0c239b869569",
+            "versionId": "1490020",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "§ 1. Wat betreft installaties met startdatum voor 1 januari 2013 en gelegen in het Vlaamse Gewest, wordt een groenestroomcertificaat toegekend aan de eigenaar van de productie-installatie of de natuurlijke persoon of rechtspersoon die daartoe door hem werd aangewezen, voor iedere 1 000 kWh elektriciteit die in de installatie wordt opgewekt uit hernieuwbare energiebronnen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-ac7b6205303a0c239b869569",
+            "versionId": "1490020",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "Een productie-installatie met startdatum voor 1 januari 2013 krijgt enkel groenestroomcertificaten gedurende de periode van tien jaar. Indien de installatie in aanmerking komt voor de minimumsteun, vermeld in artikel 7.1.6, en die periode langer is dan tien jaar, krijgt de installatie groenestroomcertificaten gedurende de periode dat de installatie in aanmerking komt voor de minimumsteun."
+          }
+        ],
+        "actor": {
+          "text": "Owner of production installation or designated person",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Receive one green electricity certificate per 1,000 kWh renewable electricity produced for covered legacy installation.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Start date before 1 January 2013; located in Flemish Region.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Longer minimum-support period under article 7.1.6 applies instead if eligible.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Ten years unless longer qualifying minimum-support period.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "One certificate per 1,000 kWh.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "limitations": [
+          "Article 7.1.1.. Verify operative version, precise referenced conditions, implementing rules and project-specific classification. Historical dates, rates and support periods do not establish current eligibility. Where a schedule is cited, use exact source rows, not this summary.",
+          "Archived wording only; independent legal review required. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2023-12-17",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 7.1.1 of the Energy Decree. The decree of 10 November 2023 (art. 22) only changed § 2, sixth paragraph, of that article, so the rule of § 1 for installations with a start date before 1 January 2013 applied before in a wording that is not archived. The date says nothing about whether the support period of one installation still runs."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-69869224-a6f5-4f2d-89ee-09a9752b7d39": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-69869224-a6f5-4f2d-89ee-09a9752b7d39",
+        "kind": "obligation",
+        "title": "Separate PV expansion production meter and inverter",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-4b0a5c7d507d2bd49d672551",
+            "versionId": "1507393",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "Als een installatie voor zonne-energie wordt uitgebreid in een periode die recht geeft op een andere minimumsteun dan de minimumsteun op de datum van indienstneming van de oorspronkelijke installatie of de vorige uitbreiding, moet een aparte productiemeter en omvormer worden geplaatst voor de meting van de productie van de bijgeplaatste zonnepanelen. De minimumsteun voor de groenestroomcertificaten toegekend voor de productie via deze bijgeplaatste zonnepanelen is de minimumsteun van de datum van indienstneming van de uitbreiding van de installatie."
+          }
+        ],
+        "actor": {
+          "text": "Actor expanding solar installation",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Install separate production meter and inverter for added solar panels where expansion falls in different minimum-support period; apply expansion commissioning-date support to certificates attributable to added panels.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Expansion qualifies for different minimum support from original commissioning or previous expansion.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Article 7.1.6.. Verify operative version, precise referenced conditions, implementing rules and project-specific classification. Historical dates, rates and support periods do not establish current eligibility. Where a schedule is cited, use exact source rows, not this summary.",
+          "Archived wording only; independent legal review required. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2025-01-01",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 7.1.6 of the Energy Decree, § 1, seventh paragraph. The date is the one the Codex shows; the act that made this version is not archived. The support periods in the same article go back to 2010 to 2013, so a similar duty for added panels very probably applied before; that text is not archived."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-6a6add14-4ec8-489f-b15b-e15a72669f26": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-6a6add14-4ec8-489f-b15b-e15a72669f26",
+        "kind": "deadline",
+        "title": "VEKA EPB noncompliance penalty period",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-fb6a1a2525d03ee23247fc14",
+            "versionId": "1490038",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "Als uit de EPB-aangifte blijkt dat de EPB-eisen vermeld in artikel 11.1.1, § 1, niet werden gerespecteerd, legt het VEKA, tot vijf jaar na de indiening van de EPB-aangifte, de aangifteplichtige een administratieve geldboete op van :"
+          }
+        ],
+        "actor": {
+          "text": "VEKA",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Impose an administrative fine on the EPB declarant where the declaration demonstrates noncompliance with article 11.1.1 §1.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "EPB declaration shows breach of the specified requirements.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Up to five years after submission of the EPB declaration.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Article 13.4.6 §1; rate schedule, other paragraphs and municipal sanctions need separate assessment.",
+          "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2023-12-17",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 13.4.6 of the Energy Decree. The quoted opening words of § 1 are probably older: art. 36 of the decree of 10 November 2023 only added point 18° to the list of amounts, and art. 20 of the decree of 17 December 2021 only replaced points 6° to 15°. Since when the five-year period reads like this is not archived."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-6bb25ab1-48fd-4ca9-bb87-20f046216f90": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-6bb25ab1-48fd-4ca9-bb87-20f046216f90",
+        "kind": "obligation",
+        "title": "Quarterly reporting by fuel-oil boiler installers",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-0f9964a88348a9a114559561",
+            "versionId": "1437180",
+            "versionStart": "2022-01-01",
+            "versionEnd": "",
+            "quote": "Vanaf 1 april 2022 rapporteren de installateurs van stookolieketels per kwartaal aan het VEKA een lijst met adressen van de residentiële en niet-residentiële gebouwen waarin ze gedurende het vorige kwartaal een of meer stookolieketels of ketellichamen hebben geïnstalleerd of vervangen."
+          }
+        ],
+        "actor": {
+          "text": "Fuel-oil boiler installers.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Report to VEKA addresses of residential and non-residential buildings where they installed or replaced at least one oil boiler or boiler body in the preceding quarter.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Quarterly, from 1 April 2022 in the archived wording.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Article 11.1/1.4; verify current reporting format, exact filing deadline and whether reporting remains in force.",
+          "Archived source wording only. Verify authentic publication, later amendments, effective dates, related provisions and actual applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2022-04-01",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Date in art. 11.1/1.4 of the Energy Decree itself: installers report each quarter \"vanaf 1 april 2022\". The article entered into force earlier, on 1 January 2022 according to the Codex. The text does not say whether the first report covers the first quarter of 2022."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-6c15974f-6a5a-45ed-9fa0-a73b44a90e95": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-6c15974f-6a5a-45ed-9fa0-a73b44a90e95",
+        "kind": "obligation",
+        "title": "Appointment of an EPB reporter before works",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-5ab220046569b68baec21c40",
+            "versionId": "1312298",
+            "versionStart": "2017-03-30",
+            "versionEnd": "",
+            "quote": "Voor werken en handelingen aan gebouwen waarvoor met toepassing van artikel 11.1.1, § 1, EPB-eisen gelden, stelt de aangifteplichtige voor de aanvang van de werken en handelingen een verslaggever aan."
+          }
+        ],
+        "actor": {
+          "text": "Person responsible for the EPB declaration.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Appoint an EPB reporter.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Works and acts on buildings subject to EPB requirements under article 11.1.1 §1.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Before the start of works and acts.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Article 11.1.6/1 §1; verify responsibility under article 11.1.9 and reporter eligibility.",
+          "Archived source wording only. Verify authentic publication, later amendments, effective dates, related provisions and actual applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2017-03-30",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 11.1.6/1 of the Energy Decree. Art. 12 of the decree of 17 February 2017, in force on 30 March 2017, only added sentences to § 1, second paragraph. The duty to appoint a reporter before the works start (§ 1, first paragraph) is therefore probably older; the article was inserted by the decree of 18 November 2011, which is not archived."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-6ec2968b-65c2-48f0-aae2-1219cef529b5": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-6ec2968b-65c2-48f0-aae2-1219cef529b5",
+        "kind": "deadline",
+        "title": "Historical direct line or pipeline authorisation lapse",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-74bb3e2d66fbee3a79abea19",
+            "versionId": "1490043",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 4.5.1, §2, zevende lid, vervalt de beslissing tot toelating van een directe lijn of een directe leiding die op grond van artikel 4.5.1, §2, is verleend voor de datum van de inwerkingtreding van dit artikel, vijf jaar na de datum van de inwerkingtreding van dit artikel, bij gebrek aan indienststelling van de directe lijn of directe leiding."
+          },
+          {
+            "id": "e2",
+            "sourceId": "be-2023047706-gazette-article",
+            "sourceSha256": "92a8dc605e9cc2fc3e5113011f6f8638b40ccfa2a9edac8abcadbd088454fb7c",
+            "passageId": "p-666d38055052761c8a2a3cc3",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "vijf jaar na de datum van de inwerkingtreding van dit artikel, bij gebrek aan indienststelling van de directe lijn of directe leiding"
+          }
+        ],
+        "actor": {
+          "text": "Holder of direct line or pipeline authorisation",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Authorisation granted under article 4.5.1 §2 before effective date of this article lapses if direct line or pipeline has not entered service within specified period.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Authorisation granted before effective date of article 15.3.5/7.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Five years after article enters into force.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Article 15.3.5/7. Verify article effective date and actual commissioning; do not calculate absolute date without verification.",
+          "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2023-12-17",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Start of art. 15.3.5/7 of the Energy Decree in the wording quoted, as replaced by art. 43 of the decree of 10 November 2023, published on 7 December 2023. The same decree (art. 17) added the seventh paragraph of art. 4.5.1, § 2, from which it derogates, so an earlier start is not possible. The date is the one the Codex shows. If \"this article\" means the article as replaced, the five years end on 17 December 2028."
+          },
+          "applicationUntil": {
+            "status": "UNKNOWN",
+            "note": "The article shows no end date in the archive, but it only covers authorisations from before its start and has no further effect once the five-year period has passed, by calculation on 17 December 2028."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-71b50e77-3d5a-45e8-aa3d-d52b72b40f31": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-71b50e77-3d5a-45e8-aa3d-d52b72b40f31",
+        "kind": "financial",
+        "title": "Renewable electricity minimum support certificate transfer conditions",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e959b84101b275ac6d00454a",
+            "versionId": "1507393",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "§ 1. De netbeheerders kennen voor zover de producent zelf daarom verzoekt een minimumsteun toe voor de productie van elektriciteit uit hernieuwbare energiebronnen die is opgewekt in installaties die aangesloten zijn op hun net en op gesloten distributienetten, gekoppeld aan hun net. Als bewijs van zijn productie van elektriciteit uit hernieuwbare energiebronnen draagt de producent het overeenstemmende aantal groenestroomcertificaten over aan de betrokken netbeheerder."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e959b84101b275ac6d00454a",
+            "versionId": "1507393",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "Een groenestroomcertificaat kan maar eenmaal aan een netbeheerder worden overgedragen. Er kan geen steun worden verleend voor elektriciteit uit hernieuwbare energiebronnen waarvoor het betreffende groenestroomcertificaat niet kan worden aanvaard in het kader van artikel 7.1.10. Er kan geen steun meer worden verleend als het groenestroomcertificaat op het moment van het aanbieden aan de netbeheerder nog minder dan twaalf maanden geldig is."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e959b84101b275ac6d00454a",
+            "versionId": "1507393",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "De minimumsteun wordt vastgelegd afhankelijk van de gebruikte hernieuwbare energiebron en de gebruikte productietechnologie."
+          }
+        ],
+        "actor": {
+          "text": "Network operator and renewable electricity producer",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "On producer request grant minimum support for eligible renewable production connected to operator network or coupled closed distribution network against transfer of corresponding green certificates.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [
+          {
+            "text": "Certificate transferable only once; no support for certificate not acceptable under article 7.1.10 or with less than twelve months validity at offer.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Article 7.1.6.. Verify operative version, precise referenced conditions, implementing rules and project-specific classification. Historical dates, rates and support periods do not establish current eligibility. Where a schedule is cited, use exact source rows, not this summary.",
+          "Archived wording only; independent legal review required. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2025-01-01",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 7.1.6 of the Energy Decree. The date is the one the Codex shows; the act that made this version is not archived. Support on the producer's request against transfer of certificates probably existed before in an earlier wording. Art. 7.1.10, which decides whether a certificate can be accepted, is only referred to; its present version ends on 31 October 2027."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived version of art. 7.1.6 shows no end date. Art. 7.1.10, to which it refers, has a new archived version from 1 November 2027; its effect on this rule was not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-73373899-6b59-43b0-b146-47bf46d465cb": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-73373899-6b59-43b0-b146-47bf46d465cb",
+        "kind": "financial",
+        "title": "VEKA fine for inaccurate project-specific banding factor information",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-c96cd18ad70f2245bfbbbdc9",
+            "versionId": "1462769",
+            "versionStart": "2023-01-08",
+            "versionEnd": "",
+            "quote": "§3. Wanneer het VEKA vaststelt dat de eigenaar van een productie-installatie of de natuurlijke persoon of rechtspersoon die daartoe door hem werd aangewezen informatie heeft overgemaakt die door het VEKA werd opgevraagd en die volgens de op dat moment gekende feiten, niet consistent of niet in overeenstemming met de realiteit is, en die een correcte berekening van een projectspecifieke bandingfactor zoals bedoeld in artikel 7.1.4/1., § 1, tweede lid, in de weg staat, dan kan het VEKA die eigenaar, of de natuurlijke persoon of rechtspersoon die daartoe door hem werd aangewezen, een administratieve geldboete opleggen die minimaal 100 % en maximaal 130 % bedraagt van de onterecht ontvangen steun. De onterecht ontvangen steun wordt berekend als het aantal onterecht toegekende certificaten vermenigvuldigd met de bandingdeler."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-c96cd18ad70f2245bfbbbdc9",
+            "versionId": "1462769",
+            "versionStart": "2023-01-08",
+            "versionEnd": "",
+            "quote": "Indien voor de productie-installatie waarvoor de inconsistente of foutieve gegevens, vermeld in het eerste lid, aan het VEKA werden verstrekt door het VEKA reeds een bandingfactor werd berekend, dan komt deze bandingfactor te vervallen. In voorkomend geval wordt opnieuw een bandingfactor berekend."
+          }
+        ],
+        "actor": {
+          "text": "VEKA and production installation owner or designated person",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "VEKA may impose fine where requested inconsistent or unrealistic information prevents correct calculation of project-specific banding factor; existing factor lapses and is recalculated where appropriate.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Conditions under article 13.4.2/1 §3.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Fine 100% to 130% of wrongly received support; support calculated as wrongly awarded certificate count multiplied by banding divisor.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "limitations": [
+          "Article 13.4.2/1 §3. Verify referenced calculation and enforcement provisions.",
+          "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2023-01-08",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 13.4.2/1 of the Energy Decree, which holds the fine of § 3 and the lapse of the banding factor. The date is the one the Codex shows; the act that made this version is not archived. An earlier wording may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-751591f6-c194-4360-91d9-d0f6760f6706": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-751591f6-c194-4360-91d9-d0f6760f6706",
+        "kind": "exception",
+        "title": "Energiedecreet art. 11.2/2.1, § 1 (version from 1 September 2026): no obligation under the first paragraph arises on an expropriation handled by the federal committee for the purchase of immovable property or by the service competent for real-estate transactions within the Vlaamse Belastingdienst",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+            "versionId": "1540861",
+            "versionStart": "2026-09-01",
+            "versionEnd": "",
+            "quote": "Bij een onteigening, afgehandeld door het federaal comité tot aankoop van onroerende goederen of door de dienst, bevoegd voor vastgoedtransacties binnen de Vlaamse Belastingdienst, is er geen verplichting als vermeld in het eerste lid."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+            "versionId": "1540861",
+            "versionStart": "2026-09-01",
+            "versionEnd": "",
+            "quote": "§ 1. De Vlaamse Regering kan bepalen dat residentiële gebouwen en niet-residentiële gebouwen of gebouweenheden bij een verkoop, ruil, schenking of inbreng in een rechtspersoon in volle eigendom, of bij het vestigen of overdragen van een opstalrecht of erfpacht op een residentieel gebouw of niet-residentieel gebouw of de niet-residentiële gebouweenheid, binnen een gestelde termijn na het verlijden van de authentieke akte aan een minimaal energieprestatieniveau voldoen."
+          }
+        ],
+        "actor": {
+          "text": "Parties to an expropriation handled by the federal committee for the purchase of immovable property (federaal comité tot aankoop van onroerende goederen) or by the service competent for real-estate transactions within the Vlaamse Belastingdienst.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "No obligation under § 1, first paragraph, arises from that expropriation.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The expropriation is handled by the federal committee for the purchase of immovable property or by the service competent for real-estate transactions within the Vlaamse Belastingdienst.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: Energiedecreet (flemish-energy-decree-2009), art. 11.2/2.1, § 1, Codex Vlaanderen version 1540861 from 1 September 2026, the only archived version of the article; earlier wording and the Belgian Official Gazette text were not read.",
+          "The text names only these two services; an expropriation handled by another authority is not covered by this case, and whether an expropriation would otherwise trigger the first paragraph is not stated. The case is not limited to residential buildings.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8, which blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b88f2eb9394531726e861e5c) and the GPT-6.2 initial review chatgpt-p1-011-20261214-review (package lp-8d57a4f8e615a97c7eaed0f2) found joined separate rules of art. 11.2/2.1, § 1 with different actors, triggers and consequences; this record states the no-obligation case for expropriation by the named services (§ 1, ninth paragraph). Quotations re-checked against the archived text. The original keeps its text and history.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: the no-obligation case for expropriation by the named services (§ 1, ninth paragraph)"
+          },
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-bd27c8b2-1b96-46c3-abb4-65bbd8950c1d",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "States a case in which there is 'geen verplichting, vermeld in het eerste lid'."
+          }
+        ],
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-09-01",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 11.2/2.1 of the Energy Decree, § 1, last paragraph on expropriation. The act that made this version is not archived, so a transitional rule for deeds signed before this date was not checked. The article itself was inserted by the decree of 30 October 2020; whether expropriation was already excluded before is not archived."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-7812c760-17a2-479d-919d-3921be09d27c": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-7812c760-17a2-479d-919d-3921be09d27c",
+        "kind": "exception",
+        "title": "Energiedecreet art. 11.2/2.1, § 1 (version from 1 September 2026): no obligation under the first paragraph arises for a sale, exchange, gift or contribution to a legal person in full ownership of part of the full ownership between natural persons who all already own the one residential building concerned, at least one of whom has and keeps the main residence there",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+            "versionId": "1540861",
+            "versionStart": "2026-09-01",
+            "versionEnd": "",
+            "quote": "Als een verkoop, ruil, schenking of inbreng in een rechtspersoon in volle eigendom van een deel van die volle eigendom plaatsvindt tussen natuurlijke personen die allen reeds eigenaar zijn van één residentieel gebouw in kwestie, en waarbij minstens een van hen daar zijn hoofdverblijfplaats heeft en behoudt, dan is er geen verplichting, vermeld in het eerste lid."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+            "versionId": "1540861",
+            "versionStart": "2026-09-01",
+            "versionEnd": "",
+            "quote": "§ 1. De Vlaamse Regering kan bepalen dat residentiële gebouwen en niet-residentiële gebouwen of gebouweenheden bij een verkoop, ruil, schenking of inbreng in een rechtspersoon in volle eigendom, of bij het vestigen of overdragen van een opstalrecht of erfpacht op een residentieel gebouw of niet-residentieel gebouw of de niet-residentiële gebouweenheid, binnen een gestelde termijn na het verlijden van de authentieke akte aan een minimaal energieprestatieniveau voldoen."
+          }
+        ],
+        "actor": {
+          "text": "Natural persons who all already own the one residential building concerned.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "No obligation under § 1, first paragraph, arises from the sale, exchange, gift or contribution to a legal person in full ownership of part of the full ownership.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "It concerns part of the full ownership of one residential building and takes place between natural persons who all already own that building.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "At least one of them has the main residence (hoofdverblijfplaats) in the building and keeps it.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: Energiedecreet (flemish-energy-decree-2009), art. 11.2/2.1, § 1, Codex Vlaanderen version 1540861 from 1 September 2026, the only archived version of the article; earlier wording and the Belgian Official Gazette text were not read.",
+          "Residential buildings only; the text does not extend this case to non-residential buildings or units, to legal persons as co-owners, or to the creation or transfer of a building right or long lease.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8, which blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b88f2eb9394531726e861e5c) and the GPT-6.2 initial review chatgpt-p1-011-20261214-review (package lp-8d57a4f8e615a97c7eaed0f2) found joined separate rules of art. 11.2/2.1, § 1 with different actors, triggers and consequences; this record states the no-obligation case for transfers between existing co-owners of one residential building (§ 1, seventh paragraph). Quotations re-checked against the archived text. The original keeps its text and history.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: the no-obligation case for transfers between existing co-owners of one residential building (§ 1, seventh paragraph)"
+          },
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-bd27c8b2-1b96-46c3-abb4-65bbd8950c1d",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "States a case in which there is 'geen verplichting, vermeld in het eerste lid'."
+          }
+        ],
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-09-01",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 11.2/2.1 of the Energy Decree, which holds the exception for transfers between people who already own the same home. The act that made this version is not archived, so a transitional rule for deeds signed before this date was not checked. Whether the exception existed before outside divorce or separation is not archived."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-789e0dd9-9b48-4409-8c6b-958874cefd6c": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-789e0dd9-9b48-4409-8c6b-958874cefd6c",
+        "kind": "prohibition",
+        "title": "No gas distribution connection for new buildings with 2025 permit applications",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3a48d10a537099036346479e",
+            "versionId": "1490001",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 4.1.15, 4.1.16 en 4.1.16/1 voorzien aardgasdistributienetbeheerders voor residentiële gebouwen en niet-residentiële gebouwen waarvoor vanaf 1 januari 2025 een omgevingsvergunning voor stedenbouwkundige handelingen aangaande nieuwbouw worden aangevraagd niet meer in een aansluiting op het aardgasdistributienet."
+          },
+          {
+            "id": "e2",
+            "sourceId": "be-2023047706-gazette-article",
+            "sourceSha256": "92a8dc605e9cc2fc3e5113011f6f8638b40ccfa2a9edac8abcadbd088454fb7c",
+            "passageId": "p-956818bc6db8c4f747c37df3",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 9 tot en met 12 treden in werking op 1 januari 2025."
+          }
+        ],
+        "actor": {
+          "text": "Gas distribution network operators",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Do not provide a connection to the natural gas distribution network for the covered new buildings.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Residential or nonresidential building; environmental permit for urban planning acts concerning new construction applied for from 1 January 2025.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Article 4.1.16/2. Not a blanket prohibition on all existing gas connections or renovation; verify later amendments and exact permit category.",
+          "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2025-01-01",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Art. 4.1.16/2 of the Energy Decree covers permit applications from 1 January 2025, and its present version starts on the same day (arts. 12 and 46 of the decree of 10 November 2023). Older versions of the article, inserted by the decree of 18 March 2022, are not archived. The rule covers new construction with a permit applied for from this date, not earlier files."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-7ce605bc-2747-4e2f-a5e0-8c8a32715621": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-7ce605bc-2747-4e2f-a5e0-8c8a32715621",
+        "kind": "amendment",
+        "title": "Repeal of predecessor Flemish energy and EPB legislation",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-7de04c88b2205361fa99bde7",
+            "versionId": "1136048",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De volgende regelingen worden opgeheven :"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-7de04c88b2205361fa99bde7",
+            "versionId": "1136048",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1° de wet van 10 maart 1925 op de electriciteitsvoorziening, voor wat de Vlaamse energiebevoegdheden betreft;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-7de04c88b2205361fa99bde7",
+            "versionId": "1136048",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2° het decreet van 17 juli 2000 houdende organisatie van de elektriciteitsmarkt;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-7de04c88b2205361fa99bde7",
+            "versionId": "1136048",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3° het decreet van 6 juli 2001 houdende de organisatie van de gasmarkt;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-7de04c88b2205361fa99bde7",
+            "versionId": "1136048",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4° het decreet van 2 april 2004 tot vermindering van de uitstoot van broeikasgassen in het Vlaamse Gewest door het bevorderen van het rationeel energiegebruik, het gebruik van hernieuwbare energiebronnen en de toepassing van de flexibiliteitsmechanismen uit het Protocol van Kyoto;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-7de04c88b2205361fa99bde7",
+            "versionId": "1136048",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5° het decreet van 30 april 2004 tot oprichting van het publiekrechtelijk vormgegeven extern verzelfstandigd agentschap Vlaamse Reguleringsinstantie voor de Elektriciteits- en Gasmarkt;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-7de04c88b2205361fa99bde7",
+            "versionId": "1136048",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "6° het decreet van 22 december 2006 houdende eisen en handhavingsmaatregelen op het vlak van de energieprestaties en het binnenklimaat voor gebouwen en tot uitvoering van een energieprestatiecertificaat en tot wijziging van artikel 22 van het REG-decreet."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-fd302fd2e5a5eb64b350201d",
+            "versionId": "1162426",
+            "versionStart": "2011-01-01",
+            "versionEnd": "",
+            "quote": "Het Energiedecreet van 8 mei 2009, behoudens titel XIV en artikel 15.2.1, 1°, treedt in werking."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-31bbefd9eb6a515c60ccf207",
+            "versionId": "1162428",
+            "versionStart": "2011-01-01",
+            "versionEnd": "",
+            "quote": "Dit besluit, behoudens artikel 10.1.2 en artikel 10.1.6 waarvan de datum van inwerkingtreding wordt bepaald door de minister, treedt in werking op 1 januari 2011."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-577ab7366011133eb893b27a",
+            "versionId": "1136056",
+            "versionStart": "2011-01-01",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering bepaalt de datum waarop de verschillende bepalingen van dit decreet in werking treden."
+          }
+        ],
+        "actor": {
+          "text": "Flemish legislature",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        "action": {
+          "text": "Repeal the listed predecessor electricity, gas, energy-efficiency, regulator and EPB enactments (points 2° to 6°). Point 1° also repeals the law of 10 March 1925 on electricity supply, limited to Flemish energy competences, but that point was excluded from commencement and its entry into force is UNKNOWN (see timing).",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The Flemish Government sets the date on which the different provisions of the Energy Decree enter into force (Energy Decree art. 15.3.8).",
+            "evidenceIds": [
+              "e10"
+            ]
+          },
+          {
+            "text": "Energiebesluit of 19 November 2010 art. 12.4.1 brings the Energy Decree of 8 May 2009 into force except title XIV and art. 15.2.1, 1°; under its art. 12.4.3 that besluit enters into force on 1 January 2011 (except its arts. 10.1.2 and 10.1.6). The repeals in points 2° to 6° therefore apply from 1 January 2011.",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ]
+          },
+          {
+            "text": "The repeal of the law of 10 March 1925 in point 1° was excluded from that commencement. No archived Flemish Government decision bringing art. 15.2.1, 1° into force was found, so whether that repeal is in force is UNKNOWN.",
+            "evidenceIds": [
+              "e2",
+              "e8",
+              "e10"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Article 15.2.1. Verify commencement and surviving transitional provisions before excluding a historical source.",
+          "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule.",
+          "LR5 improvement 2026-12-24: commencement added from Energy Decree art. 15.3.8 and Energiebesluit 2010 arts. 12.4.1 and 12.4.3. Points 2° to 6° apply from 1 January 2011. Point 1° (law of 10 March 1925) was excluded from commencement and its entry into force is UNKNOWN; no later commencement decision is archived. The Codex note on art. 15.2.1 says the same but is a publisher note, not law."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2011-01-01",
+            "evidenceIds": [
+              "e8",
+              "e9",
+              "e10"
+            ],
+            "note": "Start of the repeals in points 2° to 6° of art. 15.2.1 of the Energy Decree. Art. 12.4.1 of the Energiebesluit of 19 November 2010 brings the decree into force, and art. 12.4.3 sets 1 January 2011. The date does not cover point 1° (law of 10 March 1925): art. 12.4.1 excludes it, and no decision that starts it is archived."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "A repeal has no end date; no later act reviving the repealed decrees was checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-7d8b7182-9227-4b85-99bb-2b128d4d74f6": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-7d8b7182-9227-4b85-99bb-2b128d4d74f6",
+        "kind": "reference",
+        "title": "Delegated EPB exemptions for heritage and other buildings",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-8bc2c9b2c1a2e315278cdd43",
+            "versionId": "1445195",
+            "versionStart": "2022-04-09",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering kan vrijstellingen of afwijkingen toestaan op de door haar vastgestelde EPB-eisen :"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-8bc2c9b2c1a2e315278cdd43",
+            "versionId": "1445195",
+            "versionStart": "2022-04-09",
+            "versionEnd": "",
+            "quote": "1° voor beschermde monumenten of gebouwen die deel uitmaken van een beschermd landschap, stads- of dorpsgezicht of gebouwen die opgenomen zijn in de inventaris van het bouwkundige erfgoed voor zover de toepassing van bepaalde EPB-eisen hun karakter of aanzicht op onaanvaardbare wijze zou veranderen;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-8bc2c9b2c1a2e315278cdd43",
+            "versionId": "1445195",
+            "versionStart": "2022-04-09",
+            "versionEnd": "",
+            "quote": "2° voor gebouwen die worden gebruikt voor erediensten en religieuze activiteiten;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-8bc2c9b2c1a2e315278cdd43",
+            "versionId": "1445195",
+            "versionStart": "2022-04-09",
+            "versionEnd": "",
+            "quote": "3° als voor het verkrijgen van de omgevingsvergunning of de melding de tussenkomst van een architect niet vereist is;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-8bc2c9b2c1a2e315278cdd43",
+            "versionId": "1445195",
+            "versionStart": "2022-04-09",
+            "versionEnd": "",
+            "quote": "4° als het behalen van de EPB-eisen bij bestaande gebouwen en bij nieuwe gebouwen technisch, functioneel of economisch niet haalbaar is;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-8bc2c9b2c1a2e315278cdd43",
+            "versionId": "1445195",
+            "versionStart": "2022-04-09",
+            "versionEnd": "",
+            "quote": "5° voor industriële gebouwen of werkplaatsen;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-8bc2c9b2c1a2e315278cdd43",
+            "versionId": "1445195",
+            "versionStart": "2022-04-09",
+            "versionEnd": "",
+            "quote": "Als de Vlaamse Regering wat punt 3° betreft een vrijstelling toestaat, als vermeld in het eerste lid, 3°, dan gelden de EPB-eisen, vermeld in artikel 11.1.1, § 2."
+          }
+        ],
+        "actor": {
+          "text": "Flemish Government",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        "action": {
+          "text": "May allow exemptions or derogations from EPB requirements for specified categories, including qualifying protected heritage, religious buildings, work not requiring architect involvement, technically/functionally/economically infeasible compliance, and industrial buildings or workshops.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Heritage category requires unacceptable alteration of character or appearance by application of particular EPB requirements.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "If the Government grants an exemption for works not requiring an architect (point 3), the EPB requirements of article 11.1.1, § 2, still apply.",
+            "evidenceIds": [
+              "e4",
+              "e7"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Article 11.1.4 points 1–5 only; other categories in the article are not addressed here. Delegated power, not automatic exemption.",
+          "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "secondOpinions": [
+          {
+            "reviewer": "Opus",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+          }
+        ],
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2022-04-09",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 11.1.4 of the Energy Decree. The date is the one the Codex shows; the act that made this version is not archived. A narrower or differently worded list applied before: in 2017 point 5° read \"industriegebouwen of werkplaatsen\" (art. 10 of the decree of 17 February 2017), now \"industriële gebouwen of werkplaatsen\". It is a power of the Government; the exemptions themselves start with the implementing rules."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-81fca9fa-cd51-47f3-8701-f517d298266f": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-81fca9fa-cd51-47f3-8701-f517d298266f",
+        "kind": "reference",
+        "title": "EPB declarant construction-element insulation deviation",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e87bc297833f92af433a859a",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "1.1.1. Afwijking op het vlak van de thermische isolatie van de constructie-elementen"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e87bc297833f92af433a859a",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "Als de in de EPB-aangifte opgegeven warmtedoorgangscoëfficiënt van een constructie-element de maximaal toegestane waarde overschrijdt, rekening houdend met eventueel van toepassing zijnde uitzonderingsregels, bedraagt de overeenkomstige afwijking voor dat constructie-element, uitgedrukt in W/K:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e87bc297833f92af433a859a",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "(Uaangifte – Ueis)Aaangifte"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e87bc297833f92af433a859a",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "Uaangifte de in de EPB-aangifte vermelde waarde van de warmtedoorgangscoëfficiënt van het betreffende constructie-element, in W/m2K;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e87bc297833f92af433a859a",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "Ueis de maximaal toegestande waarde van de warmtedoorgangscoëfficiënt van het betreffende constructie-element, in W/m2K;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e87bc297833f92af433a859a",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "Aaangifte de in de EPB-aangifte vermelde oppervlakte van het betreffende constructie-element, uitgedrukt in m2"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e87bc297833f92af433a859a",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "Als de in de EPB-aangifte opgegeven warmteweerstand van een constructie-element kleiner is dan de minimaal toegestane waarde, rekening houdend met eventueel van toepassing zijnde uitzonderingsregels, bedraagt de overeenkomstige afwijking voor dat constructie-element, uitgedrukt in W/K:"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e87bc297833f92af433a859a",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "(1/Raangifte – 1/Reis)Aaangifte"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e87bc297833f92af433a859a",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "Raangifte de in de EPB-aangifte vermelde waarde van de warmteweerstand van het betreffende constructie-element, in m2K/W;"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e87bc297833f92af433a859a",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "Reis de minimaal toegestane waarde van de warmteweerstand van het betreffende constructie-element, in m2K/W;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e87bc297833f92af433a859a",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "Aaangifte de in de EPB-aangifte vermelde oppervlakte van het betreffende constructie-element, uitgedrukt in m2."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e87bc297833f92af433a859a",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "In afwijking van het eerste lid wordt voor een gebouw dat meerdere EPB-eenheden en gemeenschappelijke delen bevat, de boete van een constructie-element dat behoort tot een gemeenschappelijk deel gelijk verdeeld over de verschillende EPB-eenheden."
+          }
+        ],
+        "actor": {
+          "text": "Authority calculating administrative fine for EPB declarant",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12"
+          ]
+        },
+        "action": {
+          "text": "Determine thermal-insulation deviation in W/K for a construction element using excess declared U-value over permitted value multiplied by declared area, or difference of reciprocal declared and required R-values multiplied by declared area when resistance below minimum.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Applicable EPB requirement and permitted exceptions; declared U exceeds allowed maximum or declared R below required minimum.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "For buildings with multiple EPB units and common parts, fine for a common-part construction element is divided equally among EPB units.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Annex part 1 section 1.1.1; deviation is not the final monetary fine.",
+          "Archived wording only; verify authentic publication, operative dates, cross-references, calculation notation, units and implementing provisions. Evidence extraction preserves flattened text, not mathematical layout. Independent legal and technical review required; not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2023-12-17",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of the annex, part 1, to the Energy Decree. The decree of 10 November 2023 (art. 45) changed other points of the annex, not point 1.1.1, so the formula and the split over EPB units are probably older. Since when they read like this is not archived."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-8fabb0f2-4c21-4c10-ae36-e91134c3b252": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-8fabb0f2-4c21-4c10-ae36-e91134c3b252",
+        "kind": "prohibition",
+        "title": "EPB reporter independence from contracting",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-5ab220046569b68baec21c40",
+            "versionId": "1312298",
+            "versionStart": "2017-03-30",
+            "versionEnd": "",
+            "quote": "Die verslaggever vervult zijn opdracht onafhankelijk, objectief en neutraal ten aanzien van de aangifteplichtige."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-5ab220046569b68baec21c40",
+            "versionId": "1312298",
+            "versionStart": "2017-03-30",
+            "versionEnd": "",
+            "quote": "De functie van verslaggever is onverenigbaar met het beroep van aannemer. Ieder mandaat, iedere functie of activiteit, al dan niet bezoldigd, in dienst van een aannemingsbedrijf is dan ook verboden."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-5ab220046569b68baec21c40",
+            "versionId": "1312298",
+            "versionStart": "2017-03-30",
+            "versionEnd": "",
+            "quote": "De verslaggever mag de als onverenigbaar aangemerkte handelingen niet rechtstreeks en evenmin onrechtstreeks of met een tussenpersoon verrichten."
+          },
+          {
+            "id": "e4",
+            "sourceId": "be-2017011332-gazette-article",
+            "sourceSha256": "98bb75491d46686a4ac153401b55776aea3487e948832076565299d4c66747eb",
+            "passageId": "p-65c55aa0bc3a25c783154f77",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\"De functie van verslaggever is onverenigbaar met het beroep van aannemer."
+          },
+          {
+            "id": "e5",
+            "sourceId": "be-2017011332-gazette-article",
+            "sourceSha256": "98bb75491d46686a4ac153401b55776aea3487e948832076565299d4c66747eb",
+            "passageId": "p-96fc77e19ad813c9bbc3b5af",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "beschikken verslaggevers over een termijn tot en met 30 juni 2017 om de mandaten, functies of activiteiten die tot de onverenigbaarheid, vermeld in artikel 11.1.6/1, § 1, tweede lid, aanleiding geven neer te leggen"
+          },
+          {
+            "id": "e6",
+            "sourceId": "be-2017011332-gazette-article",
+            "sourceSha256": "98bb75491d46686a4ac153401b55776aea3487e948832076565299d4c66747eb",
+            "passageId": "p-d585148ae49f7f284f987a81",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit decreet treedt in werking op de datum van de bekendmaking ervan in het Belgisch Staatsblad"
+          },
+          {
+            "id": "e7",
+            "sourceId": "be-2017011332-gazette-article",
+            "sourceSha256": "98bb75491d46686a4ac153401b55776aea3487e948832076565299d4c66747eb",
+            "passageId": "p-eb735dff3d0219c2414ba433",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Inhoudstafel van 30 maart 2017"
+          }
+        ],
+        "actor": {
+          "text": "EPB reporter.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Perform duties independently; do not combine the reporter role with contracting or a mandate, function or activity in the service of a contracting company, directly or indirectly.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Article 11.1.6/1 §1; no determination of particular employment or ownership relationships.",
+          "Archived source wording only. Verify authentic publication, later amendments, effective dates, related provisions and actual applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2017-07-01",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "note": "First day on which the ban applied without exception. Art. 12 of the decree of 17 February 2017 added the ban on combining the reporter role with contracting to art. 11.1.6/1, § 1 of the Energy Decree, in force on publication, 30 March 2017 (art. 31). By art. 28 reporters had until 30 June 2017 to give up mandates, posts or activities that the ban does not allow. For reporters without such a post the ban applied from 30 March 2017. The duty to work independently is not changed by that decree and is probably older."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-93968a4f-9fc2-4e7f-81f5-0ab672484756": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-93968a4f-9fc2-4e7f-81f5-0ab672484756",
+        "kind": "obligation",
+        "title": "Energy Decree art. 13.1.2, § 3, second paragraph: the Flemish Utilities Regulator uses data and information obtained under § 1 and § 2 only to exercise its tasks and powers under arts. 6 to 12 of the decree of 19 April 2024",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-4c7d0d511f59456591a5afdf",
+            "versionId": "1540865",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Gegevens of inlichtingen die in het kader van § 1 en § 2 worden verkregen, gebruikt de Vlaamse Nutsregulator alleen voor de uitoefening van haar taken en bevoegdheden, vermeld in de artikel 6 tot en met 12 van het decreet van 19 april 2024 over de operationalisering van een Vlaamse Nutsregulator."
+          }
+        ],
+        "actor": {
+          "text": "The Flemish Utilities Regulator (Vlaamse Nutsregulator).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Uses data and information obtained under art. 13.1.2, § 1 (information requests) and § 2 (on-site supervision) only to exercise its tasks and powers under arts. 6 to 12 of the decree of 19 April 2024 on the operationalisation of a Flemish Utilities Regulator.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Split in LR5 from lk-d43ad322-840f-4fb9-91a6-f5ffab52d40d; passage: p-4c7d0d511f59456591a5afdf.",
+          "Text read in the archived Codex Vlaanderen consolidation of the Energy Decree (flemish-energy-decree-2009); no authentic Belgian Official Gazette publication was read. No later version of the quoted articles is archived. Art. 13.1.2 version 1540865 (from 21 March 2026). Arts. 6 to 12 of the decree of 19 April 2024 were not read; what they cover stays unknown.",
+          "Relevance to Flie: indirect; it limits the use of data a construction company in a listed energy role gives the regulator, and imposes no duty on it.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-d43ad322-840f-4fb9-91a6-f5ffab52d40d, which initial reviews (Opus claude-w25-rev-a and -b, package lp-2d6fc2a47f9f5e51d5002a83) found joined the addressees' duties with this purpose limit on the regulator itself. Quotation re-checked against the archived text.",
+          "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+        ],
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-d43ad322-840f-4fb9-91a6-f5ffab52d40d",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 13.1.2, § 3, second paragraph (purpose limit on the regulator)."
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-03-21",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 13.1.2 of the Energy Decree. The date is the one the Codex shows; the act that made this version is not archived. The sentence refers to arts. 6 to 12 of the decree of 19 April 2024 on the Vlaamse Nutsregulator, so it cannot be older than that decree; a version between 2024 and this date may have held the same words."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-93e64d05-e69e-4eab-bc84-10c85051a9be": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-93e64d05-e69e-4eab-bc84-10c85051a9be",
+        "kind": "financial",
+        "title": "Missing valid EPC sanctions and repeated compliance deadlines",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+            "versionId": "1540880",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "§ 2. Als zou blijken dat de eigenaar of gebruiker van een gebouw die krachtens artikel 11.2.1, § 1, eerste lid, over een energieprestatiecertificaat moet beschikken, niet over een geldig energieprestatiecertificaat beschikt, legt het VEKA hem, op voorwaarde dat de eigenaar of gebruiker werd gehoord of naar behoren werd opgeroepen, een administratieve geldboete op die niet lager is dan 500 euro, en niet hoger dan 5.000 euro."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+            "versionId": "1540880",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Het VEKA kan een nieuwe termijn vastleggen waarbinnen de op grond van artikel 11.2.1, §1, eerste lid, vastgestelde verplichting alsnog moet worden nageleefd."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+            "versionId": "1540880",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Als de eigenaar of gebruiker van het gebouw bij het verstrijken van de termijn, vermeld in het tweede lid, nog steeds in gebreke blijft, legt het VEKA hem een nieuwe administratieve geldboete op als bedoeld in het eerste lid. Het VEKA legt ook een nieuwe termijn vast waarbinnen de betreffende verplichting alsnog moet worden nageleefd. Deze procedure wordt herhaald tot aan de op grond van artikel 11.2.1, §1, eerste lid, vastgestelde verplichting is voldaan."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-447b7af81a86b2a8b60d5abe",
+            "versionId": "1540860",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "§ 1. De Vlaamse Regering kan de eigenaars, de houders van een zakelijk recht of gebruikers van een gebouw opleggen dat het gebouw over een energieprestatiecertificaat moet beschikken."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-98d31684e3ee09b60910b22c",
+            "versionId": "1540880",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Die administratieve geldboete kan niet worden gecumuleerd met de sanctie vermeld in § 2."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-98d31684e3ee09b60910b22c",
+            "versionId": "1540880",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Die administratieve geldboete kan voor de eigenaar of gebruiker niet worden gecumuleerd met de sanctie, vermeld in paragraaf 2 of 3."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-98d31684e3ee09b60910b22c",
+            "versionId": "1540880",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Die administratieve geldboete kan niet worden gecumuleerd met de sancties, vermeld in paragraaf 2 of artikel 13.4.9/1."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-11dcd52568b9b8585b8b35a9",
+            "versionId": "1540880",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "§ 4. De procedure in artikel 13.4.8 is van overeenkomstige toepassing."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-99e5af68e6edc6cf584259e7",
+            "versionId": "1540878",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Indien de betrokkene het oneens is met de sanctie kan hij, binnen dertig dagen na de kennisgeving, vermeld in het eerste lid, het VEKA van zijn tegenargumenten op de hoogte brengen per aangetekende zending. Na het verstrijken van die termijn is de beslissing definitief."
+          }
+        ],
+        "actor": {
+          "text": "Owner or user required to possess a valid EPC.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Article 13.4.10(2) requires a fine of EUR 500–5,000 when a required valid EPC is absent after hearing or proper summons. VEKA may set a new compliance deadline; continued default triggers renewed fines in the same range and new deadlines until compliance.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The owner or user must be required to hold an energy performance certificate under art. 11.2.1, § 1, first paragraph. That provision only empowers the Flemish Government to impose the duty on owners, holders of a real right or users; whether and for which buildings the duty exists follows from the implementing rules, which are not stated here. § 2 names only the owner or user as the person fined.",
+            "evidenceIds": [
+              "e1",
+              "e4"
+            ]
+          },
+          {
+            "text": "The owner or user was heard or duly summoned before the fine is imposed.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Non-cumulation: the § 3 fine (no valid certificate transferred to the buyer or made available to the tenant or real-right holder) cannot be combined with the § 2 fine; the § 3/1 fine (advertising data) cannot, for the owner or user, be combined with the § 2 or § 3 fine; the § 3/1/1 fine (minimum energy label) cannot be combined with the § 2 fine or with art. 13.4.9/1. The text does not say which fine applies when both could.",
+            "evidenceIds": [
+              "e5",
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Procedure (§ 4 applies art. 13.4.8 correspondingly): the fine is notified by registered mail with the reasons; the person may send counter-arguments to VEKA by registered mail within thirty days of that notification, after which the decision is final. VEKA may revoke the decision or adjust the amount if the counter-arguments are well-founded, with a new notification within thirty days of receiving them.",
+            "evidenceIds": [
+              "e8",
+              "e9"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "P1-011 package rq-fa5b756d52c7318f0a36359912d42929. Archived Codex versions beginning 21 March 2026; verify authentic current text and commencement.",
+          "LR5 improvement 2026-12-24: after the GPT-6.2 review chatgpt-p1-011-20261212 (package lp-2a1eca15a3c4284dfb298763) and the Opus reviews claude-w25-rev-a and claude-w25-rev-b (package lp-ade25fb89094ce3583c34134), the predicate duty under art. 11.2.1, § 1 and the hearing are stated as conditions, the non-cumulation rules of §§ 3, 3/1 and 3/1/1 as an exception, and the § 4 procedure (art. 13.4.8 counter-arguments) as timing. Quotations re-checked against the archived text.",
+          "Art. 13.4.8, which § 4 applies, also sets payment within sixty days of the notification with possible deferral (see lk-0b7217f0-81d4-4656-8ca6-4361c905c44c), enforcement by writ (dwangbevel) and a five-year limitation period for the claim; these are not stated as claims here.",
+          "This is an administrative fine imposed by VEKA, not a criminal fine, so Criminal Code art. 78 does not apply. The building types and certificate types for which a certificate is required (Energiebesluit) were not read for this record. The fine targets the owner or user, not a contractor or energy expert as such (the expert's fines are in § 1, lk-2ae9b0e8-b667-4ad6-9094-b620e6bdf29a).",
+          "Independent review required. No executable rule; empty collections do not imply absence."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-03-21",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "note": "Start of the archived Codex Vlaanderen versions of arts. 11.2.1, 13.4.8 and 13.4.10 of the Energy Decree, which all start on this day. The date is the one the Codex shows; the act that made this version is not archived. Parts are older: art. 38 of the decree of 10 November 2023 already inserted the fine of § 3/1/1 and its ban on combined fines. Which buildings need a certificate, and from when, follows from the Energiebesluit."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-9bbba7ec-f92c-456f-a8df-e8bdb6460144": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-9bbba7ec-f92c-456f-a8df-e8bdb6460144",
+        "kind": "financial",
+        "title": "Network disturbance damage compensation",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-375cd6f67c1d59845623ff15",
+            "versionId": "1230881",
+            "versionStart": "2015-01-01",
+            "versionEnd": "",
+            "quote": "De netbeheerder is de netgebruiker die aangesloten is op zijn net in overeenstemming met de wettelijke bepalingen vergoeding verschuldigd van de schade die de netgebruiker leed als gevolg van een storing, behoudens andersluidende contractuele bepalingen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-375cd6f67c1d59845623ff15",
+            "versionId": "1230881",
+            "versionStart": "2015-01-01",
+            "versionEnd": "",
+            "quote": "De vergoeding kan echter niet meer bedragen dan 2.000.000 euro per incident, voor het geheel van de schadegevallen. Als het totale bedrag van de schadevergoedingen dat maximumbedrag overschrijdt, is de schadevergoeding die verschuldigd is aan elke netgebruiker naar evenredigheid beperkt. Dit maximumbedrag geldt niet voor schade aan personen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-375cd6f67c1d59845623ff15",
+            "versionId": "1230881",
+            "versionStart": "2015-01-01",
+            "versionEnd": "",
+            "quote": "De netbeheerder wordt in overeenstemming met de wettelijke bepalingen in de rechten van de netgebruiker gesteld ten opzichte van de veroorzaker van de storing, voor de door hem betaalde vergoeding met toepassing van dit artikel."
+          }
+        ],
+        "actor": {
+          "text": "Network operator",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Compensate damage suffered by a legally connected network user due to a disturbance, subject to contractual derogation and the aggregate incident cap; acquire the user's rights against the party causing the disturbance for compensation paid.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Network user connected in accordance with statutory provisions; damage resulting from disturbance.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Contrary contractual provisions may apply. The stated incident cap does not apply to personal injury.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "EUR 2 million aggregate per incident; proportional reduction if aggregate claims exceed the cap.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "limitations": [
+          "Article 4.1.11/1. Read with other liability provisions; verify applicable version and contractual terms.",
+          "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2015-01-01",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 4.1.11/1 of the Energy Decree, the only version in the archive. The date is the one the Codex shows; the act that made this version is not archived. The general rules of art. 4.1.11/2, with the same cap of 2,000,000 euro, are quoted in another record and have a later version."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-adc048e3-1d0f-43ee-8da2-3b1bdb303c99": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-adc048e3-1d0f-43ee-8da2-3b1bdb303c99",
+        "kind": "reference",
+        "title": "EPB declarant K-level deviation and allocation between units",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e87bc297833f92af433a859a",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "1.1.2 Afwijking op het vlak van de globale thermische isolatie (K-peil)"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e87bc297833f92af433a859a",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "Als in de EPB-aangifte wordt opgegeven dat niet voldaan is aan een of meer eisen i.v.m het K-peil, wordt voor elke overschrijding de overeenkomstige afwijking op het vlak van thermische isolatie, uitgedrukt in W/K, als volgt bepaald:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e87bc297833f92af433a859a",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "0.01(Kaangifte-Keis)AT,aangifte"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-b5f68aff93354ee2e9f6b619",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "Kaangifte de in de EPB-aangifte vermelde waarde van het K-peil;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-b5f68aff93354ee2e9f6b619",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "Keis de maximaal toegestane waarde van het K-peil voor de betreffende bestemming;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-b5f68aff93354ee2e9f6b619",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "At, aangifte de in de EPB-aangifte vermelde warmteverliesoppervlakte die hoort bij het betreffende K-peil, in m2"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-b5f68aff93354ee2e9f6b619",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "In afwijking van het eerste lid wordt voor een gebouw dat meerdere EPB-eenheden bevat, (met uitzondering van « aangrenzende onverwarmde ruimten » en « gemeenschappelijke delen ») de boete verdeeld pro rata van het aandeel van de warmteverliesoppervlakte van elk EPB-eenheid in de warmteverliesoppervlakte van het totale K-peilvolume exclusief « gemeenschappelijke delen ». De som van alle effectieve individuele boeten is dan gelijk aan de totale boete berekend voor het geheel."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-b5f68aff93354ee2e9f6b619",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "Voor elke overschrijding van het K-peil wordt de overeenkomstige afwijking op het vlak van thermische isolatie voor elk EPB-eenheid dat deel uitmaakt van hetzelfde K-peilvolume, uitgedrukt in W/K, als volgt bepaald :"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-b5f68aff93354ee2e9f6b619",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "0.01(Kaangifte - Keis)AT, aangifte*AT,EPB-eenheid / (AT,aangifte - AT,GD)"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-b5f68aff93354ee2e9f6b619",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "de in de EPB-aangifte vermelde waarde van het K-peil;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-b5f68aff93354ee2e9f6b619",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "de maximaal toegestane waarde van het K-peil voor het betreffende K-peilvolume;"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-b5f68aff93354ee2e9f6b619",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "de in de EPB-aangifte vermelde warmteverliesoppervlakte van het betreffende K-peilvolume, in m2;"
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-b5f68aff93354ee2e9f6b619",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "de in de EPB-aangifte vermelde warmteverliesoppervlakte van het betreffende EPB-eenheid, in m2;"
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-b5f68aff93354ee2e9f6b619",
+            "versionId": "1490045",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "de in de EPB-aangifte vermelde warmteverliesoppervlakte van de « gemeenschappelijke delen » binnen het betreffende K-peilvolume, in m2;\";"
+          }
+        ],
+        "actor": {
+          "text": "Authority calculating administrative fine for EPB declarant",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        },
+        "action": {
+          "text": "Calculate declared K-level excess in W/K using 0.01 times difference between declared and maximum K-level times declared heat-loss area; for multiple eligible units in same K-level volume allocate pro rata to heat-loss areas excluding common parts as specified.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "EPB declaration indicates noncompliance with K-level requirement.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Multi-unit allocation excludes adjacent unheated rooms and common parts as specified; sum of effective individual fines equals total fine.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Annex part 1 section 1.1.2; check area definitions and original formula typography.",
+          "Archived wording only; verify authentic publication, operative dates, cross-references, calculation notation, units and implementing provisions. Evidence extraction preserves flattened text, not mathematical layout. Independent legal and technical review required; not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2023-12-17",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of the annex, part 1, to the Energy Decree. The decree of 10 November 2023 (art. 45) changed other points of the annex, not point 1.1.2 on the K-level. The K-level formula and the split over the units of one volume are probably older, but no earlier text of the annex is archived."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-b02d3e2f-6bbc-421d-bbd6-aa93226a180b": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-b02d3e2f-6bbc-421d-bbd6-aa93226a180b",
+        "kind": "exception",
+        "title": "Energiedecreet art. 7.7.3, § 1 (version from 21 March 2026) with Energiebesluit art. 6.7.5, § 1 and the parallel art. 6.7.10, § 1 for public organisations (versions from 16 April 2026): on application, VEKA may grant a five-year deferral of the rooftop PV duty for the roof area of buildings to be wholly or partly demolished and rebuilt or whose roof will be wholly or partly replaced, which lapses under the decree's three-, two- and five-year conditions",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3684105e16f48011aa3ed40a",
+            "versionId": "1540854",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering kan uitzonderingen of een uitstel vaststellen voor de verplichting, vermeld in het eerste lid, voor gebouwen of delen van gebouwen, en kan daartoe de randvoorwaarden vastleggen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3684105e16f48011aa3ed40a",
+            "versionId": "1540854",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Het uitstel kan nooit meer dan vijf jaar bedragen vanaf het ingaan van het uitstel."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3684105e16f48011aa3ed40a",
+            "versionId": "1540854",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "niet binnen drie jaar na het ingaan van het uitstel een omgevingsvergunning voor stedenbouwkundige handelingen met betrekking tot sloop kan voorleggen, voor zover een omgevingsvergunning voor sloop is vereist, of niet binnen twee jaar na het ingaan van het uitstel een door een aannemer getekende offerte voor de vervanging van het dak kan voorleggen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3684105e16f48011aa3ed40a",
+            "versionId": "1540854",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Het voormelde uitstel in geval van sloop van een gebouw of dakvervanging vervalt ook als binnen vijf jaar na het ingaan van het uitstel dat aan de aanvrager is toegekend, het gebouw niet is gesloopt of het dak niet is vervangen."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-deda41d559a8b5b6a7f0934b",
+            "versionId": "1536387",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Het VEKA kan, na aanvraag van de eigenaar, opstalhouder of erfpachter, uitstel verlenen voor gebouwen die volledig of gedeeltelijk zullen worden gesloopt en heropgebouwd of waarvan het dak volledig of gedeeltelijk zal worden vervangen."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-deda41d559a8b5b6a7f0934b",
+            "versionId": "1536387",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Het uitstel wordt verleend voor het geheel of een gedeelte van de horizontale dakoppervlakte van de gebouwen die volledig of gedeeltelijk worden gesloopt of waarvan het dak volledig of gedeeltelijk wordt vervangen."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-deda41d559a8b5b6a7f0934b",
+            "versionId": "1536387",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Het uitstel gaat in vanaf de betekening van de beslissing en bedraagt vijf jaar."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-deda41d559a8b5b6a7f0934b",
+            "versionId": "1536387",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "De werken die het voorwerp uitmaken van de aanvraag tot uitstel, mogen pas worden aangevat na de betekening van de beslissing."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-deda41d559a8b5b6a7f0934b",
+            "versionId": "1536387",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Een beroep bij een administratief rechtscollege over de omgevingsvergunning voor sloop, vermeld in het tweede lid, schorst de termijnen, vermeld in het eerste lid, vijfde zin, het tweede lid en het derde lid, als een omgevingsvergunning voor sloop vereist is."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-829ed911f692bebcb705ef0f",
+            "versionId": "1536395",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Het VEKA kan, na aanvraag van de eigenaar, opstalhouder of erfpachter, uitstel verlenen voor gebouwen die volledig of gedeeltelijk zullen worden gesloopt en heropgebouwd of waarvan het dak volledig of gedeeltelijk zal worden vervangen."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-829ed911f692bebcb705ef0f",
+            "versionId": "1536395",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Het uitstel gaat in vanaf de betekening van de beslissing en bedraagt vijf jaar."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-829ed911f692bebcb705ef0f",
+            "versionId": "1536395",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "De werken die het voorwerp uitmaken van de aanvraag tot uitstel, mogen pas worden aangevat na de betekening van de beslissing."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-829ed911f692bebcb705ef0f",
+            "versionId": "1536395",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Een beroep bij een administratief rechtscollege over de omgevingsvergunning voor sloop, vermeld in het tweede lid, schorst de termijnen, vermeld in het eerste lid, vijfde zin, het tweede lid en het derde lid, als een omgevingsvergunning voor sloop vereist is."
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-24b2e2bc79c2d47c91312df3",
+            "versionId": "1536387",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Bij een volledige of gedeeltelijke sloop van een gebouw zonder heropbouw zijn artikel 6.7.3 en 6.7.4 niet van toepassing op het gedeelte van het dakoppervlak dat niet wordt heropgebouwd."
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-94ef88f7259fac125f3fa6fb",
+            "versionId": "1536395",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Bij een volledige of gedeeltelijke sloop van een gebouw zonder heropbouw zijn artikel 6.7.8 en 6.7.9 niet van toepassing op het gedeelte van het dakoppervlak dat niet wordt heropgebouwd."
+          },
+          {
+            "id": "e16",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-deda41d559a8b5b6a7f0934b",
+            "versionId": "1536387",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "In geval van volledige of gedeeltelijke sloop voor heropbouw legt de eigenaar, erfpachter of opstalhouder van de gebouwen uiterlijk drie jaar na de betekening van de beslissing tot het verlenen van uitstel een omgevingsvergunning voor stedenbouwkundige handelingen met betrekking tot sloop voor aan het VEKA, voor zover een omgevingsvergunning voor sloop is vereist."
+          },
+          {
+            "id": "e17",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-deda41d559a8b5b6a7f0934b",
+            "versionId": "1536387",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "In geval van volledige of gedeeltelijke vervanging van het dak legt de eigenaar, erfpachter of opstalhouder van de gebouwen uiterlijk twee jaar na de betekening van de beslissing tot het verlenen van uitstel een getekende offerte voor dakvervanging voor aan het VEKA."
+          },
+          {
+            "id": "e18",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-deda41d559a8b5b6a7f0934b",
+            "versionId": "1536387",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "In zijn aanvraag toont de eigenaar, opstalhouder of erfpachter aan dat een of meer van de gebouwen volledig of gedeeltelijk worden gesloopt en heropgebouwd of dat een of meer van de daken volledig of gedeeltelijk worden vervangen."
+          },
+          {
+            "id": "e19",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-deda41d559a8b5b6a7f0934b",
+            "versionId": "1536387",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Binnen zestig dagen na de dag waarop het VEKA de voormelde aanvraag heeft ontvangen, brengt het VEKA de eigenaar, erfpachter of opstalhouder van de gebouwen op de hoogte van de beslissing over de vraag tot uitstel."
+          },
+          {
+            "id": "e20",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-829ed911f692bebcb705ef0f",
+            "versionId": "1536395",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "In geval van volledige of gedeeltelijke sloop voor heropbouw legt de eigenaar, erfpachter of opstalhouder van de gebouwen uiterlijk drie jaar na de betekening van de beslissing tot het verlenen van uitstel een omgevingsvergunning voor stedenbouwkundige handelingen met betrekking tot sloop voor aan het VEKA, voor zover een omgevingsvergunning voor sloop is vereist."
+          },
+          {
+            "id": "e21",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-829ed911f692bebcb705ef0f",
+            "versionId": "1536395",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "In geval van volledige of gedeeltelijke vervanging van het dak legt de eigenaar, erfpachter of opstalhouder van de gebouwen uiterlijk twee jaar na de betekening van de beslissing tot het verlenen van uitstel een getekende offerte voor dakvervanging voor aan het VEKA."
+          },
+          {
+            "id": "e22",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-829ed911f692bebcb705ef0f",
+            "versionId": "1536395",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "In zijn aanvraag toont de eigenaar, opstalhouder of erfpachter aan dat een of meer van de gebouwen volledig of gedeeltelijk worden gesloopt en heropgebouwd of dat een of meer van de daken volledig of gedeeltelijk worden vervangen."
+          },
+          {
+            "id": "e23",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-829ed911f692bebcb705ef0f",
+            "versionId": "1536395",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Binnen zestig dagen na de dag waarop het VEKA de voormelde aanvraag heeft ontvangen, brengt het VEKA de eigenaar, erfpachter of opstalhouder van de gebouwen op de hoogte van de beslissing over de vraag tot uitstel."
+          },
+          {
+            "id": "e24",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-24b2e2bc79c2d47c91312df3",
+            "versionId": "1536387",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "De eigenaar, erfpachter of opstalhouder van de gebouwen, als vermeld in artikel 6.7.2,"
+          },
+          {
+            "id": "e25",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-94ef88f7259fac125f3fa6fb",
+            "versionId": "1536395",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "legt de publieke organisatie die eigenaar, erfpachter of opstalhouder is van het gebouw"
+          }
+        ],
+        "actor": {
+          "text": "Owner, building-right holder (opstalhouder) or long leaseholder (erfpachter) applying to VEKA for the PV deferral: under art. 6.7.5 for the buildings of the general regime (art. 6.7.2), under the identically worded art. 6.7.10 for the buildings of public organisations (art. 6.7.7). The contractor's signed offer is evidence, not proof that the contractor is the applicant.",
+          "evidenceIds": [
+            "e5",
+            "e10",
+            "e3",
+            "e24",
+            "e25"
+          ]
+        },
+        "action": {
+          "text": "For approved total or partial demolition with rebuilding or roof replacement, VEKA may grant a five-year deferral of the PV obligation for the affected roof area. It lapses under the statutory evidence and completion conditions.",
+          "evidenceIds": [
+            "e5",
+            "e6",
+            "e7",
+            "e10",
+            "e11",
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Apply to VEKA and demonstrate the planned demolition with rebuilding or full/partial roof replacement. Deferral is restricted to the affected horizontal roof area. Works may not start until decision notification; VEKA notifies its decision within 60 days after receipt of the application, not deemed approval.",
+            "evidenceIds": [
+              "e5",
+              "e6",
+              "e8",
+              "e10",
+              "e12",
+              "e18",
+              "e19",
+              "e22",
+              "e23"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "An appeal to an administrative court about the demolition permit, where such a permit is required, suspends the terms of art. 6.7.5, § 1 (and 6.7.10, § 1), first paragraph, fifth sentence (the five-year deferral from notification of the decision), second paragraph (three years to present the demolition permit) and third paragraph (two years to present the signed roof-replacement offer). Art. 7.7.3, § 1 of the decree, as archived, says that a deferral can never exceed five years from its start and that a demolition or roof-replacement deferral lapses if the permit is not presented within three years, the offer within two years, or the building is not demolished or the roof not replaced within five years after the start; it states no suspension. Whether the suspension can carry the deferral or its lapse dates beyond the decree's five-year limit is not settled by the archived texts and stays unknown: do not compute an extended end date from this record.",
+            "evidenceIds": [
+              "e9",
+              "e13",
+              "e7",
+              "e11",
+              "e16",
+              "e17",
+              "e2",
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "text": "Demolition without rebuilding is a separate exemption/notification route under §2, not this approved deferral.",
+            "evidenceIds": [
+              "e14",
+              "e15"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The deferral starts on notification (betekening) of the decision and lasts five years; the decree caps any deferral at five years from its start. During an administrative-court appeal about a required demolition permit the implementing articles suspend the five-year term; its interaction with the decree's cap is unknown (see exceptions).",
+            "evidenceIds": [
+              "e7",
+              "e11",
+              "e2",
+              "e9",
+              "e13"
+            ]
+          },
+          {
+            "text": "Present to VEKA the demolition permit within three years (if a permit is required), or a contractor-signed roof-replacement offer within two years, from notification of the deferral decision; both terms are suspended during such an appeal. Under the decree the deferral also lapses if the building is not demolished or the roof not replaced within five years after the start of the deferral. Merely obtaining the permit or signing the offer is not presentation.",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e7",
+              "e11",
+              "e16",
+              "e17",
+              "e20",
+              "e21",
+              "e9",
+              "e13"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "P1-011 package rq-f2ece3b5471b70290ab4e27ed2907510; archived Codex versions beginning 21 March 2026, as indexed. Verify authentic, current version and special implementing provisions.",
+          "No automatic right to deferral: VEKA grant and notification are necessary. Check the applicable public/general regime (Energiebesluit arts. 6.7.5 and 6.7.10) and the separate notification requirements for demolition without rebuilding, other deferral grounds, the exact application deadline, and appeal effects; do not treat guidance as binding law. Neither a filed application nor an offer by itself authorizes starting work. This record does not decide the disputed public-sector consumption exemption in art. 6.7.10/1.",
+          "Independent review required. No executable rule; empty collections do not imply absence.",
+          "Presentation to VEKA and the decision notification period are explicit. The implementing articles expressly suspend the five-year deferral and the three- and two-year terms during an appeal about a required demolition permit; whether that suspension can extend the deferral or its lapse beyond the decree's five-year limit is not settled and is not inferred.",
+          "LR5 improvement 2026-12-24: the appeal-suspension rule now names the suspended terms as the implementing article does (first paragraph, fifth sentence: the five-year deferral; second and third paragraphs: the three- and two-year terms), with the decree's five-year cap and lapse rules beside it and their interaction kept unknown (GPT-6.2 review chatgpt-p1-011-20261214-review f1); the title now names the instruments and articles and the actor names the general (art. 6.7.5) and public-organisation (art. 6.7.10) regimes (Opus reviews claude-w25-rev-a and -b f1). Quotations re-checked against the archived text."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-04-16",
+            "evidenceIds": [
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "e15",
+              "e16",
+              "e17",
+              "e18",
+              "e19",
+              "e20",
+              "e21",
+              "e22",
+              "e23",
+              "e24",
+              "e25"
+            ],
+            "note": "Latest start among the parts: the archived Codex Vlaanderen versions of arts. 6.7.5 and 6.7.10 of the Energiebesluit. Art. 7.7.3 of the Energy Decree has its present version since 21 March 2026. The deferral rules of § 1 are older: arts. 48 and 52 of the decree of 12 December 2025 only added there that works may not start before the decision is notified; the change of 16 April 2026 seems to concern the new §§ 2/1 to 2/3, whose start was left to the minister. Deferrals granted before may have followed an earlier wording."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived versions show no end date, and the Codex text of the Energiebesluit valid on 7 January 2027 repeats the quoted sentences. Later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-b2a74146-17c5-4711-908f-3c782f02af8d": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-b2a74146-17c5-4711-908f-3c782f02af8d",
+        "kind": "obligation",
+        "title": "EPB reporter advice when proposed measures do not comply",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-0dd8b0c7c5e81b22011767ca",
+            "versionId": "1312298",
+            "versionStart": "2017-03-30",
+            "versionEnd": "",
+            "quote": "Als de berekening aantoont dat het ontworpen gebouw niet zal voldoen aan de EPB-eisen, signaleert de verslaggever dat aan de aangifteplichtige en aan de architect. De verslaggever geeft hen één schriftelijk niet-bindend advies over hoe ze kunnen voldoen aan de EPB-eisen. Hij toont aan welke punten kunnen worden bijgestuurd en bakent de probleemzones af."
+          }
+        ],
+        "actor": {
+          "text": "EPB reporter",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Notify the declarant and architect, provide one written nonbinding compliance recommendation, identify possible adjustments and delineate problem areas.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The calculation indicates the designed building will not meet EPB requirements.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "One written nonbinding recommendation.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Article 11.1.6/1 §2: the declarant makes the final decision with the architect's input; advice does not certify compliance.",
+          "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2017-03-30",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 11.1.6/1 of the Energy Decree. Art. 12 of the decree of 17 February 2017, in force on 30 March 2017, only added sentences to § 1, second paragraph. The advice duty of § 2, second paragraph, was not changed then and is probably older; the wording before that date is not archived."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-b3229538-bdce-4902-8d81-5beb942f6eac": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-b3229538-bdce-4902-8d81-5beb942f6eac",
+        "kind": "obligation",
+        "title": "Provision of information and records for energy levy control",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-f760941ee08764781a375518",
+            "versionId": "1311454",
+            "versionStart": "2017-04-01",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering wijst de personeelsleden aan die belast zijn met de controle en het onderzoek in verband met de toepassing van de heffing, bedoeld in titel XIV. Die personeelsleden zijn van rechtswege gemachtigd om bij de heffingsplichtigen en bij derden inlichtingen te nemen, gegevens op te zoeken en te verzamelen die kunnen leiden tot de juiste heffing ten laste van de heffingsplichtige. De heffingsplichtige of elke derde die over de gevraagde gegevens beschikt, is verplicht die inlichtingen te verstrekken op eenvoudig verzoek van de personeelsleden."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-f760941ee08764781a375518",
+            "versionId": "1311454",
+            "versionStart": "2017-04-01",
+            "versionEnd": "",
+            "quote": "De personeelsleden zijn van rechtswege gemachtigd om bij de heffingsplichtige en bij derden alle boeken, stukken of registers op te vragen en in te kijken die kunnen leiden tot de juiste heffing ten laste van de heffingsplichtige. De heffingsplichtige of elke derde die over de gevraagde boeken, stukken of registers beschikt, is verplicht die voor te leggen op ieder verzoek van de personeelsleden. De personeelsleden kunnen de boeken, stukken of registers ter plaatse inkijken of meenemen tegen afgifte van een ontvangstbewijs."
+          }
+        ],
+        "actor": {
+          "text": "Levy payer or third party holding requested information or records",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Provide requested information and present relevant books, documents and registers to designated levy-control staff; staff may inspect on site or take records against a receipt.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Request by designated staff for correct assessment of title XIV levy.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Article 13.1.6. Verify authority, scope, confidentiality and data protection; no independent disclosure right for private parties.",
+          "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2017-04-01",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 13.1.6 of the Energy Decree. The date is the one the Codex shows; the act that made this version is not archived. The article serves the levy of title XIV, which the Codex says was replaced from 1 January 2015, so a similar duty may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-b339729e-9222-453d-846b-f45a1b137bf7": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-b339729e-9222-453d-846b-f45a1b137bf7",
+        "kind": "financial",
+        "title": "Costs of failure to notify decentralised generation installation",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-d26dc74c191f2035015c0878",
+            "versionId": "1507387",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "De kosten die de netbeheerder en de warmte- of koudenetbeheerders heeft gemaakt om de energiefraude, vermeld in artikel 1.1.3, 40° /1, a), b), c), d) en g), ongedaan te maken, de kosten van de afsluiting, bedoeld in voorgaand lid, de regularisatie van de aansluiting of van de meetinstallatie, de heraansluiting, het onrechtmatig verkregen voordeel, de kosten voor het onrechtmatig verkregen voordeel en de interesten zijn ten laste van de betreffende netgebruiker, warmte- of koudenetgebruiker. Kosten die betrekking hebben op het niet nakomen van de meldingsplicht voor decentrale productie-installaties ≤ 10 kVA zoals vermeld in het aansluitingsreglement zijn pas ten laste van de betreffende netgebruiker vanaf het verstrijken van een termijn van drie maanden na de keuringsdatum van de installatie waarbinnen de vereiste melding niet heeft plaatsgevonden. De netbeheerder of warmte- of koudenetbeheerder of hun gemandateerde vorderen de voormelde kosten en ook het onrechtmatig verkregen voordeel en de interesten rechtstreeks in bij de netgebruiker of de warmte- of koudenetgebruiker."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-d26dc74c191f2035015c0878",
+            "versionId": "1507387",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "In afwijking van het derde lid, vordert de leverancier het onrechtmatig bekomen voordeel dat werd bekomen ten gevolge van het niet nakomen van de meldingsplicht voor decentrale productie-installaties ≤ 10 kVA zoals vermeld in het aansluitingsreglement terug bij de netgebruiker als de melding heeft plaatsgevonden voor het verstrijken van een termijn van drie maanden na de keuringsdatum van de installatie."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-d26dc74c191f2035015c0878",
+            "versionId": "1507387",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering kan, na advies van de Vlaamse Nutsregulator, richtlijnen uitvaardigen voor de wijze waarop de hoeveelheid onrechtmatig verkregen voordeel kan worden berekend."
+          }
+        ],
+        "actor": {
+          "text": "Network user, network operator or supplier as specified",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Allocate costs for failure to comply with the connection-regulation reporting obligation only after the stated three-month period expires without required notice; supplier recovers unlawfully obtained advantage if notice was made before expiry.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Decentralised production installation of at most 10 kVA subject to the notification requirement in connection regulations.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Early notification does not necessarily eliminate recovery of unlawfully obtained advantage.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Three months after inspection date; distinguish notification before and after expiry.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Maximum 10 kVA.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "limitations": [
+          "Article 5.1.2 third to fifth paragraphs. Verify current connection regulations and separate cost categories; not an exemption from reporting.",
+          "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2025-01-01",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 5.1.2 of the Energy Decree. The date is the one the Codex shows; the act that made this version is not archived. The three-month period for reporting installations up to 10 kVA may have applied before in an earlier wording."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      }
+    }
+  },
+  "baseCommit": "be6efde4e6906af6590863556d500dfc65443519",
+  "createdAt": "2026-12-25T08:09:52Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
