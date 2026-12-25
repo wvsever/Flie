@@ -10741,6 +10741,8 @@ export const pagesFr: PageMessages = {
   'officeYear.title': 'L’année du bureau',
   'officeYear.hint':
     'Ce qui revient chaque année. Cochez une ligne quand c’est fait, avec le jour et l’endroit de la preuve.',
+  'officeYear.early': '{count} de vos propres lignes pour {year} sont à faire bientôt.',
+  'officeYear.early.one': '1 de vos propres lignes pour {year} est à faire bientôt.',
   'officeYear.list': 'Lignes pour {year}',
   'officeYear.before': 'Retour à {year}',
   'officeYear.after': 'Vers {year}',

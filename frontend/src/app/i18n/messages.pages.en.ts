@@ -10461,6 +10461,8 @@ export const pagesEn = {
   'officeYear.title': 'The office year',
   'officeYear.hint':
     'What comes back every year. Tick a line when it is done, with the day and where the proof is.',
+  'officeYear.early': '{count} of your own lines for {year} are due soon.',
+  'officeYear.early.one': '1 of your own lines for {year} is due soon.',
   'officeYear.list': 'Lines for {year}',
   'officeYear.before': 'Back to {year}',
   'officeYear.after': 'On to {year}',

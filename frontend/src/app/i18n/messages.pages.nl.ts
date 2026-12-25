@@ -10647,6 +10647,8 @@ export const pagesNl: PageMessages = {
   'officeYear.title': 'Het kantoorjaar',
   'officeYear.hint':
     'Wat elk jaar terugkomt. Vink een regel af als die klaar is, met de dag en waar het bewijs ligt.',
+  'officeYear.early': '{count} van je eigen regels voor {year} moeten binnenkort klaar zijn.',
+  'officeYear.early.one': '1 van je eigen regels voor {year} moet binnenkort klaar zijn.',
   'officeYear.list': 'Regels voor {year}',
   'officeYear.before': 'Terug naar {year}',
   'officeYear.after': 'Naar {year}',
