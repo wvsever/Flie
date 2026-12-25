@@ -1,0 +1,541 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T22:08:36Z",
+  "executorCommit": "0e399c6dbbf4d0dd43285f8e9e052b08b8194650",
+  "requestCommit": "7620be7e08431df1661b93ab2f45d769678928d5",
+  "resourceUsage": {
+   "processCpuNanoseconds": 44101152,
+   "processPeakRssBytes": 1034686464,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 44100541,
+   "waitedChildCpuNanoseconds": 167718000,
+   "waitedChildPeakRssBytes": 1034686464
+  },
+  "runAttempt": "1",
+  "runId": "51855016039",
+  "startedAt": "2026-12-25T22:08:36Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 16732,
+   "path": "responses/fr-0da7fbb2-5824-41f1-a99f-888c1e94259d/plan.json",
+   "sha256": "2227e86d268049e02bb77b10ac09f18e84203e58419166af800f0995d1df3e24"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-0da7fbb2-5824-41f1-a99f-888c1e94259d",
+ "requestSha256": "fc8ae14f268e797557e7b03a9bafa71ddc93c7884d35e650cfa28ff0fab6943f",
+ "result": {
+  "counts": {
+   "EXCLUDED": 1,
+   "IMPROVE": 8,
+   "NO_EDIT": 0,
+   "RECHECK": 2,
+   "REMARKS": 0
+  },
+  "items": [
+   {
+    "currentDigest": "8327f13111da98652c1752542474f339368cfbe67448b44099ff468e483d59d2",
+    "id": "lk-2459b341-61ec-4221-8c61-a9434a0eebd4",
+    "pinnedDigest": "8327f13111da98652c1752542474f339368cfbe67448b44099ff468e483d59d2",
+    "readinessReasons": [
+     "Opus claude-w25-rev-b: CORRECT with 1 open material finding(s)",
+     "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-79a5e121feb3a3befcc0acc6-FINAL_REVIEW-claude-20261224-lr7-dates-159.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "71fd0b706c40f4612bc891871286f86adec84eca05a077ffbe22ac990989ba35",
+    "id": "lk-2e8a6068-877a-4b31-9d1f-92be269b39e1",
+    "pinnedDigest": "71fd0b706c40f4612bc891871286f86adec84eca05a077ffbe22ac990989ba35",
+    "readinessReasons": [
+     "Opus claude-w25-rev-a: MERGE with 2 open material finding(s)",
+     "Opus claude-w25-rev-b: MERGE with 2 open material finding(s)",
+     "Opus claude-w25-rev-a: MERGE with 2 open material finding(s)",
+     "Opus claude-w25-rev-b: MERGE with 1 open material finding(s)",
+     "Opus claude-w25-imp: improvement leaves 5 open material finding(s)",
+     "Opus claude-w25-rev-a: MERGE with 2 open material finding(s)",
+     "Opus claude-w25-rev-b: MERGE with 2 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "MERGE",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-1948c2c2f00ce7bb6f20cc9c-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "MERGE",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-1948c2c2f00ce7bb6f20cc9c-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "MERGE",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3"
+      ],
+      "result": "lp-6db0f1dc74321e2422bd03c0-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "MERGE",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-6db0f1dc74321e2422bd03c0-FINAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "MERGE",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "MERGE",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "d6d128fba03ea71ce41d18405c67c4f9fe43fed55975004377406ae0bc102ba5",
+    "id": "lk-31630df3-35b1-4391-8b50-b49eca2651cb",
+    "pinnedDigest": "d6d128fba03ea71ce41d18405c67c4f9fe43fed55975004377406ae0bc102ba5",
+    "readinessReasons": [
+     "Opus claude-w25-rev-a: CORRECT with 1 open material finding(s)",
+     "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-4bb7c647823a851b892b45cd-FINAL_REVIEW-claude-20261224-lr7-dates-66.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "7de0ead21120470b3d1e610877a4668232890358ef0288ea8d0a273165a9982a",
+    "id": "lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6",
+    "pinnedDigest": "7de0ead21120470b3d1e610877a4668232890358ef0288ea8d0a273165a9982a",
+    "readinessReasons": [
+     "Opus claude-w25-rev-a: CORRECT with 1 open material finding(s)",
+     "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-4bb7c647823a851b892b45cd-FINAL_REVIEW-claude-20261224-lr7-dates-66.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "c2e35053613078af26598b1725ee6bb46f22d627b668aeecbf6cea87dcf34439",
+    "id": "lk-6dceb359-6d94-45eb-be46-82adb8d51c00",
+    "pinnedDigest": "c2e35053613078af26598b1725ee6bb46f22d627b668aeecbf6cea87dcf34439",
+    "readinessReasons": [
+     "Opus claude-w25-imp: improvement leaves 2 open material finding(s)"
+    ],
+    "reason": "not a clean, independently reviewed current revision",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-fd8fa499be65f37ae0bbd9c8-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-fd8fa499be65f37ae0bbd9c8-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "RECHECK"
+   },
+   {
+    "currentDigest": "5c9bee4fb7522f2ccc7230c9487231680eef676f7d9d7561be003a7ddb6c3f4b",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000155",
+    "pinnedDigest": "5c9bee4fb7522f2ccc7230c9487231680eef676f7d9d7561be003a7ddb6c3f4b",
+    "readinessReasons": [
+     "Opus claude-w25-imp: improvement leaves 2 open material finding(s)"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "MERGE",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-89842720bf0658d6e500ecde-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "MERGE",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-89842720bf0658d6e500ecde-FINAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "205ad3db21df805ee60b1fc16fe4a5c2bf32a50f7fa4531da125c584455451ef",
+    "id": "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+    "pinnedDigest": "205ad3db21df805ee60b1fc16fe4a5c2bf32a50f7fa4531da125c584455451ef",
+    "readinessReasons": [
+     "Opus claude-w25-imp: blocked (CLAIM_DIGEST_CHANGED: this record changed on main after the improvement claim (claimed at c137efdb01235c476e74834c02feabcb8bd5ef18a0ce05e9787e862e4b8ce8b9, now 205ad3db21df805ee60b1fc16fe4a5c2bf32a50f7fa4531da125c584455451ef, improvement lp-f07f2a6988fca01edab4189a), so submit.result refuses an item for it (DIGEST_CHANGED, fr-058bb1f2-9864-422d-ba6b-931d299b7dd6). Not edited. Its duplication with lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 is removed by ending that record on 31 December 2026; the final-review findings on this record (rev-a f1, f2; rev-b f1, f2) need a review of its current digest.)"
+    ],
+    "reason": "not a clean, independently reviewed current revision",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-2a3e7145715741b087a6114e-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-2a3e7145715741b087a6114e-FINAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "RECHECK"
+   },
+   {
+    "currentDigest": "bd33e03d3eeceb96340c6d77748ce83c4ce5df763bfeced002ad67eac9ecd5b6",
+    "id": "lk-889cc951-4068-4c77-9e38-0c8090998d9d",
+    "pinnedDigest": "bd33e03d3eeceb96340c6d77748ce83c4ce5df763bfeced002ad67eac9ecd5b6",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-lr7c-bulk-20261220-1723: INCOMPLETE with 1 open material finding(s)",
+     "Opus claude-w25-rev-a: MERGE with 2 open material finding(s)",
+     "Opus claude-w25-rev-b: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-03-20261214: REJECT with 1 open material finding(s)",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-20261220-1725-e7b3: INCOMPLETE with 1 open material finding(s)",
+     "Opus claude-w25-rev-a: MERGE with 1 open material finding(s)",
+     "Opus claude-w25-rev-b: MERGE with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "ACTIVE / REJECTED; not an ordinary improvement",
+    "reviewResults": [
+     {
+      "disposition": "INCOMPLETE",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-0470bac06bfab6a8715bbe71-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json"
+     },
+     {
+      "disposition": "MERGE",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3"
+      ],
+      "result": "lp-232a982454cf80f6facf0923-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-232a982454cf80f6facf0923-FINAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "REJECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-34bbc4d8e650e79fdad7f36b-INITIAL_REVIEW-chatgpt-lr7c-03-20261214.json"
+     },
+     {
+      "disposition": "INCOMPLETE",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-83fd2350041c4a1953c4f5ab-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json"
+     },
+     {
+      "disposition": "INCOMPLETE",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-ea485c037db481bf7b350c1b-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json"
+     },
+     {
+      "disposition": "MERGE",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "MERGE",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "EXCLUDED"
+   },
+   {
+    "currentDigest": "7905c4cf165fc87bf93cf20e5c2270e983ef42439bb7430b8680bcf41acb3420",
+    "id": "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+    "pinnedDigest": "7905c4cf165fc87bf93cf20e5c2270e983ef42439bb7430b8680bcf41acb3420",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "MERGE",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-89842720bf0658d6e500ecde-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-89842720bf0658d6e500ecde-FINAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "f6c9f4bd7bb37773583b80f76cbc0b5aafdd5f22f63e269ef85f157a15357dec",
+    "id": "lk-c17b50d2-b4b1-440b-9288-16437ee1fc81",
+    "pinnedDigest": "f6c9f4bd7bb37773583b80f76cbc0b5aafdd5f22f63e269ef85f157a15357dec",
+    "readinessReasons": [
+     "Opus claude-w25-rev-a: CORRECT with 1 open material finding(s)",
+     "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-9aed477df02bdee323fd6edb-FINAL_REVIEW-claude-20261224-lr7-dates-66.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "ff1a047d18376e26d94e3b1f9a64fbf4dd0ccc19bbe8fee631659d6efee917c8",
+    "id": "lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250",
+    "pinnedDigest": "ff1a047d18376e26d94e3b1f9a64fbf4dd0ccc19bbe8fee631659d6efee917c8",
+    "readinessReasons": [
+     "Opus claude-w25-rev-a: MERGE with 2 open material finding(s)",
+     "Opus claude-w25-rev-b: MERGE with 2 open material finding(s)",
+     "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-e59085a3a486d07acbbab498-FINAL_REVIEW-claude-20261224-lr7-dates-154.json"
+     },
+     {
+      "disposition": "MERGE",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3"
+      ],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "MERGE",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-ece7b512bbd0a91349d7d915-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "8327f13111da98652c1752542474f339368cfbe67448b44099ff468e483d59d2",
+      "id": "lk-2459b341-61ec-4221-8c61-a9434a0eebd4"
+     },
+     {
+      "digest": "71fd0b706c40f4612bc891871286f86adec84eca05a077ffbe22ac990989ba35",
+      "id": "lk-2e8a6068-877a-4b31-9d1f-92be269b39e1"
+     },
+     {
+      "digest": "d6d128fba03ea71ce41d18405c67c4f9fe43fed55975004377406ae0bc102ba5",
+      "id": "lk-31630df3-35b1-4391-8b50-b49eca2651cb"
+     },
+     {
+      "digest": "7de0ead21120470b3d1e610877a4668232890358ef0288ea8d0a273165a9982a",
+      "id": "lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6"
+     },
+     {
+      "digest": "5c9bee4fb7522f2ccc7230c9487231680eef676f7d9d7561be003a7ddb6c3f4b",
+      "id": "lk-7016b71a-2f4a-42a2-af92-000000000155"
+     },
+     {
+      "digest": "7905c4cf165fc87bf93cf20e5c2270e983ef42439bb7430b8680bcf41acb3420",
+      "id": "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684"
+     },
+     {
+      "digest": "f6c9f4bd7bb37773583b80f76cbc0b5aafdd5f22f63e269ef85f157a15357dec",
+      "id": "lk-c17b50d2-b4b1-440b-9288-16437ee1fc81"
+     },
+     {
+      "digest": "ff1a047d18376e26d94e3b1f9a64fbf4dd0ccc19bbe8fee631659d6efee917c8",
+      "id": "lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250"
+     }
+    ],
+    "packageId": "lp-341bf715e7988ec5a0c6db72",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-ece7b512bbd0a91349d7d915"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
