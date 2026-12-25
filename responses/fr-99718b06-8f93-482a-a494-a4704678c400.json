@@ -1,0 +1,915 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T01:47:55Z",
+  "executorCommit": "726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+  "requestCommit": "8333e2332c7d0dab05ad67f9c1bf1ce3233ae51f",
+  "resourceUsage": {
+   "processCpuNanoseconds": 571433488,
+   "processPeakRssBytes": 943984640,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 571432832,
+   "waitedChildCpuNanoseconds": 9194000,
+   "waitedChildPeakRssBytes": 943984640
+  },
+  "runAttempt": "1",
+  "runId": "51704135081",
+  "startedAt": "2026-12-25T01:47:54Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-99718b06-8f93-482a-a494-a4704678c400",
+ "requestSha256": "d52da9afb5e71485dd4a91b2bd6a59fe6e43eb006ca77403b7fb5bac0be3d837",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "8b9214b77b55b2dbb71ef58180ba218f80baf062e6627c9b6fa1fe2f6b2e5443",
+   "digestVersion": "2",
+   "executorCommit": "726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+   "mainCommit": "726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+   "propositionDigests": {
+    "lk-403c9fcd-f68c-4af1-9ca3-02558fa4e928": "b5ee8185459c225da429187aa4d4ea33416bb5c6596c4f6c92abfd0b1f329d4b",
+    "lk-40607c35-6cd6-4774-9450-860dff434c8e": "7ea03d2f6f4a1fbe1b3283f5aac9f4593bd4eed6a9472a2af62f34c1d9b6ae63",
+    "lk-49b2896c-7f49-4c48-bef4-d61bb7fe8ea1": "a3e2c39112cd7753741fc448cd8d9d78d7f89da6551abdf3b9aee1092ee41645",
+    "lk-4ef48495-6fdf-40d6-ab30-c0a06ad01ab5": "a93a96f4e7f946d2f5a622ff1b15f0852ac87ae4868e167954f5ccd3ca5e454d",
+    "lk-5a867730-84f6-43e3-a71b-56fa6905115d": "020f2692be35709b149300d87da298b12fb20b060016460c5179972b03b1ba98",
+    "lk-6733a4fd-805b-458e-82de-a9de4349f4d0": "1394c31eeabe33b866db76013103f56236a90eb498b632e3447ddb0a3d1ac55a",
+    "lk-6e6f697a-a84c-4a5f-b608-ac1331eb2997": "c44d2dfba541c6b4d2bf3f582a56f962a3b68b379b65b5508fd4a4401be0a2f7",
+    "lk-738d1016-0a2a-4291-b746-90fd9f2dd2f5": "860e95781816295174c1dc661cde20c79ded2079ef4c50cf2e8b29170fed2bb4",
+    "lk-90619c70-a9c9-454c-afb2-0fc26dcd3739": "decd49cad19d811e1dcb7661184a34941bdc9d7564ce4a577455bec5874cfccc"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "6582edaa05fac8503198e49275a2843e98d7e27651a40006243d220c74726517",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "297fa90b8ea1732dd6522b0bf6beaf07d1a32bfe390c9cfcca3b4ecbbf11ee69",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 297fa90b8ea1; this record has a3e2c39112cd",
+      "propositionId": "lk-49b2896c-7f49-4c48-bef4-d61bb7fe8ea1",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a3e2c39112cd7753741fc448cd8d9d78d7f89da6551abdf3b9aee1092ee41645",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-871f20b189d407abda5374df",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-871f20b189d407abda5374df",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-871f20b189d407abda5374df",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-023941382c71827971e97f83",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-871f20b189d407abda5374df",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-49b2896c-7f49-4c48-bef4-d61bb7fe8ea1",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "c44d2dfba541c6b4d2bf3f582a56f962a3b68b379b65b5508fd4a4401be0a2f7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-871f20b189d407abda5374df",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-871f20b189d407abda5374df",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-9e962b10a4ccd34d25c23d69",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f3582fc9841b941f41f82390",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-023941382c71827971e97f83",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-023941382c71827971e97f83",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-023941382c71827971e97f83",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-e93ce65b2ae657aaaaac973b",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-22a5f98a03a3ce1da345486c",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d98e891945eb14fc361af3fe",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20-gazette",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6e6f697a-a84c-4a5f-b608-ac1331eb2997",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "020f2692be35709b149300d87da298b12fb20b060016460c5179972b03b1ba98",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-871f20b189d407abda5374df",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-871f20b189d407abda5374df",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-871f20b189d407abda5374df",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-871f20b189d407abda5374df",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-871f20b189d407abda5374df",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f1bda12a9359f6a1d3da64a0",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f3582fc9841b941f41f82390",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f3582fc9841b941f41f82390",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-023941382c71827971e97f83",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-e93ce65b2ae657aaaaac973b",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-22a5f98a03a3ce1da345486c",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-d98e891945eb14fc361af3fe",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20-gazette",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5a867730-84f6-43e3-a71b-56fa6905115d",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "b5ee8185459c225da429187aa4d4ea33416bb5c6596c4f6c92abfd0b1f329d4b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-871f20b189d407abda5374df",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-871f20b189d407abda5374df",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-871f20b189d407abda5374df",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-871f20b189d407abda5374df",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-871f20b189d407abda5374df",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1a4fe1b060e63b59645a28b7",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-023941382c71827971e97f83",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-e93ce65b2ae657aaaaac973b",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-22a5f98a03a3ce1da345486c",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d98e891945eb14fc361af3fe",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20-gazette",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-403c9fcd-f68c-4af1-9ca3-02558fa4e928",
+    "valid": true
+   },
+   {
+    "currentDigest": "facfe4f89fefc4ec81924873d946078d3646c9721563e59b97e73b91e7cb8f05",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest facfe4f89fef; this record has decd49cad19d",
+      "propositionId": "lk-90619c70-a9c9-454c-afb2-0fc26dcd3739",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "decd49cad19d811e1dcb7661184a34941bdc9d7564ce4a577455bec5874cfccc",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1733c44866731c63e4306ee3",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1733c44866731c63e4306ee3",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1733c44866731c63e4306ee3",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1733c44866731c63e4306ee3",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-1733c44866731c63e4306ee3",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1733c44866731c63e4306ee3",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1733c44866731c63e4306ee3",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-023941382c71827971e97f83",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-e93ce65b2ae657aaaaac973b",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-22a5f98a03a3ce1da345486c",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d98e891945eb14fc361af3fe",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-ad0eb3901db285a83294aee8",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-6fb4b40ba18b0e7e8222144c",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-5cfe9a0ecc7596d79f15260d",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-6f4c67393bf7676b404aa15d",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-90619c70-a9c9-454c-afb2-0fc26dcd3739",
+    "valid": true
+   },
+   {
+    "currentDigest": "de231ec776f3e74df4a283fd1711929a830ab9ec675a8d39a8f7b6d5d50337b0",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest de231ec776f3; this record has 7ea03d2f6f4a",
+      "propositionId": "lk-40607c35-6cd6-4774-9450-860dff434c8e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7ea03d2f6f4a1fbe1b3283f5aac9f4593bd4eed6a9472a2af62f34c1d9b6ae63",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b6421ecf9b4749c9fd9549ba",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8e4e9c2364a21f1ef45e9a50",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8e4e9c2364a21f1ef45e9a50",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-851fce94a7bf3246faa99108",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-34ff4f1999c948f908f13343",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b6421ecf9b4749c9fd9549ba",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-045547985e3d7e305a6b281d",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-40607c35-6cd6-4774-9450-860dff434c8e",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "a93a96f4e7f946d2f5a622ff1b15f0852ac87ae4868e167954f5ccd3ca5e454d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f02fc436399ae77cc42e4a90",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-abe61b33f1ef1f0216e24513",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a5ae1b8e5433ad8f0388f712",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b6421ecf9b4749c9fd9549ba",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8e4e9c2364a21f1ef45e9a50",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d94155f88de956bb924113cc",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f02fc436399ae77cc42e4a90",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-7ee85cd1a6cdf5056db532c5",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-51de493f733ea03a4772a511",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-f02fc436399ae77cc42e4a90",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-2348d2295bdd2d5fe87eaf70",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-2348d2295bdd2d5fe87eaf70",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-2348d2295bdd2d5fe87eaf70",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-2348d2295bdd2d5fe87eaf70",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-f336c767941fd9c75cf0cfea",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-f336c767941fd9c75cf0cfea",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-f336c767941fd9c75cf0cfea",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-f336c767941fd9c75cf0cfea",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-f336c767941fd9c75cf0cfea",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-f336c767941fd9c75cf0cfea",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-f336c767941fd9c75cf0cfea",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-c7e1742c350b913bf23817ed",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-cc3dc3d73a9979fa634a0a95",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-fd32e1b8adcf9b0c9c06a273",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-fd32e1b8adcf9b0c9c06a273",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-b6421ecf9b4749c9fd9549ba",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-045547985e3d7e305a6b281d",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-8e4e9c2364a21f1ef45e9a50",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-3b8c9b1ab66197682e0e280e",
+      "sourceId": "flemish-air-quality-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-174b689b379f7c67c2f1555e",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4ef48495-6fdf-40d6-ab30-c0a06ad01ab5",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "860e95781816295174c1dc661cde20c79ded2079ef4c50cf2e8b29170fed2bb4",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f02fc436399ae77cc42e4a90",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-abe61b33f1ef1f0216e24513",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a5ae1b8e5433ad8f0388f712",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b6421ecf9b4749c9fd9549ba",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-851fce94a7bf3246faa99108",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d94155f88de956bb924113cc",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f02fc436399ae77cc42e4a90",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-7ee85cd1a6cdf5056db532c5",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-51de493f733ea03a4772a511",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-cc3dc3d73a9979fa634a0a95",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-fd32e1b8adcf9b0c9c06a273",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-fd32e1b8adcf9b0c9c06a273",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-b6421ecf9b4749c9fd9549ba",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-045547985e3d7e305a6b281d",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-34ff4f1999c948f908f13343",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-bc4cc69ded4a1e3280a5ed36",
+      "sourceId": "flemish-air-quality-decree-2026-10-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-738d1016-0a2a-4291-b746-90fd9f2dd2f5",
+    "valid": true
+   },
+   {
+    "currentDigest": "b778ed79991a4b647816b98d834cb7309206ca97a18971fd889554100915b83b",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest b778ed79991a; this record has 1394c31eeabe",
+      "propositionId": "lk-6733a4fd-805b-458e-82de-a9de4349f4d0",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1394c31eeabe33b866db76013103f56236a90eb498b632e3447ddb0a3d1ac55a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b6db403200fb7de955e2c989",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-023941382c71827971e97f83",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b6db403200fb7de955e2c989",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b6db403200fb7de955e2c989",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-5cdbb51bf76a0e6569c83a70",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-5cdbb51bf76a0e6569c83a70",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-5cdbb51bf76a0e6569c83a70",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-023941382c71827971e97f83",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-023941382c71827971e97f83",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-e93ce65b2ae657aaaaac973b",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-22a5f98a03a3ce1da345486c",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-d98e891945eb14fc361af3fe",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-c75010924bcb5af24624f945",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-5cfe9a0ecc7596d79f15260d",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6733a4fd-805b-458e-82de-a9de4349f4d0",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 4,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 9,
+   "valid": 9
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-im365a",
+ "status": "OK"
+}
