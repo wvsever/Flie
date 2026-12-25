@@ -10656,6 +10656,13 @@ export const pagesNl: PageMessages = {
   'companyPapers.noticeShown': 'opzeggen tegen {date}',
   'companyPapers.keptShown': 'ligt: {place}',
   'companyPapers.sentShown': 'Kopie gestuurd naar {to} op {date}',
+  'companyPapers.sentToHint': 'Het bedrijf of kantoor volstaat; geen privéadres.',
+  'companyPapers.sentNoDay': 'Kopie gestuurd naar {to}',
+  'companyPapers.hadOld': 'Had het vorige papier: {to}. Nog geen kopie van dit papier genoteerd.',
+  'companyPapers.sentToday': 'Vandaag gestuurd',
+  'companyPapers.sentTodayTo': 'Kopie vandaag gestuurd naar {to}',
+  'companyPapers.addCopy': 'Kopie noteren',
+  'companyPapers.removeCopy': 'De kopie naar {to} verwijderen',
   'companyPapers.copies': 'Wie een kopie van uw verzekering vraagt',
   'companyPapers.copies.tenYear':
     'Woningen met tienjarige aansprakelijkheid: het attest gaat naar de klant en de architect voor het werk begint.',

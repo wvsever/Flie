@@ -10750,6 +10750,14 @@ export const pagesFr: PageMessages = {
   'companyPapers.noticeShown': 'résilier au plus tard le {date}',
   'companyPapers.keptShown': 'se trouve : {place}',
   'companyPapers.sentShown': 'Copie envoyée à {to} le {date}',
+  'companyPapers.sentToHint': 'L’entreprise ou le bureau suffit ; pas d’adresse privée.',
+  'companyPapers.sentNoDay': 'Copie envoyée à {to}',
+  'companyPapers.hadOld':
+    'Avait le document précédent : {to}. Aucune copie de celui-ci n’est encore notée.',
+  'companyPapers.sentToday': 'Envoyée aujourd’hui',
+  'companyPapers.sentTodayTo': 'Copie envoyée aujourd’hui à {to}',
+  'companyPapers.addCopy': 'Noter une copie',
+  'companyPapers.removeCopy': 'Supprimer la copie envoyée à {to}',
   'companyPapers.copies': 'Qui demande une copie de votre assurance',
   'companyPapers.copies.tenYear':
     'Logements avec responsabilité décennale : l’attestation va au client et à l’architecte avant le début des travaux.',

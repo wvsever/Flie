@@ -10470,6 +10470,13 @@ export const pagesEn = {
   'companyPapers.noticeShown': 'notice by {date}',
   'companyPapers.keptShown': 'kept: {place}',
   'companyPapers.sentShown': 'Copy sent to {to} on {date}',
+  'companyPapers.sentToHint': 'The company or office is enough; no private address.',
+  'companyPapers.sentNoDay': 'Copy sent to {to}',
+  'companyPapers.hadOld': 'Had the paper before this one: {to}. No copy of this one noted yet.',
+  'companyPapers.sentToday': 'Sent today',
+  'companyPapers.sentTodayTo': 'Copy sent today to {to}',
+  'companyPapers.addCopy': 'Note a copy',
+  'companyPapers.removeCopy': 'Remove the copy sent to {to}',
   'companyPapers.copies': 'Who asks for a copy of your insurance',
   'companyPapers.copies.tenYear':
     'Homes with ten-year liability: the certificate goes to the client and the architect before the work starts.',

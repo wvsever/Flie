@@ -4980,6 +4980,19 @@ async function officeRegisters(vehicleId: string): Promise<number> {
     await api('admin', 'POST', path, { id, ...line });
     return id;
   };
+  const renewedId = await add('/company-papers', {
+    kind: 'insurance',
+    name: words.policy,
+    otherParty: words.insurer,
+    startsOn: addDays(today, -530),
+    endsOn: addDays(today, -166),
+  });
+  for (const sentTo of [words.architect, words.bank])
+    await add('/company-paper-copies', {
+      paperId: renewedId,
+      sentTo,
+      sentOn: addDays(today, -520),
+    });
   const paperId = await add('/company-papers', {
     kind: 'insurance',
     name: words.policy,
@@ -4989,6 +5002,12 @@ async function officeRegisters(vehicleId: string): Promise<number> {
     endsOn: addDays(today, 200),
     noticeBy: addDays(today, 110),
     keptAt: words.binder,
+    replacesId: renewedId,
+  });
+  await add('/company-paper-copies', {
+    paperId,
+    sentTo: words.architect,
+    sentOn: addDays(today, -160),
   });
   await add('/company-papers', {
     kind: 'lease',

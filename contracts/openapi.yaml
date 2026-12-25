@@ -9624,6 +9624,104 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /company-paper-copies:
+    get:
+      operationId: listCompanyPaperCopies
+      summary: Every copy sent of a company paper, latest first (administrators, BC67, ADR 0137).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/CompanyPaperCopy' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addCompanyPaperCopy
+      summary: Record one copy that was sent.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 5000 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/CompanyPaperCopyFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/CompanyPaperCopy' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/CompanyPaperCopy' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /company-paper-copies/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateCompanyPaperCopy
+      summary: Change a recorded copy against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/CompanyPaperCopyFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/CompanyPaperCopy' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeCompanyPaperCopy
+      summary: Remove a recorded copy.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /office-tasks:
     get:
       operationId: listOfficeTasks
@@ -21939,13 +22037,27 @@ components:
         endsOn: { type: [string, 'null'], format: date }
         noticeBy: { type: [string, 'null'], format: date }
         keptAt: { type: [string, 'null'], maxLength: 100 }
-        sentTo: { type: [string, 'null'], maxLength: 160 }
-        sentOn: { type: [string, 'null'], format: date, description: Not after today. }
         closedOn: { type: [string, 'null'], format: date, description: Not after today. }
         replacesId: { type: [string, 'null'], format: uuid }
     CompanyPaper:
       allOf:
         - $ref: '#/components/schemas/CompanyPaperFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    CompanyPaperCopyFields:
+      type: object
+      description: A copy goes with its paper when that is removed. sentOn is null when the office did not note the day.
+      required: [paperId, sentTo]
+      properties:
+        paperId: { type: string, format: uuid }
+        sentTo: { type: string, maxLength: 160 }
+        sentOn: { type: [string, 'null'], format: date, description: Not after today. }
+    CompanyPaperCopy:
+      allOf:
+        - $ref: '#/components/schemas/CompanyPaperCopyFields'
         - type: object
           required: [id, version]
           properties:
