@@ -1,0 +1,397 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-375bfa30cb235bd7a59d71aa",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "0e399c6dbbf4d0dd43285f8e9e052b08b8194650",
+  "startedAt": "2026-12-25T22:17:01Z",
+  "completedAt": "2026-12-25T22:26:02Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+    }
+  ],
+  "assigned": [
+    "lk-278071f6-16fb-4e55-9016-5439013ddf0f",
+    "lk-40b5938b-1243-48cf-b897-09b963cab401",
+    "lk-67c68819-9177-47c4-a7f1-f42e255d3157"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-278071f6-16fb-4e55-9016-5439013ddf0f",
+      "inputSha256": "28ec97d907998fc81752012f9c7d6e319d9ab18d01573c85818e0a0aa1498f51",
+      "outputSha256": "24ce1962dc11de1f2f2bcba114180034fdcd40f72f832edbbad09867b55f59fe",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ],
+          "explanation": "[chatgpt-lr7c-20261220-1725-e7b3 f1] Art. 4 supports quarter-area threshold, own land, gutter/downpipe exception and contaminated paving exclusion. Structured conditions omit the retained-foundation maintenance exclusion and public-domain permit-exempt exception, which are acknowledged in limitations and companion IDs. Art. 22 sets 7 January 2025 for public-domain applications except land-subdivision applications. Report's broad reference to exempt works is not operative authority. No claim that the record entirely omits these matters.",
+          "proposedCorrection": "Make temporal and scope exceptions explicit in structured decision logic or link verified companion rules; distinguish legislative report from binding art. 4.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 4, fourth paragraph (finishing layer over a kept foundation layer is not relaying) and fifth paragraph (acts on public domain fully exempt under art. 10 of the exemption decree fall outside the regulation) are now structured exceptions with quotations e8 and e9, each pointing to its own record (lk-2b06169a, lk-2776d8fd). Art. 22, second paragraph (public domain only for permit applications filed from 7 January 2025, except public domain in a subdivision application), is now in timing with quotation e10. The permit-or-exempt condition now rests on art. 4 and art. 21, second paragraph (e1, e5), with the explanatory report (e7) marked as legislative history and the public-domain exclusion stated.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e5",
+            "e7"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[claude-w25-rev-a f1] The limitation says art. 4, fourth and fifth paragraphs, are recorded in lk-79e5a18b-750e-40be-92ff-4198872fe339. On current main that record has lifecycle state SPLIT, with successors lk-2b06169a-a12f-47c0-a4b4-6f1ee865daa2 (fourth paragraph) and lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (fifth paragraph, EXCEPTION_TO this record). The cross-reference is stale.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Refer to lk-2b06169a-a12f-47c0-a4b4-6f1ee865daa2 and lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 instead of the split record.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. lk-79e5a18b is SPLIT on main; the limitation and the new exceptions now refer to its successors lk-2b06169a-a12f-47c0-a4b4-6f1ee865daa2 (art. 4, fourth paragraph) and lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (art. 4, fifth paragraph).",
+          "resolutionEvidence": [
+            "e8",
+            "e9"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[claude-w25-rev-b f1] The limitation points to lk-79e5a18b-750e-40be-92ff-4198872fe339 for art. 4, fourth and fifth paragraphs, but that record is SPLIT on current main; its active successors are lk-2b06169a-a12f-47c0-a4b4-6f1ee865daa2 (fourth paragraph) and lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (fifth paragraph).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace the reference to lk-79e5a18b with lk-2b06169a (art. 4, fourth paragraph) and lk-2776d8fd (art. 4, fifth paragraph).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted; same correction: references to the split record replaced by lk-2b06169a (fourth paragraph) and lk-2776d8fd (fifth paragraph).",
+          "resolutionEvidence": [
+            "e8",
+            "e9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da557c0e46e3344e6ad37b43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3514f916d29cfbe447b172e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts: not read; the archived Codex Vlaanderen consolidations were used.",
+        "Ministerial decree of 20 August 2012 (code of good practice for sewer systems): not archived, not read."
+      ],
+      "registerLinks": [
+        "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
+        "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+      ],
+      "notes": "LR5 improvement 2026-12-25: art. 4, fourth and fifth paragraphs, and the art. 22 public-domain date stated as exceptions and timing; report separated from binding text; stale cross-reference replaced."
+    },
+    {
+      "propositionId": "lk-40b5938b-1243-48cf-b897-09b963cab401",
+      "inputSha256": "60b7304d8223e66f8d443622638fb787c6b74d832458e6e50d270e88eecd9841",
+      "outputSha256": "9f5a5899d7d7c63133995589c81df49516a277c8878fdb929213ad8a0074e633",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "[chatgpt-lr7c-20261220-1725-e7b3 f1] Original article supports >=1000 m², 43 litres/m², maximum 5 l/s/ha and volume between emergency overflow and delayed outlet. Art. 11 adds collective provision context for new or relaid roads, with road paving plus 80 m² per qualifying building plot. Context excerpt for VLAREM II art. 6.2.2.1.2 §4 indicates discharge priority but full original §4 was not retrieved in this session. No current site compliance conclusion.",
+          "proposedCorrection": "Verify discharge hierarchy and scope before executable calculation; distinguish individual and collective sizing and statutory deviations.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. VLAREM II art. 6.2.2.1.2 § 4 is archived (flemish-vlarem-ii-1995, version from 8 April 2025) and now quoted in full (e4): it sets the order of preference reuse, infiltration on own land, buffering with delayed discharge, street rainwater pipe, public sewer only where best available techniques allow none. Individual and collective sizing are distinguished with art. 11 quotations (e6, e7: collective facilities sized on the sum of connected surfaces; for new or relaid roads road paving plus 80 m² per buildable plot, individual plot duties remaining), and the statutory deviation of art. 12 is the exception (e5). What 'the duty of use' excluded by art. 9 refers to is not spelled out in either text; that reading is stated as an open limitation. The record stays a research proposition, not an executable calculation.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[claude-w25-rev-b f1] The only 'exception' entry (emergency overflow built per VLAREM II art. 6.2.2.1.2 § 4 without the duty of use) is a construction requirement of art. 9, third paragraph, not an exception to the buffer duty; the real derogations (art. 12 reasoned exceptions by the permit authority, art. 11 collective facilities) appear only in limitations or not at all.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e3"
+          ],
+          "proposedCorrection": "Move the overflow rule to action or quantities and list art. 12 (reasoned exception on request) and art. 11 (collective buffer allowed) as exceptions or limitations.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. The overflow rule of art. 9, third paragraph, moved to the action; the exception is now art. 12, first paragraph (reasoned exceptions by the permit authority, e5), and art. 11 collective facilities are a condition (e6, e7).",
+          "resolutionEvidence": [
+            "e3",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[claude-w25-rev-a f1] The record gives only the article version date (2 October 2023) and no timing. Arts. 21 and 22 of the same decree exclude applications, notifications and exempt acts from before 2 October 2023 and apply the obligations on public domain only to permit applications filed from 7 January 2025. Nothing in the record is wrong, but a reader could apply the rule to a public-domain project filed in 2024.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add timing from arts. 21 and 22 (in force 2 October 2023; not for applications or notifications filed or exempt acts started before then; on public domain only for permit applications filed from 7 January 2025, except public domain in a subdivision application), or add a DEPENDS_ON relationship to lk-af24bb53-dc42-4d59-bed9-dac3b857de36.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Timing now states entry into force on 2 October 2023 with the art. 21 transitional rule, and the 7 January 2025 date for public domain with the subdivision exception (art. 22, second paragraph).",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[claude-w25-rev-b f1] The record has no timing: it does not state the transitional rule of art. 21 (not for permit applications and notifications filed, or exempt acts started, before 2 October 2023) or art. 22, second paragraph (on public domain only for permit applications filed from 7 January 2025, except public domain in a subdivision application). Both dates are past, so current applicability is not affected.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add timing: in force from 2 October 2023 (art. 22) with the transitional rule of art. 21 and the 7 January 2025 date for public domain (art. 22, second paragraph), or a DEPENDS_ON link to lk-af24bb53-dc42-4d59-bed9-dac3b857de36.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; same timing added from arts. 21 and 22 with quotations.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c00a75c77bfe7fca58bfa324",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09787f3f20b4f9d28d51b5c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18a7fac83783015e8050afec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e230f7c7fa07d865dd073e3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d9be1dc2daecbd80806940c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts: not read; the archived Codex Vlaanderen consolidations were used."
+      ],
+      "registerLinks": [
+        "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
+        "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+      ],
+      "notes": "LR5 improvement 2026-12-25: overflow rule moved to the action; art. 12 exception, art. 11 collective facilities, VLAREM II § 4 order of preference and timing added."
+    },
+    {
+      "propositionId": "lk-67c68819-9177-47c4-a7f1-f42e255d3157",
+      "inputSha256": "9fffafa3dc5095bf45766dd49c1053db1df6b6acadf7937596147ac7f965ef94",
+      "outputSha256": "bbd6f644b8c44d09b4cc7bf60e5b9f62f2f4ba6d04bb470c96b046486ddcedfa",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "explanation": "[chatgpt-lr7c-20261220-1725-e7b3 f1] Archived wording confirms <120 m² parcel exception, permeable paving slope strictly <2%, extension increment capped by existing paving, compliant tank reduction per connected dwelling and motivated larger reduction. Art. 7 §6 roof calculation includes existing-roof increment and halves qualifying green roof area at storage >=50 l/m². Exact wording is consistent with the proposition's stated interpretation of the increment cap, but that interpretation and cross-referenced roof calculation are not fully operationally resolved.",
+          "proposedCorrection": "Bind roof calculation and actor-specific tank prerequisites; use explicit test cases for cap and threshold boundaries without asserting unverified universal formula.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The roof calculation of art. 7 § 6, to which art. 8 § 2, 2°, refers, is now quoted (e6) and stated as a quantity: horizontal roof surface of new, rebuilt or converted constructions or of the extension; extension of an existing roof increased by at least twice, never more than the whole existing roof built against; green roofs with at least 50 l/m² storage halved. The tank prerequisite for the 30 m² reduction now rests on the full sentence of art. 8 § 2, second paragraph (e4). Boundary cases are explicit (parcels 'kleiner dan 120' m², permeable paving 'minder dan 2%'), and two worked examples of the extension ceiling are given as examples of the stated reading, not as a universal formula. The art. 7 §§ 1-3 tank volumes are left to their own records.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[claude-w25-rev-a f1] Quote e4 starts mid-sentence (\"kan de in rekening te brengen ...\"); the condition that the 30 m2 reduction applies only where a new tank complying with art. 7 is provided or an existing tank is connected under art. 7 rests on the omitted opening clause of the same sentence (\"Als in een nieuwe hemelwaterput wordt voorzien die voldoet aan de bepalingen van artikel 7 of als reeds een bestaande hemelwaterput aanwezig is waarop wordt aangesloten conform artikel 7,\"). The condition is correct in law.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e4"
+          ],
+          "proposedCorrection": "Extend e4 to include the opening conditional clause of art. 8 § 2, second paragraph.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted. Quotation e4 now begins with the opening conditional clause of art. 8 § 2, second paragraph.",
+          "resolutionEvidence": [
+            "e4"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[claude-w25-rev-a f1] The record gives only the article version date (2 October 2023) and no timing. Arts. 21 and 22 of the same decree exclude applications, notifications and exempt acts from before 2 October 2023 and apply the obligations on public domain only to permit applications filed from 7 January 2025. Nothing in the record is wrong, but a reader could apply the rule to a public-domain project filed in 2024.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add timing from arts. 21 and 22 (in force 2 October 2023; not for applications or notifications filed or exempt acts started before then; on public domain only for permit applications filed from 7 January 2025, except public domain in a subdivision application), or add a DEPENDS_ON relationship to lk-af24bb53-dc42-4d59-bed9-dac3b857de36.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Timing now states entry into force on 2 October 2023 with the art. 21 transitional rule, and the 7 January 2025 date for public domain with the subdivision exception (art. 22, second paragraph).",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[claude-w25-rev-b f1] The record has no timing: the transitional rule of art. 21 and the later public-domain date of art. 22, second paragraph (7 January 2025), are not stated. Both are past, so current applicability is not affected.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add timing from arts. 21 and 22, or a DEPENDS_ON link to lk-af24bb53-dc42-4d59-bed9-dac3b857de36.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; same timing added from arts. 21 and 22 with quotations.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4734a86157a8be54a1371b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d9be1dc2daecbd80806940c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71f295c02bdfd03acc21c734",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-984a8ea5d8c4c9b46133884a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts: not read; the archived Codex Vlaanderen consolidations were used."
+      ],
+      "registerLinks": [
+        "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
+        "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+      ],
+      "notes": "LR5 improvement 2026-12-25: art. 7 § 6 roof calculation bound; e4 extended; boundaries, examples and timing added."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10320 propositions, worktree at main 0e399c6dbbf4 with the three corrections; no warning on the changed records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10320 records, 4717 edges, 0 errors, 0 dependency cycles, 71 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-998c4634-5ae9-4dd3-a860-645033e37625 and validate.history fr-af6c9c56-7b77-4adf-8c6a-0285bdc25607",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 3 records at main babb8865b7ee, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-375bfa30cb235bd7a59d71aa, fence 3103 (scope improvement:lp-a61b8b239a27cd6d8d3859d5), routed by improvement.plan fr-6df1305f-76ff-4453-8309-8614ccfe5977. Three IMPROVE records corrected; no split, merge or new record; no typed relationship added. Twins not edited (outside the package): other Rainwater Regulation 2023 records with empty timing although arts. 21 and 22 apply, e.g. lk-827f6d2e-8ad9-45f7-b71c-033530861c5d (art. 8 §§ 3-6), lk-727cf6b8-b0e5-4268-8fee-77964b08b099 (art. 10), lk-09ea4aa7-ed48-443a-baf9-a782fb419b48 (art. 7 § 2) and lk-d2a99271-c504-44ba-baf7-724a0c5115a6 (art. 7 § 3). Art. 11 (collective facilities) has no record of its own. REMARKS and NO_EDIT records of the parent package not edited."
+}
