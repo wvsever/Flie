@@ -1,0 +1,494 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7f8798a767ebb959d21d9cc5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+  "startedAt": "2026-12-25T14:30:59Z",
+  "completedAt": "2026-12-25T14:38:32Z",
+  "assigned": [
+    "lk-32476da2-d24a-4789-a56f-3572c9e62d04",
+    "lk-34606cdb-b111-4e1d-be49-3f07b8d51c09",
+    "lk-34725717-2d4f-45f5-94cb-e624b4b4c92a",
+    "lk-350ba6c9-6e8c-4f9c-a3be-0ff0a7c49b12",
+    "lk-3649200b-a22c-45b5-b8e6-d832b8d51c21",
+    "lk-39a18eb7-bd0d-47df-bf9e-370cb8d51c17",
+    "lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697",
+    "lk-3fd39da8-58d4-4052-b95e-e8b5b8d51c18",
+    "lk-424e3239-52cb-479e-a040-67eba7c49b19",
+    "lk-42f3425a-bbde-4d8d-8f8b-22b19d60f07d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-32476da2-d24a-4789-a56f-3572c9e62d04",
+      "inputSha256": "8b38bdd97b6df5fdfe9dfb5bfa1f1213f46055232ee426acc44cf81b16233494",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The quote is VLAREM II annex 5.17.5 (Corrosie en corrosiebescherming), point 3.2.3, in the codex consolidation of 13 December 2026 (same wording in the 10 December 2026 and base archives); the codex gives the annex no version start date. The annex is applied through articles that require cathodic protection of buried tanks (e.g. art. 5.17.3.1.7, 5.6.1.2.4, 5.17.4.2.4); the record does not name the annex or those linking articles.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name annex 5.17.5, point 3.2.3, and the articles that make cathodic protection mandatory; keep the version start as unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71ab20279cc1ddbee380faa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32476da2d24a6789c56f3572",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b757187bc15609654ca50251",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Version history of VLAREM II annex 5.17.5: the archived codex shows no start date for the annex version; authentic Belgian Official Gazette text not read."
+      ],
+      "attestation": {
+        "propositionSha256": "8b38bdd97b6df5fdfe9dfb5bfa1f1213f46055232ee426acc44cf81b16233494",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Binds whoever installs cathodic protection measurement wiring on buried tanks or structures governed by VLAREM II in Flanders, which can include a construction or installation company."
+      },
+      "notes": "Quote matches the archived codex text (annex 5.17.5, 3.2.3). Same text in the 2026-12-10 and 2026-12-13 consolidations. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-34606cdb-b111-4e1d-be49-3f07b8d51c09",
+      "inputSha256": "a935da87c12267d7035e6f1d62a140281eb74c88273504a71062da83a5455986",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 2.3.3.1 names no actor; annex 2.3.3 part II art. 3 (version from 1 June 2023) makes the Vlaamse Milieumaatschappij collect the bathing water data, and art. 2.3.7.3.1 has it classify on the basis of annex part II arts. 3 and 4. The generic actor is acceptable but could name VMM.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State that the assessment and classification are carried out by the Vlaamse Milieumaatschappij (annex 2.3.3 part II art. 3; art. 2.3.7.3.1)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c2293900996539bbe83f3d79",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-34606cdbb1116e1d5e493f07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc0c5469cbe9103666b05df8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a935da87c12267d7035e6f1d62a140281eb74c88273504a71062da83a5455986",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "Art. 2.3.3.1 sets bathing water quality standards and assessment by the authorities; it imposes no duty on a construction company."
+      },
+      "notes": "Art. 2.3.3.1 (from 2008-05-15) unchanged in the 2026-12-13 codex; annex 2.3.3 version from 2023-06-01 contains part II arts. 1-4 as referenced. Reference record is faithful."
+    },
+    {
+      "propositionId": "lk-34725717-2d4f-45f5-94cb-e624b4b4c92a",
+      "inputSha256": "ba9102090812a6fb002adafa4a54d04c96d25ed696279b6520f48afd0b7efcfb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record combines the 1° prohibition (no discharge into sewers/collectors) and the 2° destination duty with the refusal rule. They form one disposal regime for removed septic material in a single article, so this is acceptable, but the kind 'prohibition' covers only 1°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Optionally split 1° (prohibition) and 2° (destination duty and refusal) or describe the kind as the combined disposal rule.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1bf77ef008f2f82df17f6226",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbea27a63f47bcc5017927a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-039d3ab2eaf3bd103798e7d8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the decree giving art. 6.2.2.5.1 its version from 4 October 2014 (codex consolidation only)."
+      ],
+      "attestation": {
+        "propositionSha256": "ba9102090812a6fb002adafa4a54d04c96d25ed696279b6520f48afd0b7efcfb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "Applies to whoever operates or maintains (including empties) an individual pre-treatment installation in a Flemish municipality with a definitively adopted zoning plan (art. 6.2.2.1.1 § 1), which can include a construction or field-service company."
+      },
+      "notes": "Quotes match art. 6.2.2.5.1 (from 2014-10-04), unchanged in the 2026-12-13 codex; scope art. 6.2.2.1.1 § 1 verified. Parallel rule for classified installations (art. 4.2.8.3.1, lk-77ed87eb) has a different scope, so not a duplicate. Attested non-blind: the member is listed in knownReviewExposure and its own limitations state an earlier research review conclusion."
+    },
+    {
+      "propositionId": "lk-350ba6c9-6e8c-4f9c-a3be-0ff0a7c49b12",
+      "inputSha256": "0cf18df881b4d4094814df63302de8f140a6be383623b78b285758d5a2e7aa6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record does not name art. 5.2.6.9.1 § 2 or the scope of section 5.2.6: installations of rubric 2.3.11 (art. 5.2.6.0.1 § 1). Art. 5.2.6.0.1 § 2 does not exclude art. 5.2.6.9.1, so the duty applies to all rubric 2.3.11 facilities.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the article number and a condition: waste facilities of rubric 2.3.11 (art. 5.2.6.0.1 § 1)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-40ca2c8ed58b8d8878a5262a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-350ba6c96e8c7f9c43be0ff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73e99e509109228d03df1c06",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0cf18df881b4d4094814df63302de8f140a6be383623b78b285758d5a2e7aa6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Binds the operator of a rubric 2.3.11 extractive waste facility; a construction company is bound only if it operates such a facility."
+      },
+      "notes": "Quote matches art. 5.2.6.9.1 § 2 (from 2008-08-25), unchanged in the 2026-12-13 codex. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-3649200b-a22c-45b5-b8e6-d832b8d51c21",
+      "inputSha256": "5439b7901fd391e8ba6ad5628702d1b9aedb2c51035ad22a2329538052adf7f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The deferred provision, art. 5.4.3.2.3 § 4, now has a version from 1 October 2019 (a derogation from periodic spray-dust measurements based on an accredited-laboratory report). The 2010 deferral was made for an earlier wording that is not archived. The record should say that the referenced paragraph has since been replaced.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: art. 5.4.3.2.3 was replaced from 1 October 2019; the 2009 wording of § 4 to which the deferral applied was not read."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8e9ccdbc3482429f339e048",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3649200ba22cc5b5e8e6d832",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c350a43fa02988eb67a60c7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Wording of VLAREM II art. 5.4.3.2.3 § 4 in force from 2009-09-07 to 2019-09-30 (not archived)."
+      ],
+      "attestation": {
+        "propositionSha256": "5439b7901fd391e8ba6ad5628702d1b9aedb2c51035ad22a2329538052adf7f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Historical transition for vehicle-refinishing installations (subrubric 4.3 / 59.3, art. 5.4.3.2.1); a construction company is bound only if it operates such an installation, and the date has passed."
+      },
+      "notes": "Quote matches art. 5.4.3.2.5 (from 2009-09-07), unchanged in the 2026-12-13 codex; scope art. 5.4.3.2.1 read. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-39a18eb7-bd0d-47df-bf9e-370cb8d51c17",
+      "inputSha256": "e817906be9b418b9d389964f6afbb9fcfd679cbfa5ea1e33469196fad3ca1d93",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 5.2.6.0.1 § 2 says art. 5.2.6.8.1 (including § 5) does not apply to inert waste, peat waste or non-hazardous non-inert waste unless deposited in a category A facility. Those exclusions exist as separate records (lk-955c4ae9-f763-45cb-b948-e178b8d51c15, lk-e2bda0b5-ecc4-4a13-b874-b14bb8d51c16), but this record neither links to them nor names art. 5.2.6.8.1 § 5. The 'instances' are the environmental-enforcement and natural-resources departments (art. 5.2.6.6.1 § 2).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name art. 5.2.6.8.1 § 5, identify the two departments of art. 5.2.6.6.1 § 2, and link the exclusion records of art. 5.2.6.0.1 § 2."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6d7defa094e03fc58186a852",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39a18eb7bd0d77dfff9e370c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de2a19ac784b853f319af85",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e817906be9b418b9d389964f6afbb9fcfd679cbfa5ea1e33469196fad3ca1d93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Concerns authorities and the operator of a rubric 2.3.11 extractive waste facility; relevant to a construction company only if it operates such a facility."
+      },
+      "notes": "Quote matches art. 5.2.6.8.1 § 5 (from 2008-08-25), unchanged in the 2026-12-13 codex; art. 5.2.6.6.1 (from 2019-01-01) read for the closure authorities and post-closure duties. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697",
+      "inputSha256": "42afa86b5af59afe84197787f294a7ce6116100e88e0f05aaeecc6d54c388045",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action presents recognition 'for discipline article 6, 7°, c)' of VLAREL as the operative requirement. In the archived VLAREL (versions from 1 January 2026, 11 December 2026 and 1 January 2027), art. 6, 7°, c) is the fire-protection equipment company. Stability and geotechnical borings are discipline 3) of the drilling company under art. 6, 7°, a), which excludes foundation borings, hand borings and other listed borings. The binding articles that impose the recognised-driller requirement (art. 5.55.1.2 and art. 6.9.1.1, versions from 6 October 2024) refer to art. 6, 7°, a). The annex text in the 2026-12-13 codex still reads 'c)' (inserted from 4 October 2014), so the record must not state the outdated cross-reference as the current requirement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State in the action that the annex text refers to VLAREL art. 6, 7°, c), and that the operative recognised-driller requirement comes from arts. 5.55.1.2 / 6.9.1.1 (VLAREL art. 6, 7°, a), discipline 3), with its exclusions); or mark the discipline as UNKNOWN pending authentic-text verification, instead of stating 'c)' as the requirement.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Annex 5.53.1 binds through articles that refer to it (art. 5.53.1.2, 5.55.1.2 for rubric 55, 6.9.1.1 for non-classified borings). Rubric 55.1 does not classify geotechnical borings up to 2.5 m, or deeper ones outside protection zone type III (annex 1, versions from 2026-11-03 and 2027-09-26), so most fall under art. 6.9.1.1. The condition does not say this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that chapter 4 applies through art. 5.55.1.2 (classified rubric 55.1 borings) or art. 6.9.1.1 (non-classified borings)."
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action combines three requirements: a recognised company, a quality system and an employed geotechnical expert.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Consider separate records for the quality-system and expert requirements.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of BVR 16 May 2014 art. 568 (annex 5.53.1 chapter 4) and any later amendment of the 'artikel 6, 7°, c)' reference; codex consolidation only."
+      ],
+      "attestation": {
+        "propositionSha256": "42afa86b5af59afe84197787f294a7ce6116100e88e0f05aaeecc6d54c388045",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "Geotechnical stability borings are routine construction-site work in Flanders; the requirement reaches construction companies through arts. 5.55.1.2 and 6.9.1.1."
+      },
+      "notes": "Annex 5.53.1 ch. 4 text matches the 2026-12-13 codex. VLAREL art. 6, 7° read in local archive. Related record lk-3adfe32a (VLAREL discipline) not a duplicate. Attested non-blind: the member is listed in knownReviewExposure and its own limitations state an earlier research review conclusion."
+    },
+    {
+      "propositionId": "lk-3fd39da8-58d4-4052-b95e-e8b5b8d51c18",
+      "inputSha256": "9efc05c5ccbef8ac668d13130b213921ae1991c9eedbc33b4d97b94d92977b1c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.2.6.10.1 § 2 (context passage p-fb07b75d63add8055124b2e7) says § 1 does not apply to waste facilities closed on 1 May 2008. The record omits it, and its actor ('permitted or operating on 1 May 2008') includes permitted facilities already closed on that date, so the transition duty is stated too widely. § 3 also exempts facilities that stopped accepting waste before 1 May 2006 and were closed by 31 December 2010 from listed articles.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exception: § 1 does not apply to waste facilities closed on 1 May 2008 (art. 5.2.6.10.1 § 2); mention or link the § 3 exemption.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record does not name art. 5.2.6.10.1 or the scope of section 5.2.6: rubric 2.3.11 installations (art. 5.2.6.0.1 § 1).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the article number and the rubric 2.3.11 scope condition."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73e99e509109228d03df1c06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd39da858d4c052495ee8b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb07b75d63add8055124b2e7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Quote matches art. 5.2.6.10.1 § 1 (from 2008-08-25), unchanged in the 2026-12-13 codex; §§ 2-3 read there. Historical deadlines only. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-424e3239-52cb-479e-a040-67eba7c49b19",
+      "inputSha256": "56ee458287fbf36b431fd6080e66515a2989033050ac3f0d21d1ff6cdab49deb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ad4420b8574e9971c7577416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424e323952cb179ee04067eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05b6664667a3b6df1bce17d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "56ee458287fbf36b431fd6080e66515a2989033050ac3f0d21d1ff6cdab49deb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Subrubric 2.2.3 d) (storage and pre-treatment of mowings pending recovery, class 3 up to 1000 m3, annex 1 version from 2026-11-03) can be operated by a landscaping or construction company."
+      },
+      "notes": "Quote matches art. 5.2.2.3bis.2 (from 2009-03-01), unchanged in the 2026-12-13 codex; scope art. 5.2.2.3bis.1 and the rubric 2.2.3 d) text verified. The similar record lk-82289a70 cites art. 5.2.2.3.2 (subrubrics 2.2.3 a-c), so it is not a duplicate."
+    },
+    {
+      "propositionId": "lk-42f3425a-bbde-4d8d-8f8b-22b19d60f07d",
+      "inputSha256": "605ff677f7cfb0828ad968e4bb4ab036673099bb02bdf37c208dc9a8e6886328",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record states four separate rules of art. 5.55.1.2, with different actors: (1) drilling under the annex 5.53.1 code of good practice and avoiding groundwater pollution; (2) since 1 January 2015 only a VLAREL art. 6, 7°, a) recognised drilling company may drill, build or change the construction in a borehole, or take a boring out of service, unless the activity is excluded; (3) sealing the top of the borehole; (4) prohibiting the connection of aquifers, with clay plugs or cementing at the separating layers. The title and action merge them, so the rules cannot be assessed or applied separately.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Split into at least: (a) code of good practice / no groundwater pollution; (b) recognised-driller requirement from 1 January 2015, with the VLAREL art. 6, 7°, a) exclusions; (c) top seal plus aquifer-connection prohibition with clay plugs or cementing. Each keeps the rubric 55 scope (art. 5.55.1.1).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the decree giving art. 5.55.1.2 its version from 6 October 2024 (codex consolidation only)."
+      ],
+      "notes": "Quotes match art. 5.55.1.2 (from 2024-10-06), still current in the 2026-12-13 codex; scope art. 5.55.1.1 and art. 5.55.1.3 read; rubric 55 text checked in the 2026-11-03 and 2027-09-26 annex 1 versions. Related records lk-44ed7feb (art. 6.9.1.1) and lk-afa2ca0f (art. 5.53.1.2) cover other articles and are not duplicates. Attested non-blind: the member is listed in knownReviewExposure and its own limitations state an earlier research review conclusion."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 10.3
+    }
+  ],
+  "notes": "Binding text read in the local archives flemish-vlarem-ii-1995-codex-2026-12-13.txt (also checked against the -12-10 and base archives), the VLAREM II annex 1 rubric files (2026-11-03, 2027-09-26) and flemish-vlarel-2010.txt. No passages from outside the bundle are cited."
+}

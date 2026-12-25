@@ -1,0 +1,603 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-92d750c347d9427e2949fd97",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+  "startedAt": "2026-12-25T14:30:59Z",
+  "completedAt": "2026-12-25T14:36:46Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    }
+  ],
+  "assigned": [
+    "lk-5a71b8f4-b8bd-408e-88fa-99f7f7b729dd",
+    "lk-5f9540d1-5d9c-4dbb-a9d2-85a4c9e62d15",
+    "lk-666b5097-fc2d-4bff-a635-05ed3fb5aa20",
+    "lk-6c5e2a5a-45a9-4fd1-ad9c-439fa7c49b0f",
+    "lk-6d7defa0-94e0-4fc5-a186-a852a7c49b11",
+    "lk-6dceb359-6d94-45eb-be46-82adb8d51c00",
+    "lk-6e25512e-09a6-47ef-bcbf-6ef2b8d51c0e",
+    "lk-7016b71a-2f4a-42a2-af92-000000000008",
+    "lk-7016b71a-2f4a-42a2-af92-000000000012",
+    "lk-7016b71a-2f4a-42a2-af92-000000000013"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5a71b8f4-b8bd-408e-88fa-99f7f7b729dd",
+      "inputSha256": "763bc340c7c7963a36f558df064569144ebe597f001c91e9ea5c222227a4bdd2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13, p-8c6af981eccab9def4bfd5c0) shows art. 4.2.9.1 only in its version from 8 April 2025 with the same § 3, 3° text, so the 'not verified' note is stale.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State that the 13 December 2026 Codex consolidation still shows the version from 8 April 2025 unchanged.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 4.2.9.1 § 1 limits the article to dewatering water that may be discharged under the dewatering cascade (arts. 5.53.6.1.3, 5.53.6.1/1.3, 5.53.6.5.2) and to rubric 3.8 discharges; the record names the cascade only in a limitation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add § 1 (p-9594fc4aefe84d6c98cbbaec) as evidence and a condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d3453c245856b65012f9482",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7d9c56113851331edd2d20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a3063657d44c3313626995d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9594fc4aefe84d6c98cbbaec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98e485dc9a4e8e263c9b4f4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5f2a076f03a6212de1d3216",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c6af981eccab9def4bfd5c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "flemish-sewage-plant-discharge-decree-2014 arts. 2-3 (criteria referred to in art. 4.2.9.1 § 3, 3°, d)) not read in full; the record does not state them."
+      ],
+      "attestation": {
+        "propositionSha256": "763bc340c7c7963a36f558df064569144ebe597f001c91e9ea5c222227a4bdd2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "Discharging construction-site dewatering water into a public sewer is a common construction activity in Flanders."
+      },
+      "notes": "Thresholds, permit reservation, express-permit substance ban and 10 m3/h consent match the binding text; not a duplicate of lk-ec4a8a8a (points 1 and 2). Blind false: the record's limitations state an earlier review by Fable and the package lists it in knownReviewExposure."
+    },
+    {
+      "propositionId": "lk-5f9540d1-5d9c-4dbb-a9d2-85a4c9e62d15",
+      "inputSha256": "298726a968d18ac5f3f453c5f0c746a26f6f0ac25cbc34951381965639ba4646",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Scope comes from art. 5.2.2.3bis.1 (installations of subrubric 2.2.3, d): storage and pretreatment of clippings awaiting useful application), not from art. 5.2.2.3bis.4, which has no scope clause.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Actor: operator of an installation of subrubric 2.2.3, d); cite art. 5.2.2.3bis.1 (p-ad4420b8574e9971c7577416).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5f9540d15d9cedbbc9d285a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad4420b8574e9971c7577416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424e323952cb179ee04067eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec7ca196fc5d1ad9d1aa1fc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eac953a106d9a7af2b6ffa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aeff9e8db3afd0d493113516",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "298726a968d18ac5f3f453c5f0c746a26f6f0ac25cbc34951381965639ba4646",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "Applies only to operators of a classified subrubric 2.2.3, d) clippings storage and pretreatment installation, not to ordinary construction work."
+      },
+      "notes": "Text identical in the 13 December 2026 Codex (version from 25 July 2009)."
+    },
+    {
+      "propositionId": "lk-666b5097-fc2d-4bff-a635-05ed3fb5aa20",
+      "inputSha256": "418d5e313a48b4839640b43e0e7b7434e4dac9b4f70885e956c1cf533fc9d4e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The 13 December 2026 Codex consolidation (p-d352e3741225042b87b71233) shows art. 5.53.6.1.5 only in its version from 8 April 2025 with identical text; subrubric 53.2 (annex 1, versions from 3 November 2026 and 26 September 2027) covers dewatering technically needed for works. The 'not verified' and 'rubric not checked' notes are stale.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Update the limitations to the 13 December 2026 consolidation and the archived annex 1 rubric 53.2.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-79a42471fc7c487230ef0303",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b91f167e6b43e2cc7b75862d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13522f58068ba8fece6e1bc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d352e3741225042b87b71233",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a988ff2ba70d9badaf727b30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "418d5e313a48b4839640b43e0e7b7434e4dac9b4f70885e956c1cf533fc9d4e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "Construction dewatering (subrubric 53.2) is run by or for construction companies on Flemish sites."
+      },
+      "notes": "Blind false: the record's limitations state an earlier review by Fable and the package lists it in knownReviewExposure."
+    },
+    {
+      "propositionId": "lk-6c5e2a5a-45a9-4fd1-ad9c-439fa7c49b0f",
+      "inputSha256": "9b20a1bc3be2fb43a58777b20d41c3c4e838908bc6def816945419e42e3af49f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.2.6.1.1 is in section 5.2.6, which applies only to installations of rubric 2.3.11 (collecting or depositing extractive waste on a site; art. 5.2.6.0.1 § 1). The record states the duty for any party managing extractive waste, without that scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite art. 5.2.6.0.1 § 1 (p-16a809f212b3d35a4fe16c72) and restrict actor and title to the operator of a rubric 2.3.11 extractive-waste installation.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The 13 December 2026 Codex (p-a8a22a22b85641ae2b2e1a99) shows the same text in its version from 25 August 2008.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Record the current consolidated version in the limitations.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c5e2a5a45a94fd15d9c439f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67fbec7900d5186c672d2cd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16a809f212b3d35a4fe16c72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01895a6fe5be068bd158dfc1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8a22a22b85641ae2b2e1a99",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9b20a1bc3be2fb43a58777b20d41c3c4e838908bc6def816945419e42e3af49f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "Only operators of rubric 2.3.11 extractive-waste installations are bound; ordinary construction work is outside that scope."
+      },
+      "notes": "Modality and content correct; scope missing."
+    },
+    {
+      "propositionId": "lk-6d7defa0-94e0-4fc5-a186-a852a7c49b11",
+      "inputSha256": "a86bdad3725e8a21d52aa2e05d49ab20d812228588e5c57f081824da8d65a50b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.2.6.0.1 § 2 makes art. 5.2.6.8.1 inapplicable to inert waste, peat waste and non-hazardous non-inert waste unless deposited in a category A facility, and art. 5.2.6.10.1 § 3 disapplies art. 5.2.6.8 § 4 for facilities that stopped accepting waste before 1 May 2006 and were closed by 31 December 2010. The record has no exceptions and no relationship to records stating them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both exclusions with evidence (p-955c4ae9f76315cbd948e178, p-7cf6a7aff8539eb6f486a972) or EXCEPTION_TO relationships to the records stating them.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Section 5.2.6 applies to rubric 2.3.11 installations (art. 5.2.6.0.1 § 1); the guarantee is the security in favour of OVAM under § 1, which the record does not cite.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the operator of a rubric 2.3.11 facility and cite § 1 for the guarantee.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "§ 4 is passive ('wordt periodiek aangepast') and does not say who adjusts the amount; the record attributes the act to the party responsible for the guarantee.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the provision does not name who adjusts the guarantee.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6d7defa094e03fc58186a852",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1991621b8bbbadb164d30096",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06bc6914fb616f546c4d46ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-977d0bb92564b6a656f2c82c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88d50218094b45b687def22d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39a18eb7bd0d77dfff9e370c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16a809f212b3d35a4fe16c72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-955c4ae9f76315cbd948e178",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cf6a7aff8539eb6f486a972",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64abbab578cc837ab8c3a44b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a86bdad3725e8a21d52aa2e05d49ab20d812228588e5c57f081824da8d65a50b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "Only operators of rubric 2.3.11 extractive-waste facilities provide this guarantee."
+      },
+      "notes": "Text identical in the 13 December 2026 Codex (version from 25 August 2008)."
+    },
+    {
+      "propositionId": "lk-6dceb359-6d94-45eb-be46-82adb8d51c00",
+      "inputSha256": "7d1e62aba25b007022b0f86cb0ebca6bb51a736f9f472c3bfb93354962268494",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Duplicate: the record states only art. 5.30.1.2 (distance rule of art. 5.30.0.2 § 1, 2° applies to section 5.30.1 installations unless the permit provides otherwise). The record lk-2459b341-61ec-4221-8c61-a9434a0eebd4 already states the same rule as an exception with the same passage p-6dceb3596d9425eb3e4682ad and the scope of art. 5.30.1.1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge into lk-2459b341-61ec-4221-8c61-a9434a0eebd4 (keep that record) and retire this record with a MERGED_INTO edge.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Scope is art. 5.30.1.1 (subrubrics 20.3.5, 30.2.1° and 30.9), not art. 5.30.1.2.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the subrubrics of art. 5.30.1.1 if the record is kept.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6dceb3596d9425eb3e4682ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-440a23799222a08235b5ab85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a8a7908d04bb823bf75020b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cbf5425757824395bc97fe3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Text unchanged in the 13 December 2026 Codex."
+    },
+    {
+      "propositionId": "lk-6e25512e-09a6-47ef-bcbf-6ef2b8d51c0e",
+      "inputSha256": "6cdd627f398af2fb9be83cd5712b5cfed261523d068e03bd2b3a603d55952dc0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6e25512e09a647ef3cbf6ef2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d2bcafcc3f0ac0731b828b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577ff84890cf15b3010256a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6cdd627f398af2fb9be83cd5712b5cfed261523d068e03bd2b3a603d55952dc0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "Duty of competent authorities and VMM only; it does not bind a construction company."
+      },
+      "notes": "Matches art. 2.3.7.6.1 (version from 15 May 2008), identical in the 13 December 2026 Codex."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000008",
+      "inputSha256": "a2f694fab50e519fe834e68246fbaab69d5279182438ba9c40e182817c8fe7dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5d5140be6ee69c7640a2aee3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dde7b9b11c4deb1c41fed1ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6d96e4abfbcec11df6d0cdc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a2f694fab50e519fe834e68246fbaab69d5279182438ba9c40e182817c8fe7dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company may operate class 3 installations such as depots or workshops, whose siting must comply."
+      },
+      "notes": "Matches art. 4.1.1.1 and both exceptions; unchanged in the 13 December 2026 Codex (no version date shown)."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000012",
+      "inputSha256": "fc7c9e3ff9b3a7fd9f5b7d0cac1116f64de5bc6ab824f93f0ba4d6f64668853d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.2.4.3.4 governs category 3 (inert waste) landfills (§ 1); categories 1 and 2 fall under art. 5.2.4.3.3, whose § 3 states the groundworks without the reference to the approved work plan. The record states the rule for landfills generally and leaves the actor unnamed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit title, actor and conditions to the operator of a category 3 landfill, citing § 1 (p-4889078d61a81e4103043f63) and § 2 (p-d0f8751ab16284b58f536996).",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dd4ee618825e515070a40fb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4889078d61a81e4103043f63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0f8751ab16284b58f536996",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f53d399332bc46ddc64a3cc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-938080382fc0863859db9425",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6cf614cddf3bfac136f8ca9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ce1e44d660912ead0f3a75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-467dc007602d13028f297ae2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fc7c9e3ff9b3a7fd9f5b7d0cac1116f64de5bc6ab824f93f0ba4d6f64668853d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "Only operators of category 3 landfills are bound; ordinary construction work is not landfill operation."
+      },
+      "notes": "Text unchanged in the 13 December 2026 Codex."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000013",
+      "inputSha256": "20da401509ff89ee5348b47a9f40a69446d47fe37db4fd2b48b8284ae4355504",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-01beb889e46389217186c73a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81f29f040d75eae62a1df2a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc5ae246d845335aba395ea3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "20da401509ff89ee5348b47a9f40a69446d47fe37db4fd2b48b8284ae4355504",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "Only operators of a subrubric 3.6 wastewater treatment installation are bound; ordinary construction work is not such an installation."
+      },
+      "notes": "Matches art. 5.3.1.2 (chapter 5.3 scope rubric 3, art. 5.3.0.1); unchanged in the 13 December 2026 Codex; annex 1 subrubric 3.6 read."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 10.3
+    }
+  ],
+  "notes": "Blind INITIAL_REVIEW against archived VLAREM II (base and 13 December 2026 Codex) and annex 1 rubrics 2.2.3, 2.3.11, 3.6, 53.2."
+}
