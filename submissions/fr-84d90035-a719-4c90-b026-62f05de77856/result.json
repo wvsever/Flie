@@ -1,0 +1,1239 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-341bf715e7988ec5a0c6db72",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0e399c6dbbf4d0dd43285f8e9e052b08b8194650",
+  "startedAt": "2026-12-25T22:17:02Z",
+  "completedAt": "2026-12-25T22:30:30Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-amendment-decree-2026-02-06",
+      "sourceSha256": "86cf19c1ed7fa768c58cc8d316e7cb3e8dc0239739dc610dcdcf6be86087c657"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16-codex",
+      "sourceSha256": "ce0e2a7423767d22f1927775adf3f322bb637f7ffa9b8fad08c44ee2161f3d8a"
+    },
+    {
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "sourceSha256": "f0e772d5cffcca17f983d25be74b2db848da477811a795824e514ea5b8569fc6"
+    },
+    {
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8"
+    }
+  ],
+  "assigned": [
+    "lk-2459b341-61ec-4221-8c61-a9434a0eebd4",
+    "lk-2e8a6068-877a-4b31-9d1f-92be269b39e1",
+    "lk-31630df3-35b1-4391-8b50-b49eca2651cb",
+    "lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6",
+    "lk-7016b71a-2f4a-42a2-af92-000000000155",
+    "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+    "lk-c17b50d2-b4b1-440b-9288-16437ee1fc81",
+    "lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10321 propositions, worktree at main 0e399c6dbbf4 with the corrections and 1 new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10321 records, 4723 edges, 0 errors, 0 dependency cycles, 70 warnings"
+    },
+    {
+      "command": "Factory validate.proposition fr-934149b1-25c3-4d83-96ad-e44d5a8e6bb7 and validate.history fr-d3bd735a-c47b-465f-be19-db265046577e",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 9 records at main babb8865b7ee, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-341bf715e7988ec5a0c6db72, fence 3109 (scope improvement:lp-ece7b512bbd0a91349d7d915), routed by improvement.plan fr-0da7fbb2-5824-41f1-a99f-888c1e94259d. Findings handled: the published review results named in the plan (lp-ece7b512 FINAL_REVIEW claude-w25-rev-a and -b, lp-89842720, lp-6db0f1dc and lp-1948c2c2); no unpublished review was pending. Merges: lk-2e8a6068 into lk-c17b50d2 (primary), lk-4c39e6ff and lk-31630df3; lk-fef3afda into lk-9f291f8a and the new record lk-7eee3320-826f-4df0-a9ef-25df005c4baa (grouping of works, review null, no secondOpinions). Not done, outside the package: lk-889cc951-4068-4c77-9e38-0c8090998d9d (EXCLUDED, ACTIVE) still duplicates lk-7016b71a and needs to be retired as MERGED into it; lk-8dd7889d (ten-year bar) starts on 1 July 2025, so the 2022 to 2025 ten-year wording is now held only by the historical lk-fef3afda, and lk-8dd7889d (OPEN_ENDED) overlaps lk-bff6e9cc from 1 January 2027; lk-8048817a limitation 5 is stale. No typed edge in the corpus targets lk-2e8a6068 or lk-fef3afda; lk-30176799, lk-5dde66aa, lk-6df7f579 and lk-fda7d3ee name lk-2e8a6068 in text only. lk-2459b341 no longer depends on the split lk-4183d9ab.",
+  "items": [
+    {
+      "propositionId": "lk-2459b341-61ec-4221-8c61-a9434a0eebd4",
+      "inputSha256": "8327f13111da98652c1752542474f339368cfbe67448b44099ff468e483d59d2",
+      "outputSha256": "e365c51ff7b3154771131dae3d4bea4d8168086ed24b1f3f8562d0a3fcc3fd5d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships/2",
+          "evidenceIds": [
+            "e10",
+            "e11"
+          ],
+          "proposedCorrection": "Retarget the DEPENDS_ON edge to lk-2541596a-90ac-40be-9dcc-7a7965d1447b and lk-24ad7dc6-5ad9-4c3f-874e-0957289cb3cc.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a lp-ece7b512bbd0a91349d7d915 f1] The DEPENDS_ON edge targets lk-4183d9ab-3497-4013-acc8-fed04e61e406, which is now a SPLIT historical record; its active successors for art. 3.1.1 § 5 are lk-2541596a-90ac-40be-9dcc-7a7965d1447b (first paragraph) and lk-24ad7dc6-5ad9-4c3f-874e-0957289cb3cc (second paragraph). The record itself quotes and states both exemptions (e10, e11), so the legal content is unaffected.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; on main lk-4183d9ab-3497-4013-acc8-fed04e61e406 is SPLIT into lk-2541596a-90ac-40be-9dcc-7a7965d1447b (art. 3.1.1 § 5, first paragraph) and lk-24ad7dc6-5ad9-4c3f-874e-0957289cb3cc (second paragraph), both ACTIVE. The DEPENDS_ON edge to the split record was replaced by one edge to each successor, citing e10 (first paragraph) and e11 (second paragraph) of p-78a75d56aafbb7ca60a2131d. Limitation lines that named review sessions were restated.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "p-78a75d56aafbb7ca60a2131d"
+          ]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/2",
+          "evidenceIds": [
+            "e10",
+            "e11"
+          ],
+          "proposedCorrection": "Retarget the DEPENDS_ON edge to lk-2541596a-90ac-40be-9dcc-7a7965d1447b (evidence e10) and lk-24ad7dc6-5ad9-4c3f-874e-0957289cb3cc (evidence e11), keeping the note, and drop the edge to the SPLIT record lk-4183d9ab-3497-4013-acc8-fed04e61e406.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2",
+          "explanation": "[Opus claude-w25-rev-b lp-ece7b512bbd0a91349d7d915 f1] The DEPENDS_ON edge for the art. 3.1.1 § 5 siting exemption targets lk-4183d9ab-3497-4013-acc8-fed04e61e406, which is no longer active: its lifecycle is SPLIT on main, with successors lk-2541596a-90ac-40be-9dcc-7a7965d1447b (§ 5, first paragraph) and lk-24ad7dc6-5ad9-4c3f-874e-0957289cb3cc (§ 5, second paragraph). A dependency bound to a retired record will not follow later changes to the live successors. The text of the record itself (e10, e11) matches art. 3.1.1 § 5, first and second paragraphs (p-78a75d56aafbb7ca60a2131d).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; on main lk-4183d9ab-3497-4013-acc8-fed04e61e406 is SPLIT into lk-2541596a-90ac-40be-9dcc-7a7965d1447b (art. 3.1.1 § 5, first paragraph) and lk-24ad7dc6-5ad9-4c3f-874e-0957289cb3cc (second paragraph), both ACTIVE. The DEPENDS_ON edge to the split record was replaced by one edge to each successor, citing e10 (first paragraph) and e11 (second paragraph) of p-78a75d56aafbb7ca60a2131d. Limitation lines that named review sessions were restated.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "p-78a75d56aafbb7ca60a2131d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-301a03a32f49c17ef70950bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34030665bb225dc0df366df5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-440a23799222a08235b5ab85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-490c1a0244a3d3f030797452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bc786d2a6a49d8e08f51174",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dceb3596d9425eb3e4682ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78a75d56aafbb7ca60a2131d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89c82018280a6de0ff658e82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dc654b5a70d1805a3779db4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cc7bd580decffd86f33ddef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9a42b4b6ac6d8f803830a7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9fd31ffcfaa296b934e1f92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c838b76466f43dc529bb350a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cafd1dadd5b56693fbddd637",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbc7c775456b8f2dc64fc11f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd8809d6ece6341821f83a76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd06f9bf5107679ef9915583",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffc6fab444f0ddab28846390",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II: not read; the archived Codex consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: DEPENDS_ON retargeted from the split record lk-4183d9ab to its successors lk-2541596a and lk-24ad7dc6; limitation lines naming review sessions restated."
+    },
+    {
+      "propositionId": "lk-2e8a6068-877a-4b31-9d1f-92be269b39e1",
+      "inputSha256": "71fd0b706c40f4612bc891871286f86adec84eca05a077ffbe22ac990989ba35",
+      "outputSha256": "28051223f32d82be857bbf30e65fc54004bb6af072b5477758c6a99c58632f97",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e5",
+            "e8",
+            "e12"
+          ],
+          "proposedCorrection": "Retire this record as merged into the existing atomic ACTIVE records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3), keeping its history.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a lp-1948c2c2f00ce7bb6f20cc9c f1] The record joins three separate exemptions of the permit-free acts decree (art. 4.1 constructions, art. 4.2 paving, art. 4.3 buildings), each with its own object, conditions and limits, read with art. 4.4; it is a compound record, not one rule.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; all reviews agree and the archived texts support them: arts. 4.1, 4.2 and 4.3 are separate exemptions, each read with art. 4.4, and each is stated in full, with the delimited seaport values, by an ACTIVE atomic record from the Codex versions of 1 March 2026 (lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 art. 4.1, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 art. 4.2, lk-31630df3-35b1-4391-8b50-b49eca2651cb art. 4.3); the Justel passages quoted here carry the same wording for areas outside seaports. The record is marked MERGED with those three successors, each of which now carries a MERGED_FROM back-edge; the Flie limitation is already present in the survivors.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e8",
+            "e12",
+            "p-236bb62c07b42eac8ea5d508",
+            "p-f9d51ed3810aca06b209473a",
+            "p-e586142a503bf3c9bab36661",
+            "p-774b07d9e24996c05c6ddb79",
+            "p-930218ccc00746b9a41c570e",
+            "p-038645ef0d7587a8a7c16a23"
+          ]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/limitations/5",
+          "evidenceIds": [
+            "e1",
+            "e5",
+            "e8"
+          ],
+          "proposedCorrection": "MERGE: keep lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb; mark this record MERGED with MERGED_FROM edges on the kept records.",
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "explanation": "[Opus claude-w25-rev-a lp-1948c2c2f00ce7bb6f20cc9c f2] True duplicate: the same rules of arts. 4.1, 4.2 and 4.3, each read with art. 4.4, are stated in the ACTIVE records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb (which also give the seaport values); the record's own limitation says to use those records. Two ACTIVE statements of one rule must not coexist.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; all reviews agree and the archived texts support them: arts. 4.1, 4.2 and 4.3 are separate exemptions, each read with art. 4.4, and each is stated in full, with the delimited seaport values, by an ACTIVE atomic record from the Codex versions of 1 March 2026 (lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 art. 4.1, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 art. 4.2, lk-31630df3-35b1-4391-8b50-b49eca2651cb art. 4.3); the Justel passages quoted here carry the same wording for areas outside seaports. The record is marked MERGED with those three successors, each of which now carries a MERGED_FROM back-edge; the Flie limitation is already present in the survivors.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e8",
+            "e12",
+            "p-236bb62c07b42eac8ea5d508",
+            "p-f9d51ed3810aca06b209473a",
+            "p-e586142a503bf3c9bab36661",
+            "p-774b07d9e24996c05c6ddb79",
+            "p-930218ccc00746b9a41c570e",
+            "p-038645ef0d7587a8a7c16a23"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e5",
+            "e8",
+            "e12"
+          ],
+          "proposedCorrection": "Retire this compound record in favour of the per-article records.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "explanation": "[Opus claude-w25-rev-b lp-1948c2c2f00ce7bb6f20cc9c f1] The record joins three separate exemptions of the permit-free acts decree (art. 4.1 constructions, art. 4.2 pavements, art. 4.3 buildings, each read with art. 4.4) that have different objects, distances, height and area limits; the archived Justel text (chapter 4, arts. 4.1 to 4.4) confirms they are distinct rules.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; all reviews agree and the archived texts support them: arts. 4.1, 4.2 and 4.3 are separate exemptions, each read with art. 4.4, and each is stated in full, with the delimited seaport values, by an ACTIVE atomic record from the Codex versions of 1 March 2026 (lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 art. 4.1, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 art. 4.2, lk-31630df3-35b1-4391-8b50-b49eca2651cb art. 4.3); the Justel passages quoted here carry the same wording for areas outside seaports. The record is marked MERGED with those three successors, each of which now carries a MERGED_FROM back-edge; the Flie limitation is already present in the survivors.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e8",
+            "e12",
+            "p-236bb62c07b42eac8ea5d508",
+            "p-f9d51ed3810aca06b209473a",
+            "p-e586142a503bf3c9bab36661",
+            "p-774b07d9e24996c05c6ddb79",
+            "p-930218ccc00746b9a41c570e",
+            "p-038645ef0d7587a8a7c16a23"
+          ]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/limitations/5",
+          "proposedCorrection": "MERGE: keep lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb; mark this record MERGED with those successorIds and carry over any quotation they lack.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "explanation": "[Opus claude-w25-rev-b lp-1948c2c2f00ce7bb6f20cc9c f2] True duplicate: the same rules of arts. 4.1, 4.2 and 4.3 read with art. 4.4 are stated in the ACTIVE atomic records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3), which also carry the seaport values; the record's own limitation says to use them, yet it stays ACTIVE without a lifecycle state.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; all reviews agree and the archived texts support them: arts. 4.1, 4.2 and 4.3 are separate exemptions, each read with art. 4.4, and each is stated in full, with the delimited seaport values, by an ACTIVE atomic record from the Codex versions of 1 March 2026 (lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 art. 4.1, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 art. 4.2, lk-31630df3-35b1-4391-8b50-b49eca2651cb art. 4.3); the Justel passages quoted here carry the same wording for areas outside seaports. The record is marked MERGED with those three successors, each of which now carries a MERGED_FROM back-edge; the Flie limitation is already present in the survivors.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e8",
+            "e12",
+            "p-236bb62c07b42eac8ea5d508",
+            "p-f9d51ed3810aca06b209473a",
+            "p-e586142a503bf3c9bab36661",
+            "p-774b07d9e24996c05c6ddb79",
+            "p-930218ccc00746b9a41c570e",
+            "p-038645ef0d7587a8a7c16a23"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e5",
+            "e8",
+            "e12"
+          ],
+          "proposedCorrection": "Do not keep a compound ACTIVE record; retire it in favour of the existing atomic records named in f2.",
+          "rootCause": "COMPOUND",
+          "id": "f5",
+          "explanation": "[Opus claude-w25-rev-a lp-6db0f1dc74321e2422bd03c0 f1] The record joins three separately amendable exemptions of the permit-free acts decree, art. 4.1 (constructions), art. 4.2 (pavements) and art. 4.3 (buildings), each with its own conditions and quantities and each amended separately (BVR 2026-02-06/03 arts. 6, 7 and 8, in force 1 March 2026), plus the common conditions of art. 4.4.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; all reviews agree and the archived texts support them: arts. 4.1, 4.2 and 4.3 are separate exemptions, each read with art. 4.4, and each is stated in full, with the delimited seaport values, by an ACTIVE atomic record from the Codex versions of 1 March 2026 (lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 art. 4.1, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 art. 4.2, lk-31630df3-35b1-4391-8b50-b49eca2651cb art. 4.3); the Justel passages quoted here carry the same wording for areas outside seaports. The record is marked MERGED with those three successors, each of which now carries a MERGED_FROM back-edge; the Flie limitation is already present in the survivors.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e8",
+            "e12",
+            "p-236bb62c07b42eac8ea5d508",
+            "p-f9d51ed3810aca06b209473a",
+            "p-e586142a503bf3c9bab36661",
+            "p-774b07d9e24996c05c6ddb79",
+            "p-930218ccc00746b9a41c570e",
+            "p-038645ef0d7587a8a7c16a23"
+          ]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "evidenceIds": [
+            "e1",
+            "e5",
+            "e8"
+          ],
+          "proposedCorrection": "MERGE into (keep) lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb; mark this record as merged/superseded with successor edges to those three and keep it as history.",
+          "rootCause": "OTHER",
+          "id": "f6",
+          "explanation": "[Opus claude-w25-rev-a lp-6db0f1dc74321e2422bd03c0 f2] True duplicate: the same three rules, read with art. 4.4, are stated by the ACTIVE atomic records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3), which also carry the seaport values. The record's own limitation says to use those records but it stays ACTIVE without a lifecycle change or relationship.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; all reviews agree and the archived texts support them: arts. 4.1, 4.2 and 4.3 are separate exemptions, each read with art. 4.4, and each is stated in full, with the delimited seaport values, by an ACTIVE atomic record from the Codex versions of 1 March 2026 (lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 art. 4.1, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 art. 4.2, lk-31630df3-35b1-4391-8b50-b49eca2651cb art. 4.3); the Justel passages quoted here carry the same wording for areas outside seaports. The record is marked MERGED with those three successors, each of which now carries a MERGED_FROM back-edge; the Flie limitation is already present in the survivors.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e8",
+            "e12",
+            "p-236bb62c07b42eac8ea5d508",
+            "p-f9d51ed3810aca06b209473a",
+            "p-e586142a503bf3c9bab36661",
+            "p-774b07d9e24996c05c6ddb79",
+            "p-930218ccc00746b9a41c570e",
+            "p-038645ef0d7587a8a7c16a23"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "evidenceIds": [
+            "e4",
+            "e6",
+            "e18"
+          ],
+          "proposedCorrection": "If kept as history, state that the quoted limits are the wording from 1 March 2026.",
+          "id": "f7",
+          "explanation": "[Opus claude-w25-rev-a lp-6db0f1dc74321e2422bd03c0 f3] Art. 4.1, 5, art. 4.2, 4 and art. 4.3, 5 are in the wording replaced by BVR 2026-02-06/03 (arts. 6 to 8, in force 1 March 2026) per the Justel notes; the record says only that currency was not verified.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved by the merge: the survivors state arts. 4.1, 4.2 and 4.3 in the Codex versions from 1 March 2026, with points 5°, 4° and 5° as replaced by arts. 6, 7 and 8 of the decree of 6 February 2026 (in force 1 March 2026, its art. 27); this record is kept only as history.",
+          "resolutionEvidence": [
+            "p-774b07d9e24996c05c6ddb79",
+            "p-930218ccc00746b9a41c570e",
+            "p-038645ef0d7587a8a7c16a23",
+            "p-9017d4728cff0c6b69a9ab3b",
+            "p-879a98e88594a328ef0a3509",
+            "p-bdb6328e58f4f655ae2c666b"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e5",
+            "e8",
+            "e12"
+          ],
+          "proposedCorrection": "Merge into and keep lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb; mark this record SUPERSEDED or SPLIT with those successors, keeping its text as history.",
+          "rootCause": "COMPOUND",
+          "id": "f8",
+          "explanation": "[Opus claude-w25-rev-b lp-6db0f1dc74321e2422bd03c0 f1] This ACTIVE record joins three separate exemptions (art. 4.1 constructions, art. 4.2 pavements, art. 4.3 buildings, each read with art. 4.4) and its own limitation states that the same rules are stated in the ACTIVE atomic records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3), which also carry the seaport values. It is a compound true duplicate of those records. The substance matches the archived Justel text of arts. 4.1 to 4.4 (current versions from 1 March 2026 and, for art. 4.4, 24 August 2024).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; all reviews agree and the archived texts support them: arts. 4.1, 4.2 and 4.3 are separate exemptions, each read with art. 4.4, and each is stated in full, with the delimited seaport values, by an ACTIVE atomic record from the Codex versions of 1 March 2026 (lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 art. 4.1, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 art. 4.2, lk-31630df3-35b1-4391-8b50-b49eca2651cb art. 4.3); the Justel passages quoted here carry the same wording for areas outside seaports. The record is marked MERGED with those three successors, each of which now carries a MERGED_FROM back-edge; the Flie limitation is already present in the survivors.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e8",
+            "e12",
+            "p-236bb62c07b42eac8ea5d508",
+            "p-f9d51ed3810aca06b209473a",
+            "p-e586142a503bf3c9bab36661",
+            "p-774b07d9e24996c05c6ddb79",
+            "p-930218ccc00746b9a41c570e",
+            "p-038645ef0d7587a8a7c16a23"
+          ]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e5",
+            "e8",
+            "e12"
+          ],
+          "proposedCorrection": "Mark this record MERGED into lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3), keeping it as history; move the Flie limitation (no permit decision by Flie) and the classified-installation caveat into the survivors if wanted.",
+          "rootCause": "COMPOUND",
+          "id": "f9",
+          "explanation": "[Opus claude-w25-rev-a lp-ece7b512bbd0a91349d7d915 f1] True duplicate: arts. 4.1, 4.2 and 4.3, each read with art. 4.4, are stated in full (with the seaport values this record leaves out) by the ACTIVE atomic records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb, citing the Codex versions from 1 March 2026; the Justel passages quoted here carry the same wording. The record itself says to use those records. Keeping it ACTIVE counts the three exemptions twice.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; all reviews agree and the archived texts support them: arts. 4.1, 4.2 and 4.3 are separate exemptions, each read with art. 4.4, and each is stated in full, with the delimited seaport values, by an ACTIVE atomic record from the Codex versions of 1 March 2026 (lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 art. 4.1, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 art. 4.2, lk-31630df3-35b1-4391-8b50-b49eca2651cb art. 4.3); the Justel passages quoted here carry the same wording for areas outside seaports. The record is marked MERGED with those three successors, each of which now carries a MERGED_FROM back-edge; the Flie limitation is already present in the survivors.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e8",
+            "e12",
+            "p-236bb62c07b42eac8ea5d508",
+            "p-f9d51ed3810aca06b209473a",
+            "p-e586142a503bf3c9bab36661",
+            "p-774b07d9e24996c05c6ddb79",
+            "p-930218ccc00746b9a41c570e",
+            "p-038645ef0d7587a8a7c16a23"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "proposedCorrection": "Resolved by the merge into the three atomic successors.",
+          "rootCause": "COMPOUND",
+          "id": "f10",
+          "explanation": "[Opus claude-w25-rev-a lp-ece7b512bbd0a91349d7d915 f2] Three independently amendable exemptions (arts. 4.1, 4.2 and 4.3, amended separately by arts. 6, 7 and 8 of the decree of 6 February 2026) are joined in one record.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; all reviews agree and the archived texts support them: arts. 4.1, 4.2 and 4.3 are separate exemptions, each read with art. 4.4, and each is stated in full, with the delimited seaport values, by an ACTIVE atomic record from the Codex versions of 1 March 2026 (lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 art. 4.1, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 art. 4.2, lk-31630df3-35b1-4391-8b50-b49eca2651cb art. 4.3); the Justel passages quoted here carry the same wording for areas outside seaports. The record is marked MERGED with those three successors, each of which now carries a MERGED_FROM back-edge; the Flie limitation is already present in the survivors.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e8",
+            "e12",
+            "p-236bb62c07b42eac8ea5d508",
+            "p-f9d51ed3810aca06b209473a",
+            "p-e586142a503bf3c9bab36661",
+            "p-774b07d9e24996c05c6ddb79",
+            "p-930218ccc00746b9a41c570e",
+            "p-038645ef0d7587a8a7c16a23"
+          ]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e5",
+            "e8",
+            "e12"
+          ],
+          "proposedCorrection": "Retire this record as merged: arts. 4.1, 4.2 and 4.3 survive in lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb respectively (primary survivor for the record as a whole: lk-c17b50d2-b4b1-440b-9288-16437ee1fc81). Keep the Flie note on unvalidated site assessments in the survivors if wanted.",
+          "rootCause": "COMPOUND",
+          "id": "f11",
+          "explanation": "[Opus claude-w25-rev-b lp-ece7b512bbd0a91349d7d915 f1] True duplicate: the record restates arts. 4.1, 4.2 and 4.3 (each read with art. 4.4) of the permit-free acts decree, which the ACTIVE atomic records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3) state in full, including the delimited seaport values this record leaves out, from the Codex versions of 1 March 2026. The Justel passages quoted here (p-236bb62c07b42eac8ea5d508, p-e586142a503bf3c9bab36661) have the same wording. Its own limitation already says to use those records.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; all reviews agree and the archived texts support them: arts. 4.1, 4.2 and 4.3 are separate exemptions, each read with art. 4.4, and each is stated in full, with the delimited seaport values, by an ACTIVE atomic record from the Codex versions of 1 March 2026 (lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 art. 4.1, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 art. 4.2, lk-31630df3-35b1-4391-8b50-b49eca2651cb art. 4.3); the Justel passages quoted here carry the same wording for areas outside seaports. The record is marked MERGED with those three successors, each of which now carries a MERGED_FROM back-edge; the Flie limitation is already present in the survivors.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e8",
+            "e12",
+            "p-236bb62c07b42eac8ea5d508",
+            "p-f9d51ed3810aca06b209473a",
+            "p-e586142a503bf3c9bab36661",
+            "p-774b07d9e24996c05c6ddb79",
+            "p-930218ccc00746b9a41c570e",
+            "p-038645ef0d7587a8a7c16a23"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": [
+            "e1",
+            "e5",
+            "e8"
+          ],
+          "proposedCorrection": "Resolved by the merge into the three atomic records above; no new split needed.",
+          "rootCause": "COMPOUND",
+          "id": "f12",
+          "explanation": "[Opus claude-w25-rev-b lp-ece7b512bbd0a91349d7d915 f2] The record joins three separate exemptions (constructions under art. 4.1, paving under art. 4.2, buildings under art. 4.3) with different conditions and amendment histories in one proposition; the seaport variants are only mentioned in a limitation.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; all reviews agree and the archived texts support them: arts. 4.1, 4.2 and 4.3 are separate exemptions, each read with art. 4.4, and each is stated in full, with the delimited seaport values, by an ACTIVE atomic record from the Codex versions of 1 March 2026 (lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 art. 4.1, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 art. 4.2, lk-31630df3-35b1-4391-8b50-b49eca2651cb art. 4.3); the Justel passages quoted here carry the same wording for areas outside seaports. The record is marked MERGED with those three successors, each of which now carries a MERGED_FROM back-edge; the Flie limitation is already present in the survivors.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e8",
+            "e12",
+            "p-236bb62c07b42eac8ea5d508",
+            "p-f9d51ed3810aca06b209473a",
+            "p-e586142a503bf3c9bab36661",
+            "p-774b07d9e24996c05c6ddb79",
+            "p-930218ccc00746b9a41c570e",
+            "p-038645ef0d7587a8a7c16a23"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-236bb62c07b42eac8ea5d508",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8480e827bb4a07e1d8e9a372",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e586142a503bf3c9bab36661",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9d51ed3810aca06b209473a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-774b07d9e24996c05c6ddb79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-930218ccc00746b9a41c570e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038645ef0d7587a8a7c16a23",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of the permit-free acts decree: not read; archived Justel and Codex consolidations used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: MERGED into lk-c17b50d2 (art. 4.1, primary), lk-4c39e6ff (art. 4.2) and lk-31630df3 (art. 4.3); kept as history; schemaVersion 1.2.0 for the lifecycle field.",
+      "successorIds": [
+        "lk-c17b50d2-b4b1-440b-9288-16437ee1fc81",
+        "lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6",
+        "lk-31630df3-35b1-4391-8b50-b49eca2651cb"
+      ]
+    },
+    {
+      "propositionId": "lk-31630df3-35b1-4391-8b50-b49eca2651cb",
+      "inputSha256": "d6d128fba03ea71ce41d18405c67c4f9fe43fed55975004377406ae0bc102ba5",
+      "outputSha256": "a67e56cbff0349c00f78bc1b2df071159b9bdbb603ab2b9dc317dc29d0879049",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "evidenceIds": [
+            "e10"
+          ],
+          "proposedCorrection": "Quote art. 1.1, 14° from p-427aa42350050312011d13eb as evidence, state the definition in the setback condition, and remove 'woongebied in de ruime zin' from the 'not defined' sentence. For 'ruimtelijk kwetsbaar gebied' (not defined in the decree) either cite VCRO art. 1.1.2, 10° (vcro-codex, p-cbd7e860d2a5a3d63def2606) as the likely source definition or keep it explicitly unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a lp-ece7b512bbd0a91349d7d915 f1] The limitation says that 'woongebied in de ruime zin' is not defined in art. 1.1. It is: art. 1.1, 14° (version from 1 March 2026, passage p-427aa42350050312011d13eb, which this record already cites for the seaport and industrial-area definitions) defines it as 'elk gebied, bestemd voor de oprichting van residentiële woningen, ook als het onderworpen is aan bijzondere voorwaarden'. The setback condition at /conditions/4 therefore rests on an undefined term in the record while the decree defines it, and the record tells users the opposite of the text.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; art. 1.1, 14° (Codex version from 1 March 2026) reads: 'woongebied in de ruime zin : elk gebied, bestemd voor de oprichting van residentiële woningen, ook als het onderworpen is aan bijzondere voorwaarden'. Quoted as e34, stated in the distance condition, and the limitation now says only that 'ruimtelijk kwetsbaar gebied' is not defined in art. 1.1 of this decree and that the applicable definition is not established here (the VCRO definition was not adopted, since the decree does not refer to it).",
+          "resolutionEvidence": [
+            "e34",
+            "p-427aa42350050312011d13eb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-038645ef0d7587a8a7c16a23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03c47f66de1acf65fdf8a19a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8063a1ad7f92270adf7575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b31f84009fb70ee965ea7ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-427aa42350050312011d13eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90a8f0e2cc1c29fb75a168d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92d55bac1fbdc708b1472888",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6815242aed29e097b6ef95e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba59975285746dbdc3d93c41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb6328e58f4f655ae2c666b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7a4fccf269555d4f8f83cd0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of the permit-free acts decree: not read; archived Justel and Codex consolidations used.",
+        "Source of a definition of 'ruimtelijk kwetsbaar gebied' applicable to this decree: not established; VCRO art. 1.1.2 not adopted."
+      ],
+      "notes": "LR5 improvement 2026-12-25: art. 1.1, 14° definition quoted and stated; MERGED_FROM lk-2e8a6068; first limitation restated without review-session names."
+    },
+    {
+      "propositionId": "lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6",
+      "inputSha256": "7de0ead21120470b3d1e610877a4668232890358ef0288ea8d0a273165a9982a",
+      "outputSha256": "8b8c43f49eac3b53cfa0a052be87cbbd0c627d411dc3795d2f77dba15dfc39f8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "evidenceIds": [
+            "e9"
+          ],
+          "proposedCorrection": "Quote art. 1.1, 14° from p-427aa42350050312011d13eb as evidence, state the definition in the setback condition, and remove 'woongebied in de ruime zin' from the 'not defined' sentence. For 'ruimtelijk kwetsbaar gebied' (not defined in the decree) either cite VCRO art. 1.1.2, 10° (vcro-codex, p-cbd7e860d2a5a3d63def2606) as the likely source definition or keep it explicitly unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a lp-ece7b512bbd0a91349d7d915 f1] The limitation says that 'woongebied in de ruime zin' is not defined in art. 1.1. It is: art. 1.1, 14° (version from 1 March 2026, passage p-427aa42350050312011d13eb, which this record already cites for the seaport and industrial-area definitions) defines it as 'elk gebied, bestemd voor de oprichting van residentiële woningen, ook als het onderworpen is aan bijzondere voorwaarden'. The setback condition at /conditions/3 therefore rests on an undefined term in the record while the decree defines it, and the record tells users the opposite of the text.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; art. 1.1, 14° (Codex version from 1 March 2026) reads: 'woongebied in de ruime zin : elk gebied, bestemd voor de oprichting van residentiële woningen, ook als het onderworpen is aan bijzondere voorwaarden'. Quoted as e29, stated in the distance condition, and the limitation now says only that 'ruimtelijk kwetsbaar gebied' is not defined in art. 1.1 of this decree and that the applicable definition is not established here (the VCRO definition was not adopted, since the decree does not refer to it).",
+          "resolutionEvidence": [
+            "e29",
+            "p-427aa42350050312011d13eb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03c47f66de1acf65fdf8a19a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8063a1ad7f92270adf7575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b31f84009fb70ee965ea7ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-427aa42350050312011d13eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-879a98e88594a328ef0a3509",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90a8f0e2cc1c29fb75a168d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930218ccc00746b9a41c570e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6815242aed29e097b6ef95e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba59975285746dbdc3d93c41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb6328e58f4f655ae2c666b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7a4fccf269555d4f8f83cd0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of the permit-free acts decree: not read; archived Justel and Codex consolidations used.",
+        "Source of a definition of 'ruimtelijk kwetsbaar gebied' applicable to this decree: not established; VCRO art. 1.1.2 not adopted."
+      ],
+      "notes": "LR5 improvement 2026-12-25: art. 1.1, 14° definition quoted and stated; MERGED_FROM lk-2e8a6068; first limitation restated without review-session names."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000155",
+      "inputSha256": "5c9bee4fb7522f2ccc7230c9487231680eef676f7d9d7561be003a7ddb6c3f4b",
+      "outputSha256": "019d06fe564b38fed522074a3a507dcedf61ab0a625a68351c9cb74f9c6cb77e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": [
+            "e1",
+            "e9"
+          ],
+          "proposedCorrection": "Keep lk-7016b71a-2f4a-42a2-af92-000000000155 (it carries the art. 21 start-date split, exclusions, footnote 4 and the VLAREM I entry) and merge lk-889cc951-4068-4c77-9e38-0c8090998d9d into it (mark lk-889cc951 SUPERSEDED/merged with a successor edge); optionally also cite the Annex I version 1356683 row.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a lp-89842720bf0658d6e500ecde f1] True duplicate: ACTIVE record lk-889cc951-4068-4c77-9e38-0c8090998d9d states the same rule (VLAREBO Annex I rubric 20.3.8, category A, installations operated before 1 June 2015) from Annex I version 1356683, whose row 476 reads word for word as row 77 of the per-rubric item version 1540441 quoted here. The record itself notes the duplicate in a limitation but no merge or relationship resolves it, so the rule is counted twice.",
+          "resolution": "OPEN",
+          "resolutionNote": "Left OPEN: the duplicate is real (lk-889cc951-4068-4c77-9e38-0c8090998d9d states the same Annex I row 20.3.8, category A, from the Annex I table version 1356683), but this record is the fuller survivor and the fix is to retire lk-889cc951 as MERGED into this record. lk-889cc951 is not a member of this package, so it was not edited, and a MERGED_FROM back-edge here would break the graph while lk-889cc951 stays ACTIVE.",
+          "resolutionEvidence": [
+            "e1",
+            "p-9307f8c796479e4404f603f6"
+          ]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/limitations/4",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Keep lk-7016b71a-2f4a-42a2-af92-000000000155 (it carries the art. 21 start-date split and exclusions, footnote 4 and the VLAREM I 2015 entry). Add the version 1356683 quotation of row 20.3.8 from lk-889cc951-4068-4c77-9e38-0c8090998d9d as additional evidence, retire lk-889cc951-4068-4c77-9e38-0c8090998d9d as merged into this record, and drop the duplicate limitation line.",
+          "rootCause": "OTHER",
+          "id": "f2",
+          "explanation": "[Opus claude-w25-rev-b lp-89842720bf0658d6e500ecde f1] True duplicate: ACTIVE record lk-889cc951-4068-4c77-9e38-0c8090998d9d states the same rule, VLAREBO Annex I historical rubric 20.3.8 (drying or calcining gypsum or producing plasterboard and other gypsum products with combustion units above 20 MW total nominal thermal input), category A, for installations whose operation began before 1 June 2015. Its quotation from Annex I version 1356683 reads word for word as this record's quotation from version 1540441 (both checked in the archived JSON). This record itself says the rule is stated in both records and must be counted once. Two active records for one rule is a graph defect.",
+          "resolution": "OPEN",
+          "resolutionNote": "Left OPEN: the duplicate is real (lk-889cc951-4068-4c77-9e38-0c8090998d9d states the same Annex I row 20.3.8, category A, from the Annex I table version 1356683), but this record is the fuller survivor and the fix is to retire lk-889cc951 as MERGED into this record. lk-889cc951 is not a member of this package, so it was not edited, and a MERGED_FROM back-edge here would break the graph while lk-889cc951 stays ACTIVE.",
+          "resolutionEvidence": [
+            "e1",
+            "p-9307f8c796479e4404f603f6"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Actor: installation whose operation began before 1 June 2015 and that dries or calcines gypsum or produces plasterboard or other gypsum products with combustion units above 20 MW; the table classifies installations and names no contractor.",
+          "id": "f3",
+          "explanation": "[Opus claude-w25-rev-b lp-89842720bf0658d6e500ecde f2] The actor text names an activity, not an actor. The row classifies an installation; the person concerned by the investigation duty is its operator or transferor (art. 21; Annex I legend).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the row classifies an installation and names no party. Actor restated: Annex I names no party; the row classifies an installation of historical rubric 20.3.8 whose operation began before 1 June 2015, and who must carry out the investigation follows from the Soil Decree and VLAREBO (not quoted). Action restated as a full sentence: Annex I lists the activity as a risk installation of category A.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e9"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1",
+            "e9"
+          ],
+          "proposedCorrection": "Actor: the operator (and, for the Soil Decree duties, the transferor) of an installation of former rubric 20.3.8 whose operation began before 1 June 2015. Action: Annex I lists the installation as a risk installation of category A.",
+          "rootCause": "OTHER",
+          "id": "f4",
+          "explanation": "[Opus claude-w25-rev-a lp-ece7b512bbd0a91349d7d915 f1] The actor text names the activity, not a party, and the action text (\"Category A above stated thermal input\") is not a full sentence.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the row classifies an installation and names no party. Actor restated: Annex I names no party; the row classifies an installation of historical rubric 20.3.8 whose operation began before 1 June 2015, and who must carry out the investigation follows from the Soil Decree and VLAREBO (not quoted). Action restated as a full sentence: Annex I lists the activity as a risk installation of category A.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e9"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "evidenceIds": [
+            "e10",
+            "e11"
+          ],
+          "proposedCorrection": "Replace 'carries no remark' with: the description carries no remark; column 4 shows Yk, and whether the Y legend's input-aggregation rule applies through footnote 4 is unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f5",
+          "explanation": "[Opus claude-w25-rev-a lp-ece7b512bbd0a91349d7d915 f2] The record says rubric 20.3.8 carries no remark in the unofficial VLAREM I list of 31 May 2015. Its column 4 ('bemerkingen') carries 'Yk' (p-7d7f5f77d3bf5b5c91dd2382), and the list's legend for Y rubrics sets how total nominal thermal input is computed (all combustion units added, units below 3 MW and biomass-only units left out). Whether Annex I footnote 4, which speaks of remarks in the rubric description, brings this in is not settled.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted in the wording the text supports: footnote 4 applies 'de toelichtingen, opmerkingen en uitzonderingen die worden vermeld in de omschrijving van de rubrieken', i.e. those in the description. The exception now says that the description of rubric 20.3.8 in the unofficial consolidation contains none, that the row's remarks column (Bemerkingen) shows 'Yk', and that footnote 4 does not say whether what the list attaches to such column symbols applies, which stays unknown.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "p-403138232dbe0e5bd7f90790",
+            "p-7d7f5f77d3bf5b5c91dd2382"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "evidenceIds": [
+            "e10",
+            "e11"
+          ],
+          "proposedCorrection": "Say that the description of rubric 20.3.8 in the unofficial consolidation contains no explanation, remark or exception; its column symbols (Yk, A) are not part of the description.",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f6",
+          "explanation": "[Opus claude-w25-rev-b lp-ece7b512bbd0a91349d7d915 f1] The statement that rubric 20.3.8 carries no remark in the unofficial VLAREM I consolidation is too broad: the row shows the symbols 'Yk' and 'A' in the remarks and later columns (p-7d7f5f77d3bf5b5c91dd2382), and the list's legend gives rules for Y rubrics (e.g. biomass-only installations are not classified with Y). Footnote 4 speaks of explanations, remarks and exceptions in the description of the rubric, and the description of 20.3.8 has none, so the conclusion stands but the wording should say so.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted in the wording the text supports: footnote 4 applies 'de toelichtingen, opmerkingen en uitzonderingen die worden vermeld in de omschrijving van de rubrieken', i.e. those in the description. The exception now says that the description of rubric 20.3.8 in the unofficial consolidation contains none, that the row's remarks column (Bemerkingen) shows 'Yk', and that footnote 4 does not say whether what the list attaches to such column symbols applies, which stays unknown.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "p-403138232dbe0e5bd7f90790",
+            "p-7d7f5f77d3bf5b5c91dd2382"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d7f5f77d3bf5b5c91dd2382",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9307f8c796479e4404f603f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official text of the VLAREM I classification list as in force on 31 May 2015: not archived; only the unofficial OVAM/EMIS consolidation was read.",
+        "Soil Decree provisions on who carries out the exploratory soil investigation: not read for this item."
+      ],
+      "notes": "LR5 improvement 2026-12-25: actor and action restated; footnote 4 exception reworded. The duplicate lk-889cc951 (outside the package) is still ACTIVE and must be retired separately."
+    },
+    {
+      "propositionId": "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+      "inputSha256": "7905c4cf165fc87bf93cf20e5c2270e983ef42439bb7430b8680bcf41acb3420",
+      "outputSha256": "204df8e640d975a36700028d4adeefa8e84a50702cbcbc912b1f2d13373b6415",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": [
+            "e1",
+            "e5"
+          ],
+          "proposedCorrection": "Keep lk-8048817a-c9b4-48ef-9994-c50111bec685 as the single record of the five-year bar, extend its applicationFrom to 1 July 2025 (start of version 1527401, the earliest archived quotable version) with this record's evidence e1 to e4, and merge lk-9f291f8a into it; bound or split the five-year item of lk-fef3afda so it no longer states the same rule for the same period.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a lp-89842720bf0658d6e500ecde f1] True duplicate for the period this record covers: ACTIVE record lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 states the same five-year bar of art. 6.4.1/6, § 3, third paragraph, from 1 July 2022 with applicationUntil UNKNOWN and notes that the 2025 and 2027 versions keep the same words, and this record's own limitation says that for 1 July 2025 to 31 December 2026 'the same sentence is stated there and here'. ACTIVE record lk-8048817a-c9b4-48ef-9994-c50111bec685 states the identical sentence from 1 January 2027. The sentence is word for word the same in versions 1527401 and 1545978 (checked), so this record adds no distinct rule and the rule is counted at least twice for 2025-2026.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved by merging lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 into this record: art. 23 of the decree of 4 February 2022 put the same five-year sentence in § 3 from 1 July 2022 (art. 50, 2°), and version 1527401 of art. 6.4.1/6 has it word for word. This record now starts on 1 July 2022 (quotations e7 to e9 taken over), ends on 31 December 2026, carries the MERGED_FROM back-edge, and the cross-reference line was replaced by a statement of the 2022 origin and of the unarchived versions between 2022 and 2025. lk-fef3afda is MERGED, so no second active record states the five-year bar for any date; lk-8048817a continues from 1 January 2027.",
+          "resolutionEvidence": [
+            "e1",
+            "e7",
+            "e8",
+            "e9",
+            "p-e7e35217be8bdd125da67a49",
+            "p-4acd3ff82dcc79a686f5f91f",
+            "p-e8e046a2d64c8cee7989f67d"
+          ]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/7",
+          "evidenceIds": [
+            "e1",
+            "e5"
+          ],
+          "proposedCorrection": "In a separate package, bound lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 to the period before 1 July 2025 or link it to this record and lk-8048817a-c9b4-48ef-9994-c50111bec685.",
+          "id": "f2",
+          "explanation": "[Opus claude-w25-rev-b lp-89842720bf0658d6e500ecde f1] Active record lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 (2022 wording of art. 6.4.1/6, para 3, compound with the ten-year bar and the grouping of works) states the same five-year sentence with applicationUntil UNKNOWN, so it overlaps this version-bounded record for 1 July 2025 to 31 December 2026 (and lk-8048817a-c9b4-48ef-9994-c50111bec685 from 2027). Not a true duplicate of this atomic record; the overlap should be closed in lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250, not here.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved by merging lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 into this record: art. 23 of the decree of 4 February 2022 put the same five-year sentence in § 3 from 1 July 2022 (art. 50, 2°), and version 1527401 of art. 6.4.1/6 has it word for word. This record now starts on 1 July 2022 (quotations e7 to e9 taken over), ends on 31 December 2026, carries the MERGED_FROM back-edge, and the cross-reference line was replaced by a statement of the 2022 origin and of the unarchived versions between 2022 and 2025. lk-fef3afda is MERGED, so no second active record states the five-year bar for any date; lk-8048817a continues from 1 January 2027.",
+          "resolutionEvidence": [
+            "e1",
+            "e7",
+            "e8",
+            "e9",
+            "p-e7e35217be8bdd125da67a49",
+            "p-4acd3ff82dcc79a686f5f91f",
+            "p-e8e046a2d64c8cee7989f67d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7e35217be8bdd125da67a49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Versions of Energy Decision art. 6.4.1/6 between 1 July 2022 and 30 June 2025: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-25: survivor of lk-fef3afda for the five-year bar; start moved to 1 July 2022 with the 2022 quotations; MERGED_FROM back-edge."
+    },
+    {
+      "propositionId": "lk-c17b50d2-b4b1-440b-9288-16437ee1fc81",
+      "inputSha256": "f6c9f4bd7bb37773583b80f76cbc0b5aafdd5f22f63e269ef85f157a15357dec",
+      "outputSha256": "1171211d8a6330a0ecc66c46ef851155563938f19f0f9de187d3b56ce44efb29",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "evidenceIds": [
+            "e10"
+          ],
+          "proposedCorrection": "Quote art. 1.1, 14° from p-427aa42350050312011d13eb as evidence, state the definition in the setback condition, and remove 'woongebied in de ruime zin' from the 'not defined' sentence. For 'ruimtelijk kwetsbaar gebied' (not defined in the decree) either cite VCRO art. 1.1.2, 10° (vcro-codex, p-cbd7e860d2a5a3d63def2606) as the likely source definition or keep it explicitly unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a lp-ece7b512bbd0a91349d7d915 f1] The limitation says that 'woongebied in de ruime zin' is not defined in art. 1.1. It is: art. 1.1, 14° (version from 1 March 2026, passage p-427aa42350050312011d13eb, which this record already cites for the seaport and industrial-area definitions) defines it as 'elk gebied, bestemd voor de oprichting van residentiële woningen, ook als het onderworpen is aan bijzondere voorwaarden'. The setback condition at /conditions/4 therefore rests on an undefined term in the record while the decree defines it, and the record tells users the opposite of the text.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; art. 1.1, 14° (Codex version from 1 March 2026) reads: 'woongebied in de ruime zin : elk gebied, bestemd voor de oprichting van residentiële woningen, ook als het onderworpen is aan bijzondere voorwaarden'. Quoted as e31, stated in the distance condition, and the limitation now says only that 'ruimtelijk kwetsbaar gebied' is not defined in art. 1.1 of this decree and that the applicable definition is not established here (the VCRO definition was not adopted, since the decree does not refer to it).",
+          "resolutionEvidence": [
+            "e31",
+            "p-427aa42350050312011d13eb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03c47f66de1acf65fdf8a19a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8063a1ad7f92270adf7575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b31f84009fb70ee965ea7ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-427aa42350050312011d13eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-774b07d9e24996c05c6ddb79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9017d4728cff0c6b69a9ab3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90a8f0e2cc1c29fb75a168d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6815242aed29e097b6ef95e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba59975285746dbdc3d93c41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb6328e58f4f655ae2c666b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7a4fccf269555d4f8f83cd0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of the permit-free acts decree: not read; archived Justel and Codex consolidations used.",
+        "Source of a definition of 'ruimtelijk kwetsbaar gebied' applicable to this decree: not established; VCRO art. 1.1.2 not adopted."
+      ],
+      "notes": "LR5 improvement 2026-12-25: art. 1.1, 14° definition quoted and stated; MERGED_FROM lk-2e8a6068 (primary survivor); first limitation restated without review-session names."
+    },
+    {
+      "propositionId": "lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250",
+      "inputSha256": "ff1a047d18376e26d94e3b1f9a64fbf4dd0ccc19bbe8fee631659d6efee917c8",
+      "outputSha256": "38c7e2e79afa4cf9596f355351e7f3c2272f3c0b008a9cb8c22b744504119175",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationUntil",
+          "evidenceIds": [
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "Merge the five-year bar into lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 (survivor; take over e3, e5 and e6 so it covers the 2022 wording from 1 July 2022, noting that the versions between 2022 and 2025 are not archived) and the ten-year bar into lk-8dd7889d-af6a-4fb1-a544-18723cc51335. Keep the grouping rule of § 3, first and second paragraphs (e1, e2), which no other active record states, as its own atomic successor before retiring this record.",
+          "rootCause": "STALE_VERSION",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a lp-ece7b512bbd0a91349d7d915 f1] True duplicate in time: with applicationUntil UNKNOWN, while the record itself says § 3 reads the same in the versions from 1 July 2025 and 1 January 2027, the five-year bar here is also stated by ACTIVE lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 (to 31 December 2026) and lk-8048817a-c9b4-48ef-9994-c50111bec685 (from 1 January 2027), and the ten-year bar by ACTIVE lk-8dd7889d-af6a-4fb1-a544-18723cc51335 and lk-bff6e9cc-5066-4ff8-b42b-7573220947cd. From 1 July 2025 every date has two active records for each waiting period.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviews agree and the texts support them. The five-year sentence of § 3, third paragraph, reads the same in the 2022 wording (p-4acd3ff82dcc79a686f5f91f), version 1527401 (p-e7e35217be8bdd125da67a49) and version 1545978 (p-ca73309b2420e30882c78401). The record is MERGED: the five-year bar into lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684, which now covers 1 July 2022 to 31 December 2026 with the 2022 quotations (and lk-8048817a-c9b4-48ef-9994-c50111bec685 continues from 1 January 2027); the ten-year bar is stated by lk-8dd7889d-af6a-4fb1-a544-18723cc51335 (from 1 July 2025) and lk-bff6e9cc-5066-4ff8-b42b-7573220947cd (from 1 January 2027), both outside this package; the grouping of works continues in lk-7eee3320-826f-4df0-a9ef-25df005c4baa.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "p-4acd3ff82dcc79a686f5f91f",
+            "p-e7e35217be8bdd125da67a49",
+            "p-ca73309b2420e30882c78401"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "proposedCorrection": "Resolved by the merge and the separate grouping successor described in f1.",
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "explanation": "[Opus claude-w25-rev-a lp-ece7b512bbd0a91349d7d915 f2] Three independently amendable sentences of art. 6.4.1/6 § 3 (grouping of works into one category and one application; five-year bar for arts. 6.4.1/1 and 6.4.1/5; ten-year bar for arts. 6.4.1/1/1 and 6.4.1/5/1) form one record, while the corpus already holds each waiting period separately.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the grouping of works of § 3, first and second paragraphs, is stated by no other record. It is now the new atomic record lk-7eee3320-826f-4df0-a9ef-25df005c4baa (quoting the 2022 wording and versions 1527401 and 1545978, from 1 July 2022, open-ended), a successor of this record with a MERGED_FROM edge; the two waiting periods survive in their own records (see the GRAPH finding).",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-4acd3ff82dcc79a686f5f91f",
+            "p-e7e35217be8bdd125da67a49",
+            "p-ca73309b2420e30882c78401"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/3",
+          "evidenceIds": [
+            "e4"
+          ],
+          "proposedCorrection": "Quote the full fourth paragraph of § 3 if the sentence is kept anywhere.",
+          "rootCause": "EXTRACTION",
+          "id": "f3",
+          "explanation": "[Opus claude-w25-rev-a lp-ece7b512bbd0a91349d7d915 f3] e4 quotes the ten-year sentence only up to the premium articles; the operative words (same investor, same category, same building) are not quoted, though the timing item relies on them.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "e4 now quotes the whole fourth paragraph of § 3, including 'kan dezelfde investeerder voor dezelfde categorie van werken waarvoor een premie is toegekend, niet opnieuw een premie aanvragen voor hetzelfde gebouw'; the record is kept only as history.",
+          "resolutionEvidence": [
+            "e4",
+            "p-4acd3ff82dcc79a686f5f91f"
+          ]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": [
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "Merge the waiting periods into the surviving records: five-year bar into lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 (survivor; it may cite art. 23 of the decree of 4 February 2022, from 1 July 2022, as the origin of the sentence), ten-year bar into lk-8dd7889d-af6a-4fb1-a544-18723cc51335.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "explanation": "[Opus claude-w25-rev-b lp-ece7b512bbd0a91349d7d915 f1] True duplicate: the five-year bar quoted from art. 23 of the decree of 4 February 2022 (e3) is the same sentence of Energy Decision art. 6.4.1/6, § 3, third paragraph, that the ACTIVE record lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 states for 1 July 2025 - 31 December 2026 and lk-8048817a-c9b4-48ef-9994-c50111bec685 from 1 January 2027. Because applicationUntil is UNKNOWN while the record itself says the words are unchanged in 2025 and 2027, the rule is counted twice for all those periods. The ten-year bar (e4) is likewise stated by the ACTIVE records lk-8dd7889d-af6a-4fb1-a544-18723cc51335 and lk-bff6e9cc-5066-4ff8-b42b-7573220947cd.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviews agree and the texts support them. The five-year sentence of § 3, third paragraph, reads the same in the 2022 wording (p-4acd3ff82dcc79a686f5f91f), version 1527401 (p-e7e35217be8bdd125da67a49) and version 1545978 (p-ca73309b2420e30882c78401). The record is MERGED: the five-year bar into lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684, which now covers 1 July 2022 to 31 December 2026 with the 2022 quotations (and lk-8048817a-c9b4-48ef-9994-c50111bec685 continues from 1 January 2027); the ten-year bar is stated by lk-8dd7889d-af6a-4fb1-a544-18723cc51335 (from 1 July 2025) and lk-bff6e9cc-5066-4ff8-b42b-7573220947cd (from 1 January 2027), both outside this package; the grouping of works continues in lk-7eee3320-826f-4df0-a9ef-25df005c4baa.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "p-4acd3ff82dcc79a686f5f91f",
+            "p-e7e35217be8bdd125da67a49",
+            "p-ca73309b2420e30882c78401"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "Keep the grouping rule (e1, e2) as a separate atomic record (this record narrowed to it, or a successor), bounded by the archived versions of art. 6.4.1/6 that contain it.",
+          "rootCause": "COMPOUND",
+          "id": "f5",
+          "explanation": "[Opus claude-w25-rev-b lp-ece7b512bbd0a91349d7d915 f2] The record joins three rules of § 3: the grouping of works into one category and one application (first and second paragraphs), the five-year bar (third paragraph) and the ten-year bar (fourth paragraph). The grouping rule is stated by no other record and must survive as its own atomic record.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the grouping of works of § 3, first and second paragraphs, is stated by no other record. It is now the new atomic record lk-7eee3320-826f-4df0-a9ef-25df005c4baa (quoting the 2022 wording and versions 1527401 and 1545978, from 1 July 2022, open-ended), a successor of this record with a MERGED_FROM edge; the two waiting periods survive in their own records (see the GRAPH finding).",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-4acd3ff82dcc79a686f5f91f",
+            "p-e7e35217be8bdd125da67a49",
+            "p-ca73309b2420e30882c78401"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7e35217be8bdd125da67a49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Versions of Energy Decision art. 6.4.1/6 between 1 July 2022 and 30 June 2025: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-25: MERGED into lk-9f291f8a (five-year bar) and the new record lk-7eee3320 (grouping of works of § 3, first and second paragraphs); ten-year bar held by lk-8dd7889d and lk-bff6e9cc (outside the package); e4 completed.",
+      "successorIds": [
+        "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+        "lk-7eee3320-826f-4df0-a9ef-25df005c4baa"
+      ]
+    }
+  ]
+}
