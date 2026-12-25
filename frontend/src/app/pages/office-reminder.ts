@@ -43,9 +43,18 @@ interface OfficeReminders {
   readonly contractDates?: number;
   readonly productsToComplete?: number;
   readonly trainingsEnding?: number;
+  readonly certificatesEnding?: number;
+  /** Absent in an answer from before them (BC84, BC38). */
+  readonly pollution?: readonly OpenPollution[];
+  readonly invoicesNotSent?: number;
   /** Own asbestos removal and its trainings, absent in an answer from before it (BC48). */
   readonly asbestosNotices?: readonly OpenNotice[];
   readonly asbestosTrainings?: number;
+}
+interface OpenPollution {
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly happenedOn: string;
 }
 interface OpenNotice {
   readonly workOrderId: string;
@@ -132,8 +141,16 @@ export class OfficeReminder implements OnInit {
               ),
             },
           ]),
+      ...(found.pollution ?? []).map(({ worksiteId, worksiteLabel, happenedOn }) => ({
+        link: `/sites/${worksiteId}/pollution`,
+        text: this.i18n.t('officeReminder.pollution', {
+          site: worksiteLabel,
+          day: this.i18n.formatLocalDate(happenedOn),
+        }),
+      })),
       ...counted('officeReminder.publicLetters', found.publicLetters ?? 0, '/sites'),
       ...counted('officeReminder.late', found.lateInvoices, '/invoices/payments'),
+      ...counted('officeReminder.notSent', found.invoicesNotSent ?? 0, '/invoices'),
       ...counted(
         'officeReminder.supplier',
         found.supplierInvoicesDue,
@@ -147,6 +164,7 @@ export class OfficeReminder implements OnInit {
       ...this.notices(found.asbestosNotices ?? [], today),
       ...counted('officeReminder.asbestosTraining', found.asbestosTrainings ?? 0, '/dossier'),
       ...counted('officeReminder.training', found.trainingsEnding ?? 0, '/dossier'),
+      ...counted('officeReminder.certificate', found.certificatesEnding ?? 0, '/dossier'),
       ...counted('officeReminder.products', found.productsToComplete ?? 0, '/hazardous-products'),
       ...this.removals('receipts', found.wasteReceipts ?? []),
       ...this.removals('register', found.wasteRegister ?? []),

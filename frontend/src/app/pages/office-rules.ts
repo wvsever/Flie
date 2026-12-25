@@ -89,6 +89,20 @@ export function taskDay(task: OfficeTask, year: number): string | null {
   const two = (value: number): string => String(value).padStart(2, '0');
   return `${String(year)}-${two(task.dueMonth)}-${two(Math.min(task.dueDay, last))}`;
 }
+/** Next year's tasks that are due within the reminder's days and not ticked yet. */
+export function tasksDueEarly(
+  tasks: readonly OfficeTask[],
+  ticks: readonly Pick<OfficeTick, 'year' | 'taskId'>[],
+  today: string,
+): OfficeTask[] {
+  const next = Number(today.slice(0, 4)) + 1;
+  const soon = shiftDays(today, PAPER_DAYS);
+  return tasksOf(tasks, next).filter((task) => {
+    const day = taskDay(task, next);
+    const ticked = ticks.some((tick) => tick.year === next && tick.taskId === task.id);
+    return day !== null && day <= soon && !ticked;
+  });
+}
 
 export const TOOL_KINDS = ['machine', 'tool', 'scaffold', 'container', 'other'] as const;
 export const OWNERSHIPS = ['own', 'hired', 'leased'] as const;

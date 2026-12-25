@@ -9064,6 +9064,7 @@ export const pagesEn = {
   'maintenance.visit.gasSource':
     'Name, address and certificate number of who recycled or reclaimed it',
   'maintenance.visit.findings': 'What was checked, found or done',
+  'maintenance.visit.parts': 'Parts used',
   'maintenance.visit.reportBy':
     'Whoever did this visit reports it to the Flemish energy agency by {date}, in its own web application. Flie does not send it.',
   'maintenance.visit.reportByBrussels':
@@ -10460,6 +10461,8 @@ export const pagesEn = {
   'officeYear.title': 'The office year',
   'officeYear.hint':
     'What comes back every year. Tick a line when it is done, with the day and where the proof is.',
+  'officeYear.early': '{count} of your own lines for {year} are due soon.',
+  'officeYear.early.one': '1 of your own lines for {year} is due soon.',
   'officeYear.list': 'Lines for {year}',
   'officeYear.before': 'Back to {year}',
   'officeYear.after': 'On to {year}',
@@ -12221,6 +12224,16 @@ export const pagesEn = {
   'officeReminder.contract': '{count} contracts with private customers have a last day to meet',
   'officeReminder.contract.one': '1 contract with a private customer has a last day to meet',
   'officeReminder.receipts': '{site}: {count} waste removals without a receipt recorded',
+  'officeReminder.pollution':
+    '{site}: pollution we caused on {day}, and telling the authority or the client isn’t noted yet. Report at once; this page says whom to tell.',
+  'officeReminder.notSent':
+    '{count} invoices were refused by the Peppol provider or aren’t confirmed yet',
+  'officeReminder.notSent.one':
+    '1 invoice was refused by the Peppol provider or isn’t confirmed yet',
+  'officeReminder.certificate':
+    '{count} other safety certificates of workers end soon or ended lately',
+  'officeReminder.certificate.one':
+    '1 other safety certificate of a worker ends soon or ended lately',
   'officeReminder.training': '{count} workers whose diisocyanate training ends soon or has ended',
   'officeReminder.training.one': '1 worker whose diisocyanate training ends soon or has ended',
   'officeReminder.products':

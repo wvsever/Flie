@@ -9306,6 +9306,7 @@ export const pagesFr: PageMessages = {
   'maintenance.visit.gasSource':
     'Nom, adresse et numéro de certificat de qui l’a recyclé ou régénéré',
   'maintenance.visit.findings': 'Ce qui a été contrôlé, constaté ou fait',
+  'maintenance.visit.parts': 'Pièces utilisées',
   'maintenance.visit.reportBy':
     'Qui a fait cette visite la déclare au plus tard le {date} à l’agence flamande de l’énergie, dans son application web. Flie ne l’envoie pas.',
   'maintenance.visit.reportByBrussels':
@@ -10740,6 +10741,8 @@ export const pagesFr: PageMessages = {
   'officeYear.title': 'L’année du bureau',
   'officeYear.hint':
     'Ce qui revient chaque année. Cochez une ligne quand c’est fait, avec le jour et l’endroit de la preuve.',
+  'officeYear.early': '{count} de vos propres lignes pour {year} sont à faire bientôt.',
+  'officeYear.early.one': '1 de vos propres lignes pour {year} est à faire bientôt.',
   'officeYear.list': 'Lignes pour {year}',
   'officeYear.before': 'Retour à {year}',
   'officeYear.after': 'Vers {year}',
@@ -12550,6 +12553,16 @@ export const pagesFr: PageMessages = {
   'officeReminder.contract.one':
     '1 contrat avec un client particulier a un dernier jour à respecter',
   'officeReminder.receipts': '{site} : {count} évacuations de déchets sans reçu enregistré',
+  'officeReminder.pollution':
+    '{site} : pollution causée par nous le {day}, sans signalement noté à l’autorité ou au client. Signalez-la tout de suite ; cette page dit à qui.',
+  'officeReminder.notSent':
+    '{count} factures ont été refusées par le prestataire Peppol ou ne sont pas encore confirmées',
+  'officeReminder.notSent.one':
+    '1 facture a été refusée par le prestataire Peppol ou n’est pas encore confirmée',
+  'officeReminder.certificate':
+    '{count} autres attestations de sécurité de travailleurs se terminent bientôt ou viennent d’expirer',
+  'officeReminder.certificate.one':
+    '1 autre attestation de sécurité d’un travailleur se termine bientôt ou vient d’expirer',
   'officeReminder.training':
     '{count} travailleurs dont la formation aux diisocyanates se termine bientôt ou est expirée',
   'officeReminder.training.one':

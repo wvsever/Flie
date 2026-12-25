@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-17d16042-741b-4cb2-b832-ee1664c1d415",
+  "kind": "threshold",
+  "title": "Until 31 December 2026: minimum gross hourly wage of EUR 17.64 for the construction team-work exemption (art. 275/5, § 5 WIB 92, indexed amount for income 2026)",
+  "jurisdiction": "BE",
+  "regulatoryIds": [
+    "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
+    "REG-f8914123-76ae-408a-ad42-755998d8c635"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "income-tax-code-art-275-5-income-2026",
+      "sourceSha256": "f624083b76544ea44bf935d7e4ac6dfbd75a6f07adc0aa20de56f726791cbea5",
+      "passageId": "p-8e67ee0e9ea68f8ac2f18d59",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "en in zover deze ondernemingen aan de betrokken werknemers in de voormelde ploeg een bruto-uurloon toekennen of betalen, voor inhouding van de persoonlijke sociale zekerheidsbijdrage, van minstens 17,64 euro (geïndexeerd bedrag)."
+    },
+    {
+      "id": "e2",
+      "sourceId": "fisconet-automatic-indexation-aj-2027",
+      "sourceSha256": "24e4199cbe985aa4874a119d7d3dac53bd0109406209af3530399baafbd92fb5",
+      "passageId": "p-7e08c58e363af5664ffd56ef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Minimumbedrag van het bruto-uurloon dat wordt gelijkgesteld met een ploegenpremie 13,75 17,64"
+    },
+    {
+      "id": "e3",
+      "sourceId": "income-tax-code-art-275-5-income-2026",
+      "sourceSha256": "f624083b76544ea44bf935d7e4ac6dfbd75a6f07adc0aa20de56f726791cbea5",
+      "passageId": "p-d7356a0779aadeba1702d2fc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "[geïndexeerde bedragen - inkomsten 2026 - Automatische indexering - aanslagjaar 2027"
+    },
+    {
+      "id": "e4",
+      "sourceId": "circular-2020-c-38-withholding-exemption-construction-teams",
+      "sourceSha256": "c31805797d80c51f4a5f47f9521115918c250b72b12ef33908011d86d6f7d7ab",
+      "passageId": "p-4378bc5f9a5a0216fceb0c33",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Op 1 januari van elk jaar wordt dat bedrag, desgevallend verhoogd bij toepassing van het achtste lid, aangepast"
+    }
+  ],
+  "actor": {
+    "text": "Employer claiming the construction team-work withholding exemption of art. 275/5, § 5 WIB 92.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Can apply the exemption in 2026 only insofar as it pays or grants the team employees concerned a gross hourly wage, before deduction of the personal social security contribution, of at least EUR 17.64.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "EUR 17.64 per hour (base amount EUR 13.75).",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "limitations": [
+    "LR5 improvement 2026-12-25: split from lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe, which joined rules with different periods. This record holds the indexed amount for 2026. The original keeps its text and history.",
+    "The amount for 2027 is not in the archive. Do not use EUR 17.64 from 1 January 2027 without checking the figure FOD Financiën publishes. The lasting rule is in lk-9d9c2292-bbc0-4915-94b3-6c6d2b0ac5f8.",
+    "The FOD Financiën indexation notice for assessment year 2027 lists the amount under the heading 'Aj. 2026'; for withholding tax that means remuneration paid in 2026. 13.75 x 132.68 / 103.42 = 17.64, so it follows from indexation alone. The amount for 2025 was EUR 17.27 (notice for assessment year 2026).",
+    "Read in the FisconetPlus versions of art. 275/5 WIB 92 (administrative consolidation, not the authentic Gazette text). Circular 2020/C/38 of 2 March 2020 is guidance; it does not bind courts.",
+    "The other conditions of the exemption are in lk-e43c62b9-0e40-4c9a-86ab-810506fca10b; the rule that not every team member must reach the wage is in lk-947a7889-0c75-4b3d-8346-cc35af856a2b.",
+    "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "authorityType": "MIXED",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe",
+      "evidenceIds": ["e1", "e2"],
+      "note": "This record holds the indexed amount for 2026."
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e3", "e4"],
+      "note": "Indexed amount for income 2026; the amount is adjusted on 1 January each year."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e4", "e3"],
+      "note": "Exclusive: a newly indexed amount applies from 1 January 2027."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

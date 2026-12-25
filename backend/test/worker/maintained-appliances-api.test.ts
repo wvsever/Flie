@@ -209,6 +209,7 @@ describe('appliances in service', () => {
     [{ doneOn: addDays(today, 1) }, 'doneOn', 'not-after-today'],
     [{ kind: 'leak-check' }, 'kind', 'unknown'],
     [{ quantityGrams: 5 }, 'quantityGrams', 'not-allowed'],
+    [{ parts: 'x'.repeat(501) }, 'parts', 'length'],
     [{ workerId: '00000000-0000-4000-8000-000000000000' }, 'workerId', 'unknown'],
   ])('refuses the visit %j', async (over, field, reason) => {
     await choose(true);

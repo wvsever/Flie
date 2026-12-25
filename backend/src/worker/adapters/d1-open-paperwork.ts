@@ -1,8 +1,12 @@
 import {
+  CERTIFICATE_UNTIL_DAYS,
   NOTICE_AHEAD_DAYS,
+  POLLUTION_UNTIL_DAYS,
   RECEIPT_AFTER_DAYS,
   RECEIPT_UNTIL_DAYS,
+  SEND_UNTIL_DAYS,
   type OpenNotice,
+  type OpenPollution,
   type OpenRequest,
   type PaperworkFound,
   type SiteRemovals,
@@ -64,6 +68,33 @@ const OPEN = `SELECT
      GROUP BY q.worker_id
      HAVING MAX(COALESCE(q.valid_until, '9999-12-31')) <= date(?1, '+30 days'))
   ) AS trainingsEnding,
+  (SELECT COUNT(*) FROM (
+     SELECT 1 FROM safety_qualifications q JOIN workers w ON w.id = q.worker_id
+     -- The trainings with a line of their own.
+     WHERE q.kind NOT IN ('diisocyanate-training', 'asbestos-training', 'asbestos-simple-training',
+         'asbestos-refresher')
+       AND q.withdrawn_on IS NULL AND w.active = 1
+     GROUP BY q.worker_id, q.kind, CASE WHEN q.kind = 'other' THEN lower(trim(q.label)) END
+     HAVING MAX(COALESCE(q.valid_until, '9999-12-31'))
+       BETWEEN date(?1, '-${String(CERTIFICATE_UNTIL_DAYS)} days') AND date(?1, '+30 days'))
+  ) AS certificatesEnding,
+  (SELECT json_group_array(json_object('worksiteId', id, 'worksiteLabel', label,
+     'happenedOn', happened_on)) FROM (
+     SELECT s.id, s.label, e.happened_on FROM pollution_events e
+     JOIN worksites s ON s.id = e.worksite_id
+     WHERE e.cause = 'caused' AND s.country = 'BE'
+       AND e.happened_on >= date(?1, '-${String(POLLUTION_UNTIL_DAYS)} days')
+       -- In Wallonia the text read has us tell the client or operator; elsewhere the authority.
+       AND NOT EXISTS (SELECT 1 FROM pollution_notices n WHERE n.event_id = e.id
+         AND (n.party = 'authority'
+           OR (s.region = 'wallonia' AND n.party IN ('client', 'operator'))))
+     ORDER BY e.happened_on, s.label COLLATE NOCASE, e.id LIMIT 20)
+  ) AS pollution,
+  (SELECT COUNT(DISTINCT f.invoice_id) FROM invoice_sends f
+   WHERE f.updated_at >= date(?1, '-${String(SEND_UNTIL_DAYS)} days')
+     AND (f.state = 'unconfirmed' OR (f.state = 'refused' AND NOT EXISTS (
+       SELECT 1 FROM invoice_sends o WHERE o.invoice_id = f.invoice_id AND o.state <> 'refused')))
+  ) AS invoicesNotSent,
   (SELECT json_group_array(json_object('workOrderId', id, 'title', title, 'plannedOn', planned_on,
      'moved', moved)) FROM (
      SELECT o.id, o.title, o.planned_on, r.notice_sent_on IS NOT NULL AS moved
@@ -108,6 +139,9 @@ export function readPaperwork(
     contractDates: Number(row['contractDates'] ?? 0),
     productsToComplete: Number(row['productsToComplete'] ?? 0),
     trainingsEnding: Number(row['trainingsEnding'] ?? 0),
+    certificatesEnding: Number(row['certificatesEnding'] ?? 0),
+    pollution: parse('pollution') as OpenPollution[],
+    invoicesNotSent: Number(row['invoicesNotSent'] ?? 0),
     asbestosNotices: (
       parse('asbestosNotices') as (Omit<OpenNotice, 'moved'> & { moved: number })[]
     ).map((order) => ({ ...order, moved: order.moved === 1 })),

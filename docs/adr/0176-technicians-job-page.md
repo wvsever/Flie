@@ -27,4 +27,13 @@ A repair names who recorded it and holds free text; the form asks for facts abou
 
 ## Consequences
 
-Not built: a signature on the visit report from this page (the work order's own signature exists), parts used per appliance, and a certificate as a file. The Dutch and French texts need a native speaker's review.
+Not built: a signature on the visit report from this page (the work order's own signature exists), and a certificate as a file. The Dutch and French texts need a native speaker's review.
+
+## Amendment, 25 December 2026: parts used
+
+Accepted by the agent for [BC57](../belgian-construction/bc57.md). Migration `0267_visit_parts.sql`.
+
+- **One free line, *Parts used*, on a visit,** of at most 500 characters, for the technician and the office alike. The next technician reads it with the earlier visits.
+- **Not a stock list.** It has no numbers, prices or link to the material recorded on a work order, which stays the basis for an invoice.
+- **Optional, and not on the owner's copy** of refrigerant work, whose content the law lists.
+- It goes with the visit, and is in the export of the technician who recorded it. A phone with an older version of Flie sends no parts, and the visit is taken without them.
