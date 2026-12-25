@@ -9957,6 +9957,9 @@ export const pagesFr: PageMessages = {
   'followUps.validUntil': 'Le prix vaut jusqu’au',
   'followUps.askAgainOn': 'Relancer le',
   'followUps.askIn': 'Dans {days} jours',
+  'followUps.holdsFor': 'Prix valable {days} jours après l’envoi',
+  'followUps.lostHint':
+    'Les montants sont TVA comprise et comptent la dernière version de chaque devis.',
   'followUps.reason': 'Pourquoi a-t-il été perdu ?',
   'followUps.reason.none': 'Aucune raison indiquée',
   'followUps.reason.price': 'Prix',
@@ -12689,6 +12692,10 @@ export const pagesFr: PageMessages = {
     '{count} pompages de l’année passée : vérifiez qui introduit la déclaration avant le 15 mars',
   'officeReminder.pumping.one':
     '1 pompage de l’année passée : vérifiez qui introduit la déclaration avant le 15 mars',
+  'officeReminder.publicAdvances':
+    '{count} avances sur des marchés publics ont été demandées il y a 30 jours ou plus et ne sont pas reçues',
+  'officeReminder.publicAdvances.one':
+    '1 avance sur un marché public a été demandée il y a 30 jours ou plus et n’est pas reçue',
   'officeReminder.publicLetters':
     '{count} lettres pour des marchés publics doivent partir bientôt, ou sont en retard',
   'officeReminder.publicLetters.one':

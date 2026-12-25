@@ -460,6 +460,50 @@ describe('company papers and the office year', () => {
     expect(await count()).toBe(0);
   });
 
+  it('counts an advance asked for 30 days ago that did not come', async () => {
+    const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
+    const count = async () =>
+      (await new D1OfficeMailLog(env.DB).open('2026-01-05', today)).counts.publicAdvances;
+    const contract = await call(`/api/v1/projects/${PROJECT}/public-contract`, {
+      method: 'PUT',
+      cookie: admin,
+      body: {
+        version: 0,
+        authority: 'Town (synthetic)',
+        guaranteeBasisPoints: 500,
+        warrantyMonths: 12,
+        processingDays: 30,
+      },
+    });
+    expect(contract.status).toBe(200);
+    await env.DB.prepare(
+      `INSERT INTO public_advances (project_id, excluded_kind, vat, own_set_off, updated_at)
+       VALUES (?, 0, '21', 0, '2026-01-01T00:00:00Z')`,
+    )
+      .bind(PROJECT)
+      .run();
+    const set = (askedOn: string, receivedOn: string | null) =>
+      env.DB.prepare(
+        `UPDATE public_advances SET asked_on = ?1, received_on = ?2,
+           received_cents = CASE WHEN ?2 IS NULL THEN NULL ELSE 100000 END`,
+      )
+        .bind(askedOn, receivedOn)
+        .run();
+    // Not asked for yet: nothing to wait for.
+    expect(await count()).toBe(0);
+    await set(addDays(today, -29), null);
+    expect(await count()).toBe(0);
+    await set(addDays(today, -30), null);
+    expect(await count()).toBe(1);
+    const overview = await call('/api/v1/office-reminders', { cookie: admin });
+    expect(await json(overview)).toMatchObject({ publicAdvances: 1 });
+    await set(addDays(today, -30), today);
+    expect(await count()).toBe(0);
+    await set(addDays(today, -30), null);
+    await env.DB.prepare(`UPDATE projects SET state = 'archived' WHERE id = ?`).bind(PROJECT).run();
+    expect(await count()).toBe(0);
+  });
+
   it('e-mails nothing while nothing is due', async () => {
     await choose({ officeMail: true });
     await nightly({ MAIL_PROVIDER: 'mock', MAIL_FROM: 'Office <office@example.invalid>' });

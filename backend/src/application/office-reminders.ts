@@ -66,6 +66,8 @@ export interface OfficeReminders extends OpenPaperwork {
   readonly plannedSites: readonly PlannedSite[];
   /** Letters still to send on public works, near or past their last day (BC43, ADR 0097). */
   readonly publicLetters: number;
+  /** Advances on public contracts asked for 30 days ago or more, not received (BC81, ADR 0157). */
+  readonly publicAdvances: number;
 }
 
 export interface OfficeReminderStore {

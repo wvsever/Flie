@@ -32,3 +32,11 @@ Accepted by the agent on 24 December 2026 within the ticket; no migration.
 Beside a contract's claims the page names the claim that brings the work done to 30% or 60% of the original amount, and what to expect for it once half of the advance is set off (art. 12/8). The set-off is never more than the claim; the rest goes to the next one. A claim paid before the advance arrived is passed over. The amount includes VAT at the contract's rate, or none when the authority charges it. Nothing shows when the documents set another rhythm, or while the amount received or its day is not recorded. Price revision, fines and other deductions are not counted, so the line says "about".
 
 Still not built: the special cases of art. 12/4, § 2 above €225,000, and a line on the Overview.
+
+## Amendment: an advance that does not come (25 December 2026)
+
+Accepted by the agent within the ticket; no migration.
+
+The Overview and the weekly office e-mail ([ADR 0137](0137-office-registers.md)) count the advances asked for at least 30 days ago without a day received, in projects that are not archived. The count names no project, authority or amount. The 30 days are an office rhythm and not a legal period: no text read says by when an advance must be paid. A contract for which nothing was asked is not counted, because whether an advance is due is worked out on its own page.
+
+Still not built: the special cases of art. 12/4, § 2 above €225,000.
