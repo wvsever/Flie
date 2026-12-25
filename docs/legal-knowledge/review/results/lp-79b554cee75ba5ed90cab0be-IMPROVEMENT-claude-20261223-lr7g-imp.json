@@ -1,0 +1,477 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-79b554cee75ba5ed90cab0be",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+  "startedAt": "2026-12-25T13:56:49Z",
+  "completedAt": "2026-12-25T13:56:49Z",
+  "assigned": [
+    "lk-0e109133-60be-467e-acc4-311aaf612c7a",
+    "lk-aa61d969-30ad-4aec-8338-6f8ca0e23ea6",
+    "lk-ae5f6931-0240-4db8-8bf0-18fe14c0db1e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e109133-60be-467e-acc4-311aaf612c7a",
+      "inputSha256": "6fdc77d002c5ad5999bd6688204ef59b5da63be15c1165756b17f1425f59e2b8",
+      "outputSha256": "acfe95e63eaabf9224799733c5ec4e5828378b9e2a405acf9b6c50ef7c398c0b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title sends the reader to Brussel Fiscaliteit only, while the tax department of Atlas.brussels takes over on 1 January 2027 at the latest.",
+          "resolutionNote": "The title names both authorities and the last possible date of the change.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/2",
+          "resolution": "RESOLVED",
+          "explanation": "The entry spoke of a new name only and did not say who is competent before and after the change.",
+          "resolutionNote": "It now names the authority before and after the change, with the definition in art. 1, 2°, the replacement and the last date.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-40345026e13b47144db22bd4"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The text named only the old authority.",
+          "resolutionNote": "The text names the authority so that it is right before and after the change.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The text named only the old authority.",
+          "resolutionNote": "The text names the authority so that it is right before and after the change.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The exception listed point 18° as if the authority still grants that derogation; it ran only until 31 December 2024.",
+          "resolutionNote": "The end of point 18° is stated and quoted.",
+          "resolutionEvidence": ["p-99d42a57000233a4893b95ad"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The definition of the authority in art. 1, 2°, the transfer of its tasks and the end of point 18° were not quoted.",
+          "resolutionNote": "Added e14, e15, e16 and e17.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-a4a349373cc0624f3992e882",
+            "p-40345026e13b47144db22bd4",
+            "p-99d42a57000233a4893b95ad"
+          ],
+          "evidenceIds": ["e14", "e15", "e16", "e17"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The proven start of 1 January 2025 is right, but the note did not say that the new authority does not apply from that day, and no end status was given.",
+          "resolutionNote": "Date kept; the note names the later change of authority; no end date for the rule.",
+          "resolutionEvidence": [
+            "p-99d42a57000233a4893b95ad",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation spoke only of a new name and gave no advice for the days before the change.",
+          "resolutionNote": "It says that no ministerial date is archived and what was not checked.",
+          "resolutionEvidence": ["p-3c0ca8afe16d6b981922df71"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40345026e13b47144db22bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-aa61d969-30ad-4aec-8338-6f8ca0e23ea6",
+      "inputSha256": "2feeff8ea17c1033b270bf50a591766acd331864c42a19e095bd35bb97a57fbf",
+      "outputSha256": "a220381772b15e11e3c7289ebc68d7b5f5fe34dabbdd94f953bff4e47cc36b35",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title sends the reader to Brussel Fiscaliteit only, while the tax department of Atlas.brussels takes over on 1 January 2027 at the latest.",
+          "resolutionNote": "The title names both authorities and the last possible date of the change.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/3",
+          "resolution": "RESOLVED",
+          "explanation": "No entry said who is competent before and after the change.",
+          "resolutionNote": "New entry with the authority before and after the change, the definition in art. 1, 2°, the replacement and the last date.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-40345026e13b47144db22bd4"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The text named only the old authority.",
+          "resolutionNote": "The text names the authority so that it is right before and after the change.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The text named only the old authority.",
+          "resolutionNote": "The text names the authority so that it is right before and after the change.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record said that the keeper or the driver must register, but art. 9 does not name the person.",
+          "resolutionNote": "The text says so and mentions the driver only for late registration.",
+          "resolutionEvidence": ["p-376702a5e35ed2a1a0106489"]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The request on paper in case of a technical problem was quoted but not stated.",
+          "resolutionNote": "Added as an exception.",
+          "resolutionEvidence": ["p-376702a5e35ed2a1a0106489"]
+        },
+        {
+          "id": "f7",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The definition of the authority, its replacement and the date of the change were not quoted.",
+          "resolutionNote": "Added e16, e17, e18, e19 and e20.",
+          "resolutionEvidence": [
+            "p-3c0ca8afe16d6b981922df71",
+            "p-c3c607b823e188b555f77704",
+            "p-f2fc9059583bcdf96a96d108",
+            "p-a4a349373cc0624f3992e882",
+            "p-40345026e13b47144db22bd4"
+          ],
+          "evidenceIds": ["e16", "e17", "e18", "e19", "e20"]
+        },
+        {
+          "id": "f8",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation said that the decree of 17 September 2026 was not checked and that two archived copies are quoted; all quotes now come from one copy.",
+          "resolutionNote": "It names the one copy, says that arts. 29 and 48 were read, that no ministerial date is archived and what was not checked.",
+          "resolutionEvidence": ["p-c3c607b823e188b555f77704", "p-3c0ca8afe16d6b981922df71"]
+        },
+        {
+          "id": "f9",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/timing/2",
+          "resolution": "RESOLVED",
+          "explanation": "The entry spoke of two archived copies, but only one is quoted.",
+          "resolutionNote": "It speaks of the archived text.",
+          "resolutionEvidence": ["p-d38834dddedde8f7220c418e"]
+        },
+        {
+          "id": "f10",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The proven start of 1 January 2025 is right, but the note did not say that the new authority does not apply from that day.",
+          "resolutionNote": "Date kept; the notes name the later change of authority.",
+          "resolutionEvidence": [
+            "p-376702a5e35ed2a1a0106489",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40345026e13b47144db22bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-376702a5e35ed2a1a0106489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ae5f6931-0240-4db8-8bf0-18fe14c0db1e",
+      "inputSha256": "66b7f8696bf28d547037d63aba217d5b3f496364f6857af213dd7d5aa5883ced",
+      "outputSha256": "4ebec0a18a384f6ae07456c7f43b49ee011196355c2947304b19de357f3f5e12",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title sends the reader to Brussel Fiscaliteit only, while the tax department of Atlas.brussels takes over on 1 January 2027 at the latest.",
+          "resolutionNote": "The title names both authorities and the last possible date of the change.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/2",
+          "resolution": "RESOLVED",
+          "explanation": "The entry spoke of a new name only and did not say who is competent before and after the change.",
+          "resolutionNote": "It now names the authority before and after the change, with the definition in art. 1, 2°, the replacement and the last date.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-40345026e13b47144db22bd4"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The text named only the old authority.",
+          "resolutionNote": "The text names the authority so that it is right before and after the change.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title listed point 18° as a derogation that is still granted; it ran only until 31 December 2024.",
+          "resolutionNote": "The title says until when point 18° ran.",
+          "resolutionEvidence": ["p-99d42a57000233a4893b95ad"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The definition of the authority in art. 1, 2°, the transfer of its tasks and the later change of point 6° were not quoted.",
+          "resolutionNote": "Added e12, e13, e14 and e15.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-a4a349373cc0624f3992e882",
+            "p-40345026e13b47144db22bd4",
+            "p-99d42a57000233a4893b95ad"
+          ],
+          "evidenceIds": ["e12", "e13", "e14", "e15"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The proven start of 11 July 2022 is right, but the note did not say that the new authority and the present wording of point 6° do not apply from that day, and no end status was given.",
+          "resolutionNote": "Date kept; the note names both later changes; no end date for the rule.",
+          "resolutionEvidence": [
+            "p-756546e065983f62f9a84f8a",
+            "p-99d42a57000233a4893b95ad",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation spoke only of a new name and gave no advice for the days before the change.",
+          "resolutionNote": "It says that no ministerial date is archived and what was not checked.",
+          "resolutionEvidence": ["p-3c0ca8afe16d6b981922df71"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40345026e13b47144db22bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-02ce53b3-2940-4417-a16a-339ce74c3da7 and validate.history fr-cd1a2aef-d272-444d-b59d-19a5138497c2",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}
