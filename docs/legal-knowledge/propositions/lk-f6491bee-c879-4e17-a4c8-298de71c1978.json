@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f6491bee-c879-4e17-a4c8-298de71c1978",
   "kind": "obligation",
   "title": "VLAREM II art. 6.5.5.4 (private heating-oil storage, version from 1 January 2025): the operator keeps the installation in good working order and maintenance, prevents environmental pollution and keeps the marking plate legible; on pollution or a found or suspected leak all measures to limit damage are taken without delay, and if further soil and groundwater pollution cannot be stopped at once the installation is taken out of use, the tank cleaned and emptied and the supervisor (and in water-catchment or protection zones the drinking-water company) warned immediately; after a professional repair the tank is reused only after a recognised technician's certificate, and directly buried tanks first pass a tightness test",
@@ -90,7 +90,8 @@
     "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); art. 6.5.5.4 is shown in the version 'vanaf 2025-01-01', the only version of these provisions in the archived text. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
     "Chapter 6.5 (part 6, rules for installations that are not classified) applies to private storage installations whose fuel-oil tank holds less than 5,000 kg and serves to heat a building used mainly as a dwelling (art. 6.5.1.1); it is the regime most relevant to heating installers and renovation contractors. Whether an installation falls under chapter 6.5 or a classified regime was not verified for any case.",
     "A heating contractor discovering a leak on a client's tank is not named as the duty-holder; the operator (normally the occupant or owner) is. Soil Decree notification duties may apply separately and were not checked.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-25: split into lk-d2a01470-0c92-4018-870b-32f6f757d15f, lk-d747507c-9bd9-4515-9ff9-ae5ab367f32f, lk-543c2d7f-43ca-46a1-9eb7-2d0abeafbb82 (upkeep and marking plate, response to pollution or a leak (with the public-water-supply qualifier of the protection zones restored) and reuse after repair) after the initial reviews of package lp-5fed78d81b16cb4a460c9bd2. The original text is kept for history."
   ],
   "secondOpinions": [
     {
@@ -100,14 +101,14 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "8938fd882beaec1ff4c700d8929479e22c610f22af1e60d1ce588d8181a40c82",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read VLAREM II art. 6.5.5.4 in full and the scope of chapter 6.5 in art. 6.5.1.1 (version from 1 January 2025); upkeep, leak measures, taking out of use, warnings and the certificate and tightness test before reuse are quoted as stated, with the operator as duty-holder. It concerns private heating-oil tanks that heating installers service in Flanders."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining three duties of art. 6.5.5.4 with different triggers (upkeep and marking plate, response to pollution or a leak, reuse after repair); blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (SPLIT) asked for separate records. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-d2a01470-0c92-4018-870b-32f6f757d15f",
+      "lk-d747507c-9bd9-4515-9ff9-ae5ab367f32f",
+      "lk-543c2d7f-43ca-46a1-9eb7-2d0abeafbb82"
+    ]
   }
 }
