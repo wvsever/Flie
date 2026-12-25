@@ -1,0 +1,50 @@
+{
+ "errors": [
+  {
+   "code": "CHANGE_OUTSIDE_FINDINGS",
+   "message": "a correction whose findings all target /legalValidity may change only the start date, its quotations, limitations and review metadata; rebuild the record from the current main version"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-25T01:21:24Z",
+  "executorCommit": "f9564329391dbf2d6a84cb96e855003cd31c2045",
+  "requestCommit": "e009cc790ea7d73457aa2e5a286f7ccaacda8ae8",
+  "resourceUsage": {
+   "processCpuNanoseconds": 944106411,
+   "processPeakRssBytes": 1182412800,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 944106161,
+   "waitedChildCpuNanoseconds": 266846000,
+   "waitedChildPeakRssBytes": 1182412800
+  },
+  "runAttempt": "1",
+  "runId": "51700271616",
+  "startedAt": "2026-12-25T01:21:22Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "submit.result",
+ "requestId": "fr-848b6254-c333-4783-9fbb-bf48356048af",
+ "requestSha256": "cddac9006712445d34a4b29e699e68890509234fbdc0e1991d7c60aac6e5fb06",
+ "result": {
+  "records": {
+   "lk-5596f916-b0d7-4e74-a871-537807035b73": [
+    "/action changed",
+    "/timing changed",
+    "/title changed"
+   ],
+   "lk-93cd9fdc-3c88-4194-94a9-49968c8e5098": [
+    "/timing changed",
+    "/title changed"
+   ],
+   "lk-d4dce6c7-ad85-4fc7-aafc-02c61f10ab89": [
+    "/action changed",
+    "/timing changed",
+    "/title changed"
+   ]
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "INVALID"
+}
