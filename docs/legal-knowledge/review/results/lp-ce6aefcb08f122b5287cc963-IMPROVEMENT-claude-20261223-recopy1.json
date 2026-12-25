@@ -1,0 +1,683 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ce6aefcb08f122b5287cc963",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-recopy1"
+  },
+  "baseCommit": "f6e3b6b69476c23a68c16a9507304947c408764c",
+  "startedAt": "2026-12-25T09:05:00Z",
+  "completedAt": "2026-12-25T10:31:19Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    },
+    {
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "sourceSha256": "2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882"
+    },
+    {
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba"
+    },
+    {
+      "sourceId": "brussels-permit-architect-exemption-decree-2008-11-13",
+      "sourceSha256": "a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b"
+    },
+    {
+      "sourceId": "brussels-planning-code-cobat-2004-recopy-2026-12",
+      "sourceSha256": "bb50f23a0706d3a07651971bbcb1d0b7a3967b8473395dba05d260aac688ba7d"
+    }
+  ],
+  "assigned": [
+    "lk-5c88221f-c2d8-413e-9a3f-b36ed2ee36ee",
+    "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f",
+    "lk-795a4740-e72d-4e6d-9140-d53c55624b16",
+    "lk-9d18b865-dd40-4f00-9250-88f7a78b68e0",
+    "lk-be573282-3935-44a6-9303-99645a289248",
+    "lk-cfe26579-a09c-42a8-9621-a45ddd3f75b3",
+    "lk-d10a5c87-8c07-4a60-9b74-d1321434d7e8",
+    "lk-d1debbad-1d85-4564-8893-8d95e5736f30"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5c88221f-c2d8-413e-9a3f-b36ed2ee36ee",
+      "inputSha256": "216e43f4715540229ededff97632b910105fcfb836e392120492ebb3135778a0",
+      "outputSha256": "83acb88f7cb4bec04d6f2f8aa27d1b3dc597b94453b158f1c2840d3e015922c7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-0e109133-60be-467e-acc4-311aaf612c7a",
+        "lk-29bdf983-193c-40df-b0f2-19f0f3b24cde",
+        "lk-6693ce8b-7e54-42a5-a7f9-6f165045c211",
+        "lk-ae5f6931-0240-4db8-8bf0-18fe14c0db1e",
+        "lk-d4dc3699-a4ab-494a-83d1-1365660dd1fd",
+        "lk-912f07ab-631d-4408-8d1a-902465e68cd0",
+        "lk-516a2659-947d-49de-aeef-3ba7c7f3cbff"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record presents the request procedure as the way to every derogation. Art. 8, first paragraph, limits it to the vehicles of art. 5 § 2, 1° (if not registered in Belgium), 2°, 2°/1, 3°, 4° and 7° to 14°. For 1° (if registered in Belgium), 5°, 6° and 15° to 18° Brussel Fiscaliteit grants the derogation itself from the data of art. 17, 1° and 5°, and publishes the derogations on its website. The record does not state this limit, so a keeper in those groups would wrongly be told to apply.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Limit the request, decision period and renewal to the listed points of art. 5 § 2, and state the derogations granted without a request as a separate rule.",
+          "evidenceIds": ["e3", "e9"],
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Split into seven records. The request record is limited to the listed points of art. 5 § 2 and a separate record states the derogations granted without a request.",
+          "resolutionEvidence": [
+            "p-756546e065983f62f9a84f8a",
+            "p-99d42a57000233a4893b95ad",
+            "p-2870a172cbab2cf97a27f60d",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-c3c607b823e188b555f77704",
+            "p-08b48fca1c29a01c1fee4e64",
+            "p-ec80f3dd519626048657ef42",
+            "p-94baebafd2c2700b70257f14"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins separate rules with their own actor, trigger and period: the prior request with documents; the decision of Brussel Fiscaliteit within 62 days and refusal by silence; the risk of a fine until the decision; the appeal within 30 days; the five-year validity and the renewal three months before expiry; and the duty to report at once when the conditions are no longer met. They cannot be reviewed or used separately, and the single actor (the applicant) does not fit the authority's decision period.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into records for request and decision, appeal, validity and renewal, and the reporting duty, each with its own actor and period.",
+          "evidenceIds": ["e3", "e5", "e7", "e9"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into seven records: request, decision period, fine while the request is pending, derogations without a request, appeal, validity and renewal, and the duty to report, each with its own actor and period.",
+          "resolutionEvidence": [
+            "p-756546e065983f62f9a84f8a",
+            "p-99d42a57000233a4893b95ad",
+            "p-2870a172cbab2cf97a27f60d",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-c3c607b823e188b555f77704",
+            "p-08b48fca1c29a01c1fee4e64",
+            "p-ec80f3dd519626048657ef42",
+            "p-94baebafd2c2700b70257f14"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "\"Filed beforehand\" rests on the first sentence of art. 8, which is not quoted. The electronic form, with paper only when electronic communication fails, is not mentioned.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Quote the first two sentences of art. 8 and state the form.",
+          "resolutionNote": "The request record quotes the first two sentences of art. 8 and states the electronic form with paper as the exception.",
+          "resolutionEvidence": [
+            "p-756546e065983f62f9a84f8a",
+            "p-99d42a57000233a4893b95ad",
+            "p-2870a172cbab2cf97a27f60d",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-c3c607b823e188b555f77704",
+            "p-08b48fca1c29a01c1fee4e64",
+            "p-ec80f3dd519626048657ef42",
+            "p-94baebafd2c2700b70257f14"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record says arts. 3.2.16, 3.2.23 and 3.4.1/1 of the Code were not read, although they are archived in brussels-air-climate-energy-code-2013. Art. 3.2.23 § 2 requires the appeal to state reasons, on the same 30-day period.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Read these articles and add the duty to give reasons to the appeal rule.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Art. 3.2.23 of the archived Code was read; the appeal record states the duty to give reasons and the loss of the right after 30 days.",
+          "resolutionEvidence": [
+            "p-756546e065983f62f9a84f8a",
+            "p-99d42a57000233a4893b95ad",
+            "p-2870a172cbab2cf97a27f60d",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-c3c607b823e188b555f77704",
+            "p-08b48fca1c29a01c1fee4e64",
+            "p-ec80f3dd519626048657ef42",
+            "p-94baebafd2c2700b70257f14"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Since the quotations were moved to the new copy, each pair of quotations points to the same passage of the same source with the same text. The timing item and the first limitation still say that two archived copies are quoted.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Keep one quotation per pair, renumber the evidence references and say that one archived copy (brussels-lez-decree-2018-consolidated-2026-11) is quoted.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Each successor quotes every passage once and names the one archived copy that is quoted.",
+          "resolutionEvidence": [
+            "p-756546e065983f62f9a84f8a",
+            "p-99d42a57000233a4893b95ad",
+            "p-2870a172cbab2cf97a27f60d",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-c3c607b823e188b555f77704",
+            "p-08b48fca1c29a01c1fee4e64",
+            "p-ec80f3dd519626048657ef42",
+            "p-94baebafd2c2700b70257f14"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "The record has no structured validity period. The start dates appear only as amendment marks in the passages or in the text of the timing items.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add legalValidity from the amendment marks of the quoted articles; keep UNKNOWN where the text gives none.",
+          "resolutionNote": "Each successor has a legalValidity from the amendment marks, with UNKNOWN where the text gives none.",
+          "resolutionEvidence": [
+            "p-756546e065983f62f9a84f8a",
+            "p-99d42a57000233a4893b95ad",
+            "p-2870a172cbab2cf97a27f60d",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-c3c607b823e188b555f77704",
+            "p-08b48fca1c29a01c1fee4e64",
+            "p-ec80f3dd519626048657ef42",
+            "p-94baebafd2c2700b70257f14"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The decree of 17 September 2026 (brussels-lez-amendment-2026-09-17) changes only the name of the authority to the tax department of Atlas.brussels, on the date the minister sets or at the latest on 1 January 2027. It is archived, but the record says it was not checked.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the rename and its start date in the limitations.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Each successor states the new name of the authority and its start date, with quotations of arts. 29 and 48 of the decree of 17 September 2026.",
+          "resolutionEvidence": [
+            "p-756546e065983f62f9a84f8a",
+            "p-99d42a57000233a4893b95ad",
+            "p-2870a172cbab2cf97a27f60d",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-c3c607b823e188b555f77704",
+            "p-08b48fca1c29a01c1fee4e64",
+            "p-ec80f3dd519626048657ef42",
+            "p-94baebafd2c2700b70257f14"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins rules of art. 8 with different actors and triggers: Brussel Fiscaliteit must decide within 62 days from the seventh day after receipt, silence being a refusal (authority duty; the same rule in COBRACE art. 3.2.23 § 1 is lk-81aea9df-539a-4573-9f86-473fe6a61a75); a fine can be incurred until a final decision; the applicant may appeal in writing to the director-general within 30 days (applicant right; cf. COBRACE objection record lk-209aa1f8-6c41-4eeb-b995-3de354e8ee61); the derogation is valid five years while conditions are met; renewal must be requested at least three months before expiry; and the applicant must report at once when conditions are no longer met. These are independently amendable deadlines and duties (the five years was itself amended in 2020).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5", "e7", "e9"],
+          "proposedCorrection": "Keep as SPLIT history; create successors for (1) the 62-day decision term and tacit refusal, with the fine exposure until a final decision as a condition (relate to lk-81aea9df); (2) the 30-day written appeal to the director-general (relate to lk-209aa1f8); (3) five-year validity and the renewal request at least three months before expiry; (4) the duty to report without delay when the conditions are no longer met.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into seven records: request, decision period, fine while the request is pending, derogations without a request, appeal, validity and renewal, and the duty to report, each with its own actor and period.",
+          "resolutionEvidence": [
+            "p-756546e065983f62f9a84f8a",
+            "p-99d42a57000233a4893b95ad",
+            "p-2870a172cbab2cf97a27f60d",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-c3c607b823e188b555f77704",
+            "p-08b48fca1c29a01c1fee4e64",
+            "p-ec80f3dd519626048657ef42",
+            "p-94baebafd2c2700b70257f14"
+          ]
+        },
+        {
+          "id": "f9",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation still says that two archived Justel copies (brussels-lez-decree-2018 and brussels-lez-decree-2018-consolidated-2026-11) are quoted, but after the evidence repair every quotation cites only brussels-lez-decree-2018-consolidated-2026-11 (e1 and e2 are now the same quotation from the same passage). The note is stale.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Say that all quotations come from brussels-lez-decree-2018-consolidated-2026-11 (text consolidated to 9 July 2026) and drop the duplicated evidence entry.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Each successor names the one archived copy that is quoted, and every passage is quoted once.",
+          "resolutionEvidence": [
+            "p-756546e065983f62f9a84f8a",
+            "p-99d42a57000233a4893b95ad",
+            "p-2870a172cbab2cf97a27f60d",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-c3c607b823e188b555f77704",
+            "p-08b48fca1c29a01c1fee4e64",
+            "p-ec80f3dd519626048657ef42",
+            "p-94baebafd2c2700b70257f14"
+          ]
+        },
+        {
+          "id": "f10",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins the applicant's duty to file with supporting documents, Brussel Fiscaliteit's 62-day decision term with silence as refusal, the possibility of a fine until a final decision, the 30-day written appeal, the five-year validity, the renewal term and the duty to report loss of conditions. These have different actors (applicant, authority), triggers and terms, and were amended separately (five years in 2020).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into: (a) prior e-form request with supporting documents, limited to the categories listed in art. 8 first paragraph; (b) 62-day decision term from the seventh day after receipt and silence as refusal (link lk-81aea9df-539a-4573-9f86-473fe6a61a75, the Code rule); (c) fine possible until the final decision; (d) written appeal to the director-general within 30 days from the seventh day after the refusal; (e) five-year validity while conditions are met and renewal at least three months before expiry; (f) duty to report without delay when conditions are no longer met. Keep this record as SPLIT history.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e3", "e5", "e7", "e9"],
+          "resolutionNote": "Split into seven records: request, decision period, fine while the request is pending, derogations without a request, appeal, validity and renewal, and the duty to report, each with its own actor and period.",
+          "resolutionEvidence": [
+            "p-756546e065983f62f9a84f8a",
+            "p-99d42a57000233a4893b95ad",
+            "p-2870a172cbab2cf97a27f60d",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-c3c607b823e188b555f77704",
+            "p-08b48fca1c29a01c1fee4e64",
+            "p-ec80f3dd519626048657ef42",
+            "p-94baebafd2c2700b70257f14"
+          ]
+        },
+        {
+          "id": "f11",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says a derogation request is filed beforehand; art. 8, first paragraph limits the prior electronic request to the categories of art. 5 § 2, 1° (vehicle not registered in Belgium), 2°, 2°/1, 3°, 4° and 7° to 14°, while derogations for 1° (registered in Belgium), 5°, 6° and 15° to 18° are granted on the basis of art. 17 data and published on the website.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the category limit in successor (a).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Split into seven records. The request record is limited to the listed points of art. 5 § 2 and a separate record states the derogations granted without a request.",
+          "resolutionEvidence": [
+            "p-756546e065983f62f9a84f8a",
+            "p-99d42a57000233a4893b95ad",
+            "p-2870a172cbab2cf97a27f60d",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-c3c607b823e188b555f77704",
+            "p-08b48fca1c29a01c1fee4e64",
+            "p-ec80f3dd519626048657ef42",
+            "p-94baebafd2c2700b70257f14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2870a172cbab2cf97a27f60d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08b48fca1c29a01c1fee4e64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec80f3dd519626048657ef42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94baebafd2c2700b70257f14",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f",
+      "inputSha256": "895ceb42ae599ffc43d43251f30d5ed8bef21a46bd6030671e7f4a88e25290f6",
+      "outputSha256": "8c5fe61edec25b2b5a80aacfa0c1b476393de463a097d1752d08f70babec4c79",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record lists the extensions and suspensions of the art. 178 periods and draws the deemed refusal from them, but omits the extension of art. 177 § 3, second subparagraph, a): when the fire service (DBDMH/SIAMU) sends its opinion late, the period within which the permitting authority must decide is extended by the number of days of delay. The fire service is consulted in principle on every application (art. 177 § 2, 1°), so this affects the ordinary case. Without it, the date of the deemed refusal under art. 178/1, and so the start of the appeal period, can be calculated too early.",
+          "proposedCorrection": "Add the art. 177 § 3, a) extension as an exception with its quotation, qualify the title and the default timing, and refer to lk-c1b779b8-8bc2-41a0-859b-4d054b46736c.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e3", "e8"],
+          "resolution": "RESOLVED",
+          "id": "f1",
+          "resolutionNote": "The art. 177 § 3 extension for a late fire service opinion is added as an exception with its quotation, and to the title, default timing and quantities, with a reference to lk-c1b779b8.",
+          "resolutionEvidence": ["e4", "e5", "e16", "e26", "e27", "e28"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/5/text",
+          "explanation": "Art. 197/19 § 1, second subparagraph, limits chapter IIIter for property under art. 123/2 § 1, 3° (on the safeguard list, protected, or under a listing or protection procedure) to the solar-only applications of 1°. The exception describes chapter IIIter as covering solar and heat-pump installations in general, without saying that heat-pump and combined applications for such property keep the ordinary art. 178 periods.",
+          "proposedCorrection": "Add the restriction for property under art. 123/2 § 1, 3°.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e14", "e22"],
+          "resolution": "RESOLVED",
+          "id": "f2",
+          "resolutionNote": "The chapter IIIter exception now states the limit of art. 197/19 § 1, second paragraph, for listed and protected property, with quotations.",
+          "resolutionEvidence": ["e4", "e5", "e16", "e26", "e27", "e28"]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The quotation(s) e4, e5, e16 still stop where the earlier damaged file had lost a character: e4 and e5 end at \"begeleidingscomit\" and e16 at \"cre\", in the middle of a word, so e4 and e5 do not show the operative words on the start and extension of the period. The new copy has the full, readable sentence, so the cut is no longer needed.",
+          "proposedCorrection": "Quote the full sentence from the new copy.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e4", "e5", "e16"],
+          "resolution": "RESOLVED",
+          "id": "f3",
+          "resolutionNote": "e4, e5 and e16 now quote the full sentences from the readable copy.",
+          "resolutionEvidence": ["e4", "e5", "e16", "e26", "e27", "e28"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-575aaf4277002fbabb4d47c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392d59bfce48ec35df9dbe03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29201f2b12cd9975d529ee4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64f96c328452505fd58f69a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed8679f4b90e192ed02150e1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-795a4740-e72d-4e6d-9140-d53c55624b16",
+      "inputSha256": "0de1d94c02e03c2272c86432133eeee9b13e81a1f45eef83b81d9de33565db57",
+      "outputSha256": "88433e5e012cf15d9a82849576dec02d45fb51a4da14e9bd3e340887d8e02c84",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says that art. 312 secures the costs by a legal mortgage. Art. 312 secures the claim arising from the execution of a judgment ('tenuitvoerlegging van het vonnis'); it does not literally name the costs of ex officio execution under art. 305 § 2.",
+          "proposedCorrection": "State what art. 312 literally secures and leave open whether it covers the art. 305 § 2 costs.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation now states what art. 312 literally secures and leaves open whether it covers the costs of art. 305 § 2.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The power to sell, transport, store or destroy materials is an additional power, not a condition for the ex officio works or the repayment.",
+          "proposedCorrection": "Move it to the action or the limitations.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The power over the materials is moved from the conditions to the action.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0bcf817923ee73e712d3411",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-9d18b865-dd40-4f00-9250-88f7a78b68e0",
+      "inputSha256": "e67533133726ec48b483af4d97fe3d48b9eacb280125aed2b04722c64b3cf97a",
+      "outputSha256": "5b4c4afee5c5ad4ece8bf9be4f4674e154730c7cbe054a8da00e79f136c67934",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "The only scope condition is that the property belongs to protected heritage. Art. 236 applies all effects of protection, and so the art. 232 prohibitions, also to property for which a protection procedure is under way, for the duration of that procedure, from publication of the decision to open it in the Belgian Official Gazette or from its earlier notification to the owner. The record mentions pending procedures only for the offence of art. 300, 5°, in a limitation. As worded, a contractor could conclude that demolition is not prohibited while the procedure is pending.",
+          "proposedCorrection": "Add the art. 236 extension with its start and duration as a scope condition, quoted from the new copy, and qualify the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "id": "f1",
+          "resolutionNote": "Art. 236 is added as a scope condition with its start and duration, quoted from the readable copy, and the title names property under a protection procedure.",
+          "resolutionEvidence": ["e8"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title allows a move when material preservation absolutely requires it, without the second, cumulative requirement of guarantees for dismantling, transfer and reconstruction. The exception states both.",
+          "proposedCorrection": "Add the guarantees to the title.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e3"],
+          "resolution": "RESOLVED",
+          "id": "f2",
+          "resolutionNote": "The title now names the guarantees for dismantling, transfer and reconstruction.",
+          "resolutionEvidence": ["e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0af9477a16e33c68affd5b9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-be573282-3935-44a6-9303-99645a289248",
+      "inputSha256": "2b34bb0e848d6de7e3d792d4c06f809f558cef878259687558d8fd25954fe318",
+      "outputSha256": "293958c064fd885e67977a9dceb8a1834b66b7a5a74d884dff1089c6789a75f4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "The condition limits the rule to projects in annex A. Under art. 175/21 the Government may also order an impact study for an annex B project, in exceptional circumstances and on a reasoned recommendation of the consultation committee; the procedure then continues under arts. 175/5 and following, which include art. 175/8. The minimum contents therefore also apply to that study, but the record excludes it.",
+          "proposedCorrection": "Add the art. 175/21 route to the condition and title, with its quotation.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e7"],
+          "resolution": "RESOLVED",
+          "id": "f1",
+          "resolutionNote": "The art. 175/21 route for annex B projects is added to the scope condition and the title, with quotations.",
+          "resolutionEvidence": ["e9", "e10", "e11", "e12", "e13", "e14"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The art. 205 § 2 exemption (certificate already assessed) and the art. 175/1 § 6 limit on what must be assessed again are not mentioned.",
+          "proposedCorrection": "Refer to lk-50472125-f40c-4fac-849b-855fe40a869f and add art. 175/1 § 6.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "id": "f2",
+          "resolutionNote": "The art. 205 § 2 exemption (with a reference to lk-50472125) and the art. 175/1 § 6 limit are added as exceptions with quotations.",
+          "resolutionEvidence": ["e9", "e10", "e11", "e12", "e13", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2935b3554a9df53d7a722a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a6ac01a69d6f69ae2216960",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e695e24fd2478a02ea3febe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-cfe26579-a09c-42a8-9621-a45ddd3f75b3",
+      "inputSha256": "5e09a39cb51d6e35e12e81708b6221633703209fcd52a17d18fc1354c885907c",
+      "outputSha256": "a28014c4b7a9966d5a2c54cf68ea4c0b8366210274053d4ec3b28f5c0ca6e64f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1/text",
+          "explanation": "Art. 197/19 § 1, second subparagraph, limits chapter IIIter for property under art. 123/2 § 1, 3° (on the safeguard list, protected, or under a listing or protection procedure) to the solar-only applications of 1°. The title and this exception say that all heat-pump and combined applications of art. 197/19, 1° to 3° skip the advisory bodies since 20 August 2026. For such property that is wrong: art. 177 § 2 still applies to heat-pump and combined applications, including the consultation of Brussels Mobility where the works touch roads or public space.",
+          "proposedCorrection": "Add the second subparagraph of art. 197/19 § 1 and art. 123/2 § 1, 3° with quotations, and qualify the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e6", "e7", "e9", "e10"],
+          "resolution": "RESOLVED",
+          "id": "f1",
+          "resolutionNote": "The limit of art. 197/19 § 1, second paragraph, for property under art. 123/2 § 1, 3° is added to the exception and the title, with quotations of both articles.",
+          "resolutionEvidence": ["e13", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-64f96c328452505fd58f69a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed8679f4b90e192ed02150e1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-d10a5c87-8c07-4a60-9b74-d1321434d7e8",
+      "inputSha256": "47448fc86350bab535bfef6af842dc99790eaae02fee583552e627380c351283",
+      "outputSha256": "53f654149126b005cf376cd1ae330582ba035c30b3cfaa341c53a24b95026694",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "The condition limits the rule to projects in annex A. Under art. 175/21 § 2, when the Government orders an impact study for an annex B project in exceptional circumstances, the procedure continues under arts. 175/5 and following. The steering committee then takes the same decisions for that project, which the record excludes.",
+          "proposedCorrection": "Add the art. 175/21 route to the condition and title, with its quotation, and say that the text does not state how the fifteen days are counted there.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e6"],
+          "resolution": "RESOLVED",
+          "id": "f1",
+          "resolutionNote": "The art. 175/21 route for annex B projects is added to the scope condition and the title, with quotations, and a limitation says that the counting of the fifteen days is not stated there.",
+          "resolutionEvidence": ["e8", "e9", "e10", "e11"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The art. 205 § 2 exemption (certificate already assessed) is not mentioned.",
+          "proposedCorrection": "Refer to lk-50472125-f40c-4fac-849b-855fe40a869f.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "id": "f2",
+          "resolutionNote": "The art. 205 § 2 exemption is added as an exception, with a reference to lk-50472125.",
+          "resolutionEvidence": ["e8", "e9", "e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2935b3554a9df53d7a722a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a6ac01a69d6f69ae2216960",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-d1debbad-1d85-4564-8893-8d95e5736f30",
+      "inputSha256": "051d5b474f34054a72fa32238f73b2a82a67fac8b1dcf1edeb498ebc4b4d8e54",
+      "outputSha256": "95b631c43cbee8c3864fb3e30bc3f34ac23e15215f1148b3f67383ec70f910f4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1/text",
+          "explanation": "Art. 197/19 § 1, second subparagraph, limits chapter IIIter for property under art. 123/2 § 1, 3° (on the safeguard list, protected, or under a listing or protection procedure) to the solar-only applications of 1°. The exception says that all applications of art. 197/19 § 1, 1° to 3° skip the art. 237 advice since 20 August 2026. For a property in the safeguard zone that is itself listed, protected or under such a procedure, heat-pump and combined applications still need the advice of the Royal Commission and of the consultation committee. The record overstates an exemption from heritage advice.",
+          "proposedCorrection": "Add the restriction with quotations of art. 197/19 § 1, second subparagraph, and art. 123/2 § 1, 3°.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e6"],
+          "resolution": "RESOLVED",
+          "id": "f1",
+          "resolutionNote": "The limit of art. 197/19 § 1, second paragraph, for property under art. 123/2 § 1, 3° is added to the exception, with quotations of both articles.",
+          "resolutionEvidence": ["e8", "e9", "e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-64f96c328452505fd58f69a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed8679f4b90e192ed02150e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9749a58b754ce73a6f3aaa39",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-1de6f9ee-c260-4dac-8985-d47d00937c19",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema and archived evidence valid for every record"
+    },
+    {
+      "command": "validate.history fr-c47dd02c-456f-4786-ba5c-83afbb630ae3",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "only the required improvement chain is noted, which this result supplies"
+    }
+  ]
+}
