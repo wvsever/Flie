@@ -1,0 +1,517 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e68ba714c385514564449c94",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0e399c6dbbf4d0dd43285f8e9e052b08b8194650",
+  "startedAt": "2026-12-25T22:17:02Z",
+  "completedAt": "2026-12-25T22:30:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    }
+  ],
+  "assigned": [
+    "lk-89cb50ab-75fa-4001-ae1b-076790a38d5b",
+    "lk-a4d9000f-0b2a-40f6-a23c-4ca81fed03b5",
+    "lk-a540a991-9766-44b2-b878-8815f76c6342",
+    "lk-a8c8df04-c544-4536-b622-fb73530bb751"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-89cb50ab-75fa-4001-ae1b-076790a38d5b",
+      "inputSha256": "8c8a4ec2926e6eecb1b9c486414cae6d8c2bbe0a679d02c3b5e0bf9604d13ae0",
+      "outputSha256": "85ec3d84c1a772f044e8d28867c3189fdf90ad3e3557f919660c78f3e6f9cf80",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b lp-35226ab5 f1] The record states the § 9 prohibition without the derogation in the same section: art. 5.16.4.4.0, 6° (version from 1 October 2019, still the only version listed in the 13 December 2026 consolidation) lets the environmental permit impose conditions that deviate from subsection 5.16.4.4 for refuelling motor vehicles that stay within the company and are refuelled on site with LPG, and art. 5.16.4.4.10 § 2 says the same for the whole section. That is exactly the company-own LPG fuelling point that the record's limitations flag as the relevant construction case, so the rule as stated may be displaced by permit conditions there and the omission changes its applicability.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add an exception quoting art. 5.16.4.4.0, 6° (passage p-856abbf196f87981d9073c1f) and, if wanted, art. 5.16.4.4.10 § 2 (p-a04747077dacd459c98c6ed1): for refuelling motor vehicles that stay within the company and are refuelled on site with LPG, the environmental permit may impose conditions deviating from this subsection/section; state that whether a given permit does so is not known. Keep the rest unchanged.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading art. 5.16.4.4.0 (version from 1 October 2019): 6° says 'in de omgevingsvergunning ... kunnen voor het bevoorraden van motorvoertuigen die binnen het bedrijf blijven en die ter plaatse met lpg worden bevoorraad, voorwaarden worden opgelegd die afwijken van deze subafdeling'; art. 5.16.4.4.7 lies in subsection 5.16.4.4 (table of contents). Added as an exception quoting 6° (e9, e10) with the similar clause of art. 5.16.4.4.10 § 2 (e11), stating that whether a given permit uses it is unknown and that the reach of 'onderhavige afdeling' in art. 5.16.4.4.10 § 2 is not settled. Codex 13 December 2026 lists both articles only as 01/10/2019 - ... with identical wording. The rest of the record is unchanged.",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "e11",
+            "p-856abbf196f87981d9073c1f",
+            "p-a04747077dacd459c98c6ed1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-856abbf196f87981d9073c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a04747077dacd459c98c6ed1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d79e3cfab5097dc64ab6660",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13) were used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: permit derogation of art. 5.16.4.4.0, 6° added as an exception; review was already null."
+    },
+    {
+      "propositionId": "lk-a4d9000f-0b2a-40f6-a23c-4ca81fed03b5",
+      "inputSha256": "cad3d0b48ce68e5bb09e85def3bf92f9fb312f785ab028b1cdd42fc8e8da3dba",
+      "outputSha256": "67ceedae0bfb552b8712d38af559bc97a244ac7a6bfe2f59c00e451cfdd43385",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus claude-w25-rev-a lp-5467706a f1] Art. 4.1.4.2 VLAREM II (version from 23 February 2017, part 4 general conditions that apply to all classified installations under art. 3.1.1 § 1) requires the operator to keep the data of every registration duty imposed by VLAREM II, registers included, available to the supervisor and to retain them for at least 5 years. The art. 5.6.1.1.7 register is such a registration duty. The record states only the one-month on-site period and its limitation questions what that month means, without the linked 5-year retention; a reader could treat the register as disposable after one month.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add to timing/limitations (or a DEPENDS_ON link to lk-ad3e1b94) that art. 4.1.4.2 requires the register data to be retained for at least 5 years and kept available to the supervisor; state that the one-month period concerns availability on site and that its relation to the general 5-year retention is not otherwise settled by the text.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Art. 4.1.4.2 (version from 23 February 2017, Codex 13 December 2026: 23/02/2017 - ...) reads 'De exploitant houdt de gegevens met betrekking tot de door dit reglement ... opgelegde meet- en registratieverplichtingen, met inbegrip van de registers en balansen, ter beschikking van de toezichthouder en bewaart ze gedurende ten minste 5 jaar.' Quoted as e11/e12, added to timing and quantities, the one-month period described as on-site availability, the limitation says the text does not otherwise settle how the two periods relate, and a DEPENDS_ON edge to lk-ad3e1b94 was added (schema 1.2.0).",
+          "resolutionEvidence": ["e3", "e11", "e12", "p-6ed2c2c1a5ff86665f3982d6"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a lp-5467706a f2] 'Ingedeeld in klasse 1' is ambiguous (class of the rubric 6.4 store alone or of the whole installation); the limitation flags it, but the title and condition read as if settled.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mirror the limitation's open question in the condition text.",
+          "resolutionNote": "The first condition now states that whether 'klasse 1' is the class of the rubric 6.4 store or of the installation as a whole is not settled.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-b lp-5467706a f1] The record gives 'Retention on site: at least 1 month' as the retention rule, and its limitation treats the one-month period as the only open retention question. Art. 4.1.4.2 of VLAREM II (version from 23 February 2017, record lk-ad3e1b94) requires the operator to keep the data of measurement and registration duties imposed by VLAREM II, including registers, available to the supervisor and to retain them for at least 5 years. The art. 5.6.1.1.7 register is such a registration duty, so the one-month period in § 2 is the minimum on-site availability period, not the retention period. Without this link, a reader could conclude that the register may be discarded after one month.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Rename the quantity 'On-site availability to the supervisor: at least 1 month (art. 5.6.1.1.7 § 2)'. Add a condition or limitation stating that art. 4.1.4.2 requires the register data to be retained for at least 5 years, and add a DEPENDS_ON relationship to lk-ad3e1b94.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same change as f1: quantity reads 'On-site availability to the supervisor: at least 1 month (art. 5.6.1.1.7 § 2); retention of the register data: at least 5 years (art. 4.1.4.2)', the 5-year retention is a timing entry quoting art. 4.1.4.2, and DEPENDS_ON lk-ad3e1b94 was added.",
+          "resolutionEvidence": ["e3", "e11", "e12", "p-6ed2c2c1a5ff86665f3982d6"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a lp-d5e2fd74 f1] Art. 5.6.1.1.1 § 2 excludes short-term storage linked to transport (including loading and unloading) from section 5.6.1; the record states the § 1 scope only.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention the art. 5.6.1.1.1 § 2 exclusion of short-term transport-related storage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 5.6.1.1.1 § 2 (version from 1 June 2015) quoted as e14/e15 and stated as an exception, including its second paragraph bringing regular short-term stores in ports, quays and railway yards back under the rules; § 1 scope added as a quoted condition (e13).",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e15",
+            "p-3635f90ffdd36990cb507b64",
+            "p-deeabd71f8da32adc8be24fc"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ed2c2c1a5ff86665f3982d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9f61c82ddf76f187b9da439",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2299fb3f49a03d011abafa7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ad3e1b94-394b-447d-a5f3-f3181d59fe07": "d725c01ca42de0a8458dfa4875d320db991b330c954a29aa4c6c9ba939b190a1"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13) were used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: schema 1.1.0 -> 1.2.0 for the DEPENDS_ON edge; formal review no longer binds the new digest and is set to null; secondOpinions kept."
+    },
+    {
+      "propositionId": "lk-a540a991-9766-44b2-b878-8815f76c6342",
+      "inputSha256": "d23d0d6c1381cbc5c35f6d61a5fe2a0ca9b41fa66f66b9e9fadd5456a3c865ff",
+      "outputSha256": "5c7cf68c00a956b3987fe1d9966fa4fd355b0637b1f2cf9e08855b609372b8ce",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-b92de4f0-b63c-48fc-906e-f722a023b1d5",
+        "lk-d50504ea-2ba6-4851-b9d4-a1cf0fd2c994"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-a lp-5467706a f1] The record joins two independently amendable obligations of art. 5.55.1.3 with different triggers and consequences: § 1 (on taking a borehole, its installation or a part out of service, always seal the aquifer exposure with impermeable material) and § 2 (fill a decommissioned borehole according to annex 5.53.1 where it is a potential danger to groundwater quality). No reason for the non-split is given.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into one record for § 1 and one for § 2, retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. The reviewers differ (one MAJOR split request, two MINOR atomicity remarks, one justified non-split). The text supports a split: § 1 applies whenever 'de exploitant een boorgat of de erin aangebrachte installatie of een onderdeel ervan, buiten dienst stelt', while § 2 applies only 'als het een potentieel gevaar betekent voor de kwaliteit van het grondwater' and has its own method (annex 5.53.1). Split by paragraph into lk-b92de4f0-b63c-48fc-906e-f722a023b1d5 (§ 1) and lk-d50504ea-2ba6-4851-b9d4-a1cf0fd2c994 (§ 2); each carries the rubric 55 scope of art. 5.55.1.1 and SPLIT_FROM; the original is marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-7d06dd26fbb65b7964bf56f8",
+            "p-292b8c8bc6effe3f6e6bd3ef"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a lp-5467706a f2] § 3 (two days' advance notice of constructing or filling a boring subject to permit or notification) has no record of its own; the proposition on art. 5.53.5.2 only mentions it. Art. 5.55.1.2 (version from 6 October 2024) also requires decommissioning of a boring to be done by a VLAREL-recognised drilling company, which is relevant context for the actor.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Note that § 3 is unproposed and mention the recognised-driller requirement of art. 5.55.1.3's neighbour art. 5.55.1.2.",
+          "resolutionNote": "Both successors state that § 3 (two days' advance notice) is not stated in them and that lk-2a600532 mentions it, and name the recognised-driller rule of art. 5.55.1.2 (version from 6 October 2024), stated in lk-7535fbb8.",
+          "resolutionEvidence": ["p-3c70bc5d0260b18722a80c34", "p-0293e28ca101d7915fcc3061"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b lp-5467706a f1] Art. 5.55.1.2 (version from 6 October 2024) requires that, from 1 January 2015, taking a boring out of service ('buiten dienst stellen van een boring') is done only by a drilling company recognised under VLAREL for the relevant discipline, unless the activity is excluded from that discipline's scope. This matters to a contractor that decommissions dewatering wells. The record also says annex 5.53.1 was not read, although the repository now archives it as flemish-vlarem-ii-annex-5-53-1-gazette-2009-01-27 (parts 1-2).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation or relationship pointing to art. 5.55.1.2 (recognised drilling company) and update the annex 5.53.1 limitation to name the archived copy.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Successors cite the recognised-driller rule (lk-7535fbb8). The § 2 successor names the archived annex 5.53.1 Gazette scan (flemish-vlarem-ii-annex-5-53-1-gazette-2009-01-27 parts 1-2) and states that its filling and closing method was not read for that record.",
+          "resolutionEvidence": ["p-0293e28ca101d7915fcc3061", "p-292b8c8bc6effe3f6e6bd3ef"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus claude-w25-rev-a lp-d5e2fd74 f1] The scope (art. 5.55.1.1: chapter 5.55 applies to rubric 55 installations) is stated without evidence, and art. 5.55.1.2 (version from 6 October 2024), which requires that taking a boring out of service is done only by a VLAREL-recognised drilling company from 1 January 2015, is not mentioned although it governs who performs the decommissioning.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Quote art. 5.55.1.1 for scope and add a limitation or link on art. 5.55.1.2 (recognised drilling company).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Each successor quotes art. 5.55.1.1 ('Dit hoofdstuk is van toepassing op de inrichtingen, vermeld in rubriek 55 van de indelingslijst.') as a condition and refers to the art. 5.55.1.2 recognised-driller record.",
+          "resolutionEvidence": ["p-b006366cb1108faae43652c3", "p-0293e28ca101d7915fcc3061"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a lp-d5e2fd74 f2] The limitation says force was not verified; the archived Codex consolidation of 13 December 2026 lists art. 5.55.1.3 only as (26/11/2022 - ...) with the same text.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Record the Codex 13 December 2026 force check.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Successors record the force check: Codex 13 December 2026 lists art. 5.55.1.3 only as 26/11/2022 - ... with the same wording (compared line by line).",
+          "resolutionEvidence": ["p-7381abcb682cd388c348ec47"]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b lp-d5e2fd74 f1] The record joins § 1 (cover the aquifer exposure with impermeable material whenever a borehole is taken out of service) and § 2 (fill it under annex 5.53.1 only where it is a potential danger to groundwater quality). Both concern the same decommissioning event and actor and the condition is stated separately, so the Boolean logic stays clear, but they are two duties with different triggers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Consider splitting § 1 and § 2 into two records at the next improvement.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. The reviewers differ (one MAJOR split request, two MINOR atomicity remarks, one justified non-split). The text supports a split: § 1 applies whenever 'de exploitant een boorgat of de erin aangebrachte installatie of een onderdeel ervan, buiten dienst stelt', while § 2 applies only 'als het een potentieel gevaar betekent voor de kwaliteit van het grondwater' and has its own method (annex 5.53.1). Split by paragraph into lk-b92de4f0-b63c-48fc-906e-f722a023b1d5 (§ 1) and lk-d50504ea-2ba6-4851-b9d4-a1cf0fd2c994 (§ 2); each carries the rubric 55 scope of art. 5.55.1.1 and SPLIT_FROM; the original is marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-7d06dd26fbb65b7964bf56f8",
+            "p-292b8c8bc6effe3f6e6bd3ef"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7381abcb682cd388c348ec47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d06dd26fbb65b7964bf56f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-292b8c8bc6effe3f6e6bd3ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b006366cb1108faae43652c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c70bc5d0260b18722a80c34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13) were used.",
+        "Annex 5.53.1 (flemish-vlarem-ii-annex-5-53-1-gazette-2009-01-27 parts 1-2, Gazette scan): not read for this improvement."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into two successors (review null, no secondOpinions). The original moves to schema 1.2.0 for its lifecycle, keeps its secondOpinions, and its formal review no longer binds the new digest and is set to null. No record in the corpus has a typed relationship to this record."
+    },
+    {
+      "propositionId": "lk-a8c8df04-c544-4536-b622-fb73530bb751",
+      "inputSha256": "4f89f582e3f9e551fb398790e1a24eb0ffdf2820894f271860f090756638da1d",
+      "outputSha256": "3235da46da3315a7a5550053e2520f46105e53197d1a66b7bbd19fc56526c647",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b lp-5467706a f1] The record states the bund capacities of art. 5.17.4.3.7 without the transitional rules of the same subsection. Art. 5.17.4.3.20 § 1 (version from 23 February 2017) disapplies the subsection's rules on the bund (inkuiping) for above-ground tanks that were first classified under rubric 17.2 or 17.3 on 1 June 2015. Its § 4 requires only tanks outside a tank park to meet art. 5.17.4.3.7 by 1 June 2020, unless the permit says otherwise. Art. 5.17.4.3.19 (version from 6 December 2026) has its own regime for existing tanks: § 5 exempts the construction and liquid-tightness of tank-park bunds, and § 7 makes existing tanks outside a tank park meet the former arts. 5.17.3.6 to 5.17.3.8 as applicable before 1 June 2015. Depot tanks of construction companies are often old, so these exceptions change whether the stated capacities apply.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions citing art. 5.17.4.3.20 §§ 1 and 4 and art. 5.17.4.3.19 §§ 5 and 7, add an EXCEPTION_TO relationship from lk-c298397c (which records art. 5.17.4.3.20), and limit the title to new tanks or tanks not covered by those transitional rules.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading arts. 5.17.4.3.19 (version from 6 December 2026), 5.17.4.3.20 (version from 23 February 2017) and 3.2.3.3 (version from 5 September 2016); Codex 13 December 2026 has the same wording and no later versions. Added quoted exceptions: art. 5.17.4.3.19 § 1 (existing tanks, definition in lk-086af440), § 5 ('met uitzondering van ... 2° de bouw en de vloeistofdichtheid van de inkuiping van tankenparken', stated literally, its reach to bund capacity left open), § 6 (replacement tanks) and § 7 (existing tanks outside a tank park: former arts. 5.17.3.6-5.17.3.8 as applicable before 1 June 2015, not archived, unknown); art. 5.17.4.3.20 § 1 (bund rules not applicable to tanks first classified on 1 June 2015), § 2, § 4 (outside a tank park: art. 5.17.4.3.7 by 1 June 2020 unless the permit says otherwise) and § 7 (both subparagraphs); art. 3.2.3.3 as timing (art. 5.17.4.3.7 for existing storage from 1 June 2018). Title narrowed; DEPENDS_ON edges to lk-086af440 and lk-a5850cbb. An EXCEPTION_TO edge from the transitional records would sit on unassigned records (lk-c298397c is SPLIT; its successor lk-a5850cbb holds art. 5.17.4.3.20) and was not added.",
+          "resolutionEvidence": [
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "p-ca8ab011699a36bf880a2977",
+            "p-547f0786e1f04932729c69b5",
+            "p-9f4f9d1c26069a75f657aa5c",
+            "p-93f969338ba0a6e5517597ce",
+            "p-893ab63fd4143c759914c6dc"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a lp-d5e2fd74 f1] The capacity rule is stated as applying to every store, but the same subsection limits it in time and scope: art. 5.17.4.3.19 (version from 6 December 2026) §§ 3, 5 and 7 exempts existing tanks (permitted on 1 January 1993 etc.) from construction rules and from the build and tightness of tank-park bunds, and makes existing tanks outside a tank park meet arts. 5.17.3.6-5.17.3.8 as applicable before 1 June 2015; art. 5.17.4.3.20 §§ 1 and 4 disapplies the bund provisions for tanks first classified on 1 June 2015, with only those outside a tank park complying with art. 5.17.4.3.7 by 1 June 2020 unless the permit says otherwise; art. 3.2.3.3 applies art. 5.17.4.3.7 to existing storage from 1 June 2018 only. None of these is stated or linked, so a user would apply the 2015 capacity rule to old tanks it may not govern.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add these transitional exceptions (or link the records lk-086af440-e408-4a13-8f52-ca988674ed96 and lk-a5850cbb-ad45-44a6-af90-f556432e671d and the art. 3.2.3.3 record) and the 1 June 2018 application date for existing storage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same change as f1; art. 5.17.4.3.19 § 3 lists the construction and installation of tanks, pipes and the filling point but not the bund, so it is not stated as a bund exception; the 1 June 2018 date of art. 3.2.3.3 is a timing entry.",
+          "resolutionEvidence": [
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "p-ca8ab011699a36bf880a2977",
+            "p-547f0786e1f04932729c69b5",
+            "p-9f4f9d1c26069a75f657aa5c",
+            "p-93f969338ba0a6e5517597ce",
+            "p-893ab63fd4143c759914c6dc",
+            "p-7e83b987aeafc0ebd7c0dbaf"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b lp-d5e2fd74 f1] The record states the art. 5.17.4.3.7 bund capacities as the rule for every store of dangerous liquids, but the same subsection limits it by transitional rules that it neither states nor links: art. 5.17.4.3.19 (version from 6 December 2026) § 7 makes existing tanks (as defined in § 1-2) that are not part of a tank park meet art. 5.17.3.6-5.17.3.8 'zoals van toepassing vóór 1 juni 2015' instead, and § 5 2° excepts the construction and tightness of the bund of existing tank parks; art. 5.17.4.3.20 § 1 makes the bund provisions inapplicable to above-ground tanks first classified in rubric 17.2 or 17.3 on 1 June 2015, with § 4 requiring those outside a tank park to meet art. 5.17.4.3.7 by 1 June 2020 and § 7 keeping former art. 5.17.3.7 for tanks permitted under the former rubrics outside a tank park; art. 3.2.3.3 applies art. 5.17.4.3.7 to existing storage only from 1 June 2018. For many depot tanks the stated capacities are therefore not the applicable rule. The parallel records lk-7c116ee8 and lk-a9f72c59 state the equivalent rules for rubric 6.4.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions (with quotes) for art. 5.17.4.3.19 §§ 1, 5 and 7, art. 5.17.4.3.20 §§ 1, 4 and 7 and art. 3.2.3.3, or link the existing records lk-086af440-e408-4a13-8f52-ca988674ed96 and lk-a5850cbb-ad45-44a6-af90-f556432e671d with EXCEPTION_TO relationships and state in the conditions that the capacities apply to tanks that are neither existing tanks nor tanks first classified on 1 June 2015 (or to their replacements).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same change as f1, including art. 5.17.4.3.20 § 7 (e28, e25) and the conditions under which the stated capacities apply without the transitional rules (new and replacement tanks).",
+          "resolutionEvidence": [
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "p-ca8ab011699a36bf880a2977",
+            "p-547f0786e1f04932729c69b5",
+            "p-9f4f9d1c26069a75f657aa5c",
+            "p-93f969338ba0a6e5517597ce",
+            "p-893ab63fd4143c759914c6dc"
+          ]
+        },
+        {
+          "id": "f4",
+          "severity": "MAJOR",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"],
+          "missingSource": "Current authentic scope provisions for section 5.17.4 and subsection 5.17.4.3 and classification of temporary construction storage; full amendment and transition chain for article 5.17.4.3.7",
+          "code": "COVERAGE",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-20261221-context-1016 lp-f588de9e f1] The numeric branches and the mixed-hazard strictest-rule condition match the cited article, but a store must first fall within the relevant classified storage regime. A group 2 liquid is not sufficient by itself to establish rubric 17 rather than rubric 6.4; temporary site storage cannot be classified from this proposition.",
+          "proposedCorrection": "Keep the quantitative branches, require verified applicable classification and storage regime before use, and independently verify the current sectoral scope and amendment chain.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Scope added as a quoted condition: art. 5.17.4.1.1 'Deze afdeling is van toepassing op de inrichtingen vermeld in rubriek 17 van de indelingslijst voor zover het gevaarlijke vaste stoffen of vloeistoffen betreffen' (e15), plus the transport-storage exclusion of art. 5.17.4.1.2 § 2 (e16); the record states that whether a given store is classified under rubric 17 (and not rubric 6.4) is not determined. Amendment chain: Codex 13 December 2026 lists art. 5.17.4.3.7 only as 01/06/2015 - ...; the Gazette amending decrees remain unread, so force rests on the consolidation. Classification of a temporary site store stays unknown.",
+          "resolutionEvidence": [
+            "e15",
+            "e16",
+            "p-bed215324516fc36b4f4ceb3",
+            "p-87ff9921f54b4ffc71c6d2eb",
+            "p-86f05fd85bb4b4746c75ab22"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca8ab011699a36bf880a2977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f7ede0f5794009c4d2c16de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-547f0786e1f04932729c69b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4f9d1c26069a75f657aa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5afc6a8316345afa73777828",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93f969338ba0a6e5517597ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a4d8e12a56114b773aeb567",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86f05fd85bb4b4746c75ab22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-086af440-e408-4a13-8f52-ca988674ed96": "40c31bbc73c88cf7094d7ddaf3855a1c3bcdafd9bfe0876a58dc2bcbb235b8bc",
+        "lk-a5850cbb-ad45-44a6-af90-f556432e671d": "a1ad27aa44bb00638c3f181bc1092817ebb1c116fec2b33609b10460da2f6765"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13) were used.",
+        "Former VLAREM II arts. 5.17.3.1 and 5.17.3.6 to 5.17.3.8 as applicable before 1 June 2015: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-25: schema 1.1.0 -> 1.2.0 for the DEPENDS_ON edges; formal review no longer binds the new digest and is set to null; secondOpinions kept."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10322 propositions, worktree at main 0e399c6dbbf4 with 4 corrected and 2 new successor records; no warning on the changed or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10322 records, 4722 edges, 0 errors, 0 dependency cycles, 71 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-fb2898f0-b55f-4fc9-a228-2bc12607dde2 and validate.history fr-26b6ea30-70fd-45e3-9ff7-34eb98ce0355",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 6 records at main babb8865b7ee, expectedDigests matched (only INFO diagnostics); history requires this IMPROVEMENT chain from the starting digests; 2 new records"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-e68ba714c385514564449c94, fence 3105 (scope improvement:lp-d5e2fd74dba719aba0bca103). Findings handled: the published results named in the improvement plan; every MAJOR finding resolved or bounded, all MINOR findings on the assigned records resolved, none dismissed. lk-a540a991 split into 2 successors; no typed relationship in the corpus targets it. Twins with the same defect, not edited: lk-29780153 (art. 5.16.4.4.7 § 1) and lk-c222253d (§ 2) without the art. 5.16.4.4.0, 6° permit derogation; lk-ec132c39 (art. 5.17.1.2 register, one month) without the art. 4.1.4.2 5-year retention; possible twin lk-318f3654 (art. 5.6.1.3.7, rubric 6.4 bund capacity), which cites art. 3.2.3.3 but states no exception for existing tanks (art. 5.6.1.3.17) or tanks first classified on 1 June 2015 (art. 5.6.1.3.18)."
+}

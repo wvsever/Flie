@@ -1,0 +1,507 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2d9612df4217bbeeeb7fc5e3",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0e399c6dbbf4d0dd43285f8e9e052b08b8194650",
+  "startedAt": "2026-12-25T22:17:01Z",
+  "completedAt": "2026-12-25T22:29:53Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-water-amendment-commencement-ministerial-decree-2024-09-30",
+      "sourceSha256": "74b178232b90b0c1c03ab8fef2dd96b3105cf7677ab20380e5fbd5ba9480e34f"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-water-amendment-decree-2024-06-21",
+      "sourceSha256": "3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5"
+    }
+  ],
+  "assigned": [
+    "lk-7b940a3b-d70e-4225-92d9-29eb66c0892e",
+    "lk-c222253d-cf7f-44b2-bc62-b358df08778e",
+    "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac",
+    "lk-ddee66b7-4a51-492c-a506-62c2b523b05f",
+    "lk-e27b644b-d2d5-48c6-ab60-229cafd9633e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7b940a3b-d70e-4225-92d9-29eb66c0892e",
+      "inputSha256": "45ef672dc0222bdc4afa2be510c7ce127be0a8fa571994511b7f9131099cc9aa",
+      "outputSha256": "7393e88ab27d5000816b860da712718a82884b41c2aec5cc07cdbac65671001a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "explanation": "[Opus claude-w25-rev-a f1] The record presents the version of art. 6.2.2.1.2 § 5 from 8 April 2025 as the rule for every non-classified dewatering discharge, but omits the transitional rule of art. 67 of the Flemish government decree of 21 June 2024 (flemish-vlarem-ii-water-amendment-decree-2024-06-21, p-0b1044a25c32b00e726f689d): art. 6.2.2.1.2 § 5 as in force before the entry into force of art. 47 of that decree stays applicable to dewatering discharges started before that entry into force. The ministerial decree of 30 September 2024 (p-ad42f094a977d869041f4ce8) puts art. 47 in force on 8 April 2025. A discharge that started before 8 April 2025 is therefore not governed by the quoted cascade condition and limits; the record says nothing about this.",
+          "proposedCorrection": "Add an exception (or timing condition) citing art. 67 of the decree of 21 June 2024 and the commencement decree: discharges of dewatering water started before 8 April 2025 remain under the earlier wording of § 5, which is not archived and stays unknown; bound the rule to discharges started from 8 April 2025.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified in the archived text of the decree of 21 June 2024 (flemish-vlarem-ii-water-amendment-decree-2024-06-21): art. 67 (p-822db08c92b0ec348d5a46bc heading, p-0b1044a25c32b00e726f689d text) keeps art. 6.2.2.1.2 § 5 as in force before art. 47 for discharges of dewatering water started before art. 47 took effect; the ministerial decree of 30 September 2024, sole article (p-ad42f094a977d869041f4ce8), puts arts. 44 to 47 into force on 8 April 2025, matching the consolidated heading '(vanaf 2025-04-08)'. The Codex text of the amending decree heads art. 47 '(vanaf 2025-09-26)'; this divergence is disclosed. The earlier wording of § 5 is not archived and is stated as unknown. Added as an exception (e8 to e10) and in the title and timing.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "p-0b1044a25c32b00e726f689d",
+            "p-ad42f094a977d869041f4ce8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e2"],
+          "explanation": "[Opus claude-w25-rev-a f2] Section 6.2.2 applies only to discharges in municipalities whose municipal zoning plan is definitively adopted (art. 6.2.2.1.1 § 1, last subparagraph); the record neither states this condition nor links the scope record lk-a0aeede0-3e44-43cd-99b8-f90a41631124, so the title reads as unconditional.",
+          "proposedCorrection": "Add the zoning-plan scope condition (or a DEPENDS_ON edge to lk-a0aeede0-3e44-43cd-99b8-f90a41631124).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified in art. 6.2.2.1.1 § 1 (version from 4 October 2014, p-6faa975d393413120da213da): the section applies to the discharge of, among others, '4° niet-verontreinigd bemalingswater' and 'Deze bepalingen gelden voor lozingen in die gemeenten waarvoor het gemeentelijk zoneringsplan definitief is vastgesteld.' Quoted as e5 to e7 and stated as a condition and in the title and actor, with a DEPENDS_ON link to the active scope record lk-cf64e87b-9f60-4e71-b2ac-b28fbd34e200 (lk-a0aeede0-3e44-43cd-99b8-f90a41631124 is SPLIT; cf64e87b is its successor for § 1).",
+          "resolutionEvidence": ["e5", "e6", "e7", "p-6faa975d393413120da213da"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f3] The limitation says force on 9 December 2026 and later amendments were not verified. The archived Codex consolidation of 13 December 2026 lists art. 6.2.2.1.2 only as '08/04/2025 - ...' with the same § 5 text, and the 2025-2026 amending decrees in the archive do not amend it; the limitation is stale.",
+          "proposedCorrection": "Replace the stale force limitation with the verified Codex 13 December 2026 status (consolidation, not the Gazette).",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified in the archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): the table of contents (p-01afb5af31d38be8da93c559) lists art. 6.2.2.1.1 as '04/10/2014 - ...' and art. 6.2.2.1.2 as '08/04/2025 - ...' with no other version, and the § 5 text there (p-57f27b117c5ff9e2f1e00394) is the same as quoted. Limitation 0 now says so, with the caveat that the Gazette was not read.",
+          "resolutionEvidence": ["p-01afb5af31d38be8da93c559", "p-57f27b117c5ff9e2f1e00394"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e2", "e3"],
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 6.2.2.1.2 § 5 sits in section 6.2.2, whose scope article 6.2.2.1.1 § 1 (version from 4 October 2014, current in the archived Codex copy of 13 December 2026) limits the section to the discharge of 'niet-verontreinigd bemalingswater' and only 'in die gemeenten waarvoor het gemeentelijk zoneringsplan definitief is vastgesteld'. The record states the cascade condition, the limits and the 10 m³/h rule without either scope condition and has no relationship to the scope record lk-a0aeede0-3e44-43cd-99b8-f90a41631124, so read alone it extends the limits to polluted unclassified dewatering water and to municipalities without a definitive zoning plan.",
+          "proposedCorrection": "Add a condition quoting art. 6.2.2.1.1 § 1, 4° and its second subparagraph (non-polluted dewatering water; municipalities with a definitively adopted zoning plan) with its own evidence, or add a DEPENDS_ON relationship to lk-a0aeede0-3e44-43cd-99b8-f90a41631124 and say in the title/actor that the limits bind non-polluted dewatering water within section 6.2.2.",
+          "resolutionNote": "Accepted. Verified in art. 6.2.2.1.1 § 1 (version from 4 October 2014, p-6faa975d393413120da213da): the section applies to the discharge of, among others, '4° niet-verontreinigd bemalingswater' and 'Deze bepalingen gelden voor lozingen in die gemeenten waarvoor het gemeentelijk zoneringsplan definitief is vastgesteld.' Quoted as e5 to e7 and stated as a condition and in the title and actor, with a DEPENDS_ON link to the active scope record lk-cf64e87b-9f60-4e71-b2ac-b28fbd34e200 (lk-a0aeede0-3e44-43cd-99b8-f90a41631124 is SPLIT; cf64e87b is its successor for § 1).",
+          "resolutionEvidence": ["e5", "e6", "e7", "p-6faa975d393413120da213da"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation says that whether the 8 April 2025 version is still in force on 9 December 2026 was not verified, but the archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists art. 6.2.2.1.2 only as '08/04/2025 - ...' with identical § 5 text.",
+          "proposedCorrection": "Replace the unverified-force note with the Codex 13 December 2026 table-of-contents result and the caveat that the Official Gazette text was not read.",
+          "resolutionNote": "Accepted. Verified in the archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): the table of contents (p-01afb5af31d38be8da93c559) lists art. 6.2.2.1.1 as '04/10/2014 - ...' and art. 6.2.2.1.2 as '08/04/2025 - ...' with no other version, and the § 5 text there (p-57f27b117c5ff9e2f1e00394) is the same as quoted. Limitation 0 now says so, with the caveat that the Gazette was not read.",
+          "resolutionEvidence": ["p-01afb5af31d38be8da93c559", "p-57f27b117c5ff9e2f1e00394"]
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e2", "e4"],
+          "resolution": "RESOLVED",
+          "rootCause": "OVERGENERALISED",
+          "explanation": "[Opus claude-w25-rev-b f3] The actor is limited to dischargers whose discharge is unclassified, but only the limit list is so qualified ('dat voor de lozing niet ingedeeld is'); the cascade sentence and the 10 m³/h sentence are not, within the section scope.",
+          "proposedCorrection": "Say that the cascade condition and the 10 m³/h rule apply to dewatering-water discharges within section 6.2.2 and that the numeric limits apply to those whose discharge is not classified.",
+          "resolutionNote": "Accepted. In § 5 (p-070110455d009df6ac93da7e) only the list of limits is qualified ('Het te lozen bemalingswater dat voor de lozing niet ingedeeld is, voldoet aan de volgende voorwaarden'); the cascade sentence and the 10 m³ per hour sentence are not. The actor and action now distinguish them, within the section 6.2.2 scope; limitation 1 is aligned.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27ddae99831f2ceaf0d166c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6faa975d393413120da213da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-822db08c92b0ec348d5a46bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b1044a25c32b00e726f689d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad42f094a977d869041f4ce8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01afb5af31d38be8da93c559",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex 13 December 2026 table of contents: 6.2.2.1.1 (04/10/2014 - ...), 6.2.2.1.2 (08/04/2025 - ...)."
+        },
+        {
+          "passageId": "p-57f27b117c5ff9e2f1e00394",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex 13 December 2026 text of art. 6.2.2.1.2; § 5 identical."
+        },
+        {
+          "passageId": "p-3fafaac3c3276ca2d8722b8b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.53.6.1.3: the 10 m³ per hour sentence stands in § 5 on the public sewer (last cascade step)."
+        }
+      ],
+      "dependencyDigests": {
+        "lk-cf64e87b-9f60-4e71-b2ac-b28fbd34e200": "46ee7761659e29bc86f5bf894cf20a3542f40a01f167eb91500f604fcd7b7f6e"
+      },
+      "notes": "Scope of section 6.2.2, the art. 67 transitional rule and the actor distinction added; force limitation updated; formal review set to null. The 10 m³ per hour sentence is kept literal with its open reading disclosed."
+    },
+    {
+      "propositionId": "lk-c222253d-cf7f-44b2-bc62-b358df08778e",
+      "inputSha256": "fa759e7110eed66f0a08944e9a36ae38406c0575026605b348dd21f9771523f6",
+      "outputSha256": "72bf2ff4e130058d66f19dda5d04bd08dab2cbce91b1107247e9bf636191453f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b (final review) f1] Art. 5.16.4.4.0, opening words and 6° (version from 1 October 2019, same subsection 5.16.4.4, unchanged in the 13 December 2026 consolidation) provides that the environmental permit may, for refuelling motor vehicles that stay within the company and are refuelled with LPG on site, impose conditions that derogate from subsection 5.16.4.4, which includes art. 5.16.4.4.7 § 2. The record states the rule as unconditional and omits this derogation, which is exactly the case of a construction company's own LPG fuelling point for in-company vehicles (e.g. forklifts); other active records of the same subsection carry it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add as an exception, with evidence from p-856abbf196f87981d9073c1f: 'For motor vehicles that stay within the company and are refuelled with LPG on site, the environmental permit may impose conditions that derogate from subsection 5.16.4.4, including this paragraph (art. 5.16.4.4.0, 6°); the permit then governs.' Keep the limitation that whether a company point is a subrubric 16.4 installation and what its permit says is not checked.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Art. 5.16.4.4.0 (version from 1 October 2019, p-856abbf196f87981d9073c1f) opens 'Voor niet-huishoudelijk vullen van verplaatsbare recipiënten en bevoorrading van motorvoertuigen met lpg, gelden de volgende algemene voorwaarden:' and its 6° lets the environmental permit impose, for motor vehicles that stay within the company and are refuelled there with LPG, conditions that derogate 'van deze subafdeling' (5.16.4.4, which holds art. 5.16.4.4.7). Both quoted (e11, e12) and added as an exception and to the title; the Codex 13 December 2026 table of contents (p-12b7640fec58a742f7080d15) lists 5.16.4.4.0 only as '01/10/2019 - ...'. The limitation that the subrubric 16.4 status of a company point and its permit were not checked is kept.",
+          "resolutionEvidence": ["e11", "e12", "p-856abbf196f87981d9073c1f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f50a3374425bce14aea75a4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-856abbf196f87981d9073c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b7640fec58a742f7080d15",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex 13 December 2026 table of contents: 5.16.4.4.0 (01/10/2019 - ...)."
+        }
+      ],
+      "notes": "Permit derogation of art. 5.16.4.4.0, 6° added as an exception."
+    },
+    {
+      "propositionId": "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac",
+      "inputSha256": "57a0aa4120d4727fb1bfad302102be10595b515af270a798fcca8d616a304215",
+      "outputSha256": "18366d0ece215061d5372aefd7be91b2c61b533311d746fd81a4fd7b6a671a06",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-20261224-lr7-dates-234 (final review) f1] The record's purpose is to say which discharges of dewatering water art. 6.2.2.1.2 § 5 (version from 8 April 2025) reaches, but it gives no exception. Art. 67 of the Flemish decree of 21 June 2024 (flemish-vlarem-ii-water-amendment-decree-2024-06-21, p-822db08c92b0ec348d5a46bc and p-0b1044a25c32b00e726f689d) keeps the earlier § 5 in force for discharges of dewatering water that started before art. 47 of that decree took effect, 8 April 2025. For such a running discharge the new cascade condition and limits of § 5 do not apply. The record, including its limitations and date note, does not mention this, so a reader with an older discharge would apply the wrong rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception quoting art. 67: for discharges of dewatering water that started before 8 April 2025, art. 6.2.2.1.2 § 5 in its earlier wording continues to apply. Mention it in the title or in the scope condition and in the date note.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Verified in the archived text of the decree of 21 June 2024 (flemish-vlarem-ii-water-amendment-decree-2024-06-21): art. 67 (p-822db08c92b0ec348d5a46bc heading, p-0b1044a25c32b00e726f689d text) keeps art. 6.2.2.1.2 § 5 as in force before art. 47 for discharges of dewatering water started before art. 47 took effect; the ministerial decree of 30 September 2024, sole article (p-ad42f094a977d869041f4ce8), puts arts. 44 to 47 into force on 8 April 2025, matching the consolidated heading '(vanaf 2025-04-08)'. The Codex text of the amending decree heads art. 47 '(vanaf 2025-09-26)'; this divergence is disclosed. The earlier wording of § 5 is not archived and is stated as unknown. Added as an exception (e23 to e25), in the title, in the scope condition on the § 5 limits and in the legalValidity date note.",
+          "resolutionEvidence": [
+            "e23",
+            "e24",
+            "e25",
+            "p-0b1044a25c32b00e726f689d",
+            "p-ad42f094a977d869041f4ce8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "explanation": "[Opus claude-20261224-lr7-dates-234 (final review) f2] The English says that volumes above 10 m³ an hour are discharged only into a public sewer connected to a treatment plant. That can be read as forbidding a larger discharge into surface water, although the cascade that § 5 refers to puts surface water and rainwater drains before the public sewer, and art. 5.53.6.1.3 § 5 puts the 10 m³ rule among the conditions for discharge into the public sewer.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "State that a discharge of more than 10 m³ an hour into the public sewer is allowed only if that sewer is connected to a sewage treatment plant and after the express consent of the plant's operator.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Partly accepted. The text of art. 6.2.2.1.2 § 5 reads 'Volumes groter dan 10 m³ per uur worden alleen geloosd in een openbare riolering die is aangesloten op een rioolwaterzuiveringsinstallatie, na de uitdrukkelijke toelating van de exploitant van die installatie.', so the literal English is kept. Art. 5.53.6.1.3 (p-3fafaac3c3276ca2d8722b8b) has the same sentence in § 5 on discharge into the public sewer, step 4 after surface water (§ 4); the condition now says so and that whether the § 5 sentence also bars larger volumes from the earlier steps is not settled by the texts read.",
+          "resolutionEvidence": ["e7", "p-3fafaac3c3276ca2d8722b8b"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e2"],
+          "explanation": "[Opus claude-w25-rev-a f1] The scope statement that the § 5 limits bind dewatering water whose discharge is not classified omits that, under art. 67 of the decree of 21 June 2024 (p-0b1044a25c32b00e726f689d) with the commencement decree of 30 September 2024 (p-ad42f094a977d869041f4ce8), discharges started before 8 April 2025 remain under the former § 5. The rule record lk-7b940a3b-d70e-4225-92d9-29eb66c0892e should carry this; here a pointer suffices.",
+          "proposedCorrection": "Add one sentence on the art. 67 transitional rule or point to the rule record once it is corrected.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same correction as f1: the transitional rule of art. 67 is now an exception and the § 5 scope condition points to it.",
+          "resolutionEvidence": ["e23", "e24", "e25"]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "evidenceIds": ["e2", "e8", "e19"],
+          "resolution": "RESOLVED",
+          "rootCause": "OVERGENERALISED",
+          "explanation": "[Opus claude-w25-rev-b f1] The condition says a discharge left unclassified by rubric 3.8 a) to d) 'is reached by the limits of § 5', but § 5 only binds within section 6.2.2, i.e. non-polluted dewatering water (art. 6.2.2.1.1 § 1, 4°, e8, stated in the same record); case b) expressly concerns water with hazardous substances up to ten times the assessment values. The limitations disclose the open point, so the overstatement is bounded.",
+          "proposedCorrection": "Write 'is reached by the limits of § 5 if it is also non-polluted dewatering water within section 6.2.2'.",
+          "resolutionNote": "Accepted. Section 6.2.2 applies to '4° niet-verontreinigd bemalingswater' (art. 6.2.2.1.1 § 1, e8); the rubric 3.8 condition now says an unclassified discharge is reached by the § 5 limits only if it is also non-polluted dewatering water within section 6.2.2, and cites e8.",
+          "resolutionEvidence": ["e8", "e19"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-b f2] As a reference record it gathers context from rubric 3, rubric 53 and the integral water policy decree that is largely stated in other active records (lk-a0aeede0, lk-5ab0ef1b, lk-84133a1c, lk-9d8be6a5); acceptable as context, but long and liable to drift from those records.",
+          "proposedCorrection": "Consider trimming restated rule content to pointers to the records that state it.",
+          "resolutionNote": "Not changed in this round: the record is a reference record whose context statements each point to the record that states the rule; trimming them is a larger restructuring left open."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6faa975d393413120da213da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-822db08c92b0ec348d5a46bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b1044a25c32b00e726f689d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad42f094a977d869041f4ce8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-038ce67f10dff6c94c3455a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fafaac3c3276ca2d8722b8b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.53.6.1.3 §§ 1, 4 and 5 (cascade steps; 10 m³ per hour sentence in § 5)."
+        }
+      ],
+      "notes": "Art. 67 transitional rule added; rubric 3.8 condition bounded to section 6.2.2; 10 m³ per hour condition clarified; references to the SPLIT scope record lk-a0aeede0 moved to its successor lk-cf64e87b; editing-round wording removed from two limitations. The DEPENDS_ON target lk-7b940a3b is corrected in the same submission."
+    },
+    {
+      "propositionId": "lk-ddee66b7-4a51-492c-a506-62c2b523b05f",
+      "inputSha256": "d66d2b00730e5ec1aad35f9de080f35b4f68ce157409e1222ec0504be1095964",
+      "outputSha256": "5d627d6b4460c2e7fd3ce05d645b2d832be6cce571061064343c02ead0b727ad",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "[Opus claude-w25-rev-a (final review) f1] The record adds as an exception the § 1, 5° safety-valve rules (three-year check of vacuum-insulated tank valves, ten-year readjustment of other tanks' valves), an independent rule with a different object; for art. 5.17.3.1.8 the ACTIVE record lk-eebadd1d-c24b-4c03-ab25-849e8debb100 already states it from the same passage p-186a4a6b2618825fd93c0fc6, so the rule is stated twice and the ten-year readjustment is not an exception to the five-year examination term.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11"],
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Remove the safety-valve exception (and its mention in title and timing) from this record; keep at most a limitation that the six-year term does not govern the safety-valve check and point to lk-eebadd1d for art. 5.17.3.1.8; state the art. 5.16.1.8 § 1, 5° safety-valve rule in its own record if needed.",
+          "resolutionNote": "Accepted. § 1, 5° of arts. 5.16.1.8 and 5.17.3.1.8 (p-4cd7f8a87622a826c1a4ac89, p-186a4a6b2618825fd93c0fc6) replaces the six-year maximum interval by three years for checking the safety valves of vacuum-insulated tanks and separately requires other tanks' safety valves to be readjusted at least every ten years. The safety-valve exception and its mention in the title and timing are removed; the three-year check is kept only as a condition bounding the six-year term; the ten-year readjustment is not claimed and is pointed to lk-eebadd1d-c24b-4c03-ab25-849e8debb100 for art. 5.17.3.1.8. No record of art. 5.16.1.8 § 1, 5° exists; none was created.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "p-4cd7f8a87622a826c1a4ac89",
+            "p-186a4a6b2618825fd93c0fc6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "[Opus claude-w25-rev-b (final review) f1] The third exception (and the matching timing text and title clause) states the whole safety-valve rule of art. 5.16.1.8 § 1, 5° and art. 5.17.3.1.8 § 1, 5°: safety valves of vacuum-insulated gas storage tanks checked at most every three years, and safety valves of other gas storage tanks readjusted at least every ten years. The ten-year readjustment is a separate obligation, not an exception to the five-year examination interval of § 2, and for art. 5.17.3.1.8 the same rule is already stated by the ACTIVE record lk-eebadd1d-c24b-4c03-ab25-849e8debb100 (§ 1, 5°, same passage p-186a4a6b2618825fd93c0fc6). Two active records now state the same rule, and this record joins it to the periodic-interval rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Remove the safety-valve rule (e10, e11) from exceptions, timing, title and action; keep lk-eebadd1d-c24b-4c03-ab25-849e8debb100 as the record of the art. 5.17.3.1.8 § 1, 5° rule; state the art. 5.16.1.8 § 1, 5° counterpart in a separate record if wanted; and keep only a limitation saying that the six-year term for vacuum-insulated tanks does not cover their safety valves, which § 1, 5° checks at most every three years (see lk-eebadd1d).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; same correction as f1. The action never named the safety valves. Instead of a limitation only, the three-year boundary is a condition so that e10 and e11 stay bound; the ten-year duty is expressly not claimed.",
+          "resolutionEvidence": ["e10", "e11"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b (final review) f2] The record joins art. 5.16.1.8 § 2 (chapter 5.16, gas installations) and art. 5.17.3.1.8 § 2 (section 5.17.3, stores of dangerous gases), two articles with different scopes, and the § 1, 4°, b) LPG examination-content rules. The wording is the same in both and the scopes are named, so this is not blocking, but separate records per article would make scope checks simpler.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Not split in this round: the wording of § 2 is the same in both articles and their scopes are named; many records reference this ID."
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "evidenceIds": ["e10", "e11"],
+          "explanation": "[Opus claude-w25-rev-a f1] The ten-year readjustment of the safety valves of other gas storage tanks (§ 1, 5°) is a separate duty, not a deviation from the § 2 interval, and for art. 5.17.3.1.8 it is already stated in lk-eebadd1d-c24b-4c03-ab25-849e8debb100; keeping it as a claim duplicates that record.",
+          "proposedCorrection": "Keep the three-year safety-valve term only as a boundary of the six-year term and move the ten-year readjustment to a limitation pointing to lk-eebadd1d-c24b-4c03-ab25-849e8debb100.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; see f1: the three-year term is kept only as a boundary of the six-year term and the ten-year readjustment is not claimed.",
+          "resolutionEvidence": ["e10", "e11"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "evidenceIds": ["e10", "e11"],
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-b f1] The safety-valve interval of § 1, 5° (three years for vacuum-insulated tanks, ten-year readjustment of others) is a separate rule of § 1 and is also stated for art. 5.17.3.1.8 in active record lk-eebadd1d-c24b-4c03-ab25-849e8debb100; here it serves to bound the six-year term, which is acceptable, but it overlaps.",
+          "proposedCorrection": "Keep it as a pointer to lk-eebadd1d (and a § 1, 5° record for art. 5.16.1.8 if one exists) rather than a restated exception.",
+          "resolutionNote": "Accepted; see f1.",
+          "resolutionEvidence": ["e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-58d00983b70148a53179f1fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a56bdcf2e9b4cfdf5fe07d82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b57d1eac1efe1065468121a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44902fa42b579fdec8c3c1c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cd7f8a87622a826c1a4ac89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-186a4a6b2618825fd93c0fc6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Safety-valve rule removed from exceptions, timing and title; kept as a boundary condition. Review-activity wording removed from limitation 1."
+    },
+    {
+      "propositionId": "lk-e27b644b-d2d5-48c6-ab60-229cafd9633e",
+      "inputSha256": "6a94b4d37387abcac43d7aa4e9078c7282d647648a4e7886f899d8e2c11331a5",
+      "outputSha256": "6514e9441248853977055c3bc7cfaba9b2314fc9d3554ca16c6fe705c915bda4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/1",
+          "evidenceIds": ["e2", "e4"],
+          "explanation": "[Opus claude-w25-rev-a f1] The EXCEPTION_TO edge targets lk-5b2ac537-dbe0-4192-a802-db0b21fcd8be, whose lifecycle state on main is SPLIT (successors lk-f27039f0-5b21-4326-aae1-00713850c28e for § 1 and lk-aca556d1-07ca-47a9-8593-559e4cec323b for § 2). The derogation therefore hangs on a historical record, and neither active periodic-inspection rule it qualifies carries the exception; the limitation also still names the split record as the statement of §§ 1 and 2.",
+          "proposedCorrection": "Replace the EXCEPTION_TO edge with edges to lk-f27039f0-5b21-4326-aae1-00713850c28e and lk-aca556d1-07ca-47a9-8593-559e4cec323b, and update the limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. lk-5b2ac537-dbe0-4192-a802-db0b21fcd8be is SPLIT with successors lk-f27039f0-5b21-4326-aae1-00713850c28e (§ 1) and lk-aca556d1-07ca-47a9-8593-559e4cec323b (§ 2). § 3, first subparagraph (p-b6ab68ec5b9a37883d709caf, p-04520f92d1dcb01a7a7d1822) allows a departure from 'deze termijn, vermeld in paragraaf 1 en 2', so the EXCEPTION_TO edge is replaced by edges to both successors and limitation 2 updated. Reviewer session names removed from limitation 3.",
+          "resolutionEvidence": ["e2", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/1",
+          "evidenceIds": ["e2", "e4"],
+          "resolution": "RESOLVED",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[Opus claude-w25-rev-b f1] The EXCEPTION_TO target lk-5b2ac537-dbe0-4192-a802-db0b21fcd8be has lifecycle state SPLIT on current main; its active successors are lk-f27039f0-5b21-4326-aae1-00713850c28e (§ 1, limited inspection) and lk-aca556d1-07ca-47a9-8593-559e4cec323b (§ 2, general inspection). The deviation of § 3, first subparagraph, applies to the periods of both §§ 1 and 2, so the exception is attached only to a retired record and is not linked to either active rule it qualifies; limitation 3 also points to the retired record.",
+          "proposedCorrection": "Replace the EXCEPTION_TO edge to lk-5b2ac537 with EXCEPTION_TO edges to lk-f27039f0-5b21-4326-aae1-00713850c28e and lk-aca556d1-07ca-47a9-8593-559e4cec323b, and update limitation 3 accordingly.",
+          "resolutionNote": "Accepted; same correction as f1.",
+          "resolutionEvidence": ["e2", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6ab68ec5b9a37883d709caf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04520f92d1dcb01a7a7d1822",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f27039f0-5b21-4326-aae1-00713850c28e": "17fc12dff673d9b6b67339d8f3859f18ff59f0ce17620f7ffdb16b69e41914a5",
+        "lk-aca556d1-07ca-47a9-8593-559e4cec323b": "4d0b9a165ca99b17d6afb96070bcbb0f627a3deb9ec19a2a4fe805be8cd7c854"
+      },
+      "notes": "EXCEPTION_TO moved from the SPLIT record to its two successors."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10320 propositions, worktree at main 0e399c6dbbf4 with the five corrections; no warning on the changed records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10320 records, 4719 edges, 0 errors, 0 dependency cycles, 70 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-a1a15013-3e4a-4707-865b-dcce5d80fa28 and validate.history fr-31ebbfec-925b-4413-ad57-37f79099e307",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 5 records at main babb8865b7ee, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-2d9612df4217bbeeeb7fc5e3, fence 3106 (scope improvement:lp-f52803b4ef1deac66fc04da0), routed by improvement.plan fr-d2ed5457-e4a2-438e-bf79-d92cf090ef6e. Findings handled: the two blind Opus INITIAL_REVIEW results of lp-f52803b4ef1deac66fc04da0 and the published FINAL_REVIEW results named in the plan. All MAJOR findings resolved; two MINOR atomicity remarks left OPEN; one MINOR translation remark BOUNDED. No split, merge or new record. Twins not edited (outside the package): lk-5875fe4f-d972-44ae-8b6a-f33198eb3a8d, lk-7016b71a-2f4a-42a2-af92-000000000036, lk-834e357f-bfd2-480b-9494-36b9d7eb7d9c and lk-9d8be6a5-4ff2-48ff-8e38-73e17d046b1c name the SPLIT record lk-a0aeede0-3e44-43cd-99b8-f90a41631124 in text. No record states art. 5.16.1.8 § 1, 5° (safety valves under chapter 5.16)."
+}
