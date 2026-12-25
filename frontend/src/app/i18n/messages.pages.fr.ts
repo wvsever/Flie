@@ -8553,6 +8553,8 @@ export const pagesFr: PageMessages = {
   'invoices.quotedOtherUnit':
     'Une version antérieure de cette ligne a été facturée dans une autre unité. Cette quantité n’est pas comptée ici.',
   'invoices.quotedQuantityHint': 'Vide, la quantité non encore facturée est reprise.',
+  'invoices.billedBothWays':
+    'Ce projet facture à la fois une partie du montant du contrat et des lignes d’un devis. Vérifiez que le même travail n’est pas facturé deux fois.',
   'invoices.overQuoted':
     'C’est {over} de plus que le devis. Vous pouvez quand même le facturer ; vérifiez ce que vous avez convenu avec le client.',
   'invoices.quotedAllBilled':
@@ -12240,6 +12242,13 @@ export const pagesFr: PageMessages = {
   'visitsBy.finishNamed': 'Fait : {text}',
   'visitsBy.addPhotoNamed': 'Ajouter une photo : {text}',
   'records.error.notLifted': 'Notez d’abord quand l’arrêt des travaux a été levé.',
+  'officeReminder.declaration':
+    'Saisie entre vos mains : le dernier jour pour votre déclaration est le {day}',
+  'officeReminder.declarationPassed':
+    'Saisie entre vos mains : le dernier jour pour votre déclaration était le {day}',
+  'officeReminder.maintenance':
+    'Entretien : {count} tâches à faire, la première au plus tard le {day}',
+  'officeReminder.maintenance.one': 'Entretien : 1 tâche à faire au plus tard le {day}',
   'officeReminder.inspection': 'Inspection : une échéance le {day}',
   'officeReminder.inspectionPassed': 'Inspection : une échéance est passée le {day}',
   'visitsBy.confirmOpen':
@@ -12569,6 +12578,8 @@ export const pagesFr: PageMessages = {
     '{count} contrats avec des clients particuliers ont un dernier jour à respecter',
   'officeReminder.contract.one':
     '1 contrat avec un client particulier a un dernier jour à respecter',
+  'officeReminder.toilets':
+    '{site} : {people} personnes prévues ensemble le {day}. La CCT sectorielle en demande alors plus : toilettes {toilets}, urinoirs {urinals}',
   'officeReminder.review': '{site} : {count} analyses des risques à revoir',
   'officeReminder.review.one': '{site} : 1 analyse des risques à revoir',
   'officeReminder.reviewMore': '{count} autres chantiers avec une analyse des risques à revoir',
