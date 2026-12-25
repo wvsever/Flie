@@ -14711,6 +14711,9 @@ paths:
                     quotationsToAsk,
                     supplierInvoicesDue,
                     claimDays,
+                    plannedSites,
+                    undeclaredHolds,
+                    maintainedAppliances,
                     inspectionDay,
                     pumpingReturns,
                     publicLetters,
@@ -14739,6 +14742,32 @@ paths:
                     type: [string, 'null']
                     format: date
                     description: The first last day of what an inspectorate asked and is still open.
+                  plannedSites:
+                    type: array
+                    description: People planned together per day in the coming 14 days, on sites with a facilities card (ADR 0149).
+                    items:
+                      type: object
+                      required: [worksiteId, worksiteLabel, others, planned]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        others: { type: integer, minimum: 0 }
+                        planned:
+                          type: array
+                          items:
+                            type: object
+                            required: [date, workers]
+                            properties:
+                              date: { type: string, format: date }
+                              workers: { type: integer, minimum: 1 }
+                  undeclaredHolds:
+                    type: array
+                    items: { type: string, format: date }
+                    description: The days that letters came by which a creditor claims what the company owes, while the declaration is open (ADR 0158).
+                  maintainedAppliances:
+                    type: integer
+                    minimum: 0
+                    description: Appliances in the maintenance register, 0 while the company keeps none (ADR 0116).
                   pumpingReturns:
                     type: integer
                     minimum: 0

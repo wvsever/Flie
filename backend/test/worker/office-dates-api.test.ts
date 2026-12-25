@@ -264,7 +264,7 @@ describe('own asbestos removal on the Overview (BC48, ADR 0198)', () => {
 
 describe('the weekly office e-mail', () => {
   /** What the nightly run would send, or why it sends nothing. */
-  async function mail(secret: string | undefined): Promise<string> {
+  async function mail(secret: string | undefined, at?: string): Promise<string> {
     const unread = () => Promise.reject(new Error('read without a draft'));
     let text = '';
     const run = await sendOfficeMail({
@@ -290,7 +290,7 @@ describe('the weekly office e-mail', () => {
         },
       },
       company: () => Promise.resolve(null),
-      clock: { now: () => new Date().toISOString() },
+      clock: { now: () => at ?? new Date().toISOString() },
       random: webRandom,
       limit: 10,
     });
@@ -318,6 +318,25 @@ describe('the weekly office e-mail', () => {
     expect(await mail(key(2))).toBe('nothing-due');
     await choose({ inspectionVisits: false });
     expect(await mail(key(1))).toBe('nothing-due');
+  });
+
+  it('counts returns for pumped water until 14 March, while the log is kept (BC88)', async () => {
+    await choose({ officeMail: true, pumpingLog: true });
+    await env.DB.prepare("UPDATE worksites SET region = 'flanders' WHERE id = ?")
+      .bind(HARBOUR)
+      .run();
+    await made('POST', `/worksites/${HARBOUR}/pumping-jobs`, {
+      id: crypto.randomUUID(),
+      label: 'Basement',
+      startedOn: '2026-02-01',
+      litresPerHour: 20_000,
+      route: 'sewer',
+    });
+    const line = 'Yearly returns for pumped groundwater to look at, before 15 March: 1';
+    expect(await mail(undefined, '2027-03-14T08:00:00Z')).toContain(line);
+    expect(await mail(undefined, '2027-03-15T08:00:00Z')).not.toContain(line);
+    await choose({ pumpingLog: false });
+    expect(await mail(undefined, '2027-03-14T08:00:00Z')).not.toContain(line);
   });
 
   it('counts tenders, letters, products and trainings, and names nobody', async () => {
