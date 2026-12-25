@@ -4441,6 +4441,10 @@ export const pagesFr: PageMessages = {
   'fire.risksSentOn': 'Nos risques transmis au client le',
   'fire.informationReceivedOn': 'Informations de sécurité du client reçues le',
   'fire.crewToldOn': 'Transmises à l’équipe le',
+  'fire.tellCrew': 'L’écrire à l’équipe',
+  'fire.tellCrewHint':
+    'Ouvre les messages d’équipe du chantier avec une première ligne. Ajoutez-y les instructions du client, envoyez le message, puis indiquez le jour ci-dessus. Enregistrez d’abord cette page.',
+  'fire.crewMessage': '{work} : consignes de sécurité et d’incendie du client :\n',
   'fire.signedOn': 'Permis de feu signé reçu le',
   'fire.signedInfoOn': 'Fiche signée reçue le',
   'fire.validFrom': 'Valable du',

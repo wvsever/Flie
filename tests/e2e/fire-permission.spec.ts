@@ -92,6 +92,14 @@ test('the office prepares the fire permission, and the supervisor records the si
     .setInputFiles({ name: 'signed.png', mimeType: 'image/png', buffer: PNG });
   await expect(copy.getByRole('img')).toBeVisible();
   await expectNoAxeViolations(sam);
+
+  // Sam starts the crew message here and finishes it on the site page.
+  await sam.getByRole('link', { name: 'Write this to the crew' }).click();
+  const crewText = sam.locator('#crew-message-body');
+  await expect(crewText).toHaveValue(`${title}: safety and fire instructions from the customer:\n`);
+  await expect(sam.locator('#crew-message-kind')).toHaveValue('safety');
+  await sam.reload();
+  await expect(crewText).toHaveValue('');
   await context.close();
 
   expect(problems).toEqual([]);

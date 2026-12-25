@@ -4317,6 +4317,10 @@ export const pagesEn = {
   'fire.risksSentOn': 'Our risks sent to the customer on',
   'fire.informationReceivedOn': 'Customer’s safety information received on',
   'fire.crewToldOn': 'Passed on to the crew on',
+  'fire.tellCrew': 'Write this to the crew',
+  'fire.tellCrewHint':
+    'Opens the site’s crew messages with a first line. Add the customer’s instructions there, send it, then fill in the day above. Save this page first.',
+  'fire.crewMessage': '{work}: safety and fire instructions from the customer:\n',
   'fire.signedOn': 'Signed fire permission received on',
   'fire.signedInfoOn': 'Signed sheet received on',
   'fire.validFrom': 'Valid from',

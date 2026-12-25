@@ -4399,6 +4399,10 @@ export const pagesNl: PageMessages = {
   'fire.risksSentOn': 'Onze risico’s bezorgd aan de klant op',
   'fire.informationReceivedOn': 'Veiligheidsinformatie van de klant ontvangen op',
   'fire.crewToldOn': 'Doorgegeven aan de ploeg op',
+  'fire.tellCrew': 'Schrijf dit aan de ploeg',
+  'fire.tellCrewHint':
+    'Opent de ploegberichten van de werf met een eerste regel. Vul daar de instructies van de klant aan, verstuur het bericht en vul daarna hierboven de dag in. Bewaar deze pagina eerst.',
+  'fire.crewMessage': '{work}: veiligheids- en brandinstructies van de klant:\n',
   'fire.signedOn': 'Ondertekende vuurvergunning ontvangen op',
   'fire.signedInfoOn': 'Ondertekend blad ontvangen op',
   'fire.validFrom': 'Geldig van',
