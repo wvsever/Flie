@@ -1,0 +1,974 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5f377ab4a9d19aac730a1bb1",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "5799fa08152963ca262f0f36f023683f9c7cf215",
+  "startedAt": "2026-12-25T20:45:22Z",
+  "completedAt": "2026-12-25T20:52:55Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006-codex-2027-01-01",
+      "sourceSha256": "ef96b332e6d973e920156cb388a95cef9809289ae65fea1f40c0305f94869fe2"
+    }
+  ],
+  "assigned": [
+    "lk-1e6f87f5-1aba-41d9-8097-bc87bf474f04",
+    "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650",
+    "lk-6c27854f-1936-45ac-9565-3daf96a8d58e",
+    "lk-a19c3b72-e31c-46a9-8db7-d31a6f2c000a",
+    "lk-a1e0bca8-f378-47fe-a9e9-0a519f1cb29f",
+    "lk-a50cfbe9-bb05-44e7-a46c-43dd60c8d645",
+    "lk-a5a3cc0e-957c-4ba1-8023-a8f83a2c7ad7",
+    "lk-a8e4c978-72a3-4361-9e6e-0cb7cb1f1a78",
+    "lk-c347a932-09c6-4d9a-b75b-d0d00aafb8cd",
+    "lk-f68e7c65-897a-44e8-bf24-25ed338deaf6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1e6f87f5-1aba-41d9-8097-bc87bf474f04",
+      "inputSha256": "0fc046c4c89e5b2d407a0e6e10286c8e83b9cda088de21d236fccf6c92839156",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "An unofficial EMIS consolidation of VLAREM I annex 1 as of 31 May 2015 (ovam-vlarem-i-annex1-2015-05-31, registry status SECONDARY_SOURCE, legal force UNVERIFIED) is now archived on main; it was not at the bundle's base commit. For rubric 2.2.8 it shows class 3 and Vlarebo A for both 2.2.8 a) and b), with no remark or exception in the rubric row. The limitation that the 31 May 2015 list 'is not archived' is now stale; the binding (Gazette or Codex) text of that list remains unarchived, so the UNKNOWN stays justified.",
+          "resolution": "OPEN",
+          "missingSource": "VLAREM I annex 1 (classification list) as in force on 31 May 2015, authentic Gazette or Codex Vlaanderen text",
+          "proposedCorrection": "Replace 'not archived' with: only an unofficial OVAM/EMIS consolidation is archived (SECONDARY_SOURCE); it shows class 3 and Vlarebo A for both 2.2.8 a) and b), with no remark or exception in the rubric row for this rubric; the authentic text is not archived, so footnote (4) remarks and exceptions remain unverified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-70d53f886007e65e35b939fd",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-6a6bbefe1a5dee5e9f26f2ec",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-b1f580e7776e7b703968adb6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-864ee21f1c7656767cdd93b1",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-5c46604dca28804611dffb53",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-1525021332a20f911ba28f64",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-495fa598aba771ad91d1021b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-409966f54ae2115b642d6c8b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-37b7a3974f7eb33e52dd0c1d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-689a5098b8e5d5d439f1601d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-d6c3847307bd973b8daca29b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree version valid on 1 January 2027 (flemish-soil-decree-2006-codex-2027-01-01): arts. 31, 34 and 123 read as in the cited versions."
+        },
+        {
+          "passageId": "p-8adb972c920600019b87a897",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree version valid on 1 January 2027 (flemish-soil-decree-2006-codex-2027-01-01): arts. 31, 34 and 123 read as in the cited versions."
+        },
+        {
+          "passageId": "p-f4fa168912ac3d28d693b858",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree version valid on 1 January 2027 (flemish-soil-decree-2006-codex-2027-01-01): arts. 31, 34 and 123 read as in the cited versions."
+        },
+        {
+          "passageId": "p-32766912c7d26349e588fe83",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree version valid on 1 January 2027 (flemish-soil-decree-2006-codex-2027-01-01): arts. 31, 34 and 123 read as in the cited versions."
+        },
+        {
+          "passageId": "p-65c65abc5bec80b818c8d36c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree version valid on 1 January 2027 (flemish-soil-decree-2006-codex-2027-01-01): arts. 31, 34 and 123 read as in the cited versions."
+        },
+        {
+          "passageId": "p-66d95a0d8f2c7af3339b8b1c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "unofficial EMIS consolidation of VLAREM I annex 1 (31 May 2015), SECONDARY_SOURCE; read for footnote (4) remarks and exceptions"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "0fc046c4c89e5b2d407a0e6e10286c8e83b9cda088de21d236fccf6c92839156",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that operates, owns, transfers or (through its curator) goes bankrupt with Flemish land holding such an installation meets this rule; the record bounds the art. 21 temporary and mobile site exclusions.",
+        "blind": false
+      },
+      "notes": "Blind false: the record's own limitations contain LR5 improvement notes that describe earlier review findings or name earlier reviewer sessions; the law was still verified independently against the archived binding text. No duplicate ACTIVE record found.",
+      "unreadSources": [
+        "VLAREM I annex 1 as in force on 31 May 2015, authentic Gazette/Codex text: not archived (only an unofficial EMIS consolidation is archived, read as a lead)",
+        "Flemish Government designations of temporary and mobile installations under DABM art. 5.1.1, 10° and 11°: not checked"
+      ],
+      "dependencyDigests": {
+        "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "287f5ea9d19853f698de7659a8fbe31f9421bd0c6c35e8edc2e94d0ea285a036",
+        "lk-7016b71a-2f4a-42a2-af92-000000000004": "03aeeda88b0121eeee11d4f6dbaee4abd23755ddfd34f2a5181f14304e49aa01",
+        "lk-7f3e39cc-e918-4491-a7e2-f38299378b16": "43b9dd200ac007238fb6d3b172fbad2cc273176f0aba81495357acc919d55d9c"
+      }
+    },
+    {
+      "propositionId": "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650",
+      "inputSha256": "287f5ea9d19853f698de7659a8fbe31f9421bd0c6c35e8edc2e94d0ea285a036",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "287f5ea9d19853f698de7659a8fbe31f9421bd0c6c35e8edc2e94d0ea285a036",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that operates, owns, transfers or (through its curator) goes bankrupt with Flemish land holding such an installation meets this rule; the record bounds the art. 21 temporary and mobile site exclusions.",
+        "blind": false
+      },
+      "notes": "Blind false: the record's own limitations contain LR5 improvement notes that describe earlier review findings or name earlier reviewer sessions; the law was still verified independently against the archived binding text. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-6c27854f-1936-45ac-9565-3daf96a8d58e",
+      "inputSha256": "e9b021cdf520f05517f9e7caf218839ff2e562950ab790c041e7d0fb9c17412e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "An unofficial EMIS consolidation of VLAREM I annex 1 as of 31 May 2015 (ovam-vlarem-i-annex1-2015-05-31, registry status SECONDARY_SOURCE, legal force UNVERIFIED) is now archived on main; it was not at the bundle's base commit. In that consolidation the heading of rubric 52.1 itself reads 'Handelingen binnen de waterwingebieden en de beschermingszone type I, II of III, voor zover ze niet verboden zijn krachtens het decreet van 24 januari 1984 ... met uitzondering van de uitspreiding van meststoffen en andere stoffen voor gebruik in land- en tuinbouw mits de opgelegde normen of toegelaten hoeveelheden worden nageleefd', and 52.1.1, 2° is class 1, Vlarebo O. VLAREBO annex I footnote (4) makes such rubric exceptions of the 31 May 2015 list apply correspondingly. The condition that the fertiliser exception 'is not in the text of rubric 52.1.1' is literally true of the VLAREBO annex I row but invites the negative inference that rubric 52.1 has no such exception; the unofficial consolidation indicates it may have one at heading level. The authentic text is not archived. The limitation that the list 'is not archived' is also stale.",
+          "resolution": "OPEN",
+          "missingSource": "VLAREM I annex 1 as in force on 31 May 2015, authentic text, rubric 52.1",
+          "proposedCorrection": "Say that the VLAREBO annex I row for 52.1.1 does not repeat the 52.2 fertiliser exception, that the unofficial 31 May 2015 consolidation shows a similar exception (and a 'voor zover niet verboden' proviso) in the heading of rubric 52.1 which footnote (4) would make applicable, and that the authentic text is not archived (UNKNOWN). Update the 'not archived' limitation accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99e973e7180e48e80a4900cf",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-22816d4edede6200c82a2a4e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-1525021332a20f911ba28f64",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-495fa598aba771ad91d1021b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-409966f54ae2115b642d6c8b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-37b7a3974f7eb33e52dd0c1d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-d6c3847307bd973b8daca29b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree version valid on 1 January 2027 (flemish-soil-decree-2006-codex-2027-01-01): arts. 31, 34 and 123 read as in the cited versions."
+        },
+        {
+          "passageId": "p-8adb972c920600019b87a897",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree version valid on 1 January 2027 (flemish-soil-decree-2006-codex-2027-01-01): arts. 31, 34 and 123 read as in the cited versions."
+        },
+        {
+          "passageId": "p-f4fa168912ac3d28d693b858",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree version valid on 1 January 2027 (flemish-soil-decree-2006-codex-2027-01-01): arts. 31, 34 and 123 read as in the cited versions."
+        },
+        {
+          "passageId": "p-32766912c7d26349e588fe83",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree version valid on 1 January 2027 (flemish-soil-decree-2006-codex-2027-01-01): arts. 31, 34 and 123 read as in the cited versions."
+        },
+        {
+          "passageId": "p-65c65abc5bec80b818c8d36c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree version valid on 1 January 2027 (flemish-soil-decree-2006-codex-2027-01-01): arts. 31, 34 and 123 read as in the cited versions."
+        },
+        {
+          "passageId": "p-bff8c138a6da30620272ba66",
+          "outcome": "CONTEXT_ONLY",
+          "note": "unofficial EMIS consolidation of VLAREM I annex 1 (31 May 2015), SECONDARY_SOURCE; read for footnote (4) remarks and exceptions"
+        },
+        {
+          "passageId": "p-ad332716d4b93dac7d5e1cde",
+          "outcome": "CONTEXT_ONLY",
+          "note": "unofficial EMIS consolidation of VLAREM I annex 1 (31 May 2015), SECONDARY_SOURCE; read for footnote (4) remarks and exceptions"
+        },
+        {
+          "passageId": "p-7dd1b69084909f67a562d6d5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "unofficial EMIS consolidation of VLAREM I annex 1 (31 May 2015), SECONDARY_SOURCE; read for footnote (4) remarks and exceptions"
+        },
+        {
+          "passageId": "p-987c1dc154ed3c2cb349c66d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "unofficial EMIS consolidation of VLAREM I annex 1 (31 May 2015), SECONDARY_SOURCE; read for footnote (4) remarks and exceptions"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e9b021cdf520f05517f9e7caf218839ff2e562950ab790c041e7d0fb9c17412e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that operates, owns, transfers or (through its curator) goes bankrupt with Flemish land holding such an installation meets this rule; the record bounds the art. 21 temporary and mobile site exclusions.",
+        "blind": false
+      },
+      "notes": "Blind false: the record's own limitations contain LR5 improvement notes that describe earlier review findings or name earlier reviewer sessions; the law was still verified independently against the archived binding text. No duplicate ACTIVE record found.",
+      "unreadSources": [
+        "VLAREM I annex 1 as in force on 31 May 2015, authentic Gazette/Codex text: not archived (only an unofficial EMIS consolidation is archived, read as a lead)",
+        "VLAREM I title I annex 2B (dangerous substances) as of 31 May 2015: not archived",
+        "Flemish Government designations of temporary and mobile installations under DABM art. 5.1.1, 10° and 11°: not checked"
+      ],
+      "dependencyDigests": {
+        "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "287f5ea9d19853f698de7659a8fbe31f9421bd0c6c35e8edc2e94d0ea285a036",
+        "lk-68560b7a-ee04-474c-8c26-c877d10d2a05": "810a3eeef0a114ee77cfdde6de722925952505a299ab2938ce31c16962b0038d",
+        "lk-7016b71a-2f4a-42a2-af92-000000000003": "6b771e2ad339a469ced4bd8113a2b31facba4dedf6a6072a12f2d3d3c301bfa2"
+      }
+    },
+    {
+      "propositionId": "lk-a19c3b72-e31c-46a9-8db7-d31a6f2c000a",
+      "inputSha256": "3bdb9e1bf1244c8fcf7bbae5049ec363823ee6f7ec81334630e0db9c4c46e637",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e9", "e8"],
+          "explanation": "Annex IV footnote (1), attached to the heading of point 9, says 'vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen' are regarded as split (category 9). The condition states as settled that 'such equipment falls under point 9 rather than point 8(d)'. The term 'vaste warmtepompen' is not defined, and point 8 itself stands under the section heading 'STATIONAIRE KLIMAATREGELINGSAPPARATUUR EN STATIONAIRE WARMTEPOMPEN', so reading 'vast' as 'stationary' would leave point 8 almost without heat pumps. The record's own limitation notes that other language versions were not compared. The classification of a given fixed monobloc heat pump between points 8(d) and 9 is therefore an open reading, not a settled rule.",
+          "resolution": "OPEN",
+          "missingSource": "Regulation (EU) 2024/573, other authentic language versions of Annex IV footnote (1) (not archived)",
+          "proposedCorrection": "State the footnote as quoted and mark its scope as an open reading: which 'fixed' heat pumps move from point 8(d) to point 9 is UNKNOWN until other language versions or guidance-independent authority are archived; do not treat every stationary heat pump as split.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3bdb9e1bf1244c8fcf7bbae5049ec363823ee6f7ec81334630e0db9c4c46e637",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction or installation company that places such self-contained air-conditioning or heat-pump equipment on the EU market (for example by importing it) is the duty-bearer from 1 January 2027.",
+        "blind": false
+      },
+      "notes": "Blind false: the record's own limitations contain LR5 improvement notes that describe earlier review findings or name earlier reviewer sessions; the law was still verified independently against the archived binding text. No duplicate ACTIVE record found.",
+      "unreadSources": [
+        "Commission Implementing Regulations (EU) 2026/1975, 2026/2486 and 2026/2520: not archived",
+        "Regulation (EU) 2024/573 in other language versions and any amendments after the archived consolidation: not archived"
+      ]
+    },
+    {
+      "propositionId": "lk-a1e0bca8-f378-47fe-a9e9-0a519f1cb29f",
+      "inputSha256": "ce1daa32b39de0e2a17f56f70096308e81cfca1d12820913fafe86b3c1cf87e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "An unofficial EMIS consolidation of VLAREM I annex 1 as of 31 May 2015 (ovam-vlarem-i-annex1-2015-05-31, registry status SECONDARY_SOURCE, legal force UNVERIFIED) is now archived on main; it was not at the bundle's base commit. For rubric 29.2.2 it shows class 1 and Vlarebo B, with no rubric-level remark or exception. The limitation that the 31 May 2015 list 'is not archived' is now stale; the binding (Gazette or Codex) text of that list remains unarchived, so the UNKNOWN stays justified.",
+          "resolution": "OPEN",
+          "missingSource": "VLAREM I annex 1 (classification list) as in force on 31 May 2015, authentic Gazette or Codex Vlaanderen text",
+          "proposedCorrection": "Replace 'not archived' with: only an unofficial OVAM/EMIS consolidation is archived (SECONDARY_SOURCE); it shows class 1 and Vlarebo B, with no rubric-level remark or exception for this rubric; the authentic text is not archived, so footnote (4) remarks and exceptions remain unverified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7bc8552186f976ebb4474bf3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-b25fad8d1be79e7c9c4613e2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "unofficial EMIS consolidation of VLAREM I annex 1 (31 May 2015), SECONDARY_SOURCE; read for footnote (4) remarks and exceptions"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ce1daa32b39de0e2a17f56f70096308e81cfca1d12820913fafe86b3c1cf87e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that operates, owns, transfers or (through its curator) goes bankrupt with Flemish land holding such an installation meets this rule; the record bounds the art. 21 temporary and mobile site exclusions.",
+        "blind": false
+      },
+      "notes": "Blind false: the record's own limitations contain LR5 improvement notes that describe earlier review findings or name earlier reviewer sessions; the law was still verified independently against the archived binding text. No duplicate ACTIVE record found.",
+      "unreadSources": [
+        "VLAREM I annex 1 as in force on 31 May 2015, authentic Gazette/Codex text: not archived (only an unofficial EMIS consolidation is archived, read as a lead)",
+        "Flemish Government designations of temporary and mobile installations under DABM art. 5.1.1, 10° and 11°: not checked"
+      ],
+      "dependencyDigests": {
+        "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "287f5ea9d19853f698de7659a8fbe31f9421bd0c6c35e8edc2e94d0ea285a036"
+      }
+    },
+    {
+      "propositionId": "lk-a50cfbe9-bb05-44e7-a46c-43dd60c8d645",
+      "inputSha256": "b0dd7fa687fd50560d682131de0d48aa408b819960d6ed349a7e69ac9dded135",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "An unofficial EMIS consolidation of VLAREM I annex 1 as of 31 May 2015 (ovam-vlarem-i-annex1-2015-05-31, registry status SECONDARY_SOURCE, legal force UNVERIFIED) is now archived on main; it was not at the bundle's base commit. For rubric 5.2 it shows class 2, remark G and Vlarebo B, with no rubric-level exception. The limitation that the 31 May 2015 list 'is not archived' is now stale; the binding (Gazette or Codex) text of that list remains unarchived, so the UNKNOWN stays justified.",
+          "resolution": "OPEN",
+          "missingSource": "VLAREM I annex 1 (classification list) as in force on 31 May 2015, authentic Gazette or Codex Vlaanderen text",
+          "proposedCorrection": "Replace 'not archived' with: only an unofficial OVAM/EMIS consolidation is archived (SECONDARY_SOURCE); it shows class 2, remark G and Vlarebo B, with no rubric-level exception for this rubric; the authentic text is not archived, so footnote (4) remarks and exceptions remain unverified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf622d7d058916cb5ee273a9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-855fcfa6f39defa408af0d30",
+          "outcome": "CONTEXT_ONLY",
+          "note": "unofficial EMIS consolidation of VLAREM I annex 1 (31 May 2015), SECONDARY_SOURCE; read for footnote (4) remarks and exceptions"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b0dd7fa687fd50560d682131de0d48aa408b819960d6ed349a7e69ac9dded135",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that operates, owns, transfers or (through its curator) goes bankrupt with Flemish land holding such an installation meets this rule; the record bounds the art. 21 temporary and mobile site exclusions.",
+        "blind": false
+      },
+      "notes": "Blind false: the record's own limitations contain LR5 improvement notes that describe earlier review findings or name earlier reviewer sessions; the law was still verified independently against the archived binding text. No duplicate ACTIVE record found.",
+      "unreadSources": [
+        "VLAREM I annex 1 as in force on 31 May 2015, authentic Gazette/Codex text: not archived (only an unofficial EMIS consolidation is archived, read as a lead)",
+        "Flemish Government designations of temporary and mobile installations under DABM art. 5.1.1, 10° and 11°: not checked"
+      ],
+      "dependencyDigests": {
+        "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "287f5ea9d19853f698de7659a8fbe31f9421bd0c6c35e8edc2e94d0ea285a036"
+      }
+    },
+    {
+      "propositionId": "lk-a5a3cc0e-957c-4ba1-8023-a8f83a2c7ad7",
+      "inputSha256": "1335a35074dcd7652b086f84318c7a790d0deb52ba424c4f7a5fb5138fefe01a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "An unofficial EMIS consolidation of VLAREM I annex 1 as of 31 May 2015 (ovam-vlarem-i-annex1-2015-05-31, registry status SECONDARY_SOURCE, legal force UNVERIFIED) is now archived on main; it was not at the bundle's base commit. For rubric 4.4 it shows class 2 and Vlarebo A, with no rubric-level exception. The limitation that the 31 May 2015 list 'is not archived' is now stale; the binding (Gazette or Codex) text of that list remains unarchived, so the UNKNOWN stays justified.",
+          "resolution": "OPEN",
+          "missingSource": "VLAREM I annex 1 (classification list) as in force on 31 May 2015, authentic Gazette or Codex Vlaanderen text",
+          "proposedCorrection": "Replace 'not archived' with: only an unofficial OVAM/EMIS consolidation is archived (SECONDARY_SOURCE); it shows class 2 and Vlarebo A, with no rubric-level exception for this rubric; the authentic text is not archived, so footnote (4) remarks and exceptions remain unverified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe1280d007e83e5ce2779b9e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-a5a6deb19383915e82380568",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-74c61b9660d5267cb3a02585",
+          "outcome": "CONTEXT_ONLY",
+          "note": "unofficial EMIS consolidation of VLAREM I annex 1 (31 May 2015), SECONDARY_SOURCE; read for footnote (4) remarks and exceptions"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1335a35074dcd7652b086f84318c7a790d0deb52ba424c4f7a5fb5138fefe01a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that operates, owns, transfers or (through its curator) goes bankrupt with Flemish land holding such an installation meets this rule; the record bounds the art. 21 temporary and mobile site exclusions.",
+        "blind": false
+      },
+      "notes": "Blind false: the record's own limitations contain LR5 improvement notes that describe earlier review findings or name earlier reviewer sessions; the law was still verified independently against the archived binding text. No duplicate ACTIVE record found.",
+      "unreadSources": [
+        "VLAREM I annex 1 as in force on 31 May 2015, authentic Gazette/Codex text: not archived (only an unofficial EMIS consolidation is archived, read as a lead)",
+        "Flemish Government designations of temporary and mobile installations under DABM art. 5.1.1, 10° and 11°: not checked"
+      ],
+      "dependencyDigests": {
+        "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "287f5ea9d19853f698de7659a8fbe31f9421bd0c6c35e8edc2e94d0ea285a036"
+      }
+    },
+    {
+      "propositionId": "lk-a8e4c978-72a3-4361-9e6e-0cb7cb1f1a78",
+      "inputSha256": "9634176ad3b8f09c1a61a6c0bc511553086ee121a1c054b97c87d72cc0c10c13",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "An unofficial EMIS consolidation of VLAREM I annex 1 as of 31 May 2015 (ovam-vlarem-i-annex1-2015-05-31, registry status SECONDARY_SOURCE, legal force UNVERIFIED) is now archived on main; it was not at the bundle's base commit. For rubric 43.3 it shows item 2° (50 MW or more) as class 1 with Vlarebo A,S and an overlap remark with 2.3.4, 31.1, 43.1 and 43.4; it also gives item 1° (more than 20 MW up to 50 MW) Vlarebo A, a row VLAREBO annex I does not list under 43.3. The limitation that the 31 May 2015 list 'is not archived' is now stale; the binding (Gazette or Codex) text of that list remains unarchived, so the UNKNOWN stays justified. Annex I governs which rows are risk installations (art. 21, first paragraph, 1°), so the 20-50 MW item is not a defect of this record, but a note would prevent a reader from inferring the VLAREM I letters apply.",
+          "resolution": "OPEN",
+          "missingSource": "VLAREM I annex 1 (classification list) as in force on 31 May 2015, authentic Gazette or Codex Vlaanderen text",
+          "proposedCorrection": "Replace 'not archived' with: only an unofficial OVAM/EMIS consolidation is archived (SECONDARY_SOURCE); it shows item 2° (50 MW or more) as class 1 with Vlarebo A,S and an overlap remark with 2.3.4, 31.1, 43.1 and 43.4; it also gives item 1° (more than 20 MW up to 50 MW) Vlarebo A, a row VLAREBO annex I does not list under 43.3 for this rubric; the authentic text is not archived, so footnote (4) remarks and exceptions remain unverified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f621760f385383ec722e5c9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-a3f66502d41785206c6716b9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-491b8adb303780718ded73d5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "unofficial EMIS consolidation of VLAREM I annex 1 (31 May 2015), SECONDARY_SOURCE; read for footnote (4) remarks and exceptions"
+        },
+        {
+          "passageId": "p-e181f93124340508f0b22390",
+          "outcome": "CONTEXT_ONLY",
+          "note": "unofficial EMIS consolidation of VLAREM I annex 1 (31 May 2015), SECONDARY_SOURCE; read for footnote (4) remarks and exceptions"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "9634176ad3b8f09c1a61a6c0bc511553086ee121a1c054b97c87d72cc0c10c13",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that operates, owns, transfers or (through its curator) goes bankrupt with Flemish land holding such an installation meets this rule; the record bounds the art. 21 temporary and mobile site exclusions.",
+        "blind": false
+      },
+      "notes": "Blind false: the record's own limitations contain LR5 improvement notes that describe earlier review findings or name earlier reviewer sessions; the law was still verified independently against the archived binding text. No duplicate ACTIVE record found.",
+      "unreadSources": [
+        "VLAREM I annex 1 as in force on 31 May 2015, authentic Gazette/Codex text: not archived (only an unofficial EMIS consolidation is archived, read as a lead)",
+        "Flemish Government designations of temporary and mobile installations under DABM art. 5.1.1, 10° and 11°: not checked"
+      ],
+      "dependencyDigests": {
+        "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "287f5ea9d19853f698de7659a8fbe31f9421bd0c6c35e8edc2e94d0ea285a036"
+      }
+    },
+    {
+      "propositionId": "lk-c347a932-09c6-4d9a-b75b-d0d00aafb8cd",
+      "inputSha256": "fdf2f2f6f393a34f46572318eeef7a1ca12412c038b64b117e494a5c4fd2ce16",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "An unofficial EMIS consolidation of VLAREM I annex 1 as of 31 May 2015 (ovam-vlarem-i-annex1-2015-05-31, registry status SECONDARY_SOURCE, legal force UNVERIFIED) is now archived on main; it was not at the bundle's base commit. For rubric 52.2, 2° it shows class 2 and Vlarebo O, under a 52.2 heading with the same fertiliser exception as the VLAREBO row. The limitation that the 31 May 2015 list 'is not archived' is now stale; the binding (Gazette or Codex) text of that list remains unarchived, so the UNKNOWN stays justified.",
+          "resolution": "OPEN",
+          "missingSource": "VLAREM I annex 1 (classification list) as in force on 31 May 2015, authentic Gazette or Codex Vlaanderen text",
+          "proposedCorrection": "Replace 'not archived' with: only an unofficial OVAM/EMIS consolidation is archived (SECONDARY_SOURCE); it shows class 2 and Vlarebo O, under a 52.2 heading with the same fertiliser exception as the VLAREBO row for this rubric; the authentic text is not archived, so footnote (4) remarks and exceptions remain unverified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99e973e7180e48e80a4900cf",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-22816d4edede6200c82a2a4e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-1525021332a20f911ba28f64",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-495fa598aba771ad91d1021b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-409966f54ae2115b642d6c8b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-37b7a3974f7eb33e52dd0c1d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-d6c3847307bd973b8daca29b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree version valid on 1 January 2027 (flemish-soil-decree-2006-codex-2027-01-01): arts. 31, 34 and 123 read as in the cited versions."
+        },
+        {
+          "passageId": "p-8adb972c920600019b87a897",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree version valid on 1 January 2027 (flemish-soil-decree-2006-codex-2027-01-01): arts. 31, 34 and 123 read as in the cited versions."
+        },
+        {
+          "passageId": "p-f4fa168912ac3d28d693b858",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree version valid on 1 January 2027 (flemish-soil-decree-2006-codex-2027-01-01): arts. 31, 34 and 123 read as in the cited versions."
+        },
+        {
+          "passageId": "p-32766912c7d26349e588fe83",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree version valid on 1 January 2027 (flemish-soil-decree-2006-codex-2027-01-01): arts. 31, 34 and 123 read as in the cited versions."
+        },
+        {
+          "passageId": "p-65c65abc5bec80b818c8d36c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree version valid on 1 January 2027 (flemish-soil-decree-2006-codex-2027-01-01): arts. 31, 34 and 123 read as in the cited versions."
+        },
+        {
+          "passageId": "p-bff8c138a6da30620272ba66",
+          "outcome": "CONTEXT_ONLY",
+          "note": "unofficial EMIS consolidation of VLAREM I annex 1 (31 May 2015), SECONDARY_SOURCE; read for footnote (4) remarks and exceptions"
+        },
+        {
+          "passageId": "p-ad332716d4b93dac7d5e1cde",
+          "outcome": "CONTEXT_ONLY",
+          "note": "unofficial EMIS consolidation of VLAREM I annex 1 (31 May 2015), SECONDARY_SOURCE; read for footnote (4) remarks and exceptions"
+        },
+        {
+          "passageId": "p-7dd1b69084909f67a562d6d5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "unofficial EMIS consolidation of VLAREM I annex 1 (31 May 2015), SECONDARY_SOURCE; read for footnote (4) remarks and exceptions"
+        },
+        {
+          "passageId": "p-987c1dc154ed3c2cb349c66d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "unofficial EMIS consolidation of VLAREM I annex 1 (31 May 2015), SECONDARY_SOURCE; read for footnote (4) remarks and exceptions"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "fdf2f2f6f393a34f46572318eeef7a1ca12412c038b64b117e494a5c4fd2ce16",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that operates, owns, transfers or (through its curator) goes bankrupt with Flemish land holding such an installation meets this rule; the record bounds the art. 21 temporary and mobile site exclusions.",
+        "blind": false
+      },
+      "notes": "Blind false: the record's own limitations contain LR5 improvement notes that describe earlier review findings or name earlier reviewer sessions; the law was still verified independently against the archived binding text. No duplicate ACTIVE record found.",
+      "unreadSources": [
+        "VLAREM I annex 1 as in force on 31 May 2015, authentic Gazette/Codex text: not archived (only an unofficial EMIS consolidation is archived, read as a lead)",
+        "VLAREM I title I annex 2B (dangerous substances) as of 31 May 2015: not archived",
+        "Flemish Government designations of temporary and mobile installations under DABM art. 5.1.1, 10° and 11°: not checked"
+      ],
+      "dependencyDigests": {
+        "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "287f5ea9d19853f698de7659a8fbe31f9421bd0c6c35e8edc2e94d0ea285a036",
+        "lk-68560b7a-ee04-474c-8c26-c877d10d2a05": "810a3eeef0a114ee77cfdde6de722925952505a299ab2938ce31c16962b0038d",
+        "lk-7016b71a-2f4a-42a2-af92-000000000003": "6b771e2ad339a469ced4bd8113a2b31facba4dedf6a6072a12f2d3d3c301bfa2"
+      }
+    },
+    {
+      "propositionId": "lk-f68e7c65-897a-44e8-bf24-25ed338deaf6",
+      "inputSha256": "a9813286f12fb276b5ef54c0dc3cd83899d3cd63237675a9da03cfd128cb465d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e8"],
+          "explanation": "The exception ends 'Temporary and mobile site installations of a construction company are therefore not risk installations.' VLAREBO art. 21, second paragraph, 2° and 3°, excludes only temporary or mobile installations 'als vermeld in artikel 5.1.1, 10° en 11°' DABM, which require designation by the Flemish Government and, for temporary ones, at most one year of use when linked to a building site and no lasting effects. Not every temporary or mobile site installation qualifies.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say: temporary and mobile site installations are not risk installations only if they meet the DABM art. 5.1.1, 10° or 11° definitions, including designation by the Flemish Government (and, for temporary ones, the one-year building-site limit).",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4bee0f9e7e53cc4cea14e48",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        },
+        {
+          "passageId": "p-fb9d2ac2e18bdd79802a42e4",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-32a956e5f9a96d92793b5555",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-11e6d3ad90ad7e477984f0f7",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted text read; quote match per executor EVIDENCE check"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a9813286f12fb276b5ef54c0dc3cd83899d3cd63237675a9da03cfd128cb465d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that operates, owns, transfers or (through its curator) goes bankrupt with Flemish land holding such an installation meets this rule; the record bounds the art. 21 temporary and mobile site exclusions.",
+        "blind": false
+      },
+      "notes": "Blind false: the record's own limitations contain LR5 improvement notes that describe earlier review findings or name earlier reviewer sessions; the law was still verified independently against the archived binding text. No duplicate ACTIVE record found.",
+      "unreadSources": [
+        "Flemish Government designations of temporary and mobile installations under DABM art. 5.1.1, 10° and 11°: not checked",
+        "Belgian Official Gazette text of the decree of 1 October 2026 and of VLAREM II annex 1 legend: not checked (Codex copy read)"
+      ],
+      "dependencyDigests": {
+        "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "287f5ea9d19853f698de7659a8fbe31f9421bd0c6c35e8edc2e94d0ea285a036"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5799fa08152963ca262f0f36f023683f9c7cf215",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5799fa08152963ca262f0f36f023683f9c7cf215",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 10.0
+    }
+  ],
+  "notes": "All ten records PASS with MINOR findings only. Blind attested false for every member because each record's limitations contain LR5 improvement notes reflecting earlier review findings."
+}
