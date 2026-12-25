@@ -1,0 +1,340 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-88013b6d2be0fbf434d592d2",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0e399c6dbbf4d0dd43285f8e9e052b08b8194650",
+  "startedAt": "2026-12-25T22:17:02Z",
+  "completedAt": "2026-12-25T22:31:20Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-environment-agriculture-amendment-decree-2019-05-03",
+      "sourceSha256": "bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+      "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a"
+    }
+  ],
+  "assigned": [
+    "lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee",
+    "lk-290a6499-51fa-4200-9775-9b45211ccaf0"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10320 propositions, worktree at main 0e399c6dbbf4 with the two corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10320 records, 4718 edges, 0 errors, 0 dependency cycles, 71 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-cfd71255-e7af-44a4-b9ec-ea39a4ac0327 and validate.history fr-1fbd3220-6c29-43d7-bcc8-45894b69aa16",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 2 records at main babb8865b7ee, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee",
+      "inputSha256": "d315996b60b4ebf7dcc90b6cf0c503aa887344df8a8bba198d8338abbe2939c0",
+      "outputSha256": "d8a8bde9b47e8c0257008af88fec5bd9b18884d66237fabba04682065a4f509c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The record frames the open question (hot whirlpools only versus every swimming pool) without the binding definitions of VLAREM II art. 1.1.2 for section 5.32.8: 'zwembaden' are defined as 'de andere circulatiebaden dan natuurlijke zwembaden, hot whirlpools en therapiebaden', and hot whirlpools are a separate defined kind of circulation bath. The article uses the defined term 'zwembad', which on its definition excludes hot whirlpools, so reading (a) requires setting aside a defined term, not only correcting a loose word. Presenting reading (a) as favoured by placement and calling 'zwembad' a possible drafting slip, without this definition, misstates the material for the human decision the record asks for.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after checking the binding text. VLAREM II art. 1.1.2, in the definitions for section 5.32.8 inserted by art. 2, 15°, of the Flemish government decree of 3 May 2019 (in force on 1 October 2019 under its art. 306), defines 'zwembaden, al dan niet overdekt' as 'de andere circulatiebaden dan natuurlijke zwembaden, hot whirlpools en therapiebaden' and hot whirlpools as a separate kind of circulation bath; the archived consolidated versions from 3 November 2026 and 12 December 2026 have the same wording of both definitions (intermediate versions not read). A new condition (e4 to e8) quotes these definitions, the title says the defined term excludes hot whirlpools, and limitation 1 now states that reading (a) requires setting aside the defined term while the placement supports (a) and the wording supports (b); it adds that art. 5.32.8.2.2.2 uses 'zwembad' for a bath other than the hot whirlpool and that the minister's report published with the 2019 decree describes the article as concerning new hot whirlpools, marked as explanatory and not binding. The 'drafting slip' wording and the statement that placement favours (a) were removed; the question stays open for a human decision.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "p-2b211a1c24fe77fe1ca8e353",
+            "p-3a0b3587f3621a8078962b9f",
+            "p-e314e1aae33aa11d42d45f08",
+            "p-f31e80b87638e65549cb8d17"
+          ],
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Quote the art. 1.1.2 definitions of 'circulatiebaden', 'zwembaden' and 'hot whirlpools' (section 5.32.8 definitions, archived version from 12 December 2026; check the earlier version in force since 1 October 2019) and state that the defined term 'zwembad' excludes hot whirlpools, which textually supports reading (b) while the placement under the hot-whirlpool subsection supports reading (a); keep the question open for human decision.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d6462a4e2b1c2cccaa5a5bd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-324cd789d45b6f698ef64d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9825f35ee96adeca1327b5db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab93d0fba0dbc9eab3c3fa41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c61c841647ac93461b6b400e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b211a1c24fe77fe1ca8e353",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1.2 version from 12 December 2026: same definitions b) and c)"
+        },
+        {
+          "passageId": "p-3a0b3587f3621a8078962b9f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1.2 version 3 November to 10 December 2026: same definitions b) and c)"
+        },
+        {
+          "passageId": "p-e314e1aae33aa11d42d45f08",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.32.8.2.2.2 uses 'zwembad' for a bath other than the hot whirlpool"
+        },
+        {
+          "passageId": "p-6b3ef73fa1f85d57d4b891d5",
+          "outcome": "DUPLICATE",
+          "note": "art. 5.32.8.2.2.1 as enacted by the 2019 decree; same wording as e2"
+        },
+        {
+          "passageId": "p-f31e80b87638e65549cb8d17",
+          "outcome": "CONTEXT_ONLY",
+          "note": "minister's report to the Flemish Government; explanatory, not binding"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREM II and its amending decrees after 2019: not read; the archived Codex consolidations and the Justel text of the decree of 3 May 2019 were used.",
+        "Corrigenda, court decisions or authoritative interpretations of art. 5.32.8.2.2.1: none archived or read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: art. 1.1.2 definitions added as a condition, open interpretation restated, reviewer session names removed from record text; question left to a human decision."
+    },
+    {
+      "propositionId": "lk-290a6499-51fa-4200-9775-9b45211ccaf0",
+      "inputSha256": "c848cd01179b91b2d7e05ea40990a7ef6d4fb97c935b94841f975416e3180c23",
+      "outputSha256": "3b923f73dbcde8e45edfcf4aaf370f7f6f376907affa8b141db7583e84e18514",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 6.9.1.1ter sits in Part 6 of VLAREM II ('Milieuvoorwaarden voor niet-ingedeelde inrichtingen'), and chapter 6.9 applies to non-classified groundwater extractions and borings (art. 6.9.0.1, p-3891b22d79b716bd4e93370d). The title and the actor ('Anyone who constructs or uses a groundwater extraction or boring') state the prohibition for every extraction or boring. Classified extractions (rubric 53, including construction dewatering) fall under the separate prohibition of art. 5.53.1.4 (p-c7c14940e11209a1d52d2c93), which adds an exception for extractions needed to produce drinking water, and classified borings (rubric 55) fall under art. 5.55.1.1, which contains the same prohibition (p-b006366cb1108faae43652c3). A user reading the title would apply the wrong article, and the wrong exception, to a classified dewatering. The condition text 'non-classified discharges into groundwater, groundwater extractions and borings' is ambiguous and does not cure the self-contained scope.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 6.9.1.1ter sits in chapter 6.9 of Part 6 ('DEEL 6 MILIEUVOORWAARDEN VOOR NIET-INGEDEELDE INRICHTINGEN'), and art. 6.9.0.1 limits the chapter to 'niet ingedeelde lozingen in grondwater, winning van grondwater en boringen'. The title, actor and action now name non-classified groundwater extractions and borings, the scope condition quotes the Part 6 heading (e3) with art. 6.9.0.1 (e2), and a DEPENDS_ON edge to the chapter-scope record lk-3891b22d-79b7-46bd-be93-370db8d51c25 was added. Limitation 0 names the separate prohibitions for classified installations, art. 5.53.1.4 (rubric 53, with the exception 'tenzij ze noodzakelijk zijn voor de productie van drinkwater') and art. 5.55.1.1 (rubric 55), both 'aan te leggen of te exploiteren' and in versions from 31 March 2012, as not stated in this record. The piezometer exception and the 'dieper dan 2,5 m' threshold are unchanged.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-c7c14940e11209a1d52d2c93",
+            "p-b006366cb1108faae43652c3"
+          ],
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "State in the title and the actor that the prohibition covers non-classified groundwater extractions and borings (VLAREM II Part 6, chapter 6.9). Add a limitation naming the classified counterparts, art. 5.53.1.4 (rubric 53, with the drinking-water exception) and art. 5.55.1.1 (rubric 55), as separate rules.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Chapter 6.9 (art. 6.9.0.1) applies only to non-classified groundwater extractions and borings; the title and actor ('anyone who constructs or uses') do not say so, although the condition list carries the scope article. Classified extractions and borings fall under the parallel prohibitions of chapters 5.53 and 5.55 instead.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 6.9.1.1ter sits in chapter 6.9 of Part 6 ('DEEL 6 MILIEUVOORWAARDEN VOOR NIET-INGEDEELDE INRICHTINGEN'), and art. 6.9.0.1 limits the chapter to 'niet ingedeelde lozingen in grondwater, winning van grondwater en boringen'. The title, actor and action now name non-classified groundwater extractions and borings, the scope condition quotes the Part 6 heading (e3) with art. 6.9.0.1 (e2), and a DEPENDS_ON edge to the chapter-scope record lk-3891b22d-79b7-46bd-be93-370db8d51c25 was added. Limitation 0 names the separate prohibitions for classified installations, art. 5.53.1.4 (rubric 53, with the exception 'tenzij ze noodzakelijk zijn voor de productie van drinkwater') and art. 5.55.1.1 (rubric 55), both 'aan te leggen of te exploiteren' and in versions from 31 March 2012, as not stated in this record. The piezometer exception and the 'dieper dan 2,5 m' threshold are unchanged.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-c7c14940e11209a1d52d2c93",
+            "p-b006366cb1108faae43652c3"
+          ],
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Say 'non-classified' in the title and actor and point to the chapter 5.53/5.55 counterparts for classified installations.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 6.9.1.1ter sits in chapter 6.9 of Part 6 of VLAREM II, headed 'Milieuvoorwaarden voor niet-ingedeelde inrichtingen', and art. 6.9.0.1 limits the chapter to non-classified discharges into groundwater, groundwater extractions and borings. The title and the actor ('Anyone who constructs or uses a groundwater extraction or boring') present the prohibition as applying to every extraction or boring. Classified extractions (rubric 53) and borings (rubric 55) are governed instead by their own prohibitions in arts. 5.53.1.4 and 5.55.1.1 (versions from 31 March 2012), with their own wording ('aan te leggen of te exploiteren') and, for rubric 53, an exception for installations needed for drinking-water production. The only scope statement is a condition whose English wording leaves open whether 'non-classified' qualifies extractions and borings too.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 6.9.1.1ter sits in chapter 6.9 of Part 6 ('DEEL 6 MILIEUVOORWAARDEN VOOR NIET-INGEDEELDE INRICHTINGEN'), and art. 6.9.0.1 limits the chapter to 'niet ingedeelde lozingen in grondwater, winning van grondwater en boringen'. The title, actor and action now name non-classified groundwater extractions and borings, the scope condition quotes the Part 6 heading (e3) with art. 6.9.0.1 (e2), and a DEPENDS_ON edge to the chapter-scope record lk-3891b22d-79b7-46bd-be93-370db8d51c25 was added. Limitation 0 names the separate prohibitions for classified installations, art. 5.53.1.4 (rubric 53, with the exception 'tenzij ze noodzakelijk zijn voor de productie van drinkwater') and art. 5.55.1.1 (rubric 55), both 'aan te leggen of te exploiteren' and in versions from 31 March 2012, as not stated in this record. The piezometer exception and the 'dieper dan 2,5 m' threshold are unchanged.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-c7c14940e11209a1d52d2c93",
+            "p-b006366cb1108faae43652c3"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "State in the title, actor and conditions that the prohibition applies to non-classified groundwater extractions and borings (Part 6, art. 6.9.0.1), name the operator or user of such a non-classified extraction or boring as the actor, and note that classified installations of rubrics 53 and 55 fall under arts. 5.53.1.4 and 5.55.1.1 instead (not restated here).",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says later amendments were not verified; the archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists art. 6.9.1.1ter only as '01/10/2019 - ...' and gives the same wording, which can be recorded (a consolidation is not the Official Gazette).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists art. 6.9.1.1ter only as '01/10/2019 - ...' and art. 6.9.0.1 only as '05/03/2010 - ...', and its text of both articles is identical to the quoted flemish-vlarem-ii-1995 text. Limitation 2 records this (a consolidation, not the Official Gazette), and a legalValidity block was added: applicationFrom 2019-10-01 from the article heading (e4, an earlier version not checked), applicationUntil OPEN_ENDED with the consolidation (e5).",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-fe63b1fb2b5080806ac03053"
+          ],
+          "proposedCorrection": "Record that the 13 December 2026 consolidation shows no later version of art. 6.9.1.1ter, and add a legalValidity block.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-ctx-b731 f1] The actor is 'anyone' who constructs or uses a groundwater extraction or boring, and the title states the prohibition without the chapter's non-classified scope. Article 6.9.0.1 explicitly confines chapter 6.9 to non-classified activities. The condition field acknowledges this, but the actor/title must not generalise it to classified activities. The exact two clauses are unchanged in the archived 13 December copy.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 6.9.1.1ter sits in chapter 6.9 of Part 6 ('DEEL 6 MILIEUVOORWAARDEN VOOR NIET-INGEDEELDE INRICHTINGEN'), and art. 6.9.0.1 limits the chapter to 'niet ingedeelde lozingen in grondwater, winning van grondwater en boringen'. The title, actor and action now name non-classified groundwater extractions and borings, the scope condition quotes the Part 6 heading (e3) with art. 6.9.0.1 (e2), and a DEPENDS_ON edge to the chapter-scope record lk-3891b22d-79b7-46bd-be93-370db8d51c25 was added. Limitation 0 names the separate prohibitions for classified installations, art. 5.53.1.4 (rubric 53, with the exception 'tenzij ze noodzakelijk zijn voor de productie van drinkwater') and art. 5.55.1.1 (rubric 55), both 'aan te leggen of te exploiteren' and in versions from 31 March 2012, as not stated in this record. The piezometer exception and the 'dieper dan 2,5 m' threshold are unchanged.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-c7c14940e11209a1d52d2c93",
+            "p-b006366cb1108faae43652c3"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Make the non-classified scope explicit in title and actor/action; do not infer that classified activities are allowed, since other provisions may govern them.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[GPT-6.2 gpt-p1019-sync2-20261213 f1] Article 6.9.0.1 restricts the chapter to non-classified activities. The title and actor are broader than this scope, even though a condition states the chapter restriction. Other classified installations have separate rules; a negative scenario under this article is not permission under those rules.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 6.9.1.1ter sits in chapter 6.9 of Part 6 ('DEEL 6 MILIEUVOORWAARDEN VOOR NIET-INGEDEELDE INRICHTINGEN'), and art. 6.9.0.1 limits the chapter to 'niet ingedeelde lozingen in grondwater, winning van grondwater en boringen'. The title, actor and action now name non-classified groundwater extractions and borings, the scope condition quotes the Part 6 heading (e3) with art. 6.9.0.1 (e2), and a DEPENDS_ON edge to the chapter-scope record lk-3891b22d-79b7-46bd-be93-370db8d51c25 was added. Limitation 0 names the separate prohibitions for classified installations, art. 5.53.1.4 (rubric 53, with the exception 'tenzij ze noodzakelijk zijn voor de productie van drinkwater') and art. 5.55.1.1 (rubric 55), both 'aan te leggen of te exploiteren' and in versions from 31 March 2012, as not stated in this record. The piezometer exception and the 'dieper dan 2,5 m' threshold are unchanged.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-c7c14940e11209a1d52d2c93",
+            "p-b006366cb1108faae43652c3"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Qualify the title and actor as non-classified extraction or drilling; explicitly bind the scope to the action and maintain the piezometer exception and strict >2.5 m threshold. Link the existing chapter-scope proposition lk-3891b22d-79b7-46bd-be93-370db8d51c25 after checking graph direction and current digest.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[GPT-6.2 gpt-p1019-sync2-20261213 f2] The official Codex consolidation and the archived 10 December 2026 copy reproduce both provisions without textual change. The generic historical disclaimer is now overly broad, but the original Gazette amendment chain and site-specific zone designation remain separate checks.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists art. 6.9.1.1ter only as '01/10/2019 - ...' and art. 6.9.0.1 only as '05/03/2010 - ...', and its text of both articles is identical to the quoted flemish-vlarem-ii-1995 text. Limitation 2 records this (a consolidation, not the Official Gazette), and a legalValidity block was added: applicationFrom 2019-10-01 from the article heading (e4, an earlier version not checked), applicationUntil OPEN_ENDED with the consolidation (e5). The 10 December 2026 copy the finding names was not separately compared; the 13 December consolidation is the later archived copy.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-fe63b1fb2b5080806ac03053"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Record comparison with the official consolidation and archived 10 December copy, retaining limitations about classification, site facts and separate derogations. https://codex.vlaanderen.be/PrintDocument.ashx?datum=&geannoteerd=false&id=1003794&print=false",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c67e0db8ea46bb7d9310854e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe63b1fb2b5080806ac03053",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7c14940e11209a1d52d2c93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.53.1.4, rubric 53 counterpart"
+        },
+        {
+          "passageId": "p-b006366cb1108faae43652c3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.55.1.1, rubric 55 counterpart"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3891b22d-79b7-46bd-be93-370db8d51c25": "57f128f1ea6b38b22c9e80566f395b71e237a3fa976d3e58c9462a95f2f9d039"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREM II and its amending decrees after 2019: not read; the archived Codex consolidations and the Justel text of the decree of 3 May 2019 were used.",
+        "VLAREM I classification list (rubrics 53 and 55 thresholds) and protection-zone maps: not read for this record."
+      ],
+      "notes": "LR5 improvement 2026-12-25: scope limited to non-classified extractions and borings; schema 1.2.0 with authorityType, legalValidity and a DEPENDS_ON edge; formal review set to null (it bound the old digest); secondOpinions kept."
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-88013b6d2be0fbf434d592d2, fence 3104 (scope improvement:lp-6ef06aa127fa19e5306dc654), routed by improvement.plan fr-d5ea3d48-4ea5-4759-905f-3a9b0ad7abc5. Findings handled: every open finding of the six published INITIAL_REVIEW results named in the plan for the two IMPROVE records; all resolved, none dismissed. No split or merge. Not stated in any record: the classified-installation prohibitions of VLAREM II arts. 5.53.1.4 and 5.55.1.1."
+}
