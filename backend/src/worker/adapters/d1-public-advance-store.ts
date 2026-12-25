@@ -19,6 +19,8 @@ interface Row {
   /** Null when no advance is recorded. */
   vat: PublicAdvance['vat'] | null;
   own_set_off: number;
+  higher_advance: number;
+  higher_basis_points: number | null;
   asked_on: string | null;
   received_on: string | null;
   received_cents: number | null;
@@ -43,8 +45,8 @@ export class D1PublicAdvanceStore implements PublicAdvanceStore {
            (SELECT coalesce(sum(amount_cents), 0) FROM public_claims
             WHERE project_id = c.project_id) AS claimed_cents,
            a.authority_kind, a.procedure, a.excluded_kind, a.duration_tenths,
-           a.documents_basis_points, a.vat, a.own_set_off, a.asked_on, a.received_on,
-           a.received_cents, a.version
+           a.documents_basis_points, a.vat, a.own_set_off, a.higher_advance,
+           a.higher_basis_points, a.asked_on, a.received_on, a.received_cents, a.version
          FROM public_contracts c JOIN projects p ON p.id = c.project_id
          LEFT JOIN public_advances a ON a.project_id = c.project_id
          WHERE c.project_id = ?`,
@@ -71,6 +73,8 @@ export class D1PublicAdvanceStore implements PublicAdvanceStore {
               documentsBasisPoints: row.documents_basis_points,
               vat: row.vat,
               ownSetOff: row.own_set_off === 1,
+              higherAdvance: row.higher_advance === 1,
+              higherBasisPoints: row.higher_basis_points,
               askedOn: row.asked_on,
               receivedOn: row.received_on,
               receivedCents: row.received_cents,
@@ -103,14 +107,15 @@ export class D1PublicAdvanceStore implements PublicAdvanceStore {
         .prepare(
           `INSERT INTO public_advances (project_id, authority_kind, procedure, excluded_kind,
              duration_tenths, documents_basis_points, vat, own_set_off, asked_on, received_on,
-             received_cents, version, updated_at)
-           SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13
+             received_cents, version, updated_at, higher_advance, higher_basis_points)
+           SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15
            WHERE ?12 = 1 OR EXISTS (SELECT 1 FROM public_advances WHERE project_id = ?1)
            ON CONFLICT (project_id) DO UPDATE SET authority_kind = excluded.authority_kind,
              procedure = excluded.procedure, excluded_kind = excluded.excluded_kind,
              duration_tenths = excluded.duration_tenths,
              documents_basis_points = excluded.documents_basis_points, vat = excluded.vat,
-             own_set_off = excluded.own_set_off, asked_on = excluded.asked_on,
+             own_set_off = excluded.own_set_off, higher_advance = excluded.higher_advance,
+             higher_basis_points = excluded.higher_basis_points, asked_on = excluded.asked_on,
              received_on = excluded.received_on, received_cents = excluded.received_cents,
              version = excluded.version, updated_at = excluded.updated_at
            WHERE public_advances.version = excluded.version - 1`,
@@ -129,6 +134,8 @@ export class D1PublicAdvanceStore implements PublicAdvanceStore {
           value.receivedCents,
           version,
           at,
+          value.higherAdvance ? 1 : 0,
+          value.higherBasisPoints,
         ),
       this.audit('project.public-advance-saved', projectId, { version }, actorId, at),
     ]);

@@ -237,6 +237,7 @@ export type RouteId =
   | 'officeTick.remove'
   | 'tools.list'
   | 'tools.add'
+  | 'tool.places'
   | 'tool.update'
   | 'tool.remove'
   | 'workerItems.list'
@@ -1127,6 +1128,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/office-ticks/:id', methods: { PUT: 'officeTick.update', DELETE: 'officeTick.remove' } },
   { path: '/tools', methods: { GET: 'tools.list', POST: 'tools.add' } },
   { path: '/tools/:id', methods: { PUT: 'tool.update', DELETE: 'tool.remove' } },
+  { path: '/tools/:id/places', methods: { GET: 'tool.places' } },
   { path: '/worker-items', methods: { GET: 'workerItems.list', POST: 'workerItems.add' } },
   { path: '/worker-items/:id', methods: { PUT: 'workerItem.update', DELETE: 'workerItem.remove' } },
   { path: '/damage-files', methods: { GET: 'damageFiles.list', POST: 'damageFiles.add' } },

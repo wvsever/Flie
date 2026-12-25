@@ -167,5 +167,6 @@
 | [EV-91e2b1b7-ef51-4877-91a1-c81dc97acee5](evidence/ev-91e2b1b7-ef51-4877-91a1-c81dc97acee5.md#ev-91e2b1b7-ef51-4877-91a1-c81dc97acee5) | A reminder for an advance that does not come (BC81) |
 | [EV-c0f44b1b-9aac-4393-947f-9225504273f5](evidence/ev-c0f44b1b-9aac-4393-947f-9225504273f5.md#ev-c0f44b1b-9aac-4393-947f-9225504273f5) | A policy term in hours (BC73) |
 | [EV-8ee4380a-3f27-40cb-bdab-e66461ca39ec](evidence/ev-8ee4380a-3f27-40cb-bdab-e66461ca39ec.md#ev-8ee4380a-3f27-40cb-bdab-e66461ca39ec) | Open premium facts on a quotation line (BC17) |
+| [EV-32f939d4-3084-4d2a-bfd6-af8495a248b2](evidence/ev-32f939d4-3084-4d2a-bfd6-af8495a248b2.md#ev-32f939d4-3084-4d2a-bfd6-af8495a248b2) | Higher advances, special sectors and where a tool was (BC81, BC58, BC72) |
 | [EV-0d93e712-048e-46d4-90e7-ddcb7e76814e](evidence/ev-0d93e712-048e-46d4-90e7-ddcb7e76814e.md#ev-0d93e712-048e-46d4-90e7-ddcb7e76814e) | The last day to answer a creditor's claim, maintenance and more toilets on the Overview, returns for pumped water in the weekly e-mail, and a note on a project billed both ways (BC82, BC57, BC80, BC88, BC10) |
 | [EV-f17ee84d-f03f-49f4-b4c6-8d1fae3d821e](evidence/ev-f17ee84d-f03f-49f4-b4c6-8d1fae3d821e.md#ev-f17ee84d-f03f-49f4-b4c6-8d1fae3d821e) | Notes about apprentices for supervisors (BC75) |

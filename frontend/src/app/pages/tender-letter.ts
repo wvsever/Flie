@@ -224,10 +224,12 @@ export class TenderLetter {
   protected readonly titleKey = computed((): MessageKey => `tender.letter.${this.kind()}`);
 
   protected readonly opening = computed(() => {
-    const { closesOn, priceQuestionOn, refusedOn } = this.tender();
+    const { closesOn, priceQuestionOn, refusedOn, specialSectors } = this.tender();
     const kind = this.kind();
     const day = { errors: closesOn, price: priceQuestionOn, reasons: refusedOn }[kind];
-    return this.i18n.t(`tender.opening.${kind}`, {
+    // Another decree holds the same rule there, under another article.
+    const special = specialSectors === 'yes' && kind !== 'reasons';
+    return this.i18n.t(special ? `tender.opening.${kind}.special` : `tender.opening.${kind}`, {
       date: day === null ? '……………' : this.i18n.formatLocalDate(day),
     });
   });

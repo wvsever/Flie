@@ -10020,6 +10020,28 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /tools/{id}/places:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listToolPlaces
+      summary: Where a tool was, newest first (administrators, BC72, ADR 0138).
+      description: >-
+        The last fifty sites and vehicles the register held for it. Never a person, nor who moved it.
+      responses:
+        '200':
+          description: Its places; the first is the current one.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [places]
+                properties:
+                  places:
+                    type: array
+                    items: { $ref: '#/components/schemas/ToolPlace' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /worker-items:
     get:
       operationId: listWorkerItems
@@ -22159,6 +22181,15 @@ components:
         conformity: { type: string, enum: ['yes', 'no', unknown] }
         conformityPlace: { type: [string, 'null'], maxLength: 100 }
         nextInspectionOn: { type: [string, 'null'], format: date }
+    ToolPlace:
+      type: object
+      description: A site, a vehicle, or neither.
+      required: [worksiteId, vehicleId, placedOn, recordedAt]
+      properties:
+        worksiteId: { type: [string, 'null'], format: uuid }
+        vehicleId: { type: [string, 'null'], format: uuid }
+        placedOn: { type: [string, 'null'], format: date, description: As the office typed it. }
+        recordedAt: { type: string, format: date-time }
     Tool:
       allOf:
         - $ref: '#/components/schemas/ToolFields'
@@ -22413,6 +22444,17 @@ components:
         ownSetOff:
           type: boolean
           description: The documents set another rhythm of taking the advance back than art. 12/8.
+        higherAdvance:
+          type: boolean
+          default: false
+          description: >-
+            The authority gave a higher advance for very large investments beforehand, only for this contract
+            (art. 12/4, § 2, 4°).
+        higherBasisPoints:
+          type: [integer, 'null']
+          minimum: 1
+          maximum: 5000
+          description: Its percentage of the original contract amount; only with higherAdvance (422 not-allowed).
         askedOn: { type: [string, 'null'], format: date }
         receivedOn: { type: [string, 'null'], format: date }
         receivedCents: { type: [integer, 'null'], minimum: 1, maximum: 100000000000 }
@@ -27502,6 +27544,11 @@ components:
             - simplified-negotiated
             - negotiated-without-notice
             - unknown
+        specialSectors:
+          type: string
+          enum: ['yes', 'no', unknown]
+          default: unknown
+          description: Whether the contract is in the special sectors (water, energy, transport, postal services).
         closesOn: { type: [string, 'null'], format: date, description: The last day to submit. }
         estimateCents: { type: [integer, 'null'], minimum: 0, maximum: 100000000000 }
         bindingDays: { type: integer, minimum: 1, maximum: 3650, default: 90 }

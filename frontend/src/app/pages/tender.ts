@@ -9,7 +9,13 @@ import { amountText, parseAmountCents, type QuotationLine } from '../shared/quot
 import { localToday } from '../shared/today';
 import { classFor, type CompanyRecognition } from './recognition-rules';
 import { TenderLetter, type TenderLetterKind } from './tender-letter';
-import { TENDER_PROCEDURES, tenderDates, type Tender, type TenderDate } from './tender-rules';
+import {
+  buyerDecides,
+  TENDER_PROCEDURES,
+  tenderDates,
+  type Tender,
+  type TenderDate,
+} from './tender-rules';
 
 type Text = 'authority' | 'reference';
 type Amount = 'estimateCents' | 'awardCents';
@@ -21,7 +27,7 @@ type Day =
   | 'refusedOn'
   | 'reasonsAskedOn'
   | 'reasonsSentOn';
-type Choice = 'procedure' | 'priceCheck';
+type Choice = 'procedure' | 'specialSectors' | 'priceCheck';
 type FieldName = Text | Amount | Count | Day | Choice;
 
 interface Field {
@@ -33,6 +39,7 @@ const FIELDS: readonly Field[] = [
   { name: 'authority', kind: 'text', max: 120 },
   { name: 'reference', kind: 'text', max: 60 },
   { name: 'procedure', kind: 'choice' },
+  { name: 'specialSectors', kind: 'choice' },
   { name: 'closesOn', kind: 'day' },
   { name: 'estimateCents', kind: 'amount' },
   { name: 'bindingDays', kind: 'count' },
@@ -55,12 +62,14 @@ const AFTER: Readonly<Partial<Record<FieldName, FieldName>>> = {
 };
 const CHOICES: Readonly<Record<Choice, readonly string[]>> = {
   procedure: TENDER_PROCEDURES,
+  specialSectors: ['unknown', 'no', 'yes'],
   priceCheck: ['unknown', 'yes', 'no'],
 };
 const EMPTY: Readonly<Record<FieldName, string>> = {
   authority: '',
   reference: '',
   procedure: 'unknown',
+  specialSectors: 'unknown',
   closesOn: '',
   estimateCents: '',
   bindingDays: '90',
@@ -121,6 +130,11 @@ const EMPTY: Readonly<Record<FieldName, string>> = {
         }
         @if (loaded()) {
           @if (tender(); as tender) {
+            @if (onlySomeBuyers()) {
+              <p class="notice small" role="note" data-special-sectors>
+                {{ i18n.t('tender.special.buyer') }}
+              </p>
+            }
             <ul class="tender-dates" data-tender-dates>
               @for (item of dates(); track item.id) {
                 <li [attr.data-date]="item.id">
@@ -148,6 +162,9 @@ const EMPTY: Readonly<Record<FieldName, string>> = {
                   <a routerLink="/withholding-checks">{{ i18n.t('tender.before.debtsLink') }}</a>
                 </li>
                 <li>{{ i18n.t('tender.before.ownDebts') }}</li>
+                @if (tender.specialSectors === 'yes') {
+                  <li>{{ i18n.t('tender.before.special') }}</li>
+                }
                 <li>{{ i18n.t('tender.before.safety') }}</li>
               </ul>
             }
@@ -268,6 +285,11 @@ export class TenderCard {
     return tender === null ? [] : tenderDates(tender);
   });
 
+  protected readonly onlySomeBuyers = computed(() => {
+    const tender = this.tender();
+    return tender !== null && buyerDecides(tender);
+  });
+
   /** The class the estimate needs and the recognitions recorded, on the last day to submit. */
   protected readonly recognitionText = computed(() => {
     const tender = this.tender();
@@ -315,7 +337,8 @@ export class TenderCard {
   protected options(name: FieldName): { value: string; label: MessageKey }[] {
     return CHOICES[name as Choice].map((value) => ({
       value,
-      label: `tender.${name}.${value}` as MessageKey,
+      // The special sectors answer with the same yes, no and not known.
+      label: `tender.${name === 'procedure' ? name : 'priceCheck'}.${value}` as MessageKey,
     }));
   }
 
@@ -398,6 +421,7 @@ export class TenderCard {
             authority: tender.authority,
             reference: tender.reference ?? '',
             procedure: tender.procedure,
+            specialSectors: tender.specialSectors,
             closesOn: tender.closesOn ?? '',
             estimateCents: text(tender.estimateCents),
             bindingDays: String(tender.bindingDays),
