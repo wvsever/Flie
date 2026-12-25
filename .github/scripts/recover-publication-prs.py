@@ -411,8 +411,14 @@ def newest_bulk_requests(repo, request_tip):
     rows = api("GET", f"/repos/{repo}/commits?sha={request_tip}&per_page={MAX_NEWEST}")
     if not isinstance(rows, list):
         raise ValueError("invalid bulk request history")
-    subjects = [((row.get("commit") or {}).get("message") or "").split("\n", 1)[0] for row in rows]
-    return [s.rsplit(" ", 1)[1] for s in subjects if s.startswith("Bulk publication request ")]
+    ids = []
+    for row in rows:
+        subject, *body = ((row.get("commit") or {}).get("message") or "").splitlines() or [""]
+        if subject.startswith("Bulk publication request "):
+            ids.append(subject.rsplit(" ", 1)[1])
+        elif subject.startswith("Bulk publication requests ("):  # one commit, one ID per body line
+            ids += [line for line in body if RID.fullmatch(line)]
+    return ids
 
 
 def recovery_window(rows, offset, newest=()):
