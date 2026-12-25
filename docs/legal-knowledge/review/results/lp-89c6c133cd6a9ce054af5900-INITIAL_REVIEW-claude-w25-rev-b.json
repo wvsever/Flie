@@ -1,0 +1,637 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-89c6c133cd6a9ce054af5900",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "a96b335ee1285e5d052a61a11f638d280db6aaae",
+  "startedAt": "2026-12-25T04:45:46Z",
+  "completedAt": "2026-12-25T04:52:23Z",
+  "assigned": [
+    "lk-097a27f1-de15-4266-88fe-5f80711056b4",
+    "lk-0b6b381a-d7d0-4f1b-99f1-1fb2aabe2be9",
+    "lk-0ed5eac7-3054-48d3-b327-35df478cc161",
+    "lk-1251c5e7-ef55-4aeb-89f5-172135bb81e2",
+    "lk-2bc9e849-2d4b-4925-ba68-f8aaf4a91d4c",
+    "lk-ae0bc4f1-359c-4106-be16-b08ea012be19",
+    "lk-dc05416d-5947-473a-92a6-ab4fcc813803",
+    "lk-e5b0ea76-3ab2-4daa-9d57-deed3b98920c",
+    "lk-f1315dac-d94a-4569-abb4-36d3bcf74e9d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-097a27f1-de15-4266-88fe-5f80711056b4",
+      "inputSha256": "3135ff065f70dc189dbda5e99924cd2627aa90b477824f7cf97b1785bda2716b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-401794256d83afaad3adaaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce2508610037774e3a23e70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d3d0b442baafc410ee58c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b8025923a30e177d7540711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bed4bc014c9de1f68493f4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae4c7b84f4b66858b660471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2f2fadb1de3aecef10809ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec957f8218bf12426b6c4866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-794d3c376e17530093937b9d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-dc05416d-5947-473a-92a6-ab4fcc813803": "48897716d858be201c6fdd0c88644bfdfa62709a6b1d68e4cbe3c93c9e44f653"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the Omgevingshandhavingsbesluit of 23 May 2025 (numac 2025005435): only the Codex Vlaanderen consolidation (flemish-environmental-enforcement-government-decree-2025-05-23) is archived and was read."
+      ],
+      "attestation": {
+        "propositionSha256": "3135ff065f70dc189dbda5e99924cd2627aa90b477824f7cf97b1785bda2716b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 2, art. 18 applies to on-site measurements at any classified installation or activity in Flanders, which a construction company may operate.",
+        "blind": true
+      },
+      "notes": "Annex 2, art. 18, s. 3 read in full in the archived consolidated text (BIJLAGE 2, vanaf 2026-04-01) with arts. 9 and 25 of the decree; one duty of the supervisor, correctly separated from the cost rule of s. 2. No later annex 2 version in the archive; the parent lk-ef8d34e5 is SPLIT on main, so no active duplicate."
+    },
+    {
+      "propositionId": "lk-0b6b381a-d7d0-4f1b-99f1-1fb2aabe2be9",
+      "inputSha256": "82b50b556137c271896ab156d6ab9fb6844bf5096cec4ec212b8803ae1a993db",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e3", "e4", "e6", "e7", "e10", "e11"],
+          "explanation": "The record joins two separately listed and independently amendable annex 1, art. 24 rows (VLAREMA art. 6.1.2.4 and art. 6.1.3.4) with distinct actors: registered waste transporters (subsection 6.1.2) and registered collectors, waste dealers or brokers (subsection 6.1.3). Under the ATOMICITY rule a distinct actor or independently amendable requirement gets its own record; identical wording does not make the two rows one rule, and the parent lk-32b7c52c was split on exactly that ground.",
+          "proposedCorrection": "Split into two successors: (a) annex 1, art. 24 row for VLAREMA art. 6.1.2.4, first paragraph, first sentence (registered transporters, evidence e1-e3, e5, e6, e8-e10); (b) the row for art. 6.1.3.4, first paragraph, first sentence (registered collectors, waste dealers or brokers, evidence e1, e2, e4, e5, e7-e9, e11). Keep the shared DABM art. 16.6.6 dependency on both and mark this record SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f3ee4ef34cf42ca67fcc971",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f4ff264ea5735b07ab2361b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3f67cdee910d8691a07e614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eca84831ece0a920659eb2c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e18ce4fe9471b877a7668d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a421dd7555c5f6906a0893a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34fc72a794ef32b0eb20e226",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3": "b49e9e9c448caddf18d21300aff655c5d09aab78fb787ce4c6b3fb0d6afdef6b"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the Omgevingshandhavingsbesluit of 23 May 2025 (numac 2025005435): only the Codex Vlaanderen consolidation (flemish-environmental-enforcement-government-decree-2025-05-23) is archived and was read."
+      ],
+      "attestation": {
+        "propositionSha256": "82b50b556137c271896ab156d6ab9fb6844bf5096cec4ec212b8803ae1a993db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that transports its own waste may hold a VLAREMA transporter registration; the row then applies to it.",
+        "blind": true
+      },
+      "notes": "Quotes of both annex 1, art. 24 versions (1 April and 23 July 2026), VLAREMA arts. 6.1.2.4 and 6.1.3.4 (versions from 5 March 2018, read in the archived Codex JSON) and DABM art. 16.6.6, s. 2 are correct; the only blocking issue is the compound of two actors and rows."
+    },
+    {
+      "propositionId": "lk-0ed5eac7-3054-48d3-b327-35df478cc161",
+      "inputSha256": "51476b7a99163ad3224912b1b15aa3da7b003f7494599ccfa439dffbb5c8050c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e9", "e10"],
+          "explanation": "Art. 5.17.3.3.17 is stated as one obligation although it contains several requirements with different actors and consequences: the extension of a list of subsection articles to stores existing on 1 May 1999; the marking of the tank (1) with the deadline of the first expert examination; the content of that examination (2); the owner of the tank supplying documents to the expert, and the expert examining and reporting with a reuse period (3); and the operator keeping the approval certificate and report available for the mayor and the supervisor (4). The owner, the expert and the operator are distinct actors and each point is independently amendable; the record gives no reason for not splitting.",
+          "proposedCorrection": "Split into atomic successors, for example: (a) reference record: existing stores of art. 5.17.3.3.1, s. 2 must meet the listed articles (EXCEPTION_TO lk-ae0bc4f1); (b) tank identification marks applied at the latest at the first expert examination, with the exception for tanks already checked and marked at construction and the deadline of art. 5.17.3.3.8; (c) content of the first examination and the expert report with the safe-use period; (d) the owner's duty to supply documents; (e) the operator's duty to keep the certificate and report available. Mark this record SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "evidenceIds": ["e10"],
+          "explanation": "\"after the entry into force of the decree\" leaves open which decree \"dit besluit\" designates (VLAREM II itself in the consolidated text); the record should say so or state that the start of the period is not settled by the archived text.",
+          "proposedCorrection": "State that the period of art. 5.17.3.3.8 runs from the entry into force of \"dit besluit\" (VLAREM II as consolidated) and that the resulting date was not determined.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1634b1c944b114de6e20a7b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ae0bc4f1-359c-4106-be16-b08ea012be19": "81cf59bf8ac4ab194e49680bb21dbfb3ba05e2e1656057b15725d0c6268ccae2"
+      },
+      "unreadSources": [
+        "Official Gazette texts of the Flemish decrees that set the cited VLAREM II article versions (only the Codex consolidation and the 2014 CLP update decree are archived and were read).",
+        "Royal decree of 21 October 1968 on LPG stores: its force in Flanders stays UNKNOWN as the record states (open question Q-1b9e957f-df6d-4612-8d9b-2cb628dfbbb0); not resolved here."
+      ],
+      "attestation": {
+        "propositionSha256": "51476b7a99163ad3224912b1b15aa3da7b003f7494599ccfa439dffbb5c8050c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a store of dangerous gases in fixed tanks (rubric 17.1.2.2) that existed on 1 May 1999 would be covered.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 5.17.3.3.17 (version from 23 February 2017) in the archived VLAREM II Codex text; the newer Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 shows the same version with no end date, and the 2015 permit decree only replaced milieuvergunning by omgevingsvergunning in 2 a). Content correct; only the compound blocks."
+    },
+    {
+      "propositionId": "lk-1251c5e7-ef55-4aeb-89f5-172135bb81e2",
+      "inputSha256": "44e7f91ecf936577653dd6c60a47963f7b8b2f284806eebeb373f7098d5874c4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e2", "e4"],
+          "explanation": "The actor text gives only two of the six actors (\"among others\") and adds applicability glosses (a construction company as producer of business waste for site and office waste; users of recycled granulates as raw-material users) that the cited quotes do not state; the full actor list sits in the conditions.",
+          "proposedCorrection": "List all six actors of art. 7.1.3, first paragraph, 1 to 6 in the actor text and move the construction examples to a limitation marked as an applicability reading.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5301cb5f2c2254e6fa2631d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dc66cab50f4c9156a9211ff",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ea1a567fefe39aecf0c020dc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 2 April 2004 on the integrated environmental annual report (IMJV), arts. 2 and 3, to which the second paragraph refers: not read; whether it still exists in that form was not checked, as the record says."
+      ],
+      "attestation": {
+        "propositionSha256": "44e7f91ecf936577653dd6c60a47963f7b8b2f284806eebeb373f7098d5874c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company producing business waste is an actor of VLAREMA art. 7.1.3, 3.",
+        "blind": true
+      },
+      "notes": "Art. 7.1.3 read in full in the archived VLAREMA Codex JSON (version 1191493 from 1 June 2012, no end date); the VLAREMA amending acts archived on main (2021-07-02, 2024-06-07, 2026-06-05) do not touch art. 7.1.3. One duty with one trigger for a listed set of actors; no active duplicate found."
+    },
+    {
+      "propositionId": "lk-2bc9e849-2d4b-4925-ba68-f8aaf4a91d4c",
+      "inputSha256": "aea26ab2f536c9f7f1ef168cda03b9d5726f9881da4235d66a5e73346839813b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7f3ee4ef34cf42ca67fcc971",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f4ff264ea5735b07ab2361b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3f67cdee910d8691a07e614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eca84831ece0a920659eb2c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5301cb5f2c2254e6fa2631d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34fc72a794ef32b0eb20e226",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3": "b49e9e9c448caddf18d21300aff655c5d09aab78fb787ce4c6b3fb0d6afdef6b",
+        "lk-1251c5e7-ef55-4aeb-89f5-172135bb81e2": "44e7f91ecf936577653dd6c60a47963f7b8b2f284806eebeb373f7098d5874c4"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the Omgevingshandhavingsbesluit of 23 May 2025 (numac 2025005435): only the Codex Vlaanderen consolidation (flemish-environmental-enforcement-government-decree-2025-05-23) is archived and was read."
+      ],
+      "attestation": {
+        "propositionSha256": "aea26ab2f536c9f7f1ef168cda03b9d5726f9881da4235d66a5e73346839813b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company producing business waste is listed in VLAREMA art. 7.1.3, 3, so the infringement row applies to it.",
+        "blind": true
+      },
+      "notes": "The 7.1.3, first paragraph row is identical in the annex 1, art. 24 versions from 1 April and 23 July 2026; art. 5 of the decree and DABM art. 16.6.6, s. 2 (EUR 50 to 400,000 administrative fine, no criminal surcharge applies) verified. One row, one rule."
+    },
+    {
+      "propositionId": "lk-ae0bc4f1-359c-4106-be16-b08ea012be19",
+      "inputSha256": "81cf59bf8ac4ab194e49680bb21dbfb3ba05e2e1656057b15725d0c6268ccae2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-057439a9494883b3b4b750ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e14369cc7bc93d5aa8a9f22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a47ca30f97fa288a2a5867a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be6b66204a952020300ca1ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6b77611c9c1c61a287a7beb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2484522f6c12f1560a8a565",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2baa2427b24a0171c9ae06fb",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-57aff57559f73a3e2e3e0faf",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-61d820967dd0edbe4959f799",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette texts of the Flemish decrees that set the cited VLAREM II article versions (only the Codex consolidation and the 2014 CLP update decree are archived and were read).",
+        "Royal decree of 21 October 1968 on LPG stores: its force in Flanders stays UNKNOWN as the record states (open question Q-1b9e957f-df6d-4612-8d9b-2cb628dfbbb0); not resolved here."
+      ],
+      "attestation": {
+        "propositionSha256": "81cf59bf8ac4ab194e49680bb21dbfb3ba05e2e1656057b15725d0c6268ccae2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company storing dangerous gases such as propane in fixed tanks classified under rubric 17.1.2.2 falls within the subsection.",
+        "blind": true
+      },
+      "notes": "Scope and exclusion of art. 5.17.3.3.1 verified in both archived Codex copies of VLAREM II; application from 1 June 2015 correctly taken from art. 265 of the 2014 decree (subsection introduced from that day, as the Codex table of contents also records) rather than the 2014-10-04 heading. Exception via art. 5.17.3.3.17 and the UNKNOWN status of the 1968 royal decree are correctly preserved."
+    },
+    {
+      "propositionId": "lk-dc05416d-5947-473a-92a6-ab4fcc813803",
+      "inputSha256": "48897716d858be201c6fdd0c88644bfdfa62709a6b1d68e4cbe3c93c9e44f653",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-401794256d83afaad3adaaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce2508610037774e3a23e70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d3d0b442baafc410ee58c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bed4bc014c9de1f68493f4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b8025923a30e177d7540711",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec957f8218bf12426b6c4866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2f2fadb1de3aecef10809ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-794d3c376e17530093937b9d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-754a5c77-51e7-4028-87d3-5102248bdeaa": "ad91285847ffb51902b87843f7a1aaa2aa769f63ab3c7ae29183992b60b0efbd"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the Omgevingshandhavingsbesluit of 23 May 2025 (numac 2025005435): only the Codex Vlaanderen consolidation (flemish-environmental-enforcement-government-decree-2025-05-23) is archived and was read."
+      ],
+      "attestation": {
+        "propositionSha256": "48897716d858be201c6fdd0c88644bfdfa62709a6b1d68e4cbe3c93c9e44f653",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An operator of a classified installation in Flanders, which a construction company may be, bears the calibration costs of its imposed measuring equipment.",
+        "blind": true
+      },
+      "notes": "Annex 2, art. 18, s. 2 quotes match the archived text; the cost rule is stated without making the s. 3 invitation a condition, which matches the text. Application from 1 April 2026 (art. 25, 3 and annex heading) verified."
+    },
+    {
+      "propositionId": "lk-e5b0ea76-3ab2-4daa-9d57-deed3b98920c",
+      "inputSha256": "e93bed31303c2eafeca5e9985c9409d4c607a490c0cb1d69cb750b51b358a6b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "evidenceIds": ["e5", "e6"],
+          "explanation": "applicationFrom 2018-06-01 is the deferred date of art. 3.2.3.3 for existing storage with less strict running conditions; for other stores the rule applied from 1 June 2015. The note discloses this, but a single 2018 start understates historical application for new stores.",
+          "proposedCorrection": "Use 2015-06-01 as applicationFrom and keep the 1 June 2018 date for existing storage as a timing claim, or state both starts explicitly.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32516b8808a4cc800890d9b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e92807ab558357bc2f583004",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cd32d96f43fa77ac217e2da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ae0bc4f1-359c-4106-be16-b08ea012be19": "81cf59bf8ac4ab194e49680bb21dbfb3ba05e2e1656057b15725d0c6268ccae2"
+      },
+      "unreadSources": [
+        "Official Gazette texts of the Flemish decrees that set the cited VLAREM II article versions (only the Codex consolidation and the 2014 CLP update decree are archived and were read).",
+        "Royal decree of 21 October 1968 on LPG stores: its force in Flanders stays UNKNOWN as the record states (open question Q-1b9e957f-df6d-4612-8d9b-2cb628dfbbb0); not resolved here."
+      ],
+      "attestation": {
+        "propositionSha256": "e93bed31303c2eafeca5e9985c9409d4c607a490c0cb1d69cb750b51b358a6b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company storing gases of different groups in fixed tanks under rubric 17.1.2.2 must compartment them.",
+        "blind": true
+      },
+      "notes": "Art. 5.17.3.3.2, ss. 1-2 quotes and the group definition of art. 5.17.3.1.1, s. 4 verified; s. 2 is the derogation of s. 1 and belongs in the same record. Art. 3.2.3.3 (version from 5 September 2016, unchanged in the newer Codex copy) lists art. 5.17.3.3.2 among the rules applying to existing storage only from 1 June 2018."
+    },
+    {
+      "propositionId": "lk-f1315dac-d94a-4569-abb4-36d3bcf74e9d",
+      "inputSha256": "ce4b68fc9ca5b0fdab127f7e2dd9bf177291e1ae25e93bdd56cf4626ed05bf12",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "evidenceIds": ["e3", "e4"],
+          "explanation": "applicationFrom 2018-06-01 is the deferred date for existing storage under art. 3.2.3.3; for other stores the prohibition applied from 1 June 2015, as the note concedes.",
+          "proposedCorrection": "Use 2015-06-01 as applicationFrom and keep 1 June 2018 for existing storage as a timing claim.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cd32d96f43fa77ac217e2da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32516b8808a4cc800890d9b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ae0bc4f1-359c-4106-be16-b08ea012be19": "81cf59bf8ac4ab194e49680bb21dbfb3ba05e2e1656057b15725d0c6268ccae2"
+      },
+      "unreadSources": [
+        "Official Gazette texts of the Flemish decrees that set the cited VLAREM II article versions (only the Codex consolidation and the 2014 CLP update decree are archived and were read).",
+        "Royal decree of 21 October 1968 on LPG stores: its force in Flanders stays UNKNOWN as the record states (open question Q-1b9e957f-df6d-4612-8d9b-2cb628dfbbb0); not resolved here."
+      ],
+      "attestation": {
+        "propositionSha256": "ce4b68fc9ca5b0fdab127f7e2dd9bf177291e1ae25e93bdd56cf4626ed05bf12",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a store of dangerous gases in fixed tanks under rubric 17.1.2.2 may not decant into portable containers within the store or its separation zones.",
+        "blind": true
+      },
+      "notes": "Art. 5.17.3.3.2, s. 3 quote verified; the prohibition is impersonal and the record says so. No active duplicate (art. 5.17.3.2.3, s. 5 concerns portable-container stores). Art. 3.2.3.3 (version from 5 September 2016, unchanged in the newer Codex copy) lists art. 5.17.3.3.2 among the rules applying to existing storage only from 1 June 2018."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a96b335ee1285e5d052a61a11f638d280db6aaae",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a96b335ee1285e5d052a61a11f638d280db6aaae",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.6
+    }
+  ],
+  "notes": "Blind initial review from the prepared bundle; binding text verified in the archived sources at origin/main (VLAREM II Codex copies, CLP update decree 2014, VLAREMA Codex JSON, Omgevingshandhavingsbesluit consolidation, DABM). No other reviews or results read."
+}
