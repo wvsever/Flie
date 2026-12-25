@@ -504,6 +504,39 @@ export function premiumEntries(
   });
 }
 
+/** The limits that a recorded value does not meet; an absent value passes none. */
+function limitsPassed({ limits }: KindRule, values: PremiumLine['values']): PremiumLimit[] {
+  return limits.filter(({ field, min, max }) => {
+    const value = values[field];
+    if (value === undefined) return false;
+    return Number(value) < (min ?? -Infinity) || Number(value) > (max ?? Infinity);
+  });
+}
+
+/**
+ * What a quotation line still lacks for the premium sheet, and the values the region would not
+ * accept, by the current rules. Only facts a quotation can hold count; the area of a line in square
+ * metres is its quantity, as in `takenOver`.
+ */
+export function quotedGaps(
+  { kind, values }: PremiumLine,
+  squareMetres: boolean,
+): {
+  readonly groups: readonly (readonly PremiumField[])[];
+  readonly limits: readonly PremiumLimit[];
+} {
+  const asked = kindRule(kind, null);
+  return {
+    groups: asked.asked.filter(
+      (group) =>
+        group.every((field) => QUOTED_FIELDS.includes(field)) &&
+        !(squareMetres && group.includes('area')) &&
+        !group.some((field) => filled(values[field])),
+    ),
+    limits: limitsPassed(asked, values),
+  };
+}
+
 /** What one marked line still lacks or should have looked at. */
 function lineNotes(
   entry: PremiumEntry,
@@ -518,13 +551,8 @@ function lineNotes(
     notes.push({ id: 'fields', tone: kind === 'brussels' ? 'check' : 'missing', line, groups });
   if (values.ventilation === 'none')
     notes.push({ id: 'ventilation-missing', tone: 'missing', line });
-  for (const limit of asked.limits) {
-    const value = values[limit.field];
-    if (value === undefined) continue;
-    const number = Number(value);
-    if (number < (limit.min ?? -Infinity) || number > (limit.max ?? Infinity))
-      notes.push({ id: 'limit', tone: 'check', line, limit });
-  }
+  for (const limit of limitsPassed(asked, values))
+    notes.push({ id: 'limit', tone: 'check', line, limit });
   const { inspectedOn, photo } = values;
   if (inspectedOn !== undefined && sheet.worksDoneOn !== null && inspectedOn < sheet.worksDoneOn)
     notes.push({ id: 'inspection-early', tone: 'check', line });

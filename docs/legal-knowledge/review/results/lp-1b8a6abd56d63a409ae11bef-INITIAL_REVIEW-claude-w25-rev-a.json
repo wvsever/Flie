@@ -1,0 +1,535 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1b8a6abd56d63a409ae11bef",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "7af0f307c027db97ebf94c2d997fabf9b4083058",
+  "startedAt": "2026-12-25T17:24:27Z",
+  "completedAt": "2026-12-25T17:28:40Z",
+  "assigned": [
+    "lk-df5211b6-97bf-4147-a795-cc1bc9e62d13",
+    "lk-df66a17f-420f-443e-bc04-79dfb8d51c13",
+    "lk-e0d4a4c2-9bd4-485d-b1f5-a785b8d51c22",
+    "lk-e0e11ee4-28aa-4599-9709-692cb578ca66",
+    "lk-e2bda0b5-ecc4-4a13-b874-b14bb8d51c16",
+    "lk-e3d40c90-cd82-469f-bc75-5a94b8d51c26",
+    "lk-e5f6f53b-9989-48b8-b06f-8122b8d51c0c",
+    "lk-e8b14ca5-8aef-462d-a002-d201a7c49b18",
+    "lk-e8d1f4c1-7964-4346-a27c-22a1a7c49b21",
+    "lk-e8e9ccdb-c348-4429-b339-e048b8d51c20"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-df5211b6-97bf-4147-a795-cc1bc9e62d13",
+      "inputSha256": "a228d0737ae34ac885f51c0ced57e7a4858887a74b87034862e058c739d05f76",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.41.1.5 sits in chapter 5.41 (textile); art. 5.41.1.1 limits the chapter to installations of rubric 41 of the classification list. The actor only says \"within article 5.41.1.5 scope\" and the title does not name the textile sector.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Actor: operator of a textile installation of rubric 41 (VLAREM II art. 5.41.1.1); add the sector to the title.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0/evidenceIds",
+          "explanation": "The sodium hypochlorite exception is supported by e4 only; e1-e3, e5 and e6 do not state it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set the exception evidenceIds to [\"e4\"].",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48bcf63153999706b79182ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df5211b697bf0147f795cc1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0738024aea3cd3244d4e5b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a228d0737ae34ac885f51c0ced57e7a4858887a74b87034862e058c739d05f76",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.41.1.5 § 2 (Codex version from 1 March 2009, no end date or later version in the 13 December 2026 Codex) binds operators of rubric 41 textile installations; not a general construction duty.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 5.41.1.5 § 2; single version in force; no duplicate record found."
+    },
+    {
+      "propositionId": "lk-df66a17f-420f-443e-bc04-79dfb8d51c13",
+      "inputSha256": "3d08fff34aef40ad8196e6a584095246484662dc175b732b3ca22099c276f3bb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 4.2.8.1.2 is in afdeling 4.2.8 (discharge of household wastewater in a municipality whose municipal zoning plan is definitively adopted) and subafdeling 4.2.8.1 (discharges located in the individually or collectively optimised outlying area). The record omits both conditions, so it reads as a general permission wherever a road lacks a sewer.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add conditions: the municipal zoning plan is definitively adopted and the discharge is located in the individually or collectively optimised outlying area (afdeling 4.2.8, subafdeling 4.2.8.1); cite the headings or art. 4.2.8.1.1 § 1.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Chapter 4.2 (art. 4.2.1.1, version from 8 April 2025) covers household wastewater of rubric 3.2; household wastewater from dwellings and non-dwelling household wastewater up to 600 m3 a year are governed by part 6. \"Party discharging household wastewater\" overgeneralises the actor.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Actor: operator of a classified discharge of household wastewater (rubric 3.2) within chapter 4.2; note that dwellings and small discharges fall under part 6.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ade900fb6d850442a939c75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df66a17f420f743e8c0479df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c939918421ef9bebe9b391cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3d08fff34aef40ad8196e6a584095246484662dc175b732b3ca22099c276f3bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to rubric 3.2 discharges in a municipality with a definitive zoning plan, in the outlying areas of subafdeling 4.2.8.1; art. 4.2.8.1.2 version from 1 August 2008 is the only version in the Codex.",
+        "blind": true
+      },
+      "notes": "Quote is accurate; art. 4.2.1.3 § 3 and 4.2.8.1.1 (both from 1 October 2019) read and consistent. lk-5810ea80 states the art. 4.2.1.3 § 3 prohibition, a different rule, not a duplicate."
+    },
+    {
+      "propositionId": "lk-e0d4a4c2-9bd4-485d-b1f5-a785b8d51c22",
+      "inputSha256": "9989763f31d1a6d293284027fd72fec9442e0b788932481d22533c8f7e60a19e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 4.1.11.2 is in part 4 (general environmental conditions for classified installations) and restates REACH art. 56; the authorisation duty itself flows from the directly applicable REACH regulation. The record does not say that the VLAREM provision is an environmental condition of classified installations mirroring REACH.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation: VLAREM II part 4 environmental condition for classified installations that mirrors REACH art. 56; the authorisation conditions and exemptions are in REACH art. 56, not restated here.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cae96df4ab86f46dc7c5af2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0d4a4c29bd4285d81f5a785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f62dbafeec4797d47ac46d90",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "eu-reach-regulation-1907-2006 Article 56 not read in full; the record only refers to it."
+      ],
+      "attestation": {
+        "propositionSha256": "9989763f31d1a6d293284027fd72fec9442e0b788932481d22533c8f7e60a19e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 4.1.11.2 (version from 5 March 2010, still the only version in the 13 December 2026 Codex) applies to manufacturers, importers and downstream users operating classified installations in Flanders.",
+        "blind": true
+      },
+      "notes": "Quote matches; the action correctly defers to REACH art. 56."
+    },
+    {
+      "propositionId": "lk-e0e11ee4-28aa-4599-9709-692cb578ca66",
+      "inputSha256": "592d2a3ff161c87a4a07330097e3094ea672f6d9a6a95c1030ca10bffea70425",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the Codex version from 26 September 2027 is not archived. It is archived (flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26, FUTURE_EFFECTIVE), and its rubric 54 text, exclusions, thresholds and classes are identical to the version from 3 November 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the limitation: the archived version from 26 September 2027 keeps rubric 54 unchanged.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action states a permit duty, but the evidence is only the classification row; the duty to hold an environmental permit for class 1 and 2 comes from the environmental permit decree, which is not cited.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite the permit-duty provision or phrase the action as classification in class 2 or 1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17031be3c8fba332794300aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f522ea02bfad44a43dd99d94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e50cdda28c7dbd3483c85b83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c16efa622a21cc35d4efaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e81a5ebb6b77c37ef6410193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d162f367b04abe444413af8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Environmental permit decree permit-duty article not read for this record."
+      ],
+      "attestation": {
+        "propositionSha256": "592d2a3ff161c87a4a07330097e3094ea672f6d9a6a95c1030ca10bffea70425",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 1 rubric 54 (versions from 3 November 2026 and from 26 September 2027 read; identical) classifies artificial groundwater recharge in Flanders; relevant to construction sites that infiltrate water other than unpolluted rainwater.",
+        "blind": false
+      },
+      "notes": "Rubric 54 exclusions, flow threshold and classes verified against the annex 1 JSON and the base text; subrubrics 53.1, 53.2 and 53.5 descriptions verified. Blind false: listed in knownReviewExposure and the record text names an earlier Opus review."
+    },
+    {
+      "propositionId": "lk-e2bda0b5-ecc4-4a13-b874-b14bb8d51c16",
+      "inputSha256": "d5388ce3dea99de2fd6791aad7cea33a000e7b70feffa40de52e1864db1f1ff8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.2.6.0.1 § 1 limits afdeling 5.2.6 to installations of rubric 2.3.11 (extractive waste facilities); the actor \"party assessing extractive waste facility obligations\" does not name the rubric.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Actor: operator of an extractive waste facility of rubric 2.3.11 (art. 5.2.6.0.1 § 1).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-955c4ae9f76315cbd948e178",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2bda0b5ecc44a133874b14b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c5e2a5a45a94fd15d9c439f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d5388ce3dea99de2fd6791aad7cea33a000e7b70feffa40de52e1864db1f1ff8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.2.6.0.1 § 2 second paragraph (version from 25 August 2008, only version in the Codex) applies to rubric 2.3.11 extractive waste facilities.",
+        "blind": true
+      },
+      "notes": "Quote matches; the first paragraph of § 2 (inert waste and peat) is a separate rule and correctly not included."
+    },
+    {
+      "propositionId": "lk-e3d40c90-cd82-469f-bc75-5a94b8d51c26",
+      "inputSha256": "7374cf3121ff12ec9fd84e5ef0c6322215549acd705011bbdf74521a8048fb4b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 2.3.1.2 sets environmental quality standards (chapter 2.3, part 2); it imposes no direct duty on a company. \"Party assessing surface water quality\" could be read as an operator duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the standards are quality objectives applied by the competent authorities and in permitting, not a direct operator obligation.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4336841d9c2ac0be4e21582e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3d40c90cd82269f0c755a94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23094e71cba3420ea667b22b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7374cf3121ff12ec9fd84e5ef0c6322215549acd705011bbdf74521a8048fb4b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 2.3.1.2 (version from 21 January 2011, only version in the Codex) is a Flemish surface-water quality rule; it reaches construction companies only indirectly through permits.",
+        "blind": true
+      },
+      "notes": "Quote matches."
+    },
+    {
+      "propositionId": "lk-e5f6f53b-9989-48b8-b06f-8122b8d51c0c",
+      "inputSha256": "e450f6bd210baa2b24563d91a59e80bbe4a271640debf3ee95d31b28614d5a2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 2.3.7.3.1 makes the Vlaamse Milieumaatschappij responsible for classifying bathing waters; the actor is left generic.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Actor: Vlaamse Milieumaatschappij (art. 2.3.7.3.1).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f25b060a2ff10d0a28390bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5f6f53b998938b8706f8122",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e581bf262950539f4b08be0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e450f6bd210baa2b24563d91a59e80bbe4a271640debf3ee95d31b28614d5a2e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 2.3.7.3.2 (version from 15 May 2008, still in the Codex) is a past deadline for a public authority; no duty for a construction company.",
+        "blind": true
+      },
+      "notes": "Quote matches; the record correctly flags the date as historical."
+    },
+    {
+      "propositionId": "lk-e8b14ca5-8aef-462d-a002-d201a7c49b18",
+      "inputSha256": "e72841703829df4723fc4578dbae0e1b8778442197e1031adbbd7b854a0bac35",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-77429acdab900d1a1e5f00cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b14ca58aef362d6002d201",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad4420b8574e9971c7577416",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e72841703829df4723fc4578dbae0e1b8778442197e1031adbbd7b854a0bac35",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.2.2.3.6 (version from 1 March 2009, only version in the Codex) binds operators of rubric 2.2.3 a) installations (composting of exclusively green waste in the current annex 1).",
+        "blind": true
+      },
+      "notes": "Quote matches; scope art. 5.2.2.3.1 and current rubric 2.2.3 a) read and consistent."
+    },
+    {
+      "propositionId": "lk-e8d1f4c1-7964-4346-a27c-22a1a7c49b21",
+      "inputSha256": "34d749c31ac88d736c1f10975cd2ca9a9f063613b939668201ab1a044fdf77d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Chapter 6.5 (art. 6.5.1.1, version from 1 January 2025) covers private storage installations with a heating-oil tank under 5,000 kg serving a property mainly used as a dwelling, and art. 6.5.3.2 is in afdeling 6.5.3 (underground tanks). The title says only \"fuel tank\".",
+          "resolution": "OPEN",
+          "proposedCorrection": "Title and actor: underground private heating-oil tank under 5,000 kg (chapter 6.5, afdeling 6.5.3).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8de5ce5db15598241ea54e7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8d1f4c179641346b27c22a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d72ab8a6af570589a25fd358",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "34d749c31ac88d736c1f10975cd2ca9a9f063613b939668201ab1a044fdf77d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 6.5.3.2 (version from 1 March 2009, still in force in the 13 December 2026 Codex) applies to installing underground private heating-oil tanks; relevant to installers and contractors.",
+        "blind": true
+      },
+      "notes": "Quote and the 15 % / 1.25 mm threshold match."
+    },
+    {
+      "propositionId": "lk-e8e9ccdb-c348-4429-b339-e048b8d51c20",
+      "inputSha256": "2d108c8ad14d8469ec8ce2d543ce837fb895503af392476c1c5ae37cb34912e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The article applies \"met behoud van\" subafdeling 5.4.3.1 and chapter 5.59; the record omits that those provisions continue to apply. The kind \"definition\" fits a scope provision only loosely.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that subafdeling 5.4.3.1 and chapter 5.59 continue to apply; consider kind \"reference\" or a scope label.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27e88419b2eb1cd22dae86f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e9ccdbc3482429f339e048",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3649200ba22cc5b5e8e6d832",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2d108c8ad14d8469ec8ce2d543ce837fb895503af392476c1c5ae37cb34912e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.4.3.2.1 (version from 7 September 2009, only version in the Codex) sets the scope of vehicle refinishing rules; rubrics 59.3 and 4.3 exist in the current annex 1 (4.3 excludes coating applied to buildings or fixed structures).",
+        "blind": true
+      },
+      "notes": "Quote matches."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 7af0f307c027db97ebf94c2d997fabf9b4083058",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 7af0f307c027db97ebf94c2d997fabf9b4083058",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.8
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+      "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26",
+      "sourceSha256": "d2ce204830db6c30b638ba103436b8a9201d4a8b958864c1bb125f3665033a9b"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03",
+      "sourceSha256": "988ce636c537e4d2d5dd9065a40a85efeadbfc4b13317898ed4511da024d47fd"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-57-63-2026-11-03",
+      "sourceSha256": "1a8f075d2bb912ebce8687e2823570d3809128d0644bcae86c1ef35d91aa6d66"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03",
+      "sourceSha256": "3bd4be08bd436cc75457cc8a5cac19c5e3528a300598f0ea45f4d4d79f5826de"
+    }
+  ],
+  "notes": "Blind initial review against archived VLAREM II base text, the 13 December 2026 Codex consolidation and annex 1 rubric JSONs. One MAJOR-blocked record (lk-df66a17f)."
+}

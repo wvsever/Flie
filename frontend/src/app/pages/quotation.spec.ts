@@ -190,6 +190,17 @@ describe('QuotationPage (B1)', () => {
     expect(root().querySelector('[data-quoted-premium] [role=alert]')?.textContent).toContain(
       'Type a number',
     );
+    // No advice beside a number that cannot be read.
+    const gaps = () =>
+      Array.from(root().querySelectorAll('[data-premium-gap]'), (gap) => gap.textContent);
+    expect(gaps()).toEqual([]);
+    type('line-premium-0-rd', '4,4');
+    await settle(fixture);
+    expect(gaps()).toHaveLength(2);
+    expect(gaps()[0]).toContain('Still open for the premium sheet: ');
+    // The quantity in square metres is the area, and costs are not a quotation's.
+    expect(gaps()[0]).not.toMatch(/area|cost/i);
+    expect(gaps()[1]).toContain('is below 4.5, the lowest value');
     type('line-premium-0-rd', '5,25');
     await save();
     const request = http.expectOne(`/api/v1/quotation-revisions/${DRAFT}`);

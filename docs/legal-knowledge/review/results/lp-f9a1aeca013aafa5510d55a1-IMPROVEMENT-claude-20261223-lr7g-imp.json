@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f9a1aeca013aafa5510d55a1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "4bb927f0b883167f5f43c50a235cf6aae01ecbda",
+  "startedAt": "2026-12-25T17:50:23Z",
+  "completedAt": "2026-12-25T17:50:23Z",
+  "assigned": ["lk-5a71b8f4-b8bd-408e-88fa-99f7f7b729dd"],
+  "items": [
+    {
+      "propositionId": "lk-5a71b8f4-b8bd-408e-88fa-99f7f7b729dd",
+      "inputSha256": "77c63929cb8fb3e436ea29211b1030654ef2158d74ac38ecb7cd09857b8a87c1",
+      "outputSha256": "6f6c4a55f4dab1b3b2ffde76c9873d9a92cf92766506b67bb67fe547d0e854ac",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record gave these limits for every discharge of dewatering water into a connected public sewer. Art. 4.2.9.1 § 1 limits the article to discharges of rubric 3.8 that the dewatering cascade allows.",
+          "resolutionNote": "Two conditions added: classified in rubric 3.8, and allowed by the cascade.",
+          "resolutionEvidence": ["p-9594fc4aefe84d6c98cbbaec", "p-ab5c9999bcfb83604d2c17bd"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that rubric 3.8 leaves four cases unclassified, nor that art. 6.2.2.1.2 § 5 sets stricter pH and suspended-solids limits and a BOD5 limit for unclassified discharges.",
+          "resolutionNote": "The four cases and the limits of art. 6.2.2.1.2 § 5 added, with a reference to lk-7b940a3b.",
+          "resolutionEvidence": [
+            "p-ab5c9999bcfb83604d2c17bd",
+            "p-070110455d009df6ac93da7e",
+            "p-9594fc4aefe84d6c98cbbaec"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title presented the limits as valid for all dewatering water discharged into a connected public sewer.",
+          "resolutionNote": "Title limited to rubric 3.8; it now says that unclassified discharges fall under art. 6.2.2.1.2 § 5.",
+          "resolutionEvidence": ["p-9594fc4aefe84d6c98cbbaec", "p-070110455d009df6ac93da7e"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor was every operator discharging dewatering water into a connected public sewer.",
+          "resolutionNote": "Actor limited to discharges classified in rubric 3.8.",
+          "resolutionEvidence": ["p-9594fc4aefe84d6c98cbbaec"]
+        },
+        {
+          "id": "f5",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "resolution": "RESOLVED",
+          "explanation": "Read alone, the limits looked valid for every discharge.",
+          "resolutionNote": "The entry now says that the limits are only for discharges classified in rubric 3.8.",
+          "resolutionEvidence": ["p-9594fc4aefe84d6c98cbbaec", "p-2d3453c245856b65012f9482"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The note did not mention art. 67 of the decree of 21 June 2024, which keeps the earlier art. 6.2.2.1.2 § 5 for discharges started before 8 April 2025, nor the start of rubric 3.8.",
+          "resolutionNote": "Art. 67 and the start of rubric 3.8 added with evidence. The start date of the record does not change.",
+          "resolutionEvidence": [
+            "p-0b1044a25c32b00e726f689d",
+            "p-ad42f094a977d869041f4ce8",
+            "p-5967124b1d41b550b774c5f4"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationUntil/note",
+          "resolution": "RESOLVED",
+          "explanation": "The note did not name the latest archived copy.",
+          "resolutionNote": "Copy with the versions in force on 13 December 2026 named; still no end date.",
+          "resolutionEvidence": ["p-2d3453c245856b65012f9482"]
+        },
+        {
+          "id": "f8",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not say that § 3, 4° on hazardous substances also applies, and held remarks about the batch and an earlier reviewer.",
+          "resolutionNote": "§ 3, 1° and 4°, the related records, the 13 December 2026 copy and the unarchived earlier § 5 named; reviewer and batch remarks removed.",
+          "resolutionEvidence": ["p-ec7d9c56113851331edd2d20", "p-0b1044a25c32b00e726f689d"]
+        },
+        {
+          "id": "f9",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not quote the scope rule of § 1, rubric 3.8 or art. 6.2.2.1.2 § 5.",
+          "resolutionNote": "Quotations e6 to e11 added; e1 to e5 are unchanged.",
+          "resolutionEvidence": [
+            "p-9594fc4aefe84d6c98cbbaec",
+            "p-ab5c9999bcfb83604d2c17bd",
+            "p-070110455d009df6ac93da7e",
+            "p-0b1044a25c32b00e726f689d",
+            "p-ad42f094a977d869041f4ce8",
+            "p-5967124b1d41b550b774c5f4"
+          ],
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9594fc4aefe84d6c98cbbaec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab5c9999bcfb83604d2c17bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d3453c245856b65012f9482",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b1044a25c32b00e726f689d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad42f094a977d869041f4ce8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5967124b1d41b550b774c5f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7d9c56113851331edd2d20",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-fcb4a409-8907-4b7c-82d7-0ee33fcd002d and validate.history fr-ece91c40-0eb7-4ac8-ae7d-d25a3abdc289",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}

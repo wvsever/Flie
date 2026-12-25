@@ -341,6 +341,36 @@ describe('office pages', () => {
     expect(page.root.querySelector<HTMLInputElement>('#damage-reportBy')?.value).toBe('2026-12-26');
   });
 
+  it('counts a term in hours, also over a clock change', async () => {
+    const page = await render(DamageFiles, LOOKUPS);
+    const term = () => page.root.querySelector('[data-term]')?.textContent ?? '';
+    const count = (from: string, at: string, hours: string) => {
+      page.type('term-from', from);
+      page.type('term-at', at);
+      page.type('term-days', hours);
+      page.fixture.detectChanges();
+    };
+    const unit = page.root.querySelector<HTMLSelectElement>('#term-unit');
+    if (unit !== null) unit.value = 'hours';
+    unit?.dispatchEvent(new Event('change'));
+    page.fixture.detectChanges();
+    // Without the time it starts, there is nothing to count from.
+    page.type('term-from', '2026-12-17');
+    page.type('term-days', '48');
+    page.fixture.detectChanges();
+    expect(term()).toBe('');
+    count('2026-12-17', '14:30', '48');
+    expect(term()).toContain('Ends at 14:30 on');
+    expect(term()).toContain('A weekend day or public holiday');
+    // The clock goes back on 25 October 2026 and forward on 28 March 2027.
+    count('2026-10-24', '14:30', '24');
+    expect(term()).toContain('Ends at 13:30 on');
+    count('2027-03-27', '14:30', '24');
+    expect(term()).toContain('Ends at 15:30 on');
+    await page.press('Put it in the form');
+    expect(page.root.querySelector<HTMLInputElement>('#damage-reportBy')?.value).toBe('2027-03-28');
+  });
+
   it('makes a summary of a damage file without the office’s own days', async () => {
     const page = await render(DamageFiles, {
       ...LOOKUPS,

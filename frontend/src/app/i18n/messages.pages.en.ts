@@ -1098,6 +1098,11 @@ export const pagesEn = {
     'Together the texts are longer than 4,000 characters. Shorten yours first.',
   'quotes.plan.prevention': 'Prevention measure of the safety plan',
   'quotes.premium.title': 'Facts for a renovation premium',
+  'quotes.premium.open': 'Still open for the premium sheet: {fields}.',
+  'quotes.premium.low':
+    '{field} is below {limit}, the lowest value the region accepts under the rules in Flie today.',
+  'quotes.premium.high':
+    '{field} is above {limit}, the highest value the region accepts under the rules in Flie today.',
   'quotes.premium.hint':
     'Optional. The premium sheet of the invoice takes these over. They are not on the customer’s copy.',
   'quotes.plan.tag': 'prevention',
@@ -10694,12 +10699,17 @@ export const pagesEn = {
   'damage.paid': 'Paid by the insurer',
   'damage.closedOn': 'Closed on',
   'damage.term': 'Count the term in your policy',
-  'damage.termDays': 'Days in the policy',
+  'damage.termDays': 'Length of the term in the policy',
   'damage.termFrom': 'The day it starts',
   'damage.termEnds': 'Last day: {date}',
   'damage.termUse': 'Put it in the form',
+  'damage.termUnit': 'Counted in',
+  'damage.termUnit.days': 'Days',
+  'damage.termUnit.hours': 'Hours',
+  'damage.termAt': 'The time it starts',
+  'damage.termEndsAt': 'Ends at {time} on {date}',
   'damage.termHint':
-    'Calendar days, the first one not counted. Your policy decides how days count, and some terms are in hours.',
+    'A term in days counts calendar days, the first one not counted. A term in hours counts every hour, also at night and on days off. The form keeps only the day, so remember the time yourself. Your policy decides how to count and when the term starts.',
   'damage.list': 'Files',
   'damage.none': 'No files.',
   'damage.noPolicy': 'no policy',

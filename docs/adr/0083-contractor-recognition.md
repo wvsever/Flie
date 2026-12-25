@@ -51,4 +51,4 @@ Accepted by the agent under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decision
 - **Not shown** without a class for the category, for a contract ordered before 1 June 2024, or below the recognition threshold.
 - **The exemption** an authority can ask for when the limit is exceeded (the decree's derogation procedure) is not explained on the page.
 
-Still not built: temporary partnerships, equivalence without a recognition, and a reminder by e-mail.
+Still not built: temporary partnerships and equivalence without a recognition. The weekly office e-mail has counted recognitions that end since [ADR 0137](0137-office-registers.md).
