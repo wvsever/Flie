@@ -1,0 +1,125 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T10:14:11Z",
+  "executorCommit": "fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+  "requestCommit": "f64492b7e5f6df186346a384deb712c675c46db6",
+  "resourceUsage": {
+   "processCpuNanoseconds": 9142595,
+   "processPeakRssBytes": 52600832,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 9142654,
+   "waitedChildCpuNanoseconds": 22186263000,
+   "waitedChildPeakRssBytes": 1012998144
+  },
+  "runAttempt": "1",
+  "runId": "51768374129",
+  "startedAt": "2026-12-25T10:13:49Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 18829,
+   "path": "responses/fr-fc353b87-a796-4409-8e22-169071442a5a/review-bundle-index.json",
+   "sha256": "84c073b24a6d5aca91f9b99f6de24ff0c9ca44582841a6d902ba388718565c77"
+  },
+  {
+   "bytes": 206261,
+   "path": "responses/fr-fc353b87-a796-4409-8e22-169071442a5a/review-bundle.md",
+   "sha256": "ee205aabc44b4fc955f0ba808519653e2cc9486c378c16bc45005e67f67e147c"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-fc353b87-a796-4409-8e22-169071442a5a",
+ "requestSha256": "695ca27351833be1df8da2a8a88d81d0fe3ae1dbd38978379c56fd68728b8a37",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 12.5
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 7.9
+   }
+  ],
+  "knownReviewExposure": [],
+  "members": [
+   {
+    "digest": "fcb425111fd85ffe0d4aba5fc4b07701247b99ef0d1dbeddaf2b9e59f02faa76",
+    "id": "lk-12614894-70fe-418c-9987-c4ed10580a42"
+   },
+   {
+    "digest": "d7a2c137bdc83800a95bc53d8e765972e2396652329f69313c029569673bf92c",
+    "id": "lk-148136ce-bab4-4df2-ac4d-107197de7fc2"
+   },
+   {
+    "digest": "6983c2e3d63e605750b5c3aae0acfd83475ce12229d0379fd10a3d66c4d28a9e",
+    "id": "lk-186170c9-7e2d-499e-9f43-06c467fac0b8"
+   },
+   {
+    "digest": "f92730811678b759cab775b2bc9967a1692dba38305c6a9c3a353a3e9a834cbf",
+    "id": "lk-29509f3e-b1ae-4902-b79d-996a23c66c11"
+   },
+   {
+    "digest": "eae94cb8b937f22826fa5ec6789524ac8c5cc923fe0b0d17943a39de0e1c1fb4",
+    "id": "lk-2a3ab99c-441c-4158-81d6-2bc7789fba9f"
+   },
+   {
+    "digest": "a740ced3270b41d6bfc8e8bc6eee9f7b4d98cc4acd17b4d2ed2283a2886d8944",
+    "id": "lk-2b4bb183-43c5-43ae-b09e-b1f41c41499b"
+   },
+   {
+    "digest": "84c4ee8d74c75237a8295d7ec7a9d9cf0fbe7d05ce66bff09c0b9e5b1fe18a20",
+    "id": "lk-2b598193-1e4f-402e-8e75-3547e942dff1"
+   },
+   {
+    "digest": "45139caffd82e5fa9e9e8eafd9f3b86f8428f273db9a819688b05054db74b697",
+    "id": "lk-2d12a678-d06d-488e-b295-185543742870"
+   },
+   {
+    "digest": "d3a092205a56742781f195b7a95d220dbb4ce8f298e9ed6fc3f7921e1b120df3",
+    "id": "lk-2d802860-702a-4e76-97a7-696803d08197"
+   },
+   {
+    "digest": "c499ab13413e6a583f018bcc6d8cbaa5fc4399b5e77105374e761a6e83a76f00",
+    "id": "lk-3453a663-643e-4742-badf-1a0853148f6f"
+   },
+   {
+    "digest": "bb657996d65866e95bedd0eba8d85c7953cfdcbab766621d2f495861df0327eb",
+    "id": "lk-3d2f7bed-768b-4789-bf2b-48925229b4c3"
+   },
+   {
+    "digest": "b9e2f7fe9252a2a1fdb21c2019f151513a35896b820ec34e74e961b7ea7f62a1",
+    "id": "lk-3ef57c36-b542-4608-9bf0-152fc2bd957e"
+   },
+   {
+    "digest": "8a61ea6b015aa187ca5f11c03912aa121839404218bcfa4c449d477bd0e035a1",
+    "id": "lk-3f22f18c-d9f9-4686-980f-763ddb67a97e"
+   },
+   {
+    "digest": "f45cb24b7411d135dc50f27dbe2666ca92a8db3e130d2c4114ac223e1f7ded4a",
+    "id": "lk-43391dac-82b6-47e7-8491-779c8a8689ad"
+   },
+   {
+    "digest": "c3ba84fe569bee0f5a09621dd25ff5928f2385f8bc5a3e80aeaf080ef6a6869b",
+    "id": "lk-475150f1-969f-4aa3-ada2-b80bf0590587"
+   },
+   {
+    "digest": "9b831acb1098d1c31453fae070e31f7e76f2a6537eb102277d2ef7b3661db161",
+    "id": "lk-4840d547-abd7-4423-a4f6-516a830ed56d"
+   }
+  ],
+  "note": "review and secondOpinions are hidden; digest-bearing text remains intact. No detected exposure does not prove blindness; attest truthfully."
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-lr7-dates-210",
+ "status": "OK"
+}
