@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-496e5b3c-98a7-422e-bb49-086c469c521a",
   "kind": "obligation",
   "title": "Ministerial decree of 25 February 2026 (Mijn VerbouwPremie), art. 2, 1°, i), items 1–9 (from 1 March 2026): the application form, the contractor's filled-in and signed certificate, the invoices and other proof of a heat-pump energy premium under Energiebesluit art. 6.4.1/1/1 together contain at least the installation date, costs, kind/brand/type, thermal power, electric compressor or gas input power, the sole-central-heating declaration for air-to-water units, the label or efficiency proof and the validator's certification number (partial list; items 10–16 are held in other records)",
@@ -165,6 +165,36 @@
       "versionStart": "2026-01-08",
       "versionEnd": "",
       "quote": "De certificaten die overeenkomstig de criteria van de richtlijn (EU) 2018/2001 werden uitgevaardigd door een door een ander gewest of een andere Europese lidstaat daarvoor gemachtigde instantie, zijn gelijkwaardig aan een certificaat van bekwaamheid dat werd afgeleverd door de instantie, vermeld in het eerste lid."
+    },
+    {
+      "id": "e19",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+      "passageId": "p-2c44e5eada698716c7a4b1b3",
+      "versionId": "1539783",
+      "versionStart": "2026-03-01",
+      "versionEnd": "",
+      "quote": "Dit besluit treedt in werking op 1 maart 2026."
+    },
+    {
+      "id": "e20",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+      "passageId": "p-785b981678b3fbf508619d1c",
+      "versionId": "1539782",
+      "versionStart": "2026-03-01",
+      "versionEnd": "",
+      "quote": "blijven van toepassing op de premie-aanvragen die zijn aangevraagd voor 1 maart 2026."
+    },
+    {
+      "id": "e21",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-813471889569088b03547deb",
+      "versionId": "1536071",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "Premieaanvragen die vanaf 1 maart 2026 tot en met 31 december 2027 zijn ingediend"
     }
   ],
   "actor": {
@@ -207,5 +237,19 @@
       "report": "docs/legal-knowledge/research-results/p1-125-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-03-01",
+      "evidenceIds": ["e19", "e20"],
+      "note": "Art. 9 of the Flemish ministerial decree of 25 February 2026: in force on 1 March 2026. Under art. 8, premium applications filed before that date stay under the ministerial decree of 26 June 2025. Items 1) to 9) of art. 2, 1°, i) have this start. The quoted art. 8.5.1 of the Energiebesluit is in the Codex version of 8 January 2026, so earlier."
+    },
+    "applicationUntil": {
+      "status": "UNKNOWN",
+      "note": "The decree has no end date. The premium amounts of art. 6.4.1/1/1, first paragraph, of the Energiebesluit are set for applications from 1 March 2026 to 31 December 2027; the rows for lower incomes in the same article show no last day. Later amendments not checked.",
+      "evidenceIds": ["e21"]
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

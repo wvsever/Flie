@@ -25,6 +25,66 @@
       "versionStart": "2020-12-15",
       "versionEnd": "",
       "quote": "Hij dient daarvoor schriftelijk of via het daarvoor voorziene digitale platform een aanvraag in bij het agentschap."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-0271f1cea554d337fc53ddc4",
+      "versionId": "1413748",
+      "versionStart": "2020-12-15",
+      "versionEnd": "",
+      "quote": "Die aanvraag bevat, als dat van toepassing is:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-0271f1cea554d337fc53ddc4",
+      "versionId": "1413748",
+      "versionStart": "2020-12-15",
+      "versionEnd": "",
+      "quote": "1° de bestelling van de werken of diensten;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-0271f1cea554d337fc53ddc4",
+      "versionId": "1413748",
+      "versionStart": "2020-12-15",
+      "versionEnd": "",
+      "quote": "2° een afschrift van het aanvangsbevel;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-0271f1cea554d337fc53ddc4",
+      "versionId": "1413748",
+      "versionStart": "2020-12-15",
+      "versionEnd": "",
+      "quote": "3° het borgstellingbewijs;"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-0271f1cea554d337fc53ddc4",
+      "versionId": "1413748",
+      "versionStart": "2020-12-15",
+      "versionEnd": "",
+      "quote": "4° het rekeningnummer waarop de premie moet worden gestort;"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-0271f1cea554d337fc53ddc4",
+      "versionId": "1413748",
+      "versionStart": "2020-12-15",
+      "versionEnd": "",
+      "quote": "5° de data van de werfvergaderingen."
     }
   ],
   "actor": {
@@ -32,10 +92,15 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Request an advance at the start of works or services by written or designated digital application.",
+    "text": "May request an advance of 50% of the awarded heritage premium at the start of the works or services, by an application to the agency in writing or through the digital platform provided for it.",
     "evidenceIds": ["e1", "e2"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The application contains, where applicable: (1) the order for the works or services; (2) a copy of the start order; (3) the proof of the guarantee (borgstellingbewijs); (4) the account number to which the premium is to be paid; (5) the dates of the site meetings.",
+      "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e8"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
@@ -51,7 +116,8 @@
   ],
   "limitations": [
     "Unreviewed research from archived Art. 11.2.36; version 1413748 (2020-12-15T00:00:00 to ?); batch P1-015 package rq-20c98630f5e8c42b5c9dd62109c0a5ff. Verify the complete article, exceptions, applicable date, authentic publication, amendments, transitional measures and referenced provisions before use.",
-    "The recorded publisher version is not a verified effective period. Empty claim arrays are not proof of absence. No executable rule or entitlement determination."
+    "The recorded publisher version is not a verified effective period. Empty claim arrays are not proof of absence. No executable rule or entitlement determination.",
+    "LR5 improvement 2026-12-25: action now states the option ('kan') instead of an instruction, and the five contents of the application that Art. 11.2.36 lists, each 'als dat van toepassing is', added as a condition with the exact quotation (reviews claude-w25-rev-a, claude-w25-rev-b and claude-20261223-rv2a). The article does not say who decides which contents apply and sets no term for paying the advance."
   ],
   "review": null
 }
