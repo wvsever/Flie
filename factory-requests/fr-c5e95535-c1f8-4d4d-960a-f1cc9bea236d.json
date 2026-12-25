@@ -1,0 +1,1394 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-c5e95535-c1f8-4d4d-960a-f1cc9bea236d",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2793,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-1ac7ccd1be9ef8e28ef6c825",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "b52a12575c4cbe4143df14732ad8348bc4f14f62",
+      "startedAt": "2026-12-25T08:52:11Z",
+      "completedAt": "2026-12-25T09:04:40Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "antwerp-lez-price-regulation-2026-2027",
+          "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c"
+        },
+        {
+          "sourceId": "flemish-heritage-government-decree-2014",
+          "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+        },
+        {
+          "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+          "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629"
+        }
+      ],
+      "assigned": [
+        "lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31",
+        "lk-f1ac6079-096c-428b-a6e0-4f09f3a36ef5",
+        "lk-f2f2a703-2ac6-46eb-afc6-e43b4f5328ec",
+        "lk-fa70c132-f965-450c-bece-cb8492f22bad"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31",
+          "inputSha256": "40c1024e4eb505ceeec50296aa112427f928561643afca08a57fff187c8cf8b4",
+          "outputSha256": "fbd36a9c0aa70e9f73793dea823615530d66464bc092d13302e4543097f9e507",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-a f1] The record joins two rules that can be amended separately. Art. 5 sets the day-pass fee, EUR 45 per issued day pass (chapter 5 of the LEZ regulation). Art. 6 sets the late-registration fee, EUR 75 per registration, which is triggered by late registration under arts. 3.4, para. 2 and 6.3, para. 2 of the LEZ regulation. The two have different triggers and different cross-references.",
+              "proposedCorrection": "Split into a day-pass fee record (art. 5 with art. 1 VAT and period) and a late-registration fee record (art. 6 with art. 1 VAT and period).",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "rootCause": "COMPOUND",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted; both reviewers agree and the text supports them. Art. 5 sets the fee for the LEZ day pass of chapter 5 of the LEZ regulation ('45 euro per afgeleverde LEZ-dagpas'); art. 6 sets the fee for the late registration of arts. 3.4, \u00a7 2 and 6.3, \u00a7 2 of the LEZ regulation ('75 euro per registratie'). Split into lk-0d7638cf-46a8-4963-8bd3-efc28064f58a (art. 5) and lk-b43240ac-5d39-4fab-9abe-19606bedc483 (art. 6), each with the art. 1 validity period (1 January 2026 to 31 December 2027) and VAT exclusion; original marked SPLIT.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "p-8cc0195d918f2709bf13580e",
+                "p-08548d3c7884c36666f3d063",
+                "p-48b447cdbbf192925474d73d"
+              ]
+            },
+            {
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-a f2] Art. 9 makes the plate holder, the driver and, where relevant, the applicant jointly and severally liable for the fees. The record names only the applicant.",
+              "proposedCorrection": "Name the art. 9 debtors, or link the record on fee liability (lk-cbce2db6-cbc0-43f5-b9d8-20838ff28ac6).",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Art. 9 makes the fees owed by the holder of the number plate, the driver of the vehicle or, where applicable, the applicant for access, jointly and severally ('Zij zijn hoofdelijk gehouden'). Both successors lk-0d7638cf-46a8-4963-8bd3-efc28064f58a and lk-b43240ac-5d39-4fab-9abe-19606bedc483 name these debtors in the actor with an art. 9 quotation (e4).",
+              "resolutionEvidence": [
+                "p-352af652db8dc45425ac221d"
+              ]
+            },
+            {
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-b f1] The record joins two separately amendable fees with different triggers: the day-pass fee of art. 5 (EUR 45 per issued day pass, LEZ-reglement chapter 5) and the late-registration fee of art. 6 (EUR 75 per registration under LEZ-reglement arts. 3.4 \u00a72 and 6.3 \u00a72, payable to lift an administrative fine after late registration). They apply to different situations and actors and would change independently.",
+              "proposedCorrection": "Split into one record for art. 5 (EUR 45 per issued LEZ day pass, excl. VAT, 2026-2027) and one for art. 6 (EUR 75 per late registration under LEZ-reglement arts. 3.4 \u00a72 / 6.3 \u00a72, excl. VAT, 2026-2027), each keeping the art. 1 VAT and validity evidence.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "rootCause": "COMPOUND",
+              "id": "f3",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Same split as for the first reviewer's f1: lk-0d7638cf-46a8-4963-8bd3-efc28064f58a (art. 5 day-pass fee) and lk-b43240ac-5d39-4fab-9abe-19606bedc483 (art. 6 late-registration fee), each keeping the art. 1 VAT and validity evidence.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "p-8cc0195d918f2709bf13580e",
+                "p-08548d3c7884c36666f3d063",
+                "p-48b447cdbbf192925474d73d"
+              ]
+            },
+            {
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-b f2] Art. 9 makes the plate holder, the driver and, where applicable, the applicant jointly and severally liable for the fees; the record names only the applicant.",
+              "proposedCorrection": "State in each successor that the fee is owed jointly and severally by the plate holder, the driver and, where applicable, the applicant (art. 9).",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f4",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted as for the first reviewer's f2: each successor states that the fee is owed jointly and severally by the plate holder, the driver and, where applicable, the applicant (art. 9).",
+              "resolutionEvidence": [
+                "p-352af652db8dc45425ac221d"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8cc0195d918f2709bf13580e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-08548d3c7884c36666f3d063",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-48b447cdbbf192925474d73d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c22d4a76358daa1a6d0cbf04",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-86854c5b78ba029076c088af",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d1f313d8137a2155ef34b6eb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-352af652db8dc45425ac221d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-afd5fcfe543068f7a61d82b1",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "successorIds": [
+            "lk-0d7638cf-46a8-4963-8bd3-efc28064f58a",
+            "lk-b43240ac-5d39-4fab-9abe-19606bedc483"
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Antwerp LEZ regulation (antwerp-lez-regulation-2023-12-18): arts. 3.2, 3.4, 5.1-5.4, 6.2 and 6.3 read in the archived copy for context only; whether that copy is the version in force in 2026-2027 was not verified."
+          ],
+          "notes": "LR5 improvement 2026-12-25: split into lk-0d7638cf-46a8-4963-8bd3-efc28064f58a (art. 5 day-pass fee) and lk-b43240ac-5d39-4fab-9abe-19606bedc483 (art. 6 late-registration fee); original marked SPLIT, its formal review set to null because it no longer binds the new digest (it stays in git history)."
+        },
+        {
+          "propositionId": "lk-f1ac6079-096c-428b-a6e0-4f09f3a36ef5",
+          "inputSha256": "aab0fe2069acb42a5ffec8165de88c18e3ae35f7ff0953496dc8171748314e78",
+          "outputSha256": "3426fec3d45be6a5a0ece0c6c1b8bff5450d909030c3bce655bac67107a320d5",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "[Opus claude-w25-rev-a f1] Art. 87 of the government decree of 2 September 2022 (flemish-heritage-local-policy-amendment-2022-09-02) provides that if the archaeology note or note was notified for acknowledgement before 1 January 2023, the premium application is handled under the rules in force before that date. The record states the 2023 version of art. 11.10.3 as the eligibility conditions without this transitional rule. Deferred intrusive preliminary research on pre-2023 notes can still be carried out years later, so the rule matters.",
+              "proposedCorrection": "Add a condition that the 2023 wording applies only where the archaeology note or note was notified on or after 1 January 2023 (art. 87). Mark the pre-2023 rules as UNKNOWN or unarchived.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Art. 87 of the government decree of 2 September 2022 reads: 'Als de archeologienota of de nota v\u00f3\u00f3r 1 januari 2023 werd gemeld voor aktename, wordt de aanvraag voor een premie voor archeologisch vooronderzoek met ingreep in de bodem ... behandeld conform de regels die golden voorafgaand aan die datum.' Quoted as e5 and added as a condition: the version of art. 11.10.3 from 1 January 2023 applies where the note was notified on or after that date; the earlier rules are not archived and are stated as UNKNOWN.",
+              "resolutionEvidence": [
+                "e5",
+                "p-ce46be4facd1c609f4b68412"
+              ]
+            },
+            {
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "[Opus claude-w25-rev-a f2] Art. 11.10.1 excludes this premium for projects commissioned by public bodies, utilities or network operators, real-estate-sector clients and Breyne-type sale-of-dwelling projects. This matters for construction clients, and the record does not link it. The exclusion is stated in lk-8a636701-8aee-4a95-962b-656af14e6cf8.",
+              "proposedCorrection": "Reference the art. 11.10.1 exclusions record.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Art. 11.10.1 (version 1456023, from 1 January 2023) grants no premium in four cases. Its opening sentence is quoted as e6, the four cases are summarised as an exception, and a DEPENDS_ON edge points to lk-8a636701-8aee-4a95-962b-656af14e6cf8, which states them in full.",
+              "resolutionEvidence": [
+                "e6",
+                "p-50ec3d7bdd948fc56bdb34e4"
+              ]
+            },
+            {
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "[Opus claude-w25-rev-b f1] Art. 11.10.1 (version 1456023, from 1 January 2023) excludes the premium for art. 5.4.1 projects commissioned by listed public bodies, utilities or network operators, clients belonging to the real estate sector, and sales of houses or apartments to be built under contracts requiring payments before completion. The record presents the art. 11.10.3 eligibility without these exclusions, which directly concern construction and property-development clients. The exclusion is stated separately in lk-8a636701-8aee-4a95-962b-656af14e6cf8 but this record neither states nor links it.",
+              "proposedCorrection": "Add an exception (with EXCEPTION_TO/DEPENDS_ON link to lk-8a636701-8aee-4a95-962b-656af14e6cf8) stating that no premium is granted in the four cases of art. 11.10.1.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f3",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted as for the first reviewer's f2, at this reviewer's MAJOR severity: the four art. 11.10.1 exclusions are added as an exception with the art. 11.10.1 opening sentence (e6) and a DEPENDS_ON edge to lk-8a636701-8aee-4a95-962b-656af14e6cf8. EXCEPTION_TO belongs on the exception record, which is outside this package, so it was not added.",
+              "resolutionEvidence": [
+                "e6",
+                "p-50ec3d7bdd948fc56bdb34e4"
+              ]
+            },
+            {
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "[Opus claude-w25-rev-b f2] Art. 87 of the Flemish Government decree of 2 September 2022 provides that if the archaeology note or note was reported for formal notice before 1 January 2023, the application for this premium is handled under the rules that applied before that date. The record states only the 2023 version of art. 11.10.3 without this transitional rule.",
+              "proposedCorrection": "Add a condition or limitation: the art. 11.10.3 version from 1 January 2023 applies where the archaeology note or note was reported for formal notice on or after 1 January 2023; earlier notes follow the previous rules (art. 87, decree of 2 September 2022), which are not stated here.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f4",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Same correction as for the first reviewer's f1: the art. 87 transitional rule is quoted as e5 and added as a condition, with the pre-2023 rules marked UNKNOWN.",
+              "resolutionEvidence": [
+                "e5",
+                "p-ce46be4facd1c609f4b68412"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-021d499dd05e11edb897b204",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50ec3d7bdd948fc56bdb34e4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce46be4facd1c609f4b68412",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7eceecaddcf1ae61c5292ef5",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-297194025d36ab07855d1f0f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-8a636701-8aee-4a95-962b-656af14e6cf8": "1ff6ab051b6eee200e91f31e5dfb9bd535c40f7993d991211cae54c36b4ee02a"
+          },
+          "unreadSources": [
+            "The wording of art. 11.10.3 (and of art. 11.10.1) before 1 January 2023, which applies under art. 87 to notes notified before that date: not archived."
+          ],
+          "notes": "Art. 87 transitional rule added as a condition and the art. 11.10.1 exclusions as an exception with a DEPENDS_ON edge."
+        },
+        {
+          "propositionId": "lk-f2f2a703-2ac6-46eb-afc6-e43b4f5328ec",
+          "inputSha256": "10d7cbe392e58d64ee0908bc900a7a3f2290242d715254d3d7e3acfe9ed30415",
+          "outputSha256": "867990492caf7aaf3577333d12a85fd54de61de9a8a4ce9c0f53e3b2651eb44e",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-a f1] The record joins two rules of art. 11.11.8 that can be amended separately. The first is the incomplete-application procedure in the first paragraph: the agency may ask within 30 days for missing items and set a term, failure to supply them is a deemed refusal, and the agency informs the applicant in writing. The second is the 90-day decision term in the second paragraph, which runs from the day after receipt of the complete application. They have different triggers and different actors.",
+              "proposedCorrection": "Split into one record for the incomplete-application request with deemed refusal (para. 1) and one for the 90-day decision term with written notice (para. 2).",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "COMPOUND",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted; both reviewers agree and the text supports them. Art. 11.11.8 holds the completeness request with deemed refusal (agency may ask within 30 days from the day after filing; 'wordt de aanvraag geacht te zijn geweigerd') and, separately, the 90-day decision term from the day after receipt of the complete application. Split into lk-472c2d62-7207-4e5c-ad77-4c55ff919c13 (completeness request and deemed refusal) and lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074 (decision term, written notice and the approval steps of the last sentence); original marked SPLIT.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "p-e0b4caf58b19318f49cd0a8f"
+              ]
+            },
+            {
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-b f1] Art. 11.11.8 states two separately amendable rules with different actors and triggers: (1) the agency may, within 30 days from the day after filing, ask in writing for missing data or documents and set a term, and the application is deemed refused if they are not added in time (first paragraph); (2) the agency decides within 90 days from the day after the complete application is received and informs the applicant in writing (second paragraph). The record joins both.",
+              "proposedCorrection": "Split into one record for the completeness request and deemed refusal (art. 11.11.8, first paragraph) and one for the 90-day decision term (second paragraph), each with the actor of that rule (agency; applicant for the completion duty).",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "COMPOUND",
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Same split as for the first reviewer's f1: lk-472c2d62-7207-4e5c-ad77-4c55ff919c13 names the agency and the applicant (completion within the set term), lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074 names the agency that decides.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "p-e0b4caf58b19318f49cd0a8f"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e0b4caf58b19318f49cd0a8f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3ff5b0d8b5b23158c49edce9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2c0791efe746f563b79f3956",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d5d00cf930189d65e9caa435",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "successorIds": [
+            "lk-472c2d62-7207-4e5c-ad77-4c55ff919c13",
+            "lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074"
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "notes": "LR5 improvement 2026-12-25: split into lk-472c2d62-7207-4e5c-ad77-4c55ff919c13 (art. 11.11.8, first paragraph) and lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074 (decision term, with the approval steps of the last sentence); original marked SPLIT."
+        },
+        {
+          "propositionId": "lk-fa70c132-f965-450c-bece-cb8492f22bad",
+          "inputSha256": "999a7545e1c3c1a2fd1f4d13fe4adc8192c3b43d14b831707d69a4807af4e7ee",
+          "outputSha256": "b11c3ae899ad4f01b33cbfbbc46f39fc9dd61fdf8987641b47436bb0b6318369",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "explanation": "[Opus claude-w25-rev-a f1] Art. 6.2.3 is in subsection 2 (generic authorisation duties). Under art. 6.2.1, subsections 2 to 7 do not apply to protected goods whose protection decree contains its own list of acts needing authorisation. Under art. 6.2.2, no authorisation is needed for acts expressly exempted in a list attached to an approved management plan. Art. 6.1.3 also exempts urgent consolidation and safety measures and acts imposed in a warning or a summons. The record gives only a vague pointer (\"check the parent decree and management plan\"), so it overstates when the duty applies.",
+              "proposedCorrection": "Add as conditions or exceptions: (1) not applicable where the protection decree lists the acts needing authorisation (art. 6.2.1); (2) no authorisation for acts exempted in an approved management-plan list (art. 6.2.2); (3) the exemptions in art. 6.1.3.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The archived Codex table of contents places art. 6.2.3 in 'Onderafdeling 2 Generieke toelatingsplichten'; art. 6.2.1 says 'Onderafdeling 2 tot en met 7 van dit hoofdstuk zijn niet van toepassing op deze beschermde goederen' where the protection decision has its own list (added as a condition, e5). Art. 6.2.2, first sentence (management-plan list, e6), and art. 6.1.3 (emergency measures; acts imposed in a warning or formal notice, version from 6 February 2026, e7-e9) are added as exceptions. The vague 'check the parent decree and management plan' was removed.",
+              "resolutionEvidence": [
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "p-35603d55157c07652413cd83",
+                "p-49750c41df18e486690dea3e",
+                "p-fd3df827c718ed3bbcfbb248"
+              ]
+            },
+            {
+              "code": "AUTHORITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-a f2] The authorisation is granted by the agency or, under heritage decree art. 6.4.4, para. 1, by the recognised heritage municipality. The record names neither.",
+              "proposedCorrection": "Name the agency or the recognised heritage municipality.",
+              "rootCause": "EXTRACTION",
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Art. 6.2.3 itself requires 'toelating van het agentschap of, zoals vermeld in artikel 6.4.4, \u00a7 1, eerste lid, van het Onroerenderfgoeddecreet van 12 juli 2013, van de erkende onroerenderfgoedgemeente'; quoted as e4 and named in the action.",
+              "resolutionEvidence": [
+                "e4",
+                "p-bbfab584d3e0c34ec645c751"
+              ]
+            },
+            {
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "[Opus claude-w25-rev-b f1] Art. 6.2.1 provides that subdivisions 2 to 7 of section 2 (which include art. 6.2.3) do not apply to protected goods whose provisional or definitive protection decision contains its own list of acts requiring authorisation. The record states the art. 6.2.3 duty for all protected monuments, cultural-historical landscapes and archaeological sites without this scope exclusion.",
+              "proposedCorrection": "Add a condition: the protection decision of the good does not contain its own list of acts requiring authorisation (art. 6.2.1); if it does, that list applies instead.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f3",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Same correction as for the first reviewer's f1: the art. 6.2.1 scope rule is a condition (e5).",
+              "resolutionEvidence": [
+                "e5",
+                "p-35603d55157c07652413cd83"
+              ]
+            },
+            {
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "[Opus claude-w25-rev-b f2] The general exemptions from the authorisation duty are missing: no authorisation for acts explicitly exempted in the list attached to an approved management plan (art. 6.2.2, first paragraph), for regular maintenance (art. 6.1.4), for immediate consolidation and safety measures in an emergency, and for acts imposed in a warning or order under the Flemish Enforcement Framework Decree subject to listed conditions (art. 6.1.3, version from 6 February 2026). The record only says to check the management plan. The authorising body (agency or recognised heritage municipality) is also left implicit.",
+              "proposedCorrection": "Add exceptions for arts. 6.2.2 (first paragraph), 6.1.4 and 6.1.3 (emergency measures; acts imposed by a warning or order, with their conditions), and name the agency or the recognised heritage municipality (art. 6.4.4 \u00a71 of the Heritage Decree) as the authorising body.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f4",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Exceptions added for art. 6.2.2, first sentence (e6), art. 6.1.3 emergency measures and acts imposed in a warning or formal notice with their conditions (e7-e9), and art. 6.1.4 regular maintenance with the art. 2, 24\u00b0 definition (e10, e11; definition held in lk-381c19f8-e092-4d90-8f78-8058529949c4). The authorising body (agency or recognised heritage municipality, art. 6.2.3 with decree art. 6.4.4, \u00a7 1) is named in the action (e4).",
+              "resolutionEvidence": [
+                "e4",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "p-49750c41df18e486690dea3e",
+                "p-fd3df827c718ed3bbcfbb248",
+                "p-108654efafecca40f6170072",
+                "p-41a1f0bd522afebc50b1dc80"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-bbfab584d3e0c34ec645c751",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-35603d55157c07652413cd83",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-49750c41df18e486690dea3e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fd3df827c718ed3bbcfbb248",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b7723abab06467df0af05d09",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-108654efafecca40f6170072",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-41a1f0bd522afebc50b1dc80",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Protection decisions and approved management plans of individual protected goods: not archived.",
+            "Heritage Decree art. 6.4.4 (integrated procedure where another permit is required): not re-read for this correction."
+          ],
+          "notes": "Art. 6.2.1 scope rule added as a condition; arts. 6.2.2, 6.1.3 and 6.1.4 exemptions added; the authorising body named."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 10075 propositions, worktree at main b52a12575c4c with the corrections and 4 new successor records"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "10075 records, 4412 edges, 0 errors, 0 dependency cycles, 66 warnings (none on the changed or new records)"
+        },
+        {
+          "command": "Factory validate.proposition fr-beeb535e-b3c0-4d2a-81b3-f30e54f61881 and validate.history fr-dd7a6e10-077e-4778-90d3-58f93a46ccef",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 8 records at main b52a12575c4c, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-1ac7ccd1be9ef8e28ef6c825, fence 2793 (scope improvement:lp-e5c269652853e73804760f7b), routed by improvement.plan fr-d00e8e8f-8284-47df-952f-3a0b0a3c09b6. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all MAJOR and MINOR findings resolved, none dismissed. lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31 split into lk-0d7638cf-46a8-4963-8bd3-efc28064f58a and lk-b43240ac-5d39-4fab-9abe-19606bedc483; lk-f2f2a703-2ac6-46eb-afc6-e43b4f5328ec split into lk-472c2d62-7207-4e5c-ad77-4c55ff919c13 and lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074 (review null, no secondOpinions); two records corrected. No typed edge in the corpus points to lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31 or lk-f2f2a703-2ac6-46eb-afc6-e43b4f5328ec. Possible twins not edited (outside the package): lk-37df5a05-969a-4bbd-a102-567a13a80d21 (art. 11.10.6, same premium) does not mention the art. 87 transitional rule or the art. 11.10.1 exclusions."
+    },
+    "propositions": {
+      "lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31",
+        "kind": "financial",
+        "title": "Antwerp LEZ day pass and late registration fees",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "antwerp-lez-price-regulation-2026-2027",
+            "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+            "passageId": "p-8cc0195d918f2709bf13580e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "voor alle motorvoertuigen 45 euro per afgeleverde LEZ-dagpas."
+          },
+          {
+            "id": "e2",
+            "sourceId": "antwerp-lez-price-regulation-2026-2027",
+            "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+            "passageId": "p-08548d3c7884c36666f3d063",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "reglement, bedraagt voor alle motorvoertuigen 75 euro per registratie."
+          },
+          {
+            "id": "e3",
+            "sourceId": "antwerp-lez-price-regulation-2026-2027",
+            "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+            "passageId": "p-48b447cdbbf192925474d73d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De tarieven in dit reglement zijn exclusief btw"
+          }
+        ],
+        "actor": {
+          "text": "Applicant for a day pass or late registration in the scope of Articles 5 and 6.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "The day pass costs EUR 45 per issued pass; qualifying late registration costs EUR 75 per registration, with the Article 1 VAT caveat.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "EUR 45 per issued LEZ day pass.",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ]
+          },
+          {
+            "text": "EUR 75 per late registration.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "limitations": [
+          "Research package rq-edf0ec0c88b752d0b8626eefd8c175e0. Municipal decision 2025_GR_01030 of 15 December 2025. Only Antwerp LEZ, 2026\u20132027. Official five-page PDF visually cross-checked against the archived extraction.",
+          "Not an administrative fine or an unlimited admission entitlement. Check the cross-referenced LEZ regulation for eligibility, limits and deadlines.",
+          "Independent review required. No executable rule; empty collections do not imply absence.",
+          "LR5 improvement 2026-12-25: split into lk-0d7638cf-46a8-4963-8bd3-efc28064f58a (art. 5 day-pass fee) and lk-b43240ac-5d39-4fab-9abe-19606bedc483 (art. 6 late-registration fee) because it combined two separately amendable fees; the successors also name the art. 9 debtors."
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Arts. 5 and 6 of the Antwerp LEZ price regulation 2026-2027 set two fees with different triggers (an issued day pass under chapter 5 of the LEZ regulation; a late registration under its arts. 3.4, \u00a7 2 and 6.3, \u00a7 2). Two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-e5c269652853e73804760f7b) asked for a split. Successors: lk-0d7638cf-46a8-4963-8bd3-efc28064f58a (art. 5 day-pass fee); lk-b43240ac-5d39-4fab-9abe-19606bedc483 (art. 6 late-registration fee).",
+          "successorIds": [
+            "lk-0d7638cf-46a8-4963-8bd3-efc28064f58a",
+            "lk-b43240ac-5d39-4fab-9abe-19606bedc483"
+          ]
+        }
+      },
+      "lk-f2f2a703-2ac6-46eb-afc6-e43b4f5328ec": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f2f2a703-2ac6-46eb-afc6-e43b4f5328ec",
+        "kind": "deadline",
+        "title": "Human remains premium incomplete application and decision",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-e0b4caf58b19318f49cd0a8f",
+            "versionId": "1456032",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "Het agentschap gaat na of de aanvraag voldoet aan de voorwaarden, vermeld in artikel 11.11.6. Als de aanvraag onvolledig is, kan het agentschap binnen een termijn van dertig dagen, die ingaat op de dag na de dag waarop de aanvraag is ingediend, de aanvrager schriftelijk vragen om de ontbrekende gegevens of documenten bij de aanvraag te voegen, en de termijn bepalen waarin dat moet gebeuren. Als de aanvrager nalaat binnen deze termijn de ontbrekende gegevens of documenten bij te voegen, wordt de aanvraag geacht te zijn geweigerd. Het agentschap brengt de aanvrager hiervan schriftelijk op de hoogte."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-e0b4caf58b19318f49cd0a8f",
+            "versionId": "1456032",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "Het agentschap beslist over de aanvraag binnen een termijn van negentig dagen, die ingaat op de dag na de dag waarop de volledige aanvraag is ontvangen. De aanvrager wordt van de beslissing schriftelijk op de hoogte gesteld."
+          }
+        ],
+        "actor": {
+          "text": "Agency and premium applicant",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Agency may request missing items within thirty days after submission, with completion deadline; missed deadline deemed refusal. Decide within ninety days starting day after receipt of complete application.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Draft reading of archived Article 11.11.8. (Codex version 1456032; publisher start 2023-01-01T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
+          "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+          "LR5 improvement 2026-12-25: split into lk-472c2d62-7207-4e5c-ad77-4c55ff919c13 (completeness request and deemed refusal) and lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074 (90-day decision term) because it combined two separately amendable rules of art. 11.11.8."
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Art. 11.11.8 of the Flemish heritage government decree holds two separately amendable rules with different triggers: the completeness request and deemed refusal (first paragraph) and the 90-day decision term (second paragraph). Two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-e5c269652853e73804760f7b) asked for a split. Successors: lk-472c2d62-7207-4e5c-ad77-4c55ff919c13 (first paragraph); lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074 (decision term).",
+          "successorIds": [
+            "lk-472c2d62-7207-4e5c-ad77-4c55ff919c13",
+            "lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074"
+          ]
+        }
+      },
+      "lk-f1ac6079-096c-428b-a6e0-4f09f3a36ef5": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f1ac6079-096c-428b-a6e0-4f09f3a36ef5",
+        "kind": "financial",
+        "title": "Intrusive archaeological preliminary research premium conditions",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-021d499dd05e11edb897b204",
+            "versionId": "1456024",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "Een premie voor archeologisch vooronderzoek met ingreep in de bodem kan worden toegekend voor archeologisch vooronderzoek met ingreep in de bodem bij projecten die vallen onder het toepassingsgebied van artikel 5.4.1 van het Onroerenderfgoeddecreet van 12 juli 2013."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-021d499dd05e11edb897b204",
+            "versionId": "1456024",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "Om in aanmerking te komen voor een premie voor archeologisch vooronderzoek met ingreep in de bodem :"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-021d499dd05e11edb897b204",
+            "versionId": "1456024",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "1\u00b0 moet het archeologisch vooronderzoek met ingreep in de bodem uitgevoerd zijn overeenkomstig het Onroerenderfgoeddecreet van 12 juli 2013, dit besluit, de omschrijving in de toelating of de archeologienota waarvan akte is genomen;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-021d499dd05e11edb897b204",
+            "versionId": "1456024",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "2\u00b0 mag de premienemer de laatste tien jaar bij definitieve gerechtelijke of bestuurlijke beslissing niet schuldig bevonden zijn aan deelname aan een inbreuk of een misdrijf als vermeld in het decreet van 3 maart 1976 tot bescherming van monumenten en stads- en dorpsgezichten, het decreet van 30 juni 1993 houdende bescherming van het archeologisch patrimonium, het decreet van 16 april 1996 betreffende de landschapszorg, het Onroerenderfgoeddecreet van 12 juli 2013, dit besluit of erfgoedwetgeving van een lidstaat van de Europese Unie."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+            "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629",
+            "passageId": "p-ce46be4facd1c609f4b68412",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Als de archeologienota of de nota v\u00f3\u00f3r 1 januari 2023 werd gemeld voor aktename, wordt de aanvraag voor een premie voor archeologisch vooronderzoek met ingreep in de bodem vermeld in artikel 11.10.2 van het Onroerenderfgoedbesluit van 16 mei 2014 behandeld conform de regels die golden voorafgaand aan die datum."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-50ec3d7bdd948fc56bdb34e4",
+            "versionId": "1456023",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "In de volgende gevallen wordt er geen premie voor archeologisch vooronderzoek met ingreep in de bodem toegekend bij projecten die vallen onder het toepassingsgebied van artikel 5.4.1 van het Onroerenderfgoeddecreet van 12 juli 2013:"
+          }
+        ],
+        "actor": {
+          "text": "Premium applicant for intrusive preliminary research within article 5.4.1 projects",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Potential premium depends on compliant research and absence of specified final heritage infringement or offence findings in the last ten years.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The archaeology note or the note was notified for acknowledgement (aktename) on or after 1 January 2023. If it was notified before 1 January 2023, the premium application is handled under the rules that applied before that date (art. 87 of the Flemish Government decree of 2 September 2022); those earlier rules are not archived here and are UNKNOWN.",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "No premium is granted for an art. 5.4.1 project in the four cases of art. 11.10.1: a project commissioned by one of the listed public bodies; a project commissioned by a utility company or an operator of distribution grids, networks or infrastructure for public utilities; a project whose client belongs to the real estate sector; or a project with an agreement to transfer a house or apartment to be built or under construction with payments before completion. The cases are stated in full in lk-8a636701-8aee-4a95-962b-656af14e6cf8.",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Draft reading of archived Article 11.10.3. (Codex version 1456024; publisher start 2023-01-01T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
+          "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+          "LR5 improvement 2026-12-25: the art. 87 transitional rule for notes notified before 1 January 2023 added as a condition, and the art. 11.10.1 exclusions added as an exception with a link to lk-8a636701-8aee-4a95-962b-656af14e6cf8 (reviews claude-w25-rev-a and claude-w25-rev-b, package lp-e5c269652853e73804760f7b)."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-8a636701-8aee-4a95-962b-656af14e6cf8",
+            "evidenceIds": [
+              "e6"
+            ],
+            "note": "Art. 11.10.1 excludes the premium for art. 5.4.1 projects in four cases; the target states them and the art. 87 transitional rule."
+          }
+        ]
+      },
+      "lk-fa70c132-f965-450c-bece-cb8492f22bad": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-fa70c132-f965-450c-bece-cb8492f22bad",
+        "kind": "obligation",
+        "title": "Protected sites: authorisation for significant relief or landscape alterations",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-bbfab584d3e0c34ec645c751",
+            "versionId": "1255261",
+            "versionStart": "2015-01-01",
+            "versionEnd": "",
+            "quote": "De volgende handelingen aan of in beschermde monumenten, beschermde cultuurhistorische landschappen en beschermde archeologische sites kunnen niet worden aangevat zonder toelating"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-bbfab584d3e0c34ec645c751",
+            "versionId": "1255261",
+            "versionStart": "2015-01-01",
+            "versionEnd": "",
+            "quote": "de aanmerkelijke reli\u00ebfwijziging van de bodem;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-bbfab584d3e0c34ec645c751",
+            "versionId": "1255261",
+            "versionStart": "2015-01-01",
+            "versionEnd": "",
+            "quote": "elke handeling die een aanzienlijke wijziging van de landschapskenmerken tot gevolg heeft, met uitzondering van cultuurgewassen, onder meer voor de landbouw, en tuinbeplanting."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-bbfab584d3e0c34ec645c751",
+            "versionId": "1255261",
+            "versionStart": "2015-01-01",
+            "versionEnd": "",
+            "quote": "kunnen niet worden aangevat zonder toelating van het agentschap of, zoals vermeld in artikel 6.4.4, \u00a7 1, eerste lid, van het Onroerenderfgoeddecreet van 12 juli 2013, van de erkende onroerenderfgoedgemeente"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-35603d55157c07652413cd83",
+            "versionId": "1255258",
+            "versionStart": "2015-01-01",
+            "versionEnd": "",
+            "quote": "In de voorlopige en definitieve beschermingsbesluiten voor monumenten, cultuurhistorische landschappen, archeologische sites en stads- en dorpsgezichten, wordt bij de gegevens zoals bepaald in artikel 6.1.4, \u00a7 2, 8\u00b0 en 9\u00b0 en art. 6.1.14, 8\u00b0 en 9\u00b0, van het Onroerenderfgoeddecreet van 12 juli 2013, een lijst met toelatingsplichtige handelingen opgenomen. Onderafdeling 2 tot en met 7 van dit hoofdstuk zijn niet van toepassing op deze beschermde goederen."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-49750c41df18e486690dea3e",
+            "versionId": "1303348",
+            "versionStart": "2017-01-01",
+            "versionEnd": "",
+            "quote": "Er is geen toelating vereist voor de uitvoering van handelingen aan of in beschermde goederen, als die handelingen uitdrukkelijk van toelating zijn vrijgesteld in een daarvoor opgestelde lijst die bij een overeenkomstig artikel 8.1.1 van het Onroerenderfgoeddecreet van 12 juli 2013 goedgekeurd beheersplan hoort."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-fd3df827c718ed3bbcfbb248",
+            "versionId": "1538245",
+            "versionStart": "2026-02-06",
+            "versionEnd": "",
+            "quote": "Er is geen toelating vereist voor het onmiddellijk nemen van passende consolidatie- en beveiligingsmaatregelen in geval van nood."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-fd3df827c718ed3bbcfbb248",
+            "versionId": "1538245",
+            "versionStart": "2026-02-06",
+            "versionEnd": "",
+            "quote": "Er is geen toelating vereist voor de handelingen die zijn opgelegd in een waarschuwing als vermeld in artikel 10, \u00a72, van het Kaderdecreet Vlaamse Handhaving van 14 juli 2023, als voldaan is aan al de volgende voorwaarden:\n1\u00b0 de waarschuwing wordt gegeven door een toezichthouder van het agentschap, door een inspecteur Onroerend Erfgoed of door een toezichthouder van een erkende onroerenderfgoedgemeente, voor het grondgebied van die gemeente;\n2\u00b0 de handelingen worden uitgevoerd volgens de voorwaarden en termijnen die zijn bepaald in de waarschuwing;\n3\u00b0 de waarschuwing is nog niet ingetrokken en het voorwerp ervan is niet strijdig met publieke herstelmaatregelen als vermeld in artikel 2, 23\u00b0, van het Kaderdecreet Vlaamse Handhaving van 14 juli 2023, of beveiligingsmaatregelen als vermeld in artikel 2, 10\u00b0, van het voormelde decreet."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-fd3df827c718ed3bbcfbb248",
+            "versionId": "1538245",
+            "versionStart": "2026-02-06",
+            "versionEnd": "",
+            "quote": "Er is geen toelating vereist voor de handelingen die zijn opgelegd in een aanmaning als vermeld in artikel 49 van het Kaderdecreet Vlaamse Handhaving van 14 juli 2023, als voldaan is aan al de volgende voorwaarden:\n1\u00b0 de aanmaning wordt gegeven door een inspecteur Onroerend Erfgoed of een andere bevoegde herstelinstantie;\n2\u00b0 de handelingen worden uitgevoerd volgens de voorwaarden en termijnen die zijn bepaald in de aanmaning;\n3\u00b0 de aanmaning is nog niet ingetrokken en het voorwerp ervan is niet strijdig met publieke herstelmaatregelen als vermeld in artikel 2, 23\u00b0, van het voormelde decreet, of beveiligingsmaatregelen als vermeld in artikel 2, 10\u00b0, van het voormelde decreet."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-108654efafecca40f6170072",
+            "versionId": "1255254",
+            "versionStart": "2015-01-01",
+            "versionEnd": "",
+            "quote": "Er is geen toelating vereist voor de uitvoering van regulier onderhoud van beschermde goederen."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-41a1f0bd522afebc50b1dc80",
+            "versionId": "1497978",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "24\u00b0 regulier onderhoud: de preventieve en periodieke onderhoudswerken, gericht op het duurzaam in goede staat houden van een goed, die geen vervanging of wijziging van materiaal en uitvoeringstechniek impliceren en die geen negatieve impact op de erfgoedwaarde en geen impact op de bodem hebben;"
+          }
+        ],
+        "actor": {
+          "text": "Persons who intend to carry out the listed acts on or in protected monuments, protected cultural-historical landscapes or protected archaeological sites",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Do not start a significant change of the relief of the soil, or any act that substantially changes the landscape characteristics, without authorisation from the agency or, as provided in art. 6.4.4, \u00a7 1, first paragraph, of the Heritage Decree of 12 July 2013, from the recognised heritage municipality.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The protection decision (provisional or definitive) of the protected good does not contain its own list of acts that need authorisation. If it does, subsections 2 to 7 of the chapter, among them art. 6.2.3, do not apply to that good (art. 6.2.1).",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Cultivated crops, among others for agriculture, and garden planting are excluded from the second category (art. 6.2.3, 2\u00b0).",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "No authorisation is required for acts that are expressly exempted from authorisation in a list belonging to a management plan approved under art. 8.1.1 of the Heritage Decree (art. 6.2.2, first sentence).",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "No authorisation is required to take appropriate consolidation and safety measures immediately in an emergency (art. 6.1.3, first paragraph).",
+            "evidenceIds": [
+              "e7"
+            ]
+          },
+          {
+            "text": "No authorisation is required for acts imposed in a warning (art. 10, \u00a7 2 of the Framework Decree on Flemish Enforcement of 14 July 2023) or in a formal notice (aanmaning, art. 49 of that decree), if all conditions of art. 6.1.3 are met: it was given by an authority that art. 6.1.3 names; the acts are carried out under the conditions and within the terms it sets; and it has not been withdrawn and its subject does not conflict with public remedial measures or security measures.",
+            "evidenceIds": [
+              "e8",
+              "e9"
+            ]
+          },
+          {
+            "text": "No authorisation is required for regular maintenance of protected goods (art. 6.1.4). Regular maintenance is defined in art. 2, 24\u00b0 as preventive and periodic maintenance that implies no replacement or change of material or execution technique and has no negative impact on the heritage value and no impact on the soil (see lk-381c19f8-e092-4d90-8f78-8058529949c4).",
+            "evidenceIds": [
+              "e10",
+              "e11"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from archived Art. 6.2.3; version 1255261 (2015-01-01T00:00:00 to ?); batch P1-015 package rq-d1b31cc021c7a4bff55d78f63c97e83c. Verify the complete article, exceptions, applicable date, authentic publication, amendments, transitional measures and referenced provisions before use.",
+          "The recorded publisher version is not a verified effective period. Empty claim arrays are not proof of absence. No executable rule or entitlement determination.",
+          "Protection decisions and approved management plans of individual protected goods are not archived; whether a given decision has its own list of acts that need authorisation (art. 6.2.1) or a plan exempts an act (art. 6.2.2) is UNKNOWN here.",
+          "LR5 improvement 2026-12-25: the art. 6.2.1 scope rule added as a condition, the exemptions of arts. 6.2.2, 6.1.3 and 6.1.4 added as exceptions, and the authorising body (agency or recognised heritage municipality) named (reviews claude-w25-rev-a and claude-w25-rev-b, package lp-e5c269652853e73804760f7b)."
+        ],
+        "review": null
+      },
+      "lk-0d7638cf-46a8-4963-8bd3-efc28064f58a": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-0d7638cf-46a8-4963-8bd3-efc28064f58a",
+        "kind": "financial",
+        "title": "Antwerp LEZ day pass fee 2026-2027 (price regulation art. 5): EUR 45 per issued day pass, excluding VAT",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "antwerp-lez-price-regulation-2026-2027",
+            "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+            "passageId": "p-8cc0195d918f2709bf13580e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "voor alle motorvoertuigen 45 euro per afgeleverde LEZ-dagpas."
+          },
+          {
+            "id": "e2",
+            "sourceId": "antwerp-lez-price-regulation-2026-2027",
+            "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+            "passageId": "p-48b447cdbbf192925474d73d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Met ingang van 1 januari 2026 en voor een periode eindigend op 31 december 2027 wordt een\nretributie geheven op de diensten verleend aan voertuigen die overeenkomstig het besluit van de\nVlaamse Regering betreffende lage-emissiezones geen toegang hebben tot de lage-emissiezone\nAntwerpen"
+          },
+          {
+            "id": "e3",
+            "sourceId": "antwerp-lez-price-regulation-2026-2027",
+            "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+            "passageId": "p-48b447cdbbf192925474d73d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De tarieven in dit reglement zijn exclusief btw"
+          },
+          {
+            "id": "e4",
+            "sourceId": "antwerp-lez-price-regulation-2026-2027",
+            "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+            "passageId": "p-352af652db8dc45425ac221d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De retributies bedoeld in dit reglement zijn verschuldigd door de titularis van de nummerplaat,\nde bestuurder van het betrokken voertuig of in voorkomende geval de aanvrager van de toegang\ntot de lage-emissiezone. Zij zijn hoofdelijk gehouden tot betaling van de verschuldigde retributie."
+          },
+          {
+            "id": "e5",
+            "sourceId": "antwerp-lez-price-regulation-2026-2027",
+            "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+            "passageId": "p-8cc0195d918f2709bf13580e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De retributie voor de LEZ-dagpas, zoals bedoeld in hoofdstuk 5 van het LEZ-reglement, bedraagt"
+          }
+        ],
+        "actor": {
+          "text": "The holder of the number plate, the driver of the vehicle concerned or, where applicable, the applicant for access to the low-emission zone; they are jointly and severally liable for the fee (art. 9).",
+          "evidenceIds": [
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Pay the fee of EUR 45 per issued LEZ day pass, for all motor vehicles. The rate excludes VAT and follows the applicable VAT rules (art. 1).",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "A LEZ day pass as referred to in chapter 5 of the Antwerp LEZ regulation is issued for the vehicle.",
+            "evidenceIds": [
+              "e5",
+              "e1"
+            ]
+          },
+          {
+            "text": "The fee is levied on the services provided to vehicles that, under the Flemish Government decree on low-emission zones, have no access to the Antwerp low-emission zone (art. 1).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The price regulation applies from 1 January 2026 for a period ending on 31 December 2027 (art. 1).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "EUR 45 per issued LEZ day pass, excluding VAT.",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ]
+          }
+        ],
+        "limitations": [
+          "Research package rq-edf0ec0c88b752d0b8626eefd8c175e0. Municipal decision 2025_GR_01030 of 15 December 2025. Only Antwerp LEZ, 2026\u20132027. Official five-page PDF visually cross-checked against the archived extraction.",
+          "The eligibility, purchase limits and validity of the day pass are set in chapter 5 of the LEZ regulation, which this record does not state. Refund of a day pass is in art. 8 of the price regulation (lk-441c3765-7ee3-4612-8430-c707b0b82b43).",
+          "Split on 25 December 2026 from lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31; this record states only the art. 5 day-pass fee. The late-registration fee of art. 6 is in lk-b43240ac-5d39-4fab-9abe-19606bedc483.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: the art. 5 day-pass fee."
+          }
+        ],
+        "review": null
+      },
+      "lk-b43240ac-5d39-4fab-9abe-19606bedc483": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-b43240ac-5d39-4fab-9abe-19606bedc483",
+        "kind": "financial",
+        "title": "Antwerp LEZ late registration fee 2026-2027 (price regulation art. 6): EUR 75 per registration, excluding VAT",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "antwerp-lez-price-regulation-2026-2027",
+            "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+            "passageId": "p-08548d3c7884c36666f3d063",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "reglement, bedraagt voor alle motorvoertuigen 75 euro per registratie."
+          },
+          {
+            "id": "e2",
+            "sourceId": "antwerp-lez-price-regulation-2026-2027",
+            "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+            "passageId": "p-48b447cdbbf192925474d73d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Met ingang van 1 januari 2026 en voor een periode eindigend op 31 december 2027 wordt een\nretributie geheven op de diensten verleend aan voertuigen die overeenkomstig het besluit van de\nVlaamse Regering betreffende lage-emissiezones geen toegang hebben tot de lage-emissiezone\nAntwerpen"
+          },
+          {
+            "id": "e3",
+            "sourceId": "antwerp-lez-price-regulation-2026-2027",
+            "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+            "passageId": "p-48b447cdbbf192925474d73d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De tarieven in dit reglement zijn exclusief btw"
+          },
+          {
+            "id": "e4",
+            "sourceId": "antwerp-lez-price-regulation-2026-2027",
+            "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+            "passageId": "p-352af652db8dc45425ac221d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De retributies bedoeld in dit reglement zijn verschuldigd door de titularis van de nummerplaat,\nde bestuurder van het betrokken voertuig of in voorkomende geval de aanvrager van de toegang\ntot de lage-emissiezone. Zij zijn hoofdelijk gehouden tot betaling van de verschuldigde retributie."
+          },
+          {
+            "id": "e5",
+            "sourceId": "antwerp-lez-price-regulation-2026-2027",
+            "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+            "passageId": "p-08548d3c7884c36666f3d063",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De retributie voor de laattijdige registratie, zoals bedoeld in artikel 3.4, \u00a72 en 6.3, \u00a72 van het LEZ-"
+          }
+        ],
+        "actor": {
+          "text": "The holder of the number plate, the driver of the vehicle concerned or, where applicable, the applicant for access to the low-emission zone; they are jointly and severally liable for the fee (art. 9).",
+          "evidenceIds": [
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Pay the fee of EUR 75 per registration for a late registration as referred to in arts. 3.4, \u00a7 2 and 6.3, \u00a7 2 of the LEZ regulation, for all motor vehicles. The rate excludes VAT and follows the applicable VAT rules (art. 1).",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The registration is a late registration as referred to in arts. 3.4, \u00a7 2 and 6.3, \u00a7 2 of the Antwerp LEZ regulation.",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "The fee is levied on the services provided to vehicles that, under the Flemish Government decree on low-emission zones, have no access to the Antwerp low-emission zone (art. 1).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The price regulation applies from 1 January 2026 for a period ending on 31 December 2027 (art. 1).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "EUR 75 per late registration, excluding VAT.",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ]
+          }
+        ],
+        "limitations": [
+          "Research package rq-edf0ec0c88b752d0b8626eefd8c175e0. Municipal decision 2025_GR_01030 of 15 December 2025. Only Antwerp LEZ, 2026\u20132027. Official five-page PDF visually cross-checked against the archived extraction.",
+          "Not an administrative fine. When a late registration is possible, its deadline and its effect on an administrative fine are set in the LEZ regulation (arts. 3.2, \u00a7 2 and 6.2, \u00a7 2 in the archived copy antwerp-lez-regulation-2023-12-18), which this record does not state; whether that copy is the version in force in 2026-2027 was not verified.",
+          "Split on 25 December 2026 from lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31; this record states only the art. 6 late-registration fee. The day-pass fee of art. 5 is in lk-0d7638cf-46a8-4963-8bd3-efc28064f58a.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: the art. 6 late-registration fee."
+          }
+        ],
+        "review": null
+      },
+      "lk-472c2d62-7207-4e5c-ad77-4c55ff919c13": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-472c2d62-7207-4e5c-ad77-4c55ff919c13",
+        "kind": "deadline",
+        "title": "Premium for archaeological research of human inhumation remains (Government decree art. 11.11.8, first paragraph): the agency may ask for missing items within 30 days; not adding them in time is a deemed refusal",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-e0b4caf58b19318f49cd0a8f",
+            "versionId": "1456032",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "Het agentschap gaat na of de aanvraag voldoet aan de voorwaarden, vermeld in artikel 11.11.6. Als de aanvraag onvolledig is, kan het agentschap binnen een termijn van dertig dagen, die ingaat op de dag na de dag waarop de aanvraag is ingediend, de aanvrager schriftelijk vragen om de ontbrekende gegevens of documenten bij de aanvraag te voegen, en de termijn bepalen waarin dat moet gebeuren. Als de aanvrager nalaat binnen deze termijn de ontbrekende gegevens of documenten bij te voegen, wordt de aanvraag geacht te zijn geweigerd. Het agentschap brengt de aanvrager hiervan schriftelijk op de hoogte."
+          }
+        ],
+        "actor": {
+          "text": "The agency, which checks the premium application, and the applicant for the premium for archaeological research of human inhumation remains.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "The agency checks whether the application meets the conditions of art. 11.11.6. If the application is incomplete, the agency may ask the applicant in writing to add the missing data or documents and set the term for doing so. If the applicant does not add them within that term, the application is deemed refused, and the agency informs the applicant of this in writing.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The application is incomplete.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The agency's request must be made within 30 days, starting on the day after the day the application was filed.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The applicant adds the missing data or documents within the term that the agency sets.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "30 days for the agency's request for missing data or documents.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Draft reading of archived Article 11.11.8. (Codex version 1456032; publisher start 2023-01-01T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
+          "Split on 25 December 2026 from lk-f2f2a703-2ac6-46eb-afc6-e43b4f5328ec; this record states only the first paragraph of art. 11.11.8 (completeness request and deemed refusal). The 90-day decision term of the second paragraph is in lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-f2f2a703-2ac6-46eb-afc6-e43b4f5328ec",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: the completeness request and deemed refusal of art. 11.11.8, first paragraph."
+          }
+        ],
+        "review": null
+      },
+      "lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074",
+        "kind": "deadline",
+        "title": "Premium for archaeological research of human inhumation remains (Government decree art. 11.11.8, second paragraph): the agency decides within 90 days of receiving the complete application",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-e0b4caf58b19318f49cd0a8f",
+            "versionId": "1456032",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "Het agentschap beslist over de aanvraag binnen een termijn van negentig dagen, die ingaat op de dag na de dag waarop de volledige aanvraag is ontvangen. De aanvrager wordt van de beslissing schriftelijk op de hoogte gesteld."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-e0b4caf58b19318f49cd0a8f",
+            "versionId": "1456032",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "In geval van akkoord wordt de premie voor archeologisch onderzoek van menselijke inhumatieresten vastgelegd, waarna een afschrift van dit besluit schriftelijk aan de aanvrager wordt bezorgd en het agentschap overgaat tot de uitbetaling van de premie."
+          }
+        ],
+        "actor": {
+          "text": "The agency that decides on the application for the premium for archaeological research of human inhumation remains.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Decide on the application within 90 days, starting on the day after the day the complete application was received, and inform the applicant of the decision in writing. If the application is approved, the premium is committed, a copy of the decision is sent to the applicant in writing and the agency pays the premium.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The complete application has been received.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Within 90 days, starting on the day after the day the complete application was received.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "90 days for the decision.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Draft reading of archived Article 11.11.8. (Codex version 1456032; publisher start 2023-01-01T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
+          "The article does not say what follows if the agency does not decide within 90 days; that consequence is not stated here.",
+          "Split on 25 December 2026 from lk-f2f2a703-2ac6-46eb-afc6-e43b4f5328ec; this record states only the decision term and the approval steps of art. 11.11.8. The completeness request and deemed refusal of the first paragraph are in lk-472c2d62-7207-4e5c-ad77-4c55ff919c13.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-f2f2a703-2ac6-46eb-afc6-e43b4f5328ec",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: the 90-day decision term of art. 11.11.8, second paragraph."
+          }
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "b52a12575c4cbe4143df14732ad8348bc4f14f62",
+  "createdAt": "2026-12-25T09:04:47Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
