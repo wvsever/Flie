@@ -1,0 +1,209 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bc6bdc1f00e81319cd742697",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-sv1745b"
+  },
+  "baseCommit": "b1458f87a8f74cd70e53520dfa0a3565735d1429",
+  "startedAt": "2026-12-25T11:12:41Z",
+  "completedAt": "2026-12-25T11:19:55Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-planning-code-cobat-2004-recopy-2026-12",
+      "sourceSha256": "bb50f23a0706d3a07651971bbcb1d0b7a3967b8473395dba05d260aac688ba7d"
+    },
+    {
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba"
+    },
+    {
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "sourceSha256": "2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882"
+    },
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    }
+  ],
+  "assigned": [
+    "lk-795a4740-e72d-4e6d-9140-d53c55624b16",
+    "lk-29bdf983-193c-40df-b0f2-19f0f3b24cde"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 109.0,
+      "detail": "run by the reviewing session in its own checkout at b1458f87a8f74cd70e53520dfa0a3565735d1429"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.6,
+      "detail": "run by the reviewing session in its own checkout at b1458f87a8f74cd70e53520dfa0a3565735d1429"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-795a4740-e72d-4e6d-9140-d53c55624b16",
+      "inputSha256": "88433e5e012cf15d9a82849576dec02d45fb51a4da14e9bd3e340887d8e02c84",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "This limitation still names the hash of the earlier damaged copy (35ad18cc), while every quotation now cites the fresh copy (bb50f23a). The last limitation explains this, so nobody is misled about the evidence; both copies carry the same update date, 27 October 2026.",
+          "proposedCorrection": "At a next change, name the fresh copy in the first limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0bcf817923ee73e712d3411",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 305 read in full: § 2 gives the ex officio power after the period of § 1 or art. 313/5 § 1, first paragraph, 2°; sale, transport, storage or destruction of materials; repayment less the sale price; registered letter; writ. Both Justel notes match the dates."
+        },
+        {
+          "passageId": "p-11d433fa985feb906a92b875",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 313/5 read in full: § 1, first paragraph, 2° is the suspension with a period; § 2 lets the college act in place of the sanctioning official."
+        },
+        {
+          "passageId": "p-d85ece0e0894d4c2608dbede",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 313/4: procedure before the decision, no exception to art. 305 § 2."
+        },
+        {
+          "passageId": "p-c67cbe411a37c5072b3b8784",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 312: the mortgage secures the claim from executing the judgment; it does not name the costs of art. 305 § 2. The UNKNOWN in the limitations is justified."
+        }
+      ],
+      "unreadSources": ["French text of the Brussels Planning Code: not archived, not compared."],
+      "dependencyDigests": {
+        "lk-67c6cd40-fa67-4f18-96ce-bde1be3473f1": "cc8a75ac4b97b6a0c6bf9b175c2b9c5c2a56562fc9e03c774feab51cc8085879",
+        "lk-fe8d191a-c7a9-4b84-8dc0-a61d20e0956e": "42d7049e976b225f6fb4ac066576e8652929b5f2412c7b01275b9dca8e7779b7"
+      },
+      "notes": "All seven quotations were compared with the archived file. Power (may) and duty (must repay) are kept apart, and the actors match the text.",
+      "attestation": {
+        "propositionSha256": "88433e5e012cf15d9a82849576dec02d45fb51a4da14e9bd3e340887d8e02c84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 305 as archived (text updated to 27 October 2026) carries no later amendment than ORD 2017-11-30/19 and no future version, so the wording applies from 1 September 2019; the replaced article dates from 1 August 2014.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-29bdf983-193c-40df-b0f2-19f0f3b24cde",
+      "inputSha256": "c3c59e0599ac719eecee5823994fc284a7cbbcf185277bc7f3594a54a8420d6a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions",
+          "explanation": "The same procedure, and so the same period, also applies to a request to renew a derogation (art. 8, eighth paragraph) and to a request to correct the emission standard, category or fuel type (art. 5 § 5, which refers to art. 8, paragraphs 1 to 9). The record does not mention this. What it states stays correct.",
+          "proposedCorrection": "At a next change, add one sentence on renewals and on requests under art. 5 § 5.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "UNKNOWN is justified: the decree entered into force on 2 February 2018 (art. 22), but Justel lists an amendment of art. 8 by BESL 2020-05-20/07 without showing where it applies, so the start date of these paragraphs cannot be read from the archived text.",
+          "proposedCorrection": "At a next change, name this reason in the note.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 8 read in full: 62 days from the seventh day after receipt; silence equals refusal; derogations granted without a request in the tenth paragraph."
+        },
+        {
+          "passageId": "p-08b48fca1c29a01c1fee4e64",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 14/2: eBox notifications from 15 July 2026 to an addressee who agreed."
+        },
+        {
+          "passageId": "p-7fa82446d7246fa19a251258",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Future version of art. 14/2 on registered mail, start date undetermined; no effect on the period."
+        },
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 1, 2° defines Brussel Fiscaliteit."
+        },
+        {
+          "passageId": "p-2870a172cbab2cf97a27f60d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5: derogations and reference to the procedure of art. 8."
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5, last part: §§ and amendment notes."
+        },
+        {
+          "passageId": "p-eab78c71211a6557868d0995",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 22: the decree enters into force on the day of publication."
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 29 of the decree of 17 September 2026 changes the name in art. 1, 2° of the LEZ decree."
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 48: art. 29 is not among the exceptions; date set by a minister, otherwise 1 January 2027."
+        },
+        {
+          "passageId": "p-ec80f3dd519626048657ef42",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Code art. 3.2.23 § 1, second paragraph: same 62 days and the same effect of silence, as the limitation says."
+        },
+        {
+          "passageId": "p-6cd7c4fe494b046fb665204e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Code art. 3.2.16 § 2: the Government sets the derogation procedure; legal basis of art. 8."
+        }
+      ],
+      "unreadSources": [
+        "French text of art. 8 of the decree of 25 January 2018: not compared.",
+        "Any ministerial decision that sets an earlier date for the new name of the authority: not archived; the date stays UNKNOWN."
+      ],
+      "notes": "All seven quotations were compared with the archived files. How the seventh day and the 62 days are counted is not stated in art. 8; the UNKNOWN is justified.",
+      "attestation": {
+        "propositionSha256": "c3c59e0599ac719eecee5823994fc284a7cbbcf185277bc7f3594a54a8420d6a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The quoted paragraphs of art. 8 stand in the current consolidation (text updated to 9 July 2026) without a future version; the archived decree of 17 September 2026 changes only the name of the authority.",
+        "blind": true
+      }
+    }
+  ]
+}
