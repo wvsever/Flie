@@ -11,6 +11,7 @@ import copy
 import datetime
 import hashlib
 import importlib.util
+import itertools
 import json
 import os
 import shutil
@@ -1710,6 +1711,95 @@ class PublicationCheckpointTest(unittest.TestCase):
             row["preparations"][0]["submissionCount"] = 1
         self.assertEqual(health.review_publication_plan(staged, now)["trigger"], "WAIT")
         self.assertEqual(len(health.review_publication_plan(staged, now)["quarantinedSubmissions"]), 4)
+
+    def load_health(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        return health
+
+    def test_one_run_plans_several_disjoint_batches_and_leftovers_wait_for_age(self):
+        health = self.load_health()
+        now = datetime.datetime(2026, 12, 20, 12, tzinfo=datetime.timezone.utc)
+        ids = [f"fr-{uuid.uuid4()}" for _ in range(50)]
+        rows = [{"state": "NO_PREPARE_REQUEST_OBSERVED", "submissionRequestId": ids[i],
+                 "acceptedAt": remote.stamp(now - datetime.timedelta(seconds=100 - i)),
+                 "reviewFileCount": 11, "reviewTargetPaths": [f"results/r{i}.json"],
+                 "reviewPropositionIds": [pid(n) for n in range(i * 10, (i + 1) * 10)]}
+                for i in range(35)]
+        staged = {"sampleComplete": True, "preparationInventoryCompleteForRetainedTips": True, "rows": rows}
+        plans, residual = health.review_publication_plans(staged, now)
+        # The first batch is exactly the single plan, so the health report keeps its meaning.
+        self.assertEqual(plans[0], health.review_publication_plan(staged, now))
+        self.assertEqual([p["submissionRequestIds"] for p in plans], [ids[0:10], ids[10:20], ids[20:30]])
+        self.assertEqual({p["trigger"] for p in plans}, {"TARGET_REACHED"})
+        # Five young leftovers (50 propositions) do not trigger by themselves.
+        self.assertEqual((residual["trigger"], residual["submissionRequestIds"]), ("WAIT", ids[30:35]))
+        self.assertEqual(residual["deferredSubmissions"], [])
+        later = now + datetime.timedelta(seconds=3600)
+        plans, residual = health.review_publication_plans(staged, later)
+        self.assertEqual([p["trigger"] for p in plans], ["TARGET_REACHED"] * 3 + ["AGE_LIMIT"])
+        self.assertEqual(residual["submissionRequestIds"], [])
+        # The per-run cap holds and names everything left for the continuation run.
+        rows.extend({**rows[0], "submissionRequestId": ids[i],
+                     "acceptedAt": remote.stamp(now - datetime.timedelta(seconds=100 - i)),
+                     "reviewTargetPaths": [f"results/r{i}.json"],
+                     "reviewPropositionIds": [pid(n) for n in range(i * 10, (i + 1) * 10)]} for i in range(35, 50))
+        plans, residual = health.review_publication_plans(staged, now)
+        self.assertEqual(len(plans), health.BULK_MAX_BATCHES_PER_RUN)
+        self.assertEqual(residual["trigger"], "TARGET_REACHED")
+        self.assertEqual(residual["submissionRequestIds"] + residual["deferredSubmissions"], ids[40:50])
+        self.assertEqual(health.review_publication_plans(staged, now, batches=1)[0],
+                         [health.review_publication_plan(staged, now)])
+        # A later batch obeys the overlap rule against every earlier batch of the run.
+        rows[15]["reviewPropositionIds"] = rows[0]["reviewPropositionIds"]
+        rows[15]["reviewTargetPaths"] = rows[0]["reviewTargetPaths"]
+        plans, residual = health.review_publication_plans(staged, now)
+        self.assertNotIn(ids[15], {rid for p in plans for rid in p["submissionRequestIds"]})
+        self.assertEqual(residual["overlappingSubmissions"], [ids[15]])
+        rows[15]["reviewTargetPaths"] = ["results/r15.json"]  # an independent review with its own file may follow
+        plans, _ = health.review_publication_plans(staged, now)
+        self.assertIn(ids[15], plans[0]["submissionRequestIds"])  # it adds no proposition to the first batch
+        for picked in itertools.combinations([set(p["submissionRequestIds"]) for p in plans], 2):
+            self.assertEqual(set.intersection(*picked), set())
+        staged["sampleComplete"] = False
+        self.assertEqual(health.review_publication_plans(staged, now)[0], [])
+
+    def test_lost_publication_race_returns_unpublished_submissions_to_the_candidates(self):
+        health = self.load_health()
+        now = datetime.datetime(2026, 12, 20, 12, tzinfo=datetime.timezone.utc)
+        ids = [f"fr-{uuid.uuid4()}" for _ in range(20)]
+        def rows(errors, session=health.BULK_SESSION, status="CONFLICT", attempts=1):
+            return {"sampleComplete": True, "preparationInventoryCompleteForRetainedTips": True, "rows": [
+                {"state": "PREPARE_NON_OK_RECORDED", "submissionRequestId": ids[i],
+                 "acceptedAt": remote.stamp(now - datetime.timedelta(seconds=100 - i)), "reviewFileCount": 1,
+                 "reviewPropositionIds": [pid(n) for n in range(i * 10, (i + 1) * 10)],
+                 "preparations": [{"requestId": ids[10 + k], "sessionId": session, "submissionCount": 10,
+                                   "status": status, "errors": errors} for k in range(attempts)]}
+                for i in range(10)]}
+        for code in ("ALREADY_STORED", "ALREADY_PUBLISHED"):
+            plan = health.review_publication_plan(rows([code]), now)
+            self.assertEqual((plan["trigger"], plan["quarantinedSubmissions"]), ("TARGET_REACHED", []))
+            self.assertEqual(plan["submissionRequestIds"], ids[:10])
+            self.assertNotIn("splitParentRequestId", plan)
+        self.assertEqual(health.review_publication_plan(
+            rows(["ALREADY_STORED"], attempts=2), now)["trigger"], "TARGET_REACHED")
+        # Ambiguous, manual, unknown and recurring failures stay quarantined exactly as before.
+        for staged in (rows(["ALREADY_STORED"], session=SESSION_A), rows(["ALREADY_STORED", "UNKNOWN"]),
+                       rows(["ALREADY_STORED"], status="FAILED"), rows(["UNKNOWN"]),
+                       rows(["ALREADY_STORED"], attempts=health.BULK_RACE_RETRY_LIMIT)):
+            plan = health.review_publication_plan(staged, now)
+            self.assertEqual((plan["trigger"], plan["quarantinedSubmissions"]), ("WAIT", ids[:10]))
+        # A race next to a deterministic refusal leaves that refusal's split retry in charge.
+        staged = rows(["ALREADY_STORED"])
+        for row in staged["rows"]:
+            row["preparations"].append({"requestId": ids[19], "sessionId": health.BULK_SESSION,
+                                        "submissionCount": 4, "status": "FAILED",
+                                        "errors": ["PUBLICATION_CHECKS_FAILED"]})
+        plan = health.review_publication_plan(staged, now)
+        self.assertEqual((plan["trigger"], plan["splitParentRequestId"]), ("SPLIT_RETRY", ids[19]))
+        self.assertEqual(len(plan["submissionRequestIds"]), 2)
 
     def test_staged_recovery_triage_is_conservative_and_never_authorizes_publication(self):
         spec = importlib.util.spec_from_file_location(
@@ -3574,6 +3664,144 @@ class PublicationLaneTest(Fixture):
             with self.assertRaises(subprocess.CalledProcessError):
                 cli.persist_bulk_request("origin", branch, main, first["requestId"], first_raw)
             self.assertEqual(git(self.seed, "ls-remote", "--heads", "origin", branch).split()[0], next_head)
+
+    def load_cli(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        return cli
+
+    def test_several_bulk_requests_are_appended_in_one_commit(self):
+        cli = self.load_cli()
+        session = "flie-bulk-publication"
+        branch = remote.REQUEST_PREFIX + session
+        main = git(self.seed, "rev-parse", "HEAD")
+        bodies = [self.request("publish.prepare", {"submissionRequestIds": [f"fr-{uuid.uuid4()}"]},
+                               session, baseCommit=main) for _ in range(3)]
+        rows = [(body["requestId"], remote.pretty(body)) for body in bodies]
+        with mock.patch.object(cli, "ROOT", self.seed):
+            with self.assertRaises(ValueError):
+                cli.persist_bulk_requests("origin", branch, main, [rows[0], rows[0]])
+            head = cli.persist_bulk_requests("origin", branch, main, rows[:2])
+            self.assertEqual(git(self.seed, "rev-parse", f"{head}^"), main)
+            self.assertEqual(cli.branch_problem(head, main), None)
+            self.assertEqual({p for p, _ in cli.request_entries(head)},
+                             {f"{remote.REQUEST_DIR}/{rid}.json" for rid, _ in rows[:2]})
+            with self.assertRaises(ValueError):  # append-only: a stored request is never replaced
+                cli.persist_bulk_requests("origin", branch, head, [rows[2], rows[0]])
+            with self.assertRaises(subprocess.CalledProcessError):  # nor is the branch rewound
+                cli.persist_bulk_requests("origin", branch, main, rows[2:])
+            self.assertEqual(git(self.seed, "ls-remote", "--heads", "origin", branch).split()[0], head)
+
+    def test_only_disjoint_bulk_batches_of_the_planner_can_overlap(self):
+        cli = self.load_cli()
+        session = "flie-bulk-publication"
+        branch = remote.REQUEST_PREFIX + session
+        def row(members, operation="publish.prepare", sender=session, **extra):
+            rid = "fr-" + str(uuid.uuid4())
+            body = {"operation": operation, "requestId": rid, "sessionId": sender, "baseCommit": "a" * 40,
+                    "parameters": {"submissionRequestIds": members, "title": "bulk", **extra}}
+            return ("", f"{remote.REQUEST_DIR}/{rid}.json", json.dumps(body).encode())
+        a, b, c = (["fr-" + str(uuid.uuid4())] for _ in range(3))
+        self.assertTrue(cli.independent_bulk_prepares(branch, [row(a), row(b), row(c)], set()))
+        self.assertFalse(cli.independent_bulk_prepares(branch, [row(a)], set()))
+        self.assertFalse(cli.independent_bulk_prepares(branch, [row(a), row(a + b)], set()))
+        self.assertFalse(cli.independent_bulk_prepares(branch, [row(a), row(b, record=True)], set()))
+        self.assertFalse(cli.independent_bulk_prepares(branch, [row(a), row(b, "publish.sync")], set()))
+        self.assertFalse(cli.independent_bulk_prepares(branch, [row(a), row(b, sender=SESSION_A)], set()))
+        self.assertFalse(cli.independent_bulk_prepares(remote.REQUEST_PREFIX + SESSION_A, [row(a), row(b)], set()))
+        self.assertFalse(cli.independent_bulk_prepares(branch, [row(a), row(b)], set(b)))
+
+    def test_bulk_plan_plans_again_when_superseded_and_writes_every_batch_once(self):
+        cli = self.load_cli()
+        health = cli.load_publication_health()
+        now = datetime.datetime(2026, 12, 20, 12, tzinfo=datetime.timezone.utc)
+        submissions = [f"fr-{uuid.uuid4()}" for _ in range(25)]
+        old_main, new_main, newest = "a" * 40, "b" * 40, "c" * 40
+        report = {"sampleComplete": True, "preparationInventoryCompleteForRetainedTips": True,
+                  "classified": len(submissions), "rows": [
+                      {"state": "NO_PREPARE_REQUEST_OBSERVED", "submissionRequestId": rid,
+                       "acceptedAt": remote.stamp(now - datetime.timedelta(seconds=100 - i)),
+                       "reviewFileCount": 1, "reviewTargetPaths": [f"results/r{i}.json"],
+                       "reviewPropositionIds": [pid(n) for n in range(i * 10, (i + 1) * 10)]}
+                      for i, rid in enumerate(submissions)]}
+        store = mock.Mock()
+        store.names.side_effect = lambda kind: submissions if kind == "submissions" else []
+        store.blobs.return_value = {}
+        store.exists.return_value = False
+        ex = mock.Mock(store=store)
+        ex.now.return_value = now
+        args = argparse.Namespace(lane="publication", remote="origin", main="main")
+
+        def run(mains, tips, code_changed=False):
+            commits = iter(mains)
+            current = {"main": next(commits)}
+            def fake_git(*command, **_):
+                self.assertEqual(command[0], "rev-parse")
+                return (old_main if command[1] == "HEAD" else current["main"]) + "\n"
+            def fetch_main(_):
+                return "origin/main"
+            def branch_tip(_, ref):
+                current["main"] = next(commits, current["main"])
+                return current["main"]
+            summaries = []
+            with mock.patch.object(cli, "load_publication_health", return_value=health), \
+                    mock.patch.object(cli, "fetch_main", side_effect=fetch_main), \
+                    mock.patch.object(cli, "git", side_effect=fake_git), \
+                    mock.patch.object(cli, "executor", return_value=ex), \
+                    mock.patch.object(cli, "fetch_request_tip", side_effect=tips), \
+                    mock.patch.object(cli.remote, "remote_branch_tip", side_effect=branch_tip), \
+                    mock.patch.object(cli, "persist_bulk_requests", return_value="d" * 40) as persist, \
+                    mock.patch.object(cli, "planner_code_changed", return_value=code_changed), \
+                    mock.patch.object(cli, "step_summary", side_effect=lambda _, r: summaries.append(r)), \
+                    mock.patch.object(health, "prefetch_blobs"), \
+                    mock.patch.object(health, "staged_report", return_value=report) as staged, \
+                    mock.patch.dict(os.environ, {}, clear=False):
+                os.environ.pop("GITHUB_OUTPUT", None)
+                self.assertEqual(cli.cmd_bulk_plan(args), 0)
+            return persist, staged, summaries
+
+        # Main advances once while planning: plan again, bound to the new main, and admit both batches.
+        persist, staged, summaries = run([old_main, new_main, new_main], lambda *_: None)
+        self.assertEqual([c.args[3] for c in staged.call_args_list], [old_main, new_main])
+        persist.assert_called_once()
+        _, branch, parent, requests = persist.call_args.args
+        self.assertEqual((branch, parent), (remote.REQUEST_PREFIX + health.BULK_SESSION, new_main))
+        bodies = [json.loads(raw) for _, raw in requests]
+        self.assertEqual([b["parameters"]["submissionRequestIds"] for b in bodies],
+                         [submissions[:10], submissions[10:20]])
+        self.assertEqual({b["baseCommit"] for b in bodies}, {new_main})
+        self.assertEqual(len({b["requestId"] for b in bodies}), 2)
+        self.assertEqual((summaries[-1]["planningAttempts"], len(summaries[-1]["batches"])), (2, 2))
+        self.assertEqual(summaries[-1]["remaining"]["submissionRequestIds"], submissions[20:])
+        # Still moving after the extra attempts: the run gives up as before and writes nothing.
+        persist, staged, summaries = run([old_main, new_main, newest, old_main, new_main, newest], lambda *_: None)
+        persist.assert_not_called()
+        self.assertEqual(staged.call_count, 1 + cli.BULK_REPLAN_ATTEMPTS)
+        self.assertEqual(summaries[-1]["trigger"], "SUPERSEDED_WHILE_PLANNING")
+        # A new main that changed the Factory code is left to a fresh run with that code.
+        persist, staged, summaries = run([old_main, new_main, new_main], lambda *_: None, code_changed=True)
+        persist.assert_not_called()
+        self.assertEqual((staged.call_count, summaries[-1]["trigger"]), (1, "MAIN_ADVANCED"))
+        # A publication marker that appears meanwhile is superseding too.
+        markers = iter([True])
+        store.exists.side_effect = lambda _: next(markers, False)
+        persist, staged, summaries = run([old_main], lambda *_: None)
+        self.assertEqual(staged.call_count, 2)
+        persist.assert_called_once()
+
+    def test_bulk_continuation_also_follows_a_ready_residual_batch(self):
+        cli = self.load_cli()
+        with tempfile.TemporaryDirectory() as folder:
+            output = pathlib.Path(folder) / "out"
+            output.touch()
+            with mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+                cli.request_bulk_continuation({"trigger": "WAIT", "submissionRequestIds": ["x"]})
+                self.assertEqual(output.read_text(), "")
+                # The run stopped at its batch limit with a complete batch left: continue.
+                cli.request_bulk_continuation({"trigger": "TARGET_REACHED", "submissionRequestIds": ["x"],
+                                               "deferredSubmissions": [], "overlappingSubmissions": []})
+                self.assertEqual(output.read_text(), "bulk_more=1\n")
 
     def test_only_disjoint_fenced_queue_syncs_can_overlap(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
