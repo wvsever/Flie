@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3",
+  "propositionDigest": "2b6c69b859087a8cae9f97dbde4033784870abb4afe2d1b50879ef2e9566f9b2",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+    "be-2024011752-gazette-article": "f58c4c90c0d2662f10b8e5e69de02fb0504d0504f9ca942b59150fab2ccc1aa8",
+    "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc",
+    "be-2025004846-gazette-article": "d7189ba7d0ccd7f3718c632bc1df189b6e3d54fad1caf3b11e746641ce4d0075",
+    "brussels-public-road-works-ordinance-2018-recopy-2026-12": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f",
+    "brussels-roadworks-delegation-ministerial-decree-2019-04-04": "ff0df0360598f44438dd44063f726fcf979ef7be5a88ce7fb63d9bda33d98faa",
+    "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+    "flemish-soil-decree-2006": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+    "ovam-vlarem-i-annex1-2015-05-31": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-25",
+  "reviewerSession": "claude-20261225-fv1739",
+  "resultReference": "docs/legal-knowledge/review/results/lp-9b40ff1a552fc851754c0591-FINAL_REVIEW-claude-20261225-fv1739.json",
+  "resultSha256": "b9d61c4630069b4024db068095a899790fe80bc80b008ee1e02ecea86ee2360a",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "INDEPENDENT_ACCEPTANCE",
+  "dimensions": {
+    "correctness": {
+      "value": "CORRECT",
+      "rationale": "Every statement matches the quoted text; the remaining remarks are minor and do not change the rule.",
+      "reviewedScope": "All statements of this record against each quoted passage and the neighbouring articles.",
+      "evidenceRefs": ["e1", "e22", "e24"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The conditions, neighbouring articles and the amending decree were read, and the record names what it leaves out.",
+      "reviewedScope": "All statements of this record against each quoted passage and the neighbouring articles.",
+      "evidenceRefs": ["e1", "e22", "e24"],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Each statement has a quoted passage from legislation, including the start date.",
+      "reviewedScope": "All statements of this record against each quoted passage and the neighbouring articles.",
+      "evidenceRefs": ["e1", "e22", "e24"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "The current consolidated text contains the rule and has no end date; the start date follows from the amending decree and the Special Act.",
+      "reviewedScope": "Current version on the assessment date.",
+      "evidenceRefs": ["e27", "e28", "e29", "e30"],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "VERIFIED",
+      "rationale": "The addressee and region follow from the text and the triggering facts are stated in the record.",
+      "reviewedScope": "The scenario named here; no real company was assessed.",
+      "evidenceRefs": ["e1", "e22", "e24"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "An organisation that wants to be recognised, or to stay recognised, as a soil management organisation.",
+        "jurisdiction": "BE-VLG",
+        "facts": [
+          "VLAREBO art. 202 applies in the Flemish Region to organisations that ask for or hold recognition as a soil management organisation; wording from 23 January 2025."
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One cumulative test for one organisation with one consequence.",
+      "reviewedScope": "All statements of this record against each quoted passage and the neighbouring articles.",
+      "evidenceRefs": ["e1", "e22", "e24"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "No other current record that cites the same passages states this rule; the related records state other paragraphs, powers or rows.",
+      "reviewedScope": "Current records that cite the same main passages.",
+      "evidenceRefs": ["e1", "e22", "e24"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Actor, action, conditions and limits fit together.",
+      "reviewedScope": "All statements of this record against each quoted passage and the neighbouring articles.",
+      "evidenceRefs": ["e1", "e22", "e24"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "INDIRECT",
+      "rationale": "It binds the recognised organisation, not the construction company that uses its services for excavated soil.",
+      "reviewedScope": "Construction companies in Belgium.",
+      "evidenceRefs": ["e1", "e22", "e24"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": []
+}

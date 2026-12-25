@@ -1,0 +1,259 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-25c2d2e4fe13da9e160e7330",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-sb832a"
+  },
+  "baseCommit": "14626cdbc2c0716a546e979459fecbcba315f720",
+  "startedAt": "2026-12-25T10:00:00Z",
+  "completedAt": "2026-12-25T10:09:22Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "be-2025004846-gazette-article",
+      "sourceSha256": "d7189ba7d0ccd7f3718c632bc1df189b6e3d54fad1caf3b11e746641ce4d0075"
+    },
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-implementing-decrees-list",
+      "sourceSha256": "bb4c70ea75963b9303f65f6133da75092e1389b7df4d4e92041fc4bb05a343c4"
+    },
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "sourceSha256": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f"
+    },
+    {
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "sourceSha256": "ff0df0360598f44438dd44063f726fcf979ef7be5a88ce7fb63d9bda33d98faa"
+    }
+  ],
+  "assigned": ["lk-a3b802ef-1f73-4246-a2e8-dea784f72702"],
+  "items": [
+    {
+      "propositionId": "lk-a3b802ef-1f73-4246-a2e8-dea784f72702",
+      "inputSha256": "d3afe3c3f8320d3c34d7480d3793e074370005ad920a8970d9b665fd30c46512",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "evidenceIds": ["e5", "e18"],
+          "explanation": "The text ties the signing words for absence to the 2025 decree alone. Art. 8, second paragraph, of the 2019 decree has the same rule: the replacing official puts \"pour le Directeur général, absent\" above the grade and signature. The recovery power in this record rests on the 2019 decree, so the rule of that decree is the relevant one, and the text suggests a difference between the decrees that does not exist.",
+          "proposedCorrection": "Say that both decrees require it (2019 decree, art. 8, second paragraph; 2025 decree, art. 5) and quote the second paragraph of art. 8 of the 2019 decree.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "evidenceIds": ["e5", "e17"],
+          "explanation": "Both decrees name two officials: the one who acts in the post of the holder (\"chargé de la suppléance de la fonction du titulaire\"; \"met de waarneming van het ambt van de titularis is belast\") and the one who replaces the holder during a temporary absence or when the holder is prevented. The text names only the replacement during a temporary absence. The quotations are complete, so the omission is visible.",
+          "proposedCorrection": "Name the acting official as well, and add \"or when prevented from acting\".",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e5", "e7"],
+          "explanation": "Arts. 8 and 11 of the 2019 decree make replacement and onward delegation subject to the Brussels Government decree of 25 March 1999 on signing powers in financial matters. The record does not mention that condition outside the quotations, and does not say that the 1999 decree is not archived and was not read. The preamble of the 2025 decree cites a decree of 12 November 2020 on delegation of powers instead; its effect on the 1999 decree could not be checked.",
+          "proposedCorrection": "Add to condition 4 that this happens under the decree of 25 March 1999, and add a limitation that this decree and the decree of 12 November 2020 are not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Brussels Government decree of 25 March 1999 on delegation of signing powers in financial matters"
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/conditions/1",
+          "evidenceIds": ["e4", "e15", "e16"],
+          "explanation": "The short description of the businesses leaves out that agency workers and students are not counted and that public companies and some other undertakings are excluded (art. 84, § 1). This does not change who may carry out the recovery.",
+          "proposedCorrection": "Optional: add \"temporary agency workers and students are not counted\" and name the excluded undertakings.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c8fe7553485afb497c37a37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d1b5280e369e0b2e0b13704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf95df9c7645498b0f1d041",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61e0b2fe9401e92b4d4c3984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b75a4eea255ee87f4f2f51e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1df1cf17a6d90d8a1cdb4b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751ae05edb8f84ad187c0db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe2aa46caee05496187bbdf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6ee3ae67817e82cdcc296f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ae87e5cc3a63808568a17ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d762a05e2b1854400262cb36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d2e72f3654888c3226df1cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a56dc71ccbbe0992e2ab35e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ad281109c8b0f5e9f503074",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1205f5616da05ab6e96af28b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e37c92bc722c863bc8fbd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37c0be171ae4a9fcd4a1b6c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d74425156ccc1559a29679c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec4b87f3b5b69f56b0b19905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-470e225771e99474dc5ffa15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ab4bbef3a0bc34d9536efa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38e1f34dccaab145f18c3283",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8f1d06b6d9570c3fbbf0afa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a99fa788cb4d2418dfb6fcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c6711bcc09e9e4695dab7f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d9347c7312f7f1af1b54b40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55f5f3e5999a7dc9452e9c67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be477f84e6dfd3c3f42e51f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e84ba9eb92ad5172f43d09f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-246b6f50028dbb9fcf406175",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a936698f6d455e41fb029113",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd60c867d330e300d01bf34f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-917bdb0d219a9c7710e0a096",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels Government decree of 14 February 2019 on the flat-rate compensation (NUMAC 2019040454): not archived.",
+        "Brussels ordinance of 8 October 2015 on withholding, recovering and not paying subsidies (art. 86, § 3, of the ordinance of 3 May 2018): not archived. An unofficial copy on lex.be, seen only through an automatic summary, points to a separate recovery official designated by the Government when the beneficiary does not repay; how that relates to art. 7 is UNKNOWN.",
+        "Brussels Government decree of 25 March 1999 on signing powers in financial matters: not archived.",
+        "Brussels Government decree of 12 November 2020 on delegation of powers: not archived.",
+        "Decree of the Director-General of 25 March 2025 on aid to businesses (NUMAC 2025002689): only its title was seen, in the Justel list.",
+        "French text of the decree of 18 June 2025 and Dutch text of the decree of 4 April 2019: not archived."
+      ],
+      "dependencyDigests": {},
+      "notes": "All 24 quotations were compared with the passages. The core claim matches art. 7 of the 2019 decree: power and signature for carrying out the repayment, without limit on the amount. Art. 3 of the 2025 decree lists the conditions for repayment but not carrying it out, has no repeal clause and does not mention the 2019 decree, so UNKNOWN for the position since 2 July 2025 is justified. Start dates (4 April 2019; 2 July 2025) and the publication date of 17 May 2021 agree with the archived pages. The remarks are minor; f1 and f2 are worth correcting because they concern who may sign and how.",
+      "attestation": {
+        "propositionSha256": "d3afe3c3f8320d3c34d7480d3793e074370005ad920a8970d9b665fd30c46512",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region; Brussels Economy and Employment (art. 1 of both decrees); aid under arts. 84 to 86 of the ordinance of 3 May 2018. Confirmed as the scope of a reference record about an authority's power, not as a duty of a contractor and not as confirmation that the power still exists since 2 July 2025.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 14626cdbc2c0716a546e979459fecbcba315f720",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 14626cdbc2c0716a546e979459fecbcba315f720",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.7
+    }
+  ]
+}
