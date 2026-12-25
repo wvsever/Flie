@@ -1,0 +1,842 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T12:05:09Z",
+  "executorCommit": "b2d55582ea425ff5256f8f381690724354e6e5e1",
+  "requestCommit": "d5e833d2a28c9a24bdedecbb6f1b670ed0a66066",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1459320523,
+   "processPeakRssBytes": 992833536,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1459320593,
+   "waitedChildCpuNanoseconds": 1965641000,
+   "waitedChildPeakRssBytes": 992833536
+  },
+  "runAttempt": "1",
+  "runId": "51781827463",
+  "startedAt": "2026-12-25T12:05:06Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-415e9946-6e38-4c4c-a458-dd0e283dfd6a",
+ "requestSha256": "3c522b142df9c623d815bcb6ce36f2da423909a5b225556366c0a5f5c445d85a",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "8b3d7990c29ba7b5c484602c842d44ca8f7a26aebe495d5f7d48047f929e758f",
+   "digestVersion": "2",
+   "executorCommit": "b2d55582ea425ff5256f8f381690724354e6e5e1",
+   "mainCommit": "b2d55582ea425ff5256f8f381690724354e6e5e1",
+   "propositionDigests": {
+    "lk-168338db-2e35-43b1-8915-bcb7091fa213": "aaeba0e7b22bde0e79621f115b19103a8f7e660e6d9447a2b9e6412d8c9b031f",
+    "lk-29bdf983-193c-40df-b0f2-19f0f3b24cde": "42745fff6f55da6fd9cca1b36beaa75e675e8fe05ee40e5927be7985efede126",
+    "lk-34f9f3d5-0ffb-4529-8ea9-0d4ed08c6ab3": "2aa124a731c847eeb125053907e7c1a6495aace2e36e7f179cd430721b8af8df",
+    "lk-516a2659-947d-49de-aeef-3ba7c7f3cbff": "8bb3658f93711891e99f2dabb3c804727040a2b7f96ba8330ff675654ec4e367",
+    "lk-6693ce8b-7e54-42a5-a7f9-6f165045c211": "21555aef4e61e3241c36a39a2b831b8454863e5374719262e95489551bebcdc2",
+    "lk-71b9bfc5-791d-4171-8dd6-1290f4adb885": "291c2671bb055273aa4b334af6ed39e86f832cfdcc3dfb7fb7eed280bd68732f",
+    "lk-86e2b09d-4c58-46c5-808c-d1cd8463d3b6": "f04aef57a266fd8d5aba2db2f020efd95bfa11f4fae89fe281c45fffb981983a",
+    "lk-cd991ff5-da3b-4f02-972f-7c7814da1ddf": "876c8bc29363525b6cea04206194f3aaf287bc15b444c3c181cd6618a7d50c8e",
+    "lk-d4dc3699-a4ab-494a-83d1-1365660dd1fd": "c1aa6c7c314e35af84179975b0f311776d655830ab8d227f47ed6dd189fba82f",
+    "lk-ea2c7ac9-91aa-4ee7-a36a-43d9488e7cfc": "aac7d4f81432ec51c3b945d66197f887f746bb85f86f4c1443322c07a7083f97"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "cef8f2e6be6ac6b8feeb1530a4903a484cf1dd990801258018f382215221980a",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "c3c59e0599ac719eecee5823994fc284a7cbbcf185277bc7f3594a54a8420d6a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c3c59e0599ac; this record has 42745fff6f55",
+      "propositionId": "lk-29bdf983-193c-40df-b0f2-19f0f3b24cde",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "42745fff6f55da6fd9cca1b36beaa75e675e8fe05ee40e5927be7985efede126",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-756546e065983f62f9a84f8a",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-756546e065983f62f9a84f8a",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-08b48fca1c29a01c1fee4e64",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-08b48fca1c29a01c1fee4e64",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-756546e065983f62f9a84f8a",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-3c0ca8afe16d6b981922df71",
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c3c607b823e188b555f77704",
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f2fc9059583bcdf96a96d108",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a4a349373cc0624f3992e882",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-40345026e13b47144db22bd4",
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-29bdf983-193c-40df-b0f2-19f0f3b24cde",
+    "valid": true
+   },
+   {
+    "currentDigest": "d64da4177ea44005b9544c95ea7699bc7fc8b354dded1c54de2ca1993548cf06",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d64da4177ea4; this record has 8bb3658f9371",
+      "propositionId": "lk-516a2659-947d-49de-aeef-3ba7c7f3cbff",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8bb3658f93711891e99f2dabb3c804727040a2b7f96ba8330ff675654ec4e367",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-756546e065983f62f9a84f8a",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3c0ca8afe16d6b981922df71",
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c3c607b823e188b555f77704",
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f2fc9059583bcdf96a96d108",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a4a349373cc0624f3992e882",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-40345026e13b47144db22bd4",
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-516a2659-947d-49de-aeef-3ba7c7f3cbff",
+    "valid": true
+   },
+   {
+    "currentDigest": "2bf9509ba15cf675b513d60490c803772afbca21d040ad472574f48f83c3e877",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2bf9509ba15c; this record has 21555aef4e61",
+      "propositionId": "lk-6693ce8b-7e54-42a5-a7f9-6f165045c211",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "21555aef4e61e3241c36a39a2b831b8454863e5374719262e95489551bebcdc2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-756546e065983f62f9a84f8a",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ec80f3dd519626048657ef42",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ec80f3dd519626048657ef42",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3c0ca8afe16d6b981922df71",
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c3c607b823e188b555f77704",
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f2fc9059583bcdf96a96d108",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a4a349373cc0624f3992e882",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-40345026e13b47144db22bd4",
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6693ce8b-7e54-42a5-a7f9-6f165045c211",
+    "valid": true
+   },
+   {
+    "currentDigest": "2373cec45795bc8bdb7ba67abdf8d9e728feedb660e512574be772e5586c220d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2373cec45795; this record has c1aa6c7c314e",
+      "propositionId": "lk-d4dc3699-a4ab-494a-83d1-1365660dd1fd",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c1aa6c7c314e35af84179975b0f311776d655830ab8d227f47ed6dd189fba82f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-756546e065983f62f9a84f8a",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-756546e065983f62f9a84f8a",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ec80f3dd519626048657ef42",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ec80f3dd519626048657ef42",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ec80f3dd519626048657ef42",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-ec80f3dd519626048657ef42",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ec80f3dd519626048657ef42",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-3c0ca8afe16d6b981922df71",
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-c3c607b823e188b555f77704",
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-f2fc9059583bcdf96a96d108",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-a4a349373cc0624f3992e882",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-40345026e13b47144db22bd4",
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-b2a209fa64f2aa88915e76c2",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d4dc3699-a4ab-494a-83d1-1365660dd1fd",
+    "valid": true
+   },
+   {
+    "currentDigest": "2aa124a731c847eeb125053907e7c1a6495aace2e36e7f179cd430721b8af8df",
+    "diagnostics": [],
+    "digest": "2aa124a731c847eeb125053907e7c1a6495aace2e36e7f179cd430721b8af8df",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2e5ec32683a601d3cbef204f",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2e5ec32683a601d3cbef204f",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e5db6c3a593038809375e356",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c3068d1788823fc4d59b3135",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ea878d9191ddf102690c80d1",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-ea878d9191ddf102690c80d1",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-346d6806cf8436039271cea5",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-feb6a00afdcf7dccf53a5fa0",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-22d575a39748881e55effe1c",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-57b2efd56d9d5898a3a8d4d8",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-e7496c1439a0f9b2c4241612",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-e0a32375f48ff0e21d6e0137",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-e0a32375f48ff0e21d6e0137",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-e0a32375f48ff0e21d6e0137",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-e77528766f491c72afbe4b29",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-14f03bb454ae41e3d0a41f91",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-8f02280cdf7a8401bdcf1840",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-8f02280cdf7a8401bdcf1840",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-2e5ec32683a601d3cbef204f",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-34f9f3d5-0ffb-4529-8ea9-0d4ed08c6ab3",
+    "valid": true
+   },
+   {
+    "currentDigest": "d36d93f3a2a988ff732bca56b8415dad4e18b45d006b5c9245c8b0a6c583c3f5",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d36d93f3a2a9; this record has aaeba0e7b22b",
+      "propositionId": "lk-168338db-2e35-43b1-8915-bcb7091fa213",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "aaeba0e7b22bde0e79621f115b19103a8f7e660e6d9447a2b9e6412d8c9b031f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-efce293da44c093a358a71ea",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-63f3dd8d771ec335c9babee2",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-63f3dd8d771ec335c9babee2",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-277c3e4ec3dd551f8d059b58",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-efce293da44c093a358a71ea",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-efce293da44c093a358a71ea",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-168338db-2e35-43b1-8915-bcb7091fa213",
+    "valid": true
+   },
+   {
+    "currentDigest": "66c76685c0ec260b76073146c5849652a9bcb64a24202c0643ea4bdff2102908",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 66c76685c0ec; this record has 291c2671bb05",
+      "propositionId": "lk-71b9bfc5-791d-4171-8dd6-1290f4adb885",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "291c2671bb055273aa4b334af6ed39e86f832cfdcc3dfb7fb7eed280bd68732f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-63f3dd8d771ec335c9babee2",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-63f3dd8d771ec335c9babee2",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d86e2155567e28ac703e97e2",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d86e2155567e28ac703e97e2",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-277c3e4ec3dd551f8d059b58",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-efce293da44c093a358a71ea",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-efce293da44c093a358a71ea",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-71b9bfc5-791d-4171-8dd6-1290f4adb885",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "aac7d4f81432ec51c3b945d66197f887f746bb85f86f4c1443322c07a7083f97",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2e5ec32683a601d3cbef204f",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2e5ec32683a601d3cbef204f",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2e5ec32683a601d3cbef204f",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8f02280cdf7a8401bdcf1840",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8f02280cdf7a8401bdcf1840",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-7a5f27bc7c30ebedddcf088f",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ea878d9191ddf102690c80d1",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ea878d9191ddf102690c80d1",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-e0a32375f48ff0e21d6e0137",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-e77528766f491c72afbe4b29",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-a4a349373cc0624f3992e882",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-99d42a57000233a4893b95ad",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-346d6806cf8436039271cea5",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-e0a32375f48ff0e21d6e0137",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ea2c7ac9-91aa-4ee7-a36a-43d9488e7cfc",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "876c8bc29363525b6cea04206194f3aaf287bc15b444c3c181cd6618a7d50c8e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-552ef62876efbe071fb10edc",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8f02280cdf7a8401bdcf1840",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8f02280cdf7a8401bdcf1840",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2e5ec32683a601d3cbef204f",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ee7d2ac626062c002db2286e",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c92ddc9bf5e3fe842256af00",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-2e5ec32683a601d3cbef204f",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cd991ff5-da3b-4f02-972f-7c7814da1ddf",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "f04aef57a266fd8d5aba2db2f020efd95bfa11f4fae89fe281c45fffb981983a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-99d42a57000233a4893b95ad",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2870a172cbab2cf97a27f60d",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-99d42a57000233a4893b95ad",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-57b2efd56d9d5898a3a8d4d8",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-99d42a57000233a4893b95ad",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-756546e065983f62f9a84f8a",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f2fc9059583bcdf96a96d108",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-3929148ea663350266c4f04d",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-94baebafd2c2700b70257f14",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-94baebafd2c2700b70257f14",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-8f02280cdf7a8401bdcf1840",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-2e5ec32683a601d3cbef204f",
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-86e2b09d-4c58-46c5-808c-d1cd8463d3b6",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 6
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 6,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 10,
+   "valid": 10
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
