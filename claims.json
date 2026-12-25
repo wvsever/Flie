@@ -352137,8 +352137,16 @@
    "attempt": 1,
    "baseCommit": "50a8115df319aca1bd0c891cb6ed0744579c738e",
    "claimedAt": "2026-12-25T13:10:38Z",
-   "completion": null,
-   "expiresAt": "2026-12-25T17:10:38Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f",
+     "lk-7016b71a-2f4a-42a2-af92-000000000111",
+     "lk-a3b802ef-1f73-4246-a2e8-dea784f72702",
+     "lk-bbfa0f92-4dcf-410b-92bd-001784cbc984"
+    ]
+   },
+   "expiresAt": null,
    "fence": 2899,
    "heartbeatAt": "2026-12-25T13:10:38Z",
    "history": [
@@ -352151,6 +352159,46 @@
      "requestDigest": "8990e6f247feb79e9f29f974fea78016f5ea9b45bbaddd2d87f14b76a7128aaa",
      "requestId": "fr-77349a4a-2977-455b-9cdf-711881474e01",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "claude-20261223-recopy1",
+     "at": "2026-12-25T13:15:02Z",
+     "baseCommit": "50a8115df319aca1bd0c891cb6ed0744579c738e",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestDigest": "59eae3eaa94f5dbcad1d870d0e0f9422c6647e1633e7211fce8e1d9da7602f7c",
+     "requestId": "fr-8125e9e4-d419-4d60-9032-3c8fa6994aac",
+     "to": "IMPROVING"
+    },
+    {
+     "actor": "claude-20261223-recopy1",
+     "at": "2026-12-25T13:15:02Z",
+     "baseCommit": "50a8115df319aca1bd0c891cb6ed0744579c738e",
+     "from": "IMPROVING",
+     "reason": "advanced for completion",
+     "requestDigest": "59eae3eaa94f5dbcad1d870d0e0f9422c6647e1633e7211fce8e1d9da7602f7c",
+     "requestId": "fr-8125e9e4-d419-4d60-9032-3c8fa6994aac",
+     "to": "AWAITING_REVIEW"
+    },
+    {
+     "actor": "claude-20261223-recopy1",
+     "at": "2026-12-25T13:15:02Z",
+     "baseCommit": "50a8115df319aca1bd0c891cb6ed0744579c738e",
+     "from": "AWAITING_REVIEW",
+     "reason": "advanced for completion",
+     "requestDigest": "59eae3eaa94f5dbcad1d870d0e0f9422c6647e1633e7211fce8e1d9da7602f7c",
+     "requestId": "fr-8125e9e4-d419-4d60-9032-3c8fa6994aac",
+     "to": "READY"
+    },
+    {
+     "actor": "claude-20261223-recopy1",
+     "at": "2026-12-25T13:15:02Z",
+     "baseCommit": "50a8115df319aca1bd0c891cb6ed0744579c738e",
+     "from": "READY",
+     "reason": "completed",
+     "requestDigest": "59eae3eaa94f5dbcad1d870d0e0f9422c6647e1633e7211fce8e1d9da7602f7c",
+     "requestId": "fr-8125e9e4-d419-4d60-9032-3c8fa6994aac",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -352174,7 +352222,7 @@
    "packageId": "lp-5bcbffefed1ec380091fdf5b",
    "role": "IMPROVER",
    "session": "claude-20261223-recopy1",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 14400
   },
   {
@@ -352231,5 +352279,5 @@
  },
  "fence": 2900,
  "ledgerVersion": "1.0.0",
- "revision": 5464
+ "revision": 5465
 }
