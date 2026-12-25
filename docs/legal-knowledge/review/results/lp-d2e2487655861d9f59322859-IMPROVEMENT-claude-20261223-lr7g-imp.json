@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d2e2487655861d9f59322859",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "4de66f52032e8efbb6de0d4f684f5171cbd37c49",
+  "startedAt": "2026-12-25T19:19:19Z",
+  "completedAt": "2026-12-25T19:19:19Z",
+  "assigned": ["lk-82289a70-5bd6-40c2-a446-d272a7c49b16"],
+  "items": [
+    {
+      "propositionId": "lk-82289a70-5bd6-40c2-a446-d272a7c49b16",
+      "inputSha256": "54e7186422e10017848433aee2602927d8bf38344dd1f73c58b6ec4d4b33b1a3",
+      "outputSha256": "ec8eebf0164c4c7c0eca3dfe9e55750ebc4fd09ea3a9580cef8838a8e497112a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived version of the article and of its scope article, 2009-03-01.",
+          "resolutionEvidence": ["p-82289a705bd600c29446d272", "p-0e6d832e1b3f19f7fdf3c6c4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82289a705bd600c29446d272",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e6d832e1b3f19f7fdf3c6c4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-dfbd9c28-22a3-4d19-a18e-719481f88690 and validate.history fr-5c547380-5c08-405f-b7c3-ee3fc241f06c",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+}

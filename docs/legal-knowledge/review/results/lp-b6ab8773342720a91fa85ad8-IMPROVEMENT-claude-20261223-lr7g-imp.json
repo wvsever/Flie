@@ -1,0 +1,1316 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b6ab8773342720a91fa85ad8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "4de66f52032e8efbb6de0d4f684f5171cbd37c49",
+  "startedAt": "2026-12-25T19:19:23Z",
+  "completedAt": "2026-12-25T19:19:23Z",
+  "assigned": [
+    "lk-0b8820ae-c7f0-419b-ae77-124bc9e62d0b",
+    "lk-17b38cdd-ffbc-4f15-b0b4-da57b8d51c23",
+    "lk-2db8a480-5cf3-4ba9-9b41-527c78ed2f93",
+    "lk-7cf6a7af-f853-4eb6-a486-a972c9e62d0a",
+    "lk-839439c3-52c2-4865-a907-d9cac9e62d02",
+    "lk-84a2a056-303b-4e3e-a8c6-dadec9e62d18",
+    "lk-9d8be6a5-4ff2-48ff-8e38-73e17d046b1c",
+    "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac",
+    "lk-d5af63bf-0091-4659-aa09-bda8925bdead",
+    "lk-fa2203a8-e794-4053-a26e-e5adc9e62d0d",
+    "lk-fb07b75d-63ad-4805-b124-b2e7b8d51c19"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b8820ae-c7f0-419b-ae77-124bc9e62d0b",
+      "inputSha256": "35064f337657d51f6696ab2845d3b46f6c2d659dd38401c61e9660e040c5d3c1",
+      "outputSha256": "b934c9441476d56b68ea84cc19f2e88f01141786d0e05ea31c37ce5723c42e8c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record speaks of an underground waste or disposal facility without saying that only permanent storage in a deep underground space is meant. A reader could apply it to a buried container or tank.",
+          "resolutionNote": "Definition and landfill scope added as conditions.",
+          "resolutionEvidence": [
+            "p-e8b83401d97fa00c81dfe5af",
+            "p-54e94804663eee940dbd52ce",
+            "p-80b387df831c6b424da133d3"
+          ],
+          "evidenceIds": ["e7", "e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor is any party assessing an underground disposal facility.",
+          "resolutionNote": "Limited to operators of such a storage; stated that the annex names no addressee.",
+          "resolutionEvidence": [
+            "p-3213d60add37bf625fed6ff5",
+            "p-188d8e25c16e6961d869ba1a",
+            "p-e8b83401d97fa00c81dfe5af",
+            "p-80b387df831c6b424da133d3"
+          ],
+          "evidenceIds": ["e5", "e6", "e7", "e9"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The text says that measures and criteria can be set on the basis of the assessments; the record makes that part of the duty.",
+          "resolutionNote": "Reworded after the text.",
+          "resolutionEvidence": ["p-0b8820aec7f0019b8e77124b"],
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "\"Archived\" suggests that the rule has ended, and the title names no provision.",
+          "resolutionNote": "Annex, point and scope added; \"Archived\" removed.",
+          "resolutionEvidence": ["p-0b8820aec7f0019b8e77124b", "p-3213d60add37bf625fed6ff5"],
+          "evidenceIds": ["e1", "e5", "e4"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations leave the annex and its scope unverified.",
+          "resolutionNote": "Replaced by the correct place in the act and the open points.",
+          "resolutionEvidence": ["p-3213d60add37bf625fed6ff5"],
+          "evidenceIds": ["e5", "e4"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The start of 1 August 2006 is proven for the annex, but not for the definition that the record now states.",
+          "resolutionNote": "Start set at 2017-02-23, as in lk-fa2203a8; the older starts are in the note.",
+          "resolutionEvidence": [
+            "p-3213d60add37bf625fed6ff5",
+            "p-6d10800f956e060dda4fbf82",
+            "p-be8f8f533b4e45a3610d7337"
+          ],
+          "evidenceIds": ["e10", "e11", "e2"]
+        },
+        {
+          "id": "f7",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The passages that prove the missing parts were not quoted.",
+          "resolutionNote": "Quotes e4 to e11 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-3213d60add37bf625fed6ff5",
+            "p-188d8e25c16e6961d869ba1a",
+            "p-e8b83401d97fa00c81dfe5af",
+            "p-54e94804663eee940dbd52ce",
+            "p-80b387df831c6b424da133d3",
+            "p-6d10800f956e060dda4fbf82",
+            "p-be8f8f533b4e45a3610d7337"
+          ],
+          "evidenceIds": ["e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8b83401d97fa00c81dfe5af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54e94804663eee940dbd52ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80b387df831c6b424da133d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3213d60add37bf625fed6ff5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-188d8e25c16e6961d869ba1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b8820aec7f0019b8e77124b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d10800f956e060dda4fbf82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be8f8f533b4e45a3610d7337",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-17b38cdd-ffbc-4f15-b0b4-da57b8d51c23",
+      "inputSha256": "8f6e1a34d0fe9cd78c9d13a7ca3439247ae7540eec50aad76ed9bf81f4715544",
+      "outputSha256": "927526808b7fb03de22850bd62bee43e289b85755a0521c33e15a746348ff834",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record speaks of any funeral facility. Chapter 5.35 covers only mourning rooms of rubric 35, where bodies are regularly placed for longer than 24 hours.",
+          "resolutionNote": "Scope added as a condition.",
+          "resolutionEvidence": ["p-487b00b697adf4e5c7ceeb9e", "p-1d36e56dc9d1e611c8d8e99e"],
+          "evidenceIds": ["e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor is the operator of any funeral facility.",
+          "resolutionNote": "Limited to classified mourning rooms.",
+          "resolutionEvidence": ["p-487b00b697adf4e5c7ceeb9e", "p-1d36e56dc9d1e611c8d8e99e"],
+          "evidenceIds": ["e4", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The rooms are only called \"the specified § 1 rooms\".",
+          "resolutionNote": "The rooms are named from § 1.",
+          "resolutionEvidence": ["p-17b38cddffbcef15d0b4da57", "p-09d865463330abeaba03910f"],
+          "evidenceIds": ["e1", "e3"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title names neither the article nor the type of installation.",
+          "resolutionNote": "Both added.",
+          "resolutionEvidence": ["p-17b38cddffbcef15d0b4da57", "p-1d36e56dc9d1e611c8d8e99e"],
+          "evidenceIds": ["e1", "e5"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations only list what a reader should verify.",
+          "resolutionNote": "Replaced by the source and the points that are really open.",
+          "resolutionEvidence": ["p-17b38cddffbcef15d0b4da57", "p-09d865463330abeaba03910f"],
+          "evidenceIds": ["e1", "e3"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The start of 5 March 2010 is proven for the article, but not for the content of rubric 35 that the record now states.",
+          "resolutionNote": "Start set at 2026-11-03, as in the parallel lk-b2ac177a; the older start is in the note.",
+          "resolutionEvidence": ["p-e6c0f7a3cc5db9512e8356b5", "p-1d36e56dc9d1e611c8d8e99e"],
+          "evidenceIds": ["e5", "e2"]
+        },
+        {
+          "id": "f7",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The passages that prove the missing parts were not quoted.",
+          "resolutionNote": "Quotes e3 to e5 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-09d865463330abeaba03910f",
+            "p-487b00b697adf4e5c7ceeb9e",
+            "p-1d36e56dc9d1e611c8d8e99e"
+          ],
+          "evidenceIds": ["e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-487b00b697adf4e5c7ceeb9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d36e56dc9d1e611c8d8e99e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17b38cddffbcef15d0b4da57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09d865463330abeaba03910f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6c0f7a3cc5db9512e8356b5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2db8a480-5cf3-4ba9-9b41-527c78ed2f93",
+      "inputSha256": "22ea04d2278607b05d6e0b15e6b7ad3e0698580e39b69aa6d13279aa7496f6cb",
+      "outputSha256": "40c0fa80849b853395a264ce7e0015350c59948e2231bba28f1c4796d12b1383",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say which vehicles must be registered. A Belgian company could think that its own vans must be.",
+          "resolutionNote": "Condition added from art. 9: foreign number plates only.",
+          "resolutionEvidence": ["p-376702a5e35ed2a1a0106489"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The exemption for plates of countries whose data the authority already has is missing.",
+          "resolutionNote": "Exception added from art. 9.",
+          "resolutionEvidence": ["p-376702a5e35ed2a1a0106489"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor is circular: \"a vehicle requiring registration\".",
+          "resolutionNote": "The type of vehicle is named, and that art. 9 names no one who must register.",
+          "resolutionEvidence": ["p-dae1a769b48a1d947ffd58bf", "p-376702a5e35ed2a1a0106489"]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The authority is not named, and it changes on 1 January 2027 at the latest.",
+          "resolutionNote": "Both authorities named.",
+          "resolutionEvidence": [
+            "p-dae1a769b48a1d947ffd58bf",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "resolution": "RESOLVED",
+          "explanation": "The date of the change of authority is missing.",
+          "resolutionNote": "Added from the decree of 17 September 2026.",
+          "resolutionEvidence": ["p-c3c607b823e188b555f77704", "p-3c0ca8afe16d6b981922df71"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title does not name the vehicles or the article.",
+          "resolutionNote": "Both added.",
+          "resolutionEvidence": ["p-dae1a769b48a1d947ffd58bf", "p-376702a5e35ed2a1a0106489"]
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations leave open what the consolidated text settles.",
+          "resolutionNote": "Rewritten with what is still open and a pointer to the record on the whole article.",
+          "resolutionEvidence": ["p-376702a5e35ed2a1a0106489"]
+        },
+        {
+          "id": "f8",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2025-01-01, the first sentence of art. 9 in its present wording; the late-registration rule applies from 26 March 2024.",
+          "resolutionEvidence": [
+            "p-1ded4343fc036942bf8fe52d",
+            "p-376702a5e35ed2a1a0106489",
+            "p-dae1a769b48a1d947ffd58bf"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-376702a5e35ed2a1a0106489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dae1a769b48a1d947ffd58bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ded4343fc036942bf8fe52d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7cf6a7af-f853-4eb6-a486-a972c9e62d0a",
+      "inputSha256": "e6f90ad26136d92aa4aecd5c9f27f73b882f08f924ab3af63d5b02e7fe0b9a07",
+      "outputSha256": "ac298ef03845567a724a690011e635e46280b314ece3d76a45b89e8c123d09a2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record only says that criteria \"must be checked\". It does not state the two alternatives or that effective closure by 31 December 2010 is needed in both cases.",
+          "resolutionNote": "The conditions are written out, with the scope of section 5.2.6.",
+          "resolutionEvidence": ["p-7cf6a7aff8539eb6f486a972", "p-16a809f212b3d35a4fe16c72"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The two dates are listed without their meaning, so it is not clear that no facility can qualify any more.",
+          "resolutionNote": "Stated that both dates have passed and what that means.",
+          "resolutionEvidence": ["p-7cf6a7aff8539eb6f486a972"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The provisions set aside are not named.",
+          "resolutionNote": "Listed as printed.",
+          "resolutionEvidence": ["p-7cf6a7aff8539eb6f486a972"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor is any party assessing closure.",
+          "resolutionNote": "Limited to operators of facilities closed by 31 December 2010.",
+          "resolutionEvidence": ["p-7cf6a7aff8539eb6f486a972", "p-16a809f212b3d35a4fe16c72"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title does not name the article, the conditions or the dates.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": ["p-7cf6a7aff8539eb6f486a972", "p-bafafebf4adb1e49a3e2e706"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations leave the scope open and do not mention the incomplete article number.",
+          "resolutionNote": "Rewritten.",
+          "resolutionEvidence": ["p-7cf6a7aff8539eb6f486a972", "p-16a809f212b3d35a4fe16c72"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2008-08-25, the archived article version; no end date, because the exemption keeps its effect.",
+          "resolutionEvidence": ["p-7cf6a7aff8539eb6f486a972", "p-73e99e509109228d03df1c06"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7cf6a7aff8539eb6f486a972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16a809f212b3d35a4fe16c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bafafebf4adb1e49a3e2e706",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73e99e509109228d03df1c06",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-839439c3-52c2-4865-a907-d9cac9e62d02",
+      "inputSha256": "cbe7b13e8ff5d9d6c8f29001e516806d19cc88a73ef82f40c3735795c2d398b9",
+      "outputSha256": "496a9e5fc7b57a72e8f0ec1a15a32c97d8e7a92d3c8bda3861051c60ddd8107a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record states only the outcomes for sediment and for an empty result. When only water is found, a reader does not learn that an internal inspection can be required.",
+          "resolutionNote": "Criterion c) added.",
+          "resolutionEvidence": ["p-839439c352c2f865e907d9ca"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say which tanks are covered and calls the scope unverified.",
+          "resolutionNote": "Scope added from point 1 of the annex and the two articles that refer to it.",
+          "resolutionEvidence": [
+            "p-2d933bc60009bab031c911f6",
+            "p-d0b761213e52dbe9459354ca",
+            "p-f944a07956ca007ccff8f119",
+            "p-3635f90ffdd36990cb507b64",
+            "p-bed215324516fc36b4f4ceb3"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The tightness test when the check is impossible is missing.",
+          "resolutionNote": "Added from both articles.",
+          "resolutionEvidence": ["p-d0b761213e52dbe9459354ca", "p-f944a07956ca007ccff8f119"]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "resolution": "RESOLVED",
+          "explanation": "The limits for water are missing.",
+          "resolutionNote": "Added, with the difference in unit between point 2 and point 4.1.",
+          "resolutionEvidence": ["p-2d933bc60009bab031c911f6", "p-839439c352c2f865e907d9ca"]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor is only \"the party conducting the referenced inspection\".",
+          "resolutionNote": "The inspecting expert and the operator are named, and that the annex names no one.",
+          "resolutionEvidence": ["p-839439c352c2f865e907d9ca", "p-3b4c56c273ebedf1806dface"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title names neither the annex nor the tanks.",
+          "resolutionNote": "Both added.",
+          "resolutionEvidence": ["p-2d933bc60009bab031c911f6"]
+        },
+        {
+          "id": "f7",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations leave the annex and scope open.",
+          "resolutionNote": "Rewritten.",
+          "resolutionEvidence": ["p-2d933bc60009bab031c911f6"]
+        },
+        {
+          "id": "f8",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2025-01-01, the versions of the two articles that require the check; the annex itself is older.",
+          "resolutionEvidence": [
+            "p-839439c352c2f865e907d9ca",
+            "p-20c18d93c7eb9423bb9dad51",
+            "p-d0b761213e52dbe9459354ca",
+            "p-be34f758add79b8a9acbefd7",
+            "p-f944a07956ca007ccff8f119"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-839439c352c2f865e907d9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d933bc60009bab031c911f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0b761213e52dbe9459354ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f944a07956ca007ccff8f119",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b4c56c273ebedf1806dface",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20c18d93c7eb9423bb9dad51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be34f758add79b8a9acbefd7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-84a2a056-303b-4e3e-a8c6-dadec9e62d18",
+      "inputSha256": "32ba13a14c73ad68f67259a1ec76a5c56f477c3a6842f37436bd76026fcc96aa",
+      "outputSha256": "9f70546eda44a03c4586d81d560f2712d7da6fb978923b8fa762c739814d0e46",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The exemptions for an acquired right to operate, for limited changes, for laboratory animals and by ministerial decision are missing. An existing farm could think that it must move or close.",
+          "resolutionNote": "Four exceptions added.",
+          "resolutionEvidence": [
+            "p-78a75d56aafbb7ca60a2131d",
+            "p-c838b76466f43dc529bb350a",
+            "p-cafd1dadd5b56693fbddd637",
+            "p-34030665bb225dc0df366df5",
+            "p-b9fd31ffcfaa296b934e1f92",
+            "p-020d9f5c70ef0bd72e1d8530"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The scope (classified installations of chapter 5.9), the lower limit of 100 pig units and the rule for mixed installations are missing.",
+          "resolutionNote": "Conditions added.",
+          "resolutionEvidence": [
+            "p-84a2a056303b4e3e08c6dade",
+            "p-e441ea997c66d07e30e989d8",
+            "p-740e3ff1afc43848dcb20658"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "resolution": "RESOLVED",
+          "explanation": "The record gives no distance and calls the table unverified. The archived rows are complete and have clear columns.",
+          "resolutionNote": "All rows written out; the pig units are kept.",
+          "resolutionEvidence": ["p-84a2a056303b4e3e08c6dade"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor is anyone locating pig housing.",
+          "resolutionNote": "Limited to the operator of a classified pig farm.",
+          "resolutionEvidence": ["p-84a2a056303b4e3e08c6dade", "p-e441ea997c66d07e30e989d8"]
+        },
+        {
+          "id": "f5",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The protected areas are not named.",
+          "resolutionNote": "Listed.",
+          "resolutionEvidence": ["p-84a2a056303b4e3e08c6dade"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title names neither the article nor the areas.",
+          "resolutionNote": "Both added.",
+          "resolutionEvidence": ["p-84a2a056303b4e3e08c6dade", "p-e441ea997c66d07e30e989d8"]
+        },
+        {
+          "id": "f7",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations call the table unverified and leave the scope open.",
+          "resolutionNote": "Rewritten with what is still open.",
+          "resolutionEvidence": ["p-84a2a056303b4e3e08c6dade", "p-78a75d56aafbb7ca60a2131d"]
+        },
+        {
+          "id": "f8",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2022-11-26, the scope article of chapter 5.9; the distances themselves apply from 5 March 2010 at the latest.",
+          "resolutionEvidence": ["p-84a2a056303b4e3e08c6dade", "p-e441ea997c66d07e30e989d8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78a75d56aafbb7ca60a2131d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c838b76466f43dc529bb350a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cafd1dadd5b56693fbddd637",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34030665bb225dc0df366df5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9fd31ffcfaa296b934e1f92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-020d9f5c70ef0bd72e1d8530",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84a2a056303b4e3e08c6dade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e441ea997c66d07e30e989d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-740e3ff1afc43848dcb20658",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9d8be6a5-4ff2-48ff-8e38-73e17d046b1c",
+      "inputSha256": "aae3d0ec4883c9e090b2a2b8bcb4d932bed5432a2bba52e237a4c20cf081277a",
+      "outputSha256": "4d11c9d6d9975ca49dfc1e1079f67a3e45303ba9b58a0dcd1ba6b7ba21e10970",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The exempt flows read as if each dewatering is counted alone. The introduction to rubric 53 counts all extractions of one environmental-technical unit together, so dewaterings that are each below a limit can together be classified.",
+          "resolutionNote": "Counting rule added to the exception.",
+          "resolutionEvidence": ["p-616080d736b9a0de54f47319"],
+          "evidenceIds": ["e8", "e14"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The record says that the subsection does not reach a non-classified dewatering, without saying that art. 6.9.1.4, § 3 imposes the same order of steps. A contractor could discharge into the sewer first.",
+          "resolutionNote": "Art. 6.9.1.4, § 3 added.",
+          "resolutionEvidence": [
+            "p-3891b22d79b716bd4e93370d",
+            "p-f401d51052aba3bdf5c5faac",
+            "p-10a22a0672646e788f6c412d"
+          ],
+          "evidenceIds": ["e15", "e16", "e17"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The counting rule for the flows is missing.",
+          "resolutionNote": "Condition added from the introduction to rubric 53.",
+          "resolutionEvidence": ["p-616080d736b9a0de54f47319"],
+          "evidenceIds": ["e14"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "One limitation told how earlier reviewers judged the record, and one said that the amending decree is not saved, although it is quoted.",
+          "resolutionNote": "Both corrected; the split and the open points are kept.",
+          "resolutionEvidence": ["p-10361296d71c4248d336d390", "p-616080d736b9a0de54f47319"],
+          "evidenceIds": ["e9", "e14"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The start of 8 April 2025 is proven for the cascade, but not for the counting rule that the record now states.",
+          "resolutionNote": "Start set at 2026-11-03, as in lk-46f3dd8f; the note gives the older start of the cascade.",
+          "resolutionEvidence": [
+            "p-10361296d71c4248d336d390",
+            "p-ad42f094a977d869041f4ce8",
+            "p-616080d736b9a0de54f47319"
+          ],
+          "evidenceIds": ["e9", "e13", "e14"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The passages that prove the missing parts were not quoted.",
+          "resolutionNote": "Quotes e14 to e17 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-616080d736b9a0de54f47319",
+            "p-3891b22d79b716bd4e93370d",
+            "p-f401d51052aba3bdf5c5faac",
+            "p-10a22a0672646e788f6c412d"
+          ],
+          "evidenceIds": ["e14", "e15", "e16", "e17"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f401d51052aba3bdf5c5faac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10a22a0672646e788f6c412d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10361296d71c4248d336d390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad42f094a977d869041f4ce8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac",
+      "inputSha256": "8219c2f9b91f0372faa3beabe1cd443a99e3825c150a5acf800b3c8d750c4516",
+      "outputSha256": "57a0aa4120d4727fb1bfad302102be10595b515af270a798fcca8d616a304215",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/4",
+          "resolution": "RESOLVED",
+          "explanation": "The exempt flows read as if each dewatering is counted alone. The introduction to rubric 53 counts all extractions of one environmental-technical unit together, so dewaterings that are each below a limit can together be classified. The record then calls their discharge non-classified, which decides whether the limits of § 5 apply.",
+          "resolutionNote": "Counting rule and its consequence for the discharge added.",
+          "resolutionEvidence": ["p-616080d736b9a0de54f47319"],
+          "evidenceIds": ["e13", "e22"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "resolution": "RESOLVED",
+          "explanation": "The amounts are given without the counting rule.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": ["p-616080d736b9a0de54f47319"],
+          "evidenceIds": ["e13", "e22"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title gives the same amounts without the counting rule.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": ["p-616080d736b9a0de54f47319"],
+          "evidenceIds": ["e13", "e22"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "Some limitations only told the editing and review history, and two pointed to a split record.",
+          "resolutionNote": "Removed or shortened; references now go to lk-9d8be6a5; what is still open is kept.",
+          "resolutionEvidence": ["p-070110455d009df6ac93da7e"],
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The added sentence on the total capacity needs a proven start.",
+          "resolutionNote": "The start of 2026-11-03 already covers it; its quote is added there.",
+          "resolutionEvidence": ["p-616080d736b9a0de54f47319"],
+          "evidenceIds": ["e22"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The passages that prove the missing parts were not quoted.",
+          "resolutionNote": "Quote e22 added; existing evidence unchanged.",
+          "resolutionEvidence": ["p-616080d736b9a0de54f47319"],
+          "evidenceIds": ["e22"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d5af63bf-0091-4659-aa09-bda8925bdead",
+      "inputSha256": "87068f7bceb4201000c69ac10dc38bd7b62efdf695448290d67a43d0c5be445d",
+      "outputSha256": "b603fc5871f250ae645ca01d247d36e57c03bb8b12f1fade81872f3089330390",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The exempt flows read as if each extraction is counted alone. The introduction to rubric 53 counts the total capacity of all extractions of one environmental-technical unit, so several dewaterings that are each below a limit can together be classified.",
+          "resolutionNote": "The exception now says that the flows of one unit are added together, with the introduction quoted.",
+          "resolutionEvidence": ["p-616080d736b9a0de54f47319"],
+          "evidenceIds": ["e7", "e11"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The counting rule for the flows in rubric 53 is missing from the conditions.",
+          "resolutionNote": "Condition added from the introduction to rubric 53, in the wording of the records on rubrics 53.2, 53.5 and 53.8.",
+          "resolutionEvidence": ["p-616080d736b9a0de54f47319"],
+          "evidenceIds": ["e11"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "resolution": "RESOLVED",
+          "explanation": "Exclusion d covers dewatering for the complete realisation of works, and archaeological research under the Immovable Heritage Decree; the record dropped both qualifications.",
+          "resolutionNote": "Both added from the text already quoted.",
+          "resolutionEvidence": ["p-616080d736b9a0de54f47319"],
+          "evidenceIds": ["e7"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The introduction to rubric 53 on the total capacity was not quoted, nor the acts that date the exclusions.",
+          "resolutionNote": "Quotes e11 to e14 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-616080d736b9a0de54f47319",
+            "p-29bbad36c11baa6c20d044f3",
+            "p-ad42f094a977d869041f4ce8"
+          ],
+          "evidenceIds": ["e11", "e12", "e13", "e14"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that it leaves open when several extractions form one unit.",
+          "resolutionNote": "Stated in the last limitation.",
+          "resolutionEvidence": ["p-616080d736b9a0de54f47319"],
+          "evidenceIds": ["e11"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The reviewer suggests 8 April 2025. That date is proven for exclusions b, c and d and the drainage exclusion, but not for the introduction on the total capacity or for exclusion a.",
+          "resolutionNote": "Start 2026-11-03 kept; the note now gives the older dates of the parts and why the later date is used.",
+          "resolutionEvidence": [
+            "p-616080d736b9a0de54f47319",
+            "p-29bbad36c11baa6c20d044f3",
+            "p-ad42f094a977d869041f4ce8",
+            "p-8b0742966925110d35627a22"
+          ],
+          "evidenceIds": ["e1", "e7", "e11", "e12", "e13", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29bbad36c11baa6c20d044f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad42f094a977d869041f4ce8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b0742966925110d35627a22",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-fa2203a8-e794-4053-a26e-e5adc9e62d0d",
+      "inputSha256": "171b9160926fe060b0e2614d31370297ea6ab216ed4f63e5b7bce7c1282609e4",
+      "outputSha256": "0172549b858db51ba0da81eecbe85fd863bef65587823dc5c0ed254f9407dc7c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say what an underground storage site is or which installations are covered. A company with buried containers or temporary storage could apply it to itself.",
+          "resolutionNote": "Definition and rubrics added, as in lk-18acbe6f on the same annex.",
+          "resolutionEvidence": [
+            "p-e8b83401d97fa00c81dfe5af",
+            "p-54e94804663eee940dbd52ce",
+            "p-80b387df831c6b424da133d3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor is anyone who accepts waste at \"the referenced\" site.",
+          "resolutionNote": "Limited to the operator of a deep underground storage under section 5.2.4.",
+          "resolutionEvidence": ["p-188d8e25c16e6961d869ba1a", "p-80b387df831c6b424da133d3"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The effect of the assessment is missing: only waste in line with it may be accepted.",
+          "resolutionNote": "Added from art. 5.2.4.1.11 and point 2.3.",
+          "resolutionEvidence": ["p-188d8e25c16e6961d869ba1a", "p-fa2203a8e7942053626ee5ad"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title does not name the annex or the type of storage.",
+          "resolutionNote": "Both added.",
+          "resolutionEvidence": ["p-3213d60add37bf625fed6ff5", "p-80b387df831c6b424da133d3"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations leave the annex and scope open.",
+          "resolutionNote": "Rewritten.",
+          "resolutionEvidence": ["p-fa2203a8e7942053626ee5ad", "p-3213d60add37bf625fed6ff5"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2017-02-23, the definition of underground storage; the annex itself applies from 1 August 2006 at the latest.",
+          "resolutionEvidence": [
+            "p-fa2203a8e7942053626ee5ad",
+            "p-188d8e25c16e6961d869ba1a",
+            "p-e8b83401d97fa00c81dfe5af",
+            "p-6d10800f956e060dda4fbf82",
+            "p-be8f8f533b4e45a3610d7337"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8b83401d97fa00c81dfe5af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54e94804663eee940dbd52ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80b387df831c6b424da133d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-188d8e25c16e6961d869ba1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa2203a8e7942053626ee5ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3213d60add37bf625fed6ff5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d10800f956e060dda4fbf82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be8f8f533b4e45a3610d7337",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-fb07b75d-63ad-4805-b124-b2e7b8d51c19",
+      "inputSha256": "5e3a589598588e2d60ab18f3d384b8774edee28b6bdd4fb0de2fa92d68592cbf",
+      "outputSha256": "b74103a434d32c4230af00e99f4758eb6417369883f1a0a1e2a0a120ec01e3bb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say that only extractive waste facilities of rubric 2.3.11 are covered. Operators of other landfills could rely on it.",
+          "resolutionNote": "Scope and reference date added as conditions.",
+          "resolutionEvidence": [
+            "p-fb07b75d63add8055124b2e7",
+            "p-bafafebf4adb1e49a3e2e706",
+            "p-16a809f212b3d35a4fe16c72"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say what the excluded § 1 contains, so the exclusion can be read as an exemption from more than the transition periods.",
+          "resolutionNote": "The content of § 1 is stated.",
+          "resolutionEvidence": ["p-fb07b75d63add8055124b2e7", "p-3fd39da858d4c052495ee8b5"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor is any party assessing a waste facility.",
+          "resolutionNote": "Limited to extractive waste facilities closed on 1 May 2008.",
+          "resolutionEvidence": ["p-fb07b75d63add8055124b2e7", "p-16a809f212b3d35a4fe16c72"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title names neither the type of waste nor the article.",
+          "resolutionNote": "Both added.",
+          "resolutionEvidence": ["p-fb07b75d63add8055124b2e7", "p-bafafebf4adb1e49a3e2e706"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say that the dates have passed.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": ["p-fb07b75d63add8055124b2e7", "p-3fd39da858d4c052495ee8b5"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations leave the scope open and do not say what § 2 leaves unsettled.",
+          "resolutionNote": "Rewritten.",
+          "resolutionEvidence": ["p-fb07b75d63add8055124b2e7", "p-16a809f212b3d35a4fe16c72"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2008-08-25, the archived article version; no end date, because the exclusion keeps its effect.",
+          "resolutionEvidence": ["p-fb07b75d63add8055124b2e7", "p-73e99e509109228d03df1c06"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb07b75d63add8055124b2e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bafafebf4adb1e49a3e2e706",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16a809f212b3d35a4fe16c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fd39da858d4c052495ee8b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73e99e509109228d03df1c06",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-7987aed0-4a7b-4835-bea2-eccca5f81605 and validate.history fr-e3c9c800-24a0-4b38-9217-acae04d79df8",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}
