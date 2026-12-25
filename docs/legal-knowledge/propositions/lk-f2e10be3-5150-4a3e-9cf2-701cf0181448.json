@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-f2e10be3-5150-4a3e-9cf2-701cf0181448",
+  "kind": "reference",
+  "title": "Flemish Energy Decree, art. 4.1.23 §3: the network operator may lay electricity lines or natural gas pipes over or under undeveloped private land if the Flemish Government has decided, for that case, that this is of public utility, and after two months' notice",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-a5f6bb7c19b6c336645e7c0b",
+      "versionId": "1445178",
+      "versionStart": "2022-04-09",
+      "versionEnd": "",
+      "quote": "De netbeheerder heeft in dat geval het recht de lijnen of leidingen aan te leggen boven of onder deze gronden, voor het toezicht daarop te zorgen en de noodzakelijke onderhouds- en herstellingswerken uit te voeren."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-a5f6bb7c19b6c336645e7c0b",
+      "versionId": "1445178",
+      "versionStart": "2022-04-09",
+      "versionEnd": "",
+      "quote": "§ 3. De Vlaamse Regering kan per geval bepalen dat het voor de netbeheerder van algemeen nut is om elektrische lijnen of aardgasleidingen aan te leggen boven of onder private onbebouwde gronden en onder welke voorwaarden dat dient te gebeuren."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-c3f8db692afae375b98edef8",
+      "versionId": "1445178",
+      "versionStart": "2022-04-09",
+      "versionEnd": "",
+      "quote": "Behalve in hoogdringende gevallen waarbij de veiligheid imminent in het gedrang komt, mogen de werken, vermeld in paragraaf 1 tot en met 3/1, door de netbeheerder pas worden aangevangen na de rechtstreekse voorafgaande kennisgeving met een aangetekende brief aan de belanghebbende eigenaars, huurders, pachters, domeinbeheerder en iedere andere houder van een zakelijk recht op het bewuste onroerend goed. Die kennisgeving vindt minstens twee maanden voor de geplande start van de werken plaats."
+    }
+  ],
+  "actor": {
+    "text": "Network operator (electricity or natural gas)",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "May lay the electricity lines or natural gas pipes over or under the undeveloped private land, supervise them and carry out the necessary maintenance and repairs.",
+    "evidenceIds": ["e2", "e1"]
+  },
+  "conditions": [
+    {
+      "text": "The Flemish Government has decided, case by case, that laying these lines or pipes is of public utility. The conditions it sets in that decision apply.",
+      "evidenceIds": ["e2", "e1"]
+    },
+    {
+      "text": "The land is private and undeveloped.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "The network operator first gives notice directly by registered letter to the owners, tenants, leaseholders and domain manager concerned and to every other holder of a real right in the property.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The prior notice is not required in urgent cases where safety is in imminent danger.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "The notice is given at least two months before the planned start of the works; the works may start only after it.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "The right belongs to the network operator (article 1.1.3, 90° of the Energy Decree: the operator of an electricity or natural gas distribution network or of the local electricity transport network). A contractor does not get a right of access of its own from this text.",
+    "No decision of the Flemish Government for an individual case is archived. Whether one exists for a given plot, and on which conditions, is UNKNOWN.",
+    "The owner keeps the right to fence, demolish, alter, repair and build (article 4.1.25). On a request made at least six months before the planned works, the network operator removes, moves or adapts lines that are in the way. It bears the cost, but may recover it if the works have not started within three years after the request.",
+    "Article 4.1.24 §1 on compensation names the rights of article 4.1.23 §1, 1° and §3/1, not those of §3. Any compensation for §3 has to come from the Government decision or another rule; this was not checked.",
+    "The start date is the version date of the archived Codex Vlaanderen text. The act that set this version was not checked.",
+    "Split on 24 December 2026 from lk-380869e8-7604-4f99-88ca-de90b0932d39; this record states only the right of the network operator to lay lines or pipes over or under undeveloped private land (§3).",
+    "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+  ],
+  "authorityType": "LEGISLATION",
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2022-04-09",
+      "evidenceIds": ["e2", "e1", "e3"],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 4.1.23, the latest version start among the quoted passages. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived text shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  },
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-380869e8-7604-4f99-88ca-de90b0932d39",
+      "evidenceIds": ["e2"],
+      "note": "Atomic successor: the right of the network operator to lay lines or pipes over or under undeveloped private land (§3)."
+    }
+  ],
+  "review": null
+}

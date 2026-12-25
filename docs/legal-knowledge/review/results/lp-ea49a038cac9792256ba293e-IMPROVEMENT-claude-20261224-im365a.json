@@ -1,0 +1,570 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ea49a038cac9792256ba293e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-im365a"
+  },
+  "baseCommit": "726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+  "startedAt": "2026-12-25T02:02:17Z",
+  "completedAt": "2026-12-25T02:02:17Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-amending-decree-2021-12-17-codex",
+      "sourceSha256": "dee294dd7ff6ebcaed23ba8bb5e897cf3ce4e0e10248b71c9c8c5f30cf02a499"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "gdpr-2016-679",
+      "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f"
+    }
+  ],
+  "assigned": [
+    "lk-16eeb4c2-5960-4b2e-8e38-369fc52947a4",
+    "lk-380869e8-7604-4f99-88ca-de90b0932d39",
+    "lk-5047a878-bea0-4798-b485-61fed7cef489",
+    "lk-9b1d0536-5a8d-4fc7-a3e5-28a1c189ac9f",
+    "lk-a57ad1e6-aa53-46f2-ade9-900a45b7f4d0",
+    "lk-ac85b269-8095-40f4-909a-5b347702a908",
+    "lk-d099e934-e4b1-4ad0-9bb4-24a4bf31fcf5",
+    "lk-f69cbfb4-241c-4c94-b055-d292c2c26fa6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-16eeb4c2-5960-4b2e-8e38-369fc52947a4",
+      "inputSha256": "3ac0ecafb1490dc146f556222b38a1383daff4a80fab21a71d02991a5450751c",
+      "outputSha256": "9ff3ff4589df673f339cb7a090cc87bb62ff42f7c17cc73c3c3420ab8b555d75",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "explanation": "Article 4.6.1 §4, 5° and 6° (p-44849e3efcb7c61a2f614a21) lets the Flemish Utilities Regulator exempt operators of a closed electricity distribution network from exactly these two prohibitions: charging points (article 4.6.4, third subparagraph) and storage (article 4.6.4, second subparagraph). According to §4 the exemption is granted if the network was notified under §1 or authorised under §2. The record states 'must not own, develop, manage or operate' with private charging points for own use as the only exception, so an exempted operator would be told that its storage or charging points are prohibited.",
+          "id": "f1",
+          "path": "/exceptions",
+          "proposedCorrection": "Add the exemption of article 4.6.1 §4, 5° and 6° as an exception to both prohibitions, with its condition (network notified or authorised), and quote p-44849e3efcb7c61a2f614a21.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The exemption is an exception in both ban records, quoted from art. 4.6.1 §4 (introduction and point 5° or 6°), with its condition.",
+          "resolutionEvidence": ["p-83e0d08655584ec53710c2f2", "p-44849e3efcb7c61a2f614a21"]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-5538f958a5c492e0c908a45fdb0f715c441d5db242afc7a1d80c0cd19b23364f",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-cf262d4eb6b4d3026306cfdd-INITIAL_REVIEW-claude-20261224-rv365a.json",
+          "originResultSha256": "30924186772ef740a92c554e2e963096e8b1674b976d75206622ac82f86b3397",
+          "originFindingId": "f1",
+          "originFindingSha256": "e179e90b0cf8e5ac8b906b482ae7b1abe9c08696ff2820fca90dfbe4df7992bb",
+          "improvementFindingId": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-83e0d08655584ec53710c2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44849e3efcb7c61a2f614a21",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text.",
+        "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text. Scope: 4.6.4 and 4.6.1 §4",
+        "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.6.4 as of 2026-12-17",
+        "Complete semantic corpus comparison",
+        "Current closed-network definition and operator designation, storage and charging exceptions and implementing measures",
+        "Semantic comparison with related propositions",
+        "The act that set the version of 7 June 2021 (not found in the archive)"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Other review remarks: chatgpt-lr7d-ten-20261214 f1: RESOLVED. The storage and the charging-point successors each carry the exemption by the regulator (art. 4.6.1 §4, 6° and 5°) with its condition: notified under §1 or authorised under §2. It is limited to electricity networks and to the operator, and the text says that it is not shown to be automatic. chatgpt-lr7d-ten-20261214 f2: RESOLVED. Split into three records: supply and production below 100,000 customers, storage ban, charging-point ban (art. 4.6.4, first to third paragraphs). chatgpt-lr7c-p2-energy-20261214 f1: RESOLVED. Three records now separate the threshold (strictly fewer than 100,000), the storage ban and the charging-point ban. The own-use exception stands only in the charging record, and the exemption of art. 4.6.1 §4, 5° and 6° stands in the matching record with a warning not to assume it. claude-20261224-rv365a f2: RESOLVED. The supply and production permission is its own record, and the 100,000 threshold appears only there. The unread list keeps the earlier wording of the gaps that remain.",
+      "successorIds": [
+        "lk-0db511a2-727e-41f5-b144-526c6d900ecc",
+        "lk-589faf0f-8db4-4d20-95f9-9790de51c98f",
+        "lk-d4df1852-dff6-481a-b5a2-6c8e9a1d86f7"
+      ]
+    },
+    {
+      "propositionId": "lk-380869e8-7604-4f99-88ca-de90b0932d39",
+      "inputSha256": "6e6a84083b5d7da33ace37c9a38b4c5e717501bf8b40642494373f488fcce358",
+      "outputSha256": "c28144a4ce883591c9285faef807eeb938b397e59638469c3dbafa6500caa290",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "explanation": "Article 4.1.23 §5, second subparagraph (p-c3f8db692afae375b98edef8) says that the works of §§1 to 3/1 may start only after prior notice by registered letter to the owners, tenants, lessees, domain manager and every other holder of a real right, at least two months before the planned start, except in urgent cases with an imminent safety risk. This applies directly to the rights in this record. The record gives the public-utility decision as the only condition and does not mention the notice in its limitations.",
+          "id": "f1",
+          "path": "/conditions",
+          "proposedCorrection": "Add the condition: prior notice by registered letter to the persons listed, at least two months before the planned start, except for urgency with an imminent safety risk; quote p-c3f8db692afae375b98edef8.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The prior notice by registered letter is a condition, the two months a timing and the urgent safety case an exception in both successors, quoted from art. 4.1.23 §5, second paragraph.",
+          "resolutionEvidence": [
+            "p-a5f6bb7c19b6c336645e7c0b",
+            "p-c3f8db692afae375b98edef8",
+            "p-a07e59abe6ce6a257cf4663e"
+          ]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-1152a57128c999f01cef2d97ac6ba009838e87e348c89edbc130258b5fa2fb8c",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-b47d1e32d0538a205b78517a-INITIAL_REVIEW-claude-20261224-rv365a.json",
+          "originResultSha256": "48477ae94522695a2aeb92eaeccb954bc839012b846489a9c4e79364d9e469aa",
+          "originFindingId": "f1",
+          "originFindingSha256": "85f6f8f144259362e67b404d32db6b40ea1e6c92d7a467ae272569c1f6431f22",
+          "improvementFindingId": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a5f6bb7c19b6c336645e7c0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3f8db692afae375b98edef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a07e59abe6ce6a257cf4663e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text.",
+        "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text. Scope: 4.1.23 §§3,3/1,5; 4.1.24–25",
+        "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.23 §§3–3/1 as of 2026-12-17",
+        "Complete semantic corpus comparison",
+        "Current public-utility determination, private land rights, applicable conditions and separate permits",
+        "Semantic comparison with related propositions",
+        "The act that set the version of 9 April 2022 (not found in the archive)"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Other review remarks: chatgpt-lr7c-p2-energy-20261214 f1: RESOLVED. Split into §3 (lines, decision case by case) and §3/1 (installations, cases of Energy Decision art. 3.1.41/1). Both state the registered notice of two months, the persons to notify and the safety exception (art. 4.1.23 §5). The limits explain that compensation of art. 4.1.24 names §3/1 and not §3, that art. 4.1.25 protects building rights only for §3 with the six-month and three-year terms, and that a contractor gets no right of access. claude-20261224-rv365a f2: RESOLVED. The two routes are now two records; the §3 record says that the Government decides case by case. claude-20261224-rv365a f3: RESOLVED. The §3/1 record states and quotes the five conditions of Energy Decision art. 3.1.41/1. Compensation (art. 4.1.24) and the right to build (art. 4.1.25) are explained in the limits; no link to lk-2fe7d3e6 was added, because neither record depends on the other. The unread list keeps the earlier wording of the gaps that remain.",
+      "successorIds": [
+        "lk-f2e10be3-5150-4a3e-9cf2-701cf0181448",
+        "lk-fcf9a78d-f55b-4a0e-8b88-bc47d828e364"
+      ]
+    },
+    {
+      "propositionId": "lk-5047a878-bea0-4798-b485-61fed7cef489",
+      "inputSha256": "14bf41779ab78af55871092b6e6d9474c797b3c7512cecdb4eaef49421cebe57",
+      "outputSha256": "2b204730635091bff00593029fdb9bd1940d77201325e7215141cda11ff60d6c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "explanation": "The Government has used the power in the third subparagraph. Energy Decision article 7.1.1, in the archived version from 5 July 2024, adapts the maxima. For support to improve the energy and environmental performance of buildings, §2 (p-0adcc1c07d759bae56b9c51c) sets, in derogation from the 50% and 40%, a maximum of 30%, 25% for one type of building element, and 15% or 20% for some investments made to meet Union standards, with increases such as 20 points for small and 10 for medium-sized enterprises. §§3 and 4 (p-a1aa2e84f527437f3e7728db, p-f160816f90d0a736ae0cac30) refer to the EU guidelines for greenhouse gas reduction and for district heating. The record still tells the reader to apply 50% and 40% 'subject to adjustment', and only warns to verify; for building works these are not the applicable ceilings.",
+          "id": "f1",
+          "path": "/quantities/0",
+          "proposedCorrection": "State that the 50% and 40% are the starting ceilings of the decree and that Energy Decision article 7.1.1 adapts them; cite that article and give the building-related ceilings in a linked record.",
+          "resolution": "RESOLVED",
+          "rootCause": "STALE_VERSION",
+          "severity": "MAJOR",
+          "resolutionNote": "The general record keeps 50% and 40% as the starting maxima and quotes the departures of Energy Decision art. 7.1.1 §§2 to 4. Five linked records hold the building ceilings: 30% and 25%; 15% and 20%; and the increases for primary energy, enterprise size and assisted areas.",
+          "resolutionEvidence": [
+            "p-ae08539b4afa946bf68373d8",
+            "p-9f124988ab0396b28cfffa2f",
+            "p-0adcc1c07d759bae56b9c51c",
+            "p-a1aa2e84f527437f3e7728db",
+            "p-f160816f90d0a736ae0cac30"
+          ]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-21221ec02c81f9ad497c1b590515ac0127d8718939ac70464a24fd0e90c9c066",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-b47d1e32d0538a205b78517a-INITIAL_REVIEW-claude-20261224-rv365a.json",
+          "originResultSha256": "48477ae94522695a2aeb92eaeccb954bc839012b846489a9c4e79364d9e469aa",
+          "originFindingId": "f1",
+          "originFindingSha256": "18d6b170ff56795ce08a7c70d017377de05709c523177b83e4ecb154ed0af387",
+          "improvementFindingId": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ae08539b4afa946bf68373d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f124988ab0396b28cfffa2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0adcc1c07d759bae56b9c51c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1aa2e84f527437f3e7728db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f160816f90d0a736ae0cac30",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed.",
+        "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed. Scope: 8.7.1–8.7.4, especially 8.7.2 §2",
+        "Authentic operative version and amendment/commencement chain of Energiedecreet 8.7.2 §2 as of 2026-12-17",
+        "Complete semantic corpus comparison",
+        "Current state-aid framework, applicable scheme, SME classification and eligible-cost calculation",
+        "Semantic comparison with related propositions",
+        "The act that set the version of 10 December 2015 (not found in the archive)"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Other review remarks: chatgpt-lr7c-p2-energy-20261214 f1: RESOLVED. The general record has the cumulation limit of art. 8.7.4 as a condition and says that these are ceilings, not award rates (art. 8.7.1). Eligible costs, with the deductions, are a separate record. The EU guidelines are not archived, and this is stated as UNKNOWN. claude-20261224-rv365a f2: RESOLVED. The eligible-cost record ties the five years to the cost savings and by-products only and says that no period is set for the capacity benefits (art. 8.7.2 §2, fourth paragraph). claude-20261224-rv365a f3: RESOLVED. Art. 8.7.4 is quoted as a condition in the general record and mentioned in the building records, with the open question whether the adapted maxima count there. The unread list keeps the earlier wording of the gaps that remain.",
+      "successorIds": [
+        "lk-2b7a85b3-4b7a-431c-bb8d-24b4a45391af",
+        "lk-a2486e4f-ab95-48ab-9c6e-e5bd5c305f0c",
+        "lk-55e34f8d-6f76-435a-b97e-11a66b65ef04",
+        "lk-05953725-f5ff-4a60-b070-c5c429031f54",
+        "lk-4e293942-a344-4fc3-8da4-5407d342dde9",
+        "lk-ecb35597-ff31-4b7a-83db-3ec386e5ba04",
+        "lk-82e6b049-e698-4c19-bf6b-0bcfd063666d"
+      ]
+    },
+    {
+      "propositionId": "lk-9b1d0536-5a8d-4fc7-a3e5-28a1c189ac9f",
+      "inputSha256": "de33b724d7da9b5395833891cd0dc5f7d125ade2b32bccd99f3ddd77cca52f6f",
+      "outputSha256": "ff23eca0de5307fea54f3c98980b5445467272ab2fe421b93168799e8be7fef8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "explanation": "Art. 4.6.1 § 2, first paragraph, says that the authorisation is deemed tacitly granted if the regulator does not decide in time. The record states the need for a prior authorisation without this rule. A reader would conclude that only an express decision allows construction. The limitation only says to verify it, although the rule stands in the cited passage.",
+          "id": "f1",
+          "path": "/exceptions",
+          "proposedCorrection": "Add an exception with an exact quotation: without a decision within 60 days of receipt (90 days after a reasoned extension) the authorisation is deemed tacitly granted.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "Added as an exception with the quotation from art. 4.6.1 §2, first paragraph: without a decision in time the authorisation is deemed granted tacitly.",
+          "resolutionEvidence": ["p-7acb51fee039c93c0d61c2e7"]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-55ecba5389bf3e43964dcfa6bff5fb31e8ed1e31b5934b1869d6fbe09a72b614",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-5a9aa3513e4b5c76e7780b21-INITIAL_REVIEW-claude-20261224-rv365b.json",
+          "originResultSha256": "af13f413cce99442fec9d5c30cc52c358da969c3f3d8d8341255d89d2009a5e2",
+          "originFindingId": "f1",
+          "originFindingSha256": "41115cbb0b6e0c5a92f464adf9b2a9ab009ee30a00f8f2c4c414f0753160217f",
+          "improvementFindingId": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7acb51fee039c93c0d61c2e7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment chain, art 1.1.3 56°/2 definition, arts 4.1.27–28 and current regulatory conditions not exhaustively verified.",
+        "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.6.1 §2 as of 2026-12-17",
+        "Complete semantic corpus comparison",
+        "Current article 1.1.3 56°/2 criteria, articles 4.1.27–28 and actual regulator authorization/notification procedure",
+        "Semantic comparison with related propositions"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Other review remarks: chatgpt-lr7c-p2-energy-20261214 f1: RESOLVED. The record now has the 15-day advice, the 60-day decision, the reasoned extension to 90 days, the tacit grant, the criteria, the withdrawal and the later procedure for public domain, all quoted from art. 4.6.1 §2. Prior notification for the own site (§1) is named as the other regime. claude-20261224-rv365b f2: RESOLVED. The 60-day, 90-day and 15-day terms are now in the timing, each with its own quotation. claude-20261224-rv365b f3: RESOLVED. The extra procedure of arts. 4.1.27 and 4.1.28, which can start only after this authorisation, is a quoted condition. The definition of art. 1.1.3, 56°/2 is explained in the limits. claude-20261224-rv365b f4: OPEN. The record(s) now have a start date of 1 January 2025, but it is the version date of the archived Codex text and says so. The act that set this version of art. 4.6.1 is not archived, so the date from the amending act is still missing. The unread list keeps the earlier wording of the gaps that remain."
+    },
+    {
+      "propositionId": "lk-a57ad1e6-aa53-46f2-ade9-900a45b7f4d0",
+      "inputSha256": "32b95cbf456ec54a9555cb81128459b492e4d8d865ee051f675b1990f6eecc2d",
+      "outputSha256": "fc3ceacbec96cd13ba45a364111d9c537047b59bad66ce393fcb753e765f8445",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "explanation": "Art. 4.1.27 § 2 holds separate rules with their own actor, trigger and time: the applicant files both applications together (first paragraph); the permit authority asks each domain manager within 10 days (second paragraph); the domain manager decides within 30 days, with one extension of 15 days in one of the two cases (points 1° and 2°), or the authorisation is deemed granted (third paragraph); the authority notifies the applicant (fourth paragraph). The record joins them under three actors.",
+          "id": "f1",
+          "path": "/action",
+          "proposedCorrection": "Split into: joint filing; request to the domain managers within 10 days; decision term with the deemed grant; notification to the applicant.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into four records: joint filing, request within ten days, decision term with extension and deemed grant, notification.",
+          "resolutionEvidence": [
+            "p-f19bbe04f3a608980dd66e0b",
+            "p-087d19dd62d67cb0224086aa",
+            "p-82ebe30365d8534eba7a0f4a"
+          ]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-972dbee88ccc6156ba66459f8282c51df34394942bafa573bb963d5beb4c8c8e",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-5a9aa3513e4b5c76e7780b21-INITIAL_REVIEW-claude-20261224-rv365b.json",
+          "originResultSha256": "af13f413cce99442fec9d5c30cc52c358da969c3f3d8d8341255d89d2009a5e2",
+          "originFindingId": "f1",
+          "originFindingSha256": "5de2f578b1247b34588d9c18efec7a2e5c5b7b3aa92aacd8636145fcfb1120ab",
+          "improvementFindingId": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-087d19dd62d67cb0224086aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f19bbe04f3a608980dd66e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82ebe30365d8534eba7a0f4a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text.",
+        "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text. Scope: 4.1.27 §§1–3",
+        "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.27 §2 as of 2026-12-17",
+        "Complete semantic corpus comparison",
+        "Semantic comparison with related propositions"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Source gaps closed by reading: \"Current planning permit decree, §1 municipal ownership exception, domain conditions and §3 implementing procedure\": Read in flemish-permit-decree-2014 (art. 2 on secure delivery, art. 23 on the public inquiry), flemish-energy-decree-2009 (art. 4.1.27 §§1 and 3, art. 4.1.28) and flemish-energy-decree-2010 (art. 3.1.42, the only article in the Energy Decision that names art. 4.1.27). Other review remarks: chatgpt-lr7c-p2-energy-20261214 f1: RESOLVED. The right of operators with municipal shareholders (art. 4.1.27 §1, second paragraph) is a quoted exception in the filing record. The decision record separates the two 30-day starting points and allows the 15-day extension only without a public inquiry. Art. 4.1.28 is explained there, and tacit domain authorisation is said not to give the environmental permit. claude-20261224-rv365b f2: RESOLVED. The applicant is now the electricity or gas network operator, quoted from art. 4.1.27 §1, and each record says that this is not a general rule for contractors or building owners. claude-20261224-rv365b f3: RESOLVED. Each claim now cites only the paragraph that supports it. claude-20261224-rv365b f4: RESOLVED. The filing record has the prior consultation for complex files (Energy Decision art. 3.1.42) as a quoted condition and the right of municipally owned operators as a quoted exception. claude-20261224-rv365b f5: OPEN. The record(s) now have a start date of 9 April 2022, but it is the version date of the archived Codex text and says so. The act that set this version of art. 4.1.27 is not archived, so the date from the amending act is still missing. The unread list keeps the earlier wording of the gaps that remain.",
+      "successorIds": [
+        "lk-d604b107-8256-4433-b69f-5c9e158e4fed",
+        "lk-998283ed-e3db-4583-a511-3257151b0df4",
+        "lk-89774f8c-8077-48e7-8b9c-dd1d1a452657",
+        "lk-9b1128ec-1530-47d2-82f2-e4c888465410"
+      ]
+    },
+    {
+      "propositionId": "lk-ac85b269-8095-40f4-909a-5b347702a908",
+      "inputSha256": "aaa349e64f3f8c0632228d603ece6a6684c6bdfa8741ef2d316fe7734e84f514",
+      "outputSha256": "70c8776f1d144adb99a9544a569c6fe4304827ca3870bfbfa0ce4eb1abe95fd1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "explanation": "Art. 13.1.5 § 2 has three rules that can change separately: free access to documents on ownership and use (first paragraph); the power to request and use identification numbers (second paragraph, added in 2022); the retention term and the controller (third paragraph, added in 2022). They have different actors and the retention term covers only the data of the second rule.",
+          "id": "f1",
+          "path": "/action",
+          "proposedCorrection": "Split into: document access; use of identification numbers; retention term and controller.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into document access, identification numbers, and retention term with controller (art. 13.1.5, § 2, first to third paragraph).",
+          "resolutionEvidence": [
+            "p-0900f4302bf6ea1e65c7f08c",
+            "p-1825548ec8a57f7d57daf304",
+            "p-d9332679cb1f5a76296f39de"
+          ]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-433d12c86f7e9b75051aa468524a4afcafa9b87f94eb7d545bcc99bc48792d3a",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-5a9aa3513e4b5c76e7780b21-INITIAL_REVIEW-claude-20261224-rv365b.json",
+          "originResultSha256": "af13f413cce99442fec9d5c30cc52c358da969c3f3d8d8341255d89d2009a5e2",
+          "originFindingId": "f1",
+          "originFindingSha256": "491763279489ddf1b20b806e3cc4ea9939326d963b4e714f2b543df81a9011a3",
+          "improvementFindingId": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1825548ec8a57f7d57daf304",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0900f4302bf6ea1e65c7f08c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9332679cb1f5a76296f39de",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed.",
+        "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed. Scope: 13.1.5 §§1–2",
+        "Authentic operative version and full amendment/commencement chain of Energiedecreet 13.1.5 §§1–2 as of 2026-12-17",
+        "Complete semantic corpus comparison"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Source gaps closed by reading: \"Article 11.2.1 §1 scope, current registry access and identification provisions, and current retention amendments\": flemish-energy-decree-2009, art. 11.2.1, § 1 (version of 21 March 2026) and art. 13.1.5, § 2 (version of 21 March 2022); flemish-energy-amending-decree-2021-12-17-codex, art. 18. \"Semantic comparison with related propositions\": Compared with the related records: no other record cites art. 13.1.5 or its passages; lk-9bb4c712 (access to the certificate database) is on another article. None states the same rule. This is a comparison of records, not a legal source. Other review remarks: chatgpt-lr7c-p2-energy-20261214 f1: RESOLVED. Split into three records, each with its own actor. lk-961440b7-3ce1-47d4-8ed3-dfe35c8d4638 names the three authorities, each for its own area; lk-761fae44-f834-4994-93fd-31f9c6bdd1ac names only the municipality and the land registry; lk-eb8f2cff-4df6-4256-9f87-057195cd35bc holds the retention term and VEKA as controller (art. 13.1.5, § 2). gpt62-energy-20261217-a4 f2: RESOLVED. The three authorities and their areas are in lk-961440b7-3ce1-47d4-8ed3-dfe35c8d4638. lk-761fae44-f834-4994-93fd-31f9c6bdd1ac says that the numbers come from the municipality or the land registry and not from the mortgage registrar (art. 13.1.5, § 2). claude-20261224-rv365b f2: RESOLVED. lk-761fae44-f834-4994-93fd-31f9c6bdd1ac states the purpose as a condition: only to identify the owner of a building that must have a certificate. claude-20261224-rv365b f3: RESOLVED. lk-961440b7-3ce1-47d4-8ed3-dfe35c8d4638 states that each authority gives access only for its own area. claude-20261224-rv365b f4: RESOLVED. All three records have a start date of 21 March 2022 from the archived Codex. The two later rules also quote art. 18 of the decree of 17 December 2021. The unread list keeps the earlier wording of the gaps that remain.",
+      "successorIds": [
+        "lk-961440b7-3ce1-47d4-8ed3-dfe35c8d4638",
+        "lk-761fae44-f834-4994-93fd-31f9c6bdd1ac",
+        "lk-eb8f2cff-4df6-4256-9f87-057195cd35bc"
+      ]
+    },
+    {
+      "propositionId": "lk-d099e934-e4b1-4ad0-9bb4-24a4bf31fcf5",
+      "inputSha256": "64b4c07dc3d478abcc07cd8a7abd5529e10c366a8986d04ff73bd2da0782a912",
+      "outputSha256": "def9cf697a2d9c70233f9ba3e362f478aabeb0d74acb2a638aed86fa0f188099",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "explanation": "The record joins separate rules of § 3: limits on disability data; use of identification numbers; access only for assessment staff, with a list and a duty of confidentiality; security measures and their regular evaluation; and the division of the role of controller. Each has its own object and can change on its own.",
+          "id": "f1",
+          "path": "/action",
+          "proposedCorrection": "Split into disability data, identification numbers, access and confidentiality, security measures, and controllers.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into six records: disability data, identification numbers, staff access, staff list and confidentiality, security, and controllers (art. 12.6.1, § 3). Access and the list with the confidentiality duty are separate because one binds the staff and the other the body.",
+          "resolutionEvidence": [
+            "p-35218e4af3ce3dedd082daad",
+            "p-9db00e05cf8d7cf30f223c69",
+            "p-1e69cc2be1cae2969d876645",
+            "p-5fe265e27ad2c0fee6a192e8"
+          ]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-167324438fd7fb0233c4636586b93a126fc840d4be3903a698ce807bb7cca2cf",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json",
+          "originResultSha256": "67440c60c969f0c952b6fb260201a781814dba490d6af55e31ba7c6cb164c5e1",
+          "originFindingId": "f1",
+          "originFindingSha256": "bfd9e2e2cb3e5f0eee9de683c02dd1c5c22ba42c8e42db74a21ba414e385dbbf",
+          "improvementFindingId": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35218e4af3ce3dedd082daad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9db00e05cf8d7cf30f223c69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e69cc2be1cae2969d876645",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fe265e27ad2c0fee6a192e8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed.",
+        "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed. Scope: 12.6.1 §§2–3",
+        "Authentic operative versions and amendment/commencement chain of Energiedecreet 12.6.1 §3 as of 2026-12-17",
+        "Complete semantic corpus comparison"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Source gaps closed by reading: \"Current designated service and allocation under §2, GDPR safeguards, authentic-source access and retention under §4\": flemish-energy-decree-2009, art. 12.6.1, §§ 2 to 4; flemish-single-desk-premiums-decree-2022-02-04, art. 2 (Justel text updated to 20 June 2025); gdpr-2016-679, art. 4(7), art. 9(2)(g) and art. 32. \"Semantic comparison with related propositions\": Compared with the related records: lk-2ca15e60, lk-36a0bcb2, lk-26d0bc62 and lk-c68de29f, which hold other rules of art. 12.6.1 (works data, categories of data, accuracy, retention). None states the same rule. This is a comparison of records, not a legal source. Other review remarks: claude-20261224-rv365b f2: RESOLVED. lk-6562234b-e71e-4d2a-9eab-7228d2a2133c states the rule and its purpose: unique identification in the automatic processing of the data. claude-20261224-rv365b f3: RESOLVED. Each claim now cites only the quotation that supports it. claude-20261224-rv365b f4: RESOLVED. The records have the archived Codex start date of 27 May 2024, with a note that an earlier version may have applied. The amending decree is not archived, so the full history stays UNKNOWN and the limitation says so. The unread list keeps the earlier wording of the gaps that remain.",
+      "successorIds": [
+        "lk-7c08a166-477c-4724-be32-ccbc13c31580",
+        "lk-6562234b-e71e-4d2a-9eab-7228d2a2133c",
+        "lk-150d4291-4fd9-4983-80e1-5d2b6704579c",
+        "lk-0dfc6b7d-5d3f-4138-87e9-937d0f9b7761",
+        "lk-69ef982e-26eb-44c8-af1f-90356898a18d",
+        "lk-932a32c4-9f7d-4bde-ae37-c389682ab9e8"
+      ]
+    },
+    {
+      "propositionId": "lk-f69cbfb4-241c-4c94-b055-d292c2c26fa6",
+      "inputSha256": "579ebfc6fb4d8017300f1d3fbaedce98f5ee452423c4a203b7ba148e4ff9a54d",
+      "outputSha256": "bb78ab3da4f6d0e99019b3fcfc3cf5f269112bc63940258e6a79d99af462738e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "explanation": "Art. 4/1.1.13 § 2 holds separate rules with their own actor, trigger and time: the applicant files both applications together (first paragraph); the permit authority asks each domain manager within 10 days (second paragraph); the domain manager decides within 30 days, with one extension of 15 days in one of the two cases (points 1° and 2°), or the authorisation is deemed granted (third paragraph); the authority notifies the applicant (fourth paragraph). The record joins them under three actors.",
+          "id": "f1",
+          "path": "/action",
+          "proposedCorrection": "Split into: joint filing; request to the domain managers within 10 days; decision term with the deemed grant; notification to the applicant.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into four records: joint filing, request within ten days, decision term with extension and deemed grant, notification.",
+          "resolutionEvidence": ["p-2ec506c44a92fe106a3feb51", "p-5d18ae878df0162c81bbf12a"]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-509d9d98d73256333f50bf778c6fb6aafdd22e94021248e4563359074c2b559e",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json",
+          "originResultSha256": "67440c60c969f0c952b6fb260201a781814dba490d6af55e31ba7c6cb164c5e1",
+          "originFindingId": "f1",
+          "originFindingSha256": "d04c2cf05ce9f7a03833788b0b074945ab3243607baab7b6637a8c8ffbcdf0e1",
+          "improvementFindingId": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5d18ae878df0162c81bbf12a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ec506c44a92fe106a3feb51",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text.",
+        "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text. Scope: 4/1.1.13 §§1–3",
+        "Authentic operative versions and amendment/commencement chain of Energiedecreet 4/1.1.13 §2 as of 2026-12-17",
+        "Complete semantic corpus comparison",
+        "Current planning and domain authorization law, §1–3, secure delivery and actual public inquiry procedure",
+        "Semantic comparison with related propositions"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Other review remarks: claude-20261224-rv365b f2: RESOLVED. The applicant is now the heat or cooling network operator, quoted from art. 4/1.1.13 §1, and each record says that this is not a general rule for contractors or building owners. claude-20261224-rv365b f3: RESOLVED. Each claim now cites only the paragraph that supports it. claude-20261224-rv365b f4: RESOLVED. All four records have a start date of 17 December 2023, the Codex version start. The filing and notification records name art. 20 of the decree of 10 November 2023, which changed the first and fourth paragraphs, and art. 46, which sets no special date for it. The unread list keeps the earlier wording of the gaps that remain.",
+      "successorIds": [
+        "lk-dd79c60e-a225-4dd6-afaa-50126289b4d8",
+        "lk-38b530df-a331-4012-ac30-d99ff49bed33",
+        "lk-bc3a17cc-3c9f-4799-af81-023129f678c8",
+        "lk-d67ede14-ff44-4da1-8bf4-6d873cc7196a"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "Factory validate.proposition (schema, evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "fr-85d90616-da06-4642-a6ad-bb920aa5c4c4, fr-ee600300-d4b1-4577-a75a-0951a0c03b77, fr-b02148a8-c518-4717-b270-c22f200fc6ba, fr-99718b06-8f93-482a-a494-a4704678c400; all 37 records valid"
+    },
+    {
+      "command": "Factory validate.proposition (graph)",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "fr-85d90616-da06-4642-a6ad-bb920aa5c4c4, fr-ee600300-d4b1-4577-a75a-0951a0c03b77, fr-b02148a8-c518-4717-b270-c22f200fc6ba, fr-99718b06-8f93-482a-a494-a4704678c400; all 37 records valid"
+    },
+    {
+      "command": "Factory validate.history",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-1333d815-4c5b-40f5-a95c-de08a70fc647, fr-6654809d-b5a4-4f95-990b-568d6fa33be5, fr-59d912f1-35f7-4119-8c4d-98f45f1b56d3, fr-72a000a2-93e1-4eaa-8569-5ca7968bbceb; all 37 records valid"
+    }
+  ],
+  "remediationClaim": {
+    "fence": 2563,
+    "findingTargetsSha256": "2debada173d9fc40fed1bd7ede6d86786732ef3db4e32d9f10a886c5c7a3f883"
+  },
+  "notes": "Corrections by a session that wrote these revisions and may not review them."
+}
