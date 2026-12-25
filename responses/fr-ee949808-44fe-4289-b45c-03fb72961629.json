@@ -1,0 +1,176 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T01:48:15Z",
+  "executorCommit": "726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+  "requestCommit": "270f9e98735b73330bf8b44f84f364bd6dfe8e20",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1368555582,
+   "processPeakRssBytes": 886034432,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1368555382,
+   "waitedChildCpuNanoseconds": 1985473000,
+   "waitedChildPeakRssBytes": 886034432
+  },
+  "runAttempt": "1",
+  "runId": "51704173608",
+  "startedAt": "2026-12-25T01:48:11Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-ee949808-44fe-4289-b45c-03fb72961629",
+ "requestSha256": "a23750dba526631905f641839c5c523b3dd1ecbda5d7f7c8e1a5c590b3c624ef",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "35af030ddbda2a6142bf12c880634ddf5de26e9155b303e733a05dc7a92e15b6",
+   "digestVersion": "2",
+   "executorCommit": "726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+   "mainCommit": "726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+   "propositionDigests": {
+    "lk-65e66af8-a945-4c58-936c-c090480c630d": "3353084efe6d509ff2f55f1a620ec5e294b0e99841da3b434dddc7b61e1c6504"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "79e65f42a44da057e0d86fbd927ba949fd274c94731fc244ea19e5ffe0219d0c",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "87104edf5b2847181cc492e3d97c23ba3b39f02c160c7b5c9300d2ea3d4f4880",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 87104edf5b28; this record has 3353084efe6d",
+      "propositionId": "lk-65e66af8-a945-4c58-936c-c090480c630d",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "3353084efe6d509ff2f55f1a620ec5e294b0e99841da3b434dddc7b61e1c6504",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c1389f33d91131c4ceb912d5",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c1389f33d91131c4ceb912d5",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c1389f33d91131c4ceb912d5",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c1389f33d91131c4ceb912d5",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c1389f33d91131c4ceb912d5",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c1389f33d91131c4ceb912d5",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c1389f33d91131c4ceb912d5",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-145561728582102427be2593",
+      "sourceId": "royal-decree-2007-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-2e81f493b150b2b7a3791242",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-145561728582102427be2593",
+      "sourceId": "royal-decree-2007-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-2e81f493b150b2b7a3791242",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-8587f78c7a21df03d57c618d",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-8ab81a58ecbbef32588927c8",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-b5514dc807f32bfd18592e47",
+      "sourceId": "social-affairs-various-provisions-act-2018-12-21",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-65e66af8-a945-4c58-936c-c090480c630d",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-lr7g2-imp",
+ "status": "OK"
+}
