@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1415. Passage ranges: 174393.
+Sources: 1425. Passage ranges: 179020.
 
 ## Extraction status
 
-- EXTRACTED: 1384
+- EXTRACTED: 1394
 - EXTRACTED_WITH_GAPS: 17
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -500,6 +500,7 @@ Sources: 1415. Passage ranges: 174393.
 | [Royal decree of 31 May 1999 amending the royal decree of 11 March 1993 concerning child labour, NUMAC 1999012464](sources/be-1999012464-gazette-article.md) | VERIFIED | EXTRACTED | 18 |
 | [Royal decree of 1 July 2006 implementing articles 9ter and 9quater of the royal decree of 5 November 2002 introducing immediate employment declaration, NUMAC 2006022715](sources/be-2006022715-gazette-article.md) | VERIFIED | EXTRACTED | 8 |
 | [Royal decree of 30 April 2007 amending the Dimona decree of 5 November 2002, NUMAC 2007022691, Gazette 5 June 2007](sources/be-2007022691-gazette-article.md) | VERIFIED | EXTRACTED | 34 |
+| [Flemish decree of 18 November 2011 amending the Energy Decree of 8 May 2009 (energy performance of buildings), NUMAC 2011035991, original Dutch Gazette page: arts. 1 to 30, without the formula image in point 2.1.3 of the annex](sources/be-2011035991-gazette-article.md) | VERIFIED | EXTRACTED | 57 |
 | [Act of 11 November 2013 introducing a new social and fiscal scheme for occasional workers in the hotel and catering sector, NUMAC 2013206335](sources/be-2013206335-gazette-article.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 21 December 2013 amending the royal decree of 27 December 2007, NUMAC 2013207188, original Dutch Gazette article](sources/be-2013207188-original.md) | VERIFIED | EXTRACTED | 9 |
 | [Act of 1 December 2016 amending the royal decree of 5 November 2002 introducing immediate employment declaration, NUMAC 2016206136](sources/be-2016206136-gazette-article.md) | VERIFIED | EXTRACTED | 8 |
@@ -508,8 +509,12 @@ Sources: 1415. Passage ranges: 174393.
 | [Royal decree of 10 July 2022 inserting chapter 7.22 in Book 1 and amending Books 1 and 3 of the electrical installations rules (AREI/RGIE), NUMAC 2022015445, Dutch Justel copy: arts. 1 to 5 and annex, without figures 7.17 to 7.20](sources/be-2022015445-justel-nl.md) | VERIFIED | EXTRACTED | 29 |
 | [Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficiency and environmentally friendly energy production, NUMAC 2023047706](sources/be-2023047706-gazette-article.md) | VERIFIED | EXTRACTED | 56 |
 | [Royal decree of 3 October 2024 amending Books 1, 2 and 3 of the electrical installations rules (AREI/RGIE), NUMAC 2024009613, original Dutch Gazette page: arts. 1 to 62 without the annex (new chapter 7.1 of Book 1)](sources/be-2024009613-gazette-article.md) | VERIFIED | EXTRACTED | 195 |
+| [Flemish Government decree of 6 December 2024 amending VLAREBO, the decree of 12 December 2008 on title XVI of the decree of 5 April 1995, and VLAREL, NUMAC 2024011752, Gazette text](sources/be-2024011752-gazette-article.md) | VERIFIED | EXTRACTED | 56 |
+| [Brussels ministerial decree of 18 June 2025 delegating powers and signatures under arts. 84 to 86 of the ordinance of 3 May 2018 on works on the public road, NUMAC 2025004846, Gazette text](sources/be-2025004846-gazette-article.md) | VERIFIED | EXTRACTED | 13 |
+| [Notice adapting on 1 January 2026 the wage amounts of the Employment Contracts Act of 3 July 1978 (art. 131), NUMAC 2025203331, original Dutch Gazette page](sources/be-2025203331-gazette-article.md) | VERIFIED | EXTRACTED | 3 |
 | [The Belgian act transposing Directive (EU) 2024/2853 on liability for defective products (transposition deadline 9 December 2026), presumably amending Civil Code Book 6, arts. 6.41 to 6.53](sources/belgian-product-liability-transposition-2024-2853.md) | EXISTENCE_UNCONFIRMED | NO_COPY | 0 |
 | [Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act), Justel consolidated text](sources/breyne-act-1971.md) | VERIFIED | EXTRACTED | 32 |
+| [Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act), Justel consolidated text, new copy with readable characters](sources/breyne-act-1971-recopy-2026-12.md) | VERIFIED | EXTRACTED | 32 |
 | [Royal decree of 21 October 1971 implementing the Breyne Act of 9 July 1971, consolidated](sources/breyne-royal-decree-1971.md) | VERIFIED | EXTRACTED | 15 |
 | [Brussels electricity distribution technical regulation, coordinated version at 1 April 2026 with the changes of Brugel decisions 305 and 380 marked, published by Brugel, Dutch](sources/brugel-electricity-technical-regulation-2026-nl.md) | VERIFIED | EXTRACTED | 892 |
 | [Ordinance of 2 May 2013, Brussels Code of Air, Climate and Energy Management (arts. 3.2.16 to 3.2.26, 3.4.1/1), consolidated](sources/brussels-air-climate-energy-code-2013.md) | VERIFIED | EXTRACTED | 410 |
@@ -536,6 +541,7 @@ Sources: 1415. Passage ranges: 174393.
 | [Brussels ordinance of 20 June 2013 on a use of pesticides compatible with the sustainable development of the Brussels-Capital Region, Justel consolidated text](sources/brussels-pesticides-ordinance-2013-06-20.md) | VERIFIED | EXTRACTED | 57 |
 | [Brussels government decree of 31 March 2017 on the basic examination, initial training and continuing training for the phytolicence, Justel consolidated text](sources/brussels-phytolicence-training-decree-2017-03-31.md) | VERIFIED | EXTRACTED | 42 |
 | [Brussels Planning Code (BWRO/CoBAT) of 9 April 2004, Justel consolidated text](sources/brussels-planning-code-cobat-2004.md) | VERIFIED | EXTRACTED | 734 |
+| [Brussels Planning Code (BWRO/CoBAT) of 9 April 2004, Justel consolidated text, new copy with readable characters](sources/brussels-planning-code-cobat-2004-recopy-2026-12.md) | VERIFIED | EXTRACTED | 734 |
 | [Brussels government decree of 6 June 2024 regulating the use of plant protection products other than low-risk ones, adding conditions of use to the derogations of art. 9 of the ordinance of 20 June 2013 and amending the decree of 16 July 2015, Justel consolidated text](sources/brussels-plant-protection-low-risk-decree-2024-06-06.md) | VERIFIED | EXTRACTED | 22 |
 | [Brussels government decree of 29 August 2024 on the Brussels Code of the public road, consolidated](sources/brussels-public-road-code-2024.md) | FUTURE_EFFECTIVE | EXTRACTED | 62 |
 | [Brussels ordinance of 3 May 2018 on works on the public road, Justel consolidated text](sources/brussels-public-road-works-ordinance-2018.md) | VERIFIED | EXTRACTED | 203 |
@@ -609,6 +615,7 @@ Sources: 1415. Passage ranges: 174393.
 | [Royal decree of 8 July 2025 amending royal decrees nos. 1, 8 and 44 on structured electronic invoicing (Peppol BIS over Peppol, royal decree no. 1, art. 13ter; fine for lacking the means)](sources/e-invoicing-royal-decree-2025-07-08.md) | VERIFIED | EXTRACTED | 41 |
 | [Act of 26 March 2018 on strengthening economic growth and social cohesion, Justel text](sources/economic-growth-social-cohesion-act-2018-03-26.md) | VERIFIED | EXTRACTED | 186 |
 | [Code of Economic Law of 28 February 2013, Justel consolidated text (art. III.86: keeping of books and records)](sources/economic-law-code-2013.md) | VERIFIED | EXTRACTED | 2795 |
+| [Code of Economic Law of 28 February 2013, Justel consolidated text, new copy with readable characters, without the annex to book XIV and four images](sources/economic-law-code-2013-recopy-2026-12.md) | VERIFIED | EXTRACTED | 2802 |
 | [Notice 2012/C 394/12 listing the EEA Joint Committee decisions whose constitutional requirements (EEA Agreement art. 103) were fulfilled, with their dates of entry into force (including Decision 76/2011: 1 June 2012)](sources/eea-constitutional-requirements-fulfilled-notice-2012-c-394-12.md) | VERIFIED | EXTRACTED | 2 |
 | [EEA Joint Committee Decision No 101/2015 of 30 April 2015 amending Annex VI (social security) to take in Regulations (EU) No 1372/2013 and No 1368/2014](sources/eea-joint-committee-decision-101-2015.md) | VERIFIED | EXTRACTED | 5 |
 | [EEA Joint Committee Decision No 14/2013 of 1 February 2013 amending Annex VI (social security) to take in Regulation (EU) No 465/2012](sources/eea-joint-committee-decision-14-2013.md) | VERIFIED | EXTRACTED | 5 |
@@ -727,6 +734,7 @@ Sources: 1415. Passage ranges: 174393.
 | [Flemish ministerial decree of 29 October 2024 amending the ministerial decree of 28 December 2018 on energy performance (art. 9 replaces annex 18/4 from 1 July 2025), as published in the Belgian Official Gazette of 8 November 2024, first edition (excerpt: PDF pages 2 to 8, printed pages 125724 to 125730)](sources/flemish-epb-ministerial-decree-2024-10-29-gazette.md) | VERIFIED | EXTRACTED | 56 |
 | [Flemish government decree of 20 December 2013 on protecting road infrastructure during exceptional transport, consolidated](sources/flemish-exceptional-transport-road-protection-decree-2013.md) | VERIFIED | EXTRACTED | 38 |
 | [Flemish government decree of 20 December 2013 on protecting road infrastructure during exceptional transport, consolidated French translation](sources/flemish-exceptional-transport-road-protection-decree-2013-fr.md) | VERIFIED | EXTRACTED | 38 |
+| [Flemish Expropriation Decree of 24 February 2017, NUMAC 2017040219, Codex document 1028180, not annotated: arts. 1 to 125](sources/flemish-expropriation-decree-2017-codex.md) | VERIFIED | EXTRACTED | 260 |
 | [Flemish government decree of 26 April 2024 amending the decree of 7 December 2018 on foreign workers, data to be supplied by subcontractors (inserts arts. 79/1 and 79/2) (Codex Vlaanderen open data)](sources/flemish-foreign-workers-amendment-2024-04-26.md) | VERIFIED | EXTRACTED | 4 |
 | [Belgian Official Gazette of 4 June 2024, first edition, with the Flemish government decree of 26 April 2024 on data to be supplied by subcontractors as first published (excerpt: PDF pages 33 to 36, pp. 70069 to 70072, Dutch and French)](sources/flemish-foreign-workers-amendment-2024-04-26-gazette.md) | VERIFIED | EXTRACTED | 25 |
 | [Flemish government decree of 20 December 2024 amending art. 2 of the decree of 26 April 2024 (data to be supplied by subcontractors): replaces "2025" by "2026", so arts. 6 and 8, 2° of the decree of 27 October 2023 and the decree of 26 April 2024 enter into force on 1 January 2026; in force 31 December 2024 (Gazette 10 January 2025, p. 1524, numac 2025000043) (Codex Vlaanderen open data)](sources/flemish-foreign-workers-amendment-2024-12-20.md) | VERIFIED | EXTRACTED | 4 |
@@ -995,6 +1003,7 @@ Sources: 1415. Passage ranges: 174393.
 | [Royal decree of 3 May 1999 setting the normal wage for art. 51, par. 7, third and fourth paragraphs of the Employment Contracts Act](sources/normal-wage-economic-unemployment-royal-decree-1999-05-03.md) | VERIFIED | EXTRACTED | 12 |
 | [Act of 3 June 2026 amending art. 37/2 of the Employment Contracts Act on notice periods for up to six months of seniority, in force 1 August 2026, Justel consolidated text](sources/notice-periods-act-2026-06-03.md) | VERIFIED | EXTRACTED | 19 |
 | [Act of 26 June 1963 establishing an Order of Architects, Justel consolidated text](sources/order-of-architects-act-1963-06-26.md) | VERIFIED | EXTRACTED | 94 |
+| [VLAREM I, annex 1: list of installations considered a nuisance, unofficial EMIS consolidation of 31 May 2015 published by OVAM, historical](sources/ovam-vlarem-i-annex1-2015-05-31.md) | SECONDARY_SOURCE | EXTRACTED | 651 |
 | [Royal decree of 18 August 2025 amending annex III of the RD/CIT 92 on overtime](sources/overtime-annex-iii-royal-decree-2025-08-18.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 3 June 2007 implementing arts. 154bis, third paragraph, and 275^1, fourth paragraph, of the Income Tax Code 1992 (overtime relief), Justel consolidated text](sources/overtime-relief-royal-decree-2007-06-03.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree of 22 July 2026 amending the RD/CIT 92 on the withholding exemption for overtime and seasonal fruit and vegetable workers (art. 275^13 CIT 92)](sources/overtime-withholding-royal-decree-2026-07-22.md) | VERIFIED | EXTRACTED | 22 |
@@ -1250,6 +1259,7 @@ Sources: 1415. Passage ranges: 174393.
 | [Royal decree of 11 February 2014 on the electronic registration of presence on temporary or mobile worksites](sources/royal-decree-2014-02-11.md) | VERIFIED | EXTRACTED | 49 |
 | [Royal decree of 20 December 2019 executing the Code on amicable and forced recovery, arts. 4 to 6 (payment, certificate, refund), FisconetPlus](sources/royal-decree-2019-12-20.md) | VERIFIED | EXTRACTED | 60 |
 | [Royal decree of 7 April 2023 on basic safety training for temporary or mobile construction sites, Justel consolidated text](sources/royal-decree-2023-04-07.md) | VERIFIED | EXTRACTED | 19 |
+| [Royal decree of 7 April 2023 on basic safety training for temporary or mobile construction sites, Justel text, new copy with readable characters](sources/royal-decree-2023-04-07-recopy-2026-12.md) | VERIFIED | EXTRACTED | 19 |
 | [Royal decree of 17 July 2024 on paying, assigning and refunding the RSVZ withholding (arts. 53bis/1-53bis/5 RD 19 December 1967)](sources/royal-decree-2024-07-17.md) | VERIFIED | EXTRACTED | 16 |
 | [Royal decree of 7 January 2025: sections 2 to 4 of chapter 11 and art. 178 of the Act of 15 May 2024 in force on 1 January 2025](sources/royal-decree-2025-01-07.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 7 January 2025: sections 2 to 4 of chapter 11 and art. 178 of the Act of 15 May 2024 in force on 1 January 2025, new copy with readable characters](sources/royal-decree-2025-01-07-recopy-2026-12.md) | VERIFIED | EXTRACTED | 12 |

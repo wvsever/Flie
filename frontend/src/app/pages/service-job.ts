@@ -11,7 +11,7 @@ import { VisitForm, type VisitFields } from './visit-form';
 
 export type JobVisit = Pick<
   ApplianceVisit,
-  'id' | 'doneOn' | 'kind' | 'refrigerant' | 'quantityGrams' | 'reason' | 'findings'
+  'id' | 'doneOn' | 'kind' | 'refrigerant' | 'quantityGrams' | 'reason' | 'findings' | 'parts'
 >;
 export interface JobRepair {
   readonly id: string;
@@ -269,9 +269,18 @@ export default class ServiceJob extends SiteLogPage<JobPage> {
   }
 
   protected visitFacts(visit: Shown<JobVisit>): string {
-    return [visit.refrigerant, this.amount(visit.quantityGrams, 'kg'), visit.reason, visit.findings]
-      .filter((part) => part !== null)
-      .join(' · ');
+    return (
+      [
+        visit.refrigerant,
+        this.amount(visit.quantityGrams, 'kg'),
+        visit.reason,
+        visit.findings,
+        visit.parts,
+      ]
+        // A visit the phone kept from an earlier version has no parts at all.
+        .filter(Boolean)
+        .join(' · ')
+    );
   }
 
   protected set(field: keyof Draft, value: string): void {
