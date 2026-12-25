@@ -1,0 +1,1841 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d8389abc1bdb4b18df568db1",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-58"
+  },
+  "baseCommit": "025ad299b6203a19c0db83e39851e8e05743697e",
+  "startedAt": "2026-12-24T06:53:10Z",
+  "completedAt": "2026-12-24T07:05:06Z",
+  "assigned": [
+    "lk-061d26a7-f566-4256-8da1-4f08c1e81c6a",
+    "lk-0c91575b-58c8-483a-95cd-1c84782bdeee",
+    "lk-1092ff93-de3f-4628-9dae-57cba45d6352",
+    "lk-115fdea8-f702-435a-9dbb-8ed4b5a84d6a",
+    "lk-14afeed7-d53a-4ab0-ad73-c3e34a8c59d3",
+    "lk-2f6c7146-471c-40f7-97d3-829e1a202221",
+    "lk-55534ae7-b580-4699-9eee-cdc696f70be2",
+    "lk-6920ef08-db52-4e52-8b30-ff63560f004e",
+    "lk-6caba8a8-2ada-4afc-b61c-f8724ccacaae",
+    "lk-6dacfecb-7b9b-45d6-9995-9f88e62f2967",
+    "lk-7b1e83f6-aa78-43ab-a70b-b8c88a3b69e9",
+    "lk-7e78c83e-7bb7-4020-8d3a-16d53ab93002",
+    "lk-84261dc1-fba2-4eb2-9771-cb275b282465",
+    "lk-9981e677-e7f0-4971-8ebd-c498a60a5f2e",
+    "lk-a1c6e7c6-7ac2-4f76-92a3-3de4b7af1b8a",
+    "lk-a5f51886-3a23-4f97-8aa5-82601328c5f8",
+    "lk-adccbd4f-5343-4c40-8df8-b63d7e2ce3ce",
+    "lk-b4e693d7-776c-47ca-8ad7-83c9ce334b1b",
+    "lk-bd148a59-5caa-481e-80c1-1424462789f5",
+    "lk-d84c0e77-d96e-4995-ab89-2a0760cfcbbc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-061d26a7-f566-4256-8da1-4f08c1e81c6a",
+      "inputSha256": "24a11ad0b72021f7ba3740552551d130790cec28343dd20a2a0554c30d9b8aad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary, not wrong for today: art. 5.2.1.8 applies in the quoted version from 23 February 2017. The date 3 November 2026 comes only from annex 1 rubric 2; the decree of 1 October 2026 did not change the quoted heading or the scope of rubric 2.2.2 on which the record relies.",
+          "resolution": "OPEN",
+          "proposedCorrection": "2017-02-23, or say in the note that the rule itself applies from 23 February 2017.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e4", "e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eb67bfe8b0386b47b4a2c57d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac30620cb234643a5700ce14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b395f0fd83c866e1c5777d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f6c27e7fe7fd740188e995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829ca3649e674234ee115dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d962927103e28698ba772ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e0fb7c6da089eb59498de1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2813122220ef653add589ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-450bcef7eaa7ec2123293f4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7e58c62cdddecebd16b2acf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (only the Codex Vlaanderen texts were read)",
+        "Live Codex versions of the VLAREM II articles after the archived copy of 13 December 2026"
+      ],
+      "notes": "Start date checked against the version markers of every quoted passage and its context. The archived VLAREM II copies of 10 and 13 December 2026 were compared for transitional and later versions. Limitations that mention earlier reviews concern a parent or parallel record, or no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "24a11ad0b72021f7ba3740552551d130790cec28343dd20a2a0554c30d9b8aad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region. Applies to a construction company as operator of a classified installation at its depot, workshop or yard; whether a given site is classified was not assessed.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-d6c12e1c-9674-46c8-829e-599379e9cec3": "efc138d83bb6481a99cec36f7d16f5e500b25e7799e26f4efbcce9bea22f4a34"
+      }
+    },
+    {
+      "propositionId": "lk-0c91575b-58c8-483a-95cd-1c84782bdeee",
+      "inputSha256": "e296781febda7749b390d9c0556def031ced9fdc1635663bbe4d8c2c1ab5f679",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary, not wrong for today: art. 5.17.4.1.6 applies from 23 February 2017. The version of art. 5.17.4.3.19 from 6 December 2026 results from art. 4 of the technical amending decree of 16 October 2026, which only replaced article numbers in § 7. The quoted §§ 1, 3 and 6 were not amended by it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "2017-02-23, with the note that existing storage with less strict conditions had until 1 June 2018 (art. 3.2.3.3).",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e12", "e13", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f72d359089d3cf56e9ec0cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014c2f795b109e0e7507ffa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-197aefc9cb343bca65084472",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12f9ee81d16646acd937415a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648af40d7f95eb3afd58f2c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5b7b6cf6e9d373ed70a5f8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf07eeeec4bfe8f8acb5bee5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4dbfe22fa7a2198b2b48bf1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37bd316972335af936c808b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-149f67a94539ff1cf9090106",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f4f9d1c26069a75f657aa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5afc6a8316345afa73777828",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d1b6525b1e1bc812229b220",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc4532a46ae34281904ad981",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9a210e837452422877c7c3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86f57fe74be19f2c7f4a4ee3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca8ab011699a36bf880a2977",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f7ede0f5794009c4d2c16de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-547f0786e1f04932729c69b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (only the Codex Vlaanderen texts were read)",
+        "Live Codex versions of the VLAREM II articles after the archived copy of 13 December 2026"
+      ],
+      "notes": "Start date checked against the version markers of every quoted passage and its context. The archived VLAREM II copies of 10 and 13 December 2026 were compared for transitional and later versions. Not blind: the bundle or a limitation discloses an earlier reviewer conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "e296781febda7749b390d9c0556def031ced9fdc1635663bbe4d8c2c1ab5f679",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region. Applies to a construction company as operator of a classified installation at its depot, workshop or yard; whether a given site is classified was not assessed.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-1092ff93-de3f-4628-9dae-57cba45d6352",
+      "inputSha256": "0f501b14efee9b23e5c0e7c2c0d6d68962a610e9ed9f89072c903f4814a60382",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary, not wrong for today: art. 5.2.1.8 applies in the quoted version from 23 February 2017. The date 3 November 2026 comes only from annex 1 rubric 2; the decree of 1 October 2026 did not change the quoted heading or the scope of rubric 2.2.2 on which the record relies.",
+          "resolution": "OPEN",
+          "proposedCorrection": "2017-02-23, or say in the note that the rule itself applies from 23 February 2017.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9779e79e83c4c2b503636ee1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb67bfe8b0386b47b4a2c57d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac30620cb234643a5700ce14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f6c27e7fe7fd740188e995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829ca3649e674234ee115dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d962927103e28698ba772ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e0fb7c6da089eb59498de1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2813122220ef653add589ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-450bcef7eaa7ec2123293f4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7e58c62cdddecebd16b2acf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (only the Codex Vlaanderen texts were read)",
+        "Live Codex versions of the VLAREM II articles after the archived copy of 13 December 2026"
+      ],
+      "notes": "Start date checked against the version markers of every quoted passage and its context. The archived VLAREM II copies of 10 and 13 December 2026 were compared for transitional and later versions. Not blind: the bundle or a limitation discloses an earlier reviewer conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "0f501b14efee9b23e5c0e7c2c0d6d68962a610e9ed9f89072c903f4814a60382",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region. Applies to a construction company as operator of a classified installation at its depot, workshop or yard; whether a given site is classified was not assessed.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-d6c12e1c-9674-46c8-829e-599379e9cec3": "efc138d83bb6481a99cec36f7d16f5e500b25e7799e26f4efbcce9bea22f4a34"
+      }
+    },
+    {
+      "propositionId": "lk-115fdea8-f702-435a-9dbb-8ed4b5a84d6a",
+      "inputSha256": "cf92a7f3ee8a0a23f87265317959ff9efd45d78e7736904f9cb87015f541f437",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary, not wrong for today: the quoted article applies from 1 June 2015. The date 3 November 2026 comes only from annex 1 rubric 17.1.2.1, where the decree of 1 October 2026 only added code M2 to class 1; the thresholds and scope did not change.",
+          "resolution": "OPEN",
+          "proposedCorrection": "2015-06-01 for new stores; for stores existing on 1 June 2015 with less strict conditions, 1 June 2016 (art. 3.2.3.3).",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1c3a53cf2b33ec7312251a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a03fb132ad38e2ea968c673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fe9356377841d6e67e8801d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (only the Codex Vlaanderen texts were read)",
+        "Live Codex versions of the VLAREM II articles after the archived copy of 13 December 2026"
+      ],
+      "notes": "Start date checked against the version markers of every quoted passage and its context. The archived VLAREM II copies of 10 and 13 December 2026 were compared for transitional and later versions. Limitations that mention earlier reviews concern a parent or parallel record, or no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "cf92a7f3ee8a0a23f87265317959ff9efd45d78e7736904f9cb87015f541f437",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region. Applies to a construction company as operator of a classified installation at its depot, workshop or yard; whether a given site is classified was not assessed.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-14afeed7-d53a-4ab0-ad73-c3e34a8c59d3",
+      "inputSha256": "d5510b37d76a23b66725666723e4ba2c48f2dcece14116eb3df1b29e1ffdae8a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary, not wrong for today: the quoted article applies from 1 June 2015. The date 3 November 2026 comes only from annex 1 rubric 17.1.2.1, where the decree of 1 October 2026 only added code M2 to class 1; the thresholds and scope did not change.",
+          "resolution": "OPEN",
+          "proposedCorrection": "2015-06-01 for new stores; for stores existing on 1 June 2015 with less strict conditions, 1 June 2016 (art. 3.2.3.3).",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5d8db85054efe8ad7c1ca11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0607c44cfb492fa8d2966c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1c3a53cf2b33ec7312251a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a03fb132ad38e2ea968c673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-573066ce750d2ea496e6145b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c85f0e9aabdb92f84780e21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (only the Codex Vlaanderen texts were read)",
+        "Live Codex versions of the VLAREM II articles after the archived copy of 13 December 2026"
+      ],
+      "notes": "Start date checked against the version markers of every quoted passage and its context. The archived VLAREM II copies of 10 and 13 December 2026 were compared for transitional and later versions. Limitations that mention earlier reviews concern a parent or parallel record, or no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "d5510b37d76a23b66725666723e4ba2c48f2dcece14116eb3df1b29e1ffdae8a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region. Applies to a construction company as operator of a classified installation at its depot, workshop or yard; whether a given site is classified was not assessed.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2f6c7146-471c-40f7-97d3-829e1a202221",
+      "inputSha256": "0ee8812502d371cedeff466303b49ab4f488c20ec250b42fc248fe85cd120a81",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ee8aba5c441d8fc671e6bfe0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1642a97111fc44b1195a540",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cae31b858a531cfc312ddef3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a977df353f32fb392cca35ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (only the Codex Vlaanderen texts were read)",
+        "Live Codex versions of the VLAREM II articles after the archived copy of 13 December 2026"
+      ],
+      "notes": "Start date checked against the version markers of every quoted passage and its context. The archived VLAREM II copies of 10 and 13 December 2026 were compared for transitional and later versions. Limitations that mention earlier reviews concern a parent or parallel record, or no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "0ee8812502d371cedeff466303b49ab4f488c20ec250b42fc248fe85cd120a81",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region. Applies to a construction company as operator of a classified installation at its depot, workshop or yard; whether a given site is classified was not assessed.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-55534ae7-b580-4699-9eee-cdc696f70be2",
+      "inputSha256": "7e0b4b01340ecb3d9dd99eb6622e39eb41ff5790f43a7843818bb1591ffc1cbf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary, not wrong for today: the quoted article applies from 1 June 2015. The date 3 November 2026 comes only from annex 1 rubric 17.1.2.1, where the decree of 1 October 2026 only added code M2 to class 1; the thresholds and scope did not change.",
+          "resolution": "OPEN",
+          "proposedCorrection": "2015-06-01 for new stores; for stores existing on 1 June 2015 with less strict conditions, 1 June 2016 (art. 3.2.3.3).",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a03fb132ad38e2ea968c673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fe9356377841d6e67e8801d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60ef837594079c0fe21bc77b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (only the Codex Vlaanderen texts were read)",
+        "Live Codex versions of the VLAREM II articles after the archived copy of 13 December 2026"
+      ],
+      "notes": "Start date checked against the version markers of every quoted passage and its context. The archived VLAREM II copies of 10 and 13 December 2026 were compared for transitional and later versions. Limitations that mention earlier reviews concern a parent or parallel record, or no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "7e0b4b01340ecb3d9dd99eb6622e39eb41ff5790f43a7843818bb1591ffc1cbf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region. Applies to a construction company as operator of a classified installation at its depot, workshop or yard; whether a given site is classified was not assessed.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6920ef08-db52-4e52-8b30-ff63560f004e",
+      "inputSha256": "13c211456d8364a8c1943363c2a0db59407ff5d452154e3ec0ff41b387ce931e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary, not wrong for today: art. 5.2.1.8 applies in the quoted version from 23 February 2017. The date 3 November 2026 comes only from annex 1 rubric 2; the decree of 1 October 2026 did not change the quoted heading or the scope of rubric 2.2.2 on which the record relies.",
+          "resolution": "OPEN",
+          "proposedCorrection": "2017-02-23, or say in the note that the rule itself applies from 23 February 2017.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac30620cb234643a5700ce14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b395f0fd83c866e1c5777d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b70820741ca5e660a7fa0f68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f6c27e7fe7fd740188e995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829ca3649e674234ee115dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d962927103e28698ba772ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e0fb7c6da089eb59498de1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2813122220ef653add589ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-450bcef7eaa7ec2123293f4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7e58c62cdddecebd16b2acf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (only the Codex Vlaanderen texts were read)",
+        "Live Codex versions of the VLAREM II articles after the archived copy of 13 December 2026"
+      ],
+      "notes": "Start date checked against the version markers of every quoted passage and its context. The archived VLAREM II copies of 10 and 13 December 2026 were compared for transitional and later versions. Limitations that mention earlier reviews concern a parent or parallel record, or no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "13c211456d8364a8c1943363c2a0db59407ff5d452154e3ec0ff41b387ce931e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region. Applies to a construction company as operator of a classified installation at its depot, workshop or yard; whether a given site is classified was not assessed.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-d6c12e1c-9674-46c8-829e-599379e9cec3": "efc138d83bb6481a99cec36f7d16f5e500b25e7799e26f4efbcce9bea22f4a34"
+      }
+    },
+    {
+      "propositionId": "lk-6caba8a8-2ada-4afc-b61c-f8724ccacaae",
+      "inputSha256": "56be3d52c77e23762c6514b5e3c255790493e2b36a7fe38417f5b114e8ec3cb0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary, not wrong for today: the quoted article applies from 1 June 2015. The date 3 November 2026 comes only from annex 1 rubric 17.1.2.1, where the decree of 1 October 2026 only added code M2 to class 1; the thresholds and scope did not change. The record quotes the M2 row, so the date fits that quote, but the duty does not depend on code M2.",
+          "resolution": "OPEN",
+          "proposedCorrection": "2015-06-01 for new stores; for stores existing on 1 June 2015 with less strict conditions, 1 June 2016 (art. 3.2.3.3).",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e2", "e14", "e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9c10cae8657cc8bda992cb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2631623fb3c5a7b09c7133a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85fb285e0fb4d786b5312277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33beaf826a54583fdf10ff9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-950dbf47c240ce4bd0e433d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e03e56d50c8a497c5ab9568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5d8db85054efe8ad7c1ca11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-691f6a9b1154ac250f77b9fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3e01938b5fe3a1c359a0a06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10fad79515353d4647bd3442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed5043d2ae17b4de0d109a53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-573066ce750d2ea496e6145b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c85f0e9aabdb92f84780e21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (only the Codex Vlaanderen texts were read)",
+        "Live Codex versions of the VLAREM II articles after the archived copy of 13 December 2026"
+      ],
+      "notes": "Start date checked against the version markers of every quoted passage and its context. The archived VLAREM II copies of 10 and 13 December 2026 were compared for transitional and later versions. Not blind: the bundle or a limitation discloses an earlier reviewer conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "56be3d52c77e23762c6514b5e3c255790493e2b36a7fe38417f5b114e8ec3cb0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region. Applies to a construction company as operator of a classified installation at its depot, workshop or yard; whether a given site is classified was not assessed.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6dacfecb-7b9b-45d6-9995-9f88e62f2967",
+      "inputSha256": "f536d5805f381963b41580a31c54e282355df257798e596cd95cda120f0a4f62",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary, not wrong for today: art. 5.2.1.8 applies in the quoted version from 23 February 2017. The date 3 November 2026 comes only from annex 1 rubric 2; the decree of 1 October 2026 did not change the quoted heading or the scope of rubric 2.2.2 on which the record relies.",
+          "resolution": "OPEN",
+          "proposedCorrection": "2017-02-23, or say in the note that the rule itself applies from 23 February 2017.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e4", "e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9779e79e83c4c2b503636ee1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb67bfe8b0386b47b4a2c57d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac30620cb234643a5700ce14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f6c27e7fe7fd740188e995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829ca3649e674234ee115dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d962927103e28698ba772ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e0fb7c6da089eb59498de1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2813122220ef653add589ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-450bcef7eaa7ec2123293f4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7e58c62cdddecebd16b2acf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (only the Codex Vlaanderen texts were read)",
+        "Live Codex versions of the VLAREM II articles after the archived copy of 13 December 2026"
+      ],
+      "notes": "Start date checked against the version markers of every quoted passage and its context. The archived VLAREM II copies of 10 and 13 December 2026 were compared for transitional and later versions. Limitations that mention earlier reviews concern a parent or parallel record, or no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "f536d5805f381963b41580a31c54e282355df257798e596cd95cda120f0a4f62",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region. Applies to a construction company as operator of a classified installation at its depot, workshop or yard; whether a given site is classified was not assessed.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-d6c12e1c-9674-46c8-829e-599379e9cec3": "efc138d83bb6481a99cec36f7d16f5e500b25e7799e26f4efbcce9bea22f4a34"
+      }
+    },
+    {
+      "propositionId": "lk-7b1e83f6-aa78-43ab-a70b-b8c88a3b69e9",
+      "inputSha256": "c15bcc40688b03f84e32f15521019f1934372584ddebbbfe843d619a6fb0f548",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary, not wrong for today: art. 5.12.0.2 applies in the quoted version from 12 December 2022. The date 3 November 2026 comes only from the annex 1 passage \"Rubriek 10 tot 15.6\". The decree of 1 October 2026 amended rubrics 12.1.1, 12.1.2 and 12.4 and added 12.6, but not the quoted rubric 12.2.",
+          "resolution": "OPEN",
+          "proposedCorrection": "2022-12-12, or say in the note that the rule itself applies from 12 December 2022.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e5"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note calls the date-giving passage \"Art. 5.59.1.2\". That is a mechanical index label; the passage is annex 1 (classification list), \"Rubriek 10 tot 15.6\".",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 1, rubric 12, as the date-giving text.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc719c6bfb40c75903eb283e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3321800c21df08a9860a0152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45df23815e2ad8b4fc5a0050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bbafd93063866bf37a58586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3907a264618b643191ed40f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329b06dbff83aec5966ce0bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cdd80be9a58f8f4dc226cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (only the Codex Vlaanderen texts were read)",
+        "Live Codex versions of the VLAREM II articles after the archived copy of 13 December 2026"
+      ],
+      "notes": "Start date checked against the version markers of every quoted passage and its context. The archived VLAREM II copies of 10 and 13 December 2026 were compared for transitional and later versions. Limitations that mention earlier reviews concern a parent or parallel record, or no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "c15bcc40688b03f84e32f15521019f1934372584ddebbbfe843d619a6fb0f548",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region. Applies to a construction company as operator of a classified installation at its depot, workshop or yard; whether a given site is classified was not assessed.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-831591eb-6f3d-4ff7-a21b-da9c95de48c7": "6bc568f09f6132ca304fc2625dbfb35ff917df729a186e8e2114948dd3283f58"
+      }
+    },
+    {
+      "propositionId": "lk-7e78c83e-7bb7-4020-8d3a-16d53ab93002",
+      "inputSha256": "6ac89ac15328769d1d0eb0896ef3b88944f1490c321f8f245df6ab6cdef99939",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is too early for part of the installations covered. Art. 3.2.3.3 lists art. 5.17.3.3.3 among the rules that apply to existing storage only from 1 June 2018, where the running conditions were less strict. Existing storage is storage permitted, notified or present on 1 June 2015 (art. 3.2.3.1). The record gives 23 February 2017 for every fixed tank and does not mention this split entry into force, nor that stricter or derogating permit conditions continue (arts. 3.2.3.2 and 3.2.3.4).",
+          "resolution": "OPEN",
+          "proposedCorrection": "State both dates: 2017-02-23 for new stores; 2018-06-01 for storage existing on 1 June 2015 with less strict running conditions. If only one date is possible, use 2018-06-01 and explain it in the note. Quote art. 3.2.3.3.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "missingSource": "VLAREM II arts. 3.2.3.1 to 3.2.3.4 (archived in flemish-vlarem-ii-1995, not quoted by the record)"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-58d00983b70148a53179f1fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40254d6378318b79cb429433",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ec796e74e46ce39361fe3e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59aa0bc3814fc6be0d9a62a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8650d85109c6ddb841583765",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1c7d90d00c103fc8f7291b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10fad79515353d4647bd3442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed5043d2ae17b4de0d109a53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d69ebd45935f092cf6ad895",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89118c2d3f09955af212ff02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9117f6a10a717232d14646b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7bb7622496979dfc4c63119",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-691f6a9b1154ac250f77b9fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (only the Codex Vlaanderen texts were read)",
+        "Live Codex versions of the VLAREM II articles after the archived copy of 13 December 2026"
+      ],
+      "notes": "Start date checked against the version markers of every quoted passage and its context. The archived VLAREM II copies of 10 and 13 December 2026 were compared for transitional and later versions. Not blind: the bundle or a limitation discloses an earlier reviewer conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "6ac89ac15328769d1d0eb0896ef3b88944f1490c321f8f245df6ab6cdef99939",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region. Applies to a construction company as operator of a classified installation at its depot, workshop or yard; whether a given site is classified was not assessed.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-84261dc1-fba2-4eb2-9771-cb275b282465",
+      "inputSha256": "4edfe7cc6fff43b3dd5ec2b146c4785e4d7d49fd7b1fe61c8bfd560f2f002562",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary, not wrong for today: art. 5.12.0.2 applies in the quoted version from 12 December 2022. The date 3 November 2026 comes only from the annex 1 passage \"Rubriek 10 tot 15.6\". The decree of 1 October 2026 amended rubrics 12.1.1, 12.1.2 and 12.4 and added 12.6, but not the quoted rubric 12.2.",
+          "resolution": "OPEN",
+          "proposedCorrection": "2022-12-12, or say in the note that the rule itself applies from 12 December 2022.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note calls the date-giving passage \"Art. 5.59.1.2\". That is a mechanical index label; the passage is annex 1 (classification list), \"Rubriek 10 tot 15.6\".",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 1, rubric 12, as the date-giving text.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc719c6bfb40c75903eb283e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3321800c21df08a9860a0152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45df23815e2ad8b4fc5a0050",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bbafd93063866bf37a58586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3907a264618b643191ed40f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329b06dbff83aec5966ce0bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cdd80be9a58f8f4dc226cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e012a4dc4b62d959ec8faaf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (only the Codex Vlaanderen texts were read)",
+        "Live Codex versions of the VLAREM II articles after the archived copy of 13 December 2026"
+      ],
+      "notes": "Start date checked against the version markers of every quoted passage and its context. The archived VLAREM II copies of 10 and 13 December 2026 were compared for transitional and later versions. Limitations that mention earlier reviews concern a parent or parallel record, or no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "4edfe7cc6fff43b3dd5ec2b146c4785e4d7d49fd7b1fe61c8bfd560f2f002562",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region. Applies to a construction company as operator of a classified installation at its depot, workshop or yard; whether a given site is classified was not assessed.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-635c6e28-07d0-43d3-9f7b-3dfae4cc4712": "aa1b44360d83e2c51e40df892f655cf77197502a460034c18cdf0f7d257e7942",
+        "lk-831591eb-6f3d-4ff7-a21b-da9c95de48c7": "6bc568f09f6132ca304fc2625dbfb35ff917df729a186e8e2114948dd3283f58"
+      }
+    },
+    {
+      "propositionId": "lk-9981e677-e7f0-4971-8ebd-c498a60a5f2e",
+      "inputSha256": "a15051f2e8477e0e174ef6c558924eb45b6a124129d9a93711721ef9aa953715",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary, not wrong for today: art. 5.12.0.2 applies in the quoted version from 12 December 2022. The date 3 November 2026 comes only from the annex 1 passage \"Rubriek 10 tot 15.6\". The decree of 1 October 2026 amended rubrics 12.1.1, 12.1.2 and 12.4 and added 12.6, but not the quoted rubric 12.2.",
+          "resolution": "OPEN",
+          "proposedCorrection": "2022-12-12, or say in the note that the rule itself applies from 12 December 2022.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e5"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note calls the date-giving passage \"Art. 5.59.1.2\". That is a mechanical index label; the passage is annex 1 (classification list), \"Rubriek 10 tot 15.6\".",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 1, rubric 12, as the date-giving text.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc719c6bfb40c75903eb283e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3321800c21df08a9860a0152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45df23815e2ad8b4fc5a0050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bbafd93063866bf37a58586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3907a264618b643191ed40f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329b06dbff83aec5966ce0bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cdd80be9a58f8f4dc226cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (only the Codex Vlaanderen texts were read)",
+        "Live Codex versions of the VLAREM II articles after the archived copy of 13 December 2026"
+      ],
+      "notes": "Start date checked against the version markers of every quoted passage and its context. The archived VLAREM II copies of 10 and 13 December 2026 were compared for transitional and later versions. Limitations that mention earlier reviews concern a parent or parallel record, or no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "a15051f2e8477e0e174ef6c558924eb45b6a124129d9a93711721ef9aa953715",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region. Applies to a construction company as operator of a classified installation at its depot, workshop or yard; whether a given site is classified was not assessed.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-831591eb-6f3d-4ff7-a21b-da9c95de48c7": "6bc568f09f6132ca304fc2625dbfb35ff917df729a186e8e2114948dd3283f58"
+      }
+    },
+    {
+      "propositionId": "lk-a1c6e7c6-7ac2-4f76-92a3-3de4b7af1b8a",
+      "inputSha256": "ca00dde8d9a6030dc61c41dcf53af64ec40373a479bc092ca9960f7b37561811",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary, not wrong for today: art. 5.2.1.8 applies in the quoted version from 23 February 2017. The date 3 November 2026 comes only from annex 1 rubric 2; the decree of 1 October 2026 did not change the quoted heading or the scope of rubric 2.2.2 on which the record relies.",
+          "resolution": "OPEN",
+          "proposedCorrection": "2017-02-23, or say in the note that the rule itself applies from 23 February 2017.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac30620cb234643a5700ce14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b395f0fd83c866e1c5777d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b70820741ca5e660a7fa0f68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-516a3862efc1c268a557b9e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f3a8665f4e0fdefa9d18311",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f6c27e7fe7fd740188e995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829ca3649e674234ee115dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d962927103e28698ba772ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e0fb7c6da089eb59498de1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2813122220ef653add589ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-450bcef7eaa7ec2123293f4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7e58c62cdddecebd16b2acf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (only the Codex Vlaanderen texts were read)",
+        "Live Codex versions of the VLAREM II articles after the archived copy of 13 December 2026"
+      ],
+      "notes": "Start date checked against the version markers of every quoted passage and its context. The archived VLAREM II copies of 10 and 13 December 2026 were compared for transitional and later versions. Limitations that mention earlier reviews concern a parent or parallel record, or no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "ca00dde8d9a6030dc61c41dcf53af64ec40373a479bc092ca9960f7b37561811",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region. Applies to a construction company as operator of a classified installation at its depot, workshop or yard; whether a given site is classified was not assessed.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-d6c12e1c-9674-46c8-829e-599379e9cec3": "efc138d83bb6481a99cec36f7d16f5e500b25e7799e26f4efbcce9bea22f4a34"
+      }
+    },
+    {
+      "propositionId": "lk-a5f51886-3a23-4f97-8aa5-82601328c5f8",
+      "inputSha256": "dc4edc217f7df2b247b839dd6e8ca1d7d834bd68b2baf5c9c488dd486ec01b69",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary, not wrong for today: art. 5.12.0.2 applies in the quoted version from 12 December 2022. The date 3 November 2026 comes only from the annex 1 passage \"Rubriek 10 tot 15.6\". The decree of 1 October 2026 amended rubrics 12.1.1, 12.1.2 and 12.4 and added 12.6, but not the quoted rubric 12.2.",
+          "resolution": "OPEN",
+          "proposedCorrection": "2022-12-12, or say in the note that the rule itself applies from 12 December 2022.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note calls the date-giving passage \"Art. 5.59.1.2\". That is a mechanical index label; the passage is annex 1 (classification list), \"Rubriek 10 tot 15.6\".",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 1, rubric 12, as the date-giving text.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc719c6bfb40c75903eb283e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3321800c21df08a9860a0152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45df23815e2ad8b4fc5a0050",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bbafd93063866bf37a58586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3907a264618b643191ed40f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329b06dbff83aec5966ce0bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cdd80be9a58f8f4dc226cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e012a4dc4b62d959ec8faaf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (only the Codex Vlaanderen texts were read)",
+        "Live Codex versions of the VLAREM II articles after the archived copy of 13 December 2026"
+      ],
+      "notes": "Start date checked against the version markers of every quoted passage and its context. The archived VLAREM II copies of 10 and 13 December 2026 were compared for transitional and later versions. Limitations that mention earlier reviews concern a parent or parallel record, or no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "dc4edc217f7df2b247b839dd6e8ca1d7d834bd68b2baf5c9c488dd486ec01b69",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region. Applies to a construction company as operator of a classified installation at its depot, workshop or yard; whether a given site is classified was not assessed.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-635c6e28-07d0-43d3-9f7b-3dfae4cc4712": "aa1b44360d83e2c51e40df892f655cf77197502a460034c18cdf0f7d257e7942",
+        "lk-831591eb-6f3d-4ff7-a21b-da9c95de48c7": "6bc568f09f6132ca304fc2625dbfb35ff917df729a186e8e2114948dd3283f58"
+      }
+    },
+    {
+      "propositionId": "lk-adccbd4f-5343-4c40-8df8-b63d7e2ce3ce",
+      "inputSha256": "e6e53f10ca783091f4e760c051ee3ea1759811a6437ee847839bd2ce419024af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary, not wrong for today: art. 5.12.0.2 applies in the quoted version from 12 December 2022. The date 3 November 2026 comes only from the annex 1 passage \"Rubriek 10 tot 15.6\". The decree of 1 October 2026 amended rubrics 12.1.1, 12.1.2 and 12.4 and added 12.6, but not the quoted rubric 12.2.",
+          "resolution": "OPEN",
+          "proposedCorrection": "2022-12-12, or say in the note that the rule itself applies from 12 December 2022.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e5"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note calls the date-giving passage \"Art. 5.59.1.2\". That is a mechanical index label; the passage is annex 1 (classification list), \"Rubriek 10 tot 15.6\".",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 1, rubric 12, as the date-giving text.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc719c6bfb40c75903eb283e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3321800c21df08a9860a0152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45df23815e2ad8b4fc5a0050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bbafd93063866bf37a58586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3907a264618b643191ed40f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329b06dbff83aec5966ce0bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cdd80be9a58f8f4dc226cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (only the Codex Vlaanderen texts were read)",
+        "Live Codex versions of the VLAREM II articles after the archived copy of 13 December 2026"
+      ],
+      "notes": "Start date checked against the version markers of every quoted passage and its context. The archived VLAREM II copies of 10 and 13 December 2026 were compared for transitional and later versions. Limitations that mention earlier reviews concern a parent or parallel record, or no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "e6e53f10ca783091f4e760c051ee3ea1759811a6437ee847839bd2ce419024af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region. Applies to a construction company as operator of a classified installation at its depot, workshop or yard; whether a given site is classified was not assessed.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-831591eb-6f3d-4ff7-a21b-da9c95de48c7": "6bc568f09f6132ca304fc2625dbfb35ff917df729a186e8e2114948dd3283f58"
+      }
+    },
+    {
+      "propositionId": "lk-b4e693d7-776c-47ca-8ad7-83c9ce334b1b",
+      "inputSha256": "accad3c4187924afcd7eab612104fec9eac020df769c843981c775e205ca7e8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary, not wrong for today: art. 5.29.0.7 applies from 23 February 2017. In rubric 29.5.4 the decree of 1 October 2026 only added code M2 to item 3°; heading and thresholds did not change.",
+          "resolution": "OPEN",
+          "proposedCorrection": "2017-02-23.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e11", "e12", "e13", "e14", "e15", "e16"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names \"Art. 5.59.1.2\" as the date-giving text. That is a mechanical index label; the passage is annex 1, rubric 21 to 29.5.10.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 1, rubric 29.5.4.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e11", "e12", "e13", "e14", "e15", "e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0e62faee8f472998d649e62a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-745114409d2ecd4e1fb57ce3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-759fe6654df888d87923f1b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4c71208efb69baa6507bc67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd3534fa18b591974dfbb630",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e1ca4313060913858131773",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b5e1c6d4727b069f4cd3e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bde80c0e7226c93bd608509",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f04ebe11bd1d134fa6e7733",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a44de536bb30d456572d8fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8437b6694c06c1c54a7f209",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eec2c4875e9011de0ce37b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b963a884e940e8a68df37c88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e124f6fbafc4cc1bfc6c1c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1d0984ef03388aff71f3eed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (only the Codex Vlaanderen texts were read)",
+        "Live Codex versions of the VLAREM II articles after the archived copy of 13 December 2026"
+      ],
+      "notes": "Start date checked against the version markers of every quoted passage and its context. The archived VLAREM II copies of 10 and 13 December 2026 were compared for transitional and later versions. Not blind: the bundle or a limitation discloses an earlier reviewer conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "accad3c4187924afcd7eab612104fec9eac020df769c843981c775e205ca7e8e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region. Applies to a construction company as operator of a classified installation at its depot, workshop or yard; whether a given site is classified was not assessed.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-bd148a59-5caa-481e-80c1-1424462789f5",
+      "inputSha256": "baad22c5dff6ed87e5bd13186c19bf0486b6bdd5c79a8f2bcc4e655b48641285",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary, not wrong for today: the quoted article applies from 1 June 2015. The date 3 November 2026 comes only from annex 1 rubric 17.1.2.1, where the decree of 1 October 2026 only added code M2 to class 1; the thresholds and scope did not change.",
+          "resolution": "OPEN",
+          "proposedCorrection": "2015-06-01 for new stores; for stores existing on 1 June 2015 with less strict conditions, 1 June 2016 (art. 3.2.3.3).",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fe9356377841d6e67e8801d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60ef837594079c0fe21bc77b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c10cae8657cc8bda992cb0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (only the Codex Vlaanderen texts were read)",
+        "Live Codex versions of the VLAREM II articles after the archived copy of 13 December 2026"
+      ],
+      "notes": "Start date checked against the version markers of every quoted passage and its context. The archived VLAREM II copies of 10 and 13 December 2026 were compared for transitional and later versions. Limitations that mention earlier reviews concern a parent or parallel record, or no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "baad22c5dff6ed87e5bd13186c19bf0486b6bdd5c79a8f2bcc4e655b48641285",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region. Applies to a construction company as operator of a classified installation at its depot, workshop or yard; whether a given site is classified was not assessed.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d84c0e77-d96e-4995-ab89-2a0760cfcbbc",
+      "inputSha256": "5ab0ea5f74520c6986d289171206e42e68db4d835f7a83e16c9efb6334911e56",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary, not wrong for today: the quoted article applies from 1 June 2015. The date 3 November 2026 comes only from annex 1 rubric 17.1.2.1, where the decree of 1 October 2026 only added code M2 to class 1; the thresholds and scope did not change.",
+          "resolution": "OPEN",
+          "proposedCorrection": "2015-06-01 for new stores; for stores existing on 1 June 2015 with less strict conditions, 1 June 2016 (art. 3.2.3.3).",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a03fb132ad38e2ea968c673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fe9356377841d6e67e8801d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60ef837594079c0fe21bc77b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (only the Codex Vlaanderen texts were read)",
+        "Live Codex versions of the VLAREM II articles after the archived copy of 13 December 2026"
+      ],
+      "notes": "Start date checked against the version markers of every quoted passage and its context. The archived VLAREM II copies of 10 and 13 December 2026 were compared for transitional and later versions. Limitations that mention earlier reviews concern a parent or parallel record, or no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "5ab0ea5f74520c6986d289171206e42e68db4d835f7a83e16c9efb6334911e56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region. Applies to a construction company as operator of a classified installation at its depot, workshop or yard; whether a given site is classified was not assessed.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run by the remote factory executor at 025ad299b6203a19c0db83e39851e8e05743697e"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.3,
+      "detail": "run by the remote factory executor at 025ad299b6203a19c0db83e39851e8e05743697e"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-environment-technical-amending-decree-2026-10-16",
+      "sourceSha256": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd"
+    },
+    {
+      "sourceId": "flemish-industrial-emissions-decree-2026-10-01",
+      "sourceSha256": "f930a0e89f286c2435ad67828b375137569c5ac5f058222d1bf2e87732bacb86"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03",
+      "sourceSha256": "988ce636c537e4d2d5dd9065a40a85efeadbfc4b13317898ed4511da024d47fd"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-21-29-2026-11-03",
+      "sourceSha256": "d42301b3c4702e97d334e02dda9a44e05a7eb50ee02c5f85af7544f52b7e534b"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-5-17-1-2015-06-01",
+      "sourceSha256": "5dbc34b4f04a72cffdb5d713439f7e780f8cb4d6d3f8a6635eb15f4ac2c4f6de"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-02b74c1b-ab44-4f4e-bd2a-d72ad9dcb26e",
   "kind": "definition",
-  "title": "VLAREMA art. 3.4.4.1 §§ 1-3 (version from 22 September 2014): for waste electrical and electronic equipment the extended producer responsibility takes the form of the take-back obligation, applying among others to discarded photovoltaic panels from 1 January 2013, lighting equipment from 1 January 2004, other electrical and electronic tools (except large, non-movable industrial installations) from 1 January 2004, professional WEEE from 13 August 2005 and all other WEEE from 15 August 2018; among the exclusions, it does not apply to filament bulbs and, from 15 August 2018, to large stationary industrial tools, large fixed installations (except equipment not specifically designed as part of them), means of transport and non-road mobile machinery made available exclusively for professional use",
+  "title": "VLAREMA art. 3.4.4.1 §§ 1-3 (version from 22 September 2014): for waste electrical and electronic equipment the extended producer responsibility takes the form of the take-back obligation, applying among others to discarded photovoltaic panels from 1 January 2013, lighting equipment from 1 January 2004, gas-discharge lamps from 1 July 2005, electrical and electronic garden tools from 1 July 1999 and other electrical and electronic tools from 1 January 2004 (both except large, non-movable industrial installations), professional WEEE from 13 August 2005 and all other WEEE from 15 August 2018; among the exclusions, it does not apply to equipment specifically designed and installed as part of excluded or out-of-scope equipment that can fulfil its function only as part of it, to filament bulbs and, from 15 August 2018, to large stationary industrial tools, large fixed installations (except equipment not specifically designed and installed as part of them), means of transport (except non-type-approved two-wheel electric vehicles) and non-road mobile machinery made available exclusively for professional use",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -85,6 +85,26 @@
       "versionStart": "2021-08-27",
       "versionEnd": "",
       "quote": "§ 1/1. De aanvaardingsplicht voor de eindverkoper houdt in dat hij, als een consument een product aanschaft, verplicht is het overeenstemmende product waarvan de consument zich ontdoet, gratis in ontvangst te nemen. De tussenhandelaars zijn verplicht de door de eindverkopers in ontvangst genomen afvalstoffen gratis te aanvaarden, in verhouding tot de door hen aan de eindverkopers gedane leveringen van producten. De producenten zijn verplicht de door de eindverkopers of door de tussenhandelaars in ontvangst genomen afvalstoffen gratis te aanvaarden en te zorgen voor de nuttige toepassing of de verwijdering ervan, in verhouding tot de door hen aan de eindverkopers of tussenhandelaars gedane leveringen van producten."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-269e5311950169d74869f1b2",
+      "versionId": "1249471",
+      "versionStart": "2014-09-22",
+      "versionEnd": "",
+      "quote": "7° de gasontladingslampen (categorie 5) vanaf 1 juli 2005;\n8° het elektrisch en elektronisch tuingereedschap, met uitzondering van grote, niet-verplaatsbare industriële installaties (categorie 6) vanaf 1 juli 1999;"
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-6e6e53a96c51f31501956aeb",
+      "versionId": "1249471",
+      "versionStart": "2014-09-22",
+      "versionEnd": "",
+      "quote": "2° de apparatuur die specifiek is ontworpen en geïnstalleerd om deel uit te maken van andere apparatuur die is uitgesloten van de aanvaardingsplicht of niet onder het toepassingsgebied van de aanvaardingplicht valt, en die haar functie alleen kan vervullen als ze deel uitmaakt van die laatst vermelde apparatuur;"
     }
   ],
   "actor": {
@@ -93,13 +113,13 @@
   },
   "action": {
     "text": "Defines which discarded electrical and electronic equipment falls under the take-back obligation and from when.",
-    "evidenceIds": ["e1", "e2", "e3", "e4"]
+    "evidenceIds": ["e1", "e2", "e9", "e3", "e4"]
   },
   "conditions": [],
   "exceptions": [
     {
-      "text": "Filament bulbs are excluded (§ 2, 3°). § 2, 1° and 2° (equipment for essential security interests and military purposes, and equipment designed and installed as part of excluded equipment) are not summarised here.",
-      "evidenceIds": ["e5"]
+      "text": "Excluded (§ 2): equipment specifically designed and installed to form part of other equipment that is excluded from or outside the scope of the take-back obligation, and that can fulfil its function only as part of that other equipment (§ 2, 2°; both conditions apply, so being installed as a component is not enough); and filament bulbs (§ 2, 3°). § 2, 1° (equipment needed to protect the essential security interests of Member States, including arms, munitions and war material for specifically military purposes) is not summarised further here.",
+      "evidenceIds": ["e10", "e5"]
     },
     {
       "text": "From 15 August 2018 also excluded, among others (§ 3, 2° to 5°; 1°, 6° and 7° on space, research and medical equipment are not summarised): large stationary industrial tools, large fixed installations (except equipment in them not specifically designed and installed as part of them), means of transport (except non-type-approved two-wheel electric vehicles) and non-road mobile machinery made available exclusively for professional use.",
@@ -108,15 +128,16 @@
   ],
   "timing": [
     {
-      "text": "Start dates: PV panels 1 January 2013; lighting equipment 1 January 2004; other electrical and electronic tools 1 January 2004; professional WEEE 13 August 2005; all other WEEE 15 August 2018.",
-      "evidenceIds": ["e2", "e3", "e4"]
+      "text": "Start dates: PV panels 1 January 2013; lighting equipment 1 January 2004; gas-discharge lamps 1 July 2005; electrical and electronic garden tools 1 July 1999; other electrical and electronic tools 1 January 2004; professional WEEE 13 August 2005; all other WEEE 15 August 2018.",
+      "evidenceIds": ["e2", "e9", "e3", "e4"]
     }
   ],
   "quantities": [],
   "limitations": [
-    "Archived Codex Vlaanderen consolidation of VLAREMA (SHA-256 b36642e6…); art. 3.4.4.1 is shown in a single version (Codex version 1249471, from 22 September 2014, no end date recorded). Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
+    "Archived Codex Vlaanderen consolidation of VLAREMA (SHA-256 b36642e6…); art. 3.4.4.1 is shown in a single version (Codex version 1249471, from 22 September 2014) with no end date, and the consolidation lists no future version of it; the archived VLAREMA amending decree of 5 June 2026 (flemish-vlarema-amendment-decree-2026-06-05, from 23 July 2026) does not amend it (it amends art. 3.4.4.11 only). Amendments after the archive date were not verified.",
     "The take-back obligation itself is in art. 3.2.1.1 (version from 27 August 2021, Codex version 1431605), of which only § 1/1 is quoted here; the definitions of producer, final seller and professional WEEE in art. 1.2.1 were not re-read in full, and whether an installer that supplies and installs PV panels or lighting is a 'producer' or 'final seller' depends on those definitions and was not determined.",
     "Whether a piece of site equipment is 'non-road mobile machinery made available exclusively for professional use' or part of a 'large fixed installation' is a classification for the company and its advisor.",
+    "LR5 improvement 2026-12-24: the § 2, 2° exclusion is now stated with its conjunctive condition (the equipment can fulfil its function only as part of the excluded or out-of-scope equipment, e10), the title carries the carve-back for non-type-approved two-wheel electric vehicles, gas-discharge lamps (§ 1, 7°, from 1 July 2005) and electrical and electronic garden tools (§ 1, 8°, from 1 July 1999) are added to the start dates (e9), and the currency limitation records that the archive shows no later or future version. Points 1° to 4° and 10° to 13° of § 1 remain unsummarised ('among others').",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -127,5 +148,18 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2021-08-27",
+      "evidenceIds": ["e8"],
+      "note": "Start of the archived Codex Vlaanderen version of VLAREMA art. 3.2.1.1, the latest version start among the quoted passages. Art. 3.4.4.1 is quoted from its version from 22 September 2014 and itself sets start dates per product group, the last on 15 August 2018; all of them had passed on the date given here."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

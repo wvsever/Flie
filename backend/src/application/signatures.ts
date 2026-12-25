@@ -109,7 +109,7 @@ type Body = Readonly<Record<string, unknown>>;
 const asBody = (raw: unknown): Body =>
   typeof raw === 'object' && raw !== null && !Array.isArray(raw) ? (raw as Body) : {};
 
-async function sha256Hex(text: string): Promise<string> {
+export async function sha256Hex(text: string): Promise<string> {
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }

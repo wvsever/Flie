@@ -112,6 +112,11 @@ export interface ReplacementToAdd {
       body.printing-notice * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-notice:has(.replacement-notice)
+        :not(:has(.replacement-notice), .replacement-notice, .replacement-notice *) {
+        display: none;
+      }
       body.printing-notice .replacement-notice,
       body.printing-notice .replacement-notice * {
         visibility: visible;

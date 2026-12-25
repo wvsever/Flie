@@ -1,0 +1,428 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0d8222ec924bbf67de68f8ac",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0743492453f8c94287aad392ea9893963c451736",
+  "startedAt": "2026-12-24T03:16:25Z",
+  "completedAt": "2026-12-24T03:20:34Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01",
+      "sourceSha256": "2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    }
+  ],
+  "assigned": [
+    "lk-2ff0cce2-bae9-43e9-b559-10917188fdb8",
+    "lk-7206f018-40e2-4205-8356-77b6f15687d0",
+    "lk-d88539ab-6026-4ef1-96ca-b7fb40a20bef",
+    "lk-d8be49c7-34bd-424a-a4eb-6202b0eef979",
+    "lk-ee16fcf7-398c-405d-a717-383ee5324431",
+    "lk-f9548b46-8728-4e57-b10b-7018ad8dfc00"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2ff0cce2-bae9-43e9-b559-10917188fdb8",
+      "inputSha256": "905a8e26a5ac6a6aa0161ec78c03da730b6c5084c28fa8ee020e2beaff39a9b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "evidenceIds": ["e1"],
+          "explanation": "Art. 6.1.1 of VLAREMA (version 1512915, from 1 July 2024) says section 6.1 does not apply to animal by-products under the decree of 21 June 2013, except for listed provisions. Art. 6.1.2.1 § 1 and arts. 6.1.2.2 to 6.1.2.4 are listed, but art. 6.1.2.1 § 2 is not. So the registration by operation of law in § 2 does not cover animal by-products. The record does not mention this scope rule.",
+          "proposedCorrection": "Add a limitation: under art. 6.1.1 the section does not apply to animal by-products (decree of 21 June 2013), and art. 6.1.2.1 § 2 is not among the provisions that still apply to them.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be01e6a2ede72a0d4baa74ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ba4fac81b153dd72a1dfaca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.1.2.1 § 1, registration duty"
+        },
+        {
+          "passageId": "p-1685ef233b4e3e608b882ca5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b72ef9e354bb6d80be1779",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.1.1 scope: animal by-products excluded except listed provisions"
+        },
+        {
+          "passageId": "p-42d024095c1cc18de079bb61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.1.3.1 parallel rule for collectors, dealers and brokers"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "905a8e26a5ac6a6aa0161ec78c03da730b6c5084c28fa8ee020e2beaff39a9b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish VLAREMA rule on municipal carrier registration; it concerns public actors, and the record says it does not concern construction companies directly.",
+        "blind": true
+      },
+      "notes": "Quotation matches the archived art. 6.1.2.1 (version 1499491, from 8 April 2024, no end date, no future version listed). The 5 June 2026 amending decree has no reference to 6.1.2. One rule per record: the second paragraph of § 2 is in lk-6ec50650. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-7206f018-40e2-4205-8356-77b6f15687d0",
+      "inputSha256": "0710cdc3a0c579894ddf6daef59bf4bc16b5431689a47c5a47c2b11f95639f8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7665d4d56fcf12d0e982ece4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05130386804cfc4eac28da1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11e6d3ad90ad7e477984f0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1fe4bcb45eb84aa382d5bc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a7c69718220251226d76e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdf796a1b93a529abe4101f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5248df489af2d1375c21406",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80a4412a3e8a5f147a7c178e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-975b3200927ca5b8a27bb143",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-817670bd7e2c3b9626974007",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-865393b7d344774e52d9f749",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-522f84e840016a5a2a340408",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-237647af439dc8d14a0e1e3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e3265b63f4315364c58ce53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6b1cf003baad28340944e3f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.1.9.1.1: section applies to class 1 and 2 installations; rubric 43.4 is class 1"
+        },
+        {
+          "passageId": "p-64369122499b8761ad741200",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 15 replaces section 4.1.9"
+        },
+        {
+          "passageId": "p-4307378eafe45099b9db3f79",
+          "outcome": "CONTEXT_ONLY",
+          "note": "explanatory report, not law"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0710cdc3a0c579894ddf6daef59bf4bc16b5431689a47c5a47c2b11f95639f8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Large combustion installations above 20 MW (such as asphalt plants of road-construction companies) can be run by Flemish construction companies; the record leaves classification of a given site open.",
+        "blind": true
+      },
+      "notes": "Checked against art. 15 (new art. 4.1.9.3.1, first paragraph), art. 41, 173°, art. 75 and art. 76 of the decree of 1 October 2026 (art. 76 also brings the DABM amending decree of 10 July 2026 into force on 3 November 2026), the rubric 43.4 row in the VLAREM II consolidation and the 13 December 2026 copy (no end date, no future version). The second paragraph (M2, 1 July 2028) is a separate rule. The explanatory report is used only as context. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-d88539ab-6026-4ef1-96ca-b7fb40a20bef",
+      "inputSha256": "683217989d4225926b0b76f2fba3ab9f5aaebc5398197725179dd359543ca638",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-867f74acdd7bc689d2ffdc24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc71289d54a6887fa5d70a19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e18ce4fe9471b877a7668d0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.1.2.4 changes and stopping, separate rule"
+        },
+        {
+          "passageId": "p-7ba4fac81b153dd72a1dfaca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b72ef9e354bb6d80be1779",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.1.1: arts. 6.1.2.2 to 6.1.2.4 also apply to animal by-products"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-98967093-2fbd-482e-8a41-02c99d9e0050": "a63977a7d002213bf06fb0671ea115e45d22d2a5fa5659fba53982315ddaa768"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "683217989d4225926b0b76f2fba3ab9f5aaebc5398197725179dd359543ca638",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that carries waste on behalf of third parties in Flanders must register as a carrier; this procedure applies to that registration.",
+        "blind": true
+      },
+      "notes": "Quotation matches art. 6.1.2.3 (version 1333900, from 5 March 2018, no end date, no future version). DEPENDS_ON target lk-98967093 read at its current digest. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-d8be49c7-34bd-424a-a4eb-6202b0eef979",
+      "inputSha256": "ce84e7638bb674fe03ea1c6462c8da93605e53ac8600aac73b5379f7cf1d8f56",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-32a36c8c864e229a3cbf978c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de873ac9a6863cdfaed9b2b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11e6d3ad90ad7e477984f0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-715f6ec62930308a40fbe6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5236ee39aa5ceed87a2df75f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-975b3200927ca5b8a27bb143",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-817670bd7e2c3b9626974007",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7665d4d56fcf12d0e982ece4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.1.9.3.1 system deadline"
+        },
+        {
+          "passageId": "p-f6b1cf003baad28340944e3f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.1.9.1.1 scope"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 76 entry into force"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ce84e7638bb674fe03ea1c6462c8da93605e53ac8600aac73b5379f7cf1d8f56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to operators of M1-coded installations, which includes rubric 43.4 combustion installations such as large asphalt plants that construction companies may run.",
+        "blind": true
+      },
+      "notes": "All quotations match the new art. 4.1.9.3.4 inserted by art. 15 (from 3 November 2026; no end date or future version in the 13 December 2026 consolidation). The operator reading of the passive wording is stated as a limitation. Audit scope and auditor qualifications are conditions of the one audit duty. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-ee16fcf7-398c-405d-a717-383ee5324431",
+      "inputSha256": "e31fc40d18b14e1a02c6481bad5df140247ef270154f79158a8853452faf2ad2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "evidenceIds": ["e1"],
+          "explanation": "The limitation says section 4.1.8 was not read. But arts. 13 and 14 of the same archived decree amend it from 3 November 2026: art. 4.1.8.1 § 1, second paragraph, 4° now brings any classified installation with an M1 or M2 code into the annual environmental report, and art. 4.1.8.2 § 1 says the report is filed in the year after the calendar year it covers.",
+          "proposedCorrection": "Replace the \"section 4.1.8 not read\" limitation with a reference to art. 4.1.8.1 § 1, second paragraph, 4° and art. 4.1.8.2 as amended by arts. 13 and 14 of the decree of 1 October 2026 (or a record stating them).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5236ee39aa5ceed87a2df75f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11e6d3ad90ad7e477984f0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de873ac9a6863cdfaed9b2b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e6806025bfe1e9c1da96a6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-975b3200927ca5b8a27bb143",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-817670bd7e2c3b9626974007",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-652395a368d8d4b270640c81",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13: art. 4.1.8.1 § 1, second paragraph, 4° (M1/M2 installations)"
+        },
+        {
+          "passageId": "p-985cfa78e3af15632b0a623a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 14: art. 4.1.8.2 filing timing"
+        },
+        {
+          "passageId": "p-f6b1cf003baad28340944e3f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e31fc40d18b14e1a02c6481bad5df140247ef270154f79158a8853452faf2ad2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to operators of M1-coded installations, which includes rubric 43.4 combustion installations such as large asphalt plants that construction companies may run.",
+        "blind": true
+      },
+      "notes": "Quotation matches the new art. 4.1.9.3.5 (from 3 November 2026; no end date or future version). No active duplicate found."
+    },
+    {
+      "propositionId": "lk-f9548b46-8728-4e57-b10b-7018ad8dfc00",
+      "inputSha256": "bac94e1086dae4683ba23cecb41c413a39f457020cdf6a0e8db171b28544a62e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cc71289d54a6887fa5d70a19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-867f74acdd7bc689d2ffdc24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aeeb06b1a4b0111849e023c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b72ef9e354bb6d80be1779",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-98967093-2fbd-482e-8a41-02c99d9e0050": "a63977a7d002213bf06fb0671ea115e45d22d2a5fa5659fba53982315ddaa768"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bac94e1086dae4683ba23cecb41c413a39f457020cdf6a0e8db171b28544a62e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that carries waste on behalf of third parties in Flanders applies for carrier registration; this sets the content of that application.",
+        "blind": true
+      },
+      "notes": "Quotation matches art. 6.1.2.2 (version 1333899, from 5 March 2018, no end date, no future version). The general transport conditions are in art. 6.1.1.1. DEPENDS_ON target lk-98967093 read at its current digest. No active duplicate found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0743492453f8c94287aad392ea9893963c451736",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0743492453f8c94287aad392ea9893963c451736",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.4
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  },
+  "notes": "Blind final review from the prepared bundle and the archived sources (VLAREMA consolidation JSON, the decree of 1 October 2026, the VLAREM II consolidations incl. 13 December 2026, the DABM amending decree of 10 July 2026 for art. 3.3.2, and the VLAREMA amending decree of 5 June 2026)."
+}

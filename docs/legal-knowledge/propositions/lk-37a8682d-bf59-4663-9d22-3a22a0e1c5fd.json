@@ -1,35 +1,56 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-37a8682d-bf59-4663-9d22-3a22a0e1c5fd",
-  "kind": "definition",
-  "title": "Mortgage credit agreements are concluded by handwritten or electronic signature: a qualified e-signature or seal, or another e-signature that ensures identity, consent and integrity, proven by the lender if disputed (Code of Economic Law art. VII.134 § 1)",
+  "kind": "obligation",
+  "title": "Code of Economic Law, art. VII.134, § 1: how a mortgage credit agreement is signed, by hand or electronically, with an extra statement by the consumer for certain credits with a movable purpose",
   "actor": {
-    "text": "Lenders and consumers concluding a mortgage credit agreement under Book VII, Title 4, Chapter 2.",
+    "text": "The lender, the consumer and any other party to a mortgage credit agreement.",
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Conclude the agreement on a durable medium by handwritten signature or electronic signing of all contracting parties; electronic signing is either a qualified electronic signature or qualified electronic seal under Regulation (EU) No 910/2014, or another electronic signature that ensures the parties' identity, their consent to the content and the preservation of the agreement's integrity; each party with a distinct interest receives a copy.",
-    "evidenceIds": ["e1", "e2", "e3", "e5", "e7"]
+    "text": "Conclude the credit agreement by the handwritten or electronic signature of all contracting parties, on a durable medium that contains all contract terms and the statements of the article.",
+    "evidenceIds": ["e1", "e2"]
   },
   "conditions": [
     {
-      "text": "The King may set criteria for the other electronic signature.",
+      "text": "An electronic signature is a qualified electronic signature or a qualified electronic seal within Regulation (EU) No 910/2014, or another electronic signature that ensures the identity of the parties, their consent to the content of the agreement and its integrity.",
+      "evidenceIds": ["e3", "e4"]
+    },
+    {
+      "text": "In a dispute the lender proves that the other electronic signature actually does this.",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "For a credit line with a movable purpose that is subject to the right of withdrawal, the consumer writes before the signature \"Gelezen en goedgekeurd voor... euro op krediet\", with the amount of the credit.",
       "evidenceIds": ["e6"]
     },
     {
-      "text": "If disputed, the lender must prove that the non-qualified electronic signature actually performs those functions.",
-      "evidenceIds": ["e4"]
+      "text": "For any other credit agreement with a movable purpose that is subject to the right of withdrawal, the consumer writes before the signature \"Gelezen en goedgekeurd voor... euro terug te betalen\", with the total amount to be repaid.",
+      "evidenceIds": ["e7"]
+    },
+    {
+      "text": "In both of these cases the consumer states the date and the exact address where the contract is signed.",
+      "evidenceIds": ["e8"]
+    },
+    {
+      "text": "Every contracting party with a distinct interest receives a copy of the agreement.",
+      "evidenceIds": ["e9"]
     }
   ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "The present article applies from 1 December 2016 (Act of 22 April 2016). The wording on qualified signatures and other electronic signatures applies from 4 May 2017 (Act of 18 April 2017).",
+      "evidenceIds": ["e10", "e11"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Research package rq-f3485cbd214c5a10d9553f85c990d02e (art. VII.134, p-4cd6bfec28816eb40214cf42). The article sits in the mortgage credit chapter; the consumer-credit counterpart (art. VII.78) was not read. Amendment footnotes for the signature wording were not traced; no royal decree with criteria was found.",
-    "This is a sector rule for credit agreements, not a general Belgian rule for contracts or work-order confirmations; it does not show what a construction customer's signature proves. Civil Code Book 8 and eIDAS govern that question (REG-50f8ba6a).",
-    "For Flie: it illustrates the functions Belgian law can require of a non-qualified e-signature (identity, consent to content, integrity) and that the relying party may bear the burden of proof; Flie's finger-drawn confirmation is not claimed to meet them.",
-    "Evidence is the archived Dutch Justel consolidated text of the Code of Economic Law (copy updated to 4 August 2026, saved 4 December 2026; it already shows amendments by the Act of 20 July 2026 with later commencement dates). The passage has no versionId; Justel consolidations are reading aids, so check the Belgian Official Gazette, the French text and amendments after 4 August 2026. Current force not certified (research date 8 December 2026).",
-    "Research proposition rejected by Fable; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "The King may set criteria for the other electronic signature. No such royal decree was found in the texts read, so whether criteria exist is UNKNOWN.",
+    "Which credits are subject to the right of withdrawal was not examined.",
+    "This is a rule for mortgage credit. It is not a general rule for contracts or for the confirmation of works, and it does not show what the signature of a construction customer proves.",
+    "Read in the archived Dutch consolidation of the Code, updated to 4 August 2026. The Official Gazette texts and later amendments were not read.",
+    "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-50f8ba6a-1828-4cd3-b829-393a2fc28e1d"],
@@ -52,7 +73,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "door een gekwalificeerde elektronische handtekening of een gekwalificeerd elektronisch zegel"
+      "quote": "duurzame gegevensdrager]3 die het geheel van alle contractuele voorwaarden en vermeldingen bedoeld in dit artikel bevat."
     },
     {
       "id": "e3",
@@ -62,7 +83,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "of door een andere elektronische handtekening, die de identiteit van de partijen, hun instemming met de inhoud van de kredietovereenkomst en het behoud van de integriteit van deze overeenkomst verzekert."
+      "quote": "door een gekwalificeerde elektronische handtekening of een gekwalificeerd elektronisch zegel"
     },
     {
       "id": "e4",
@@ -72,7 +93,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "In geval van betwisting is het aan de kredietgever om aan te tonen dat deze elektronische handtekening daadwerkelijk deze functies verzekert."
+      "quote": "of door een andere elektronische handtekening, die de identiteit van de partijen, hun instemming met de inhoud van de kredietovereenkomst en het behoud van de integriteit van deze overeenkomst verzekert."
     },
     {
       "id": "e5",
@@ -82,7 +103,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "Elke overeenkomstsluitende partij die een onderscheiden belang heeft, krijgt een exemplaar van de kredietovereenkomst."
+      "quote": "In geval van betwisting is het aan de kredietgever om aan te tonen dat deze elektronische handtekening daadwerkelijk deze functies verzekert."
     },
     {
       "id": "e6",
@@ -92,7 +113,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "De Koning kan hiertoe criteria bepalen."
+      "quote": "Bij een kredietopening met een roerende bestemming en onderworpen aan het herroepingsrecht, laat de consument zijn handtekening voorafgaan door de vermelding van het kredietbedrag : \"Gelezen en goedgekeurd voor... euro op krediet.\""
     },
     {
       "id": "e7",
@@ -102,7 +123,57 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "en wordt opgesteld op een [3 duurzame gegevensdrager]3"
+      "quote": "Bij alle overige kredietovereenkomsten met een roerende bestemming en onderworpen aan het herroepingsrecht laat de consument zijn handtekening voorafgaan door de vermelding van het totale door de consument terug te betalen bedrag : \"Gelezen en goedgekeurd voor... euro terug te betalen.\""
+    },
+    {
+      "id": "e8",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-4cd6bfec28816eb40214cf42",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In beide gevallen vermeldt de consument de datum en het juiste adres van de ondertekening van het contract."
+    },
+    {
+      "id": "e9",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-4cd6bfec28816eb40214cf42",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Elke overeenkomstsluitende partij die een onderscheiden belang heeft, krijgt een exemplaar van de kredietovereenkomst."
+    },
+    {
+      "id": "e10",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-b05c39d340e12e38068c6d59",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<W 2016-04-22/01, art. 24, 038; Inwerkingtreding : 01-12-2016>"
+    },
+    {
+      "id": "e11",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-b05c39d340e12e38068c6d59",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(2)<W 2017-04-18/03, art. 11, 046; Inwerkingtreding : 04-05-2017>"
+    },
+    {
+      "id": "e12",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-b05c39d340e12e38068c6d59",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(3)<W 2018-09-20/14, art. 12, 067; Inwerkingtreding : 20-10-2018>"
     }
   ],
   "secondOpinions": [
@@ -113,14 +184,19 @@
       "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
     }
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-50f8ba6a-1828-4cd3-b829-393a2fc28e1d",
-    "propositionSha256": "6dbd1f4ac4e7356d2bc78c9304e66ea0ffe41316a5757b94c2abbcf82bd3aa24",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. VII.134 § 1 of the Code of Economic Law was read in full and the proposition states it correctly, but it binds lenders and consumers concluding a mortgage credit agreement. Rejected as of no use to a company running Flie, which is neither; the proposition itself says it shows nothing about a customer's signature on a work order."
+  "review": null,
+  "authorityType": "LEGISLATION",
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2018-10-20",
+      "evidenceIds": ["e10", "e11", "e12"],
+      "note": "Start of the words \"duurzame gegevensdrager\" in Art. VII.134 § 1 of the Code of Economic Law, the latest marker in the quoted parts. The wording on electronic signatures applies from 4 May 2017 and the rest from 1 December 2016. Transitional rules of the amending Acts are not archived."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

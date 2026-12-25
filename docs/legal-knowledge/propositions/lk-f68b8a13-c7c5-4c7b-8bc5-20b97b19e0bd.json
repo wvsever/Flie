@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd",
   "kind": "obligation",
   "title": "Bad-weather wage in construction (royal decree of 16 December 1981, art. 3): the employer or its delegate decides whether bad weather requires the work to stop, the decision that gives rise to the bad-weather wage payment, with full discretion over when work resumes and over requiring the worker to stay available for reasonable tasks under shelter or with suitable protective clothing",
@@ -35,8 +35,9 @@
     "Research package rq-ca3b14dd28deca3687ea9f5a80444c30; reading of archived consolidated royal decree 16 December 1981, NUMAC 1982000051. Article 1 lists specific normal activities; PC 124 membership alone is not sufficient. Check complete list including continuation, applicable collective agreements, the authentic publication and later amendments.",
     "Arts. 1, 1bis, 2, 3 and 4 were read in the archived consolidated text (NUMAC 1982000051); archived metadata gives entry into force on 16 January 1982. Art. 3 still refers to the payment 'bedoeld in artikel 1', although since 1 October 1999 art. 1 is the scope article and the payments are in arts. 1bis and 2; the cross-reference is kept as written and not silently corrected. Art. 4 names only the art. 2 payment; whether it also releases the employer from the art. 1bis wage is not stated.",
     "Art. 3 does not govern temporary unemployment for bad weather under art. 50 of the Act of 3 July 1978 or the RVA practice in leaflet E29; those are separate records. Separate workplace safety obligations apply; this proposition does not permit unsafe continuation or autonomous suspension by software. No executable rule; empty collections do not imply absence.",
-    "LR5 improvement 2026-12-16: two blind Opus initial reviews (run-lr5-opus-w14-f865-a and -b, package lp-f865967f4651dfbbe0842294) found the record stated only who decides, without the payment effect of the decision, the second paragraph (discretion over resumption and the duty to stay available for reasonable tasks) and art. 4. Rebuilt from arts. 1, 1bis, 2, 3 and 4 of the decree: title, action, condition (statutory conditions of arts. 1bis and 2 instead of 'bad weather affects work'), exception (art. 4) and timing added; kind changed from definition to obligation (the indicative 'beslist' assigns the decision to the employer or its delegate). The former limitation on unverified applicability was replaced by what was read.",
-    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from bad-weather-wages-royal-decree-1981 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed."
+    "LR5 improvement 2026-12-16: the record stated only who decides, without the payment effect of the decision, the second paragraph (discretion over resumption and the duty to stay available for reasonable tasks) and art. 4. Rebuilt from arts. 1, 1bis, 2, 3 and 4 of the decree: title, action, condition (statutory conditions of arts. 1bis and 2 instead of 'bad weather affects work'), exception (art. 4) and timing added; kind changed from definition to obligation (the indicative 'beslist' assigns the decision to the employer or its delegate). The former limitation on unverified applicability was replaced by what was read.",
+    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from bad-weather-wages-royal-decree-1981 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed.",
+    "Change on 23 December 2026: lk-0644e5e9-19fc-4cca-9af0-314d7f0a862e, which stated the same second paragraph of art. 3, was merged into this record; no legal content changed."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
@@ -142,5 +143,27 @@
       "quote": "<KB 1999-05-03/63, art. 2, 002; Inwerkingtreding : 01-10-1999>"
     }
   ],
-  "review": null
+  "review": null,
+  "authorityType": "LEGISLATION",
+  "relationships": [
+    {
+      "type": "MERGED_FROM",
+      "target": "lk-0644e5e9-19fc-4cca-9af0-314d7f0a862e",
+      "evidenceIds": ["e4", "e5"],
+      "note": "lk-0644e5e9-19fc-4cca-9af0-314d7f0a862e stated art. 3, second paragraph, of the same decree from the same passage; merged into this record."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "1999-10-01",
+      "evidenceIds": ["e9", "e10"],
+      "note": "Start of arts. 1bis and 2 of the royal decree of 16 December 1981 on bad-weather wages in construction, as inserted or replaced by the royal decree of 3 May 1999. The other quoted articles have no later marker. An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

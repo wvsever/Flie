@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-8b617e5a-8d15-47ab-a983-d8c44e6b6240",
+  "propositionDigest": "2cdf863b06282f622ebcfc2e903d38a748ea9bcbbb48d127bbedc30ce3e5602e",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "eu-clp-regulation-1272-2008": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+    "eu-construction-products-regulation-2024-3110": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+    "eu-clp-amending-regulation-2024-2865": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20",
+    "eu-clp-application-dates-regulation-2025-2439": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-24",
+  "reviewerSession": "claude-20261224-rv1500",
+  "lifecycleStage": "REASSESSMENT",
+  "resultReference": "docs/legal-knowledge/review/results/lp-d7f9a18a862e602cb2c7f703-INITIAL_REVIEW-claude-20261224-rv1500.json",
+  "resultSha256": "1824af796779f921fd4aa36213e1727f1da66c1ed5e1336d9464e68dbf14def7",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "dimensions": {
+    "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "Both quotations are exact, but the actor is not in the text and the action drops material limits.",
+      "reviewedScope": "CPR Articles 14, 22(7), 75 to 78, 95 and 96, Dutch text as published",
+      "evidenceRefs": ["e1", "e2"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The record leaves out the application date, the exemption and the link to Articles 75 and 22(7).",
+      "reviewedScope": "CPR Articles 14, 22(7), 75 to 78, 95 and 96, Dutch text as published",
+      "evidenceRefs": [
+        "p-d092721a41fab0b38bc03787",
+        "p-32ffde030c717707203b6f99",
+        "p-7b6fac3248b1310607b1d59e"
+      ],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The quotations support the two requirements, not the stated actor.",
+      "reviewedScope": "CPR Articles 14, 22(7), 75 to 78, 95 and 96, Dutch text as published",
+      "evidenceRefs": ["e1", "e2"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "UNKNOWN",
+      "rationale": "Article 96 gives 8 January 2026 as the date of application, but the record has no verified validity dates to test this against.",
+      "reviewedScope": "CPR Articles 14, 22(7), 75 to 78, 95 and 96, Dutch text as published",
+      "evidenceRefs": ["p-d092721a41fab0b38bc03787"],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "UNKNOWN",
+      "rationale": "Which companies must meet or can rely on the requirement in practice depends on the system that the delegated act sets up.",
+      "reviewedScope": "CPR Articles 14, 22(7), 75 to 78, 95 and 96, Dutch text as published",
+      "evidenceRefs": ["p-ca0b2b5c209728695bbf2364"],
+      "missingSources": [
+        "Delegated act under Article 75(1) of Regulation (EU) 2024/3110 (not archived; adoption UNKNOWN)"
+      ]
+    },
+    "atomicity": {
+      "value": "COMPOUND",
+      "rationale": "Article 78(a) and (b) are separate requirements.",
+      "reviewedScope": "CPR Articles 14, 22(7), 75 to 78, 95 and 96, Dutch text as published",
+      "evidenceRefs": ["e1", "e2"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "No other active record found for Article 78(a) or (b); lk-052ed20e covers point (d).",
+      "reviewedScope": "Active records that quote the CPR on digital product passports",
+      "evidenceRefs": ["e1", "e2"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Object, aspects and access-right limits are missing.",
+      "reviewedScope": "CPR Articles 14, 22(7), 75 to 78, 95 and 96, Dutch text as published",
+      "evidenceRefs": ["e1", "e2"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "INDIRECT",
+      "rationale": "The requirement concerns the design of passports. A construction company meets it mainly as a recipient who gets easy and free access within its rights.",
+      "reviewedScope": "Belgian construction company that buys and uses construction products",
+      "evidenceRefs": ["e2"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "INCORRECT_ACTOR"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "NON_ATOMIC"
+    },
+    {
+      "findingId": "f3",
+      "subcode": "INCORRECT_SCOPE"
+    },
+    {
+      "findingId": "f4",
+      "subcode": "INCORRECT_TIMING"
+    },
+    {
+      "findingId": "f5",
+      "subcode": "MISSING_EXCEPTION"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-33499f3f-cf77-478a-965e-f6251b246055",
   "kind": "threshold",
   "title": "Arbitration clause valid only for senior employees above an indexed annual wage threshold",
@@ -45,6 +45,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De werknemers en hun werkgevers mogen zich niet vooraf verbinden geschillen die uit de overeenkomst kunnen ontstaan, aan scheidsrechters voor te leggen."
+    },
+    {
+      "id": "e5",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-c9caaca4f9d198e00dbe85e2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<KB 2000-07-20/66, art. 1, 046; Inwerkingtreding : 01-01-2002>"
+    },
+    {
+      "id": "e6",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-7624e41109c28d34f01f6afb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 1 september 1978"
+    },
+    {
+      "id": "e7",
+      "sourceId": "fod-waso-employment-contracts-amounts-2026-01-01",
+      "sourceSha256": "5e787630726cd3660f8dc171e808dc144b310181a84fe64687c20ffc4f64fc3f",
+      "passageId": "p-bd059509e72943d64bc8bb43",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De nieuwe bedragen op 01/01/2026 zijn:\n44.447 euro,\n88.895 euro."
+    },
+    {
+      "id": "e8",
+      "sourceId": "fod-waso-employment-contracts-amounts-2026-01-01",
+      "sourceSha256": "5e787630726cd3660f8dc171e808dc144b310181a84fe64687c20ffc4f64fc3f",
+      "passageId": "p-bd059509e72943d64bc8bb43",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de wettelijkheid van het arbitragebeding van bedienden;"
     }
   ],
   "actor": {
@@ -60,26 +100,17 @@
   "timing": [],
   "quantities": [
     {
-      "text": "Annual wage above EUR 32,200 (indexed; last archived note EUR 66,441 from 1 January 2016).",
-      "evidenceIds": ["e1", "e2"]
+      "text": "Annual wage above EUR 32,200 (base amount, indexed). According to the federal employment service (FOD WASO; official information, not law) the higher amount is EUR 88,895 from 1 January 2026, and the amounts decide, among other things, whether an arbitration clause for white-collar employees is lawful. The last amount in the archived text of the Act itself is EUR 66,441, from 1 January 2016.",
+      "evidenceIds": ["e1", "e2", "e7", "e8"]
     }
   ],
   "limitations": [
     "Research package rq-e7f8a3cc3cfcb7bb897526d65ffdb0bc. Source: archived Justel consolidated Dutch text of the Act of 3 July 1978 on employment contracts (law, LEGISLATION). The extractor renders legacy-encoded characters as U+FFFD; quotes keep the extracted characters. Read the original with its declared encoding before independent review.",
-    "Article 69. Article 13 was not read. Current indexed amount not verified.",
+    "Article 69, with article 13. The amount for 2026 comes from a news page of the FOD WASO, which does not say which amount belongs to which article; that EUR 88,895 is the indexed amount of EUR 32,200 follows from the size of the amounts. The Belgian Official Gazette notice of 13 November 2025 was not checked.",
     "Current applicability and effective period for this proposition are unverified beyond the amendment footnotes in the archived consolidated text; check the authentic publication, later amendments and applicable collective agreements. No executable rule; empty collections do not imply absence.",
-    "Review 2026-12-10 (Opus, against the saved texts): the proposition carried no register entry; REG-f8914123-76ae-408a-ad42-755998d8c635 (Employment, PC 124 and mobility) was added because it concerns arbitration clauses in employment contracts of senior white-collar employees, part of the employment and payroll scope of that entry, as for the other propositions on this Act. Art. 13 (no prior agreement to arbitrate disputes arising from the contract) is saved and now quoted, and the division or business-unit management alternative of art. 69 is quoted."
+    "The proposition is linked to REG-f8914123-76ae-408a-ad42-755998d8c635 (Employment, PC 124 and mobility) because it concerns arbitration clauses in employment contracts of senior white-collar employees."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "2386c09c80e95dc68e1ad48f3b0ee0ead2d8428f80f5813bc6bb6065c51d3f85",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: arts. 13 and 69 of the Employment Contracts Act were read; art. 13 bars agreeing in advance to arbitration and art. 69 allows it only for an employee above the indexed wage threshold with general or comparable management duties. It applies to an employer of senior staff; the current indexed amount is not in the saved text and the proposition says so."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
@@ -93,5 +124,18 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2002-01-01",
+      "evidenceIds": ["e5", "e6"],
+      "note": "Start of the wording with the base amount of EUR 32,200 in art. 69. The exception itself is older: the archived text also notes a change of art. 69 by a royal decree of 14 December 1984, but gives no start date for it. The indexed amounts have their own yearly start dates (see quantities). Art. 13 is older: the Act has been in force since 1 September 1978."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

@@ -1,0 +1,650 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a2d8046d338b235805ebcb6b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-rv1330"
+  },
+  "baseCommit": "4e73c183c03252f467336842f1d97bca458ad78f",
+  "startedAt": "2026-12-23T20:47:00Z",
+  "completedAt": "2026-12-23T20:56:05Z",
+  "assigned": [
+    "lk-47e5f1d1-961f-4368-ba82-e7910eb1ec7f",
+    "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+    "lk-72120cff-50ba-4c97-a3db-e06d2dbf26e0",
+    "lk-89fd86ba-7db0-45dc-901f-e6a6d189e857",
+    "lk-98f04a28-a263-43c6-9a57-8a463f6159c2",
+    "lk-9e4453b1-824d-4005-96a9-d600ae3eb6c5",
+    "lk-b0aa5fc0-cd70-448e-a121-892a1e8b5999",
+    "lk-bf8ce04c-8404-4908-8409-78eaef6dc3f5",
+    "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4",
+    "lk-e9f947f6-be8b-4ffa-862c-ca024bb3f6f8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-47e5f1d1-961f-4368-ba82-e7910eb1ec7f",
+      "inputSha256": "4bac51847d74a12cfcc07453fdfa75209a58d50cf33c29dd00fa0c1c6638fb24",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The Dutch word \"doel\" in e12 means purpose; the record says \"subject\".",
+          "proposedCorrection": "Write \"purpose\" instead of \"subject\".",
+          "evidenceIds": ["e12"],
+          "rootCause": "TRANSLATION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Quote e8 stops at \"wordt de\". The words that carry the consequence, \"uitzonderingsregel onmiddellijk opgeheven\", follow in the same passage.",
+          "proposedCorrection": "Extend e8 to the end of the sentence.",
+          "evidenceIds": ["e8"],
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The same article also requires that the data protection officer informs the person when the restriction is lifted. The record does not mention this.",
+          "proposedCorrection": "Add the duty to notify, or name it in the limitations.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4353836d43fedffa3eba085d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f09fd321a6eb0d18622cb78b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca5c3a6c23dd9864bf223f67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdd63c81e2a442560113aab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11a2dc6dbc9b1fd65e6ddeee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-625f20fd330ce7c43e7d963f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-713da5a7a92f16fee0278c0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "4bac51847d74a12cfcc07453fdfa75209a58d50cf33c29dd00fa0c1c6638fb24",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+      "inputSha256": "ffd2df8973169466d5dd775fe1d5a5514b4892331cc20ffa93eb312224bd1f43",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "The Justel note on art. 203 of the Act of 15 May 2024 gives 1 January 2027 as its entry into force. The record does not mention this note.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ffd2df8973169466d5dd775fe1d5a5514b4892331cc20ffa93eb312224bd1f43",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-72120cff-50ba-4c97-a3db-e06d2dbf26e0",
+      "inputSha256": "824afe8e05149eb0eb8573207d7558d3333596cf1c9bed1c781cc84b546a1a95",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title names the \"Act of 31 May 2017 as amended, art. 19/2\". The cited source construction-liability-insurance-act-2019 is the Act of 9 May 2019 on compulsory professional civil liability insurance in the construction sector (dossier 2019-05-09/16). Its arts. 19/1 and 19/2 were inserted by the Act of 9 February 2024. The Act of 31 May 2017 is a different law, on ten-year liability insurance. A reader is sent to the wrong Act. The rest of the record matches the quoted text.",
+          "proposedCorrection": "Name the Act of 9 May 2019 in the title and wherever the record names the Act.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c50f0401c45e6bb5d5cf126a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64b3d5dff0545d8db522019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2e14b3ace1749ca47ec82f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13ad20cbb7c05652c4593104",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-89fd86ba-7db0-45dc-901f-e6a6d189e857",
+      "inputSha256": "7564c6bbf3d15e519d6ecec2b580fb6cd4c578ea66a08e4796004ca35fb05825",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-424d09a327f43f5b968f6e03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-847566d99cea4f6023123711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c50b6145b1048f05bb01948d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-795f3f2fbb20e59b5fbb2de6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbb5d733abbba787d77ae308",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f7f7193a9507192b582267c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548f459bf74b4fb541929638",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7564c6bbf3d15e519d6ecec2b580fb6cd4c578ea66a08e4796004ca35fb05825",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-98f04a28-a263-43c6-9a57-8a463f6159c2",
+      "inputSha256": "00e60b0294ab4ecb153eafd4daba749cb46b79f115f0887853031af733ba6895",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9bee65ebdc82a292a5ee8ae0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d33ff4369b92fe151669e06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27304a211036f3b04282f2a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "00e60b0294ab4ecb153eafd4daba749cb46b79f115f0887853031af733ba6895",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9e4453b1-824d-4005-96a9-d600ae3eb6c5",
+      "inputSha256": "6bade18bb24c8f43b2b88f80b5dea0b34598d8706415cc29821b30d2ed968aff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The same article also requires that the data protection officer informs the person when the restriction is lifted. The record does not mention this.",
+          "proposedCorrection": "Add the duty to notify, or name it in the limitations.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-625f20fd330ce7c43e7d963f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-713da5a7a92f16fee0278c0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a97a2a57c6689745849a4f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28a869820e5092b1495bd5f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-699213a143fc8b48af97ad9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c9274340d5d4490480358f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff956e1f5040ea3564f20762",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "6bade18bb24c8f43b2b88f80b5dea0b34598d8706415cc29821b30d2ed968aff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b0aa5fc0-cd70-448e-a121-892a1e8b5999",
+      "inputSha256": "0a5d2625b43bd2e2bb43b6ea8619996a308d630627178f16269c55e0948da4a8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Quote e8 stops before the words that carry the consequence, which follow in the same passage.",
+          "proposedCorrection": "Extend e8 to the end of the sentence.",
+          "evidenceIds": ["e8"],
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The same article also requires that the data protection officer informs the person when the restriction is lifted. The record does not mention this.",
+          "proposedCorrection": "Add the duty to notify, or name it in the limitations.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-833bfbf2ee87a691ff9d4faf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb94f78a464022bd32754c20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f467f07497c2f726acfccbc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d7870e25fbe4b2dd60df952",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2ba7eb2253918492b933d0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4353836d43fedffa3eba085d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f09fd321a6eb0d18622cb78b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "0a5d2625b43bd2e2bb43b6ea8619996a308d630627178f16269c55e0948da4a8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bf8ce04c-8404-4908-8409-78eaef6dc3f5",
+      "inputSha256": "a87ccca7251105bd2ed084751d783771968b18199c59418844aa6aca4416c58c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/conditions",
+          "explanation": "The words \"zoals bepaald door de Koning\" are left out.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-599b4848b7d9479eb122ba17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aae736c5d95667989f3d3104",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a87ccca7251105bd2ed084751d783771968b18199c59418844aa6aca4416c58c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4",
+      "inputSha256": "313802728272d2d0bc8d1ed406f78983588cf91ac59f074a797508bd6c32b4d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/conditions",
+          "explanation": "The words \"op eensluidend advies van het paritair comité\" are left out, and the logistics exclusion also applies to the other subcommittees.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bb3918a86ed5971323250df1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9972530511d59e4ff1b0966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8965a4b8e62645e9a98440ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ed01121a9eb340ab3b83468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-246b381e39651e662f3c8490",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e291e932b6dd5fbb5179260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcb877e0f114af5946e3c430",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b75a0431d13a6a55096730e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc10252bc45e4d02fd929953",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "313802728272d2d0bc8d1ed406f78983588cf91ac59f074a797508bd6c32b4d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e9f947f6-be8b-4ffa-862c-ca024bb3f6f8",
+      "inputSha256": "8580cbfc5dcae7a663cddec6c5612344a67628959e5e971c22a4e78441459a0d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-562b5fb13e36a170cb07beaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fe161cb23f125011cd3ef8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b748051207962f862a5d7edf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c46a72c1524296c596166c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a099c09077e60a8f8d49db6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e396c3d1bcd76f7754f055d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaf5f49bd1f56fee7c7cc262",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3feef190a339c9627bbaf205",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ee9b98ca4e33f7e140a7fb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad41b42967da3c1081679444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbcd90176cb96568fdda19c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47214855143fd3676d202ff0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6560837f44889b97e619711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e7c30784d3b74ed24b6d0ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8580cbfc5dcae7a663cddec6c5612344a67628959e5e971c22a4e78441459a0d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4e73c183c03252f467336842f1d97bca458ad78f",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4e73c183c03252f467336842f1d97bca458ad78f",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.8
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    },
+    {
+      "sourceId": "construction-liability-insurance-act-2019",
+      "sourceSha256": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829"
+    },
+    {
+      "sourceId": "constructiv-statutes-cao-2016",
+      "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550"
+    },
+    {
+      "sourceId": "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11",
+      "sourceSha256": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23"
+    },
+    {
+      "sourceId": "constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03",
+      "sourceSha256": "908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719"
+    },
+    {
+      "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+      "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa"
+    },
+    {
+      "sourceId": "programme-act-2026-05-30-justel",
+      "sourceSha256": "3e4502a6891edf56c6fe046e69185e075169e8dfa37a80f2ef561cb474b8244c"
+    },
+    {
+      "sourceId": "public-procurement-act-2016",
+      "sourceSha256": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "subcontracting-act-2024-05-15",
+      "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-7a052e0b-d4e8-496a-9ef6-0f27d2407033",
   "kind": "financial",
-  "title": "Besluit Vlaamse Codex Wonen art. 5.191 §§ 2, 3 and 3/1 (version from 1 January 2026): the renovation allowance is computed per category of works on the eligible investment amount and is 50% for a landlord and for an occupant in income category 4 and 35% for an occupant in income category 3; for replacing glazing in existing joinery (3°, d)) it is 64 euro per m², capped at 50% or 35% of the eligible investment",
+  "title": "Besluit Vlaamse Codex Wonen art. 5.191 §§ 2, 3 and 3/1 (version from 1 January 2026): the renovation allowance is computed per category of works on the eligible investment amount and is 50% for a landlord who lets the dwelling for at least nine years to a housing company and for an occupant in income category 4 and 35% for an occupant in income category 3; for replacing glazing in existing joinery (3°, d)) it is 64 euro per m², capped at 50% or 35% of the eligible investment",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"],
   "evidence": [
@@ -35,34 +35,74 @@
       "versionStart": "2026-01-01",
       "versionEnd": "",
       "quote": "§3/1. In afwijking van paragraaf 2 en 3 bedraagt de tegemoetkoming voor de werkzaamheden vermeld in artikel 5.189, §2, eerste lid, 3°, d), 64 euro/m² , begrensd op 50% van het in aanmerking te nemen investeringsbedrag, vermeld in artikel 5.189, §6, voor de verhuurder en voor de bewoner, vermeld in paragraaf 3, tweede lid, 2°, en begrensd op 35% voor de bewoner, vermeld in paragraaf 3, tweede lid, 3°."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-0022a405b68319ea46e11655",
+      "versionId": "1448046",
+      "versionStart": "2022-07-01",
+      "versionEnd": "",
+      "quote": "8° verhuurder: de meerderjarige particulier of vennootschap die de premiewoning op de aanvraagdatum voor de duur van minstens negen jaar verhuurt aan een woonmaatschappij met het oog op de onderverhuring ervan."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-0022a405b68319ea46e11655",
+      "versionId": "1448046",
+      "versionStart": "2022-07-01",
+      "versionEnd": "",
+      "quote": "2° aanvrager:\na) de particulier, houder van het zakelijk recht van de premiewoning, die de aanvraag indient in naam van de bewoner;\nb) de verhuurder, vermeld in punt 8° ;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-73cea6099c65273d8e6d19a3",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "De tegemoetkoming die wordt toegekend aan de aanvrager, wordt beperkt overeenkomstig het proportionele aandeel dat de premiewoning heeft in de gemeenschappelijke delen van het appartementsgebouw."
     }
   ],
   "actor": {
-    "text": "The single window computing the allowance for the applicant (landlord or occupant).",
-    "evidenceIds": ["e1"]
+    "text": "The applicant: the occupant, or a landlord who lets the dwelling for at least nine years to a housing company.",
+    "evidenceIds": ["e5", "e4"]
   },
   "action": {
     "text": "The allowance is a percentage of the eligible investment per category, depending on the applicant's status and income category.",
     "evidenceIds": ["e1", "e2"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "'Landlord' (verhuurder) means only the adult private person or company that lets the premium dwelling for at least nine years to a housing company for subletting; another landlord gets nothing under this rule.",
+      "evidenceIds": ["e4"]
+    }
+  ],
   "exceptions": [
     {
       "text": "Glazing replacement in existing joinery (3°, d)): 64 euro per m², capped at the percentage of the eligible investment.",
       "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Works on the common parts of an apartment building: a proportional share, reduced by the corresponding Energiebesluit premiums (§ 5).",
+      "evidenceIds": ["e6"]
     }
   ],
   "timing": [],
   "quantities": [
     {
-      "text": "50% (landlord, income category 4) or 35% (income category 3); 64 euro/m² for glazing only.",
-      "evidenceIds": ["e2", "e3"]
+      "text": "50% (landlord letting to a housing company; occupant in income category 4) or 35% (occupant in income category 3); 64 euro/m² for glazing only.",
+      "evidenceIds": ["e2", "e3", "e4"]
     }
   ],
   "limitations": [
     "Archived Codex Vlaanderen consolidation of the Besluit Vlaamse Codex Wonen van 2021 (SHA-256 01d95548…); art. 5.191 is shown in its version from 1 January 2026 (version ID 1536102). Whether these versions are still in force on 9 December 2026, and any later amendment, was not verified.",
     "§ 3/1 second subparagraph (cap when 3°, d) is combined with other joinery works) was read but is not restated in full.",
     "Recorded for context only: under REG-4a1509f9 Flie never computes a premium amount for a customer.",
+    "LR5 improvement 2026-12-24: the landlord is limited to the definition of art. 5.186, the applicant is named as actor, and the rule on common parts is mentioned.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -73,5 +113,26 @@
       "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-ab684187-6a0b-48b5-92cd-5d4a9dcb9706",
+      "evidenceIds": ["e6"],
+      "note": "That record holds the rules on common parts."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e1", "e2", "e3", "e6"],
+      "note": "Start of the archived version of art. 5.191 of the Besluit Vlaamse Codex Wonen van 2021. The definitions of applicant and landlord (art. 5.186) are from 1 July 2022. The act that made the 2026 version is not archived, so it is not verified which text covers applications filed before 1 January 2026 or which of the amounts are older."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

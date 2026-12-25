@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-005e3ed926063d1d122cd9c4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "9fb5a5a20b8794c0c86b4e8a00c5c667ed39aa54",
+  "startedAt": "2026-12-25T01:16:30Z",
+  "completedAt": "2026-12-25T01:16:30Z",
+  "assigned": [
+    "lk-22f79df1-c622-46ce-ae0a-7de0f799f7be",
+    "lk-2c646927-3d97-4588-bb72-4c4d832e8508",
+    "lk-a99add41-c04a-4106-b282-ef247833f08b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-22f79df1-c622-46ce-ae0a-7de0f799f7be",
+      "inputSha256": "3aab2c02b3c0bfb7f2b2a2c47fdd3baf8d7f0372c8c15be9f96565017b35b118",
+      "outputSha256": "f50474cb4b556d037cb0c5b303122edcf795e9f7a8c862a584c1e49312bb6ffb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out the transition for above-ground tanks first classified in rubric 6.4 from 1 June 2015.",
+          "resolutionNote": "The ended transition with its two dates was added to the timing and to the note on the start date.",
+          "resolutionEvidence": ["p-0ff62a3fd331e5eebcc43b26"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation said that art. 5.6.1.3.18, § 1 does not concern this duty, but its second subparagraph covers the remaining provisions of the section.",
+          "resolutionNote": "The limitation was corrected.",
+          "resolutionEvidence": ["p-0ff62a3fd331e5eebcc43b26"]
+        },
+        {
+          "id": "f3",
+          "code": "SELF_REVIEW",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "Two limitations described earlier reviews and reviewers.",
+          "resolutionNote": "Those remarks were removed; the split and its reason stay.",
+          "resolutionEvidence": ["p-e393b4caebe76ba31d281581"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e393b4caebe76ba31d281581",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2c646927-3d97-4588-bb72-4c4d832e8508",
+      "inputSha256": "bff70a22e43fc496e65775ab2f0f2f58c495cfd2c5ffb85ab2488986d282b1d4",
+      "outputSha256": "92c826f84c2e05dd599bd8412409c0f5b18333f1d841750e3cef49835f29a675",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The timing called this the current version, but art. 28 was replaced from 8 September 2026.",
+          "resolutionNote": "The record is now marked as historical in title, action and timing, with start and end date and a reference to the records on the present rule.",
+          "resolutionEvidence": [
+            "p-88397e6bff2ecebfddbbea12",
+            "p-0c0612d99b277d19ae818b93",
+            "p-75636d087e62fe55d9bdc559",
+            "p-f02edab05fadc3e003ea64e9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88397e6bff2ecebfddbbea12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0612d99b277d19ae818b93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75636d087e62fe55d9bdc559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f02edab05fadc3e003ea64e9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a99add41-c04a-4106-b282-ef247833f08b",
+      "inputSha256": "bba3de2f9b18e6c825ec58c1c87194901267e28689491ac45fa9111bcd716c1d",
+      "outputSha256": "97a15f515bd2a22cb5568361c3c94e37339e9f68cb02c297c8c08874f4ecbd68",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "Title and action stated the duty as current, although chapter 12 starts on 1 January 2027 at the latest.",
+          "resolutionNote": "Title and action now give the statutory latest start, which is also recorded as the start date; the RSZ suspension notice stays visible as conflicting guidance.",
+          "resolutionEvidence": ["p-2d116f1cb6561a70e0193a9f", "p-adde38ff67dfbc2ddda3fed0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-d66efde6-7f4d-42e8-afdb-a1ee44d2f34f and validate.history fr-60f680e2-1cdc-4e77-a577-06f5f8385729",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds sourced start and end dates to records of rules with a fixed term, a known repeal or a known change, and corrects wording that could mislead about the period. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}

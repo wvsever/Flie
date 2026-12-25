@@ -1,0 +1,395 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-81056afe912ff8cc5f585509",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-sr365q"
+  },
+  "baseCommit": "684b9cb4c91efdb5796a8a50e1e8b9128d15709d",
+  "startedAt": "2026-12-25T02:51:10Z",
+  "completedAt": "2026-12-25T02:53:57Z",
+  "assigned": [
+    "lk-9b1d0536-5a8d-4fc7-a3e5-28a1c189ac9f",
+    "lk-a3b802ef-1f73-4246-a2e8-dea784f72702",
+    "lk-cf9eb3f8-e3fa-4f09-b692-e27f442c74d0"
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-implementing-decrees-list",
+      "sourceSha256": "bb4c70ea75963b9303f65f6133da75092e1389b7df4d4e92041fc4bb05a343c4"
+    },
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "sourceSha256": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f"
+    },
+    {
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "sourceSha256": "ff0df0360598f44438dd44063f726fcf979ef7be5a88ce7fb63d9bda33d98faa"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    },
+    {
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9b1d0536-5a8d-4fc7-a3e5-28a1c189ac9f",
+      "inputSha256": "ff23eca0de5307fea54f3c98980b5445467272ab2fe421b93168799e8be7fef8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The trigger is a network beyond the \"own site\", but the record does not say what the own site is. The decree defines it in art. 1.1.3, 30°/1: the cadastral parcel or the adjoining cadastral parcels of the same natural or legal person as owner, long leaseholder, holder of a building right or concession holder. Without it a reader can misjudge adjoining plots with different holders. The rule itself is stated correctly.",
+          "proposedCorrection": "Add a limitation or a quoted condition with the definition of \"eigen site\" (art. 1.1.3, 30°/1, passage p-45ebfb52dac74f3e4ba5991a).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Art. 15.3.5/1 allows the management of a network that already existed on 1 July 2011 and meets the criteria, after notification only, even if it goes beyond the own site. That concerns management of an existing network, not the laying of a new one, so it does not change this rule.",
+          "proposedCorrection": "Optionally mention art. 15.3.5/1 as the rule for networks that existed on 1 July 2011.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7acb51fee039c93c0d61c2e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3f613257eaab63d48fce4fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6252877070c7aa6127bc6086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44849e3efcb7c61a2f614a21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a16ab1ee73d81c9cefec5a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0488577c61ea1a0f542c1836",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 1.1.3, 56°/2: definition of closed distribution network."
+        },
+        {
+          "passageId": "p-45ebfb52dac74f3e4ba5991a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 1.1.3, 30°/1: definition of own site."
+        },
+        {
+          "passageId": "p-8c63eada461a88632e0056c2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing networks on 1 July 2011."
+        },
+        {
+          "passageId": "p-fbde52e7edbe1c05f3edf356",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Rules of the Flemish Utilities Regulator under art. 4.6.1 §3: not archived.",
+        "The amending act that set the version of 2025-01-01, and amendments after the archived copy: not archived or not checked."
+      ],
+      "notes": "Checked the 60, 90 and 15 day terms, reasons for the extension, tacit grant, assessment criteria, withdrawal and the order of the public-domain procedure word for word against §2. Negative scenario: a closed network that stays on the own site needs only prior notification (§1). The start date is the publisher version date, which the record says openly; earlier wording is not covered.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ff23eca0de5307fea54f3c98980b5445467272ab2fe421b93168799e8be7fef8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 4.6.1 §2 of the Flemish Energy Decree binds anyone who wants to lay a closed distribution network (electricity or natural gas) beyond the own site in the Flemish Region. The archived Codex version starts on 2025-01-01, has no end date and has no archived future version of art. 4.6.1.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a3b802ef-1f73-4246-a2e8-dea784f72702",
+      "inputSha256": "da038f65d8fa80a344eca15015ad61a75061e3725b4f6e3b69aea63eb5461e26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "\"Small retail and service businesses\" is correct, but the quotation e4 stops after the first sentence of art. 84 §1. The limits (fewer than ten full-time workers, at most two million euro turnover or balance sheet total) and the main activity (direct sale or services to consumers or small users) are in the unquoted following sentences of the same passage.",
+          "proposedCorrection": "Extend e4, or add a quotation, with the definition of \"handelszaak\" and the sentence on the main activity in art. 84 §1.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states the power in the present tense, while the timing, the limitations and applicationUntil say that it is UNKNOWN whether the decree still applies. The archived Justel list shows a ministerial decree of 18 June 2025 with the same title. The record bounds this openly, but the title read alone can suggest current law.",
+          "proposedCorrection": "Say in the title that the current force is unknown, or put the title in the past tense, until the decree of 18 June 2025 is archived.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN",
+          "missingSource": "Ministerial decree of 18 June 2025 (NUMAC 2025004846, Belgian Official Gazette of 1 July 2025)",
+          "evidenceIds": ["e10"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions/2",
+          "explanation": "Art. 8, second paragraph, also prescribes the words \"pour le Directeur général, absent\" when a replacement signs. This is a formality that the record leaves out.",
+          "proposedCorrection": "Optionally add the formula for the replacement.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c8fe7553485afb497c37a37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf95df9c7645498b0f1d041",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d1b5280e369e0b2e0b13704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ae87e5cc3a63808568a17ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61e0b2fe9401e92b4d4c3984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1df1cf17a6d90d8a1cdb4b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751ae05edb8f84ad187c0db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b75a4eea255ee87f4f2f51e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe2aa46caee05496187bbdf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6ee3ae67817e82cdcc296f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-470e225771e99474dc5ffa15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ab4bbef3a0bc34d9536efa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38e1f34dccaab145f18c3283",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e84ba9eb92ad5172f43d09f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a936698f6d455e41fb029113",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd60c867d330e300d01bf34f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel list: ministerial decree of 18 June 2025 on the same delegation; title and publication date only."
+        },
+        {
+          "passageId": "p-917bdb0d219a9c7710e0a096",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a99fa788cb4d2418dfb6fcd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree of 18 June 2025 (NUMAC 2025004846): not archived, so repeal or replacement of the 2019 decree stays UNKNOWN.",
+        "Ordinance of 8 October 2015 on withholding and recovering subsidies: not archived.",
+        "Brussels Government decrees of 14 February 2019 (compensation) and 25 March 1999 (signature delegations): not archived.",
+        "Dutch text of the ministerial decree of 4 April 2019: not archived."
+      ],
+      "notes": "Arts. 7, 8, 9, 10, 11, 12 and 14 support the actor, the power without limit on the amount, the replacement, the superiors, the sub-delegation, the signature formula, the right of evocation and the start date. Fixing the conditions for repayment falls under art. 6, not art. 7; the record keeps them apart. Negative scenario: a contractor that carries out the works has no duty or right under this rule.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "da038f65d8fa80a344eca15015ad61a75061e3725b4f6e3b69aea63eb5461e26",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The rule addresses the Brussels regional administration, not a construction company. Its present force is UNKNOWN in the record and could not be confirmed from the archive.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-cf9eb3f8-e3fa-4f09-b692-e27f442c74d0",
+      "inputSha256": "82f960a3162086489c66f9126abc88db2d9f95cbd1845ab8ccd93f03cd2f3e4e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The note says it is UNKNOWN which text of art. 12.3.7 is meant, because the archived text is not about premiums. The archived decree gives more: art. 32 of this same decree amends an art. 12.3.7 that another Flemish Government decree of 4 February 2022 inserted, and the words it replaces refer to the premiums of arts. 6.4.1/1, 6.4.1/1/2, 6.4.1/4 and 6.4.1/5. So a premium provision is meant; only its full wording is missing.",
+          "proposedCorrection": "Replace the UNKNOWN by: art. 32 of the decree shows that art. 12.3.7 as inserted by another decree of 4 February 2022, on premiums, is meant; its full text is not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Flemish Government decree of 4 February 2022 that inserted art. 12.3.7 into the Energiebesluit",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The second paragraph of art. 46 excludes investments that received a premium under the old rules from the new premiums. The title limits this record to the first paragraph, so this is not an error; a short pointer would help the reader.",
+          "proposedCorrection": "Optionally point to the second paragraph of art. 46.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1697e59ffd9b2af88223e8f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21339a0f505b75968765ccb6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 32: amends art. 12.3.7, on premiums."
+        },
+        {
+          "passageId": "p-6f5ed7b4cbfc92756f8c29b4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 34: inserts art. 12.3.27 for protected customers."
+        },
+        {
+          "passageId": "p-c4f54c41d235926833206d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0426e206c5b8e46200ec9d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dee4fb58c51edc71683b352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc021088388a47010cf84a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-888bab9fd733ad4cd2047e3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aff4a50afdbfadac8a98c6c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b41a2fe0285c0a7eb6926e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f2b90abf5def42f9c3eda48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b041d73946e92166de02bd6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd4c26e392a0b64777e00325",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Arts. 6.4.1 to 6.4.1/9 of the Energiebesluit in the wording from before 1 July 2022: not archived in full.",
+        "Flemish Government decree of 4 February 2022 that inserted art. 12.3.7: not archived.",
+        "Amendments after the Justel update of 20 June 2025: not checked."
+      ],
+      "notes": "The Justel list of amending acts in the archived copy names no change to art. 46. Art. 50 sets 1 July 2022 and does not except art. 46. The limitation on art. 12.3.27 matches art. 34 (final invoice before 1 July 2022, application by 31 December 2022). Negative scenario: a request on 1 July 2022 falls outside this rule.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "82f960a3162086489c66f9126abc88db2d9f95cbd1845ab8ccd93f03cd2f3e4e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 46, first paragraph, applies to energy premiums requested from the electricity distribution network operators in the Flemish Region before 1 July 2022. For a construction company it matters only for its own old application.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 684b9cb4c91efdb5796a8a50e1e8b9128d15709d",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 684b9cb4c91efdb5796a8a50e1e8b9128d15709d",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.5
+    }
+  ]
+}

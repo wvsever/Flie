@@ -30,6 +30,7 @@ const CHOICES: CompanyChoices = {
     groundPlansNote: null,
     equipmentRegister: null,
     accidentLog: null,
+    installerNotices: null,
     weatherList: null,
     limosaSeen: null,
     chainCheck: null,
@@ -119,6 +120,7 @@ describe('EconomicUnemploymentPage (BC42 Part A)', () => {
       weekdays: 'Last notice day, Monday-to-Friday count: Monday, 4 January 2027',
     });
     expect(root.textContent).toContain('leaflet E21, guidance, not law');
+    expect(root.querySelector('[data-no-agency]')?.textContent).toContain('agency workers may not');
     expect(root.querySelector('[data-skipped]')?.textContent).toContain(
       'Thursday, 7 January 2027 (Sector rest day (demo))',
     );

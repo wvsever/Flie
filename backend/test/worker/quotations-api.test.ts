@@ -23,6 +23,7 @@ interface Line {
   taxLabel: string;
   taxRateBasisPoints: number;
   netCents: number;
+  prevention: boolean;
 }
 interface Revision {
   id: string;
@@ -37,6 +38,12 @@ interface Revision {
     grossCents: number;
     costCents: number | null;
   } | null;
+  safetyPlan: {
+    requested: boolean;
+    reference: string | null;
+    parts: string | null;
+    approach: string | null;
+  };
   lines: Line[];
   computed: {
     netCents: number;
@@ -255,6 +262,57 @@ describe('quotations', () => {
     const final = await detail(id);
     expect(final.budgetRevisionId).toBe(amendmentId);
     expect(final.revisions[0]).toEqual(before);
+  });
+
+  it('keeps the safety plan and the marked lines per version (BC59)', async () => {
+    const { id, revisionId } = await start();
+    const plan = {
+      requested: true,
+      reference: 'VGP-3',
+      parts: null,
+      approach: 'Edge protection first.\nThen the roof.',
+    };
+    const lines = [lineBody({ prevention: true }), lineBody(), lineBody({ prevention: true })];
+    const put = (revision: string, version: number, body: Record<string, unknown>) =>
+      call(`/api/v1/quotation-revisions/${revision}`, {
+        method: 'PUT',
+        cookie: admin,
+        body: { version, lines, ...body },
+      });
+    const saved = await put(revisionId, 1, { safetyPlan: plan });
+    expect(saved.status, await saved.clone().text()).toBe(200);
+    expect(await json<Revision>(saved)).toMatchObject({ safetyPlan: plan });
+
+    // A page that does not know the plan or the marks changes neither.
+    const plain = lines.map((line) => ({ ...line, prevention: undefined }));
+    const older = await json<Revision>(await put(revisionId, 2, { lines: plain }));
+    expect(older.safetyPlan).toEqual(plan);
+    expect(older.lines.map((line) => line.prevention)).toEqual([true, false, true]);
+
+    const long = await put(revisionId, 3, { safetyPlan: { approach: 'x'.repeat(4001) } });
+    expect(long.status).toBe(422);
+    expect((await json<{ field: string }>(long)).field).toBe('safetyPlan.approach');
+
+    // The list says a text is written, and does not carry it.
+    const listed = await (await call('/api/v1/quotations', { cookie: admin })).text();
+    expect(listed).toContain('"safetyPlanWritten":true');
+    expect(listed).not.toContain('Edge protection');
+
+    expect((await move(revisionId, 3, 'in-review')).status).toBe(200);
+    expect((await move(revisionId, 4, 'accepted')).status).toBe(200);
+    const before = (await detail(id)).revisions[0];
+    const amendment = crypto.randomUUID();
+    const amended = await call(`/api/v1/quotations/${id}/revisions`, {
+      method: 'POST',
+      cookie: admin,
+      body: { id: amendment, basedOnId: revisionId },
+    });
+    const draft = (await json<{ revision: Revision }>(amended)).revision;
+    expect(draft.safetyPlan).toEqual(plan);
+    expect(draft.lines.map((line) => line.prevention)).toEqual([true, false, true]);
+    const off = await put(amendment, 1, { lines: [], safetyPlan: { requested: false } });
+    expect((await json<Revision>(off)).safetyPlan).toEqual({ ...plan, requested: false });
+    expect((await detail(id)).revisions[0]).toEqual(before);
   });
 
   it('allows one open version at a time and amends from a rejected one', async () => {

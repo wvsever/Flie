@@ -89,7 +89,7 @@ export interface CustomerPrivacyStore {
   /**
    * In one batch, only while the customer is deactivated and not erased: the name becomes a
    * neutral label, the email address and sign-in identity go, sessions, invitations, access
-   * rows, "I can't be there" notes and rate-limit minutes are deleted, and the erasure is
+   * rows, renovation loans on the quotations of their projects, "I can't be there" notes and rate-limit minutes are deleted, and the erasure is
    * audited without the name. Returns the label, or null when nothing was erased.
    */
   eraseCustomer(customerId: string, actorId: string, at: string): Promise<string | null>;

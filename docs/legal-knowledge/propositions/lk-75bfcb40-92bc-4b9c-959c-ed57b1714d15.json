@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-75bfcb40-92bc-4b9c-959c-ed57b1714d15",
   "kind": "obligation",
   "title": "Ghent police regulation on the execution of works, art. 1: all possible precautions are taken so that passers-by and neighbours are not injured, soiled or hindered, traffic safety is not endangered and the public road is not damaged or soiled; for new buildings and major renovations a hoarding at least 2.40 m high is erected, if possible sloping outward at 45° at the top, with doors that do not open outward, have locks and are closed every day at the end of the working day",
@@ -53,7 +53,8 @@
     "Source: City of Ghent, 'Politiereglement betreffende de uitvoering van werken' (council 3 December 1991, amended 21 March 2005, 24 November 2014, 20 February 2017 and 27 June 2023, last published 29 June 2023), PDF archived with SHA-256 a2c35f94…85e, no version IDs and no per-article dates; later amendments not verified.",
     "Art. 13: the regulation does not apply in the port area defined under the Flemish Port Decree of 2 March 1999, except in its residential streets.",
     "Research only, not legal advice. Flie builds no rule from it; dates and checklists the office types stay the company's own records and never block a plan.",
-    "What counts as 'belangrijke verbouwingswerken' is not defined."
+    "What counts as 'belangrijke verbouwingswerken' is not defined.",
+    "LR5 improvement 2026-12-24: split into lk-ac50eb13-9a64-4957-b81b-1437399903dd (general precautions) and lk-92142b5f-e688-4514-bacd-51d31fdf34b4 (hoarding for new buildings and major renovations) after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-2dd140a354661d36fff441e5) found this record compound (ATOMICITY, MAJOR). This record is kept unchanged as history; its successors carry the corrections."
   ],
   "secondOpinions": [
     {
@@ -63,5 +64,13 @@
       "report": "docs/legal-knowledge/research-results/p1-123-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the general precaution duty of art. 1 with the separate hoarding duty for new buildings and major renovations, which it filed as a condition. Two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-2dd140a354661d36fff441e5) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-ac50eb13-9a64-4957-b81b-1437399903dd",
+      "lk-92142b5f-e688-4514-bacd-51d31fdf34b4"
+    ]
+  }
 }

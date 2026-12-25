@@ -1,0 +1,993 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e3a760badce4bf6effc25924",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-146"
+  },
+  "baseCommit": "53460f639680da9e84d6d81d45dc589f2e31ae83",
+  "startedAt": "2026-12-24T22:14:02Z",
+  "completedAt": "2026-12-24T22:27:30Z",
+  "assigned": [
+    "lk-03a78cf4-b271-424c-9683-49618fb10038",
+    "lk-1912c637-a43f-4f8c-a1db-d0df97d50ed9",
+    "lk-2d31bc4a-4496-4e71-836c-86cfe6f66282",
+    "lk-3b7ce4ab-0bc8-4279-90f5-386afac3e062",
+    "lk-3be68494-db6f-409b-9a07-a5350f23ec74",
+    "lk-3e52295f-bad5-4b35-a642-dae67f0ab972",
+    "lk-4421df67-6388-4c90-95e2-cfb3adb380be",
+    "lk-4db33a7a-d5a4-4bad-a755-662f9d092140",
+    "lk-51093f40-687c-4f16-88f8-18d92426e728",
+    "lk-5ee016cc-62cc-4e66-acc8-1ff4e0e4b5e4",
+    "lk-8608fc91-1059-4f21-9d04-12ca87e8d7cf",
+    "lk-a3e9bd53-e4d7-4502-be54-3908c44683f1",
+    "lk-ac1f7adc-23b8-4030-bc88-006026a6590b",
+    "lk-bea1a633-0cf2-4fd2-9b86-8632dbb90247",
+    "lk-c0f6f808-56e7-46fb-bf63-0cfbacaea587",
+    "lk-c1c48b9f-6b09-464d-9ef8-2d842ea17e31",
+    "lk-d90dd894-fefb-408b-a6da-1ebada24907f",
+    "lk-e2931d9f-220b-4ee2-8410-2bdfc2a0b902",
+    "lk-eda75a99-6e52-4f3a-9940-1963623c0596",
+    "lk-fac9422e-259a-446c-af98-69a7b11d1f73"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-03a78cf4-b271-424c-9683-49618fb10038",
+      "inputSha256": "eca149e1d1bf4b76206667a8f2e626da2e5489a913a05778cade5f537596e5bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-643eb5bce24d78685895a834",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a4204438725e90e66907948",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-031f6ebc06af6d04962d24bb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2024-04-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be (art. 79 and the amending articles concerned). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "eca149e1d1bf4b76206667a8f2e626da2e5489a913a05778cade5f537596e5bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2024-04-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1912c637-a43f-4f8c-a1db-d0df97d50ed9",
+      "inputSha256": "ca401c646c33ee5e1ffbe715629201e6b635f1d238c77096966db21be850a746",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The start date is not affected. The record says it could not be settled whether 'EPB adviser' or 'EPB expert' is in force. Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be, art. 79 § 1, settles it for the replacement made by art. 10 § 1, 1°: it enters into force only on a date the government fixes, so the 'EPB adviser' wording stays until then. The Justel footnote that gives 1 April 2024 for that replacement conflicts with art. 79.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the open question by a reference to art. 79 § 1 of the ordinance of 7 March 2024 once it is archived.",
+          "rootCause": "STALE_NOTE",
+          "missingSource": "Ordinance of 7 March 2024, art. 79"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-785aa806d78647066b41ea03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5c809c6897ac241ae68d82d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac39b592d8d45d118e409d36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0535a6b225d16a5b4ca866d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2024-04-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be (art. 79 and the amending articles concerned). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "ca401c646c33ee5e1ffbe715629201e6b635f1d238c77096966db21be850a746",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2024-04-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2d31bc4a-4496-4e71-836c-86cfe6f66282",
+      "inputSha256": "3235ce24b1f2905f76300a8ff39b3afaf64591ab7bb7222cd10a994617d161bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9c52a37bce94901285631853",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9855cc938a84708e66073f74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4aee311ab360c9ed2c1f83c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date review of applicationFrom (2022-08-08) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Decree of 23 June 2022 (numac 2022015098), read in French on etaamb.openjustice.be (transitional and entry-into-force articles 14 and 15). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "3235ce24b1f2905f76300a8ff39b3afaf64591ab7bb7222cd10a994617d161bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels waste decree (Brudalex): the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2022-08-08, on the archived text.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3b7ce4ab-0bc8-4279-90f5-386afac3e062",
+      "inputSha256": "81887d71fe48614d6c4f18871cc1a19788b8a9fa5d0dcf31b86fb4bea47ec2af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9c52a37bce94901285631853",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9855cc938a84708e66073f74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4aee311ab360c9ed2c1f83c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ba135e98446bd488384955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dfcdd07287c93158e825a6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7ba63b6da01b9ecd1bc4f86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59896b1a2d4b984ec4b76cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-399537f03865a96254ff067e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-231e5160194f169022a34734",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date review of applicationFrom (2017-01-23) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. The date agrees with the archived text and footnotes; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "81887d71fe48614d6c4f18871cc1a19788b8a9fa5d0dcf31b86fb4bea47ec2af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels waste decree (Brudalex): the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2017-01-23, on the archived text.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3be68494-db6f-409b-9a07-a5350f23ec74",
+      "inputSha256": "229adb454b7f21544706861225c0c0e638e2fcb50cf873768d1640e59c94285f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5bce9dee6506e5425770c6ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-483b83aea2c3bb683c206722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f1e6a806880c00e6b194740",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ee1ef4f2da877d54fb5c987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a18e3c4040fc7d363f5d4ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0c231e97ab1819000d6f76a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2024-04-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be (art. 79 and the amending articles concerned). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "229adb454b7f21544706861225c0c0e638e2fcb50cf873768d1640e59c94285f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2024-04-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3e52295f-bad5-4b35-a642-dae67f0ab972",
+      "inputSha256": "ef107e7b9b6e496af951e3de8d33dad90b3aa906c6392db777a53122e6a0977b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d0985d6a6d45769ab225a70a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26e2a4273e7da018681731d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dfd44d16140fb54ded6604c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2024-04-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be (art. 79 and the amending articles concerned). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "ef107e7b9b6e496af951e3de8d33dad90b3aa906c6392db777a53122e6a0977b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2024-04-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4421df67-6388-4c90-95e2-cfb3adb380be",
+      "inputSha256": "ee852fa5ea2be0e84b4c4bc982d10b0685dc435675c20d0508725753ab543ad7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-08fd3f6067e56df769ad8ca4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3d5502e353c6a8e3f4d0b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d053e19d5764c719369389d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e50e30cbadc796f4e7707316",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ba135e98446bd488384955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dfcdd07287c93158e825a6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7ba63b6da01b9ecd1bc4f86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59896b1a2d4b984ec4b76cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-399537f03865a96254ff067e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-231e5160194f169022a34734",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Regulation (EU) 2023/1542 on batteries"],
+      "notes": "Date review of applicationFrom (2017-01-23) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. The date agrees with the archived text and footnotes; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "ee852fa5ea2be0e84b4c4bc982d10b0685dc435675c20d0508725753ab543ad7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels waste decree (Brudalex): the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2017-01-23, on the archived text.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4db33a7a-d5a4-4bad-a755-662f9d092140",
+      "inputSha256": "78633302d5fb96be3c3b013c2ae43400927788b4af0ce2a81bc1029fb2e8a871",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-480c8c445af5c648fba1ccdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a1d8c74795ebf43f2e33cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-643eb5bce24d78685895a834",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-960ed0e9b75e9370552e2cbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fedfc7ffa4c3e0da711ccd06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a8e3fb9b131b70d830eb44",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2024-04-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be (art. 79 and the amending articles concerned). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "78633302d5fb96be3c3b013c2ae43400927788b4af0ce2a81bc1029fb2e8a871",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2024-04-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-51093f40-687c-4f16-88f8-18d92426e728",
+      "inputSha256": "c3aad8a5c3c61ca6347d8056622a0ccd9bb9019fd04f90af8bb14770c488d8ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9579f9329d1047f194dfcd99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa382d4d313919620bff90c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-895a0d6ef656bb76996426f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22d6367c346d1230dc2b645c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ba135e98446bd488384955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dfcdd07287c93158e825a6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7ba63b6da01b9ecd1bc4f86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59896b1a2d4b984ec4b76cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-399537f03865a96254ff067e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-231e5160194f169022a34734",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date review of applicationFrom (2017-01-23) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. The date agrees with the archived text and footnotes; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "c3aad8a5c3c61ca6347d8056622a0ccd9bb9019fd04f90af8bb14770c488d8ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels waste decree (Brudalex): the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2017-01-23, on the archived text.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5ee016cc-62cc-4e66-acc8-1ff4e0e4b5e4",
+      "inputSha256": "7c365abf72fbfaf7eb391ce78b6c053cdbbc03dcab204ba033de783de6367a41",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-427a959a638af88a9a72a351",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cafffb94d6cdb900062af2ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ced300d354a848b014282b0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2026-06-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Ordinance of 13 February 2025 (numac 2025001579), read in French on etaamb.openjustice.be (art. 45). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "7c365abf72fbfaf7eb391ce78b6c053cdbbc03dcab204ba033de783de6367a41",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2026-06-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8608fc91-1059-4f21-9d04-12ca87e8d7cf",
+      "inputSha256": "9286b1befd5bab0a1e75fef4d790f73660d37d5fadc25528245f28a8738da428",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cf5f118747aba3091f0a8aa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daf1d9468df417740f8d87f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78a0d187cd956a6a0405c235",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2024-04-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be (art. 79 and the amending articles concerned). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "9286b1befd5bab0a1e75fef4d790f73660d37d5fadc25528245f28a8738da428",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2024-04-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a3e9bd53-e4d7-4502-be54-3908c44683f1",
+      "inputSha256": "5457190e707f0865a7f47f7804f9b3668ec84273d043faaf2f678baba3fe6f24",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6b51ba7687993a64173090cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c875d6dc755d0f76a6fa7af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0ae56c2d3660ab939ebfab0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date review of applicationFrom (2022-08-08) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Decree of 23 June 2022 (numac 2022015098), read in French on etaamb.openjustice.be (transitional and entry-into-force articles 14 and 15). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found. Not blind: a limitation of this record mentions articles read for a second opinion. No conclusion of that opinion was seen.",
+      "attestation": {
+        "propositionSha256": "5457190e707f0865a7f47f7804f9b3668ec84273d043faaf2f678baba3fe6f24",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels waste decree (Brudalex): the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2022-08-08, on the archived text.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ac1f7adc-23b8-4030-bc88-006026a6590b",
+      "inputSha256": "647f44a1d83a17c201d8f434010886da7f384428ae6ac46305b5315c4f5d28b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1dfd44d16140fb54ded6604c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c0ccfba0629ed69f254b5a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b351b6cae18f3f71ec40ac3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66b43cfa6486f437b0e49556",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf5f118747aba3091f0a8aa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f595977dc6adebd2ba29f12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59c84c14522281fe9d5f0686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48047466ae034bfd8e6af74d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2024-04-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be (art. 79 and the amending articles concerned). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "647f44a1d83a17c201d8f434010886da7f384428ae6ac46305b5315c4f5d28b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2024-04-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bea1a633-0cf2-4fd2-9b86-8632dbb90247",
+      "inputSha256": "2727dff61c55491df8ae3e4056cfc721f48ab274c2a60a21e62dbca48f9e0862",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The start date is not affected. The record says it could not be settled whether 'EPB adviser' or 'EPB expert' is in force. Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be, art. 79 § 1, settles it for the replacement made by art. 10 § 1, 1°: it enters into force only on a date the government fixes, so the 'EPB adviser' wording stays until then. The Justel footnote that gives 1 April 2024 for that replacement conflicts with art. 79.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the open question by a reference to art. 79 § 1 of the ordinance of 7 March 2024 once it is archived.",
+          "rootCause": "STALE_NOTE",
+          "missingSource": "Ordinance of 7 March 2024, art. 79"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0535a6b225d16a5b4ca866d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc8d884dd5121ab7d2c7d0e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3eeee1ed92ccf89523e8a19",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2024-04-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be (art. 79 and the amending articles concerned). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "2727dff61c55491df8ae3e4056cfc721f48ab274c2a60a21e62dbca48f9e0862",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2024-04-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c0f6f808-56e7-46fb-bf63-0cfbacaea587",
+      "inputSha256": "d02666232d85716a7afb6163071d697919caa726cc33dd8a952c624e385345b5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is too early for part of the listed streams. Decree of 23 June 2022 (numac 2022015098), read in French on etaamb.openjustice.be, art. 15 § 3: by derogation, the new art. 3.7.1 § 1, 4° b) and 8° to 13°, enters into force on 1 May 2023, and § 1, 7° on 1 January 2025. Those points are food and kitchen waste, metals, wood, hard plastics, expanded polystyrene, plastic film and plastic strapping (1 May 2023), and textiles (1 January 2025). Only the other streams start on 8 August 2022. The Justel footnote in e5 gives one date for the whole paragraph. Brussels Environment also gives 1 May 2023 for bio-waste and 1 January 2025 for textiles. Every stream applies today, but the record states a sorting duty for metals, wood and plastics almost nine months too early and for textiles more than two years too early.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Give the staged dates: 2022-08-08 for § 1, 1° to 3°, 4° a), 5°, 6° and 14° to 16°; 2023-05-01 for 4° b) and 8° to 13°; 2025-01-01 for 7°. Either split the record or use 2025-01-01 as the start of the complete list, with the stages in the note. Archive and cite art. 15 § 3 of the decree of 23 June 2022.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e5"],
+          "missingSource": "Decree of the Brussels Government of 23 June 2022, art. 15 § 3 (numac 2022015098)"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da344e4a8db687faaa2292fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a8c23d6a792ded19845b76e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8965177a059f3d222a656328",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date review of applicationFrom (2022-08-08) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Decree of 23 June 2022 (numac 2022015098), read in French on etaamb.openjustice.be (transitional and entry-into-force articles 14 and 15). These copies are not archived sources of the factory. The date does not agree with the enacting text; see the finding.",
+      "attestation": {
+        "propositionSha256": "d02666232d85716a7afb6163071d697919caa726cc33dd8a952c624e385345b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Not confirmed: the stated start is wrong for all or part of the rule (see the finding).",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c1c48b9f-6b09-464d-9ef8-2d842ea17e31",
+      "inputSha256": "9b1c97250c18be2ba0b9c8e2bfdd051de78980aed62f15ac7d7211279747eba7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8d0cf4dedf8512d0ccad99de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0634cd19e3681d8de4af853d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc381cf4484761ac2c48e5c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2025-01-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. The date agrees with the archived text and footnotes; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "9b1c97250c18be2ba0b9c8e2bfdd051de78980aed62f15ac7d7211279747eba7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2025-01-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d90dd894-fefb-408b-a6da-1ebada24907f",
+      "inputSha256": "a7f7e11169c3e372bd940a32567c7af3c4fe246afc08a28b708bc5616be4d2d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d053e19d5764c719369389d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e50e30cbadc796f4e7707316",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0aedfed1d7dd2a6349244ca2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ba135e98446bd488384955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dfcdd07287c93158e825a6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7ba63b6da01b9ecd1bc4f86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59896b1a2d4b984ec4b76cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-399537f03865a96254ff067e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-231e5160194f169022a34734",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Regulation (EU) 2023/1542 on batteries"],
+      "notes": "Date review of applicationFrom (2017-01-23) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. The date agrees with the archived text and footnotes; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "a7f7e11169c3e372bd940a32567c7af3c4fe246afc08a28b708bc5616be4d2d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels waste decree (Brudalex): the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2017-01-23, on the archived text.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e2931d9f-220b-4ee2-8410-2bdfc2a0b902",
+      "inputSha256": "bd12fbf1b3ef8fb8ba5642b1a8bd568a625babb403905f6698d3245bb17b2135",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-582efe46fc005c0d30e5ae21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2e7bf6ce6861c880672ded8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a016ae5210d6f3a8a55b2e6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ba135e98446bd488384955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dfcdd07287c93158e825a6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7ba63b6da01b9ecd1bc4f86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59896b1a2d4b984ec4b76cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-399537f03865a96254ff067e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-231e5160194f169022a34734",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date review of applicationFrom (2017-01-23) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. The date agrees with the archived text and footnotes; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "bd12fbf1b3ef8fb8ba5642b1a8bd568a625babb403905f6698d3245bb17b2135",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels waste decree (Brudalex): the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2017-01-23, on the archived text.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-eda75a99-6e52-4f3a-9940-1963623c0596",
+      "inputSha256": "2ad13ee0ec2907aa73f8b93db0ca6b43b2cfd08fbe1792f2bd40ca322b61108f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f6480217b69e525573532d8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7747ef2999515141f34a33d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05e60dcd546793525364c452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27769583c369bfd3b3db73b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5a30fa26404ddbd51dc4df9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date review of applicationFrom (2022-08-08) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Decree of 23 June 2022 (numac 2022015098), read in French on etaamb.openjustice.be (transitional and entry-into-force articles 14 and 15). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "2ad13ee0ec2907aa73f8b93db0ca6b43b2cfd08fbe1792f2bd40ca322b61108f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels waste decree (Brudalex): the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2022-08-08, on the archived text.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fac9422e-259a-446c-af98-69a7b11d1f73",
+      "inputSha256": "68e52f54999d2720ea39c157be62fcd07b7345ad2bbc66ef77d30a181fe224fc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3f280159fd7fe29e7918fafd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cd7c4fe494b046fb665204e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7777280b50433a5dd41eb87e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-877546c31862994a74bdc3ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-499b552dfe31a0d2e8662ddf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d255a26f8fabfe444bfeeb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55525d5a8dae4508ffb033e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2958b4db38b046a869fd0928",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6ab5d3f1932a75eddede661",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b0173257b0f9dd44e7abae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2025-01-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. The date agrees with the archived text and footnotes; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "68e52f54999d2720ea39c157be62fcd07b7345ad2bbc66ef77d30a181fe224fc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2025-01-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14.4,
+      "detail": "run by the remote factory executor at 53460f639680da9e84d6d81d45dc589f2e31ae83"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 8.5,
+      "detail": "run by the remote factory executor at 53460f639680da9e84d6d81d45dc589f2e31ae83"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    },
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013-fr",
+      "sourceSha256": "1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a"
+    },
+    {
+      "sourceId": "brussels-brudalex-2016",
+      "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463"
+    },
+    {
+      "sourceId": "brussels-lez-postponement-ordinance-2024-10-17",
+      "sourceSha256": "d065abcae519197d9e5ff7b7802de65b1f6d14269576dbee4992c223d401b115"
+    },
+    {
+      "sourceId": "constitutional-court-2025-174",
+      "sourceSha256": "6d4b952ffc668d3c988fc5fe28363b410acfc8f41e7ef8622951399e73d8ce89"
+    }
+  ]
+}

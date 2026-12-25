@@ -4,6 +4,9 @@ import { firstValueFrom } from 'rxjs';
 import { Api } from './api';
 import type {
   Customer,
+  CustomerDefects,
+  CustomerExtra,
+  CustomerHandoverPage,
   CustomerPhoto,
   CustomerInvitationCreated,
   CustomerInvitationPreview,
@@ -161,6 +164,51 @@ export class CustomerApi {
       `/customer/visits/${encodeURIComponent(visitId)}/flags`,
       input,
     );
+  }
+
+  /** Extra work this customer may approve or answered (ADR 0163). */
+  async customerExtras(projectId: string): Promise<CustomerExtra[]> {
+    return (
+      await this.api.get<{ extras: CustomerExtra[] }>(
+        `/customer/projects/${encodeURIComponent(projectId)}/extras`,
+      )
+    ).extras;
+  }
+
+  async answerExtra(
+    id: string,
+    input: { answer: 'approved' | 'refused'; version: number; digest: string },
+  ): Promise<void> {
+    await this.api.send('POST', `/customer/extras/${encodeURIComponent(id)}/answer`, input);
+  }
+
+  /** Defects this customer reported and the sites they can choose (ADR 0193). */
+  customerDefects(projectId: string): Promise<CustomerDefects> {
+    return this.api.get<CustomerDefects>(
+      `/customer/projects/${encodeURIComponent(projectId)}/defects`,
+    );
+  }
+
+  async reportDefect(
+    projectId: string,
+    input: { id: string; worksiteId: string; note: string },
+  ): Promise<void> {
+    await this.api.send(
+      'POST',
+      `/customer/projects/${encodeURIComponent(projectId)}/defects`,
+      input,
+    );
+  }
+
+  /** The handover file the office shared, with the version before it (ADR 0164). */
+  customerHandover(projectId: string): Promise<CustomerHandoverPage> {
+    return this.api.get<CustomerHandoverPage>(
+      `/customer/projects/${encodeURIComponent(projectId)}/handover`,
+    );
+  }
+
+  async receiveHandover(id: string): Promise<void> {
+    await this.api.send('POST', `/customer/handovers/${encodeURIComponent(id)}/received`, {});
   }
 
   // ---- Read-only project links (slice 2) -------------------------------------------------

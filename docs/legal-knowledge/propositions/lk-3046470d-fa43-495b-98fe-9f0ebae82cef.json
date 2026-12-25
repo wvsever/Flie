@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3046470d-fa43-495b-98fe-9f0ebae82cef",
   "kind": "obligation",
   "title": "Royal decree no. 8 on VAT rounding, arts. 1-2 (unofficial FisconetPlus coordination, marked 'Droit futur disponible à partir du 01.01.2026'): VAT amounts with more than two decimals are rounded to the nearest cent (up from a third decimal of 5) per document on invoices and other VAT documents and per box of the returns, or per item or rate for accounting reasons; structured e-invoices under VAT Code art. 53, § 2bis instead follow the rounding rules of the e-invoicing standards; deductible-share and restitution amounts are rounded the same way",
@@ -85,6 +85,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "le montant de la taxe à restituer et à inscrire soit dans le document rectificatif prévu par l'article 4"
+    },
+    {
+      "id": "e9",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-8327c79033a12f2ce2455064",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 10. Artikel 1 van het koninklijk besluit nr. 8 van 12 maart 1970 tot vaststelling van de wijze van afronding van de verschuldigde, de aftrekbare of de voor teruggaaf vatbare belasting over de toegevoegde waarde, laatstelijk gewijzigd bij het koninklijk besluit van 20 februari 2004, wordt aangevuld met een lid, luidende:"
+    },
+    {
+      "id": "e10",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-5d92e9d8e6bb36917069d1f6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Hoofdstuk 4 van dit besluit treedt in werking op 1 januari 2026."
+    },
+    {
+      "id": "e11",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-4e0df6b9c73c484a6475527c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(Le texte de AR n° 8, article 2, est applicable à partir du 01.01.2002"
     }
   ],
   "actor": {
@@ -133,14 +163,18 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "e6fe19c7a02df4ef3b50dc7c147ac415f414723e35ccbcdb3165a797c63d55f4",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read royal decree no. 8 arts. 1 and 2; rounding to the cent per document or per item or rate, the separate rule for structured e-invoices and the extension to deductible shares and restitutions are quoted as written, and they apply to any VAT amount a company puts on an invoice. Not legal advice."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e6", "e9", "e10", "e11"],
+      "note": "The paragraph of art. 1 of royal decree no. 8 on structured electronic invoices was added by art. 10 of the royal decree of 17 December 2025, in force on 1 January 2026 (art. 33). The other rounding rules of arts. 1 and 2 are older. An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

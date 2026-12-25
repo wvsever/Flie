@@ -1,0 +1,794 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-eacfcffb335efea6d8623c68",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "fddc36ca971c2ac146fe02dda90ef1e02d6c9e10",
+  "startedAt": "2026-12-24T16:15:50Z",
+  "completedAt": "2026-12-24T16:23:04Z",
+  "assigned": [
+    "lk-06b860d6-cff6-4f8e-898b-0812d82b5209",
+    "lk-06ce493b-c668-4eec-a8b5-e0ab9e5c2887",
+    "lk-1a606400-0e54-43f3-9350-d2153a74d1aa",
+    "lk-7016b71a-2f4a-42a2-af92-000000000005",
+    "lk-742de5f8-6081-48c4-9784-4eb157a7404d",
+    "lk-7e571632-d8db-4f25-a4cd-6d2e6a3ce1e9",
+    "lk-8603465a-f175-4e81-b8b9-2d50b11ccd7e",
+    "lk-97618ab3-d7b0-4d9a-b367-277e7b24ef5a",
+    "lk-bade3536-61e5-46c2-adce-1a0866dab9c0",
+    "lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06b860d6-cff6-4f8e-898b-0812d82b5209",
+      "inputSha256": "494656faa6a82d74c5d2879767920d8fddab86df2025f62c5d3a0219b3ed1703",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The quoted rule is VLAREBO Annex IV, art. 7, § 3 (archived Codex version 1356702); neither the title nor the actor, action or condition cites the annex article, and the record does not say that the reclassification serves the choice of soil remediation standards of Annex IV, art. 1-2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: 'VLAREBO Annex IV, art. 7, § 3: land in destination type V (under Annex IV arts. 2, 3 or 4) actually used for recreation is assessed against the soil remediation standards as if it were destination type IV'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-81a9c9b89244205e13290fee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e8d4ae2265ea56b3723060d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b6c4c4874283773c85656ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Belgian Gazette (Belgisch Staatsblad) text of the instrument: not archived; Codex Vlaanderen consolidation read instead.",
+        "Earlier VLAREBO Annex IV versions (before 2019-04-01): not archived."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "494656faa6a82d74c5d2879767920d8fddab86df2025f62c5d3a0219b3ed1703",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company assessing soil investigation results on land zoned destination type V but used for recreation applies the type IV soil remediation standards.",
+        "blind": true
+      },
+      "notes": "Checked against archived VLAREBO Annex IV (Codex 1356702, from 2019-04-01): art. 7, § 3 reads as quoted; § 1 (agricultural use, held in lk-4b41fe9f) and § 2 (residential use) are separate rules; art. 7 refers only to classification under arts. 2, 3 or 4, not arts. 4/1, 5 or 6. No future version of Annex IV is archived. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-06ce493b-c668-4eec-a8b5-e0ab9e5c2887",
+      "inputSha256": "0d7b881f00a402b57267ada4f14d8179de0c77e0cd80a162ed7b7da54be193c1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-682a9e55e9049414fa092eea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c5868c4e981ff95882954dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4e08f15c54d44f912507579",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a58eaf83f851334e519971a3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Belgian Gazette (Belgisch Staatsblad) text of the instrument: not archived; Codex Vlaanderen consolidation read instead.",
+        "Earlier VLAREBO Annex IV versions (before 2019-04-01): not archived."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "0d7b881f00a402b57267ada4f14d8179de0c77e0cd80a162ed7b7da54be193c1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Soil investigation results for excavated soil or land handled by a construction company are tested against these converted standards.",
+        "blind": true
+      },
+      "notes": "Read footnote (1) of archived Annex IV (Codex 1356702) in full: the cap sentence follows the clay/organic-material/pH-KCl conversion formulas for As, Cd, Cu, Zn (types I-II) and Cu, Zn (type III); footnotes (3), (6), (7) and (9) convert only to organic material and contain no type IV cap. Bounds are in lk-26249996 (not duplicated). No future Annex IV version archived."
+    },
+    {
+      "propositionId": "lk-1a606400-0e54-43f3-9350-d2153a74d1aa",
+      "inputSha256": "214e912ebafe6235ce594309d41cdea2b65af68ff5571077dd1c011920d47170",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The record says that whether implementing rules on the appeal exist was not read. VLAREBO art. 211 (archived Codex version 1553785, from 2026-12-06) is such an implementing rule: the appeal of Soil Decree art. 153 is served by registered post or delivered against receipt to the Flemish Government at the address of its legal service, with a copy of the contested decision on pain of inadmissibility; it prescribes no further documents.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add VLAREBO art. 211 (version from 6 December 2026, quoted from p-09747c0604f598c2358fe659) as a condition: address of the legal service; state that the archived art. 211 adds no further documents."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09747c0604f598c2358fe659",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 211, version from 2026-12-06"
+        }
+      ],
+      "unreadSources": [
+        "Official Belgian Gazette (Belgisch Staatsblad) text of the instrument: not archived; Codex Vlaanderen consolidation read instead.",
+        "Arts. 154-155 versions before 2026-08-20: not archived.",
+        "Implementing rules for a digital route under Soil Decree art. 4, § 2: not archived."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "214e912ebafe6235ce594309d41cdea2b65af68ff5571077dd1c011920d47170",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates a permit- or notification-subject installation can be the person OVAM points to its remediation duty under art. 11 and can appeal.",
+        "blind": true
+      },
+      "notes": "Verified Soil Decree art. 11, second paragraph (Codex 1329942) and its future version 1429109 without the appeal sentence; art. 153 (1124492), art. 154, § 1 (1548629), art. 4, §§ 1-2 (1329939); future arts. 153-155 read '...'. Start/expiry computation under art. 4, § 1 is correctly stated. Not a duplicate of lk-8603465a (generic art. 154 rule) or other per-decision appeal records."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000005",
+      "inputSha256": "65d85f8390c3e87115affafe0be63674dcc7d3a5b9ba8c78b406395012d52d24",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The legend B belongs to the column 'Categorie' of VLAREBO Annex I, which under VLAREBO art. 21, first paragraph, 1° (version 1494946, from 2024-02-12) and the opening sentence of Annex I (version 1356683, from 2019-04-01) lists only risk installations whose operation began before 1 June 2015; installations started later are designated in column 8 of the DABM classification list (art. 21, first paragraph, 2°). The record states neither this scope nor the exclusions of art. 21, second paragraph (installations closed before 11 February 1946, temporary installations of DABM art. 5.1.1, 11° such as those linked to a construction site for at most one year, mobile installations of art. 5.1.1, 10°, functional paving with waste, remediation-works installations), and its actor ('category B in the applicable classification list') extends the Annex I legend to any list. For a construction company the temporary and mobile exclusions are decisive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Limit the actor to installations marked B in the column 'Categorie' of VLAREBO Annex I (risk installations whose operation began before 1 June 2015, art. 21, first paragraph, 1°, with the Annex I opening sentence as evidence); add the five exclusions of art. 21, second paragraph (p-b564b7b32e629bfb1133cd69) as exceptions; state that column 8 installations are designated under art. 21, first paragraph, 2°.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The legend only summarises the duties; the operative ten-year schedule for category B, including first-time deadlines that differ from 'every ten years', is VLAREBO art. 61 (Codex 1310285), held in lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a; B* with only above-ground storage falls under art. 62 (twenty years).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation pointing to VLAREBO art. 61 (lk-a2badaac) and art. 62 for the schedule, and say the legend itself sets no deadline."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-173acca20b88f796baccbcc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5b42a6464c57174be2f1e1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f004aeb39bfb58c61f35c55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0630d709cc90f4b2dcd70c12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c34d266a7e5381b38b2e41d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92db4e3b25536d257e3fc1bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e973e7180e48e80a4900cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-366465094661da4f7f0ee603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9f1b78f2384d2661ac935a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-375d342eac61bc2b67b183df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 21, version from 2024-02-12: scope of Annex I and exclusions"
+        }
+      ],
+      "unreadSources": [
+        "Official Belgian Gazette (Belgisch Staatsblad) text of the instrument: not archived; Codex Vlaanderen consolidation read instead."
+      ],
+      "notes": "Legend text verified in archived Annex I parts 1540185, 1540322, 1540340, 1540440, 1540451 and in the consolidated Annex I version 1356683 (from 2019-04-01), whose opening sentence limits the list to installations whose operation began before 1 June 2015. lk-a2badaac (art. 61) overlaps on the ten-year period but is a different provision, so not a duplicate."
+    },
+    {
+      "propositionId": "lk-742de5f8-6081-48c4-9784-4eb157a7404d",
+      "inputSha256": "71662030e830587749b9508e637a3e886c799ad1b6488b7ccc1a49804faeade4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-17ee056513ada598990056a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1afd1036620cb13d9ec93f34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc76ea0e8a62b1feb2ad5083",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46b5c172e1d82971fde71f49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b814a6366796b4627e7fb4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85cf009726543395cffa4a18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4a4d481b0eb47d8cf9f8d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be03bb96565b3f776998d094",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310363f8e6cd87ad77ae885",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Belgian Gazette (Belgisch Staatsblad) text of the instrument: not archived; Codex Vlaanderen consolidation read instead."
+      ],
+      "dependencyDigests": {
+        "lk-69294932-5eaf-4ad2-b546-d8161edcc3d7": "3ba27c2cec110ecda08064cb2b8084ea5d65e1b8fcf4c2a6765e4cf565caa0a3",
+        "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3": "b49e9e9c448caddf18d21300aff655c5d09aab78fb787ce4c6b3fb0d6afdef6b"
+      },
+      "attestation": {
+        "propositionSha256": "71662030e830587749b9508e637a3e886c799ad1b6488b7ccc1a49804faeade4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates a risk installation (for example a fuel or materials storage installation listed as a risk installation) and closes it must report the closure, unless the art. 21 exclusions apply.",
+        "blind": true
+      },
+      "notes": "Verified Omgevingshandhavingsbesluit art. 5 and annex 1, art. 20 (vanaf 2026-04-01) rows 122, §1 and 122, §3, first sentence; DABM art. 16.6.6, §§ 1-2 (vanaf 2026-04-01; fine EUR 50 to 400,000; five exclusions); DABM art. 5.1.1, 10° and 11° (vanaf 2026-11-03); VLAREBO art. 21 (1494946); Soil Decree art. 122 (1319827) and future version 1429130 with an unchanged § 3. Administrative-fine route of DABM title XVI, not Criminal Code art. 78. Dependency targets read; no active duplicate found."
+    },
+    {
+      "propositionId": "lk-7e571632-d8db-4f25-a4cd-6d2e6a3ce1e9",
+      "inputSha256": "4c7f47874685c65b5dc4bd2396d473dcaf078c4fa4852eea158acd6ddca417c5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ffbbea7a86eed6579fcb7ceb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f669aa46c59c63588c9369e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ccc12d753f14c7c432aef10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbd49334d5f470d2e608348d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebe74952adfbc4561d38629c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1992596fd3afdf4ef136c4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b814a6366796b4627e7fb4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85cf009726543395cffa4a18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4a4d481b0eb47d8cf9f8d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6480546b3323e0e3525f091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc476515043af462dff1c4d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Belgian Gazette (Belgisch Staatsblad) text of the instrument: not archived; Codex Vlaanderen consolidation read instead.",
+        "VLAREM II art. 5.60.3 itself: not in the archived VLAREM II consolidation read; the annex row quotes it."
+      ],
+      "dependencyDigests": {
+        "lk-783027f4-8a6a-4c86-9020-33f16ea58c08": "14acf16d3e582dbe03e4e0e30118dfe4d00d37ddd9075d26375b5061172f6330",
+        "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3": "b49e9e9c448caddf18d21300aff655c5d09aab78fb787ce4c6b3fb0d6afdef6b"
+      },
+      "attestation": {
+        "propositionSha256": "4c7f47874685c65b5dc4bd2396d473dcaf078c4fa4852eea158acd6ddca417c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or earthworks company can operate a rubric 60 pit-filling installation and must then keep the register; the record states that a mere supplier of soil is not covered.",
+        "blind": true
+      },
+      "notes": "Verified annex 1, art. 12 (vanaf 2026-11-03) row 5.60.3, § 4, identical in the version vanaf 2026-04-01; art. 5; DABM art. 16.6.6, § 2; VLAREM II art. 5.60.1 with the insertion note (B.V.R. 31 May 2002, from 29 June 2002) in the archived Codex texts; rubric 60 description (VLAREM II annex 1, rubrics 57-63, version from 2026-11-03). Dependency targets read; no active duplicate found."
+    },
+    {
+      "propositionId": "lk-8603465a-f175-4e81-b8b9-2d50b11ccd7e",
+      "inputSha256": "6e92b7c054d654a7c28f338fe7c12e29d2b59e1be9ff101358460a4f0cca8477",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action counts thirty days 'of notification' without stating that, absent another provision, the term starts and expires under Soil Decree art. 4, § 1 (version 1329939): start the day after presentation of a registered letter with receipt, the third working day after posting of a registered or ordinary letter, or the day after a receipt; expiry at midnight, extended to the next working day after a Saturday, Sunday or legal holiday. Counting from the notification day is earlier, so it never makes an appeal late, but the deadline is not stated exactly.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 4, § 1 start and expiry rules (p-9be3b495b3658523159c337e) as timing, as in lk-1a606400."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The second sentence of e2 (the Flemish Government may prescribe further documents on pain of inadmissibility) is quoted but not stated, and the archived implementing rule VLAREBO art. 211 (version from 2026-12-06: registered post or delivery against receipt to the Flemish Government at the address of its legal service, copy of the decision on pain of inadmissibility) is not mentioned; the action ends with an instruction ('verify current procedural channels') instead of a rule, and the title gives no article.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Title 'Soil Decree art. 154, § 1 (version from 20 August 2026): ...'; state the further-documents power and VLAREBO art. 211; state the art. 153 scope (decisions open to appeal under the decree, except arts. 146-152 cases); drop the instruction from the action."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree art. 4, § 1"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree art. 153"
+        },
+        {
+          "passageId": "p-09747c0604f598c2358fe659",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 211, version from 2026-12-06"
+        }
+      ],
+      "unreadSources": [
+        "Official Belgian Gazette (Belgisch Staatsblad) text of the instrument: not archived; Codex Vlaanderen consolidation read instead.",
+        "Art. 154 versions before 2026-08-20: not archived."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "6e92b7c054d654a7c28f338fe7c12e29d2b59e1be9ff101358460a4f0cca8477",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that receives an OVAM decision open to appeal under the Soil Decree (for example as operator liable for remediation) can lodge this appeal.",
+        "blind": true
+      },
+      "notes": "Art. 154, § 1 (Codex 1548629) verified: thirty days, registered letter or delivery against receipt, copy of the decision, each on pain of inadmissibility. Generic art. 154 rule; the per-decision appeal records (lk-1a606400, lk-bade3536, lk-4d4ab8b5, lk-71fc7c4a, lk-942e4985) restate it for specific decisions, so no true duplicate. Future arts. 153-155 read '...'."
+    },
+    {
+      "propositionId": "lk-97618ab3-d7b0-4d9a-b367-277e7b24ef5a",
+      "inputSha256": "b0b337033f864c87f2cdb4d95d22bbc76cd72b4406ce672f63ad8c28ea90a9d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "The note relies on a new art. 137 version from 1 January 2027 read in Codex open data but not archived; the archived soil decree has no future version of art. 137. Unarchived text should stay unknown until archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Acquire the Codex version of art. 137 from 1 January 2027 and cite it, or state only that a later version may exist and is not archived."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47508d24e8eae53c94900b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0cfb95a2a0823e42904836",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea1a58badfaa4f98e8fc4c87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-430f97f28b94b954065538c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c46604dca28804611dffb53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62457d9634bc24cb84cc34b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Belgian Gazette (Belgisch Staatsblad) text of the instrument: not archived; Codex Vlaanderen consolidation read instead.",
+        "Decree of 4 April 2003 on surface minerals and decree of 14 July 1993 (gravel extraction): not archived.",
+        "Soil Decree art. 137 version from 1 January 2027: not archived."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b0b337033f864c87f2cdb4d95d22bbc76cd72b4406ce672f63ad8c28ea90a9d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction and earthworks companies move excavated soil and dredging sediment and need to know which materials fall outside the soil-materials chapter.",
+        "blind": true
+      },
+      "notes": "Verified arts. 136 (1329972) and 137 (1329973), art. 2, 33° and 34° (1505113), and rubric 2.3.7, b) in the archived VLAREM II annex 1, rubrics 2-3 (version from 2026-11-03: class 2). No active duplicate of the art. 137 exclusion found."
+    },
+    {
+      "propositionId": "lk-bade3536-61e5-46c2-adce-1a0866dab9c0",
+      "inputSha256": "01df5afebe3c186e592fb84a30370b444c8361e9e9a09bc65614d3e17091661a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-13e51997d1c93dcd4f24d7c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77e160a1c0cd4549bcb8e9b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aeb9447882a808f53b660a05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2af85cd190e3f6b0c045a78d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09747c0604f598c2358fe659",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-415691e1b0145691d7336cde",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Belgian Gazette (Belgisch Staatsblad) text of the instrument: not archived; Codex Vlaanderen consolidation read instead.",
+        "Arts. 154-155 versions before 2026-08-20: not archived."
+      ],
+      "dependencyDigests": {
+        "lk-5c3eb7bc-d2bb-42f8-ba4f-0ec6f216e7a9": "eb2ec077a3e3a863b9e53f8e0d30d9627255fc563201d93f387a502f4dc9294f"
+      },
+      "attestation": {
+        "propositionSha256": "01df5afebe3c186e592fb84a30370b444c8361e9e9a09bc65614d3e17091661a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates and closes a risk installation can receive OVAM's summons or exemption decision under art. 122 and appeal it.",
+        "blind": true
+      },
+      "notes": "Verified Soil Decree art. 122, §§ 4-6 (1319827) and future version 1429130 (§ 6 '....'), art. 153 (1124492), art. 154, § 1 (1548629), art. 155, § 1 (1548630), art. 4, § 1 (1329939), VLAREBO art. 211 (1553785, from 2026-12-06; previous version 1106268 ended 2026-12-05). Dependency target lk-5c3eb7bc read. Not a duplicate of the other per-decision appeal records."
+    },
+    {
+      "propositionId": "lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869",
+      "inputSha256": "29fd9c3a7d61ee2c6bcf36ab9000cddcce0f089667b8176162b9d46ced4d050e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'By notification' (kennisgeving) is defined in art. 1, 3° (version from 1 January 2019) as a written communication by registered letter with acknowledgment of receipt or delivery against receipt; the record does not state this form, which conditions valid submission of the signed contract.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 1, 3° as a condition on the form of the notification."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ee8901224f57ad2248b262d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2329699ea5fd59e361793797",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c46348ad5024d74adaee818",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-130c1b5231a777af126f42c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57e3f04b3bff6cb137fe0dcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6a07380db50180000467241",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be97cacc692c948a4775e23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf86df9e30137c79dad65803",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fcc48ad5361f301107abd27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79642991730e931e857f2d18",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official Belgian Gazette (Belgisch Staatsblad) text of the instrument: not archived; Codex Vlaanderen consolidation read instead."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "29fd9c3a7d61ee2c6bcf36ab9000cddcce0f089667b8176162b9d46ced4d050e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that discharges dewatering water (bronbemaling) onto a public sewage treatment plant receives Aquafin's contract proposal and must sign it within 28 days.",
+        "blind": true
+      },
+      "notes": "Verified arts. 22 (1380032), 23 (1237961), 24 (1237962), 25 (1237963), 28-29 (1237966-1237967), 33 (1380034) and art. 1, 2°-3° (1380028) of the archived decree; no future versions archived. Paragraph references to art. 22 (second/third: permanent, temporary, emergency; fourth: dewatering) are correct. No active duplicate found; original lk-4d4b032b is SPLIT."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fddc36ca971c2ac146fe02dda90ef1e02d6c9e10",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fddc36ca971c2ac146fe02dda90ef1e02d6c9e10",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.6
+    }
+  ],
+  "notes": "Blind final review against archived Codex Vlaanderen texts (Soil Decree, VLAREBO, Omgevingshandhavingsbesluit, DABM, VLAREM II and annex 1 parts, sewage-plant discharge decree). Prior LR5 notes inside some records name earlier reviews of earlier digests; no review conclusion on these digests was seen."
+}

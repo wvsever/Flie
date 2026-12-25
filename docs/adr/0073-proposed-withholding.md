@@ -20,7 +20,7 @@ The owner decided on 5 December 2026 that Flie may suggest withholding amounts w
 
 - **RSVZ drops out** when RSZ and tax debts are both shown. That is the administration's reading of art. 15/1, § 1, 5°, and it keeps the total at 50%.
 - **A certificate** of the debt limits the RSZ or tax part. It counts for an invoice of €7,143 or more, that amount included, and for 20 days after it was issued. Reading the threshold without VAT follows the circular and RSZ's FAQ; the law does not say.
-- **No amount for an advance or a credit note:** no text read covers them. The page says so and refers to the accountant.
+- **No amount for an advance or a credit note.** The laws ask to withhold on every payment of part of the price ("een deel of het geheel van de prijs", for example art. 30bis, § 4), so an advance appears to fall under them, but no text read says how it is treated; the page says so and refers to the accountant before paying. Credit notes are in no text read.
 - **Rounding** is to the cent, half a cent up. No text read gives a rule.
 - **The office confirms or changes** each amount. A changed payment gives a new proposal and drops the change. Together the amounts cannot exceed the payment without VAT.
 - **A CSV file** lists each amount to pay, the proposed amount beside the confirmed one, what is left for the company, the invoice number, the moment of the check, the source and the rate version. It holds no account numbers or payment references: those come from the official service.

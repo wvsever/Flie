@@ -1,0 +1,2157 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-46aa67beac13a8e026b0c91f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-imp"
+  },
+  "baseCommit": "df243f52c8b81b770d8d8773eb0111e6bb2cf09d",
+  "startedAt": "2026-12-24T13:43:50Z",
+  "completedAt": "2026-12-24T13:43:50Z",
+  "assigned": [
+    "lk-01d1e553-8c05-4534-b4a5-2415e51cf5a6",
+    "lk-03457308-3e95-4256-86b9-7162b3060927",
+    "lk-09753673-97e8-42d0-9b61-b2e2c6b43fb3",
+    "lk-1559ffd5-a45e-4195-b03e-a346a35ea557",
+    "lk-19cc09b7-12ff-4a99-83c2-ef6017fb68c6",
+    "lk-1d03b9ac-7087-448d-8b51-6aa666b3bead",
+    "lk-1fc2838a-c7e0-4a48-b80e-6456fb6c3ce3",
+    "lk-23236fa4-f425-4b38-80bf-a78114252b06",
+    "lk-23560af8-4e3f-4cb3-9bfb-c9de7e21f77e",
+    "lk-2375598e-871e-4bff-9d72-627d3a613591",
+    "lk-238ccbaf-e0d4-438e-9acf-1f46cb65a260",
+    "lk-2ddce50b-e64a-4b69-b877-cfe99d5a6998",
+    "lk-2faf3176-51fd-49de-aea1-860f1411fcf1",
+    "lk-3494d022-062a-4e4d-89a4-df65c02cabec",
+    "lk-35dba91e-200a-4627-ae4d-00bff61477f4",
+    "lk-37d86984-9c5d-49f4-96f7-635737d0743f",
+    "lk-39b8ad1f-1ddb-400d-807d-d98cae8550fd",
+    "lk-3a39f16c-9f8b-4dbc-973a-335b25682558",
+    "lk-446a819f-a18d-4bb3-9e3a-96a5c38989ef",
+    "lk-475ffa10-60fa-4a64-b10c-aa9f1985f58b",
+    "lk-47888a71-8740-498c-8e8b-e25fb4cfd131",
+    "lk-4b84b0ee-711f-4b89-ab06-e85701bca69e",
+    "lk-4d4df839-871a-46bc-9d47-8934e505843d",
+    "lk-510c865b-c1e9-480f-b076-0cf8d9f5900f",
+    "lk-514f7002-db09-4d42-bf1f-9cc89d7bfd5b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-01d1e553-8c05-4534-b4a5-2415e51cf5a6",
+      "inputSha256": "218bbc2288733155579ccad6eef5c12e63805e82a686e445b1d62a61f6746a18",
+      "outputSha256": "c4f3b94ba2dbaa9ab0229dfb5ef2c501c01223db93844fa407be1ae5e3b6e280",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record knew the royal decree of 12 August 2024 only from the source title and said that it is not in the archived copy. The decree (Gazette of 27 August 2024) is archived as a separate source, with the agreement 181689/CO/124 as its annex.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation names the archived decree and a new timing entry states general binding force from 27 August 2023 under art. 32 of the Act of 5 December 1968. The start of the agreement itself (1 January 2023) is unchanged.",
+          "resolutionEvidence": [
+            "p-6fb6f9b06cf3b552c9993be8",
+            "p-0c8e2ed747542323c4706280",
+            "p-3af220cdf5396c6fc0236d2c",
+            "p-25ced9cd9132df652cf7c6dd",
+            "p-577d811dd337a771f8867700",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The Dutch wording of art. 13 § 1 rested only on the erratum, of which the quotes give fragments. The Gazette annex prints the corrected sentence in full.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A sentence on the Gazette wording was added with a quote from the annex.",
+          "resolutionEvidence": ["p-9e2ae274120236b51364fc09"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The start of general binding force on 27 August 2023 was already stated, but not that the first decree ended with the original term (art. 33 of the Act of 5 December 1968) and that the first extension is generally binding only from 23 January 2025.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The timing entry states both dates and the uncovered days of 1 to 22 January 2025; the later extensions leave no gap.",
+          "resolutionEvidence": [
+            "p-6f9801d9ef90a1d85a94b6e4",
+            "p-45832e2b742ea7f37a7887e7",
+            "p-570a9cf8be09073fa704809f",
+            "p-b5528c425be2fd5f050ae298",
+            "p-ad492a1848842f83193deeff",
+            "p-2ce5038896c5a1f964abfa58",
+            "p-28346577f41908ccc240b74f",
+            "p-c7eab7fa81c14d1aa65787b9",
+            "p-0ebf6cebaec868fc0a59dfe9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e2ae274120236b51364fc09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45832e2b742ea7f37a7887e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-570a9cf8be09073fa704809f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5528c425be2fd5f050ae298",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad492a1848842f83193deeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce5038896c5a1f964abfa58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28346577f41908ccc240b74f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7eab7fa81c14d1aa65787b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ebf6cebaec868fc0a59dfe9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-03457308-3e95-4256-86b9-7162b3060927",
+      "inputSha256": "23f8d111f7076029f06d10dca290d3623a9997f2b6a337461b69c52c8da7158c",
+      "outputSha256": "1223072f38ad1db4cc7c06152ddc0e857e6024174d14c2bd07b098c7d58d86bc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/4",
+          "explanation": "The 9.5-hour day was stated for every full-time employee; art. 31 limits young workers to 8 hours a day and 40 hours a week.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states art. 31 and its narrow power for the King; title, actor and quantities refer to it.",
+          "resolutionEvidence": ["p-d0b525ae0915dfbbda2ec0e4", "p-5159e3ed5a47f964ed97d39d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5159e3ed5a47f964ed97d39d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-09753673-97e8-42d0-9b61-b2e2c6b43fb3",
+      "inputSha256": "5acac3c3c65273df1cde0082fdbe6e1260e721d8575b77e6e08533dd7bb200ed",
+      "outputSha256": "ee88261e593785c33ef20498ed9b9322925455382ab0706ef0a2de065968c82e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record knew the royal decree of 12 August 2024 only from the source title and said that it is not in the archived copy. The decree (Gazette of 27 August 2024) is archived as a separate source, with the agreement 181689/CO/124 as its annex.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation names the archived decree and a new timing entry states general binding force from 27 August 2023 under art. 32 of the Act of 5 December 1968. The start of the agreement itself (1 January 2023) is unchanged.",
+          "resolutionEvidence": [
+            "p-6fb6f9b06cf3b552c9993be8",
+            "p-0c8e2ed747542323c4706280",
+            "p-3af220cdf5396c6fc0236d2c",
+            "p-25ced9cd9132df652cf7c6dd",
+            "p-577d811dd337a771f8867700",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 45 names four groups of workers. The record left out workers who wish to progress to a better command of their trade, and did not say that a change of trade is at the employer's request.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The four groups of art. 45 are listed, with the full text of the article as evidence.",
+          "resolutionEvidence": ["p-225eeb09565a2072d7342629"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "The start of general binding force on 27 August 2023 was already stated, but not that the first decree ended with the original term (art. 33 of the Act of 5 December 1968) and that the first extension is generally binding only from 23 January 2025.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The timing entry states both dates and the uncovered days of 1 to 22 January 2025; the later extensions leave no gap.",
+          "resolutionEvidence": [
+            "p-6f9801d9ef90a1d85a94b6e4",
+            "p-45832e2b742ea7f37a7887e7",
+            "p-570a9cf8be09073fa704809f",
+            "p-b5528c425be2fd5f050ae298",
+            "p-ad492a1848842f83193deeff",
+            "p-2ce5038896c5a1f964abfa58",
+            "p-28346577f41908ccc240b74f",
+            "p-c7eab7fa81c14d1aa65787b9",
+            "p-0ebf6cebaec868fc0a59dfe9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-225eeb09565a2072d7342629",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45832e2b742ea7f37a7887e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-570a9cf8be09073fa704809f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5528c425be2fd5f050ae298",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad492a1848842f83193deeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce5038896c5a1f964abfa58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28346577f41908ccc240b74f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7eab7fa81c14d1aa65787b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ebf6cebaec868fc0a59dfe9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1559ffd5-a45e-4195-b03e-a346a35ea557",
+      "inputSha256": "c58990b90486e66fd6e1de71f13a5507c575a18130ae30cee669364b03e8c6e5",
+      "outputSha256": "5ab42c1f32e9fff80eff4f6713c43d8fd3f9e62dbed8818a37b7ee2062170ed8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The claims gave the assimilation of recognised agencies in its first, unconditional form; since 2022 § 5 requires proof of all conditions and the user's agreement, which stood only in the limitations.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title, actor, action, conditions and timing follow § 5 as in force, with the manner of agreement from 1 January 2025; the unconditional form is kept as a historical timing entry and the limitations are aligned.",
+          "resolutionEvidence": [
+            "p-8e67ee0e9ea68f8ac2f18d59",
+            "p-8ee59ea2849ecd2a10535bf0",
+            "p-2f063f58156e46bcdaf8b45b",
+            "p-891e7b192044f67c52e647e4",
+            "p-3058c4c742a1c9db7fdc8eda",
+            "p-ccf12a835df92647c7290ca6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "A limitation said that no rule states who keeps the records, while annex IIIter KB/WIB 92 has the agency keep the agreement and the user's declarations.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The duty is a condition and the limitation is reworded.",
+          "resolutionEvidence": ["p-572a05b3e164d7fb6793e897", "p-3058c4c742a1c9db7fdc8eda"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e67ee0e9ea68f8ac2f18d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ee59ea2849ecd2a10535bf0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f063f58156e46bcdaf8b45b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-891e7b192044f67c52e647e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3058c4c742a1c9db7fdc8eda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccf12a835df92647c7290ca6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-572a05b3e164d7fb6793e897",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-19cc09b7-12ff-4a99-83c2-ef6017fb68c6",
+      "inputSha256": "98e00394b1ef5bc2960bb792092346348bc8863013080e40705f775d56220c2c",
+      "outputSha256": "f09a92d51f8e62e4504d4462d7a28f26f07b8f947b6ac45271b0e5c9d1b9a39d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record knew the royal decree of 12 August 2024 only from the source title and said that it is not in the archived copy. The decree (Gazette of 27 August 2024) is archived as a separate source, with the agreement 181689/CO/124 as its annex.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation names the archived decree and a new timing entry states general binding force from 27 August 2023 under art. 32 of the Act of 5 December 1968. The start of the agreement itself (1 January 2023) is unchanged.",
+          "resolutionEvidence": [
+            "p-6fb6f9b06cf3b552c9993be8",
+            "p-0c8e2ed747542323c4706280",
+            "p-3af220cdf5396c6fc0236d2c",
+            "p-25ced9cd9132df652cf7c6dd",
+            "p-577d811dd337a771f8867700",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The record said that the premium CAO was not identified and recorded no conditions, although the refund depends on them. The agreement 181720/CO/124 on the training premium is archived and sets the conditions for Saturday and evening training.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A condition states the requirements of arts. 6 and 7 of that agreement. The limitation names it and says that art. 62 § 1 does not name it itself.",
+          "resolutionEvidence": [
+            "p-798a477705ee09ed621586b4",
+            "p-ef6b54c118ec5f05a4598ac0",
+            "p-2c100c88cccbc40878edc7d1"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "The start of general binding force on 27 August 2023 was already stated, but not that the first decree ended with the original term (art. 33 of the Act of 5 December 1968) and that the first extension is generally binding only from 23 January 2025.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The timing entry states both dates and the uncovered days of 1 to 22 January 2025; the later extensions leave no gap.",
+          "resolutionEvidence": [
+            "p-6f9801d9ef90a1d85a94b6e4",
+            "p-45832e2b742ea7f37a7887e7",
+            "p-570a9cf8be09073fa704809f",
+            "p-b5528c425be2fd5f050ae298",
+            "p-ad492a1848842f83193deeff",
+            "p-2ce5038896c5a1f964abfa58",
+            "p-28346577f41908ccc240b74f",
+            "p-c7eab7fa81c14d1aa65787b9",
+            "p-0ebf6cebaec868fc0a59dfe9"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The access conditions of the separate agreement on the application procedures (181722/CO/124) were missing, in particular the exclusion of employers with debts to Constructiv.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A condition names the exclusion, the consultation and the visa; the further steps of the procedure are left out as not needed for this rule.",
+          "resolutionEvidence": [
+            "p-c8ccfe5b0b4e74025bfd196d",
+            "p-58d1ce2ea42dcb4490c3861e",
+            "p-400a9c1a7a2b5ed81e1323c1",
+            "p-e709c231076a7f7fd7625014",
+            "p-a49691d7ce8cc181952aa8a8",
+            "p-0d0a0d57fe4f76e82cb9cd46"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The premium agreement and its arts. 6 and 7 were already stated, but not the link of the training with the activities (art. 5).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The requirement of art. 5 was added.",
+          "resolutionEvidence": ["p-55bb2cd52d396699ff797b55"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-798a477705ee09ed621586b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef6b54c118ec5f05a4598ac0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45832e2b742ea7f37a7887e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-570a9cf8be09073fa704809f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5528c425be2fd5f050ae298",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad492a1848842f83193deeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce5038896c5a1f964abfa58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28346577f41908ccc240b74f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7eab7fa81c14d1aa65787b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ebf6cebaec868fc0a59dfe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8ccfe5b0b4e74025bfd196d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58d1ce2ea42dcb4490c3861e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-400a9c1a7a2b5ed81e1323c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e709c231076a7f7fd7625014",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a49691d7ce8cc181952aa8a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d0a0d57fe4f76e82cb9cd46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55bb2cd52d396699ff797b55",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1d03b9ac-7087-448d-8b51-6aa666b3bead",
+      "inputSha256": "2c2e7068900459070b03f75344b74033a8b55150c76276a577865b5ce9f028c2",
+      "outputSha256": "22f51a812b611316f8f66761d643af0820e4d0f21a8d5b707a6318ad09a99519",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record stated an unlimited duty to add index adjustments to actual wages, although the Programme Act of 30 May 2026 has limited index clauses since 1 June 2026.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title, action, exceptions, timing, quantities and a limitation state the wage moderation.",
+          "resolutionEvidence": [
+            "p-4706fdcae1579d7590d21e03",
+            "p-f213934d6810efc081cd4681",
+            "p-da9119f4a57261d0a5799a49",
+            "p-d42c6588c92330adc657a591",
+            "p-b6ccf84820ed6d103e96b3a9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The differing statement of the FOD WASO page (only minimum wages are indexed) was not mentioned.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A limitation names it as guidance and sets the binding text of art. 6 beside it.",
+          "resolutionEvidence": ["p-e2b8c5b88e47eeee9a034075", "p-f05d945692af1c368dbca72d"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The start of general binding force and the Gazette date were missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The timing gives the Gazette date and general binding force from 1 July 2014 under art. 32 of the Act of 5 December 1968.",
+          "resolutionEvidence": ["p-372a1a2ae52f30f5b81e6fbd", "p-0bdd4ed71d11f396d4bbc92d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4706fdcae1579d7590d21e03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f213934d6810efc081cd4681",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da9119f4a57261d0a5799a49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d42c6588c92330adc657a591",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6ccf84820ed6d103e96b3a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2b8c5b88e47eeee9a034075",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f05d945692af1c368dbca72d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-372a1a2ae52f30f5b81e6fbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1fc2838a-c7e0-4a48-b80e-6456fb6c3ce3",
+      "inputSha256": "221d22506e6134329edffd57e3ecb736da6f61282f9a255608c815eb9c35cd3f",
+      "outputSha256": "da795d56a6fbc96a11033d94479043fad0b09999bf8d8d4da0fd9777647ec441",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/3",
+          "explanation": "The half-day minimum was stated for all employees; art. 33, § 2, gives young workers at least 36 consecutive hours.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states art. 33, § 2, and the narrower Sunday cases of art. 32; title and quantities refer to it.",
+          "resolutionEvidence": [
+            "p-d0b525ae0915dfbbda2ec0e4",
+            "p-d4ab5a3e7943bd6840216d67",
+            "p-267d9e455235e379c9137f5f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4ab5a3e7943bd6840216d67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-23236fa4-f425-4b38-80bf-a78114252b06",
+      "inputSha256": "1597f9953842fb7838ea011c293af16aa93f6f69c5c75d7ad9371ecc6fb14fa4",
+      "outputSha256": "c48e071a77908ccc456832b8b9b2a695469cd874979bc6ca8a68e64f6638a360",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "The 10 km rule was stated without the driver of staff, whose allowance is set from the first kilometre (art. 30, § 5, of the 2011 text; art. 5 of the 2014 agreement).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Two exceptions state the driver rule for both periods. The text does not settle its relation to the 10 km minimum expressly, so a limitation says on which words the reading rests.",
+          "resolutionEvidence": [
+            "p-4a124631df4b1cfc024252cc",
+            "p-3584e7c8b10aff7c282c4396",
+            "p-1cb9e8912d8cdb4518420f97",
+            "p-361fb58c775d0aeec5ef0350"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "The condition said that the mobility allowance was due \"only if\" 10 km was reached, which art. 5 does not say of the driver of staff.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The condition is limited to the ordinary allowance and names the driver allowance.",
+          "resolutionEvidence": [
+            "p-86ce34c41bf059fa55b0816c",
+            "p-0aa82286abc791a91a873144",
+            "p-f9690e14723a534efa59fd75"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a124631df4b1cfc024252cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3584e7c8b10aff7c282c4396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb9e8912d8cdb4518420f97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-361fb58c775d0aeec5ef0350",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86ce34c41bf059fa55b0816c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0aa82286abc791a91a873144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9690e14723a534efa59fd75",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-23560af8-4e3f-4cb3-9bfb-c9de7e21f77e",
+      "inputSha256": "405791ec19073fcaf4953e918e688e1dd1e907e003f7da423eb2e6ce49776673",
+      "outputSha256": "ffa46deced0a048510e4177e34c2e3dec9f8cec4af7d8bab2e874452d195385b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The extra 1h30 a day was stated for all; art. 7, § 1, raises only the limits of art. 19 of the Labour Act, while young workers have the limit of art. 31.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states this; title, actor and quantities refer to it, and a limitation says that the reading rests on the words of art. 7, § 1.",
+          "resolutionEvidence": [
+            "p-d0b525ae0915dfbbda2ec0e4",
+            "p-5159e3ed5a47f964ed97d39d",
+            "p-267d9e455235e379c9137f5f",
+            "p-20dca576856104e5d0c74265"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "Two limitations reported earlier checks and changes.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Only the legal points are kept.",
+          "resolutionEvidence": ["p-20dca576856104e5d0c74265"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5159e3ed5a47f964ed97d39d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2375598e-871e-4bff-9d72-627d3a613591",
+      "inputSha256": "3f9fdf08946822d9e3932091fdd75be15118f75715b8c158496af0bc20f8c9e7",
+      "outputSha256": "6ce1f670459ac43973d566e3cef7a7e852cbcd4a9b9842cafeb16f2b0ea52653",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The 15 percent was stated without the limit to the co-contractor's debts, which art. 55, § 3, WMGI sets for every invoice amount.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limit of § 3 is in the quantity, the action and the limitation on the rate.",
+          "resolutionEvidence": ["p-ca666b97bb201a4a20e8cb9b"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Sums under a respected payment plan and suspended debts do not count as debts under art. 53 WMGI.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "This is added to the condition with a quote.",
+          "resolutionEvidence": ["p-8bce7cf4f3abf43d13f95723"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bce7cf4f3abf43d13f95723",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-238ccbaf-e0d4-438e-9acf-1f46cb65a260",
+      "inputSha256": "eefe66ec3fc3b12202f7bbeb4104a32fb7257802d4602b63357272c8c826b693",
+      "outputSha256": "6c26ef004b765aaa09a804a25d3bd67d5b201baea7500f3664a0dcea73442149",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "The 10 km rule was stated without the driver of staff, whose allowance is set from the first kilometre (art. 30, § 5, of the 2011 text; art. 5 of the 2014 agreement).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Two exceptions state the driver rule for both periods. The text does not settle its relation to the 10 km minimum expressly, so a limitation says on which words the reading rests.",
+          "resolutionEvidence": [
+            "p-4a124631df4b1cfc024252cc",
+            "p-3584e7c8b10aff7c282c4396",
+            "p-1cb9e8912d8cdb4518420f97",
+            "p-361fb58c775d0aeec5ef0350"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/2",
+          "explanation": "The clause on art. 5 of the 2014 agreement kept the 10 km minimum for the mobility allowance without the driver of staff.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The clause is limited to the ordinary allowance and states the driver allowance.",
+          "resolutionEvidence": [
+            "p-24ff730dd2565320c7e476ad",
+            "p-0aa82286abc791a91a873144",
+            "p-86ce34c41bf059fa55b0816c",
+            "p-3dd5dc2ffa780e7d52e631c4",
+            "p-952176e8187fc951aa2fc823",
+            "p-c4cff17a2a082e1f1c296475",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-f9690e14723a534efa59fd75"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a124631df4b1cfc024252cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3584e7c8b10aff7c282c4396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb9e8912d8cdb4518420f97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-361fb58c775d0aeec5ef0350",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24ff730dd2565320c7e476ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0aa82286abc791a91a873144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86ce34c41bf059fa55b0816c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4cff17a2a082e1f1c296475",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9690e14723a534efa59fd75",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2ddce50b-e64a-4b69-b877-cfe99d5a6998",
+      "inputSha256": "9dae7ecc8069f7a154bcbc777760667109ba3e83d2fb0c31f3c61a9808c9dd20",
+      "outputSha256": "d6aa856cb07b4ce43be8fa383723b034347f46a136dd09635f73f70c5c125058",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record knew the royal decree of 12 August 2024 only from the source title and said that it is not in the archived copy. The decree (Gazette of 27 August 2024) is archived as a separate source, with the agreement 181689/CO/124 as its annex.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation names the archived decree and a new timing entry states general binding force from 27 August 2023 under art. 32 of the Act of 5 December 1968. The start of the agreement itself (1 January 2023) is unchanged.",
+          "resolutionEvidence": [
+            "p-6fb6f9b06cf3b552c9993be8",
+            "p-0c8e2ed747542323c4706280",
+            "p-3af220cdf5396c6fc0236d2c",
+            "p-25ced9cd9132df652cf7c6dd",
+            "p-577d811dd337a771f8867700",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The start of general binding force on 27 August 2023 was already stated, but not that the first decree ended with the original term (art. 33 of the Act of 5 December 1968) and that the first extension is generally binding only from 23 January 2025.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The timing entry states both dates and the uncovered days of 1 to 22 January 2025; the later extensions leave no gap.",
+          "resolutionEvidence": [
+            "p-6f9801d9ef90a1d85a94b6e4",
+            "p-45832e2b742ea7f37a7887e7",
+            "p-570a9cf8be09073fa704809f",
+            "p-b5528c425be2fd5f050ae298",
+            "p-ad492a1848842f83193deeff",
+            "p-2ce5038896c5a1f964abfa58",
+            "p-28346577f41908ccc240b74f",
+            "p-c7eab7fa81c14d1aa65787b9",
+            "p-0ebf6cebaec868fc0a59dfe9"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The access conditions of the separate agreement on the application procedures (181722/CO/124) were missing, in particular the exclusion of employers with debts to Constructiv.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A condition names the exclusion, the consultation and the visa; the further steps of the procedure are left out as not needed for this rule.",
+          "resolutionEvidence": [
+            "p-c8ccfe5b0b4e74025bfd196d",
+            "p-58d1ce2ea42dcb4490c3861e",
+            "p-400a9c1a7a2b5ed81e1323c1",
+            "p-e709c231076a7f7fd7625014",
+            "p-a49691d7ce8cc181952aa8a8",
+            "p-0d0a0d57fe4f76e82cb9cd46"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45832e2b742ea7f37a7887e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-570a9cf8be09073fa704809f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5528c425be2fd5f050ae298",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad492a1848842f83193deeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce5038896c5a1f964abfa58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28346577f41908ccc240b74f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7eab7fa81c14d1aa65787b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ebf6cebaec868fc0a59dfe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8ccfe5b0b4e74025bfd196d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58d1ce2ea42dcb4490c3861e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-400a9c1a7a2b5ed81e1323c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e709c231076a7f7fd7625014",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a49691d7ce8cc181952aa8a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d0a0d57fe4f76e82cb9cd46",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2faf3176-51fd-49de-aea1-860f1411fcf1",
+      "inputSha256": "59b32e881d979e12098e9f0acd3f88d0366ca67b5b9eea62eec6f823e847bf5f",
+      "outputSha256": "70390c60a6cb3fd77e01fd7bd0763cc35a1b2010b53dee1776c4cda79c6c17f0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The benefit was said to be paid by health insurance without mentioning that the King may keep the wage for part of the leave at the expense of the employer.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The statutory power is stated in the action and an exception. The first three days are only a limitation, because the royal decree of 21 September 2004 is not archived.",
+          "resolutionEvidence": ["p-5790a50c273391848dfa73b1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The minimum of one week or a multiple of a week was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A quantity states it.",
+          "resolutionEvidence": ["p-5790a50c273391848dfa73b1"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Found on rereading: the form of the notice and the supporting documents were missing, the burden of proof on non-renewal was missing, and the six-month lump sum had no quote.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A condition, the completed exception and a quantity state them with quotes.",
+          "resolutionEvidence": ["p-5790a50c273391848dfa73b1", "p-2c0fc8ccebccaa5327cf0782"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5790a50c273391848dfa73b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c0fc8ccebccaa5327cf0782",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3494d022-062a-4e4d-89a4-df65c02cabec",
+      "inputSha256": "2ac21e947ec71484e8bf1d1950d8d1657ed2c836ae8363780353eb6cba26d610",
+      "outputSha256": "4dcb543de7e2ac88018ab249c68a1b8c446953e11391d1fe7aa80505432508ba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "Sunday work by royal permission was stated for all employees without the limit of art. 32 for young workers.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states art. 32, §§ 1 to 3; the title refers to it.",
+          "resolutionEvidence": [
+            "p-d0b525ae0915dfbbda2ec0e4",
+            "p-267d9e455235e379c9137f5f",
+            "p-cb2041321b97f068b281ac6e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "A limitation spoke of one Act of 18 May 2026, but two Acts of that date amend the Labour Act; it also described the work process, and the 24-hour notice of art. 15 was not mentioned.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitations name both Acts and point to the record on the notice.",
+          "resolutionEvidence": [
+            "p-a6e78a280b8b4f7b594cffef",
+            "p-51ce779de9f4a93954cf8def",
+            "p-051d7c6f27c4f5134aa12dda"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb2041321b97f068b281ac6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6e78a280b8b4f7b594cffef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51ce779de9f4a93954cf8def",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-051d7c6f27c4f5134aa12dda",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-35dba91e-200a-4627-ae4d-00bff61477f4",
+      "inputSha256": "36d32b59a78087373cbd96544966d19d24384aeda8f2dae73c5ec26a38488683",
+      "outputSha256": "e00b5f9866e2ec60f97cccb676bff42ab3aaffaee9f76384849c645751ee7302",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exclusion of cleaning and maintenance activities by art. 47 of the Programme Act of 26 December 2022 was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states it with the definition of art. 22, 2°, in the wording already used in companion records.",
+          "resolutionEvidence": [
+            "p-ecb70b6f1b047791a186efbb",
+            "p-c5fc14d2c5c093cce4712085",
+            "p-9e2f13afb8ba9725839187ef"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation said that the effect of the Programme Act of 30 May 2026 and its implementing decree on scope and threshold was not checked; both are archived and leave art. 31bis unchanged.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation states this.",
+          "resolutionEvidence": [
+            "p-6393a50b6bff817441c78085",
+            "p-6f45c7903d3e138bf58d2fab",
+            "p-3f238f838f8bc4529a23abea",
+            "p-58a882a36626cf89fd8e3060"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ecb70b6f1b047791a186efbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e2f13afb8ba9725839187ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6393a50b6bff817441c78085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f238f838f8bc4529a23abea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-37d86984-9c5d-49f4-96f7-635737d0743f",
+      "inputSha256": "05f4f22d6fa3421eb1de730360228eb7991411792eb046fa474e442936352c86",
+      "outputSha256": "f50d9a056ed607fa55bc672335d27e53e9982892e30fcd368c1db26465e955ad",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record knew the royal decree of 12 August 2024 only from the source title and said that it is not in the archived copy. The decree (Gazette of 27 August 2024) is archived as a separate source, with the agreement 181689/CO/124 as its annex.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation names the archived decree and a new timing entry states general binding force from 27 August 2023 under art. 32 of the Act of 5 December 1968. The start of the agreement itself (1 January 2023) is unchanged.",
+          "resolutionEvidence": [
+            "p-6fb6f9b06cf3b552c9993be8",
+            "p-0c8e2ed747542323c4706280",
+            "p-3af220cdf5396c6fc0236d2c",
+            "p-25ced9cd9132df652cf7c6dd",
+            "p-577d811dd337a771f8867700",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title tied the 30 days to the signatures. Art. 49 § 1 sets the 30 days for drawing up the annex and requires the three signatures in a separate sentence without its own deadline.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The title now ties the 30 days to drawing up the annex.",
+          "resolutionEvidence": ["p-40f80d4047e43b653c037575"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "The start of general binding force on 27 August 2023 was already stated, but not that the first decree ended with the original term (art. 33 of the Act of 5 December 1968) and that the first extension is generally binding only from 23 January 2025.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The timing entry states both dates and the uncovered days of 1 to 22 January 2025; the later extensions leave no gap.",
+          "resolutionEvidence": [
+            "p-6f9801d9ef90a1d85a94b6e4",
+            "p-45832e2b742ea7f37a7887e7",
+            "p-570a9cf8be09073fa704809f",
+            "p-b5528c425be2fd5f050ae298",
+            "p-ad492a1848842f83193deeff",
+            "p-2ce5038896c5a1f964abfa58",
+            "p-28346577f41908ccc240b74f",
+            "p-c7eab7fa81c14d1aa65787b9",
+            "p-0ebf6cebaec868fc0a59dfe9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40f80d4047e43b653c037575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45832e2b742ea7f37a7887e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-570a9cf8be09073fa704809f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5528c425be2fd5f050ae298",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad492a1848842f83193deeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce5038896c5a1f964abfa58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28346577f41908ccc240b74f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7eab7fa81c14d1aa65787b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ebf6cebaec868fc0a59dfe9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-39b8ad1f-1ddb-400d-807d-d98cae8550fd",
+      "inputSha256": "2e1a7bea55e04b318d4a0499e02a8683381d6eebbdf5b9a7fb0fe8c565c156cf",
+      "outputSha256": "cf02bd37d876d9560f95358b5aed559d31020ba0242a9641ec46d7cfc38c57bf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "Whole-Sunday work in the listed shops was stated for all workers; art. 32 allows young workers Sunday work only in the cases of art. 12, 3° and 4°, or where the King allows it.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states art. 32, §§ 1 to 3; the title refers to it.",
+          "resolutionEvidence": [
+            "p-d0b525ae0915dfbbda2ec0e4",
+            "p-267d9e455235e379c9137f5f",
+            "p-cb2041321b97f068b281ac6e",
+            "p-65e47cfa2a861006a01cfa35"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb2041321b97f068b281ac6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65e47cfa2a861006a01cfa35",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3a39f16c-9f8b-4dbc-973a-335b25682558",
+      "inputSha256": "c859e82f5564f2cfaa1da5b87420e20d7e4bbf6d8ee765aa0fe73d2307f00345",
+      "outputSha256": "0e40b85069897f831cad6c6e319ff62ede87b713428a4f525912dcda77fed514",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record knew the royal decree of 12 August 2024 only from the source title and said that it is not in the archived copy. The decree (Gazette of 27 August 2024) is archived as a separate source, with the agreement 181689/CO/124 as its annex.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation names the archived decree and a new timing entry states general binding force from 27 August 2023 under art. 32 of the Act of 5 December 1968. The start of the agreement itself (1 January 2023) is unchanged.",
+          "resolutionEvidence": [
+            "p-6fb6f9b06cf3b552c9993be8",
+            "p-0c8e2ed747542323c4706280",
+            "p-3af220cdf5396c6fc0236d2c",
+            "p-25ced9cd9132df652cf7c6dd",
+            "p-577d811dd337a771f8867700",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The start of general binding force on 27 August 2023 was already stated, but not that the first decree ended with the original term (art. 33 of the Act of 5 December 1968) and that the first extension is generally binding only from 23 January 2025.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The timing entry states both dates and the uncovered days of 1 to 22 January 2025; the later extensions leave no gap.",
+          "resolutionEvidence": [
+            "p-6f9801d9ef90a1d85a94b6e4",
+            "p-45832e2b742ea7f37a7887e7",
+            "p-570a9cf8be09073fa704809f",
+            "p-b5528c425be2fd5f050ae298",
+            "p-ad492a1848842f83193deeff",
+            "p-2ce5038896c5a1f964abfa58",
+            "p-28346577f41908ccc240b74f",
+            "p-c7eab7fa81c14d1aa65787b9",
+            "p-0ebf6cebaec868fc0a59dfe9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45832e2b742ea7f37a7887e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-570a9cf8be09073fa704809f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5528c425be2fd5f050ae298",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad492a1848842f83193deeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce5038896c5a1f964abfa58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28346577f41908ccc240b74f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7eab7fa81c14d1aa65787b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ebf6cebaec868fc0a59dfe9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-446a819f-a18d-4bb3-9e3a-96a5c38989ef",
+      "inputSha256": "abcef3d7b62218145d53cc653c91909aacf391551315c5204beb737d15dacf55",
+      "outputSha256": "109810921c522a993c722748f93a4951addc177bac3a6ba909e1f3f50112d940",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 64 of the decree applies the rules individually to members of a combination and to third parties whose capacity is relied on; the actor left them out.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The actor names them, in the wording of lk-d8754177.",
+          "resolutionEvidence": ["p-e007068f5693bd9acf58c3ab", "p-526e5aa7836de52d1d487c02"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/3",
+          "explanation": "The exceptions of art. 68, §§ 1 and 3, of the Act (public interest; payment or binding arrangement in time) were missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states both, in the wording of lk-d8754177.",
+          "resolutionEvidence": ["p-e007068f5693bd9acf58c3ab", "p-fd92ecc085d585d5e7f887f6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e007068f5693bd9acf58c3ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526e5aa7836de52d1d487c02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd92ecc085d585d5e7f887f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-475ffa10-60fa-4a64-b10c-aa9f1985f58b",
+      "inputSha256": "817f397f86505b1b6cf528ece4ecaf81bd4eb676914e3baff0dbce1080d48cff",
+      "outputSha256": "84415e28992cc0be87857b6a7efe618b34fec6bade8a5780d8c4e6edd08851e5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/4",
+          "explanation": "The nine-hour and ten-hour limits were stated for all employees; art. 31 limits young workers to 8 hours a day and 40 hours a week.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states art. 31 and its narrow power for the King; title, actor and quantities refer to it.",
+          "resolutionEvidence": ["p-d0b525ae0915dfbbda2ec0e4", "p-5159e3ed5a47f964ed97d39d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5159e3ed5a47f964ed97d39d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-47888a71-8740-498c-8e8b-e25fb4cfd131",
+      "inputSha256": "ee3f4f7527d50e2787bdbd9c8b2c909e9fd6b86170979ba680431faa7e49e17a",
+      "outputSha256": "094703e566f40440de40288cc80530ac1ea00c32185c015b5aa43360877bcf0e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record knew the royal decree of 12 August 2024 only from the source title and said that it is not in the archived copy. The decree (Gazette of 27 August 2024) is archived as a separate source, with the agreement 181689/CO/124 as its annex.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation names the archived decree and a new timing entry states general binding force from 27 August 2023 under art. 32 of the Act of 5 December 1968. The start of the agreement itself (1 January 2023) is unchanged.",
+          "resolutionEvidence": [
+            "p-6fb6f9b06cf3b552c9993be8",
+            "p-0c8e2ed747542323c4706280",
+            "p-3af220cdf5396c6fc0236d2c",
+            "p-25ced9cd9132df652cf7c6dd",
+            "p-577d811dd337a771f8867700",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "The start of general binding force on 27 August 2023 was already stated, but not that the first decree ended with the original term (art. 33 of the Act of 5 December 1968) and that the first extension is generally binding only from 23 January 2025.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The timing entry states both dates and the uncovered days of 1 to 22 January 2025; the later extensions leave no gap.",
+          "resolutionEvidence": [
+            "p-6f9801d9ef90a1d85a94b6e4",
+            "p-45832e2b742ea7f37a7887e7",
+            "p-570a9cf8be09073fa704809f",
+            "p-b5528c425be2fd5f050ae298",
+            "p-ad492a1848842f83193deeff",
+            "p-2ce5038896c5a1f964abfa58",
+            "p-28346577f41908ccc240b74f",
+            "p-c7eab7fa81c14d1aa65787b9",
+            "p-0ebf6cebaec868fc0a59dfe9"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The access conditions of the separate agreement on the application procedures (181722/CO/124) were missing, in particular the exclusion of employers with debts to Constructiv.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A condition names the exclusion, the consultation and the visa; the further steps of the procedure are left out as not needed for this rule.",
+          "resolutionEvidence": [
+            "p-c8ccfe5b0b4e74025bfd196d",
+            "p-58d1ce2ea42dcb4490c3861e",
+            "p-400a9c1a7a2b5ed81e1323c1",
+            "p-e709c231076a7f7fd7625014",
+            "p-a49691d7ce8cc181952aa8a8",
+            "p-0d0a0d57fe4f76e82cb9cd46"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The range of 4 to 140 hours was stated without the derogations of arts. 28, 34 and 46 § 2.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The three derogations are named with their minimum durations.",
+          "resolutionEvidence": [
+            "p-b6a5006d5137750518cb2fed",
+            "p-d0fd6d3196e34533e1e4ab5b",
+            "p-8dc7efbd78aa2443c001b401",
+            "p-3c7b8a0ff32d6c0975115112"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45832e2b742ea7f37a7887e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-570a9cf8be09073fa704809f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5528c425be2fd5f050ae298",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad492a1848842f83193deeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce5038896c5a1f964abfa58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28346577f41908ccc240b74f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7eab7fa81c14d1aa65787b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ebf6cebaec868fc0a59dfe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8ccfe5b0b4e74025bfd196d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58d1ce2ea42dcb4490c3861e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-400a9c1a7a2b5ed81e1323c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e709c231076a7f7fd7625014",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a49691d7ce8cc181952aa8a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d0a0d57fe4f76e82cb9cd46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6a5006d5137750518cb2fed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0fd6d3196e34533e1e4ab5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dc7efbd78aa2443c001b401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c7b8a0ff32d6c0975115112",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-4b84b0ee-711f-4b89-ab06-e85701bca69e",
+      "inputSha256": "936bdb45aba563539cca73ba59c99b3a056cedb919e00c5ef0a1fced8c2dde1f",
+      "outputSha256": "3d6d36cec7d739d448de5298d34cbbb79e49646e733a8841548f6211391fd6cb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The section that the decree implements does not apply to the cleaning and maintenance activities of the Programme Act of 26 December 2022, which allow immediate registration only.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states the exclusion and the separate rule of the royal decree of 15 May 2024.",
+          "resolutionEvidence": [
+            "p-ecb70b6f1b047791a186efbb",
+            "p-c5fc14d2c5c093cce4712085",
+            "p-9e2f13afb8ba9725839187ef",
+            "p-c33a7a892909be8feb206fc3",
+            "p-5970ab0a19f991b3d6ce4724",
+            "p-1f28e9376a85a3ca085e3fd0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The site threshold and the persons of art. 31bis of the Welfare Act were missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A condition states them.",
+          "resolutionEvidence": ["p-d03fc06e3dd6188a0260f476"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The 31-day maximum of art. 10 and the latest moment of art. 11, 3°, were missing. The proposed text wrongly ended art. 11, 3°, on 31 December 2026: the 2026 decree repeals only art. 10 and art. 11, 5°.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A condition states both, with the end date for art. 10 only.",
+          "resolutionEvidence": [
+            "p-0b0c73c734c4188d398d4119",
+            "p-85048cb9293701581ed907fe",
+            "p-e13d5c7e2ad47ec29a7c9659",
+            "p-d5b36c8d95586fed9cdd8a1f",
+            "p-58a882a36626cf89fd8e3060"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ecb70b6f1b047791a186efbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e2f13afb8ba9725839187ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c33a7a892909be8feb206fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5970ab0a19f991b3d6ce4724",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f28e9376a85a3ca085e3fd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b0c73c734c4188d398d4119",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85048cb9293701581ed907fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e13d5c7e2ad47ec29a7c9659",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5b36c8d95586fed9cdd8a1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-4d4df839-871a-46bc-9d47-8934e505843d",
+      "inputSha256": "de20fd2bcbf11ab3d9831a15b382f508e6ceff29dec432462ddf03af7cd56396",
+      "outputSha256": "df8b3a3efcea5de6e60488a054a0a35976ab920abd674f7654a0d8fab6927ad0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "Sunday work in resorts and tourist centres was stated for all workers; art. 32 allows young workers Sunday work only in the cases of art. 12, 3° and 4°, or where the King allows it.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states art. 32, §§ 1 to 3; the title refers to it.",
+          "resolutionEvidence": [
+            "p-d0b525ae0915dfbbda2ec0e4",
+            "p-267d9e455235e379c9137f5f",
+            "p-cb2041321b97f068b281ac6e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb2041321b97f068b281ac6e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-510c865b-c1e9-480f-b076-0cf8d9f5900f",
+      "inputSha256": "427f65f556ecd367bb41e4470a178458681fb0b623feb0802e530a98971826d8",
+      "outputSha256": "2bc44049d1ed1d929ec2eb119fb34684c885524a42c86c6286ef42dbe2888e00",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The record said that no archived binding instrument sets the category wages (reported twice). Agreements 123027 and 170263 and their decrees are archived and give amounts and the indexation formula; only the amounts of 1 October 2026 are not printed there.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The quantity and the matching limitation name both agreements, their decrees and general binding dates and say what is missing.",
+          "resolutionEvidence": [
+            "p-d5eba4aea34d80da9eaa7685",
+            "p-39ac4e92aa0e38a268a17fbc",
+            "p-372a1a2ae52f30f5b81e6fbd",
+            "p-069a7d65cf9989efc6ed0de6",
+            "p-5872aa79f2686d24bb20b939",
+            "p-25154a729133bc0b02244d12",
+            "p-dce33af843210f7f8a82fe78",
+            "p-a90602765f170b64dab9f219",
+            "p-e9c98a354ead7d5e1d9c9af9",
+            "p-5e0243256b29c7ef4865a0ed",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/1",
+          "explanation": "Title, quantities and limitations said that the sheet amounts 24.790 and 27.003 fall below the binding minimum, conflict with it and give way to the percentage. Recalculated from the archived amounts, they equal the 10% and 20% amounts of 1 April 2026 plus the July and October index on EUR 4,000 only, that is the statutory moderation.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The calculation replaces the conflict statement everywhere; a limitation says that no archived text settles which amount is the minimum.",
+          "resolutionEvidence": [
+            "p-96fb8e07d1421538dc84a3f1",
+            "p-84506925f001df52996d2eb0",
+            "p-4962b864d41cbe12267d8ccc",
+            "p-f05d945692af1c368dbca72d",
+            "p-3c8cfff94825cab20ffe5b69",
+            "p-e55303fa54d43eea150fd575",
+            "p-4706fdcae1579d7590d21e03",
+            "p-f213934d6810efc081cd4681",
+            "p-da9119f4a57261d0a5799a49"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The wage moderation of the Programme Act of 30 May 2026 (arts. 56 to 61), which concerns reference wages above EUR 4,000 such as those of the team leaders, was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception and a timing claim state it.",
+          "resolutionEvidence": [
+            "p-4706fdcae1579d7590d21e03",
+            "p-f213934d6810efc081cd4681",
+            "p-da9119f4a57261d0a5799a49",
+            "p-b6ccf84820ed6d103e96b3a9",
+            "p-d42c6588c92330adc657a591"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d5eba4aea34d80da9eaa7685",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39ac4e92aa0e38a268a17fbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-372a1a2ae52f30f5b81e6fbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-069a7d65cf9989efc6ed0de6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5872aa79f2686d24bb20b939",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25154a729133bc0b02244d12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dce33af843210f7f8a82fe78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a90602765f170b64dab9f219",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9c98a354ead7d5e1d9c9af9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e0243256b29c7ef4865a0ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96fb8e07d1421538dc84a3f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4962b864d41cbe12267d8ccc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f05d945692af1c368dbca72d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c8cfff94825cab20ffe5b69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e55303fa54d43eea150fd575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4706fdcae1579d7590d21e03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f213934d6810efc081cd4681",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da9119f4a57261d0a5799a49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6ccf84820ed6d103e96b3a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d42c6588c92330adc657a591",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-514f7002-db09-4d42-bf1f-9cc89d7bfd5b",
+      "inputSha256": "ecfc6b8868b0b122fe769313dd1bc6a1dd879f24ef4cb55a54dbdb9bf4615e95",
+      "outputSha256": "65a42677675166bb0036e09eb0b6432830df553546dc5555cae364b5eb86919a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "The record did not mention art. 49 § 2, which excludes employers who still owe payments to Constructiv.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states the exclusion and that the text does not say expressly whether it covers the art. 48 premium.",
+          "resolutionEvidence": ["p-e89b9189068e49fdb1ba4650", "p-e5b5894c2a8210eeca97848a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e89b9189068e49fdb1ba4650",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5b5894c2a8210eeca97848a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-c64771b1-01e6-477f-96ba-737cd0d1beaa and validate.history fr-17292973-4ac9-401c-923b-dbfecca82b1f",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "LR7-G follow-up: mistakes found by re-reading approved P0 records against the archived texts, each confirmed by a second reading before correction. Wording that would show earlier reviewers' conclusions was removed from limitations."
+}

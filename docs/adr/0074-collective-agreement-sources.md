@@ -41,3 +41,28 @@ Status: accepted by the agent on 23 December 2026 on the same terms, for [BC35](
 - **The list of agreements** is version 2, with 123049, 199088 and 200904 added. Agreement 123026 is named on the page only: the royal decree that makes it binding is not saved.
 
 Not covered: the fixed hourly supplement for work on petrochemical premises, whose agreement was not read; the ready-mixed concrete and seniority agreements; and the sector's tool lists of 1963.
+
+## Amendment, 24 December 2026: agreements a company adds, and links from the figures
+
+Status: accepted by the agent on 24 December 2026 on the same terms; both parts are in the scope of [BC30](../belgian-construction-plan.md#ticket-bc30) that the owner accepted. Built locally; not legal advice, and not validated by a specialist.
+
+- **Added by your company.** Under the shipped list, administrators add agreements it does not hold, such as the company's own: the subject, the registration number when known, the day it was concluded, its first and last day, the Gazette notice, and the royal decree with both its days. At most 100.
+- **One table, `company_agreements`** (migration 0154), three requests under `/company-agreements`, administrators only. A line is corrected by removing it and adding it again, as for the recognitions of [ADR 0083](0083-contractor-recognition.md). The audit names the number and the start day, never the typed subject.
+- **From when it binds** is worked out by the same rules in the browser. Flie does not know the joint committee, so the text says "its joint committee"; without a notice or decree it quotes art. 19 of the Act of 5 December 1968: an employer that signed, or belongs to an organisation that did, is bound from the start.
+- **Nothing in Flie changes because of an added agreement.** No figure, note or export reads it.
+- **Links from figures.** Daily travel, the calendar's agreement rest days and the economic unemployment days name the agreement behind their figures, with a word when it has not started, ends soon or has ended. Administrators follow the link to its entry; supervisors read the name.
+- **The list is version 3:** the three travel agreements now read *Used by Flie*, as they have been since daily travel was built.
+
+Not built: a list of exported payroll periods that a later decree covers, which needs dated rates in the export; a link beside wage categories, because the decree that makes agreement 123570/CO/124 binding is saved only as a PDF, which the check does not read; and a link beside each worker's safety refresher, whose text already names its agreement.
+
+## Amendment, 24 December 2026: records per worker
+
+The supplements and the tool allowance of the page above can now be recorded per worker, as a company choice ([ADR 0118](0118-pay-records-per-worker.md)). The other allowances stay a list.
+
+## Amendment, 24 December 2026: months to check after a later decree
+
+Status: accepted by the agent on 24 December 2026 on the same terms, for the list of payroll periods named above as not built. No migration. Not legal advice, and not validated by a specialist.
+
+- When a royal decree binds every employer from a day before its publication, the agreement's entry, shipped or added, names the months from that day to the day before publication, or to the agreement's last day when that is earlier. It asks the office to have the payroll office check them if the company did not apply the agreement yet.
+- **Shown for a year after the publication.** That is Flie's choice; for how long pay can be claimed is not worked out.
+- **Months, not files.** Flie keeps no record of payroll downloads, so it does not say which files are affected, and it compares no amounts: whether pay was too low stays with the payroll office.

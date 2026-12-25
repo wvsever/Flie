@@ -1,0 +1,289 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-34d263a6c855aba6f7942527",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round6-20261224-d",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "665d771a6e181e056416878388b51ba347498014",
+  "startedAt": "2026-12-24T19:51:24Z",
+  "completedAt": "2026-12-24T19:52:15Z",
+  "assigned": [
+    "lk-584104d7-bb6b-473a-92f4-d55c04729799",
+    "lk-b901365a-3103-4107-96ce-9992eaeef073"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-584104d7-bb6b-473a-92f4-d55c04729799",
+      "inputSha256": "33bd38782eb3717acabf25ffd97cfe68c1392f25a49235ec56fc1f868f5cc7e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/10",
+          "explanation": "The new art. 5.52 condition covers only permit-requiring works. Art. 5.52, second paragraph sets all of conditions 1° to 14° for works that need no permit, and a deep energy renovation (new climate generators plus 75% envelope insulation) is not defined by whether it needs a permit. Not material: the linked lk-4eee22a4-ec53-4c68-9161-a2cb0b29f035 states both branches.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e19", "e23"],
+          "proposedCorrection": "Add: 'Works that need no permit meet all conditions 1° to 14° of that paragraph', with the quote used as e27 in lk-b901365a-3103-4107-96ce-9992eaeef073.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title lists 'demolition plan, flood safety, 70% reuse or recycling' for all works of the record, but in § 1 they concern only rebuilding: art. 5.49, fourth paragraph names herbouw and 'renovatie', and art. 5.48, 13° excludes dismantling and deep energy renovation from 'renovatie'. The condition itself is limited to rebuilding. It does not mention that the linked records leave open whether the floor-area limits also apply to a rebuilding.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e24", "e25", "e26"],
+          "proposedCorrection": "In the title write 'for a rebuilding also demolition plan, flood safety and 70% reuse or recycling'. In the condition or a limitation add that the wording leaves unclear whether the 2,000 m² and 5,000 m² limits also apply to a rebuilding.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 5.53 § 4 allows the § 1 premium to be applied for only once per dwelling and, once obtained, bars any later § 2 premium. The record states only that the amounts cannot be cumulated. The limitation on § 1 also leaves out that the works may not be ordered before the approval is notified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17"],
+          "proposedCorrection": "Extend the art. 5.53 limitation: 'The works may not be ordered before the approval is notified; the § 1 premium can be applied for only once per dwelling, and after it no § 2 premium can be applied for (art. 5.53 §§ 1 and 4)'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6ccfdc752996e6e4dccc946",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a969a9d0d51b1050f922bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d637a185824b0143cf0c75f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e41b7cfe5ded7e21ecb20b59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acb582ff4037c2ca3df403d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e48381fb3cc0cea60774ddd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f10d5be94d5da96c7657f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-429e2602aec6ba7f0bd51c67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-823ddf49734d75f2c08a4e9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d6b0d509f8696a2e42d3185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3a6052d2fa7de8b3f4ac99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3262eaeeba0bd192449702e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d5a84e15f9e4cf7077ac81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1812a8e4c031653ae769f61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50586b24aecd4a95a3122414",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-11bfd28a-e9e7-4a29-8c69-4a80c2e9a1cb": "6c2117e6056a99d7d7a9c6d7c3d6c0b046adc5c89384af374714ae06aef77e0b",
+        "lk-3ec3fcd7-e74e-488d-90dd-382ad30c7b79": "b42298e1c73c555738e1350edf87e4bd2a189c8090becd62e4d45f5111330efd",
+        "lk-4eee22a4-ec53-4c68-9161-a2cb0b29f035": "8e3ee78c632f5f35d5d3745101aed47d5d14aa64c5565ace46e7c68aa125feae",
+        "lk-68851958-996d-434d-a657-c9145198df51": "ca7cea4a1b928b6f48b67f25c5cc0802843716c8ac5292bbae9bbcd66ae73bf4",
+        "lk-79006e0b-a530-4655-89db-580291d939a6": "8cfd56d2b1c2b557bdf741791a12977a8e81b4bca8c3b21287f9b554e720cccb"
+      },
+      "unreadSources": [
+        "Annex 6 to the ministerial decree of 28 December 2018 (airtightness framework)",
+        "Ministerial decree of 23 May 2022 (criteria referred to in art. 5.52)",
+        "Authentic Belgian Gazette text of the decrees (only the Codex Vlaanderen texts were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "33bd38782eb3717acabf25ffd97cfe68c1392f25a49235ec56fc1f868f5cc7e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the VMSW and social housing companies for premiums applied for from 10 October 2026; relevant to contractors as the party that carries out, invoices and documents such works.",
+        "blind": true
+      },
+      "notes": "Verified that the three findings of my previous review are resolved: the art. 5.52 and art. 5.49, fourth and fifth paragraph conditions are stated and quoted, the links point to current records whose content matches the notes, and room and basiskot dwellings are covered. Amounts, bands, definitions, art. 5.50, § 4 and the transitional rule still match. This session knew its own earlier findings on the previous version; it saw no other reviewer's conclusion. Not triggered: the increases of the second paragraph for a rebuilding or a dismantling."
+    },
+    {
+      "propositionId": "lk-b901365a-3103-4107-96ce-9992eaeef073",
+      "inputSha256": "8e71feed330332107ec235b512d204f061edb2b31a015ead6c5e505029bc0233",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The heat-pump premiums are given only as ranges, and the title explains the spread solely by replacement of resistance heating or an oil boiler or the absence of a gas grid. The amount also depends on whether the heat pump is collective or individual. The amounts 6,400, 8,000, 4,800 and 6,000 of 11°, 12°, 15° and 16° appear nowhere. Not material, because a limitation says that these items are only covered by their range and every stated figure is correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "proposedCorrection": "State: 'geothermal EUR 4,000 collective or 6,400 individual, and 8,000 or 9,600 where resistance heating or an oil boiler is replaced or there is no gas grid; air-water EUR 3,000 or 4,800, and 6,000 (per apartment) or 7,200 in those cases', quote 11°, 12°, 15° and 16°, and shorten the limitation.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The premiums are for 'renovaties' and works not requiring a permit. Art. 5.48, 13° defines renovatie as works that are not dismantling, rebuilding or deep energy renovation. The record does not say so; it refers for the definition to lk-584104d7-bb6b-473a-92f4-d55c04729799, which does not state it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition with a quote of art. 5.48, 13°: 'Renovation means works on an existing building that are not a dismantling, rebuilding or deep energy renovation (new part of at most 800 m³ without extra dwelling units, or change of use of at most 800 m³)', and refer to lk-5d0b7a8b-034c-4734-b641-55c8a97c0251.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 5.53 § 1 requires the application after the opening of the tenders and before the works are ordered, and bars ordering before the approval is notified; otherwise the premium cannot be obtained. The record does not mention it, although it cites art. 5.53 § 4 and its twin lk-584104d7 now does.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the timing or a limitation: 'The premium is applied for after the opening of the tenders and before the works are ordered, and the works may not be ordered before the approval is notified (art. 5.53 § 1); see lk-d006e1f0-21d3-4a9e-bbf7-74e72565deb3.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36a969a9d0d51b1050f922bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d637a185824b0143cf0c75f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6633d980500b69e86fff6b70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f86b5523aa86580114ad792",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-823ddf49734d75f2c08a4e9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e41b7cfe5ded7e21ecb20b59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acb582ff4037c2ca3df403d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e48381fb3cc0cea60774ddd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f10d5be94d5da96c7657f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-429e2602aec6ba7f0bd51c67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6ccfdc752996e6e4dccc946",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d6b0d509f8696a2e42d3185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3a6052d2fa7de8b3f4ac99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50586b24aecd4a95a3122414",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-11bfd28a-e9e7-4a29-8c69-4a80c2e9a1cb": "6c2117e6056a99d7d7a9c6d7c3d6c0b046adc5c89384af374714ae06aef77e0b",
+        "lk-3ec3fcd7-e74e-488d-90dd-382ad30c7b79": "b42298e1c73c555738e1350edf87e4bd2a189c8090becd62e4d45f5111330efd",
+        "lk-4eee22a4-ec53-4c68-9161-a2cb0b29f035": "8e3ee78c632f5f35d5d3745101aed47d5d14aa64c5565ace46e7c68aa125feae",
+        "lk-68851958-996d-434d-a657-c9145198df51": "ca7cea4a1b928b6f48b67f25c5cc0802843716c8ac5292bbae9bbcd66ae73bf4",
+        "lk-79006e0b-a530-4655-89db-580291d939a6": "8cfd56d2b1c2b557bdf741791a12977a8e81b4bca8c3b21287f9b554e720cccb",
+        "lk-852b2b98-f41e-426e-8a86-088f6908bd61": "78957b8964556fcb8cb7e23832a282ab93843c3e4794802bb2ff34498f4a369d"
+      },
+      "unreadSources": [
+        "Ministerial decree of 23 May 2022 (ventilation and control criteria referred to in art. 5.52)",
+        "Regulation (EU) 2020/852 (basis of the VMSW template)",
+        "Authentic Belgian Gazette text of the decrees (only the Codex Vlaanderen texts were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "8e71feed330332107ec235b512d204f061edb2b31a015ead6c5e505029bc0233",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the VMSW and social housing companies for premiums applied for from 10 October 2026; relevant to heating, solar and ventilation contractors as the party that installs, invoices and documents the systems.",
+        "blind": true
+      },
+      "notes": "Read art. 5.51 § 2 in full with arts. 5.48 to 5.54 and art. 20 of the decree of 4 September 2026. All stated amounts, the three collective boiler-room formulas and the EUR 47,000 maximum, the solar limit for collective systems, the reduction factors, the label exception for 23° and 27°, the thresholds of art. 5.49, fourth to sixth paragraphs, both branches of art. 5.52, the ten-year bar and the label increases in the limitation match. The six linked records hold what the notes say. Art. 5.52 still refers to the ministerial decree of 20 May 2022, repealed from 1 July 2025; this concerns lk-4eee22a4 and is not decided here. Not triggered: the EUR 1,620 amount for a first heat-pump boiler in a gas-grid area that replaces no electric or oil system."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.4,
+      "detail": "run once by the orchestrator at a0b428b9ef6a5a46d81ca01010b614ee68cb7acf for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 9.5,
+      "detail": "run once by the orchestrator at a0b428b9ef6a5a46d81ca01010b614ee68cb7acf for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 5
+  }
+}

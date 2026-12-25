@@ -57,6 +57,53 @@ class LanguageTests(unittest.TestCase):
         other = url.replace("www.ejustice.just.fgov.be", "example.org")
         self.assertEqual(acquire.publisher_url(other), other)
 
+    def acquire_belgian(self, url, body, title="Justel databank"):
+        response = FakeResponse("NL")
+        response.data = (f"<html><head><title>{title}</title></head><body>{body}" + "<p>Tekst</p>" * 1500
+                         + "</body></html>").encode("iso-8859-1")
+        response.headers = type("Headers", (), {"get_content_type": lambda self: "text/html"})()
+        response.geturl = lambda: url
+        source = {"id": "test-decree", "mode": "fetch", "url": url}
+        with tempfile.TemporaryDirectory() as folder, patch.object(acquire.urllib.request, "build_opener") as build:
+            build.return_value.open.return_value = response
+            output = pathlib.Path(folder)
+            result = acquire.acquire(source, output, {"www.ejustice.just.fgov.be"})
+            return result, list(output.iterdir())
+
+    def test_belgian_page_must_show_its_document_number(self):
+        base = "https://www.ejustice.just.fgov.be"
+        for url in (base + "/eli/besluit/2022/01/02/2022000001/justel",
+                    base + "/eli/besluit/2022/01/02/2022000001/staatsblad",
+                    base + "/cgi/article_body.pl?language=nl&pub_date=2022-01-03&numac=2022000001",
+                    base + "/cgi/article.pl?language=nl&numac_search=2022000001"):
+            with self.subTest(url=url):
+                result, saved = self.acquire_belgian(url, "<p>Nummer: 2022000001</p>")
+                self.assertEqual(result["outcome"], "DOWNLOADED_UNREVIEWED")
+                self.assertEqual(len(saved), 1)
+                # The help page answers HTTP 200; the number in a link or script is not the text.
+                result, saved = self.acquire_belgian(
+                    url, f'<p>Sorry, de opzoeking heeft geen resultaat opgeleverd.</p><a href="{url}">{url}</a>'
+                         '<script>var id = "2022000001"</script>', "ELI  - BELGIE")
+                self.assertEqual(result["outcome"], "REJECTED")
+                self.assertEqual(result["reason"], "publisher page does not show the requested document number")
+                self.assertFalse(saved)
+
+    def test_belgian_human_check_is_an_access_challenge(self):
+        # No title, HTTP 200 and longer than the short error pages.
+        check = '<script>window["bobcmn"] = "1"</script><b>What code is in the image?</b> Your support ID is: 1.'
+        for url in ("https://www.ejustice.just.fgov.be/eli/wet/2022/01/02/2022000001/justel",
+                    "https://www.ejustice.just.fgov.be/eli/wet/2022"):
+            with self.subTest(url=url):
+                result, saved = self.acquire_belgian(url, check, "")
+                self.assertEqual((result["outcome"], result["reason"]),
+                                 ("REJECTED", "access challenge or error page"))
+                self.assertFalse(saved)
+
+    def test_belgian_page_without_number_in_address_is_kept(self):
+        result, saved = self.acquire_belgian("https://www.ejustice.just.fgov.be/eli/wet/2022", "<p>Lijst</p>")
+        self.assertEqual(result["outcome"], "DOWNLOADED_UNREVIEWED")
+        self.assertEqual(len(saved), 1)
+
     def test_pdf_fallback_on_unavailable_format(self):
         class PdfResponse(FakeResponse):
             class Headers:

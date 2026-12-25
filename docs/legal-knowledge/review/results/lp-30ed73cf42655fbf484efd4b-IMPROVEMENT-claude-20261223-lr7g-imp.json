@@ -1,0 +1,985 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-30ed73cf42655fbf484efd4b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "5fff1f372648ce6c8311aa493b4b9b17868e54d1",
+  "startedAt": "2026-12-25T03:22:20Z",
+  "completedAt": "2026-12-25T03:22:20Z",
+  "assigned": [
+    "lk-0149e3cd-1bcb-4103-b00b-7ddd83bbf387",
+    "lk-1102bd6e-9b3d-4fcd-9d6b-dbdc1f0e9287",
+    "lk-1bfd87fe-7b67-436b-8c60-d93733da988d",
+    "lk-1ebedf97-2274-421c-8fa6-6f38d5cd7d1d",
+    "lk-23560af8-4e3f-4cb3-9bfb-c9de7e21f77e",
+    "lk-3d5b81a2-d57b-4f18-bb1f-5579f5402d0b",
+    "lk-43ec42ea-fc19-493d-87ed-fc4bd86b0e63",
+    "lk-5120b853-166f-4dfb-95dc-ae10fa0ea05e",
+    "lk-55db2d4e-9368-4791-8cbd-e0f22d61e444",
+    "lk-64a6bcdd-02da-4e71-9c71-0b7f306c68c6",
+    "lk-76c47799-2c71-4dab-9ea7-f3847ac2b7ce",
+    "lk-9b544207-a699-4a65-aef1-e76b97525ff7",
+    "lk-9c22cd0e-38b7-4367-9da8-55d17be233e9",
+    "lk-accad90c-c18d-4d1d-b9e5-b9cfd1d8ab5a",
+    "lk-b6b5e930-5159-4f3b-b24f-323ef0a41a30",
+    "lk-b8a1565d-56d8-401f-b010-ab69549d513a",
+    "lk-ba3844cf-21ed-4b5c-a91a-1e3f9d1da61d",
+    "lk-ba7a5c93-76ad-4980-aecd-ff3509a56d13",
+    "lk-bc90678a-e18c-43b6-a186-198a98bc976c",
+    "lk-c2556e80-ae06-4775-a81e-ff9336f64cff",
+    "lk-cec56ed6-a256-4e25-8a79-29a19e5f77d6",
+    "lk-ec04a31e-7bfc-435a-895a-9afa1c95cc1c",
+    "lk-ef249b10-115b-424c-9502-a48d47669865",
+    "lk-fa755712-94ea-4aa6-a70c-e3400a200bcf",
+    "lk-fe4d8919-8ee5-46cf-829b-7e29a02ff86d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0149e3cd-1bcb-4103-b00b-7ddd83bbf387",
+      "inputSha256": "35431c0d4d80ff53417c42f180f7b9115697a12ea53a0ebf94050f72ff802655",
+      "outputSha256": "b5934fdd90431b0e139bb4b5c83494f2e6e34b37a0fe8ef22d408cc66f06bb3e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Added 2021-12-22. Asbestos parts generally binding from 22 December 2021; the new exceptions are older.",
+          "resolutionEvidence": [
+            "p-4f2e07555a145042635f2497",
+            "p-db02e47b4ea6e71e7522cf8d",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f2e07555a145042635f2497",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db02e47b4ea6e71e7522cf8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1102bd6e-9b3d-4fcd-9d6b-dbdc1f0e9287",
+      "inputSha256": "eb3272dd021ec22349dd607470363a29189688e11014cec8575eac4a41216d9a",
+      "outputSha256": "c850113067ad059a29a3691c5e5ac06e2ef3e5175d28cd0c7e5ed7d75d191f4a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the amounts EUR 6.00 and EUR 3.25 (art. 3 of the agreement of 19 March 2026, 199091), for the signatory organisations and their member employers. The amounts of the 2006 agreement (EUR 5.5 and 2.75) applied before and remain the generally binding ones. No royal decree making agreement 199091 generally binding is archived. Other employers are bound under art. 26 of the Act of 5 December 1968 only fifteen days after the Gazette notice of 23 April 2026 (8 May 2026 on the record's count), unless the written individual contract says otherwise.",
+          "resolutionEvidence": [
+            "p-fd76cd7cb0360c900aedb733",
+            "p-7992372b030b85a5940e165f",
+            "p-a8b019ec8bb31274bada1a60"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd76cd7cb0360c900aedb733",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7992372b030b85a5940e165f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8b019ec8bb31274bada1a60",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1bfd87fe-7b67-436b-8c60-d93733da988d",
+      "inputSha256": "25dd70390eaf1eafd349091814fc513f25fa96bdec14c533ce880b3b573196fe",
+      "outputSha256": "faf83dfb004b59a1be82061dee09ab5b23dc736fca7e0dc5979beff11f22a239",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the statutory parts the record uses: art. 1675/9, § 1, of the Judicial Code (payments into the debt mediator's account), present wording in force 8 November 2023 according to Justel. The garnishment itself rests on art. 21 of the Recovery Code, in force 1 January 2020; as a rule it does not apply where an enforceable title already existed before that date (circular 2024/C/88, part IV). The quoted rules of the Code of Economic Law start on 1 May 2018 and 1 September 2023. The circular is guidance and does not set the date.",
+          "resolutionEvidence": ["p-968afc9bcc06a47fb3e40ceb", "p-f20f9d75b088bcf538055aa0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-968afc9bcc06a47fb3e40ceb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f20f9d75b088bcf538055aa0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1ebedf97-2274-421c-8fa6-6f38d5cd7d1d",
+      "inputSha256": "b950baebf0c5d3595086db2d1b7bdeceecabb55c2a9654bc0cd86e8fec660c68",
+      "outputSha256": "be064e51349516d80fa0a8e3efa6b0b94d9b44caf1cc9d17e2f1e99103d264a8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Added 2021-12-22. New asbestos exception generally binding from 22 December 2021.",
+          "resolutionEvidence": [
+            "p-4f2e07555a145042635f2497",
+            "p-db02e47b4ea6e71e7522cf8d",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-24e406a644ff851ff24c1896"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f2e07555a145042635f2497",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db02e47b4ea6e71e7522cf8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-23560af8-4e3f-4cb3-9bfb-c9de7e21f77e",
+      "inputSha256": "4f999b731593edcda5edfeffcb92bd1922aba973a71c33b46fbe78c93abfdce3",
+      "outputSha256": "bea22667762179dbe496544b328f2d76a2fd84cb725c0a7cc6b6d4704ee591d3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record uses: the list of schedules that are not overtime in art. 29, § 2, of the Labour Act, whose present wording (arts. 20bis, 20bis/1, 20ter and 20quater) comes from the Act of 3 October 2022 (art. 9), in force 20 November 2022. Art. 7, § 1, of royal decree no. 213 has had its present wording since 20 January 2022 (Act of 12 December 2021, art. 2), and the 180 hours since 20 May 2010, so the main rule applied before this date.",
+          "resolutionEvidence": ["p-1457fc4996abf1e76d9c1b92", "p-20dca576856104e5d0c74265"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1457fc4996abf1e76d9c1b92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3d5b81a2-d57b-4f18-bb1f-5579f5402d0b",
+      "inputSha256": "5dc897f0dedf9ac6da8afe655c21064f226ae2420f133454e14767ba3e256106",
+      "outputSha256": "b2baca7db334efceb31d97dba0c0bbd1527a0c0ba347e83f4ae2a0c073df4ea4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Added 2015-12-01. New flexi-job exception from 1 December 2015.",
+          "resolutionEvidence": ["p-f1fa640e9528b2542b5f049e", "p-567b0b5bb6ff7c0d176ee65a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f1fa640e9528b2542b5f049e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-567b0b5bb6ff7c0d176ee65a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-43ec42ea-fc19-493d-87ed-fc4bd86b0e63",
+      "inputSha256": "ad49159d95c80d26f8990f52d7e40f2ea71ad655bee55d2862e60df75df2d6b4",
+      "outputSha256": "5e75c7477ed9491656674acf09da1376b679adeabad35193a0079d35575a4ae7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record uses: the flexi-job exclusion (PC 124 agreement of 15 October 2026, art. 8), from 1 July 2026; its binding effect on employers that are not members of a signatory organisation is open, as the record says. The main rule is older: the stamps agreement of 12 September 2013 applies from 1 September 2013 and the exceptions for foreign employers from 1 January 2019. An earlier version of the rule without the flexi-job exclusion applied before 1 July 2026.",
+          "resolutionEvidence": [
+            "p-43803c41e23c3814476710f5",
+            "p-d10d46e958a471bce2ddb2db",
+            "p-817354f82bc777940b4e16b2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43803c41e23c3814476710f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d10d46e958a471bce2ddb2db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-817354f82bc777940b4e16b2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5120b853-166f-4dfb-95dc-ae10fa0ea05e",
+      "inputSha256": "54388ac1efa35b882fbe4e4baae8308604dd6b9c6e2d6e7f66a631105ffabb6c",
+      "outputSha256": "6ee9412e624c080af1dc42b33da69e0f5c3d086415d5be2a181734480a97bf13",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Added 2014-11-24. New PC 124 cases generally binding from 24 November 2014.",
+          "resolutionEvidence": [
+            "p-f5954f81477001ba9dd045d4",
+            "p-3dc95ee99b1598d91ac941d2",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-0a3fe81f43e9b68c13499ae7",
+            "p-e5de4690e307dfe89bd5fd83"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5954f81477001ba9dd045d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dc95ee99b1598d91ac941d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a3fe81f43e9b68c13499ae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5de4690e307dfe89bd5fd83",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-55db2d4e-9368-4791-8cbd-e0f22d61e444",
+      "inputSha256": "746f27e5e6b29cc693d297b9b97d13c4f150cab8afd6963696d7b5d2a37a238c",
+      "outputSha256": "43a7f785155e02bf24360fb2b2e182b692d6c17c0bbf60e60ac5bb50adb5c3b3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Added 2026-04-01. Current wording of art. 26bis from 1 April 2026.",
+          "resolutionEvidence": ["p-b1b2620b0375fa0dd3c87764", "p-c9752298e6496306b6c58778"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9752298e6496306b6c58778",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-64a6bcdd-02da-4e71-9c71-0b7f306c68c6",
+      "inputSha256": "4c988aedac307e8d20c8a1570ebb0111f9f2c8c3af921ad7562556e9998ffcec",
+      "outputSha256": "f39678a5a67cc1cc73bb2f254c97aa7a50f85c538243e480c803e06bb1c3a8f6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record uses: the construction exception, from the PC 124 agreement of 4 December 2014, which art. 17 brings into force on 1 October 2014. Its royal decree was published on 24 November 2015 and reaches back at most one year (art. 32 of the Act of 5 December 1968), so employers not bound by membership are bound from 24 November 2014 at the earliest. National agreement no. 108 is older: art. 43 ties its start to the amended Temporary Work Act, which Justel dates 1 September 2013. The coordinated text shows no later change to arts. 6 and 12 to 17.",
+          "resolutionEvidence": [
+            "p-f5954f81477001ba9dd045d4",
+            "p-3dc95ee99b1598d91ac941d2",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-0a3fe81f43e9b68c13499ae7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5954f81477001ba9dd045d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dc95ee99b1598d91ac941d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a3fe81f43e9b68c13499ae7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-76c47799-2c71-4dab-9ea7-f3847ac2b7ce",
+      "inputSha256": "0528a5bf7adcdd9ef7030a0ff7a642fb906bda6d123e9dd3f0a30e711b7e8e37",
+      "outputSha256": "5b4e69e9c689458f4d06de8ad74465b286ddbbfffc371a3ae8b7123a7c2015ed",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Added 2014-11-24. PC 124 agreement generally binding from 24 November 2014.",
+          "resolutionEvidence": [
+            "p-f5954f81477001ba9dd045d4",
+            "p-3dc95ee99b1598d91ac941d2",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5954f81477001ba9dd045d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dc95ee99b1598d91ac941d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9b544207-a699-4a65-aef1-e76b97525ff7",
+      "inputSha256": "87eaa9a2fd1ddd7d066b8133f291f61b8be42a963ac8e0aea0449a94c4631aab",
+      "outputSha256": "68852d1f5141b08a288811a84cef776323f8f941c48c8c070bd546c060306857",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Added 2007-07-03. Agreement 80435 generally binding from 3 July 2007.",
+          "resolutionEvidence": [
+            "p-a93bbef6228a10cf6903ad8f",
+            "p-e6ec5df21883f33f8b677d52",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a93bbef6228a10cf6903ad8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6ec5df21883f33f8b677d52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9c22cd0e-38b7-4367-9da8-55d17be233e9",
+      "inputSha256": "e0edad0c96218d1aec5a426d8ed1ec241d8c78ec722a85ddc970400e275dc390",
+      "outputSha256": "851338bc2efb284c48b8cc5bffca9ec4ac644b88f0b93460690424f5154594d0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record states: the compulsory periodic refresher (chapter IVbis, agreement of 19 March 2026), in force 1 April 2026; its binding royal decree was published on 28 September 2026, less than a year later (art. 32 of the Act of 5 December 1968). The main rule is older: art. 7 of the PC 124 agreement of 12 May 2022 starts on 1 April 2022, the changed arts. 6 and 8 and arts. 50bis and 50septies of the royal decree of 25 January 2001 on 15 April 2023, and art. 8bis for Saturday students on 1 July 2023. So art. 7 itself applied before this date.",
+          "resolutionEvidence": [
+            "p-c5490138f5b76d2b59951341",
+            "p-09950557de83032859c83924",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-fce8c08416647bd6887a55cc"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5490138f5b76d2b59951341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09950557de83032859c83924",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fce8c08416647bd6887a55cc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-accad90c-c18d-4d1d-b9e5-b9cfd1d8ab5a",
+      "inputSha256": "defd7c5f5475582ef25a808efdde400c4519f082e275f1829b52ee630d8faa83",
+      "outputSha256": "bbdf9f5917e1f13ba74ea46ca13a58bc726eada201d2ad62d8cd3575c642f1d9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record uses: the twelve-month period for rest days in art. 7, § 1, of royal decree no. 213 (Act of 12 December 2021, art. 2), in force 20 January 2022. The main rule is older: agreement 123050 of 12 June 2014 starts on 1 January 2014 and binds all PC 124 employers from 6 May 2014, one year before its royal decree was published. The 280-hour limit starts on 1 July 2019 and the 143-hour limit on 1 February 2017. The Act of 18 May 2026 repealed the third paragraph of art. 26bis, § 1bis, of the Labour Act from 1 April 2026; the quoted sentences did not change.",
+          "resolutionEvidence": [
+            "p-20dca576856104e5d0c74265",
+            "p-591fc85f3c2105a6185b3e34",
+            "p-7608da496ba98b97c7b804da",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-591fc85f3c2105a6185b3e34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7608da496ba98b97c7b804da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b6b5e930-5159-4f3b-b24f-323ef0a41a30",
+      "inputSha256": "963035063ef28d5a622aeaa630937b1fa5508136ef8a1088138f154c33fe0908",
+      "outputSha256": "476d6c698951e6755a9105c74e99b698a488a5023d65a48de7408ef51d130337",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Agreement 172483 (the asbestos rule of art. 6 and art. 11bis) starts on 1 December 2021. The royal decree that makes it generally binding was published on 22 December 2022 and, under art. 32 of the Act of 5 December 1968, reaches back at most one year, so 22 December 2021 is the start for all PC 124 employers; the signatory organisations and their members were bound from 1 December 2021. The other parts are older: agreement 123570 (arts. 5, 7, 8, 9 and 11) from 1 July 2014, its amendment 157427 (individual vocational training) from 1 September 2019 and the dredging agreement 116029 from 1 August 2013.",
+          "resolutionEvidence": [
+            "p-db02e47b4ea6e71e7522cf8d",
+            "p-4f2e07555a145042635f2497",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db02e47b4ea6e71e7522cf8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f2e07555a145042635f2497",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b8a1565d-56d8-401f-b010-ab69549d513a",
+      "inputSha256": "25fe4c52fda6b7c1b2086652621ae87fb0188299c9810e3846b2961ceb008c6e",
+      "outputSha256": "bf079d64c5f296eb9b76d04acc9656cd11fa35cac6e9ecbee189bb537450f540",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Added 2026-02-01. Scale sheet valid from 1 February 2026.",
+          "resolutionEvidence": ["p-41f9bc2b728af4408dbd4550"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-41f9bc2b728af4408dbd4550",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ba3844cf-21ed-4b5c-a91a-1e3f9d1da61d",
+      "inputSha256": "a174d59d3d70d7090a79af7cf80fec148a396ca69225b6e79eb28f8ea3727f57",
+      "outputSha256": "a5d912afcf56ca3f9ab5ab251fa2a2a227a2810eeb43c395ca26f82ea97bb316",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record uses: the flexi-job exception. Art. 2 of the Act of 16 November 2015, as replaced by the Act of 28 June 2026 (art. 5), and the PC 124 flexi-job agreement of 15 October 2026 both start on 1 July 2026. The one-tenth minimum in art. 11bis of the Employment Contracts Act applies since 1 June 2026 (Act of 18 May 2026, art. 5) and the rest of that article is older, so the main rule applied before 1 July 2026. Uncertain: art. 11bis also shows a marker with an undetermined start (Act of 26 July 1996, art. 40), and the archive does not show which words it concerns.",
+          "resolutionEvidence": [
+            "p-c1e140d997c865da3fc9c4f9",
+            "p-f77167a08001748b66b18ced",
+            "p-0b37c0551110c6976e84df86",
+            "p-43803c41e23c3814476710f5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c1e140d997c865da3fc9c4f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f77167a08001748b66b18ced",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b37c0551110c6976e84df86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43803c41e23c3814476710f5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ba7a5c93-76ad-4980-aecd-ff3509a56d13",
+      "inputSha256": "39a9a2ce5675d210779a0980a3c63803e84805ac24d8a822ad31fad1d9b9917f",
+      "outputSha256": "8e5232d5a758887c12032e1b7650e506516a4faefee3a13335886a58d4504a3a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record uses: the rules for flexi-job workers (arts. 2ter and 9, § 2, of the annual holidays laws, inserted by arts. 21 and 22 of the Act of 16 November 2015), in force 1 December 2015. Art. 46, § 3, of the royal decree of 30 March 1967 has had its quoted wording since 1 January 2014, and the later markers of that article (2022 and 2023) are not on the quoted parts. So the main rule applied before this date, without the flexi-job exception.",
+          "resolutionEvidence": [
+            "p-f1fa640e9528b2542b5f049e",
+            "p-567b0b5bb6ff7c0d176ee65a",
+            "p-bd9b0845db93614fff882821"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f1fa640e9528b2542b5f049e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-567b0b5bb6ff7c0d176ee65a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd9b0845db93614fff882821",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-bc90678a-e18c-43b6-a186-198a98bc976c",
+      "inputSha256": "e4e04fa722409da030d3f88991224254017a1cb83d809624b4e2155681a930b8",
+      "outputSha256": "69c54859f4827695d275f8c0b3d75421e7b7b6c6e9608bc402f1c42caf2c441c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record uses: art. X.5-9 of the Code on well-being at work, whose present wording (prevention adviser-occupational physician) comes from the royal decree of 14 May 2019 (art. 1), in force 21 June 2019. Arts. 41bis and 43 of the Labour Act have applied in this wording since 15 May 1995 and the quoted right in national agreement no. 46 since 1 January 1995 at the latest, so the main rule applied before this date.",
+          "resolutionEvidence": ["p-bd4276514c0e53ab906bef52"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd4276514c0e53ab906bef52",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c2556e80-ae06-4775-a81e-ff9336f64cff",
+      "inputSha256": "6d642dba87ec35242d6a4f25337edb8b04729e2e2b15bc64f3b5c4196e0da502",
+      "outputSha256": "dd1f980a6acca23cfd45df23ee41d6a671d3d94c0b239090de8ee7f2c0f644c2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Added 2014-11-24. New PC 124 limit generally binding from 24 November 2014.",
+          "resolutionEvidence": [
+            "p-f5954f81477001ba9dd045d4",
+            "p-3dc95ee99b1598d91ac941d2",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-0a3fe81f43e9b68c13499ae7",
+            "p-e5de4690e307dfe89bd5fd83"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5954f81477001ba9dd045d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dc95ee99b1598d91ac941d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a3fe81f43e9b68c13499ae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5de4690e307dfe89bd5fd83",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-cec56ed6-a256-4e25-8a79-29a19e5f77d6",
+      "inputSha256": "8f4e20caca1fcda16016dbb9414b694f1441f356c70ceb0593a10c813613a8bb",
+      "outputSha256": "818a4c5fc0c9d3c959ba01a51f96cf4703e379cffa2fda7104aa95030a8e9653",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Added 2022-11-20. New exceptions: art. 29 § 2 wording from 20 November 2022 is the latest part.",
+          "resolutionEvidence": [
+            "p-1457fc4996abf1e76d9c1b92",
+            "p-f0c47c85993cca91ca12cc36",
+            "p-20dca576856104e5d0c74265"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1457fc4996abf1e76d9c1b92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0c47c85993cca91ca12cc36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ec04a31e-7bfc-435a-895a-9afa1c95cc1c",
+      "inputSha256": "882c7ff4a1ed335c747495a1502091b8a686df5bb7f7a29febefefd50f91f840",
+      "outputSha256": "b70edf19751b92e337e914d1279177a2a7263240f27af6e2f89edeb431062448",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Added 2009-10-01. Agreement 96323 from 1 October 2009.",
+          "resolutionEvidence": [
+            "p-5acc2e6829642847142b06f8",
+            "p-4b770df28f2cecafbb0ed788",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5acc2e6829642847142b06f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b770df28f2cecafbb0ed788",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ef249b10-115b-424c-9502-a48d47669865",
+      "inputSha256": "cc0ae1a36dccff6c92d412a24e9f09c89eacc5cda02722db353ba92ced404540",
+      "outputSha256": "1316f085f19ae49a51b2281f4ab73913a9bc8de2f9d16ba24328f00f86bcfaa8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start set by art. 15 of the agreement of 12 June 2014 on worker categories (123570/CO/124), which holds the rule (art. 8) and both exceptions (arts. 9 and 11). Its royal decree was published on 29 April 2015, less than a year later, so it binds generally from the same date (art. 32 of the Act of 5 December 1968). The drivers' rule of art. 8 already stood in the agreement of 13 October 2011. The archived amendments (155214, 157427 and 172483) change only arts. 5 and 6 and add art. 11bis.",
+          "resolutionEvidence": [
+            "p-f027bc07e4321f64ce4aee15",
+            "p-24e406a644ff851ff24c1896",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-fa755712-94ea-4aa6-a70c-e3400a200bcf",
+      "inputSha256": "427451dcf87cc4661d2f73ddd85578df644bb84a23ff4840f0bfb888040ccd13",
+      "outputSha256": "8c47a5f9dda6998c39a81b4c4a4fdba9e863f73f7303c49b81154b6ba652a88b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Added 2023-07-01. Art. 53bis as replaced from 1 July 2023.",
+          "resolutionEvidence": [
+            "p-19d76d8d6c7e89ed79ec3554",
+            "p-170e5d5eb1ec0ea4b82c41d5",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-19d76d8d6c7e89ed79ec3554",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-170e5d5eb1ec0ea4b82c41d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-fe4d8919-8ee5-46cf-829b-7e29a02ff86d",
+      "inputSha256": "22cd70d48451d2c4a7dabf8fb336c69361fe131adf16d42f3b0cd72830d948ab",
+      "outputSha256": "98880ebd1db29874251004c3cfe295b25d8c3eba33bafd06d14d6c899991f56c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record uses: the 143-hour limit in art. 26bis, § 1bis, of the Labour Act (Act of 5 March 2017, art. 5), in force 1 February 2017. The ready-mixed concrete rules of agreement 80435, as amended by agreement 96323, bind generally from 1 October 2009, the royal decree on availability time is from 14 August 2009 and the repeal of agreement 77062 from 1 January 2014, so most of the record applied earlier. The Act of 18 May 2026 repealed the third paragraph of § 1bis from 1 April 2026; the quoted sentence did not change.",
+          "resolutionEvidence": ["p-b1b2620b0375fa0dd3c87764", "p-5acc2e6829642847142b06f8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5acc2e6829642847142b06f8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-4ab21a95-1bd2-4635-ae13-fddbf18b77f2 and validate.history fr-26807d74-8b72-43e2-a2e8-78f812c7b971",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+}

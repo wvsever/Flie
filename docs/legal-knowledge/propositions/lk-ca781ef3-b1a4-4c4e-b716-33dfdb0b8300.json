@@ -85,6 +85,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "L'ordonnance du 3 mai 2018 relative aux chantiers en voirie publique entre en vigueur le 1er octobre 2019, sauf en ce qui concerne les dispositions suivantes"
+    },
+    {
+      "id": "e9",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "sourceSha256": "a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70",
+      "passageId": "p-b774b981fd1356c7cd9919fe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 2. Sont dispensées de conditions particulières d'exécution les interventions ponctuelles visées à l'article 10, § 2, dans les conditions prévues par cette disposition."
+    },
+    {
+      "id": "e10",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "sourceSha256": "a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70",
+      "passageId": "p-3545b53a685f09a3a77e9b16",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le présent arrêté entre en vigueur le 1er octobre 2019"
     }
   ],
   "actor": {
@@ -97,7 +117,7 @@
   },
   "conditions": [
     {
-      "text": "Scope: the worksite is exempt from the execution permit under art. 11, § 2: 1° urgent necessity duly motivated in the execution declaration, or 2° a worksite exempted by the Government because of its minimal importance or the lack of relevance of the permit requirement (the Government exemption is art. 10 of the implementing decree, recorded in lk-feb5532c).",
+      "text": "Scope: the worksite is exempt from the execution permit under art. 11, § 2: 1° urgent necessity duly motivated in the execution declaration, or 2° a worksite exempted by the Government because of its minimal importance or the lack of relevance of the permit requirement (the Government exemptions are in art. 10 of the implementing decree: § 1 recorded in lk-1a2fe61d, § 2 in lk-53adc056).",
       "evidenceIds": ["e1", "e5"]
     }
   ],
@@ -108,15 +128,15 @@
       "evidenceIds": ["e3", "e4"]
     },
     {
-      "text": "Art. 49, 2°: for a worksite exempt from special execution conditions, at the latest the day the worksite starts. The exemption is set by art. 24 of the implementing decree of 4 April 2019 (footprint wholly outside carriageway and cycle path with a work zone of at most 50 m², executed in at most twenty-four hours, surface restored within five working days; for the same applicant at the same place only three declarations per quarter; and the one-off interventions of decree art. 10, § 2), recorded in lk-7b86797a.",
-      "evidenceIds": ["e3", "e6"]
+      "text": "Art. 49, 2°: for a worksite exempt from special execution conditions, at the latest the day the worksite starts. The exemption is set by art. 24 of the implementing decree of 4 April 2019 (footprint wholly outside carriageway and cycle path with a work zone of at most 50 m², executed in at most twenty-four hours, surface restored within five working days; for the same applicant at the same place only three declarations per quarter; recorded in lk-79b1bf21-9cd3-4b0c-aeef-7c8617f7f6b8; and, under art. 24, § 2, the occasional interventions of decree art. 10, § 2, recorded in lk-88e51222-7368-47d5-a509-bd63ffcefe8b).",
+      "evidenceIds": ["e3", "e6", "e9"]
     },
     {
       "text": "Art. 49, 3°: in all other cases, at the latest ten working days before the start of the worksite.",
       "evidenceIds": ["e3"]
     },
     {
-      "text": "Applies since 1 October 2019, when the ordinance entered into force (decree of 4 April 2019, art. 49, § 1); neither art. 47 nor art. 49 is not among the provisions deferred to a later date.",
+      "text": "Applies since 1 October 2019, when the ordinance entered into force (decree of 4 April 2019, art. 49, § 1); neither art. 47 nor art. 49 is among the provisions deferred to a later date.",
       "evidenceIds": ["e8"]
     }
   ],
@@ -130,9 +150,23 @@
     "Check wording against the authentic Moniteur belge publication.",
     "LR5 improvement 2026-12-16: split from lk-9a681e76-15af-468c-adfd-c95a13b17563 after two blind Opus reviews (run-lr5-opus-w21-1dd8-a and -b) found it compound; this successor keeps arts. 47 and 49 only, adds the art. 11, § 2 scope, the decree art. 24 exemption that triggers the art. 49, 2° deadline (review a, f2) and the decree art. 49 entry into force.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
-    "Evidence repair, 23 December 2026: the quotations from brussels-public-road-works-ordinance-2018 now cite the fresh official Justel copy archived under the same name with the suffix -recopy-2026-12, because the earlier file had permanently lost characters. Apart from the lost characters the quoted wording is the same; passage IDs of the earlier file named in these limitations refer to that file, which stays archived. Quotations from brussels-road-works-implementing-decree-2019-04-04 keep their source and passage; only characters that an earlier extraction had decoded wrongly are corrected."
+    "Evidence repair, 23 December 2026: the quotations from brussels-public-road-works-ordinance-2018 now cite the fresh official Justel copy archived under the same name with the suffix -recopy-2026-12, because the earlier file had permanently lost characters. Apart from the lost characters the quoted wording is the same; passage IDs of the earlier file named in these limitations refer to that file, which stays archived. Quotations from brussels-road-works-implementing-decree-2019-04-04 keep their source and passage; only characters that an earlier extraction had decoded wrongly are corrected.",
+    "LR5 improvement 2026-12-24: after the split of lk-7b86797a-f34e-4dd6-aaa2-eb30c69abd32 the cross-references and DEPENDS_ON edges point to its successors lk-79b1bf21-9cd3-4b0c-aeef-7c8617f7f6b8 (art. 24, § 1) and lk-88e51222-7368-47d5-a509-bd63ffcefe8b (art. 24, § 2, quoted as e9), the decree art. 10 cross-reference to the successors of the split lk-feb5532c, and a double negative in the entry-into-force item is corrected (reviews claude-w25-rev-a f1, claude-w25-rev-b f1 and f2, claude-20261223-rr1341a f1)."
   ],
   "authorityType": "LEGISLATION",
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2019-10-01",
+      "evidenceIds": ["e8", "e10"],
+      "note": "Art. 49 § 1 of the decree of 4 April 2019 puts the Brussels ordinance of 3 May 2018 on works on the public road into force on 1 October 2019, with listed exceptions. Arts. 47 and 49 are not among them. The decree parts used in the record start the same day (Art. 49 § 2). The archived consolidation shows no amendment of the text."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  },
   "relationships": [
     {
       "type": "SPLIT_FROM",
@@ -142,9 +176,15 @@
     },
     {
       "type": "DEPENDS_ON",
-      "target": "lk-7b86797a-f34e-4dd6-aaa2-eb30c69abd32",
+      "target": "lk-79b1bf21-9cd3-4b0c-aeef-7c8617f7f6b8",
       "evidenceIds": ["e3", "e6"],
-      "note": "Decree art. 24 decides which worksites are exempt from special execution conditions and so fall under the art. 49, 2° deadline."
+      "note": "Decree art. 24, § 1 decides which small worksites are exempt from special execution conditions and so fall under the art. 49, 2° deadline."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-88e51222-7368-47d5-a509-bd63ffcefe8b",
+      "evidenceIds": ["e3", "e9"],
+      "note": "Decree art. 24, § 2 exempts the occasional interventions of art. 10, § 2 from special execution conditions, so they too fall under the art. 49, 2° deadline."
     }
   ],
   "review": null

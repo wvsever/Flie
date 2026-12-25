@@ -1,0 +1,715 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c1b96269964d55bdd2224061",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-28"
+  },
+  "baseCommit": "4e610ab0d730311df95b43b4a14a86bf54081146",
+  "startedAt": "2026-12-24T03:54:46Z",
+  "completedAt": "2026-12-24T04:01:50Z",
+  "assigned": [
+    "lk-0ad56766-33fe-40e8-a5c9-000774b39f0f",
+    "lk-0e816578-c8f7-4ac4-a533-1d15d5fddd92",
+    "lk-126770a0-008a-4ff0-81f2-92e86061ff29",
+    "lk-18f90b07-9a53-4b7e-acec-e2fbd8d096e0",
+    "lk-1abb8ac3-ba0c-4e53-8f30-76ca792b9039",
+    "lk-1b6db02f-9612-44a8-9326-09c784efcb1c",
+    "lk-1fa2bbbd-860f-4a95-aac7-b4b9b1feff37",
+    "lk-306e94a6-e482-4039-a632-31be86721819",
+    "lk-3792370f-a909-479b-944b-48d70475cc11",
+    "lk-40f1d941-d3ee-43cd-8b9f-bb0f3898c4b1",
+    "lk-469e8901-9157-4d1e-be1e-309e46b094c0",
+    "lk-50b47910-4b7d-4ee9-8c03-9401cca4a703",
+    "lk-82927d0a-2ed0-4066-bb89-6bd1e38ea341",
+    "lk-8bab39b4-b275-43b3-b043-994f9dcd47a2",
+    "lk-8cc32bb2-753d-44f0-b2e8-a7ade2707772"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0ad56766-33fe-40e8-a5c9-000774b39f0f",
+      "inputSha256": "00ee9d1bbfee3076f812def2928a534c200946449c21452d80d517438ba707fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "2025-01-01 is later than the rule stated. It rests on footnote (5) of art. 9 (royal decree of 12 August 2024, art. 3), whose brackets enclose only art. 9 §§ 2, 3 and 3/1. The record quotes only art. 9 § 4, which stands in bracket [3 (royal decree of 22 June 2017, art. 9, in force 30-06-2017), with only the repealed point 2° of its second paragraph marked [4 (28-04-2018). art. 36 itself and arts. 2, 5 and 6 have no marker after 30-06-2017. The note is therefore also wrong that 2025-01-01 is the start of the quoted part of art. 9. The rule is not hidden today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Set the value to 2017-06-30 and cite the art. 9 marker (3) <KB 2017-06-22/01, art. 9, 004; Inwerkingtreding : 30-06-2017> instead of marker (5).",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-253c21c86a32dee3d737559c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e64d48339daf443b37c2d6c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Texts of the amending royal decrees of 22 June 2017, 15 April 2018, 4 September 2023 and 12 August 2024: not archived; Justel answered with a bot check, so entry into force rests on the archived Justel markers.",
+        "Amendments after 16 September 2024 (date of the archived consolidation): official text not readable; a web search found only a draft decree of September 2026 on the late-interest base."
+      ],
+      "notes": "Read the cited articles in full with all bracket markers and footnotes. Start date 2025-01-01 checked against them. The limitations mention a review of the predecessor record only; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "00ee9d1bbfee3076f812def2928a534c200946449c21452d80d517438ba707fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract within the decree's scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0e816578-c8f7-4ac4-a533-1d15d5fddd92",
+      "inputSha256": "c3f6b70e106e92d44cd3b9c1e7bb2f4b4dc38d647a3c188b8bdf59bd5675004d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-264e0aeaf81a351b37cb1881",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Texts of the amending royal decrees of 22 June 2017, 15 April 2018, 4 September 2023 and 12 August 2024: not archived; Justel answered with a bot check, so entry into force rests on the archived Justel markers.",
+        "Amendments after 16 September 2024 (date of the archived consolidation): official text not readable; a web search found only a draft decree of September 2026 on the late-interest base."
+      ],
+      "notes": "Read the cited articles in full with all bracket markers and footnotes. Start date 2017-06-30 checked against them. Not blind: the record's own limitations carry earlier reviewer commentary.",
+      "attestation": {
+        "propositionSha256": "c3f6b70e106e92d44cd3b9c1e7bb2f4b4dc38d647a3c188b8bdf59bd5675004d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it also supplies goods under a public supply contract.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-126770a0-008a-4ff0-81f2-92e86061ff29",
+      "inputSha256": "5ed49ec2992e02851b583ccf1775c8374bcd8df05daee3c722cfc83d3a7393b4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The date 2025-01-01 is right, but the record does not say that the 2025 wording starts by contract. According to a law-firm note that quotes the entry-into-force clause of the royal decree of 12 August 2024 (legalnews.be, Advocalex) and a second one (Caluwaerts Uytterhoeven), it applies to contracts whose notice is published, or for which tenders are invited without a publication duty, from 1 January 2025. Contracts published earlier stay under the earlier wording. The decree itself is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e23", "e24"],
+          "proposedCorrection": "Archive the royal decree of 12 August 2024 and add its first-application clause to the timing or the date note.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Royal decree of 12 August 2024 (Belgian Official Gazette 16 September 2024), entry-into-force article"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-39aa162532dd82231f9101bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c228b1aa10af1b79188eb15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ecf17b7e798023d3ebddb6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fccd02cace629a2db473d229",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Texts of the amending royal decrees of 22 June 2017, 15 April 2018, 4 September 2023 and 12 August 2024: not archived; Justel answered with a bot check, so entry into force rests on the archived Justel markers.",
+        "Amendments after 16 September 2024 (date of the archived consolidation): official text not readable; a web search found only a draft decree of September 2026 on the late-interest base."
+      ],
+      "notes": "Read the cited articles in full with all bracket markers and footnotes. Start date 2025-01-01 checked against them. Not blind: the record's own limitations carry earlier reviewer commentary.",
+      "attestation": {
+        "propositionSha256": "5ed49ec2992e02851b583ccf1775c8374bcd8df05daee3c722cfc83d3a7393b4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it also supplies goods under a public supply contract.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-18f90b07-9a53-4b7e-acec-e2fbd8d096e0",
+      "inputSha256": "100aa1f8160cf74799753f28830be92aa9364266a69c115a3e0683e1a1a1e580",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "2025-01-01 is later than the rule stated. It rests on footnote (5) of art. 9 (royal decree of 12 August 2024, art. 3), whose brackets enclose only art. 9 §§ 2, 3 and 3/1. The record quotes only art. 9 § 4, which stands in bracket [3 (royal decree of 22 June 2017, art. 9, in force 30-06-2017), with only the repealed point 2° of its second paragraph marked [4 (28-04-2018). art. 38/7 itself and arts. 2, 5 and 6 have no marker after 30-06-2017. The note is therefore also wrong that 2025-01-01 is the start of the quoted part of art. 9. The rule is not hidden today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Set the value to 2017-06-30 and cite the art. 9 marker (3) <KB 2017-06-22/01, art. 9, 004; Inwerkingtreding : 30-06-2017> instead of marker (5).",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ce7a2f510eb164c3afd3bdd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Texts of the amending royal decrees of 22 June 2017, 15 April 2018, 4 September 2023 and 12 August 2024: not archived; Justel answered with a bot check, so entry into force rests on the archived Justel markers.",
+        "Amendments after 16 September 2024 (date of the archived consolidation): official text not readable; a web search found only a draft decree of September 2026 on the late-interest base."
+      ],
+      "notes": "Read the cited articles in full with all bracket markers and footnotes. Start date 2025-01-01 checked against them. Not blind: the record's own limitations carry earlier reviewer commentary.",
+      "attestation": {
+        "propositionSha256": "100aa1f8160cf74799753f28830be92aa9364266a69c115a3e0683e1a1a1e580",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract within the decree's scope.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-1abb8ac3-ba0c-4e53-8f30-76ca792b9039",
+      "inputSha256": "26afce9a6042acfa22f1041706b8668ac21817bb64c2899f3ead99381301918b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0dbfa551be0bded79a9ba2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Texts of the amending royal decrees of 22 June 2017, 15 April 2018, 4 September 2023 and 12 August 2024: not archived; Justel answered with a bot check, so entry into force rests on the archived Justel markers.",
+        "Amendments after 16 September 2024 (date of the archived consolidation): official text not readable; a web search found only a draft decree of September 2026 on the late-interest base."
+      ],
+      "notes": "Read the cited articles in full with all bracket markers and footnotes. Start date 2017-06-30 checked against them. The limitations mention a review of the predecessor record only; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "26afce9a6042acfa22f1041706b8668ac21817bb64c2899f3ead99381301918b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract within the decree's scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1b6db02f-9612-44a8-9326-09c784efcb1c",
+      "inputSha256": "349111b682e80636a0a527f4711f3cce3e6e59bd8d18ed4d44b9237f7cff934c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a34a1b3a744b0aeaa2ad261a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Texts of the amending royal decrees of 22 June 2017, 15 April 2018, 4 September 2023 and 12 August 2024: not archived; Justel answered with a bot check, so entry into force rests on the archived Justel markers.",
+        "Amendments after 16 September 2024 (date of the archived consolidation): official text not readable; a web search found only a draft decree of September 2026 on the late-interest base."
+      ],
+      "notes": "Read the cited articles in full with all bracket markers and footnotes. Start date 2017-06-30 checked against them. The limitations mention a review of the predecessor record only; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "349111b682e80636a0a527f4711f3cce3e6e59bd8d18ed4d44b9237f7cff934c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract within the decree's scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1fa2bbbd-860f-4a95-aac7-b4b9b1feff37",
+      "inputSha256": "62914f333c01bf6ff2690b85eab518d0aa8dfcc539aa66289e68adb205c6ed90",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "2025-01-01 is later than the rule stated. It rests on footnote (5) of art. 9 (royal decree of 12 August 2024, art. 3), whose brackets enclose only art. 9 §§ 2, 3 and 3/1. The record quotes only art. 9 § 4, which stands in bracket [3 (royal decree of 22 June 2017, art. 9, in force 30-06-2017), with only the repealed point 2° of its second paragraph marked [4 (28-04-2018). art. 36 itself and arts. 2, 5 and 6 have no marker after 30-06-2017. The note is therefore also wrong that 2025-01-01 is the start of the quoted part of art. 9. The rule is not hidden today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Set the value to 2017-06-30 and cite the art. 9 marker (3) <KB 2017-06-22/01, art. 9, 004; Inwerkingtreding : 30-06-2017> instead of marker (5).",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-253c21c86a32dee3d737559c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e64d48339daf443b37c2d6c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Texts of the amending royal decrees of 22 June 2017, 15 April 2018, 4 September 2023 and 12 August 2024: not archived; Justel answered with a bot check, so entry into force rests on the archived Justel markers.",
+        "Amendments after 16 September 2024 (date of the archived consolidation): official text not readable; a web search found only a draft decree of September 2026 on the late-interest base."
+      ],
+      "notes": "Read the cited articles in full with all bracket markers and footnotes. Start date 2025-01-01 checked against them. The limitations mention a review of the predecessor record only; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "62914f333c01bf6ff2690b85eab518d0aa8dfcc539aa66289e68adb205c6ed90",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract within the decree's scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-306e94a6-e482-4039-a632-31be86721819",
+      "inputSha256": "0dd5f26b0c74e80349d5e137426b55cd94039efa875c4f01cb98e510951db07a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-392258147d7f144cb8fce23f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988de3ae73e031f8a8ea7182",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0dbfa551be0bded79a9ba2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a34a1b3a744b0aeaa2ad261a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1abb8ac3-ba0c-4e53-8f30-76ca792b9039": "26afce9a6042acfa22f1041706b8668ac21817bb64c2899f3ead99381301918b",
+        "lk-1b6db02f-9612-44a8-9326-09c784efcb1c": "349111b682e80636a0a527f4711f3cce3e6e59bd8d18ed4d44b9237f7cff934c",
+        "lk-40f1d941-d3ee-43cd-8b9f-bb0f3898c4b1": "24e5a651c1cfd0bae003c2f43b155afc47e8a9c3f11367d6446d6175f74591f4"
+      },
+      "unreadSources": [
+        "Texts of the amending royal decrees of 22 June 2017, 15 April 2018, 4 September 2023 and 12 August 2024: not archived; Justel answered with a bot check, so entry into force rests on the archived Justel markers.",
+        "Amendments after 16 September 2024 (date of the archived consolidation): official text not readable; a web search found only a draft decree of September 2026 on the late-interest base."
+      ],
+      "notes": "Read the cited articles in full with all bracket markers and footnotes. Start date 2017-06-30 checked against them. Not blind: the record's own limitations carry earlier reviewer commentary.",
+      "attestation": {
+        "propositionSha256": "0dd5f26b0c74e80349d5e137426b55cd94039efa875c4f01cb98e510951db07a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract within the decree's scope.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-3792370f-a909-479b-944b-48d70475cc11",
+      "inputSha256": "2769d85da035f47a27d6535bd30c9291dbf1f11d15e31294b299beb5317b581e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The date 2023-11-01 is right, but the record does not say that the 2023 wording starts by contract. According to a law-firm note (Schoups, legalnews.be, 28 November 2023) the new bond rules apply to contracts published from 1 November 2023. The amending decree itself is not archived, so this was not checked in the official text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Archive the royal decree of 4 September 2023 and, if confirmed, add its first-application clause to the timing or the date note.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Royal decree of 4 September 2023 (Belgian Official Gazette 21 September 2023), entry-into-force article"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ca93f640e61b6bc56d8c66e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Texts of the amending royal decrees of 22 June 2017, 15 April 2018, 4 September 2023 and 12 August 2024: not archived; Justel answered with a bot check, so entry into force rests on the archived Justel markers.",
+        "Amendments after 16 September 2024 (date of the archived consolidation): official text not readable; a web search found only a draft decree of September 2026 on the late-interest base."
+      ],
+      "notes": "Read the cited articles in full with all bracket markers and footnotes. Start date 2023-11-01 checked against them. Not blind: the record's own limitations carry earlier reviewer commentary.",
+      "attestation": {
+        "propositionSha256": "2769d85da035f47a27d6535bd30c9291dbf1f11d15e31294b299beb5317b581e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract within the decree's scope.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-40f1d941-d3ee-43cd-8b9f-bb0f3898c4b1",
+      "inputSha256": "24e5a651c1cfd0bae003c2f43b155afc47e8a9c3f11367d6446d6175f74591f4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392258147d7f144cb8fce23f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1abb8ac3-ba0c-4e53-8f30-76ca792b9039": "26afce9a6042acfa22f1041706b8668ac21817bb64c2899f3ead99381301918b"
+      },
+      "unreadSources": [
+        "Texts of the amending royal decrees of 22 June 2017, 15 April 2018, 4 September 2023 and 12 August 2024: not archived; Justel answered with a bot check, so entry into force rests on the archived Justel markers.",
+        "Amendments after 16 September 2024 (date of the archived consolidation): official text not readable; a web search found only a draft decree of September 2026 on the late-interest base."
+      ],
+      "notes": "Read the cited articles in full with all bracket markers and footnotes. Start date 2017-06-30 checked against them. The limitations mention a review of the predecessor record only; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "24e5a651c1cfd0bae003c2f43b155afc47e8a9c3f11367d6446d6175f74591f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract within the decree's scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-469e8901-9157-4d1e-be1e-309e46b094c0",
+      "inputSha256": "9ee9ff8c1f680642eba7d5958df83bbdf62b989551e5a9a7dc59b6459ee4a1e5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-626479b47b613f99a8d9c3cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7c4fac2ccac00c578999f45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Texts of the amending royal decrees of 22 June 2017, 15 April 2018, 4 September 2023 and 12 August 2024: not archived; Justel answered with a bot check, so entry into force rests on the archived Justel markers.",
+        "Amendments after 16 September 2024 (date of the archived consolidation): official text not readable; a web search found only a draft decree of September 2026 on the late-interest base."
+      ],
+      "notes": "Read the cited articles in full with all bracket markers and footnotes. Start date 2017-06-30 checked against them. Art. 161 has a retroactive start of 30-06-2017 according to its marker. The limitations mention a review of the predecessor record only; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "9ee9ff8c1f680642eba7d5958df83bbdf62b989551e5a9a7dc59b6459ee4a1e5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract within the decree's scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-50b47910-4b7d-4ee9-8c03-9401cca4a703",
+      "inputSha256": "f8fa8a77b9fcab4e75f97880c9d17b9b402f215b4423421e629f649830e5e80a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-253c21c86a32dee3d737559c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9305fe188198e4358bbf5885",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Texts of the amending royal decrees of 22 June 2017, 15 April 2018, 4 September 2023 and 12 August 2024: not archived; Justel answered with a bot check, so entry into force rests on the archived Justel markers.",
+        "Amendments after 16 September 2024 (date of the archived consolidation): official text not readable; a web search found only a draft decree of September 2026 on the late-interest base."
+      ],
+      "notes": "Read the cited articles in full with all bracket markers and footnotes. Start date 2013-07-01 checked against them. The quoted paragraphs carry no marker. The EUR 30,000 scope limit in the limitations was already the limit for the full decree in 2013 (archived report to the King on art. 5). Not blind: the record's own limitations carry earlier reviewer commentary.",
+      "attestation": {
+        "propositionSha256": "f8fa8a77b9fcab4e75f97880c9d17b9b402f215b4423421e629f649830e5e80a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it also supplies goods under a public supply contract.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-82927d0a-2ed0-4066-bb89-6bd1e38ea341",
+      "inputSha256": "1a710590febe640e00ef2e36b85ca76ef75437aef41d36128a03be5991b847da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0/evidenceIds",
+          "explanation": "The exception about art. 9 § 1, 2° points to e1 and e2, which quote art. 38/6 and say nothing about derogation. The record has no quotation from art. 9. The claim itself is correct: art. 9 § 1, 2° lists arts. 37 to 38/6 (wording of 30-06-2017), so the start date is unaffected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the art. 9 § 1 quotations from p-5c2d4a798845aba6825096cd ('mag niet worden afgeweken van de bepalingen van :' and 'de artikelen 12/1, 12/3, 37 tot 38/6, 38/19, 62, 62/1, 67, 69 en 78/1;') and point the exception to them.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e13312f274a00db87afcd463",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Texts of the amending royal decrees of 22 June 2017, 15 April 2018, 4 September 2023 and 12 August 2024: not archived; Justel answered with a bot check, so entry into force rests on the archived Justel markers.",
+        "Amendments after 16 September 2024 (date of the archived consolidation): official text not readable; a web search found only a draft decree of September 2026 on the late-interest base."
+      ],
+      "notes": "Read the cited articles in full with all bracket markers and footnotes. Start date 2017-06-30 checked against them. The limitations mention a review of the predecessor record only; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "1a710590febe640e00ef2e36b85ca76ef75437aef41d36128a03be5991b847da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract within the decree's scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8bab39b4-b275-43b3-b043-994f9dcd47a2",
+      "inputSha256": "11de57e3ce6948b3884d85073111ea961daa352d2283d851dc30ef17458ab779",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c47c54acaac189ebdb465ee6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Texts of the amending royal decrees of 22 June 2017, 15 April 2018, 4 September 2023 and 12 August 2024: not archived; Justel answered with a bot check, so entry into force rests on the archived Justel markers.",
+        "Amendments after 16 September 2024 (date of the archived consolidation): official text not readable; a web search found only a draft decree of September 2026 on the late-interest base."
+      ],
+      "notes": "Read the cited articles in full with all bracket markers and footnotes. Start date 2018-04-28 checked against them. Not blind: the record's own limitations carry earlier reviewer commentary.",
+      "attestation": {
+        "propositionSha256": "11de57e3ce6948b3884d85073111ea961daa352d2283d851dc30ef17458ab779",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract within the decree's scope.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-8cc32bb2-753d-44f0-b2e8-a7ade2707772",
+      "inputSha256": "caab9eb479adf2a28ca779c6260a006a98dc5df1d0a7208018ee3beb05320b54",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-206f22d354fc22546e70a91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-82927d0a-2ed0-4066-bb89-6bd1e38ea341": "1a710590febe640e00ef2e36b85ca76ef75437aef41d36128a03be5991b847da"
+      },
+      "unreadSources": [
+        "Texts of the amending royal decrees of 22 June 2017, 15 April 2018, 4 September 2023 and 12 August 2024: not archived; Justel answered with a bot check, so entry into force rests on the archived Justel markers.",
+        "Amendments after 16 September 2024 (date of the archived consolidation): official text not readable; a web search found only a draft decree of September 2026 on the late-interest base."
+      ],
+      "notes": "Read the cited articles in full with all bracket markers and footnotes. Start date 2017-06-30 checked against them. The limitations mention a review of the predecessor record only; no conclusion on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "caab9eb479adf2a28ca779c6260a006a98dc5df1d0a7208018ee3beb05320b54",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract within the decree's scope.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.4
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd"
+    }
+  ]
+}

@@ -3,7 +3,9 @@ import {
   adviserQuestions,
   currentEngagement,
   dossierEngagement,
+  longPosting,
   reminderCounts,
+  renewPermitBy,
   validity,
 } from './dossier-rules';
 
@@ -95,8 +97,37 @@ describe('the dossier on the page', () => {
   });
 });
 
+describe('longPosting (BC36)', () => {
+  const posted = {
+    startsOn: '2026-01-15',
+    endsOn: null as string | null,
+    postingStatus: 'posted' as const,
+  };
+  it('names twelve and eighteen months from 90 days before', () => {
+    const days = { noticeUntil: '2027-01-14', after12: '2027-01-15', after18: '2027-07-15' };
+    expect(longPosting(posted, '2026-10-16')).toBeNull();
+    expect(longPosting(posted, '2026-10-17')).toEqual(days);
+    expect(longPosting(posted, '2027-09-01')).toEqual(days);
+  });
+  it('stays silent for a posting that ends in time, or no posting', () => {
+    expect(longPosting({ ...posted, endsOn: '2027-01-14' }, '2027-01-02')).toBeNull();
+    expect(longPosting({ ...posted, endsOn: '2027-01-15' }, '2027-01-02')).not.toBeNull();
+    expect(longPosting({ ...posted, postingStatus: 'unknown' }, '2027-09-01')).toBeNull();
+  });
+});
+
 describe('dossierEngagement', () => {
   const engagement = (startsOn: string, endsOn: string | null = null) => ({ startsOn, endsOn });
+  it('warns 120 days ahead for a work permit, and counts back two months for its renewal', () => {
+    const permit = document({ kind: 'work-permit', validUntil: '2027-04-02' });
+    expect(validity(permit, TODAY)).toBe('ending');
+    expect(validity({ ...permit, validUntil: '2027-04-03' }, TODAY)).toBe('valid');
+    expect(renewPermitBy(permit)).toBe('2027-02-02');
+    expect(renewPermitBy({ ...permit, validUntil: '2027-04-30' })).toBe('2027-02-28');
+    expect(renewPermitBy({ ...permit, validUntil: null })).toBeNull();
+    expect(renewPermitBy(document({ validUntil: '2027-04-02' }))).toBeNull();
+  });
+
   it('lists the current engagement, or else the first starting within 30 days', () => {
     expect(dossierEngagement([engagement('2026-01-01')], TODAY)).toEqual({
       engagement: engagement('2026-01-01'),

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-1523da15-b2a3-4f68-9f9e-2871ab862fd1",
   "kind": "definition",
   "title": "Walloon CoDT art. R.IV.1-1 (as replaced by the decree of 10 April 2025, in force 1 May 2025), definitions for the nomenclature: a zone subject to a high flood risk means the zone of acts and works lies wholly or partly in a high-risk zone for river overflow or on a high-risk concentrated-runoff axis in the flood-risk map adopted by the basin authority under art. D.53-2 of book II of the Environment Code; a technical cabinet covers cabinets near telecom antennas and cabinets for transport, distribution and private connections of electricity and gas, including connection and switching cabinets and electricity and gas charging points; in the Wallex consolidation of the table many rows (headings B, C, E to J, L to P, T, U, V, X and Y) apply only where the works are not in such a zone",
@@ -142,6 +142,7 @@
     "Follow-up 2026-12-10: the rows that carry the high-flood-risk situation condition were counted in the Wallex consolidation (a text search of the extracted table, between 55 and 60 occurrences at the second reading of 10 December 2026, not about 70 as first noted); the list of headings is a navigation aid and each row must be read in the original. The flood-risk map itself is outside this source.",
     "The same Gazette issue carries unrelated notices (fisheries, Lotto rules, nuclear control, personnel, Constitutional Court, company meetings and justice-of-the-peace protection orders with personal data); nothing from them is quoted here.",
     "For Flie: a Walloon site could carry an office-entered flag that the work zone is in a high flood-risk zone, taken from the official map; Flie does not look it up or decide permit consequences.",
+    "LR5 improvement 2026-12-24: split into lk-6c75462b-a5fb-4c87-aa51-4f0e676ff6ff (definition 16°, high flood-risk zone, with the rows that carry it) and lk-63a7db1e-f6e3-462a-96eb-43baf5e67963 (definition 1°, technical cabinet). This record keeps its text and history.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -152,5 +153,13 @@
       "report": "docs/legal-knowledge/research-results/p1-122-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two unrelated, independently amendable definitions of art. R.IV.1-1 (1° technical cabinet and 16° zone subject to a high flood risk, with the rows that carry the flood condition); a blind Opus initial review (claude-w25-rev-a, package lp-139a3a75f0c298d27ef33cf8) found it compound. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-6c75462b-a5fb-4c87-aa51-4f0e676ff6ff",
+      "lk-63a7db1e-f6e3-462a-96eb-43baf5e67963"
+    ]
+  }
 }

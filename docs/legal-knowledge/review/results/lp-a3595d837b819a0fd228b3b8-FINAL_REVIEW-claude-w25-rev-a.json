@@ -1,0 +1,766 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a3595d837b819a0fd228b3b8",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "937631fb930fad1edfe3cc6628e459856a8b67a7",
+  "startedAt": "2026-12-24T18:29:14Z",
+  "completedAt": "2026-12-24T18:34:29Z",
+  "assigned": [
+    "lk-35c7b8d2-7d3f-4c8b-b3c4-4fe4e8ebb820",
+    "lk-818653db-b888-483b-8bad-a54d6345bd48",
+    "lk-917b1dd0-ce4f-43c2-a2c4-9c5749dba741",
+    "lk-9c71b57a-5dde-49da-94b4-e4f9360b4cfe",
+    "lk-ab418d53-1a36-4175-a3f1-287e019daa4c",
+    "lk-ad5209a1-5eff-4924-b9cc-a6bf43311ca5",
+    "lk-b89e0523-5fdd-469d-bacd-b34a0ec22c7b",
+    "lk-dbd3d948-c9bc-4b2f-a547-1378f65e8873"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-35c7b8d2-7d3f-4c8b-b3c4-4fe4e8ebb820",
+      "inputSha256": "fee3e92670568c35b358ef56b4ad0dafab38016955ff4d1f32da96c901e46228",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0641c17db5982d14f57acc9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e757faf10642c9b880ccfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74e9eca71d87a283a22c3ade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5af106413a10011a784f2ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f01a8b093aaf17488b7d8b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce1bf5a282d87e020e7b698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b557b142f8cfaa1ada797d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings, Gazette 21 May 1999 pp. 17823-17830): images not captured by the text extraction; the device and beacon types they define were not read.",
+        "Ministerial decree of 11 October 1976 on minimum dimensions and placement of road signs: not archived; its content is correctly left unstated."
+      ],
+      "attestation": {
+        "propositionSha256": "fee3e92670568c35b358ef56b4ad0dafab38016955ff4d1f32da96c901e46228",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies that signal works on the public road in the Flemish or Brussels-Capital Region (and in Wallonia only under the transitional rule, not for category 1) are addressed by this signalling rule.",
+        "blind": true
+      },
+      "notes": "Art. 1.3.1-1.3.2 checked against the Gazette FR/NL text and the Justel consolidation (no amendment, repeal for Wallonia only by Walloon decree 16.12.2020 arts. 72-73, read in full in the archived consolidation updated to 18.11.2024). Stripe rule correctly limited to arts. 7.1.1 and 8.1 and the annexes; one rule; no ACTIVE duplicate found (lk-48ffbf0a is the SPLIT original)."
+    },
+    {
+      "propositionId": "lk-818653db-b888-483b-8bad-a54d6345bd48",
+      "inputSha256": "ef5862995c082b17994698891850fb804e0f50d39766988e9851152c4a731cae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 2.1.1.1 e) also provides that the A51 'FILE POSSIBLE' sign may be repeated further ahead ('Il peut etre repete avant' / 'Het mag voordien herhaald worden') and may be incorporated in the type I device of annex 3; the record states only its placement between 3,000 and 1,500 m and its amber light.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e22", "e23"],
+          "proposedCorrection": "Add to the A51 condition: it may be repeated before that point and may be incorporated in the type I annex 3 device (art. 2.1.1.1 e).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-110b1d121225e73ac5693b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1890f7854f91c6503fef282d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5c16a312d907ecb21857f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ea9bc2c303776ee07b102e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d845e94398cbbba81845289c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b6687b4bc62b571cdcda0e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af17c467258e4f7d8ebfc0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287071603d125224bb44fc8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f01a8b093aaf17488b7d8b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce1bf5a282d87e020e7b698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b557b142f8cfaa1ada797d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings, Gazette 21 May 1999 pp. 17823-17830): images not captured by the text extraction; the device and beacon types they define were not read."
+      ],
+      "attestation": {
+        "propositionSha256": "ef5862995c082b17994698891850fb804e0f50d39766988e9851152c4a731cae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies signalling category 1 motorway works that strongly hinder traffic in Flanders or Brussels are addressed; in Wallonia the rule no longer applies from 1 March 2021 (category 1 excluded from the transitional rule).",
+        "blind": true
+      },
+      "notes": "Art. 2.1.1.1 to 2.1.1.5 checked in full against the Gazette FR/NL and Justel NL texts: distances, D1 signs, amber lights, 50 and 30 km/h options, start device, lateral alternatives with 0.50 m safety zone, F47, 7-day lane markings all correct. Name panel, classification and art. 6.1.1 relaxations correctly referred to other records. Walloon repeal without transitional rule for category 1 correct. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-917b1dd0-ce4f-43c2-a2c4-9c5749dba741",
+      "inputSha256": "fc15fa7a0c471216d1d58ff892321668a616759b2912d6a3a4b0569067797dc8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-110b1d121225e73ac5693b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1890f7854f91c6503fef282d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5c16a312d907ecb21857f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ea9bc2c303776ee07b102e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b6687b4bc62b571cdcda0e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3af17c467258e4f7d8ebfc0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287071603d125224bb44fc8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25112819795af3ee67e15fb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f01a8b093aaf17488b7d8b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce1bf5a282d87e020e7b698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b557b142f8cfaa1ada797d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-818653db-b888-483b-8bad-a54d6345bd48": "ef5862995c082b17994698891850fb804e0f50d39766988e9851152c4a731cae"
+      },
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings, Gazette 21 May 1999 pp. 17823-17830): images not captured by the text extraction; the device and beacon types they define were not read."
+      ],
+      "attestation": {
+        "propositionSha256": "fc15fa7a0c471216d1d58ff892321668a616759b2912d6a3a4b0569067797dc8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies signalling category 1 works that strongly hinder traffic on non-motorway roads above 90 km/h in Flanders or Brussels are addressed; not in Wallonia after 1 March 2021.",
+        "blind": true
+      },
+      "notes": "Art. 2.1.2 checked against Gazette and Justel: F79-F85 at 1,000-800 m repeated at 250 m, C43 90 km/h 750-550 m announced at 200 m, C43 70 km/h 550-350 m, 200 m and 50 m spacing, type II annex 3 device or annex 4 barrier with C3 and type II annex 1 panel; lateral and end by reference. DEPENDS_ON target lk-818653db digest bound. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-9c71b57a-5dde-49da-94b4-e4f9360b4cfe",
+      "inputSha256": "ab340389e8639afc469d480b81d819983984c69be0cdefe8e4e98ef887d7a403",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-110b1d121225e73ac5693b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1890f7854f91c6503fef282d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5c16a312d907ecb21857f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ea9bc2c303776ee07b102e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-287071603d125224bb44fc8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25112819795af3ee67e15fb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee49b85d050e6f92a2c3c96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-145f3aa091593e9553ce16a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f753677747a271babdc0b4ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0746902fc970ffdc8eb241b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5f38303d781b1e33c4870de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-799b0716c296a5594799a738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f01a8b093aaf17488b7d8b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce1bf5a282d87e020e7b698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b557b142f8cfaa1ada797d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ab418d53-1a36-4175-a3f1-287e019daa4c": "6978080b6ce57cfeefdec22ec5971637dff7ffe9543baa2d47d3c80ee50e84d2"
+      },
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings, Gazette 21 May 1999 pp. 17823-17830): images not captured by the text extraction; the device and beacon types they define were not read."
+      ],
+      "attestation": {
+        "propositionSha256": "ab340389e8639afc469d480b81d819983984c69be0cdefe8e4e98ef887d7a403",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies signalling category 1 works that hardly hinder traffic on non-motorway roads above 90 km/h in Flanders or Brussels are addressed; not in Wallonia after 1 March 2021.",
+        "blind": true
+      },
+      "notes": "Art. 2.2.2 checked against Gazette and Justel: C43 at 350 m announced at 200 m, A7 announced at 700 m, FR/NL difference in 2.2.2.1 c) correctly flagged, corridor of at least 1.00 m with separation and lighting rules, safety-zone exemption. DEPENDS_ON target lk-ab418d53 digest bound. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-ab418d53-1a36-4175-a3f1-287e019daa4c",
+      "inputSha256": "6978080b6ce57cfeefdec22ec5971637dff7ffe9543baa2d47d3c80ee50e84d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-110b1d121225e73ac5693b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1890f7854f91c6503fef282d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5c16a312d907ecb21857f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ea9bc2c303776ee07b102e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-287071603d125224bb44fc8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25112819795af3ee67e15fb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee49b85d050e6f92a2c3c96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-145f3aa091593e9553ce16a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f753677747a271babdc0b4ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0746902fc970ffdc8eb241b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f01a8b093aaf17488b7d8b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce1bf5a282d87e020e7b698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b557b142f8cfaa1ada797d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings, Gazette 21 May 1999 pp. 17823-17830): images not captured by the text extraction; the device and beacon types they define were not read."
+      ],
+      "attestation": {
+        "propositionSha256": "6978080b6ce57cfeefdec22ec5971637dff7ffe9543baa2d47d3c80ee50e84d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies signalling category 1 motorway works that hardly hinder traffic in Flanders or Brussels are addressed; not in Wallonia after 1 March 2021.",
+        "blind": true
+      },
+      "notes": "Art. 2.2.1 checked against Gazette and Justel: cases A (narrowing) and B (no narrowing) kept apart, 90 km/h C43 at 400/300/150 m with 70 km/h option, A7 at 150 m announced at 1,000 m, annex 4 barrier, D1 and at least three amber lights at most 1.00 m apart, lit type II lateral beacons at most 30 m apart, F47. Reading of the FR cross-reference 2.2. 1 A b) as 2.2.1.1 A b) matches the NL text. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-ad5209a1-5eff-4924-b9cc-a6bf43311ca5",
+      "inputSha256": "c44e6f4318461e7b2e5548058bd0c099b3692f582e9f9a617263279d5ecd3985",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-70e757faf10642c9b880ccfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74e9eca71d87a283a22c3ade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5af106413a10011a784f2ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0641c17db5982d14f57acc9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f01a8b093aaf17488b7d8b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce1bf5a282d87e020e7b698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b557b142f8cfaa1ada797d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c44e6f4318461e7b2e5548058bd0c099b3692f582e9f9a617263279d5ecd3985",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies that signal works on the public road in the Flemish or Brussels-Capital Region (and in Wallonia only under the transitional rule, not for category 1) are addressed by this signalling rule.",
+        "blind": true
+      },
+      "notes": "Art. 1.4 checked against Gazette and Justel: conditional lighting duty (where a device is provided), dusk-to-dawn and 200 m visibility trigger, 150 m clear-weather visibility, optional amber flashing lights. Art. 6 category 5 relaxations and art. 10 obstacles noted in other records. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-b89e0523-5fdd-469d-bacd-b34a0ec22c7b",
+      "inputSha256": "7388d59fd209380a37fdc88fa484b203c705c8cdc4742f82db8ecab20741eaa3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-059d433647db1230c24c0343",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070a53675a7bf6ae7552407b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7078c24e26ff3a89f14faaf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38cdee08379e3c52bce4be27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-206e693efaac58e58cf22b61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d091fbc5ecbbbad776e35a8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e27dcb0ecfa6fc4664e45d84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12ae36c76a22aa3c19693cc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8875a5526389ddeb131e82c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51fd0ba4617bd5628b303c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea986bb1b8baed4349586721",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3091697348cc6a913acca4c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df2333e24d397afd71b646c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7388d59fd209380a37fdc88fa484b203c705c8cdc4742f82db8ecab20741eaa3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Site supervisors of Belgian construction companies working on the public road may give directions to road users and stop traffic with a C3 disc under Road Code art. 41 while it remains in force.",
+        "blind": false
+      },
+      "notes": "RD 7.5.1999 art. 2 checked against the Gazette FR/NL text and the consolidated Road Code art. 41 (Justel, updated to 16.10.2026). Currency: the Road Code header notes repeal for Wallonia and Brussels from 1.9.2026, but the archived Walloon decree of 17.7.2025 art. 30 (amended by BWG 25.6.2026) and Brussels decree of 29.8.2024 art. 26 (amended by BESL 18.6.2026) now set 1 June 2027, as does the federal Code of the public road; the record's 1 June 2027 statement is correct. Non-blind: listed in knownReviewExposure. No ACTIVE duplicate (lk-9f966df4 and lk-105b6784 state successor codes)."
+    },
+    {
+      "propositionId": "lk-dbd3d948-c9bc-4b2f-a547-1378f65e8873",
+      "inputSha256": "ce32f3bacc81a5545b00d2fc53cd8b5cb176b921bce25a404069f640805de544",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-de8cfa0e5451e499a3567f74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3330610e7c3435e8e8bf56fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af27bb28aad58c5b5bf51d65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34ea0f2769bf9db3863bb059",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54296e676f09d4a8ced7b778",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0641c17db5982d14f57acc9b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree of 1 December 1975 determining the characteristics of certain discs, signals and plates: not archived; its art. 2 content and later amendments are correctly left unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "ce32f3bacc81a5545b00d2fc53cd8b5cb176b921bce25a404069f640805de544",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Site supervisors of Belgian construction companies are the persons whose disc the amended 1975 ministerial decree heading names.",
+        "blind": false
+      },
+      "notes": "MD 7.5.1999 art. 1 and art. 2 checked against the Gazette FR/NL text (pages 17807-17808): heading amendment, preamble and entry into force on publication correct; the record no longer overstates the amendment. Non-blind: listed in knownReviewExposure. No ACTIVE duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 937631fb930fad1edfe3cc6628e459856a8b67a7",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 937631fb930fad1edfe3cc6628e459856a8b67a7",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.6
+    }
+  ],
+  "notes": "Blind final review of split successors. Read the prepared bundle and passages, the archived Justel consolidation of the ministerial decree of 7 May 1999 in full, the Walloon decree of 16 December 2020 (header, arts. 72-74), the consolidated Road Code art. 41 and header, and the entry-into-force articles of the Brussels (2024) and Walloon (2025) public-road codes and the federal Code of the public road header. No passages outside the bundle are cited."
+}

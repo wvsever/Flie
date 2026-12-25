@@ -77,6 +77,95 @@ test('an administrator prepares, accepts and amends a quotation', async ({ page 
   );
 });
 
+// BC59, ADR 0120: the request holds a safety and health plan; two papers come with the quotation.
+test('an administrator answers a safety and health plan', async ({ page }) => {
+  await signInAs(page, /Alex Admin/);
+  const tag = `${test.info().project.name} ${String(Date.now())}`;
+  const id = await page.evaluate(async (tag) => {
+    const send = async (method: string, path: string, body: unknown): Promise<void> => {
+      const response = await fetch(`/api/v1${path}`, {
+        method,
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      if (!response.ok) throw new Error(`${path}: ${String(response.status)}`);
+    };
+    const [taxCodeId, quotation, revisionId] = [0, 1, 2].map(() => crypto.randomUUID());
+    await send('POST', '/projects', { label: `Roof ${tag} (demo)` });
+    const { projects } = (await (await fetch('/api/v1/projects')).json()) as {
+      projects: { id: string; label: string }[];
+    };
+    const projectId = projects.find((each) => each.label === `Roof ${tag} (demo)`)?.id;
+    await send('POST', '/tax-codes', {
+      id: taxCodeId,
+      label: `Plan ${tag}`,
+      rateBasisPoints: 2100,
+    });
+    await send('POST', '/quotations', {
+      id: quotation,
+      revisionId,
+      projectId,
+      title: 'Roof with a 9 m fall (synthetic)',
+    });
+    const line = (description: string, unitPriceCents: number) => ({
+      id: crypto.randomUUID(),
+      kind: 'other',
+      description,
+      quantityThousandths: 1000,
+      unit: 'lump-sum',
+      unitPriceCents,
+      unitCostCents: 777,
+      taxCodeId,
+    });
+    await send('PUT', `/quotation-revisions/${String(revisionId)}`, {
+      version: 1,
+      lines: [line('Scaffold', 120050), line('Roofing', 900000), line('Edge protection', 30025)],
+    });
+    return quotation;
+  }, tag);
+  await page.goto(`/quotations/${String(id)}`);
+  const plan = page.getByRole('group', { name: "The customer's safety and health plan" });
+  await plan.getByLabel('The request contains a safety and health plan').check();
+  await expect(plan).toContainText('Approach not written');
+  await plan.getByLabel('Plan reference').fill('VGP-3');
+  for (const line of ['Line 1', 'Line 3'])
+    await page
+      .getByRole('group', { name: line })
+      .getByLabel('Prevention measure of the safety plan')
+      .check();
+  await expect(page.getByRole('region', { name: 'Totals' })).toContainText(
+    'Prevention measures: €1,500.75 before tax',
+  );
+  await expectNoAxeViolations(page);
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByText('Draft saved.')).toBeVisible();
+  await page.getByRole('button', { name: 'Send for review' }).click();
+  await expect(page.getByText('Sent for review.', { exact: true })).toBeVisible();
+  const papers = page.getByRole('article', { name: "The customer's safety and health plan" });
+  await expect(papers).toContainText('Approach not written');
+  await expect(papers.locator('[data-plan-total]')).toHaveText('€1,500.75');
+  await expect(papers).toContainText('VGP-3');
+  await expect(papers).not.toContainText('€7.77');
+  await expectNoAxeViolations(page);
+
+  // Once accepted, more of a measure is ordered as extra work (ADR 0196).
+  page.once('dialog', (dialog) => void dialog.accept());
+  await page.getByRole('button', { name: 'Customer accepted' }).click();
+  const measures = page.getByRole('region', { name: 'Prevention measures ordered later' });
+  await expect(measures).not.toContainText('Roofing');
+  await expectNoAxeViolations(page);
+  const scaffold = measures.getByRole('listitem').filter({ hasText: 'Scaffold' });
+  await scaffold.getByLabel(/^Ordered later/).fill('2');
+  await scaffold.getByRole('button', { name: 'Start extra work: Scaffold' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Extra: Scaffold');
+  await expect(page.locator('[data-extra-measure]')).toContainText('Scaffold');
+  await expect(page.getByRole('region', { name: 'Totals' })).toContainText('€2,401.00');
+  await expectNoAxeViolations(page);
+  // The link back opens the first quotation on the same page.
+  await page.locator('[data-extra-measure] a').click();
+  await expect(scaffold.locator('[data-measure-extra]')).toContainText('€2,401.00');
+});
+
 test('a worker and a supervisor never reach quotations or their costs', async ({ browser }) => {
   for (const name of [/Robin Worker/, /Sam Supervisor/]) {
     const context = await browser.newContext();

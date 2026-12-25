@@ -44,7 +44,12 @@ export const WITHHOLDING_RATES = {
   },
 } as const;
 
-/** Advances and credit notes are in no text read, so they get no proposal. */
+/**
+ * No proposal for the last two. The laws ask to withhold on every payment of "een deel of het geheel
+ * van de prijs" (Act of 27 June 1969, art. 30bis, § 4; Recovery Code, art. 55; royal decree no. 38,
+ * art. 15/1, § 6), so an advance appears to fall under them, but no text read says how. Credit notes
+ * are in no text read.
+ */
 export type PaymentKind = 'invoice' | 'advance' | 'credit-note';
 
 export interface Certificate {

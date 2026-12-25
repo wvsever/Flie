@@ -1,0 +1,266 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-14eb12004c9fcc72645288a9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-rv1383"
+  },
+  "baseCommit": "7296a53ad6c21026990126b5a96b15aec78d6e05",
+  "startedAt": "2026-12-24T02:24:00Z",
+  "completedAt": "2026-12-24T02:35:15Z",
+  "assigned": [
+    "lk-cc5a7a55-2442-45d5-8638-8fcc56b91de5",
+    "lk-463f2473-456a-4bcd-aec2-3424e28af1d4",
+    "lk-c2031a8b-c6a6-4d84-b0ae-c911db8983f5",
+    "lk-c58d2ac1-479a-48ff-8d0a-f6f76ef34750",
+    "lk-d9e0f0fd-50da-4a86-80c7-c75f1a5a9c07",
+    "lk-591b6924-8028-4eed-aa58-811b1e3a5d2c",
+    "lk-7be93a02-8e91-4210-ad0e-da3f3882fef1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-cc5a7a55-2442-45d5-8638-8fcc56b91de5",
+      "inputSha256": "89ee67b3f69254dc5da7aba761acd1b8c4b01ac1ea8475fb367ffb338f418bf8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5ebf4230e5610c2c0e0eaf06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "89ee67b3f69254dc5da7aba761acd1b8c4b01ac1ea8475fb367ffb338f418bf8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-463f2473-456a-4bcd-aec2-3424e28af1d4",
+      "inputSha256": "6ee7de614ae4721e076804c1ed279847e13ba5ba0b90dd7cc24245c68772e259",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. VII.1-24 of the same title (p-b6c52ac87b1b2fb09b9e1124) says that containment measures that follow from the classification of the parent strain may not be needed for an attenuated strain or a strain that lost known virulence genes, depending on a further risk assessment for the workplace. The record states the containment levels as unqualified minimums and does not mention this derogation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. VII.1-24 as an exception with a quotation, and limit the statement in the limitations that these are minimum levels.",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ecf1865ee92b2d5d6d85987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6c52ac87b1b2fb09b9e1124",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c2031a8b-c6a6-4d84-b0ae-c911db8983f5",
+      "inputSha256": "7e04a5e7bb3bdcd954b8d1e0bf79184064bf1bebde62227d93f4898f51da4230",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ecf1865ee92b2d5d6d85987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7e04a5e7bb3bdcd954b8d1e0bf79184064bf1bebde62227d93f4898f51da4230",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c58d2ac1-479a-48ff-8d0a-f6f76ef34750",
+      "inputSha256": "feb9936c6b76c69c8fb9769d0632f35de394d2959e3b970cb62ec046d5eab6a6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. VII.1-24 (attenuated strains or strains that lost known virulence genes, subject to a further risk assessment) also bears on the containment principles this record applies. It is not mentioned here or in the record it depends on.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Refer to the derogation once it is stated in the record on art. VII.1-21.",
+          "evidenceIds": ["e2"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "INFO",
+          "path": "/conditions/2",
+          "explanation": "The Minister's power to decide on measures is a delegation, not a condition of the employer's duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to the limitations or word it as a delegation.",
+          "evidenceIds": ["e4"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-44781ddc99bef33ea9477538",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6c52ac87b1b2fb09b9e1124",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-463f2473-456a-4bcd-aec2-3424e28af1d4": "6ee7de614ae4721e076804c1ed279847e13ba5ba0b90dd7cc24245c68772e259"
+      },
+      "attestation": {
+        "propositionSha256": "feb9936c6b76c69c8fb9769d0632f35de394d2959e3b970cb62ec046d5eab6a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d9e0f0fd-50da-4a86-80c7-c75f1a5a9c07",
+      "inputSha256": "56984ccf352fe9bbcdba16e6e47612dfc74a31cb398e36585f418210035209c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3f3e8ac18137d616e24b1270",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-463f2473-456a-4bcd-aec2-3424e28af1d4": "6ee7de614ae4721e076804c1ed279847e13ba5ba0b90dd7cc24245c68772e259",
+        "lk-c58d2ac1-479a-48ff-8d0a-f6f76ef34750": "feb9936c6b76c69c8fb9769d0632f35de394d2959e3b970cb62ec046d5eab6a6"
+      },
+      "attestation": {
+        "propositionSha256": "56984ccf352fe9bbcdba16e6e47612dfc74a31cb398e36585f418210035209c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-591b6924-8028-4eed-aa58-811b1e3a5d2c",
+      "inputSha256": "e256759c036e1d27fd566ffea492182d16b7967d51d2b38e74dbf3a36163b6ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-46ea56786f99c24dd80e85a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e256759c036e1d27fd566ffea492182d16b7967d51d2b38e74dbf3a36163b6ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7be93a02-8e91-4210-ad0e-da3f3882fef1",
+      "inputSha256": "a65c003bcf9b1fb71b0f6407b22ff07c663ef058635d97a4d0487cccf15099a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cf5ef35f1200c6b1839999de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a65c003bcf9b1fb71b0f6407b22ff07c663ef058635d97a4d0487cccf15099a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c0d27480b0ca29839d7b0b47fb14a5bc5466f38c",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c0d27480b0ca29839d7b0b47fb14a5bc5466f38c",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.2
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+  ]
+}

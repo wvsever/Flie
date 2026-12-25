@@ -1,0 +1,741 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ffc26acd732d85c81008f172",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "451198054bfc6a2d44c4738fe9e9a695e64d15a3",
+  "startedAt": "2026-12-24T01:52:56Z",
+  "completedAt": "2026-12-24T02:07:20Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "sourceSha256": "10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1"
+    },
+    {
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    }
+  ],
+  "assigned": [
+    "lk-19b705cf-2c25-41b2-8cdc-ad2b55b1e2d1",
+    "lk-24ad7dc6-5ad9-4c3f-874e-0957289cb3cc",
+    "lk-2541596a-90ac-40be-9dcc-7a7965d1447b",
+    "lk-4adcb8ed-93fe-4789-bd92-420914f986b9",
+    "lk-5c921a57-8eea-47ea-acdd-e03af0314a65",
+    "lk-7bfb9b13-1ba4-4ce9-904a-57174c706bfa",
+    "lk-8aa2aafe-a849-4757-988e-7333e58abe21",
+    "lk-930784f1-ffce-4ae8-80a2-d3fd7f081ff8",
+    "lk-a0b92e34-14c3-43c0-88fd-fa0a19eb2f7a",
+    "lk-b137a10c-912b-4ea1-9ccc-3f7048b0e842"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-19b705cf-2c25-41b2-8cdc-ad2b55b1e2d1",
+      "inputSha256": "fd6d259cc6d4b975e85e12953d6dc284f08243041152aa2ef8fe23716597b2ce",
+      "outputSha256": "d303b2236e27e1ad95c47594a8468edb10598cf840e7656020863cb6071679fe",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says it was not verified whether the 1 January 2025 versions of arts. 5.6.1.2.11 and 5.17.4.2.11 are still in force on 23 December 2026. The archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists those versions (01/01/2025 - ...) as current, with no later or announced future version.",
+          "proposedCorrection": "State that the Codex consolidation of 13 December 2026 shows the 1 January 2025 versions of arts. 5.6.1.2.11 and 5.17.4.2.11 as current with no later or future version (force rests on the consolidation; Official Gazette amending decrees not read).",
+          "rootCause": "STALE_NOTE",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified in the archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): its table of contents lists arts. 5.6.1.2.11 and 5.17.4.2.11 as '01/01/2025 - ...' with no later or future version, the article headings read 'vanaf 2025-01-01', and every quotation of the record occurs in that copy. Limitation 0 now states this, with the caveat that the Gazette texts of the amending decrees were not read.",
+          "resolutionEvidence": [
+            "p-14d189434b6492b4e8d5fddb",
+            "p-9491e7ac92c1a57376007f80",
+            "p-c31a25f58ad766591bba073e",
+            "p-39b4abca03006c1a136b1289"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says that whether the 1 January 2025 versions of arts. 5.6.1.2.11 and 5.17.4.2.11 are still in force was not verified. The archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13, table of contents) lists these articles as (01/01/2025 - ...) with no later or future version, and the article texts there are identical to the quoted text; the limitation can be updated.",
+          "proposedCorrection": "State that the Codex consolidation of 13 December 2026 lists the 1 January 2025 versions as current with no later or announced version; the Official Gazette amending decree texts after 2024 were not compared.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified in the archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): its table of contents lists arts. 5.6.1.2.11 and 5.17.4.2.11 as '01/01/2025 - ...' with no later or future version, the article headings read 'vanaf 2025-01-01', and every quotation of the record occurs in that copy. Limitation 0 now states this, with the caveat that the Gazette texts of the amending decrees were not read.",
+          "resolutionEvidence": [
+            "p-14d189434b6492b4e8d5fddb",
+            "p-9491e7ac92c1a57376007f80",
+            "p-c31a25f58ad766591bba073e",
+            "p-39b4abca03006c1a136b1289"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14d189434b6492b4e8d5fddb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9491e7ac92c1a57376007f80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c31a25f58ad766591bba073e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39b4abca03006c1a136b1289",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: currency limitation updated from the Codex consolidation of 13 December 2026."
+    },
+    {
+      "propositionId": "lk-24ad7dc6-5ad9-4c3f-874e-0957289cb3cc",
+      "inputSha256": "1e35bcbe703b055850c0638ea4134022cea115007eea26aa17afd7ccad984d92",
+      "outputSha256": "e55755ad6f8c5146e4e2986d532155d142adfb50fe86b01f50719f46710e4ee3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] 'Nieuwe inrichting' is defined in VLAREM II art. 1.1.2 (version from 12 December 2026, archived Codex consolidation of 13 December 2026): 'nieuwe ingedeelde inrichting' means a classified installation that does not meet the criteria of a 'bestaande ingedeelde inrichting' (in essence permitted on 1 January 1993 or applied for before 1 September 1991, with further listed cases). The record leaves the term undefined and says it was not checked; since the exception is limited to new installations, the definition matters for applicability.",
+          "proposedCorrection": "Add the art. 1.1.2 definition of 'nieuwe ingedeelde inrichting' (installations not meeting the 'bestaande ingedeelde inrichting' criteria) to the actor or limitations, citing the archived definition.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 1.1.2 in the Codex consolidation of 13 December 2026 (version from 12 December 2026) defines 'nieuwe ingedeelde inrichting' § 1 as classified installations that do not meet the criteria for 'bestaande inrichtingen' (p-7c8c3e4088f66bbb9c889cb8) and lists those criteria under 'bestaande ingedeelde inrichting' (p-9cc7bd580decffd86f33ddef). Quoted as e3-e6; the actor gives the definition and a new limitation summarises both, noting the § 2 extension for subrubrics 3.4 and 3.6.3 and that 'inplantingsregels' is not defined in art. 1.1.2.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "p-7c8c3e4088f66bbb9c889cb8",
+            "p-9cc7bd580decffd86f33ddef"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c8c3e4088f66bbb9c889cb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cc7bd580decffd86f33ddef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bc786d2a6a49d8e08f51174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "Any VLAREM II definition of 'inplantingsregels' outside art. 1.1.2: not searched."
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 1.1.2 definitions of new and existing classified installations quoted and summarised."
+    },
+    {
+      "propositionId": "lk-2541596a-90ac-40be-9dcc-7a7965d1447b",
+      "inputSha256": "f25455fc03542d4aa3bfd981a931061a853bd0817dd5a0f6feb69168eb450b93",
+      "outputSha256": "fb02f5d21c12c95ac90dbb56bf06afb206db2cdb2d210c859fe45e7a133ee124",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a f1] 'Nieuwe inrichting' is defined in VLAREM II art. 1.1.2 (version from 12 December 2026, archived Codex consolidation of 13 December 2026): 'nieuwe ingedeelde inrichting' means a classified installation that does not meet the criteria of a 'bestaande ingedeelde inrichting' (in essence permitted on 1 January 1993 or applied for before 1 September 1991, with further listed cases). The record leaves the term undefined and says it was not checked; since the exception is limited to new installations, the definition matters for applicability.",
+          "proposedCorrection": "Add the art. 1.1.2 definition of 'nieuwe ingedeelde inrichting' (installations not meeting the 'bestaande ingedeelde inrichting' criteria) to the actor or limitations, citing the archived definition.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 1.1.2 in the Codex consolidation of 13 December 2026 (version from 12 December 2026) defines 'nieuwe ingedeelde inrichting' § 1 as classified installations that do not meet the criteria for 'bestaande inrichtingen' (p-7c8c3e4088f66bbb9c889cb8) and lists those criteria under 'bestaande ingedeelde inrichting' (p-9cc7bd580decffd86f33ddef). Quoted as e3-e6; the actor gives the definition and limitation 2, which said the term was not checked, now summarises both definitions and says 'inplantingsregels' is not defined in art. 1.1.2.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "p-7c8c3e4088f66bbb9c889cb8",
+            "p-9cc7bd580decffd86f33ddef"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c8c3e4088f66bbb9c889cb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cc7bd580decffd86f33ddef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bc786d2a6a49d8e08f51174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "Any VLAREM II definition of 'inplantingsregels' outside art. 1.1.2: not searched."
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 1.1.2 definitions of new and existing classified installations quoted and summarised."
+    },
+    {
+      "propositionId": "lk-4adcb8ed-93fe-4789-bd92-420914f986b9",
+      "inputSha256": "9eeddcf4813a95a2df9b860aed91748b33b5f6430fcada4a731e7d93eeffc736",
+      "outputSha256": "0c19e3a41ea19af2b58282297f01756cf93963f3eab05accb858d698f554132c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says the decree that adapted VLAREM II to the CLP Regulation was not read. That decree is archived (flemish-environment-clp-technical-update-decree-2014-05-16, BVR 16 May 2014): its art. 60 inserts section 3.2.3 with art. 3.2.3.1 worded exactly as the Codex text, which confirms the definition at source level.",
+          "proposedCorrection": "Cite art. 60 of the archived BVR of 16 May 2014 as the origin of art. 3.2.3.1 and drop 'was not read'.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 60 of the archived decree of 16 May 2014 (flemish-environment-clp-technical-update-decree-2014-05-16, p-dba01d42fe7e97d7493dfb54) adds section 3.2.3 (arts. 3.2.3.1 to 3.2.3.4) to chapter 3.2, and the inserted art. 3.2.3.1 (p-67215c4bd8760ce2f1571957) has the same wording as quotations e2-e5. Quoted as e6 and e7 and cited in limitation 1 and the timing; 'was not read' removed.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "p-dba01d42fe7e97d7493dfb54",
+            "p-67215c4bd8760ce2f1571957"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-a f2] Case 2° says storage 'die op 1 juni 2015 ... in bedrijf is gesteld': storage that was in service on (by) 1 June 2015. 'Put into service ... on 1 June 2015' can be read as commissioning on that exact day.",
+          "proposedCorrection": "Write 'had been put into service by 1 June 2015 (in service on that date) and was notified before 1 June 2015'.",
+          "rootCause": "TRANSLATION",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Case 2° reads 'opslag die op 1 juni 2015 ... in bedrijf is gesteld en waarvoor de melding is gebeurd voor 1 juni 2015' (e4): the state on 1 June 2015, not commissioning on that day. Title and condition 2 now say the storage had been put into service by, and was in service on, 1 June 2015 and had been notified before that date.",
+          "resolutionEvidence": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dba01d42fe7e97d7493dfb54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67215c4bd8760ce2f1571957",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c53f5c95fcfaf584dbafa82",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: origin in art. 60 of the decree of 16 May 2014 quoted; case 2° time wording corrected."
+    },
+    {
+      "propositionId": "lk-5c921a57-8eea-47ea-acdd-e03af0314a65",
+      "inputSha256": "70a571a558d93234ce75660faf1001a96e95ffac8b7d6961c3a16a519ab2c4c8",
+      "outputSha256": "efcd62560baae8216b84c969b7df9ff438450434fdcd01200484faa81320f745",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says chapter 3.3 was not read. Its heading in the archived Codex consolidation is 'Bijzondere milieuvoorwaarden' (special environmental conditions, replaced by BVR 27 November 2015 from 23 February 2017), so the running conditions concerned are special conditions imposed in the permit; stating this helps users identify them.",
+          "proposedCorrection": "Say that chapter 3.3 concerns special environmental conditions ('bijzondere milieuvoorwaarden') imposed in the permit.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived table of contents heads chapter 3.3 'BIJZONDERE MILIEUVOORWAARDEN' (replaced by art. 192 of the decree of 27 November 2015 from 23 February 2017, p-e6602274ca4bd4c996879389), and art. 3.3.0.1 (version from 23 February 2017, p-6526b84d86a4bdf6d2a8afd3) says special environmental conditions are set in the notification deed and the environmental permit. Quoted as e3 and e4; the actor and limitation 1 now say the running conditions are special conditions imposed in the permit or notification, and that the pre-2017 wording of the chapter was not read.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "p-e6602274ca4bd4c996879389",
+            "p-6526b84d86a4bdf6d2a8afd3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6526b84d86a4bdf6d2a8afd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f306875d92221782b826f12f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd45e198db8686fbdd1d25f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "VLAREM II chapter 3.3 in its wording before 23 February 2017: not archived in the cited copy, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: chapter 3.3 ('Bijzondere milieuvoorwaarden') and art. 3.3.0.1 quoted and explained."
+    },
+    {
+      "propositionId": "lk-7bfb9b13-1ba4-4ce9-904a-57174c706bfa",
+      "inputSha256": "a5696e4b83c7f04a9937750bea699dc2dc2986af32b67a2fad799715c33b8681",
+      "outputSha256": "47902ccaa6d3b6a36f8d89fada1c20c1f40ed4eeebe746698d5c444d3dfe3757",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says it was not verified whether the 1 January 2025 versions of arts. 5.6.1.2.13 and 5.17.4.2.13 are still in force on 23 December 2026. The archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists those versions (01/01/2025 - ...) as current, with no later or announced future version.",
+          "proposedCorrection": "State that the Codex consolidation of 13 December 2026 shows the 1 January 2025 versions of arts. 5.6.1.2.13 and 5.17.4.2.13 as current with no later or future version (force rests on the consolidation; Official Gazette amending decrees not read).",
+          "rootCause": "STALE_NOTE",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified in the archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): its table of contents lists arts. 5.6.1.2.13 and 5.17.4.2.13 as '01/01/2025 - ...' with no later or future version, the article headings read 'vanaf 2025-01-01', and every quotation of the record occurs in that copy. Limitation 0 now states this, with the caveat that the Gazette texts of the amending decrees were not read.",
+          "resolutionEvidence": [
+            "p-d1dcf842ddda9983e21f69e7",
+            "p-e19c1e7bb9863ae8379ba8cb",
+            "p-c31a25f58ad766591bba073e",
+            "p-03d38d53ca4c5d17c4658461"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says that whether the 1 January 2025 versions of arts. 5.6.1.2.13 and 5.17.4.2.13 are still in force was not verified. The archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13, table of contents) lists these articles as (01/01/2025 - ...) with no later or future version, and the article texts there are identical to the quoted text; the limitation can be updated.",
+          "proposedCorrection": "State that the Codex consolidation of 13 December 2026 lists the 1 January 2025 versions as current with no later or announced version; the Official Gazette amending decree texts after 2024 were not compared.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified in the archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): its table of contents lists arts. 5.6.1.2.13 and 5.17.4.2.13 as '01/01/2025 - ...' with no later or future version, the article headings read 'vanaf 2025-01-01', and every quotation of the record occurs in that copy. Limitation 0 now states this, with the caveat that the Gazette texts of the amending decrees were not read.",
+          "resolutionEvidence": [
+            "p-d1dcf842ddda9983e21f69e7",
+            "p-e19c1e7bb9863ae8379ba8cb",
+            "p-c31a25f58ad766591bba073e",
+            "p-03d38d53ca4c5d17c4658461"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d1dcf842ddda9983e21f69e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e19c1e7bb9863ae8379ba8cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c31a25f58ad766591bba073e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03d38d53ca4c5d17c4658461",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: currency limitation updated from the Codex consolidation of 13 December 2026."
+    },
+    {
+      "propositionId": "lk-8aa2aafe-a849-4757-988e-7333e58abe21",
+      "inputSha256": "c42497c4c49f16fed7961b4bb7d0653cd95b5db590846aa3ad7df7386a06fefa",
+      "outputSha256": "03d5d936fda4fa5a9a6765aaad5c8c91e2330035f7baaddbe26b49c78468ef74",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says the decree that added the third paragraph is not archived. It is archived: art. 58 of the BVR of 16 May 2014 (flemish-environment-clp-technical-update-decree-2014-05-16) adds this paragraph to art. 3.1.1 § 5, then ending 'bij hernieuwing van de milieuvergunning'; the Codex version from 23 February 2017 reads 'omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit'.",
+          "proposedCorrection": "Cite art. 58 of the archived BVR of 16 May 2014 as the origin of the paragraph and note the later wording change to 'omgevingsvergunning'.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 58 of the archived decree of 16 May 2014 (p-70cbef968a2903144a3f26fb) adds the paragraph to art. 3.1.1 § 5, its second sentence then ending 'bij hernieuwing van de milieuvergunning'; the Codex version from 23 February 2017 (e2) reads 'omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit'. Quoted as e3 and e4; limitation 1 and a timing entry now state this. The provision that changed the wording was not identified (art. 188 of the decree of 27 November 2015 amends only §§ 1 and 5, second paragraph).",
+          "resolutionEvidence": ["e2", "e3", "e4", "p-70cbef968a2903144a3f26fb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-70cbef968a2903144a3f26fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78a75d56aafbb7ca60a2131d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f9d82c13f468e2ab004e4d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "The amending provision that replaced 'milieuvergunning' by 'omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit' in art. 3.1.1 § 5, third paragraph: not identified."
+      ],
+      "notes": "LR5 improvement 2026-12-24: origin in art. 58 of the decree of 16 May 2014 quoted, with the later wording change."
+    },
+    {
+      "propositionId": "lk-930784f1-ffce-4ae8-80a2-d3fd7f081ff8",
+      "inputSha256": "bc1a76d034e0abced327565006e87c524f0dcde1f5094b71d4ab6df25bbc7f55",
+      "outputSha256": "da572ced6927fa0d10614b69b272fc1e38ea7c9bf2d0cef9ea23e6e6e99151f6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says it was not verified whether the 1 January 2025 versions of arts. 5.6.1.2.13 and 5.17.4.2.13 are still in force on 23 December 2026. The archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists those versions (01/01/2025 - ...) as current, with no later or announced future version.",
+          "proposedCorrection": "State that the Codex consolidation of 13 December 2026 shows the 1 January 2025 versions of arts. 5.6.1.2.13 and 5.17.4.2.13 as current with no later or future version (force rests on the consolidation; Official Gazette amending decrees not read).",
+          "rootCause": "STALE_NOTE",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified in the archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): its table of contents lists arts. 5.6.1.2.13 and 5.17.4.2.13 as '01/01/2025 - ...' with no later or future version, the article headings read 'vanaf 2025-01-01', and every quotation of the record occurs in that copy. Limitation 0 now states this, with the caveat that the Gazette texts of the amending decrees were not read.",
+          "resolutionEvidence": [
+            "p-d1dcf842ddda9983e21f69e7",
+            "p-e19c1e7bb9863ae8379ba8cb",
+            "p-c31a25f58ad766591bba073e",
+            "p-03d38d53ca4c5d17c4658461"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says that whether the 1 January 2025 versions of arts. 5.6.1.2.13 and 5.17.4.2.13 are still in force was not verified. The archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13, table of contents) lists these articles as (01/01/2025 - ...) with no later or future version, and the article texts there are identical to the quoted text; the limitation can be updated.",
+          "proposedCorrection": "State that the Codex consolidation of 13 December 2026 lists the 1 January 2025 versions as current with no later or announced version; the Official Gazette amending decree texts after 2024 were not compared.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified in the archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): its table of contents lists arts. 5.6.1.2.13 and 5.17.4.2.13 as '01/01/2025 - ...' with no later or future version, the article headings read 'vanaf 2025-01-01', and every quotation of the record occurs in that copy. Limitation 0 now states this, with the caveat that the Gazette texts of the amending decrees were not read.",
+          "resolutionEvidence": [
+            "p-d1dcf842ddda9983e21f69e7",
+            "p-e19c1e7bb9863ae8379ba8cb",
+            "p-c31a25f58ad766591bba073e",
+            "p-03d38d53ca4c5d17c4658461"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d1dcf842ddda9983e21f69e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e19c1e7bb9863ae8379ba8cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c31a25f58ad766591bba073e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03d38d53ca4c5d17c4658461",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: currency limitation updated from the Codex consolidation of 13 December 2026."
+    },
+    {
+      "propositionId": "lk-a0b92e34-14c3-43c0-88fd-fa0a19eb2f7a",
+      "inputSha256": "cdbcab7ff0aa26a6b52a68f6f84e761d0f62540debd69afaf93535eda0d76d5f",
+      "outputSha256": "780f35f4441e48b638948c833368c07f8dfc4258bd69f5d2b1fa30d5812f7c3b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.6.1.2.11 § 2 and art. 5.17.4.2.11 § 3 exempt existing tanks from 'de bepalingen van deze afdeling betreffende de constructie- en de installatiewijze van de houders, de bijhorende leidingen en het vulpunt'. 'Afdeling' is the section (5.6.1 'Brandbare vloeistoffen'; 5.17.4), which includes the general provisions of subsections 5.6.1.1 and 5.17.4.1 (for example the filling rules of art. 5.6.1.1.10); the articles are themselves in subsections 5.6.1.2 and 5.17.4.2, and art. 5.6.1.2.12 § 2, 3°, shows that the decree says 'subafdeling' when it means the subsection. The record narrows the exemption to 'the subsection' in the title, action and limitations, which misstates its scope.",
+          "proposedCorrection": "Replace 'the subsection' by 'this section (afdeling 5.6.1 for flammable liquids; afdeling 5.17.4 for dangerous liquids)' in the title, action and limitations, quoting 'deze afdeling'; keep open which particular provisions of the section count as construction and installation rules.",
+          "evidenceIds": ["e3", "e4"],
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them. Art. 5.6.1.2.11 § 2 and art. 5.17.4.2.11 § 3 say 'de bepalingen van deze afdeling betreffende de constructie- en de installatiewijze' (e3, e4); the archived table of contents shows afdeling 5.6.1 'Brandbare vloeistoffen' with subsections 5.6.1.1 (general provisions) to 5.6.1.3 and afdeling 5.17.4 with subsections 5.17.4.1 to 5.17.4.5 (e7, e8), so the articles sit in subsections 5.6.1.2 and 5.17.4.2 of those sections. Title, action and limitation 3 now name the section (afdeling 5.6.1 or 5.17.4) and quote 'deze afdeling'; which particular provisions are construction or installation rules stays open.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e7",
+            "e8",
+            "p-0b93a1b4e6a5e09a58472443",
+            "p-fe0fd895257e91c08353b0a7"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation says it was not verified whether the 1 January 2025 versions of arts. 5.6.1.2.11 and 5.17.4.2.11 are still in force on 23 December 2026. The archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists those versions (01/01/2025 - ...) as current, with no later or announced future version.",
+          "proposedCorrection": "State that the Codex consolidation of 13 December 2026 shows the 1 January 2025 versions of arts. 5.6.1.2.11 and 5.17.4.2.11 as current with no later or future version (force rests on the consolidation; Official Gazette amending decrees not read).",
+          "rootCause": "STALE_NOTE",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified in the archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): its table of contents lists arts. 5.6.1.2.11 and 5.17.4.2.11 as '01/01/2025 - ...' with no later or future version, the article headings read 'vanaf 2025-01-01', and every quotation of the record occurs in that copy. Limitation 0 now states this, with the caveat that the Gazette texts of the amending decrees were not read.",
+          "resolutionEvidence": [
+            "p-14d189434b6492b4e8d5fddb",
+            "p-9491e7ac92c1a57376007f80",
+            "p-c31a25f58ad766591bba073e",
+            "p-39b4abca03006c1a136b1289"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e3", "e4"],
+          "explanation": "[Opus claude-w25-rev-b f1] Both paragraphs exempt existing tanks from 'de bepalingen van deze afdeling betreffende de constructie- en de installatiewijze van de houders, de bijhorende leidingen en het vulpunt'. 'Deze afdeling' is section (Afdeling) 5.6.1 'Brandbare vloeistoffen' and section 5.17.4 'Gevaarlijke vaste stoffen en vloeistoffen', which contain Subafdeling 5.6.1.1 / 5.17.4.1 (general provisions, e.g. art. 5.6.1.1.10-5.6.1.1.11 on filling and overfill systems) as well as the underground-tank Subafdeling 5.6.1.2 / 5.17.4.2. The title and limitations narrow the exemption to the provisions of 'the subsection', which misstates the scope of the exemption (it understates which construction and installation provisions do not apply to existing tanks).",
+          "rootCause": "TRANSLATION",
+          "proposedCorrection": "Replace 'the provisions of the subsection on the construction and installation ...' by 'the provisions of section 5.6.1 (art. 5.6.1.2.11 § 2) or section 5.17.4 (art. 5.17.4.2.11 § 3) on the construction and installation method of the tanks, their pipes and the filling point' in the title, action and limitations, and keep UNKNOWN which individual provisions of those sections are construction or installation rules.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as for the first reviewer's f1: the section, not the subsection, is named in the title, action and limitations, with the section headings quoted (e7, e8) and the choice of individual construction or installation provisions left open.",
+          "resolutionEvidence": ["e3", "e4", "e7", "e8"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation says that whether the 1 January 2025 versions of arts. 5.6.1.2.11 and 5.17.4.2.11 are still in force was not verified. The archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13, table of contents) lists these articles as (01/01/2025 - ...) with no later or future version, and the article texts there are identical to the quoted text; the limitation can be updated.",
+          "proposedCorrection": "State that the Codex consolidation of 13 December 2026 lists the 1 January 2025 versions as current with no later or announced version; the Official Gazette amending decree texts after 2024 were not compared.",
+          "rootCause": "STALE_NOTE",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified in the archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): its table of contents lists arts. 5.6.1.2.11 and 5.17.4.2.11 as '01/01/2025 - ...' with no later or future version, the article headings read 'vanaf 2025-01-01', and every quotation of the record occurs in that copy. Limitation 0 now states this, with the caveat that the Gazette texts of the amending decrees were not read.",
+          "resolutionEvidence": [
+            "p-14d189434b6492b4e8d5fddb",
+            "p-9491e7ac92c1a57376007f80",
+            "p-c31a25f58ad766591bba073e",
+            "p-39b4abca03006c1a136b1289"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27cbe38b26c94a6b48b436d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-477abe92d5c5e8c01d510586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b93a1b4e6a5e09a58472443",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe0fd895257e91c08353b0a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3fd8573a377fb5130632281",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88e819f3bbeb143290e03574",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14d189434b6492b4e8d5fddb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9491e7ac92c1a57376007f80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c31a25f58ad766591bba073e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39b4abca03006c1a136b1289",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: exemption stated for the provisions of the section ('deze afdeling'), not the subsection, with section headings quoted; currency limitation updated."
+    },
+    {
+      "propositionId": "lk-b137a10c-912b-4ea1-9ccc-3f7048b0e842",
+      "inputSha256": "05997d8a842f7a4021208b795d46e0e3335f2d8680217346db2f18817d259235",
+      "outputSha256": "ab91e23b0381f1c4800603129ce467ad667848b89ec4de8cf5cbff355e2f0e61",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two independent requirements of separate numbered points: § 1, 1° (material of pipes and couplings, high-weldability steel for commercial propane/butane or an equivalent material) and § 1, 5° (measures preventing liquid-phase pressure more than 20% above PS, with the expert's power to allow other measures). They have different subject matter, conditions and an expert derogation that applies only to 5°, and can be amended independently; the sibling records of the same split (3° and 4°) are kept separate.",
+          "proposedCorrection": "Split into one record for § 1, 1° (pipe material) and one for § 1, 5° (overpressure prevention and the expert's alternative measures), each with the § 3 NBN D 51-006 replacement and the § 4 scope (installations placed after 1 January 2009) for both art. 5.17.3.1.6 and art. 5.16.1.6.",
+          "evidenceIds": ["e9", "e10", "e11", "e12", "e13", "e14"],
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them: § 1, 1° (pipe material) and § 1, 5° (overpressure in liquid-phase pipes) are separate numbered points, and the expert's power to allow other measures follows 5° and concerns overpressure only (p-73bf616f1d909c1f1b2e9231, p-d3888da469f4e3be5b7c1329). Split into lk-6e90c6bb-d533-45b9-b0c0-8abc98027660 (§ 1, 1°) and lk-1ee584bf-f506-4d8d-b82e-e96a41fc7d87 (§ 1, 5° with the expert's alternative measures); each keeps the § 3 replacement by NBN D 51-006 and the § 4 scope for both art. 5.17.3.1.6 and art. 5.16.1.6. The original is marked SPLIT.",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-73bf616f1d909c1f1b2e9231",
+            "p-d3888da469f4e3be5b7c1329"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e9", "e10", "e11", "e12", "e13", "e14"],
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two independently amendable requirements of § 1 of each article: 1° (pipes and couplings of tubes compatible with pressure, temperature and fluid; high-weldability steel or an equivalent material for commercial propane/butane) and 5° (measures against a liquid-phase pressure more than 20% above PS), together with the unnumbered paragraph that lets the expert allow other measures against overpressure, which concerns only 5°. They have different consequences and a different derogation, so a change to one would require editing a record that also asserts the other; under the protocol (ATOMICITY: independently amendable consequences get their own record) this is still a compound record, as the sibling records for § 1, 3° and § 1, 4° show.",
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Split into (a) § 1, 1° pipe and coupling material, and (b) § 1, 5° overpressure measures with the expert's power to allow other measures; each keeps the § 3 replacement by NBN D 51-006 for the expanded-gas side and the § 4 scope (installations placed after 1 January 2009).",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same split as for the first reviewer's f1: lk-6e90c6bb-d533-45b9-b0c0-8abc98027660 (§ 1, 1°) and lk-1ee584bf-f506-4d8d-b82e-e96a41fc7d87 (§ 1, 5° with the expert's power to allow other measures), each with the § 3 NBN D 51-006 replacement and the § 4 scope.",
+          "resolutionEvidence": ["e9", "e10", "e11", "e12", "e13", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73bf616f1d909c1f1b2e9231",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3888da469f4e3be5b7c1329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72266b342b6e3c5927225b00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da13fe2138ddc642a311ed9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f93e72319af4fe25d235fa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97bec8d205a23630325cd0a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c610890321e6f62f550aff3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92848926070d27591959dd5a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used.",
+        "Standard NBN D 51-006 and annex 5.16.4: not archived, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-6e90c6bb-d533-45b9-b0c0-8abc98027660 (§ 1, 1°, pipe material) and lk-1ee584bf-f506-4d8d-b82e-e96a41fc7d87 (§ 1, 5°, overpressure measures and the expert's alternative measures); original marked SPLIT.",
+      "successorIds": [
+        "lk-6e90c6bb-d533-45b9-b0c0-8abc98027660",
+        "lk-1ee584bf-f506-4d8d-b82e-e96a41fc7d87"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9142 propositions, worktree at main 451198054bfc with the corrections and 2 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9142 records, 3182 edges, 0 errors, 0 dependency cycles, 31 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-55162081-7fbe-4e81-a13f-4363d720da57 and validate.history fr-d822ea96-5779-484a-9bbd-55ccbadfe9a8",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 12 records at main 49798424a1aa, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-ffc26acd732d85c81008f172, fence 1288 (scope improvement:lp-29312abc7e2d9c96e7ea0a32), routed by improvement.plan fr-92afb24a-2dad-41f1-9405-d7bcfed6df2d. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all MAJOR and MINOR findings resolved, none dismissed. lk-b137a10c split into lk-6e90c6bb-d533-45b9-b0c0-8abc98027660 and lk-1ee584bf-f506-4d8d-b82e-e96a41fc7d87 (review null, no secondOpinions); nine records corrected. No typed edge in the corpus points to lk-b137a10c (only its parent lk-450cce78 names it, in lifecycle.successorIds). Twins not edited (outside the package): lk-cd42dfc7-80fe-4766-99e7-b33b77ee6fe5 and lk-b380981e-24ca-42cd-a683-95e77faaf170 carry the same stale 'whether that version is still in force ... was not verified' limitation for arts. 5.6.1.2.11 and 5.17.4.2.11; the SPLIT original lk-4183d9ab-3497-4013-acc8-fed04e61e406 keeps the 'not archived'/'not read' wording on the CLP decree."
+}

@@ -1,0 +1,524 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d6c3a95577dd2ece9bb26ca2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+  "startedAt": "2026-12-24T17:53:35Z",
+  "completedAt": "2026-12-24T17:59:03Z",
+  "assigned": [
+    "lk-f1919bbf-4691-4f6b-8f44-3b8eb40732bb",
+    "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9",
+    "lk-f5550479-6cc0-48e2-86da-30b712833bf1",
+    "lk-f5e44a5c-f7fa-4e50-86f3-a7e270584295",
+    "lk-fd76db41-7bfe-49a2-b250-5ead95d68cd7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-f1919bbf-4691-4f6b-8f44-3b8eb40732bb",
+      "inputSha256": "5ed21ae19ec53c8036a678ae2b48f2e8677a8e0347d9a227e4ca9c21dc20d568",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-01a91e73c25f345f8a420354",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 59, all five derogations match the Dutch text; 4° and 5° inserted from 28-11-2024"
+        },
+        {
+          "passageId": "p-066ca7623262c3f43c8e4ce6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 58, parallel regime above 90 km/h"
+        },
+        {
+          "passageId": "p-68f803e141b406415c219f33",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 60, parallel regime up to 50 km/h"
+        },
+        {
+          "passageId": "p-99009c30182b2f351087203d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 63 extends chapters XIII-XVI to night category 5 works; covered by a separate record"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2007 decree art. 10, § 2: actor"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 73: entry into force and transitional rule (not category 1)"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-837506ad-9a63-4ff5-89fa-14760c4ae30c": "f56111a84084979d9ee2d8a78a85f68944b7805b848264ff0537b84504edb416",
+        "lk-8af90c2d-0d92-4c6d-82db-6cdd1af24d23": "0b6ea0d9dbf5926762134df4c3549bb95f588e8e04fe93667c3e057b6bd76ca6",
+        "lk-b1778c04-481f-49fe-b21e-37a4181deeff": "f3b3a546971f53b73b983575f3241945e5abc8492493b1d66a26802ed6e1b681"
+      },
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 (French authentic consolidated text): not archived; only the Dutch Justel translation (updated to 18-11-2024) was read",
+        "Walloon government decree of 6 June 2024 amending the 2020 decree (BWG 2024-06-06/35): not archived; only Justel amendment notes were read",
+        "Justel versions after 18-11-2024 of the 2020 decree: not archived, so later amendments are unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "5ed21ae19ec53c8036a678ae2b48f2e8677a8e0347d9a227e4ca9c21dc20d568",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors carrying out works on Walloon public roads are the persons who must signal the works under art. 10, § 2, of the decree of 19 December 2007.",
+        "blind": true
+      },
+      "notes": "Art. 59 verified on the archived Dutch text: chapters VI and VII apply with the five listed derogations; timing (1 March 2021; current wording 28 November 2024) and the relationship targets match. The night extension of art. 63 is in a separate record. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9",
+      "inputSha256": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Art. 18 carries the Justel note that its amendment by the decree of 6 June 2024 is 'niet in nederlandse versie'. So the authentic French art. 18 in force since 28 November 2024 may differ from the Dutch text read. The record states this as a limitation. The speed bands are corroborated by the headings of chapters XIII to XVI and by arts. 57 to 60, which were read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "missingSource": "French consolidated text of art. 18 and the decree of 6 June 2024, art. 9",
+          "proposedCorrection": "Once the French text is archived, compare art. 18 and record what changed on 28 November 2024.",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 18 ranks works in six categories. Works done only by day or for a short night period (5°) and slow-moving works (6°) follow their own chapters, which point back to the speed-band chapters. The record covers 1° to 4° only and does not say so in its claims.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that categories 5 and 6 (art. 18, 5° and 6°, separate record) apply by time of execution or mode of work, and that chapters XIII to XVIII then govern.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b94bf4e632a26f97d805e3e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 17"
+        },
+        {
+          "passageId": "p-c539a44171a080966995fcc4",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 18, 1° to 4°; 5° and 6° read as context"
+        },
+        {
+          "passageId": "p-c4ff1ae4e90685dbc9582a6e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 16"
+        },
+        {
+          "passageId": "p-87fc31bd42327643e7953d71",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 19"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2007 decree art. 10, § 2: actor"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 73: entry into force and transitional rule (not category 1)"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 (French authentic consolidated text): not archived; only the Dutch Justel translation (updated to 18-11-2024) was read",
+        "Walloon government decree of 6 June 2024 amending the 2020 decree (BWG 2024-06-06/35): not archived; only Justel amendment notes were read",
+        "Justel versions after 18-11-2024 of the 2020 decree: not archived, so later amendments are unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors carrying out works on Walloon public roads are the persons who must signal the works under art. 10, § 2, of the decree of 19 December 2007.",
+        "blind": true
+      },
+      "notes": "Speed boundaries (>90; >50 to <=90; <=50), the highest-limit rule of art. 17 and the category 4 wording match the Dutch text. The duplicate '2°' is noted. No duplicate record found."
+    },
+    {
+      "propositionId": "lk-f5550479-6cc0-48e2-86da-30b712833bf1",
+      "inputSha256": "aeb6639617d27d71a1bde86b2f64b5fb13669bfcf6a3434e1ed5ff8e236d8a1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 62 is the last article of chapter XVI (arts. 60-62). That chapter covers category 5 works done only by day on roads of at most 50 km/h, and the second paragraph of art. 62 names that scope. The title says 'daytime-only works' without that limit, and no condition states it. Elsewhere, daytime category 5 works already receive the F47 and name-board rules through arts. 57-59. So the practical effect is the same, but the stated reach is wider than the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the condition 'category 5 works carried out only by day on roads of at most 50 km/h (chapter XVI)' in the title and conditions. Add a DEPENDS_ON relationship to the category 5 definition (lk-b1778c04-481f-49fe-b21e-37a4181deeff).",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-022497280784214a7ce887e2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 62, third paragraph"
+        },
+        {
+          "passageId": "p-2cb2801a44ab8afd1a4b68f3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 61"
+        },
+        {
+          "passageId": "p-99009c30182b2f351087203d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 63"
+        },
+        {
+          "passageId": "p-68f803e141b406415c219f33",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 60 applies chapters VIII and IX"
+        },
+        {
+          "passageId": "p-b8da5281d96a95417861c90b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 46, dependency target content"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2007 decree art. 10, § 2: actor"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 73: entry into force and transitional rule (not category 1)"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d650ee7d-6b36-40fd-b6b9-1d210e7ff3ee": "3a0ef7da8ed77319b18f2d6c78c626d9d238f330ef8e1ce8521b3995331d210e"
+      },
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 (French authentic consolidated text): not archived; only the Dutch Justel translation (updated to 18-11-2024) was read",
+        "Justel versions after 18-11-2024 of the 2020 decree: not archived, so later amendments are unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "aeb6639617d27d71a1bde86b2f64b5fb13669bfcf6a3434e1ed5ff8e236d8a1b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors carrying out works on Walloon public roads are the persons who must signal the works under art. 10, § 2, of the decree of 19 December 2007.",
+        "blind": true
+      },
+      "notes": "The quotation and the obligation match art. 62, third paragraph. The record's own limitation already flags the scope. The first and second paragraphs are in a separate record."
+    },
+    {
+      "propositionId": "lk-f5e44a5c-f7fa-4e50-86f3-a7e270584295",
+      "inputSha256": "2608ef5f5904312e257ec0f33b53064a1bfd9f0cc11b082f254b1b3fc93079ff",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two separate obligations of art. 45 (applied by art. 49). The first always applies: side delineation with type IIc devices at most 5 m apart. The second applies only when the works force pedestrians, cyclists and moped riders onto the carriageway: a corridor of 1.50 m or 2 m (1 m minimum), delineated and lit on the traffic side and separated from the works by a rigid device or net. The two have different triggers, quantities and exceptions, and the record's conditions apply only to the corridor part.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into (a) arts. 45, first and second paragraphs, and 49: side delineation of category 3 works with type IIc devices at most 5 m apart (e1, e2, e3); and (b) arts. 45, third to fifth paragraphs, and 49: the pedestrian and cyclist corridor with its widths, the 1 m reduction and the delineation and separation requirements (e2, e4-e9). Keep the DEPENDS_ON to lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9 on both.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "In art. 45, 'In dit geval wordt' directly follows the sentence that allows the corridor to be reduced to 1 m. It can be read as applying to every corridor, which is the record's reading, or only to the reduced corridor. Art. 33 uses the same phrase where it clearly refers to the corridor as such. The record states one reading as a condition without noting this, and the French text is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "Add a limitation that 'in dit geval' may refer only to the 1 m reduced corridor, to be checked against the French text.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e9ef99be37047537ec613503",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 45"
+        },
+        {
+          "passageId": "p-e9b94ad34ddb4c3a52767d5e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 49"
+        },
+        {
+          "passageId": "p-b03eb1351327424a04d44b0e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 44"
+        },
+        {
+          "passageId": "p-b8da5281d96a95417861c90b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 46"
+        },
+        {
+          "passageId": "p-8de18d24c3ebfed499b75aae",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 48, read in the archived HTML"
+        },
+        {
+          "passageId": "p-0369eace5c5d6223d7b7cccd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 50"
+        },
+        {
+          "passageId": "p-a3b611ef2a006de714224548",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 33: use of \"in dit geval\" for comparison"
+        },
+        {
+          "passageId": "p-68f803e141b406415c219f33",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 60: daytime category 5 derogations (no lighting, cones IId)"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2007 decree art. 10, § 2: actor"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 73: entry into force and transitional rule (not category 1)"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 (French authentic consolidated text): not archived; only the Dutch Justel translation (updated to 18-11-2024) was read",
+        "Justel versions after 18-11-2024 of the 2020 decree: not archived, so later amendments are unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "2608ef5f5904312e257ec0f33b53064a1bfd9f0cc11b082f254b1b3fc93079ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors carrying out works on Walloon public roads are the persons who must signal the works under art. 10, § 2, of the decree of 19 December 2007.",
+        "blind": true
+      },
+      "notes": "The quotations and quantities (5 m; 1.50 m / 2 m / 1 m) match the Dutch text. The art. 60 derogations for daytime category 5 works and the container rule of art. 71 are in separate records. There is no true duplicate; lk-837506ad is the category 2 counterpart."
+    },
+    {
+      "propositionId": "lk-fd76db41-7bfe-49a2-b250-5ead95d68cd7",
+      "inputSha256": "2c4e7ba38e6f69dfb8804f5c4d80a448ff3c9b33500eee0a987421d1f3e6518f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af6dc1d5055a69b1f4426d3a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 20, 2° and third paragraph"
+        },
+        {
+          "passageId": "p-28a2799318ac3073d4b6a988",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 28"
+        },
+        {
+          "passageId": "p-f770d9ad156f3b4409033270",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 25"
+        },
+        {
+          "passageId": "p-cdf5e94ebe8daf41bb19b103",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 32"
+        },
+        {
+          "passageId": "p-87fc31bd42327643e7953d71",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 19"
+        },
+        {
+          "passageId": "p-f646fb03753ac6d9fda60492",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 21, read in the archived HTML"
+        },
+        {
+          "passageId": "p-64908e6d6c793104815fdcca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 27, read in the archived HTML"
+        },
+        {
+          "passageId": "p-0676ab2ff21720e6fe9b6e6e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 29, read in the archived HTML"
+        },
+        {
+          "passageId": "p-692520c4551940610f8f79b1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 24, read in the archived HTML"
+        },
+        {
+          "passageId": "p-9f0564062b04625a8c7e15c3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 26"
+        },
+        {
+          "passageId": "p-625ec103339f71348ea040f8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 31, read in the archived HTML"
+        },
+        {
+          "passageId": "p-a3b611ef2a006de714224548",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 33"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2007 decree art. 10, § 2: actor"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 73: entry into force and transitional rule (not category 1)"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247"
+      },
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 (French authentic consolidated text): not archived; only the Dutch Justel translation (updated to 18-11-2024) was read",
+        "Walloon government decree of 6 June 2024 amending the 2020 decree (BWG 2024-06-06/35): not archived; only Justel amendment notes were read",
+        "Justel versions after 18-11-2024 of the 2020 decree: not archived, so later amendments are unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "2c4e7ba38e6f69dfb8804f5c4d80a448ff3c9b33500eee0a987421d1f3e6518f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors carrying out works on Walloon public roads are the persons who must signal the works under art. 10, § 2, of the decree of 19 December 2007.",
+        "blind": true
+      },
+      "notes": "Arts. 20, 25, 28 and 32 support the at-least-100 m buffer zone and the bans for category 1 works. Arts. 57 and 58 carry the same signalling to daytime category 5 works without a buffer-zone derogation. The category 6 buffer zone of art. 65 is a separate record. No duplicate record found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.1
+    }
+  ],
+  "notes": "Blind initial review against the archived Dutch Justel text of the 2020 decree (read in full except the annex drawings) and the French 2007 decree, art. 10. The checks are copied from the prepared bundle."
+}

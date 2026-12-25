@@ -3,11 +3,14 @@ import type { InvoiceDetail } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import {
+  invoiceAdvice,
   invoiceParticulars,
+  type InvoiceAdvice,
   type Particular,
   type ParticularStatus,
   type SellerDetails,
 } from './invoice-particulars-rules';
+import { statementsFor, type Statement } from './invoice-statements';
 
 /**
  * What the VAT rules ask an invoice to state, beside what this one holds (BC38, ADR 0068
@@ -49,8 +52,17 @@ import {
         </ul>
         <p class="small muted">{{ i18n.t('invoices.particulars.hint') }}</p>
       </details>
-      @if (noDueDate()) {
-        <p class="small">{{ i18n.t('invoices.advice.no-due-date') }}</p>
+      @for (statement of statements(); track statement.id) {
+        <details [attr.data-statement]="statement.id">
+          <summary>{{ i18n.t(statementKey(statement.id)) }}</summary>
+          @for (words of statement.words; track words) {
+            <blockquote class="small">{{ words }}</blockquote>
+          }
+          <p class="small muted">{{ i18n.t('invoices.statement.copy') }}</p>
+        </details>
+      }
+      @for (advice of advices(); track advice) {
+        <p class="small" [attr.data-advice]="advice">{{ i18n.t(adviceKey(advice)) }}</p>
       }
     </section>
   `,
@@ -65,14 +77,23 @@ export class InvoiceParticulars {
   protected readonly missing = computed(() => this.having('missing'));
   protected readonly toCheck = computed(() => this.having('check'));
   protected readonly rest = computed(() => [...this.toCheck(), ...this.having('present')]);
-  /** Not a particular of art. 5; the customer still needs to know when to pay. */
-  protected readonly noDueDate = computed(() => {
-    const { invoice } = this.detail();
-    return invoice.kind === 'invoice' && invoice.paymentTermDays === null;
+  /** The long statements this invoice may need and does not carry yet. */
+  protected readonly statements = computed(() => {
+    const { lines, invoice } = this.detail();
+    return statementsFor(lines, invoice.note, this.i18n.language());
   });
+  /** Not particulars of art. 5. */
+  protected readonly advices = computed(() => invoiceAdvice(this.detail()));
 
   private having(status: ParticularStatus): Particular[] {
     return this.items().filter((item) => item.status === status);
+  }
+
+  protected statementKey(id: Statement['id']): MessageKey {
+    return `invoices.statement.${id}`;
+  }
+  protected adviceKey(advice: InvoiceAdvice): MessageKey {
+    return `invoices.advice.${advice}`;
   }
 
   protected statusText(status: ParticularStatus): string {

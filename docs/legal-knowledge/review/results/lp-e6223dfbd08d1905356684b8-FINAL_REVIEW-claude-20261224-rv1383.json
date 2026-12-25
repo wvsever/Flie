@@ -1,0 +1,570 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e6223dfbd08d1905356684b8",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-rv1383"
+  },
+  "baseCommit": "7296a53ad6c21026990126b5a96b15aec78d6e05",
+  "startedAt": "2026-12-24T02:24:00Z",
+  "completedAt": "2026-12-24T02:35:15Z",
+  "assigned": [
+    "lk-c9d1660e-b82c-4df5-8607-a93484c6fab9",
+    "lk-fe943985-511c-4fdb-a958-933ecbef7313",
+    "lk-842279bd-850a-4375-a146-ceba09eb904b",
+    "lk-c92d2df9-666f-4952-84e5-181f4fa8ddb3",
+    "lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb",
+    "lk-ae6219ed-7174-4c30-9f2a-d7c5bb5dc21d",
+    "lk-1a6ce338-ac0a-4e80-8d59-e6f71f002c7a",
+    "lk-fa674671-8ae8-4a73-98c9-3ae573fb28d9",
+    "lk-a0cd5753-09ea-433c-89df-54a9c6b62233",
+    "lk-cd2b9dbb-d6db-4063-b8f9-0933303b8ff0",
+    "lk-d4ccb251-f110-495b-a5d5-2fd0277f6009",
+    "lk-44560b8a-0818-4bf2-a6ea-3587c5fb2eb2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c9d1660e-b82c-4df5-8607-a93484c6fab9",
+      "inputSha256": "6a2b245b4521b646091be98e6a315f5f7b3953a79fbefc6f04a657d24da713e4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2ac97c80e3da8df41e7829e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ec70c77ebd700de12cfd8d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6a2b245b4521b646091be98e6a315f5f7b3953a79fbefc6f04a657d24da713e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fe943985-511c-4fdb-a958-933ecbef7313",
+      "inputSha256": "003abd90ca572742e09897ed73f5ee8d8da699c8884c90f1035b7fc5049b21bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The controller role and the retention limit are two paragraphs in one record. They serve the same data set, so they can be read together, but could be amended separately.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider a separate record for the retention limit.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The Flemish decree of 4 September 2026 (in force on 16 October 2026) changes the data to be supplied (art. 79/1) and the risk activities (art. 79/3) in the Flemish Government decree of 7 December 2018. The record does not mention it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention that decree and what it changes for these data.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba817bd23ce901aabde72907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa6658824a85dd3ab06c5467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84d487f67eab8f1fb546a962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96f22644bdd902bb6d1be4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9947f33c55b16efd6543dbf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bf9b0d4b847b8a67d89ca2b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "003abd90ca572742e09897ed73f5ee8d8da699c8884c90f1035b7fc5049b21bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-842279bd-850a-4375-a146-ceba09eb904b",
+      "inputSha256": "4d961602ca9067cab09e3de7a79cd5180e2240b90358f9ed34a69f291406056a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4594972da054853359396096",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b31f4a643ff5b5be15228409",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7183f99049c5bc4a8e593de3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bd4a50fcc4d1aa1a226334c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-616c26cb9ca9badcb08aaee4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47b1d0ee248eade9acd388ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "4d961602ca9067cab09e3de7a79cd5180e2240b90358f9ed34a69f291406056a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c92d2df9-666f-4952-84e5-181f4fa8ddb3",
+      "inputSha256": "e127ed4cf4e8708117cac4e81adc9d10a4dd070e0e6a364480898da14a2b3be6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins two duties of two actors: the employer's prior work permit (art. 4) and the worker's prior work card (art. 5). They have their own exemptions (art. 4, § 1, third paragraph; arts. 6 and 7) and can be amended separately. No reason is given for keeping them together. The statements themselves match the archived text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into the employer's work permit and the worker's work card, each with its own exemptions and Flemish implementing rules.",
+          "evidenceIds": ["e1", "e3", "e9", "e10"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6046419608ca4a7175ee8239",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4fd9011c2bfd869e0941e3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dec522fca0e66c93a5707fad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ad866bf10517fd958372bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee3570c683f925fa933305e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91d486a8f2424b81759715ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0677303d073b8693cb1a5ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbed6e0233fbbd314169feed",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb",
+      "inputSha256": "5971ee6b0b7fc6a7052da151e39fd3e0fb38fee96e28ed194eab4ebbfbb2f91f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 3 also presumes that performing artists are engaged under an employment contract. The record on arts. 2 and 3 does not mention it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the presumption or say that it is left out.",
+          "evidenceIds": ["e5"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1764289d15457280d71c2d61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b73cf61f936f7c85e56da364",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a08cf6df33510f06aa11d66",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5971ee6b0b7fc6a7052da151e39fd3e0fb38fee96e28ed194eab4ebbfbb2f91f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ae6219ed-7174-4c30-9f2a-d7c5bb5dc21d",
+      "inputSha256": "b3e180f8362dc0c2c601516e2db2d56fe4e4cb49aba38340198960b77a3dad65",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "A definition record for art. 1 of the Act also states separate rules of other instruments: arts. 12 and 13 of the PC 124 agreement, arts. 2, 3, 5, 6, 11 and 41 of National Labour Council agreement no. 108, and art. 23 of the Act. These have other actors, triggers and consequences and are amended separately. The statements that were checked match the sources.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep the art. 1 definition here and move the PC 124 prohibitions, the agreement no. 108 limits, the art. 41 consequence and art. 23 to their own records, linked to this one.",
+          "evidenceIds": ["e12", "e13", "e17", "e18", "e20", "e22", "e29", "e31", "e33"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9d68836c526187c0ac97194",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5375cf025f5b74b0a17111d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8948372cbdd1714f4734e43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e9be9126afa307334abd45a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bb8afec6307f1b31b379a9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-681903adfa6167632bf3be74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e777438428110c081d684b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bad5a13b0c4fa487853a39fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48b47c72d8c8851a90e278bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f436b8c4d08253bf2248289e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f42e6502d22a659f9a8bdda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0b869de6fdacfd6e283e798",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a3fe81f43e9b68c13499ae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-724010f7078cfeb44b4529a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec1a1609dfd6d21edcfb5c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f31fbdc11c6f97d4e641d8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a533d12b2cc87b0e69fa385a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1a6ce338-ac0a-4e80-8d59-e6f71f002c7a",
+      "inputSha256": "9c793956c5a5f61bc7fa5b7a25ed84c9dbe9a14588c12da9b31c5d7145345662",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e2c6661cf82ab083d844f97b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526a541b0af27172ebb57bf7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "9c793956c5a5f61bc7fa5b7a25ed84c9dbe9a14588c12da9b31c5d7145345662",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fa674671-8ae8-4a73-98c9-3ae573fb28d9",
+      "inputSha256": "fa9f45d4ef05bcdbb0e93d3e1231cbd674e5f0337c659ca626a0ecfd76494640",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e2c6661cf82ab083d844f97b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "fa9f45d4ef05bcdbb0e93d3e1231cbd674e5f0337c659ca626a0ecfd76494640",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a0cd5753-09ea-433c-89df-54a9c6b62233",
+      "inputSha256": "a498697713ee7d42eab0a29e2da8b88fe09b10672b7b30fb6a2e02cbedf90bbd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e2c6661cf82ab083d844f97b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-fa674671-8ae8-4a73-98c9-3ae573fb28d9": "fa9f45d4ef05bcdbb0e93d3e1231cbd674e5f0337c659ca626a0ecfd76494640"
+      },
+      "attestation": {
+        "propositionSha256": "a498697713ee7d42eab0a29e2da8b88fe09b10672b7b30fb6a2e02cbedf90bbd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-cd2b9dbb-d6db-4063-b8f9-0933303b8ff0",
+      "inputSha256": "abc917eac8a0a98fcceff823835c1fd89b4d210b0fc1dc20c1a34fbce6aac07d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e2c6661cf82ab083d844f97b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-fa674671-8ae8-4a73-98c9-3ae573fb28d9": "fa9f45d4ef05bcdbb0e93d3e1231cbd674e5f0337c659ca626a0ecfd76494640"
+      },
+      "attestation": {
+        "propositionSha256": "abc917eac8a0a98fcceff823835c1fd89b4d210b0fc1dc20c1a34fbce6aac07d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d4ccb251-f110-495b-a5d5-2fd0277f6009",
+      "inputSha256": "1626480c7420ce3952e5bc4643025bda7c4b9ef31d92433931573463239df75f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e2c6661cf82ab083d844f97b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4404edfb00680ee60e748e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1626480c7420ce3952e5bc4643025bda7c4b9ef31d92433931573463239df75f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-44560b8a-0818-4bf2-a6ea-3587c5fb2eb2",
+      "inputSha256": "cca08146a88641930f4357f074dc7c07bb7e509ac451abdfec24f9b3df3f9160",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c64fa06d70d52f8315407d0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97300eded36644456ea2cf6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9d68836c526187c0ac97194",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a7ad77b2c8fef9476fa4968",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "cca08146a88641930f4357f074dc7c07bb7e509ac451abdfec24f9b3df3f9160",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c0d27480b0ca29839d7b0b47fb14a5bc5466f38c",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c0d27480b0ca29839d7b0b47fb14a5bc5466f38c",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.2
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-chain-liability-page",
+      "sourceSha256": "5f26b31bf961a39fda165566f5a3096f840d70bbb81a73261c89e5f4b22f3711"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-amendment-2024-04-26-gazette",
+      "sourceSha256": "3bb2fe0dc4f9bfd9d3b8316abf53c3cd7da64d30931f04a3913ab2da09ee8dd7"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-amendment-2024-12-20",
+      "sourceSha256": "68a778f7b05522f9fdeae701f692aca1aac11aa1206be9686007642efc115f51"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-amendment-2025-11-28",
+      "sourceSha256": "2d4c07ff1da629f954b60e49274fd056a16bd5502d7ad77770b7ecaeb37c9afe"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-amendment-2026-09-04",
+      "sourceSha256": "50b5cc2066aaeb724aa5310174f01e68a3b4fb5bac20ab7a569dc4b385d68c4d"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c"
+    },
+    {
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "sourceSha256": "c88a3e040e8863e102087e0d56563563ecec7ff79833053d07345cdf8d5ab8c5"
+    },
+    {
+      "sourceId": "labour-act-2026-05-18",
+      "sourceSha256": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303"
+    },
+    {
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "sourceSha256": "ab047b14f30a5e71c36a22e4a1a6708b6b77651a19ebdcf6b597e6410a6fae77"
+    },
+    {
+      "sourceId": "nar-cao-table-2026-04",
+      "sourceSha256": "f3131bbdf718f19d6974b7ca6871dd26682ae31fd259d288182ca4fa3fd7199b"
+    },
+    {
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "sourceSha256": "3489cac67ed7e17fd3bbfd997a5a94ed6d71d92159806ccf90c5fbc0829d025a"
+    },
+    {
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "sourceSha256": "8775b53bc31cbf315cebf626a54907b56c1e0fdb762360ed701593c7cef72f61"
+    }
+  ]
+}

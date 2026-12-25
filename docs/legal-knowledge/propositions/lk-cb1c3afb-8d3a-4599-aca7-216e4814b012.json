@@ -149,7 +149,7 @@
     "Relevance for Flie: low; measurement reports are documents the company may attach to a site, not data Flie computes.",
     "Flie does not plan or supervise asbestos removal; the relevance is records the company may keep in Flie (site, people present, training, notifications). Asbestos removal needs a recognised or listed company and a specialist prevention set-up that Flie does not replace.",
     "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
-    "LR5 improvement 2026-12-15: created as an atomic successor of lk-d6c72927-5930-4b4f-b2dc-adca9f1383ef, split because the GPT-6.2 final review of 14 December (ATOMICITY, SPLIT disposition) found that record bundled the art. VI.3-19 measurement method, the art. VI.3-25 individual sample duration (stated in lk-943f9b75-a7fa-4831-a465-2c9797f136e6) and the art. VI.3-18 laboratory accreditation, which have different actors and transition dates."
+    "Split from lk-d6c72927-5930-4b4f-b2dc-adca9f1383ef. The individual sample duration of art. VI.3-25 is in lk-943f9b75-a7fa-4831-a465-2c9797f136e6; the accreditation of the laboratory (art. VI.3-18) is not stated here."
   ],
   "applicability": {
     "status": "PARTIAL",
@@ -173,5 +173,42 @@
       "note": "Atomic successor: the art. VI.3-19 measurement method, sampling duration, quantification limit, short-work exception and its own transition (arts. 14 and 61 of the decree)."
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-12-22",
+      "evidenceIds": ["e9", "e1"],
+      "note": "Art. 64 of the royal decree of 19 December 2025, whose art. 14 replaces art. VI.3-19: in force from 22 December 2025. An earlier wording applied before that date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date for the measuring method. Only the derogation for NBN T96-102 or an equivalent method ends: its last day is 20 December 2027; see transitional and the intervals. Later amendments not checked."
+    },
+    "transitional": [
+      {
+        "text": "Until 20 December 2027 inclusive the measurement may still follow NBN T96-102 or any other method giving equivalent results. Art. 61 repeals this derogation from 21 December 2027.",
+        "evidenceIds": ["e4", "e14", "e5"]
+      }
+    ],
+    "intervals": [
+      {
+        "from": "2025-12-22",
+        "until": "2027-12-21",
+        "legalForce": "IN_FORCE",
+        "application": "APPLICABLE",
+        "boundaryKind": "COMMENCEMENT",
+        "evidenceIds": ["e1", "e4", "e9"]
+      },
+      {
+        "from": "2027-12-21",
+        "until": null,
+        "legalForce": "IN_FORCE",
+        "application": "APPLICABLE",
+        "boundaryKind": "TRANSITION_END",
+        "evidenceIds": ["e1", "e5"]
+      }
+    ],
+    "verifiedOn": "2026-12-24"
+  }
 }

@@ -67,6 +67,32 @@ export function costByProject(receipts: readonly ExpenseReceipt[]): ProjectCost[
   return [...totals.values()].sort((a, b) => b.cents - a.cents);
 }
 
+export interface PersonToRepay {
+  readonly key: string;
+  readonly name: string;
+  readonly receipts: readonly ExpenseReceipt[];
+}
+
+/** Approved receipts with no repayment recorded, per person by name, oldest expense first. */
+export function toRepay(receipts: readonly ExpenseReceipt[]): PersonToRepay[] {
+  const people = new Map<string, { name: string; receipts: ExpenseReceipt[] }>();
+  for (const receipt of receipts) {
+    if (receipt.state !== 'approved' || receipt.repaidOn !== null) continue;
+    // Someone without a worker record, such as an office member, is told apart by name.
+    const key = receipt.workerId ?? `name:${receipt.submitterName}`;
+    const person = people.get(key) ?? { name: receipt.submitterName, receipts: [] };
+    person.receipts.push(receipt);
+    people.set(key, person);
+  }
+  return [...people]
+    .map(([key, { name, receipts: own }]) => ({
+      key,
+      name,
+      receipts: own.sort((a, b) => a.spentOn.localeCompare(b.spentOn) || a.id.localeCompare(b.id)),
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
 /**
  * Stable English column keys for accounting tools, whatever the interface language. The worker
  * reference is the worker record's id, as in the mileage and payroll files.
@@ -89,6 +115,8 @@ export const RECEIPT_CSV_COLUMNS = [
   // Added at the end so the columns before them keep their place (ADR 0037 amendment).
   'supplierName',
   'invoiceNumber',
+  // The day the person was paid back, when an administrator recorded it (24 December 2026).
+  'repaidOn',
 ] as const;
 
 /**
@@ -121,6 +149,7 @@ export function receiptsCsv(receipts: readonly ExpenseReceipt[], origin = ''): s
         receipt.hasImage ? `${origin}/api/v1/expense-receipts/${receipt.id}/image` : '',
         receipt.supplierName ?? '',
         receipt.invoiceNumber ?? '',
+        receipt.repaidOn ?? '',
       ]
         .map(csvField)
         .join(','),

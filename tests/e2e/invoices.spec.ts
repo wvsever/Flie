@@ -160,7 +160,7 @@ test('an administrator bills two progress claims and corrects one with a credit 
   await expect(sheet).toContainText(/Earlier invoices for this contract: \d{4}-0001\./);
   await expect(page.getByText('Flie is not your invoice archive')).toBeVisible();
   // Between Belgian businesses the page offers the structured file, once nothing is missing
-  // (BC38, ADR 0092). The browser makes it; nothing is sent.
+  // (BC38, ADR 0092). The browser makes it.
   await expect(eInvoice.getByRole('listitem')).toHaveText('The customer’s reference');
   const makeFile = eInvoice.getByRole('button', { name: 'Download the e-invoice file' });
   await expect(makeFile).toBeDisabled();
@@ -171,6 +171,20 @@ test('an administrator bills two progress claims and corrects one with a credit 
   expect(file).toContain('<cbc:BuyerReference>Order 7 (demo)</cbc:BuyerReference>');
   expect(file).toContain('<cbc:EndpointID schemeID="0208">0888888895</cbc:EndpointID>');
   expect(file).toContain('<cbc:TaxExclusiveAmount currencyID="EUR">30135.00<');
+  await expectNoAxeViolations(page);
+  // The tests' server has a mock provider, which sends nothing (ADR 0184). The first try gets no
+  // answer, so the page does not call the invoice sent; the same file goes again.
+  await expect(eInvoice).toContainText('nothing leaves this installation');
+  await eInvoice.getByLabel('Reference your customer asked for').fill('Order 7 MOCK-OUTAGE');
+  await eInvoice.getByRole('button', { name: 'Send to the customer' }).click();
+  await expect(eInvoice).toContainText('You cannot take it back');
+  await eInvoice.getByRole('button', { name: 'Yes, send it' }).click();
+  await expect(eInvoice).toContainText('it may or may not have been sent');
+  await expect(eInvoice.getByRole('button', { name: 'Send to the customer' })).toHaveCount(0);
+  await eInvoice.getByRole('button', { name: 'Try again' }).click();
+  await expect(eInvoice).toContainText('Your provider took it.');
+  await eInvoice.getByRole('button', { name: 'Ask what happened' }).click();
+  await expect(eInvoice).toContainText('Delivered to the customer’s provider.');
   await expectNoAxeViolations(page);
 
   // A correcting credit note for the three hours, which frees them again.

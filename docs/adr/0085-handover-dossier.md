@@ -24,3 +24,23 @@ Nothing is validated by a specialist, and the Dutch and French texts need a nati
 
 - **Storing each export on the server.** It gives a history without the file, but adds a record with its own retention, for a comparison the device can make.
 - **A PDF.** It cannot be compared later; the page can come with the customer's view.
+
+## Amendment: sharing with the customer (24 December 2026)
+
+The office can share the dossier with the project's customers ([ADR 0164](0164-handover-file-shared-with-the-customer.md)). What is shared is stored as a numbered version, which replaces "Flie keeps no copy of an export" for those versions only. A download still leaves no copy.
+
+## Amendment: energy evidence (24 December 2026)
+
+The dossier has a section for the energy evidence while the company keeps it ([ADR 0172](0172-links-between-papers.md)).
+
+## Amendment: documents (24 December 2026)
+
+The dossier has a section with the project's product, as-built and maintenance documents, and says "not recorded" while there is no product or as-built document ([ADR 0188](0188-documents-of-a-project.md)). The coordinator's post-intervention file stays outside Flie.
+
+## Amendment: one download (24 December 2026)
+
+The dossier also downloads as one ZIP file with the documents, photos and signatures the office ticks ([ADR 0195](0195-handover-files-in-one-download.md)). The signatures name who signed; the dossier's own CSV still holds no person's name.
+
+## Amendment: the coordinator's post-intervention file (24 December 2026)
+
+The safety coordinator's post-intervention file is a line of the dossier: a document once somebody adds it, "Not received" until then ([ADR 0198](0198-own-asbestos-removal-and-coordinator-file.md)). The page no longer names it as something Flie does not hold.

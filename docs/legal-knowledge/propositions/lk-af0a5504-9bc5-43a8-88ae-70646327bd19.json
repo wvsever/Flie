@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-af0a5504-9bc5-43a8-88ae-70646327bd19",
   "kind": "obligation",
   "title": "Gas boiler-room automatic fuel cutoff valve location",
@@ -95,34 +95,131 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "- Punten 4.5.2.1, 4.5.2.3 en 4.5.2.4: Enkel van toepassing op stooklokalen waarin één of meerdere verbrandingstoestellen geïnstalleerd of gemoderniseerd werden vanaf 1 juli 2022;"
+    },
+    {
+      "id": "e10",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- de op te richten gebouwen;"
+    },
+    {
+      "id": "e11",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- de uitbreidingen aan bestaande gebouwen maar beperkt tot het gedeelte van de uitbreiding."
+    },
+    {
+      "id": "e12",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De basisnormen zijn niet van toepassing op bestaande gebouwen."
+    },
+    {
+      "id": "e13",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- de hoge en middelhoge gebouwen waarvoor de bouwaanvraag werd ingediend vóór 26 mei 1995;"
+    },
+    {
+      "id": "e14",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- de lage gebouwen waarvoor de bouwaanvraag werd ingediend vóór 1 januari 1998."
+    },
+    {
+      "id": "e15",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(5)<KB 2022-05-20/16, art. 52, 010; Inwerkingtreding : 01-07-2022>"
     }
   ],
   "actor": {
-    "text": "Responsible boiler-room designer or installer",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"]
+    "text": "Not named in the text; the requirement concerns the fuel supply of a gas-fuelled boiler room.",
+    "evidenceIds": ["e4", "e5"]
   },
   "action": {
-    "text": "Locate automatic fuel cutoff solenoid valve either in the boiler room at the gas supply entry or outdoors.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"]
+    "text": "The solenoid valve that ensures the automatic shutdown of the fuel supply is placed in the boiler room where the gas supply line enters, or in the open air.",
+    "evidenceIds": ["e4", "e5", "e6", "e7"]
   },
   "conditions": [
     {
-      "text": "Covered gas-fired boiler room with aggregate combustion input at least 75 kW.",
-      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"]
+      "text": "Applies only to heating departments referred to in point 5.1.2.2 of annexes 2/1, 3/1 and 4/1 (annex 7, point 4.2); that point is archived only as an image, so which installations it covers stays unknown. Point 4.2 does not refer to industrial buildings under annex 6.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The annexes apply only to buildings to be constructed and to extensions of existing buildings, limited to the extension (art. 1); they do not apply to existing buildings, that is high and medium-high buildings whose building application was submitted before 26 May 1995 and low buildings whose building application was submitted before 1 January 1998.",
+      "evidenceIds": ["e10", "e11", "e12", "e13", "e14"]
+    },
+    {
+      "text": "The boiler room contains combustion appliances with a cumulative combustion input of at least 75 kW (point 4.5).",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "The boiler room is supplied with gaseous fuel (point 4.5.2).",
+      "evidenceIds": ["e3"]
     }
   ],
   "exceptions": [
     {
-      "text": "For building applications before 1 July 2022, point 4.5.2.1 applies only if one or more combustion appliances installed or modernised from 1 July 2022.",
-      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"]
+      "text": "For buildings whose building application was submitted before 1 July 2022, point 4.5.2.1 applies only to boiler rooms in which one or more combustion appliances were installed or modernised from 1 July 2022 (point 4.9).",
+      "evidenceIds": ["e8", "e9"]
     }
   ],
-  "timing": [],
-  "quantities": [],
-  "limitations": [
-    "Point 4.5.2.1; read with automatic shutdown conditions and technical standards.",
-    "Archived wording only; verify authentic publication, applicable version, building and annex classification, project dates and cross-referenced standards. Independent review required; not an executable rule.",
-    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from fire-safety-royal-decree-1994 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed."
+  "timing": [
+    {
+      "text": "Chapter 4 of annex 7 was inserted by the royal decree of 20 May 2022 (art. 52), in force from 1 July 2022; point 4.9 sets the derogations for buildings whose building application was submitted before that date.",
+      "evidenceIds": ["e15"]
+    }
   ],
-  "review": null
+  "quantities": [
+    {
+      "text": "Threshold: cumulative combustion input of at least 75 kW.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Point 4.5.2.1; the duty to have the automatic shutdown is recorded in lk-77c74e56-3bb9-49bc-8cb1-6f820de55c28.",
+    "Annexes 1, 2/1, 3/1 and 4/1 are archived only as images, so the content of point 5.1.2.2 and the definitions of heating department (stookafdeling), boiler room (stooklokaal) and fuel storage room are UNKNOWN here. The royal decree of 20 May 2022 is not archived; its date of effect rests on the consolidation footnote. Regional rules may add requirements.",
+    "Archived wording only; verify authentic publication, applicable version, building and annex classification, project dates and cross-referenced standards. Not an executable rule.",
+    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from fire-safety-royal-decree-1994 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed.",
+    "Change on 23 December 2026: scope of chapter 4 (point 4.2, art. 1 and the start on 1 July 2022) is stated as conditions and timing, and each claim cites only the quotations that support it."
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2022-07-01",
+      "evidenceIds": ["e15"],
+      "note": "Annex 7, chapter 4, of the Royal Decree of 7 July 1994 was inserted by art. 52 of the Royal Decree of 20 May 2022, in force 1 July 2022. For buildings with a permit application before that date point 4.9 of the chapter has derogations. The amending decrees and their transitional rules are not archived, so whether buildings with an earlier permit application keep the older text is not shown here."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

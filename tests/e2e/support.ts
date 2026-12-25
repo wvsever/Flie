@@ -205,6 +205,9 @@ export const WORKER_SCREENS = [
   'workerSignature',
   'workerDeliveries',
   'workerVehiclePapers',
+  'workerEnergyPhoto',
+  'workerProductSheets',
+  'workerServiceJobs',
 ] as const;
 
 /**

@@ -50,6 +50,8 @@ export interface PlanningStore {
   shiftsBetween(from: string, to: string): Promise<PlannedShift[]>;
   /** Every shift at these sites from the day on, by date; never cut off. */
   shiftsAtSites(siteIds: readonly string[], from: string): Promise<PlannedShift[]>;
+  /** Which of these sites had anyone planned before the day, in the draft (BC11, ADR 0032). */
+  sitesPlannedBefore(siteIds: readonly string[], day: string): Promise<string[]>;
   shiftsOn(workerId: string, date: string): Promise<PlannedShift[]>;
   getShift(id: string): Promise<PlannedShift | null>;
   /** 'duplicate-id' when the id exists. Writes an audit event. */

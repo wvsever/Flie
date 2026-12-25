@@ -78,6 +78,7 @@ describe('SiteInspection', () => {
     expect(section('inspection-recorded')).toContain(
       'Declaration of worksSYNTH-D · From 1 Jan 2026',
     );
+    expect(root.querySelectorAll('[data-copy-on-site]')).toHaveLength(1);
     expect(section('inspection-time')).toContain('not Checkinatwork');
     expect(section('inspection-time')).toMatch(/12 Jan 2026Kim07:0015:308:00/);
     expect(section('inspection-outside')).toContain('Dimona declarations');

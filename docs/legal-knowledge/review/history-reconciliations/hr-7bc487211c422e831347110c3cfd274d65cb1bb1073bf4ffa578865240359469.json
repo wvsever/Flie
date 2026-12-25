@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-12fbbfc045897424a76aa3ab1693ba228b43c53d144b8d83f6dd837d999f19b7",
+        "assessmentSha256": "12fbbfc045897424a76aa3ab1693ba228b43c53d144b8d83f6dd837d999f19b7",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json"
+      },
+      {
+        "assessmentId": "qa-6d363eb2aa4d34dcb588091327c7e12864317d0135d237a1c9643f648c9a35fd",
+        "assessmentSha256": "6d363eb2aa4d34dcb588091327c7e12864317d0135d237a1c9643f648c9a35fd",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-b6494cca92baa8a439809ddd-INITIAL_REVIEW-gpt62-lr7-agent19-20261217.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "38fdef5820fcc64a1382077c10a2aa1eb6d13f78fe338d1fdd7102ca82ebe6b2",
+    "propositionId": "lk-8c821449-f71c-44d4-b0aa-727d30648191",
+    "results": [
+      {
+        "completedAt": "2026-12-23T19:45:48Z",
+        "disposition": "REJECT",
+        "itemSha256": "f94383cab4d604fae0320f0348efcc8dcdc1ee0591d46b226a867a0f94e225c8",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-269b0afffed343723ea34700-INITIAL_REVIEW-claude-20261223-rev832.json",
+        "resultSha256": "6f7498d280a4c5e171e4bc12132524bd327a23fb048e01d2a3facc8350b309ce",
+        "reviewerSession": "claude-20261223-rev832"
+      },
+      {
+        "completedAt": "2026-12-17T16:04:47.087Z",
+        "disposition": "REJECT",
+        "itemSha256": "39493206d3327da181910cd34da6ec60df3bb7cf5076f2bb90e12b981f9f1d06",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-b6494cca92baa8a439809ddd-INITIAL_REVIEW-gpt62-lr7-agent19-20261217.json",
+        "resultSha256": "e00415e9f7159a4e354730270000997ac12fb3f187e3a8042f335482ff2bf5d6",
+        "reviewerSession": "gpt62-lr7-agent19-20261217"
+      },
+      {
+        "completedAt": "2026-12-24T21:36:28Z",
+        "disposition": "PASS",
+        "itemSha256": "c64e7bf19c38b445a6ee5a895ee280411c5f0b62f010cf50f63200c09d5d2211",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json",
+        "resultSha256": "fa8c769320c8f664dc8a9e23d268068340637adc777483aa853062d66c3cb89b",
+        "reviewerSession": "claude-20261224-rv832b"
+      }
+    ],
+    "sourceDigests": {
+      "arei-amendment-royal-decree-2026-07-20": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62"
+    }
+  },
+  "packageId": "lp-b7802192e10a96de05468f63",
+  "fence": 2495,
+  "reviewerSession": "claude-20261224-rc832d",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["MATERIALITY", "EVIDENCE_AVAILABILITY", "SCOPE"],
+  "scope": "Compared articles 2 to 8 of the royal decree of 20 July 2026 (archived Justel text, VERIFIED) and its articles 17 and 36 with subsections 7.1.3.1, 7.1.3.3, 7.1.3.6, 7.1.4.2, 7.1.5.1 and 7.1.5.2 of AREI Book 3, version 05 of 28 October 2024 (VERIFIED), which is the text before the change. Not assessed: the replacement tables of articles 31 and 33, possible changes to Book 3 between version 05 of 28 October 2024 and the 2026 decree, later corrections, and the effect on any real line.",
+  "conclusion": "The reviews agree on what the text says and differ on what the label should measure. Every phrase that articles 2, 3 and 5 to 8 replace stands in the archived Book 3, and each replacement mainly turns \"moet\" or \"moeten\" into the plain present tense. No value, duty or condition changes, and the four metres of article 5 stay. The record says this itself. The two REJECT labels mean that such a record gives a construction company nothing to apply. The PASS label means that the record describes the amendment correctly. Both can be true together. Two smaller objections are also right: the title says articles 2 to 8, although article 4 adds a real exception for temporary high-voltage lines, and the record leaves the start date open although article 36 gives the first day of the second month after the month of publication, which is 1 October 2026. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-b6494cca92baa8a439809ddd-INITIAL_REVIEW-gpt62-lr7-agent19-20261217.json": "It confirmed the listed substitutions and the unchanged four metres, but could not check the subject of each clause without Book 3. That text is now archived and shows that the clauses are the same. Its REJECT rests on relevance, not on an error in the record.",
+    "docs/legal-knowledge/review/results/lp-269b0afffed343723ea34700-INITIAL_REVIEW-claude-20261223-rev832.json": "It compared every replaced phrase with Book 3 and found only changes of Dutch wording; my own comparison gives the same result. It also rightly said that article 4 does not fit the title. It chose REJECT because a change without a new rule gives a company nothing to apply.",
+    "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json": "It found the description correct and noted the same title problem and the same missing date, which the text confirms. It chose PASS because it judged correctness and did not count relevance against the record. Its remark that the old wording needs the 2023 amending decree is too cautious, because Book 3 version 05 lists that decree among the changes already worked in."
+  },
+  "evidence": [
+    {
+      "passageId": "p-8c15d628bfbb8220527bb507",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 2 of the royal decree of 20 July 2026",
+      "passageSha256": "22f4604f7bc8f2af8c3000211cd7076f1cd7a4d36a6073e7816c5dc16bc50a2a"
+    },
+    {
+      "passageId": "p-834d3f92542077d599b40ae9",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 5 of the royal decree: the four metres",
+      "passageSha256": "fb7f8077360134c075ffef5f23a376bf4b8905fba1b928ab7aa9549496d82904"
+    },
+    {
+      "passageId": "p-8e019539eb8b91450c2e7f71",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 4 of the royal decree: exception for temporary lines",
+      "passageSha256": "d72c9a589be5bba52b5e0fa9dc2c07f811efe5e126ef3323cd27d3b6689e461f"
+    },
+    {
+      "passageId": "p-945a6082fd5f8b6b307e550a",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "sourceSha256": "5da9ae88167fe3001b5931d3ad3311ed52eb145162ef40655632686ccecf71b9",
+      "versionId": "",
+      "provision": "AREI Book 3, subsection 7.1.3.6, text before the change",
+      "passageSha256": "2bc42c62e7a8855b3f09dd1af8893486f03a6f9177cf08668d82333a96ced5f8"
+    },
+    {
+      "passageId": "p-22a5f98a03a3ce1da345486c",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 36 of the royal decree of 20 July 2026: entry into force",
+      "passageSha256": "06d139073342cd86ebc11859b6665692758625e4bb2838ca5082ce5375247d1d"
+    }
+  ],
+  "blockers": []
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2",
   "kind": "threshold",
   "title": "Energiebesluit art. 9.3.1 §§2–5 (version from 1 September 2026): 5% renewable share for qualifying whole-building large-unit transfers and date-dependent labels for partial/mixed small-unit transfers",
@@ -230,7 +230,8 @@
   "limitations": [
     "flemish-nonresidential-renovation-obligation is a text-only snapshot of a Vlaanderen.be web page (authority INSTRUCTION): government guidance, not a legal instrument. It cannot change what the law requires; the snapshot date and whether the page was changed since were not verified.",
     "Context from the Energiebesluit (flemish-energy-decree-2010, Codex Vlaanderen, LEGISLATION): art. 9.3.1 in its archived version from 1 September 2026 (§ 4 likewise) and art. 9.3.3 in its version from 1 January 2022; whether that version is in force unchanged on 9 December 2026 was not verified.",
-    "The earlier guidance-based alternative and incomplete date bands are replaced by the archived statutory text. The 5% calculation methodology, other §2 category, transfers involving changes of destination or splitting/merger, and statutory exceptions are separate context. Prior review remains in git history. No compliance determination; independent review required."
+    "The earlier guidance-based alternative and incomplete date bands are replaced by the archived statutory text. The 5% calculation methodology, other §2 category, transfers involving changes of destination or splitting/merger, and statutory exceptions are separate context. Prior review remains in git history. No compliance determination; independent review required.",
+    "LR5 improvement 2026-12-24: split into lk-a9d363f1-98f7-4f42-b5a7-414d97c6654b (art. 9.3.1, § 4, 5% renewable share, with the § 5 exception) and lk-ffc94f5c-fdc7-4a45-aae4-585209748dc7 (art. 9.3.1, § 2, second paragraph, b), label schedule, with the § 3 option and the § 5 exception); this record keeps its original text, evidence and history and is no longer the current statement."
   ],
   "secondOpinions": [
     {
@@ -252,5 +253,13 @@
       "report": "docs/legal-knowledge/research-results/p1-111-115-followup.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two independent thresholds of art. 9.3.1 with different addressees and measures (the § 4 5% renewable share for large units forming a building transferred as a whole, and the § 2, second paragraph, b) label schedule for small units in buildings not transferred as a whole or not wholly non-residential); two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-133af7c10493d811b8c6162c) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-a9d363f1-98f7-4f42-b5a7-414d97c6654b",
+      "lk-ffc94f5c-fdc7-4a45-aae4-585209748dc7"
+    ]
+  }
 }

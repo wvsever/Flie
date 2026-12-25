@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-619c2aa52a4f25821e47585ac80c038d11d1a3a38ea506428f27ead764a68c90",
+        "assessmentSha256": "619c2aa52a4f25821e47585ac80c038d11d1a3a38ea506428f27ead764a68c90",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json"
+      },
+      {
+        "assessmentId": "qa-6a2d432b8bd1b144cfe00262af4e110a848a491e429199090320a83ed046cb1c",
+        "assessmentSha256": "6a2d432b8bd1b144cfe00262af4e110a848a491e429199090320a83ed046cb1c",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-6daf9dccdddfdc9010bca87b-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      },
+      {
+        "assessmentId": "qa-cc6b6aca5d3acd1cfbf9bdd074d9d6d0724c392e01a2bf3f32289dd70497f913",
+        "assessmentSha256": "cc6b6aca5d3acd1cfbf9bdd074d9d6d0724c392e01a2bf3f32289dd70497f913",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "1c7576954a05d3af749a4f54dc104e9715e09796f554e9f67bb67397817103b8",
+    "propositionId": "lk-ced3709d-cd82-46de-a66f-9f378cfa6a62",
+    "results": [
+      {
+        "completedAt": "2026-12-17T16:27:19Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "fd4897024557c7a137251d2d6789ec440101c6904e1a7f37e214767c0d8c3e5c",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-6daf9dccdddfdc9010bca87b-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "f0b82e4f7cb9bc57da3e17f96661bb2a688a4fcf6fe63262b1e4536db29df5c9",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      },
+      {
+        "completedAt": "2026-12-24T21:47:17Z",
+        "disposition": "PASS",
+        "itemSha256": "3ac73d6429fdced2acc2277357e2548f81d4696e683e0b8c570e1d3753e23836",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json",
+        "resultSha256": "67440c60c969f0c952b6fb260201a781814dba490d6af55e31ba7c6cb164c5e1",
+        "reviewerSession": "claude-20261224-rv365b"
+      },
+      {
+        "completedAt": "2026-12-14T19:32:34.196Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "ce59d23729063f68bc70ab55c1e5a20f8aba38da50b46380909908f81c2222c4",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "1e05948b66f7256e7654b843e969cacd07a480eeed2798769274951cc1a65db1",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-81813769ce83db0f2373484a",
+  "fence": 2491,
+  "reviewerSession": "claude-20261224-rc365b",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["SCOPE", "MATERIALITY", "EVIDENCE_AVAILABILITY", "REVIEW_PHASE"],
+  "scope": "Article 4.1.22/2 of the Flemish Energy Decree in the archived Codex copy (version from 16 June 2021), and Energy Decision articles 3.1.52 §1 and 3.1.55. Not assessed: authentic publication and the full amendment chain (the version dates are Codex metadata), duplicates in the whole corpus, and use in a real case.",
+  "conclusion": "The article supports the duty of the network operator, the limit below 56 kVA, the listed cases and the temporary meter. The reviews differ on how much a selective list may leave out. The first calls the omissions MAJOR: budget meters, pilot meters and the production meter at the user's cost. The text confirms all three, but the record says openly that its list is selective, so the third review treats them as information only. The second review objects that the 10 kVA limit is missing. That is wrong for the record as a whole: the quantities field states it, although the action does not. The third review rightly says that the title should speak of major renovation and that the Energy Decision contains timing rules. The labels thus reflect completeness, evidence and match with the text. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "It finds the thresholds supported but the list of cases incomplete. Points 4° and 6° and the second paragraph of the article confirm this, including the cost for the user. It rates the gap MAJOR and wants the full list or a clear narrow subset, so it chooses INCOMPLETE although the limitation already calls the list selective.",
+    "docs/legal-knowledge/review/results/lp-6daf9dccdddfdc9010bca87b-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "It says the 10 kVA maximum is not specified. The record contradicts this: its quantities field gives 'maximum AC capacity 10 kVA', and only the action leaves it out. Its other finding is the unverified legal force, which mainly explains INCOMPLETE.",
+    "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json": "It passes because the duty, limits, cases and temporary meter match. Its objection to the title is confirmed, since point 1° covers only major renovation. Its reference to the Energy Decision is confirmed too: article 3.1.52 sets 1 July 2029 as the end date for active small-consumption meters. It accepts the omissions because the record calls its list selective."
+  },
+  "evidence": [
+    {
+      "passageId": "p-ea63dd46e505626028aa6840",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1426132",
+      "provision": "Article 4.1.22/2 of the Energy Decree: priority cases for digital meters",
+      "passageSha256": "648860cb2e0b54507c9e434504d66f723cf2f30240b132174cdfe68d36beba89"
+    },
+    {
+      "passageId": "p-96ce467628c187ad2341cc3e",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "versionId": "1545948",
+      "provision": "Article 3.1.52 §1 of the Energy Decision: timing of the installation of digital meters",
+      "passageSha256": "a4a033c034ad5a2d8518cfb159020abdcadcb843c7fc37e83f9fb55a6572df84"
+    },
+    {
+      "passageId": "p-161b068f659f8e363058334a",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "versionId": "1482754",
+      "provision": "Article 3.1.55 of the Energy Decision: requests for a digital meter",
+      "passageSha256": "6710dc3b865d5eba4b9514c722658cf643ff6ca5ea10f88203664761149ebe30"
+    }
+  ],
+  "blockers": []
+}

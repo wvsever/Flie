@@ -212,3 +212,34 @@ describe('evidence', () => {
     expect(states(unknown)['kim safety.basic-safety']).toBe('not-recorded');
   });
 });
+
+describe('hazardous products in the dossier (BC49, ADR 0114)', () => {
+  const people = [person('home', 'own', 'domestic')];
+  const foam = {
+    name: 'Foam',
+    diisocyanates: 'yes',
+    sheetOn: '2025-05-01',
+    hasSheet: true,
+  } as const;
+
+  it('lists each product by its sheet, and says when no product is recorded', () => {
+    expect(states({ ...base, products: [] })['site product-sheet']).toBe('not-recorded');
+    const lines = evidence({
+      ...base,
+      products: [foam, { ...foam, name: 'Glue', sheetOn: null, hasSheet: false }],
+    }).filter((line) => line.item === 'product-sheet');
+    expect(lines.map((line) => [line.detail, line.state, line.days.length])).toEqual([
+      [['Foam'], 'recorded', 1],
+      [['Glue'], 'not-recorded', 0],
+    ]);
+    expect(Object.keys(states(base))).not.toContain('site product-sheet');
+  });
+
+  it('asks the diisocyanate training only while such a product is recorded', () => {
+    const key = 'home safety.diisocyanate-training';
+    expect(states({ ...base, people, products: [foam] })[key]).toBe('not-recorded');
+    expect(
+      states({ ...base, people, products: [{ ...foam, diisocyanates: 'unknown' }] })[key],
+    ).toBeUndefined();
+  });
+});

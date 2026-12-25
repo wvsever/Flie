@@ -5,6 +5,7 @@ import {
   inject,
   input,
   signal,
+  type OnDestroy,
   type OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -19,6 +20,8 @@ import {
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
+import { AccountCache } from '../offline/account-cache';
+import { keepSite, knownSites } from '../offline/known-sites';
 import { Session } from '../session/session.service';
 import { EndDate } from '../shared/end-date';
 import { SiteQr } from '../shared/site-qr';
@@ -29,12 +32,20 @@ import { SiteCrewMessages } from './site-crew-messages';
 import { SiteDeclarations } from './site-declarations';
 import { SiteDossierCard } from './site-dossier';
 import { SiteRegionalRules } from './site-regional-rules';
+import { RULE_CARDS, RULE_CARD_NAMES } from './site-rule-card';
 import { SitePublicContractCard } from './site-public-contract';
 import { SiteRegionCard } from './site-region';
 import { SiteSafetyCard } from './site-safety';
 import { SiteCoordinationCard } from './site-coordination';
+import { SiteInspectionRepairs } from './site-inspection-repairs';
+import { SiteProducts } from './site-products';
 import { SiteSafetyRecords } from './site-safety-records';
+import { SiteWasteRemovals } from './site-waste-removals';
+import { SiteWorksDeclarationCard } from './site-works-declaration';
 import { SiteZoneCard } from './site-zone';
+import { SiteConditionLink } from './site-condition-link';
+import { SiteOffline } from './site-offline';
+import { SiteLogLinks } from './site-log-links';
 import { SiteSnags } from './site-snags';
 import { SitePermits } from './site-permits';
 import { SiteWorkOrders } from './work-orders';
@@ -52,13 +63,20 @@ import { localToday } from '../shared/today';
     SiteDossierCard,
     SiteRegionalRules,
     SitePublicContractCard,
+    SiteWorksDeclarationCard,
     SiteCrewMessages,
     SiteQr,
     SiteRegionCard,
     SiteSafetyCard,
+    SiteInspectionRepairs,
+    SiteProducts,
     SiteSafetyRecords,
+    SiteWasteRemovals,
     SiteCoordinationCard,
     SiteZoneCard,
+    SiteConditionLink,
+    SiteLogLinks,
+    SiteOffline,
     SiteSnags,
     SiteWorkOrders,
     SitePermits,
@@ -84,6 +102,9 @@ import { localToday } from '../shared/today';
       @if (error(); as error) {
         <p class="notice notice-error" role="alert">{{ error }}</p>
       }
+      @if (offlineSite(); as site) {
+        <div class="col col-main"><flie-site-offline [site]="site" /></div>
+      }
       @if (site(); as site) {
         <header class="page-header">
           <h1>{{ site.label }}</h1>
@@ -100,6 +121,14 @@ import { localToday } from '../shared/today';
             <a class="btn" [routerLink]="['/sites', site.id, 'weather-stop']">{{
               i18n.t('sites.weatherStop')
             }}</a>
+            <a class="btn" routerLink="/shortcomings" [queryParams]="{ site: site.id }">{{
+              i18n.t('shortcoming.title')
+            }}</a>
+            @if (site.projectId !== null) {
+              <a class="btn" [routerLink]="['/projects', site.projectId, 'stop']">{{
+                i18n.t('stop.title')
+              }}</a>
+            }
           </p>
           <nav class="jump-links" [attr.aria-label]="i18n.t('sites.jumpTo')">
             @for (jump of jumps(); track jump.id) {
@@ -163,6 +192,14 @@ import { localToday } from '../shared/today';
             [siteActive]="site.state === 'active'"
           />
 
+          <flie-site-inspection-repairs [siteId]="site.id" />
+
+          <flie-site-products
+            [siteId]="site.id"
+            [canManage]="admin()"
+            [siteActive]="site.state === 'active'"
+          />
+
           <flie-site-coordination
             [siteId]="site.id"
             [address]="site.address"
@@ -170,9 +207,22 @@ import { localToday } from '../shared/today';
             [canManage]="admin() && site.state === 'active'"
           />
 
+          @if (site.state === 'active') {
+            <flie-site-works-declaration [siteId]="site.id" [projectId]="site.projectId" />
+          }
+
           <flie-site-public-contract [siteId]="site.id" [projectId]="site.projectId" />
 
           <flie-site-regional-rules [site]="site" (shownRules)="regionalRules.set($event)" />
+
+          <flie-site-waste-removals
+            [siteId]="site.id"
+            [siteLabel]="site.label"
+            [region]="site.region"
+            [canManage]="admin()"
+            [siteActive]="site.state === 'active'"
+            (shown)="wasteRegister.set($event)"
+          />
 
           <flie-site-dossier [siteId]="site.id" />
 
@@ -183,6 +233,10 @@ import { localToday } from '../shared/today';
             [siteActive]="site.state === 'active'"
             [photosShareable]="admin() && site.projectId !== null"
           />
+
+          <flie-site-condition-link [siteId]="site.id" />
+
+          <flie-site-log-links [siteId]="site.id" [country]="site.country" [region]="site.region" />
 
           <flie-site-snags
             [siteId]="site.id"
@@ -281,11 +335,12 @@ import { localToday } from '../shared/today';
     </div>
   `,
 })
-export class SiteDetail implements OnInit {
+export class SiteDetail implements OnInit, OnDestroy {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   private readonly session = inject(Session);
   private readonly company = inject(CompanyProfile);
+  private readonly cache = inject(AccountCache);
 
   /** Bound from the route parameter. */
   readonly id = input.required<string>();
@@ -294,6 +349,8 @@ export class SiteDetail implements OnInit {
 
   /** The regional rules shown, as their card reports them once the server answered. */
   protected readonly regionalRules = signal<readonly string[]>([]);
+  /** Whether the company keeps waste removals here, as their card reports (BC52). */
+  protected readonly wasteRegister = signal(false);
 
   /** The cards of this page, in order, each by its heading's id; a card not shown is skipped. */
   protected readonly jumps = computed(() => {
@@ -304,6 +361,7 @@ export class SiteDetail implements OnInit {
       { id: 'site-messages-heading', label: 'crewMessages.siteTitle' },
       { id: 'site-safety-heading', label: 'siteSafety.title' },
       { id: 'safety-records-heading', label: 'safetyRecords.title' },
+      { id: 'site-products-heading', label: 'siteProducts.title' },
       { id: 'site-coordination-heading', label: 'coordination.title' },
       ...(this.regionalRules().includes('asbestos')
         ? [{ id: 'site-asbestos-heading', label: 'siteAsbestos.jump' as const }]
@@ -320,8 +378,18 @@ export class SiteDetail implements OnInit {
       ...(this.regionalRules().includes('flemish-crusher')
         ? [{ id: 'site-crusher-heading', label: 'siteCrusher.jump' as const }]
         : []),
-      ...(this.regionalRules().includes('brussels-waste')
+      ...(this.regionalRules().some((rule) => rule.endsWith('-waste'))
         ? [{ id: 'site-waste-heading', label: 'siteWaste.jump' as const }]
+        : []),
+      ...(this.regionalRules().includes('finds')
+        ? [{ id: 'site-finds-heading', label: 'siteFinds.jump' as const }]
+        : []),
+      ...RULE_CARD_NAMES.filter((rule) => this.regionalRules().includes(rule)).map((rule) => ({
+        id: `site-${rule}-heading`,
+        label: `${RULE_CARDS[rule].name}.title` as const,
+      })),
+      ...(this.wasteRegister()
+        ? [{ id: 'waste-removals-heading', label: 'waste.title' as const }]
         : []),
       { id: 'site-dossier-heading', label: 'siteDossier.title' },
       { id: 'site-wo-heading', label: 'workOrders.title' },
@@ -344,6 +412,8 @@ export class SiteDetail implements OnInit {
     heading.focus({ preventScroll: true });
   }
   protected readonly site = signal<Worksite | null>(null);
+  /** The site as this phone knows it, while the page cannot be read (ADR 0175). */
+  protected readonly offlineSite = signal<Worksite | null>(null);
   protected readonly assignments = signal<Assignment[]>([]);
   protected readonly workers = signal<Worker[]>([]);
   protected readonly activeWorkers = computed(() =>
@@ -357,22 +427,49 @@ export class SiteDetail implements OnInit {
   protected readonly startsOn = signal('');
   protected readonly today = computed(() => localToday(this.company.timeZone()));
 
+  private readonly onOnline = (): void => {
+    if (this.offlineSite() !== null) void this.run(() => this.load());
+  };
+
+  ngOnDestroy(): void {
+    window.removeEventListener('online', this.onOnline);
+  }
+
   ngOnInit(): void {
+    window.addEventListener('online', this.onOnline);
     this.startsOn.set(this.today());
     void this.run(() => this.load());
   }
 
   private async load(): Promise<void> {
-    const [site, crew, workers] = await Promise.all([
+    let answers;
+    try {
+      answers = await this.read();
+    } catch (error: unknown) {
+      const known =
+        error instanceof ApiError && error.status === 0 && this.site() === null
+          ? (await knownSites(this.cache)).find(({ id }) => id === this.id())
+          : undefined;
+      if (known === undefined) throw error;
+      this.offlineSite.set(known);
+      return;
+    }
+    const [site, crew, workers] = answers;
+    this.offlineSite.set(null);
+    this.site.set(site);
+    void keepSite(this.cache, site);
+    this.assignments.set(crew.assignments);
+    this.workers.set(workers.workers);
+  }
+
+  private read(): Promise<[Worksite, { assignments: Assignment[] }, { workers: Worker[] }]> {
+    return Promise.all([
       this.api.get<Worksite>(`/worksites/${this.id()}`),
       this.api.get<{ assignments: Assignment[] }>(`/worksites/${this.id()}/assignments`),
       this.admin()
         ? this.api.get<{ workers: Worker[] }>('/workers')
         : Promise.resolve({ workers: [] }),
     ]);
-    this.site.set(site);
-    this.assignments.set(crew.assignments);
-    this.workers.set(workers.workers);
   }
 
   protected replaceSite(site: Worksite): void {

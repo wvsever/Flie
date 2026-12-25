@@ -72,3 +72,7 @@ Accepted by the agent on 23 December 2026 with [ADR 0068's amendment of the same
 
 - **One list.** A tax code recorded on Quotations can be chosen on an invoice line and the other way round. It has a label, a rate, an optional statement printed on invoices, and `active` in place of `archived`. The label and rate still never change. The list, its table and migration 0101 are described in ADR 0068's amendment.
 - **Billing.** An invoice line can bill a line of the newest accepted version. `sourceLineId` is followed back to the first version, so what was billed carries over an amendment. The shape of `QuotationLine` is unchanged, and nothing is written to a quotation when it is billed.
+
+## Amendment: extra work the customer answers (24 December 2026)
+
+A quotation can be marked as extra work for one customer ([ADR 0163](0163-extra-work-approved-by-the-customer.md)). Their answer in the customer area moves a sent version to accepted or rejected as the office's own move does, with `decidedBy` null. The office can still record the answer itself.

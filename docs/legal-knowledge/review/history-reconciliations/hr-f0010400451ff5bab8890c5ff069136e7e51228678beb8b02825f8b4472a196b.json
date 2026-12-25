@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-dd3f63e171c3313806db83486c0ad06808936c3532bf81ec15ea23df90dde363",
+        "assessmentSha256": "dd3f63e171c3313806db83486c0ad06808936c3532bf81ec15ea23df90dde363",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-cf262d4eb6b4d3026306cfdd-INITIAL_REVIEW-claude-20261224-rv365a.json"
+      },
+      {
+        "assessmentId": "qa-e87fa8a0a6738e646417fdac34dcde2eba5cae5543bcb0f27662bbf6aa6da537",
+        "assessmentSha256": "e87fa8a0a6738e646417fdac34dcde2eba5cae5543bcb0f27662bbf6aa6da537",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      },
+      {
+        "assessmentId": "qa-f09833786ea42fa837f226da8aaeafb7e3d4b21e8d86c0971f607d8cffd880f1",
+        "assessmentSha256": "f09833786ea42fa837f226da8aaeafb7e3d4b21e8d86c0971f607d8cffd880f1",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-dc15c4edf529a3d460cfafd5-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "d3aed9dddb62a671c4a58436436afd9137858c73baf63e35abc3244918f3718e",
+    "propositionId": "lk-02b5a13e-f524-4f4e-a43a-522b45d09969",
+    "results": [
+      {
+        "completedAt": "2026-12-24T21:31:21Z",
+        "disposition": "PASS",
+        "itemSha256": "6050bc5d733f566c15c596bf0f5aa0f466e3a135ad171f7e30cb0100b4c04dd9",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-cf262d4eb6b4d3026306cfdd-INITIAL_REVIEW-claude-20261224-rv365a.json",
+        "resultSha256": "30924186772ef740a92c554e2e963096e8b1674b976d75206622ac82f86b3397",
+        "reviewerSession": "claude-20261224-rv365a"
+      },
+      {
+        "completedAt": "2026-12-17T21:56:38Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "9901c08b3db0bc099276d16bc5139330cd9ee43ff5fe830e592c8f4cf10a3f35",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-dc15c4edf529a3d460cfafd5-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "ff062d4da3d21c8365eb4d2f7284062524fc00c26b3423b1f336b75b71b21634",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      },
+      {
+        "completedAt": "2026-12-14T19:32:34.196Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "2c3f0f6cbd5e47dd98d0d2a110817f0cfc55b0721ae8f2e810bfdbc875ddd19f",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "1e05948b66f7256e7654b843e969cacd07a480eeed2798769274951cc1a65db1",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-2132988e47dde934ed00257a",
+  "fence": 2493,
+  "reviewerSession": "claude-20261224-rc365a",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["SCOPE", "EVIDENCE_AVAILABILITY", "MATERIALITY", "REMEDIATION_STRATEGY"],
+  "scope": "Flemish Energy Decree (flemish-energy-decree-2009), article 9.1.4 in full and article 9.1.1, archived Codex versions starting 21 March 2026 and 14 June 2022. The GDPR and the implementing loan and retention rules were not examined. Not assessed: authentic publication, the amending acts and legal force on any date; the version dates are Codex metadata.",
+  "conclusion": "The reviews do not dispute the list itself. Article 9.1.4 §1, points 3 to 6, lets energy houses request and process real rights, building data and data on the works, including invoices, for their loan task. They differ on what the record must also say. The continuation of §1 confirms the safeguards named on 14 December: the Government decides which data belong to which type of loan, only the status of a disabled person may be processed, the energy house is controller, and the Government sets a retention period of at most thirty years. The record leaves these out of its operative fields. Its limitations do name the open subjects, but not what the rules are. One review treats that gap as major, one lists the safeguards but objects only to unproven current force, and one treats the loan-type condition as a minor omission. The words of the record are therefore supported but incomplete. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "It found the safeguards of §1 missing and called this major. The archived text confirms each of them: necessity under point 7, a Government decision per loan type, status only for disability, the energy house as controller and a maximum of thirty years. It is only partly right about the limitations, which do warn that purpose, loan type, minimisation and retention still have to be read. INCOMPLETE follows from the weight it gives to that gap.",
+    "docs/legal-knowledge/review/results/lp-dc15c4edf529a3d460cfafd5-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "It describes the same safeguards correctly in its notes but makes no finding of them. Its only finding is that present legal force is not shown, which is right for this archive. INCOMPLETE here rests on missing publication evidence, not on an error in the wording.",
+    "docs/legal-knowledge/review/results/lp-cf262d4eb6b4d3026306cfdd-INITIAL_REVIEW-claude-20261224-rv365a.json": "It found the enumeration correct and passed it, with a minor finding that the Government decision per loan type is missing. The text confirms that finding. It does not mention in its findings that the disability limit and the retention maximum are missing too, so its label reflects a narrower test: whether what is stated is right."
+  },
+  "evidence": [
+    {
+      "passageId": "p-63acf5654125526d28906da7",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1540857",
+      "provision": "Article 9.1.4, paragraph 1, points 1 to 6: data that energy houses may process for loans",
+      "passageSha256": "abe15338a5a1c6a232c6bc89a8269d319295fc8e8beb2309e9bb5055f8b70db0"
+    },
+    {
+      "passageId": "p-e68f5dee88768b24f2583436",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1540857",
+      "provision": "Article 9.1.4, paragraph 1, point 7 and following: loan types, disability status, controller, retention maximum",
+      "passageSha256": "458583605cdc94a83557246ebc1b5913f46f534115b8decb15ebb01f3328e2d4"
+    },
+    {
+      "passageId": "p-d9c3f983b90c968cc3232d7d",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1450013",
+      "provision": "Article 9.1.1: tasks of the energy houses",
+      "passageSha256": "ea7c44c2303aa67e17f265921dd8bfb6f3c4ff39106c890d4c4923c55d0d3923"
+    }
+  ],
+  "blockers": []
+}

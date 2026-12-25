@@ -228,7 +228,12 @@ export interface AbsenceDay {
   readonly workerId: string;
   readonly workerName: string;
   readonly date: string;
+  readonly worksiteId: string;
   readonly siteLabel: string;
+  /** The worker's employer on that day, or null when no engagement is recorded. */
+  readonly employerName: string | null;
+  /** Recorded as other staff than manual (ADR 0050). */
+  readonly otherStaff: boolean;
   readonly kind: AbsenceKind;
   readonly weather: StopWeather;
   readonly planned: readonly TimeRange[];
@@ -242,16 +247,21 @@ export function absenceDays(stops: readonly WeatherStop[]): AbsenceDay[] {
     .flatMap((stop): AbsenceDay[] => {
       const kind = absenceKind(stop);
       if (kind === null || stop.withdrawn) return [];
-      return stop.workers.map(({ workerId, workerName, planned, recorded }) => ({
-        workerId,
-        workerName,
-        date: stop.date,
-        siteLabel: stop.siteLabel,
-        kind,
-        weather: stop.weather,
-        planned,
-        worked: recorded.length > 0,
-      }));
+      return stop.workers.map(
+        ({ workerId, workerName, employerName, otherStaff, planned, recorded }) => ({
+          workerId,
+          workerName,
+          date: stop.date,
+          worksiteId: stop.worksiteId,
+          siteLabel: stop.siteLabel,
+          employerName,
+          otherStaff,
+          kind,
+          weather: stop.weather,
+          planned,
+          worked: recorded.length > 0,
+        }),
+      );
     })
     .sort((a, b) => a.date.localeCompare(b.date));
 }

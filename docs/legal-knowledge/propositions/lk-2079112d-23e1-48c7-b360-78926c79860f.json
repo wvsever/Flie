@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2079112d-23e1-48c7-b360-78926c79860f",
   "kind": "threshold",
-  "title": "VLAREMA art. 2.3.2.1 § 2 (version from 29 June 2024) with art. 1.2.1 § 2, 3°: asphalt granulate (from breaking up or milling asphalt pavements), recycled bituminous granulates and asphalt screening sand need not meet the mineral-oil total concentration, but must meet the PAH limits of annex 2.3.2.A, checked with the PAK spray test; a yellow colouring means the limits are not met, an unclear colouring may be confirmed by infrared spectroscopy and, in case of doubt, by GC-MS chemical analysis",
+  "title": "VLAREMA art. 2.3.2.1 § 2 (version from 29 June 2024) with art. 1.2.1 § 2, 3° (version from 23 July 2026), supplementing lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e, which states the § 2 derogation for asphalt materials: asphalt granulate is granulate from breaking up or milling asphalt pavements; the PAH totals of annex 2.3.2.A that apply to it may also be tested qualitatively with infrared spectroscopy without a prior pak-spray test (clear peaks mean the limits are deemed not met); and the unit regulation for recycled aggregates sets the test method and the conformity check of the pak-spray test",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -45,42 +45,55 @@
       "versionStart": "2026-07-23",
       "versionEnd": "",
       "quote": "3° asfaltgranulaat : granulaat dat afkomstig is van de opbraak of het frezen van asfaltverhardingen;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-b3e93b9f9c477fbc54db8730",
+      "versionId": "1499125",
+      "versionStart": "2024-06-29",
+      "versionEnd": "",
+      "quote": "Er mag kwalitatief getest worden met infraroodspectroscopie zonder voorafgaande pak-spraytest."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-b3e93b9f9c477fbc54db8730",
+      "versionId": "1499125",
+      "versionStart": "2024-06-29",
+      "versionEnd": "",
+      "quote": "Het eenheidsreglement voor gerecycleerde granulaten vermeldt de proefmethode en de conformiteitscontrole van de pak-spraytest"
     }
   ],
   "actor": {
-    "text": "The producer of asphalt granulate or other recycled bituminous granulate for use as building material, and indirectly a road-works contractor whose milled asphalt is processed.",
+    "text": "The producer of asphalt granulate, recycled bituminous granulate or asphalt screening sand intended as raw material for use as building material.",
     "evidenceIds": ["e1", "e4"]
   },
   "action": {
-    "text": "Shows that the asphalt-derived material meets the PAH total concentrations of annex 2.3.2.A, using the PAK spray test.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "May test the PAH totals of annex 2.3.2.A qualitatively with infrared spectroscopy without a prior pak-spray test, and applies the test method and conformity check of the pak-spray test set in the unit regulation for recycled aggregates.",
+    "evidenceIds": ["e3", "e5", "e6"]
   },
   "conditions": [
     {
-      "text": "Asphalt granulate means granulate from breaking up or milling asphalt pavements.",
+      "text": "Asphalt granulate means granulate from breaking up or milling asphalt pavements (art. 1.2.1 § 2, 3°).",
       "evidenceIds": ["e4"]
     },
     {
-      "text": "A yellow colouring in the PAK spray test means the limits are deemed not met.",
-      "evidenceIds": ["e2"]
-    },
-    {
-      "text": "An unclear colouring may be confirmed by infrared spectroscopy (clear peaks mean not met); infrared may also be used without a prior spray test; in case of doubt a GC-MS chemical analysis decides.",
+      "text": "If the infrared spectroscopy shows clear peaks, the limits are deemed not met.",
       "evidenceIds": ["e3"]
     }
   ],
-  "exceptions": [
-    {
-      "text": "These materials need not meet the total concentration for mineral oil.",
-      "evidenceIds": ["e1"]
-    }
-  ],
+  "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6…ab20b5a); art. 2.3.2.1 is shown in its version 'vanaf 2024-06-29' and art. 1.2.1 in its version from 23 July 2026. Annex 2.3.2.A and the unit regulation for recycled aggregates (test method) were not read.",
+    "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6…ab20b5a); art. 2.3.2.1 is shown in a single version 'vanaf 2024-06-29' (Codex version 1499125) with no end date and no future version, and art. 1.2.1 in its version from 23 July 2026 (1546414). Annex 2.3.2.A (the PAH totals) and the unit regulation for recycled aggregates (test method and conformity check) were not read here, so neither the limit values nor the test method are restated.",
+    "The § 2 derogation (mineral-oil total not required, PAH totals of annex 2.3.2.A, assessment with the pak-spray test, infrared confirmation and GC-MS counter-test) is stated in the ACTIVE record lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e and is not restated here as a rule; quotations e1 to e3 are kept as context for the supplementing statements.",
     "Tar-containing asphalt is managed as hazardous waste under other provisions not read here; non-tar asphalt rubble is a separate stream under art. 4.3.2 § 1, 25°.",
-    "For Flie: a road-works site could keep the spray-test result supplied by the office or the crusher as a document; Flie does not interpret test results.",
+    "For Flie: a road-works site could keep the spray-test or infrared result supplied by the office or the crusher as a document; Flie does not interpret test results. A road-works contractor whose milled asphalt is processed is concerned only indirectly; the article sets criteria for the material and its producer.",
+    "LR5 improvement 2026-12-24: two blind Opus initial reviews (claude-w25-rev-a and -b, package lp-5bd9dad0b4a14ad01db49aaa) found that this record duplicated the § 2 rule of the ACTIVE record lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e and asked for a merge into it. lk-30ced50c is not assigned to this improvement and cannot receive a MERGED_FROM back-edge here, so this record is narrowed instead to what lk-30ced50c does not hold (the asphalt granulate definition, the infrared test without prior spray test, e5, and the unit-regulation reference, e6), with a DEPENDS_ON edge to it. The actor is limited to the producer; the contractor's relevance is moved to the limitations. Carrying these statements into lk-30ced50c and retiring this record as MERGED remains possible in a later improvement of lk-30ced50c.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -91,14 +104,26 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "f83fb141b2924f6adbb491615c1840c601e9e103467e14f38f7fcf7bfc1ec67e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: VLAREMA art. 2.3.2.1 § 2 (from 29 June 2024) and the definition in art. 1.2.1 § 2, 3° (from 23 July 2026) were read and the quotes match. It applies to a road-works company producing or using asphalt granulate."
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e",
+      "evidenceIds": ["e1", "e2"],
+      "note": "The derogation of art. 2.3.2.1 § 2 itself (no mineral-oil total, PAH totals of annex 2.3.2.A, pak-spray test with infrared confirmation and GC-MS counter-test) is stated in lk-30ced50c; this record adds only the definition of asphalt granulate, the infrared test without prior spray test and the reference to the unit regulation."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-07-23",
+      "evidenceIds": ["e4"],
+      "note": "Start of the archived Codex Vlaanderen version of VLAREMA art. 1.2.1, from which the definition of asphalt granulate is quoted: the latest version start among the quoted passages. Art. 2.3.2.1 is quoted from its version from 29 June 2024, so the rule itself probably applied earlier; the earlier text of the definition is not archived."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

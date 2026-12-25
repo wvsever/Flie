@@ -1,0 +1,122 @@
+/**
+ * What the Overview reminds the office of about money (BC66, BC69, BC70 and BC77; ADRs 0133 to
+ * 0136): counts and days only, never a customer, a supplier or an amount. One call to the database
+ * for all, so the Overview stays cheap. The paperwork that is still open (ADR 0171) comes along;
+ * there a site is named, to link to it. Anyone but an administrator is refused.
+ */
+import type { LocalDate } from '../domain/dates';
+import { hasPermission } from '../domain/roles';
+import { addDays } from '../domain/timesheets';
+import { checkCutoffDay } from '../domain/withholding-checks';
+import { currentChoices, type CompanyChoicesDeps } from './company-choices';
+import type { Actor } from './identity-ports';
+import { firstOpenDay } from './inspection-visits';
+import {
+  openPaperwork,
+  type OpenPaperwork,
+  type PaperworkFound,
+  type PaperworkSources,
+} from './open-paperwork';
+import { undeclaredSince } from './payment-holds';
+import { fail, ok, type Result } from './result';
+import { today, type SiteDeps } from './sites';
+
+/** How many days ahead a supplier invoice or a claim is announced. */
+export const DUE_WITHIN_DAYS = 7;
+export const CLAIM_WITHIN_DAYS = 30;
+
+/** How far ahead the plan is read for the facilities on a site. */
+export const PLAN_AHEAD_DAYS = 14;
+
+/** A site with a facilities card and the people planned per day; the browser counts (BC80). */
+export interface PlannedSite {
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  /** People of other companies, as the office typed them. */
+  readonly others: number;
+  readonly planned: readonly { readonly date: LocalDate; readonly workers: number }[];
+}
+
+export interface OfficeReminders extends OpenPaperwork {
+  /** Customer invoices past their due day, still open and not disputed; 0 while that is off. */
+  readonly lateInvoices: number;
+  /** Quotations waiting for an answer whose day to ask again has come. */
+  readonly quotationsToAsk: number;
+  /** Supplier invoices still open and due within a week, or overdue. */
+  readonly supplierInvoicesDue: number;
+  /** The last days to enter a claim, for open files without one entered; none while that is off. */
+  readonly claimDays: readonly LocalDate[];
+  /**
+   * The first last day of what an inspectorate asked and is still open (BC92, ADR 0159), within
+   * the days a claim is announced or passed; null without one, while that is off or without a key.
+   */
+  readonly inspectionDay: LocalDate | null;
+  /**
+   * The days that letters came by which a creditor claims what the company owes, while the
+   * declaration is still open (BC82, ADR 0158); none while that is off or without a key.
+   */
+  readonly undeclaredHolds: readonly LocalDate[];
+  /** Appliances in the maintenance register (BC57, ADR 0116); 0 while that is off. */
+  readonly maintainedAppliances: number;
+  /**
+   * Pumping jobs of last year a return may be due for before 15 March and nobody checked yet (BC88,
+   * ADR 0152); 0 from that day on, and while that is off.
+   */
+  readonly pumpingReturns: number;
+  readonly plannedSites: readonly PlannedSite[];
+  /** Letters still to send on public works, near or past their last day (BC43, ADR 0097). */
+  readonly publicLetters: number;
+}
+
+export interface OfficeReminderStore {
+  read(days: {
+    readonly today: LocalDate;
+    /** Customer invoices issued before this day are no longer followed. */
+    readonly invoicesSince: LocalDate;
+    readonly dueUntil: LocalDate;
+    readonly claimsUntil: LocalDate;
+  }): Promise<
+    Omit<OfficeReminders, 'inspectionDay' | 'undeclaredHolds' | keyof OpenPaperwork> & {
+      readonly paperwork: PaperworkFound;
+    }
+  >;
+}
+
+export interface OfficeReminderDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {
+  readonly officeReminders: OfficeReminderStore;
+  readonly paperworkSources: PaperworkSources;
+  readonly inspectionVisits: Parameters<typeof firstOpenDay>[0];
+  readonly paymentHolds: Parameters<typeof undeclaredSince>[0];
+}
+
+/** The return is due before 15 March (BC88, ADR 0152). */
+export const pumpingSeason = (day: LocalDate): boolean => day.slice(5) < '03-15';
+
+export async function readOfficeReminders(
+  deps: OfficeReminderDeps,
+  actor: Actor | null,
+): Promise<Result<OfficeReminders>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  if (!hasPermission(actor.role, 'invoices:manage')) return fail({ kind: 'forbidden' });
+  const [choices, day] = await Promise.all([currentChoices(deps.choices), today(deps)]);
+  const { paperwork, ...found } = await deps.officeReminders.read({
+    today: day,
+    invoicesSince: checkCutoffDay(day, choices.paymentYears),
+    dueUntil: addDays(day, DUE_WITHIN_DAYS),
+    claimsUntil: addDays(day, CLAIM_WITHIN_DAYS),
+  });
+  const inspectionDay = choices.inspectionVisits ? await firstOpenDay(deps.inspectionVisits) : null;
+  return ok({
+    ...found,
+    ...(await openPaperwork(paperwork, choices, deps.paperworkSources)),
+    inspectionDay:
+      inspectionDay !== null && inspectionDay <= addDays(day, CLAIM_WITHIN_DAYS)
+        ? inspectionDay
+        : null,
+    undeclaredHolds: choices.paymentHolds ? await undeclaredSince(deps.paymentHolds) : [],
+    maintainedAppliances: choices.maintenanceRegister ? found.maintainedAppliances : 0,
+    lateInvoices: choices.customerPayments ? found.lateInvoices : 0,
+    claimDays: choices.bankruptcyFiles ? found.claimDays : [],
+    pumpingReturns: choices.pumpingLog && pumpingSeason(day) ? found.pumpingReturns : 0,
+  });
+}

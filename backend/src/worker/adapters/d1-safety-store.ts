@@ -12,6 +12,7 @@ import {
   type SafetyKind,
   type SafetyQualification,
   type TemporaryMobile,
+  type TrainingLevel,
 } from '../../domain/safety';
 
 /**
@@ -34,6 +35,7 @@ interface Row {
   valid_until: string | null;
   exemption_reason: string | null;
   exemption_ground: ExemptionGround | null;
+  training_level: TrainingLevel | null;
   withdrawn_on: string | null;
   version: number;
 }
@@ -49,6 +51,7 @@ const toQualification = (r: Row): SafetyQualification => ({
   validUntil: r.valid_until,
   exemptionReason: r.exemption_reason,
   exemptionGround: r.exemption_ground,
+  trainingLevel: r.training_level,
   withdrawnOn: r.withdrawn_on,
   version: r.version,
 });
@@ -62,6 +65,7 @@ const COLUMNS = [
   'valid_until',
   'exemption_reason',
   'exemption_ground',
+  'training_level',
   'withdrawn_on',
 ];
 const values = (q: SafetyQualification): unknown[] => [
@@ -73,6 +77,7 @@ const values = (q: SafetyQualification): unknown[] => [
   q.validUntil,
   q.exemptionReason,
   q.exemptionGround,
+  q.trainingLevel,
   q.withdrawnOn,
 ];
 

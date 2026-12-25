@@ -1,0 +1,704 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6b02edc5747e0e475b2bfeb9",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "4e610ab0d730311df95b43b4a14a86bf54081146",
+  "startedAt": "2026-12-24T04:03:10Z",
+  "completedAt": "2026-12-24T04:07:50Z",
+  "assigned": [
+    "lk-34213295-6ece-421d-85d7-f434d2cef4ab",
+    "lk-3ec51f95-b0b9-4b3e-ace7-08751bd54d26",
+    "lk-4009a054-2ed3-4733-ba50-b711010dfaa1",
+    "lk-43f2f1b0-24a0-4b20-983a-9f331671229f",
+    "lk-56462e53-31b0-4239-975c-26c9e2bcf5c9",
+    "lk-5e377930-6684-40f9-baff-e1dc453e9cbb",
+    "lk-6095ba47-8604-4349-88d0-4bab55e9ce40",
+    "lk-65b93859-8a85-4a37-b0c0-25dec156da2b",
+    "lk-678f460d-4a87-4236-9834-1980e42b62f7",
+    "lk-78b628dd-8992-4475-9c69-3af805912635"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-34213295-6ece-421d-85d7-f434d2cef4ab",
+      "inputSha256": "34cdf5d9da39632c3cd5d762af448bf1dc20c4d6aa19a7149e0fee703577b7ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 65 §5 (validity 1 January-31 December, tacit renewal, college may decide otherwise) and §6 (non-transferable, lapses by law when the holder no longer carries out the works) are kept together; this is a justified non-split because both paragraphs define the status of the same authorisation for the same holder, but the lapse by law is a termination rule, not an exception to the validity period, and 'obligation' fits only the non-transferability.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Move the lapse by law into a condition or consequence rather than exceptions, and consider kind 'reference' or 'prohibition' (non-transferability)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5ca61fa3cab9ad6b1f28a2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ced83d5701e6d405f71fa621",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd63dec8d8070e34a4cbde92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f15bd5ebbd1be7af7dfe25e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "College of mayor and aldermen decision setting the commencement (and any transitional rules) of NINF chapter III under art. 69: not archived, so whether chapter III applies on a given date stays unknown.",
+        "Any later amendment or consolidated version of the Ghent NINF regulation after the archived 2021 text (SHA-256 907f63f1...21d2): none archived; currency after 2021 not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "34cdf5d9da39632c3cd5d762af448bf1dc20c4d6aa19a7149e0fee703577b7ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The holder is a network operator, utility company, public service or their contractor (art. 62 §1), which includes Belgian construction contractors doing utility works on Ghent public domain; chapter III commencement remains unknown, as the record states.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 65 §§5-6 of the archived PDF; chapter III commencement limitation is accurate (art. 69). No other active record states art. 65 §§5-6 (lk-8d2627e4 covers §§1-2)."
+    },
+    {
+      "propositionId": "lk-3ec51f95-b0b9-4b3e-ace7-08751bd54d26",
+      "inputSha256": "c1c5856f5f1e5d6157c8ccd64e00dd4476f1fbb8b15a22ad77d383b7a9057a28",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title is labelled 'art. 69' but also states the art. 68 repeal of the 2003 utility-works regulation and the biennial evaluation; as a reference record on commencement this is acceptable, but the art. 68 repeal is a separate provision.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Label the title 'arts. 68-69' or move the art. 68 repeal to its own reference record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58061a16b7c2c842845af468",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "College of mayor and aldermen decision setting the commencement (and any transitional rules) of NINF chapter III under art. 69: not archived, so whether chapter III applies on a given date stays unknown.",
+        "Any later amendment or consolidated version of the Ghent NINF regulation after the archived 2021 text (SHA-256 907f63f1...21d2): none archived; currency after 2021 not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "c1c5856f5f1e5d6157c8ccd64e00dd4476f1fbb8b15a22ad77d383b7a9057a28",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to utility companies, other clients and their contractors carrying out utility or infrastructure works on Ghent public domain (art. 1), which includes Belgian construction contractors working for them; force after 2021 amendments not verified.",
+        "blind": true
+      },
+      "notes": "Art. 69 text checked in full: in force 1 April 2021 except chapter III, college sets chapter III commencement and may set transitional rules (GIPOD decree example); earlier permits stay valid unless a new decision is needed; biennial evaluation. Art. 68 repeal verified."
+    },
+    {
+      "propositionId": "lk-4009a054-2ed3-4733-ba50-b711010dfaa1",
+      "inputSha256": "f791aa33681e707b0bbe7163f33e62d818a62f75ca0e814c62779fd64e7b3bf6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "'Traffic hindrance' (verkeershinder) is defined in art. 57 and widened by the Ghent interpretative note (hindrance for pedestrians and cyclists needing a safe corridor always counts), which applies to chapter III by art. 62 §3; the record does not point to this definition, and the art. 21 partly derogating provision it refers to concerns bilateral arrangements on signalling-request handling and lets the City always require a signalling permit for certain category 3 works.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation pointing to the art. 57 definition and the Ghent note, and summarise what the art. 21 partly derogating provision actually allows.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d1cfe907fdb9372241dc8396",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e987cb01ddc1c9585b417abb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b3a7fc699131a8d6edd6f5a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "College of mayor and aldermen decision setting the commencement (and any transitional rules) of NINF chapter III under art. 69: not archived, so whether chapter III applies on a given date stays unknown.",
+        "Any later amendment or consolidated version of the Ghent NINF regulation after the archived 2021 text (SHA-256 907f63f1...21d2): none archived; currency after 2021 not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "f791aa33681e707b0bbe7163f33e62d818a62f75ca0e814c62779fd64e7b3bf6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The holder is a network operator, utility company, public service or their contractor (art. 62 §1), which includes Belgian construction contractors doing utility works on Ghent public domain; chapter III commencement remains unknown, as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 63 §3 quote verified; read with art. 62 §§2-3, art. 63 §§1-2, 4, art. 21 and art. 57. Not a duplicate of lk-8ebbf712 (art. 63 §§1, 2 and 4)."
+    },
+    {
+      "propositionId": "lk-43f2f1b0-24a0-4b20-983a-9f331671229f",
+      "inputSha256": "3833893453dbef7ede4655d3fdcbaf31310544f9d7d67003bf6f637d98e03994",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation paraphrases art. 26.3 incompletely (it omits the urgent-works report and the 5-calendar-day operator contact) and states the art. 29 working hours 'per the 6 December 2026 reading in the legal-sources register'; the binding art. 29 text (p-b285d69e351670c4c9e74b50) does say working days 7:00-18:00, so the point should be cited from the regulation, not the register.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite arts. 26.3 and 29 from their own passages or drop the paraphrase.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a40fdfe94250776da4819ed5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-091a92886ab9536122b2c69e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50ecfa17794aec7337e7f871",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58061a16b7c2c842845af468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b285d69e351670c4c9e74b50",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 29 binding text checked for the limitation"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "College of mayor and aldermen decision setting the commencement (and any transitional rules) of NINF chapter III under art. 69: not archived, so whether chapter III applies on a given date stays unknown.",
+        "Any later amendment or consolidated version of the Ghent NINF regulation after the archived 2021 text (SHA-256 907f63f1...21d2): none archived; currency after 2021 not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "3833893453dbef7ede4655d3fdcbaf31310544f9d7d67003bf6f637d98e03994",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The holder is a network operator, utility company, public service or their contractor (art. 62 §1), which includes Belgian construction contractors doing utility works on Ghent public domain; chapter III commencement remains unknown, as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 66 §§3-4 quotes verified. Keeping §3 (information duty, with college exception) and §4 (arts. 28, 29, 34 strictly apply, no exception) together is a justified non-split: same actor and trigger (works under an annual authorisation), both are applicability references."
+    },
+    {
+      "propositionId": "lk-56462e53-31b0-4239-975c-26c9e2bcf5c9",
+      "inputSha256": "14ff753fcf925cd75ba07011db075e12cb1c2625ab6d7a94476e13ca4fd30ac2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-50ecfa17794aec7337e7f871",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58061a16b7c2c842845af468",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "College of mayor and aldermen decision setting the commencement (and any transitional rules) of NINF chapter III under art. 69: not archived, so whether chapter III applies on a given date stays unknown.",
+        "Any later amendment or consolidated version of the Ghent NINF regulation after the archived 2021 text (SHA-256 907f63f1...21d2): none archived; currency after 2021 not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "14ff753fcf925cd75ba07011db075e12cb1c2625ab6d7a94476e13ca4fd30ac2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The holder is a network operator, utility company, public service or their contractor (art. 62 §1), which includes Belgian construction contractors doing utility works on Ghent public domain; chapter III commencement remains unknown, as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 67 read in full; amendment by reasoned decision, amendment/suspension/revocation for repeated breaches, and the notice-of-default and 30-calendar-day defence procedure (limited to suspension or revocation) are correctly stated. One coherent sanction procedure; no split needed."
+    },
+    {
+      "propositionId": "lk-5e377930-6684-40f9-baff-e1dc453e9cbb",
+      "inputSha256": "3c792e1bbcca2dce71550e174e75f1b51ba51de1e78b9d7a771bb5a5b06c17ef",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins at least four independently amendable rules of art. 26.3 with different actors and triggers: the immediate report of urgent works (client, to IPR and police), the site board for every category 3 and urgent work, the contractor's letterbox card on the start day, and the 5-calendar-day direct contact with operators for category 3 works not under an annual authorisation, plus the annual-authorisation carve-out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e7", "e9"],
+          "proposedCorrection": "Split into separate records (urgent-works report; site board; letterbox card; operator contact for category 3 works without annual authorisation) and keep the annual-authorisation carve-out as an exception on each.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The Ghent supplementary provision to art. 26 (p-ebf7f2dbc7f56f0ed74e3fbf) says the adapted rules apply to urgent works and category 3 works 'die geen onderdeel uitmaken van een ruimere aanleg of project'; category 3 work that belongs to a wider project stays under the general art. 26 regime (residents' letter at the latest 7 calendar days before where mobility or access is affected, additional letter for later connections). The record omits this scope limit, so it suggests the start-day card is enough for every category 3 work.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the condition that the art. 26.3 regime covers urgent and category 3 works not part of a wider project or development, with the general art. 26 rules (lk-af5874ec) otherwise.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "No evidence quote contains the '5 kalenderdagen' term (the quoted lines e6 and e7 omit it), the IPR addressee and police duty of the urgent-works report are not quoted, and the title lists the operator contact as if it also applied to urgent works, whereas art. 26.3 limits it to category 3 works not executable under an annual authorisation. Other or additional information conditions may also be set via the permits (art. 26.3, Ghent provision).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "proposedCorrection": "Quote the full sentences, including '5 kalenderdagen' and the IPR/police wording, and restrict the operator-contact clause in the title to category 3 works without an annual authorisation.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f76a9bcdf6b63d95926d69d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bd6e7be8caecfab79431f39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4976ed2df784129f371f56a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7a89f0c957dd015d5487809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7683de519c08418c654d433f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 26 Ghent supplementary provision"
+        },
+        {
+          "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "scope limit: urgent and category 3 works not part of a wider project"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any later amendment or consolidated version of the Ghent NINF regulation after the archived 2021 text (SHA-256 907f63f1...21d2): none archived; currency after 2021 not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "3c792e1bbcca2dce71550e174e75f1b51ba51de1e78b9d7a771bb5a5b06c17ef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to utility companies, other clients and their contractors carrying out utility or infrastructure works on Ghent public domain (art. 1), which includes Belgian construction contractors working for them; force after 2021 amendments not verified.",
+        "blind": true
+      },
+      "notes": "Text of art. 26 (Ghent supplementary provision, 26.1-26.4) read in full. Partial overlap, not a true duplicate: lk-af5874ec states the general art. 26 5-day operator contact; this record states the art. 26.3 variant."
+    },
+    {
+      "propositionId": "lk-6095ba47-8604-4349-88d0-4bab55e9ce40",
+      "inputSha256": "b4943926a4fb637be3e620040b9f3773b91d65a1c2fbb853a88c27c9084be0dc",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 66 §§1-2 is stated as one record although it holds independently amendable rules with different actors and triggers: use limited to permitted works within the holder's own activities and direct liability for subcontractors; showing the authorisation and proof of notification on site; notification of each use within the college's term and registration of urgent works at the latest the day after; prior e-mail consent when the terms cannot be met and reporting a portal failure; and the IPR's power to refuse a use and order immediate removal of signalling (a power of the City, filed under 'exceptions').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split at least into (a) use limits and subcontractor liability, (b) on-site display, (c) notification and urgent-registration deadlines with the late-consent and portal-failure rules, (d) no priority and the IPR refusal/removal power.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The IPR refusal and removal power is a discretionary power of the authority, not an exception to the holder's duty, and kind 'deadline' fits only the notification part.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Record the IPR power as a separate authority-power record or as a consequence; set kind per successor."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f15bd5ebbd1be7af7dfe25e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a6e7707ab7cc4c4298a5711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a40fdfe94250776da4819ed5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-091a92886ab9536122b2c69e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "College of mayor and aldermen decision setting the commencement (and any transitional rules) of NINF chapter III under art. 69: not archived, so whether chapter III applies on a given date stays unknown.",
+        "Any later amendment or consolidated version of the Ghent NINF regulation after the archived 2021 text (SHA-256 907f63f1...21d2): none archived; currency after 2021 not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "b4943926a4fb637be3e620040b9f3773b91d65a1c2fbb853a88c27c9084be0dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The holder is a network operator, utility company, public service or their contractor (art. 62 §1), which includes Belgian construction contractors doing utility works on Ghent public domain; chapter III commencement remains unknown, as the record states.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 66 §§1-2; content is correct; the notification term for planned works is set in each authorisation and is not in the regulation, as the record says."
+    },
+    {
+      "propositionId": "lk-65b93859-8a85-4a37-b0c0-25dec156da2b",
+      "inputSha256": "f5c64d1c18cca5b5d25ce4fc2fb5ecc370af90a2cb101fb1ccccc4fbbbc537ea",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins separate rules of arts. 28 and 29 with different triggers and exceptions: start-up outside peak hours unless no traffic hindrance at the location (art. 29); avoiding site transport in school environments at school times, with its own exceptional City agreement (arts. 28-29); the tractor ban in built-up areas, school environments and school cycle routes (art. 28); use of the higher road network as far as possible and considering water transport, with the client's proof for water-bound sites (art. 28); and keeping site routes clean by covering dusty loads (art. 28, with KB 1 December 1975 art. 45).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into separate records for start-up outside peak hours, school-time transport, tractor ban, routing/water transport and covering of loads; attach the school-time exception only to the school-time record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states that site transport 'uses the higher road network' without the binding 'zoveel mogelijk' (as far as possible) and that the school-time rule yields 'unless the City agrees', omitting 'uitzonderlijk' and the prior discussion with the competent service; the conditions field is more accurate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Align the title with the conditions: 'as far as possible' and 'exceptionally, with the City's agreement after prior discussion with the competent service and flanking safety measures'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-62f487df23fefa1bfcb408c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b285d69e351670c4c9e74b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30c9f7623d98a431c8ad1e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80555a0ddae329c320c2d636",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef260ef3c287ae5df51e714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d7c6a72b01f5aaf54291b50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any later amendment or consolidated version of the Ghent NINF regulation after the archived 2021 text (SHA-256 907f63f1...21d2): none archived; currency after 2021 not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "f5c64d1c18cca5b5d25ce4fc2fb5ecc370af90a2cb101fb1ccccc4fbbbc537ea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to utility companies, other clients and their contractors carrying out utility or infrastructure works on Ghent public domain (art. 1), which includes Belgian construction contractors working for them; force after 2021 amendments not verified.",
+        "blind": true
+      },
+      "notes": "Arts. 28 and 29 Ghent supplementary provisions read in full. Not a duplicate of lk-d6caaf9a (art. 29 working days 7:00-18:00) or lk-f91991fb (art. 28 general execution rules), which state other sentences of the same articles."
+    },
+    {
+      "propositionId": "lk-678f460d-4a87-4236-9834-1980e42b62f7",
+      "inputSha256": "9dcdded6c505d4316f9b633f7eb272d68953655f76f34dfb7ed3ea32e6eda27c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two articles with different actors and triggers: art. 32 (longitudinal borings need the City's permission; pneumatic borings prohibited save exceptional circumstances after consultation and the client's (bouwheer) risk analysis) and art. 39.1 (contractor's damage-prevention measures, 60 cm minimum cover with legal or City-granted exceptions, 30 cm founded edge strip around covers in unpaved verges). Each is independently amendable, and the kind 'prohibition' fits only the pneumatic-boring rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e6", "e8"],
+          "proposedCorrection": "Split into an art. 32 borings record (prohibition) and art. 39.1 records (cover depth with its exceptions; edge strip; damage prevention), each with its own kind.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title lists 'traffic loops' (verkeerslussen) among the damage-prevention points, but the quoted line e9 stops before that word; the article also adds that house connections follow the rules of the art.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Extend e9 to include 'verkeerslussen, …'.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-171393f550d1f238da220974",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1791cc18234c0bde984bcc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dc7c2dcf124da8d3150385f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40ebc12a29a94fcbca3a6684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cc7d3dc0d64284db57099c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62a490f95b10d816b2de4e54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any later amendment or consolidated version of the Ghent NINF regulation after the archived 2021 text (SHA-256 907f63f1...21d2): none archived; currency after 2021 not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "9dcdded6c505d4316f9b633f7eb272d68953655f76f34dfb7ed3ea32e6eda27c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to utility companies, other clients and their contractors carrying out utility or infrastructure works on Ghent public domain (art. 1), which includes Belgian construction contractors working for them; force after 2021 amendments not verified.",
+        "blind": true
+      },
+      "notes": "Arts. 32 and 39.1 (with the Ghent interpretative note) read in full; content correct. No other active record states these rules."
+    },
+    {
+      "propositionId": "lk-78b628dd-8992-4475-9c69-3af805912635",
+      "inputSha256": "ffd752ad5c1004438165d0696c8edf5a3c6f708027fd0c830871926b19e403cf",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 17 is stated as one record although it holds rules with different actors and triggers: the utility company's duty to submit category 1, 2 and specific works before execution; the filing moment after the GIPOD synergy answer period; the City's answer term and its extension; what the applicant does when no answer comes; the incomplete-request rule; the one-year start rule with extension or new request; and reporting changes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e10", "e12", "e14"],
+          "proposedCorrection": "Split at least into (a) the submission duty and filing moment, (b) the City's answer term, extension and no-answer rule, (c) the incomplete-request rule, (d) the one-year start rule, (e) reporting changes.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Art. 17 says each municipality chooses one of the two systems ('Elke gemeente kiest één van beide systemen'), and the Ghent supplementary provision says Ghent applies the bundled digital request. The 2-month answer term of art. 17.2 (individual request) therefore does not apply in Ghent, but the title and timing present it as an alternative Ghent term.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "State only the bundled-system 6-week term for Ghent, and drop the 2-month term or mark it as not applicable in Ghent.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The Ghent supplementary provision lets the City attach specific conditions to the domain permit, refuse it or set the period of the works, and for customer requests with a legal term or urgency the City keeps the assessment as short as possible; neither is mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add these as conditions or limitations of the relevant successor.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a82c3bf9e1480eeaedcb3d04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-658c9df2648bbe28862d33cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c80f4f87d67fad0f638b61c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64a74abaa1357db01a8d1188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4109fff44837f8ca864f4dcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8372c142e7e0d48167e6889",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95bfec469df38ba967146870",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any later amendment or consolidated version of the Ghent NINF regulation after the archived 2021 text (SHA-256 907f63f1...21d2): none archived; currency after 2021 not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "ffd752ad5c1004438165d0696c8edf5a3c6f708027fd0c830871926b19e403cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to utility companies, other clients and their contractors carrying out utility or infrastructure works on Ghent public domain (art. 1), which includes Belgian construction contractors working for them; force after 2021 amendments not verified.",
+        "blind": true
+      },
+      "notes": "Art. 17 (interpretative note, supplementary provision, 17.1-17.3) and art. 18 (not applicable in Ghent) read in full. No other active record states art. 17."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.5
+    }
+  ],
+  "notes": "Blind initial review against the archived Ghent NINF regulation PDF (SHA-256 907f63f1...21d2), read in full via text extraction, including chapter I, arts. 1-4, 17-29, 32, 39, 49-59, chapter III and arts. 68-69. Propositions searched for duplicates by source; none found."
+}

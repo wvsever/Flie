@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0dfb05717dc2b974856791a6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-recopy1"
+  },
+  "baseCommit": "23f7005f08fe81734bb9f8f652bdb255dcb3c611",
+  "startedAt": "2026-12-24T08:20:00Z",
+  "completedAt": "2026-12-24T08:29:34Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "subcontracting-act-2024-05-15",
+      "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e"
+    }
+  ],
+  "assigned": ["lk-e77c778a-4a46-495b-9a25-6b4567d86d1e"],
+  "items": [
+    {
+      "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+      "inputSha256": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394",
+      "outputSha256": "ac687f34dcffb63a8a62b8260a0f30cc9b27620783a2def3e97fd1cf4e57f1b6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "explanation": "This record states the same rule as lk-5ecbc2c1-e122-4669-ac15-610ec208a24b: same actor (RSZ), same data, same three-year limit, same three starting points and the same commencement clause. This record quotes the inserting Act (art. 203 of the Act of 15 May 2024), the other one the inserted paragraph in the consolidated Act of 27 June 1969 (art. 30bis, § 7/1, passage p-932230bae82cddc3a1f7442d); the wording is identical. Two active records for one rule can drift apart. lk-5ecbc2c1-e122-4669-ac15-610ec208a24b should stay: it quotes the Act that carries the rule, quotes all three starting points in full and states that § 7/1 is future law, dated 1 January 2027 by the publisher.",
+          "proposedCorrection": "Merge this record into lk-5ecbc2c1-e122-4669-ac15-610ec208a24b. Carry over the evidence from art. 203 of the Act of 15 May 2024 (e1 to e3, with the full sentence), because the kept record names art. 203 without quoting it.",
+          "resolutionNote": "The merge cannot be made under this claim: the kept record is not part of it, and both records must change in one submission. The merge follows in an ordinary package of both records once this correction is on main. Until then a limitation names the other record.",
+          "resolutionEvidence": ["e1", "e2", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/1",
+          "evidenceIds": ["e2"],
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "explanation": "Quote e2 stops in the middle of a word ('hetzij na be'), so the starting point 'end of court proceedings for non-compliance' in the timing has no complete quote. The limitation blames an encoding-damaged character, but the archived passage reads 'beëindiging' correctly.",
+          "proposedCorrection": "Quote the full sentence and remove the remark about a damaged character, in the kept record if the two are merged.",
+          "resolutionNote": "The full sentence of art. 203 is quoted now and the remark about a damaged character is removed.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "evidenceIds": ["e4"],
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "explanation": "The record says that the consolidated wording and the date of entry into force were not verified. The archived consolidation of the Act of 27 June 1969 prints § 7/1 (passage p-932230bae82cddc3a1f7442d) only in the version of art. 30bis headed as future law (passage p-1cb965b4c927929995ec5798), and its amendment note 16 gives 1 January 2027 as entry into force (passage p-2cb6eaeb3ed75a7ea7fd01ac). That is a dating by the publisher, not the commencement decree, but it agrees with the latest date in art. 204.",
+          "proposedCorrection": "Replace the limitation by the dating in passages p-1cb965b4c927929995ec5798 and p-2cb6eaeb3ed75a7ea7fd01ac, which the kept record already cites, and keep an earlier commencement decree as not found.",
+          "resolutionNote": "The timing now cites the future-law heading and note (16) of the archived consolidation; an earlier commencement decree stays recorded as not found.",
+          "resolutionEvidence": ["e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cb6eaeb3ed75a7ea7fd01ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Actual commencement instrument under Article 204 and current amended text",
+        "Any Council of Ministers commencement decree for Chapter 12 of the Act of 15 May 2024 and post-archive amendments through 2026-12-20",
+        "Any decree commencing Chapter 12 earlier than 1 January 2027 or authoritative verification of actual commencement; current full consolidation and transition.",
+        "Authentic Article 204 commencement instrument, if issued, and current amendment history.",
+        "Authentic commencement decree or authoritative confirmation of no earlier commencement and later amendments",
+        "Authentic royal decree fixing chapter 12 commencement and later amendment chain",
+        "Complete semantic comparison against current proposition corpus",
+        "Complete semantic duplicate comparison across current corpus.",
+        "Corpus-wide semantic duplicate and overlap verification.",
+        "Corpus-wide semantic duplicate review",
+        "Corpus-wide semantic duplicate search beyond this package and the displayed context references",
+        "Corpus-wide semantic duplicate/overlap verification.",
+        "Earlier commencement decree under art. 204, if any, and current amendment chain after the archived consolidation's last update remain unverified.",
+        "Exhaustive semantic overlap search not completed",
+        "Full corpus semantic comparison",
+        "Full semantic duplicate comparison",
+        "Potential art. 204 commencement instrument, if one exists.",
+        "Royal decree commencing chapter 12 of Act of 15 May 2024, if adopted, and later amendment chain.",
+        "Royal decree implementing article 204 commencement and current consolidated article 30bis",
+        "Royal decree setting the actual commencement of chapter 12 of the Act of 15 May 2024, art. 204, if adopted, and all later amendments; actual applicability as of 20 December 2026 not established.",
+        "Royal decree under article 204 determining commencement or authoritative evidence of absence; current amendments.",
+        "Semantic comparison and canonical selection not completed."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. The unread list keeps the earlier wording of each open source gap.",
+      "findingMappings": [
+        {
+          "observationId": "lf-3559314e50680075b12c83f13eec3e3835eb40749558e401c8c9847df1ecd821",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-3900b2fd042208fa747ad5ad-INITIAL_REVIEW-claude-20261224-fr1371b.json",
+          "originResultSha256": "eabfe640d5491d6541edfc9df5b63eef00b144df2ed4d7b4147ea8cb957993cf",
+          "originFindingId": "f1",
+          "originFindingSha256": "28d9633dc39d3c7f137b716f4adb8a2dbf7668a66ab853931757fc32d1f0700a",
+          "improvementFindingId": "f1"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "remediationClaim": {
+    "fence": 1700,
+    "findingTargetsSha256": "3ccf69ec1d5b4311433a2beaa9d17b83127363210a924509b490eb6d55296e27"
+  },
+  "checks": [
+    {
+      "command": "validate.proposition fr-a8c74e45-28c5-4205-a62b-aaea759fd0d2",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema and archived evidence valid"
+    },
+    {
+      "command": "validate.history fr-57f92c48-5e7e-44f9-b370-423a8588e987",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "only the required improvement chain is noted, which this result supplies"
+    }
+  ]
+}

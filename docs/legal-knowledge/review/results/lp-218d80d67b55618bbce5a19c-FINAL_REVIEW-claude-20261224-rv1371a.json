@@ -1,0 +1,573 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-218d80d67b55618bbce5a19c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-rv1371a"
+  },
+  "baseCommit": "af18bc10ad464d2a6b46c279ad322f5ca0b0b2a6",
+  "startedAt": "2026-12-24T04:39:30Z",
+  "completedAt": "2026-12-24T04:46:36Z",
+  "assigned": [
+    "lk-161fca46-4a7c-40bb-9d86-c2f1d026f753",
+    "lk-1673d337-3395-40c6-9cfb-76b3098aa811",
+    "lk-25faa330-b355-4bd4-ba1d-5d5eaacee39b",
+    "lk-39b8ad1f-1ddb-400d-807d-d98cae8550fd",
+    "lk-486ae3d4-ff65-45b0-969e-d76bc17de046",
+    "lk-4d056a14-e2c0-4a51-8a80-0464d1e6c23b",
+    "lk-4d4df839-871a-46bc-9d47-8934e505843d",
+    "lk-549362eb-1ca2-47ed-9b0a-dd4be7848b09",
+    "lk-620cc963-8226-4486-8f3c-21d7ff28764e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-161fca46-4a7c-40bb-9d86-c2f1d026f753",
+      "inputSha256": "c41a8740fc8c943f5b3591c22d6c1d8bdb9567f546b234f4329b44c03e9301c6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7ca8cf1784f7e5a8fdca5010",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1503d0c06c0022702c8ec161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d43c7e791ffe730992f67682",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b97e15f0e3639db444a94f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea12490a08480f257e205d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49acd28e5b9ab201e88e2401",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1e0a77f8-2b09-4a89-9c29-13ef04dbfcbd": "1c48926638805a4e713ccade6edaa0830c0420c6469571d483253fe606a1efde",
+        "lk-640a0db1-87e2-4e0e-9acc-d52f1c5a9b73": "d398a439723c36c215e4a8259c188a209c037bf0cf0c5ef81e81cdacdb8d15bd"
+      },
+      "attestation": {
+        "propositionSha256": "c41a8740fc8c943f5b3591c22d6c1d8bdb9567f546b234f4329b44c03e9301c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1673d337-3395-40c6-9cfb-76b3098aa811",
+      "inputSha256": "2f898a403b171ad3a33b72c79a4595a5960276df40bb14652ef51d16444df51b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The settlement by the next employer is a duty of another actor than the one who issues the certificate. The content is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider a separate record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b7ee548cc312a08296f8ac7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-774c94e04414badb26e18144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd9b0845db93614fff882821",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eb1c4824bccd0468c942afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d48fdc9b893a024b32ece90c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d4334e48577c8559e3f01d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60fb0cad2dc58da9692e1136",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2f898a403b171ad3a33b72c79a4595a5960276df40bb14652ef51d16444df51b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-25faa330-b355-4bd4-ba1d-5d5eaacee39b",
+      "inputSha256": "0884a890fda36666f1a5a82dab863a0abf549e68ff9e329de1bfd51feda465ce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9ca659de096cfdfe95754c5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-552098d552bba887c88bed4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a909060b424871d0979ccf92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58507b0d92d4972d5cb7cae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a65b2d00d68638a4ec1e2ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d7e94dbbc22c8ec3682e51b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbe47cd5b70a99de4907cc79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d34726c0c99748eabbf6b6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a3a0aea0b02f5cc1199aad9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaa5a941b4d0181223921aff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8644b7f4f5d8ce5d4fd1e20e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "0884a890fda36666f1a5a82dab863a0abf549e68ff9e329de1bfd51feda465ce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-39b8ad1f-1ddb-400d-807d-d98cae8550fd",
+      "inputSha256": "a8e63ffae31e94adf8788e9d32f5f40b12e006fdf12fcccb792418fffca5a19e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "For the limit of fewer than five workers, art. 2 counts the persons normally employed in the shop who must be on the staff register; the record does not state this.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add how workers are counted.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d33aedcb62812ea4d5bc82a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd3fc185309b11d252f44ad5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dec4166fdf5f1ab63c6d56b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-585fae5eb234cf519fc00fac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6248f754dc1d1100fc7dcdc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fbcf171193685f95218915b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8762642ded1f0d5e368f3131",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a8e63ffae31e94adf8788e9d32f5f40b12e006fdf12fcccb792418fffca5a19e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-486ae3d4-ff65-45b0-969e-d76bc17de046",
+      "inputSha256": "446fefd2a95daf21d6d5bff75524ebc76690ae6521011926e8f4cf89cfa91705",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-02c9c0178dd6473ace0dd9b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05cd652aaa4b3a4292c36500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba2aad478cc481ede5624fe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-847b83319552133cb977c80f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ab7cc90974acad637eb8c05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d7e94dbbc22c8ec3682e51b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbe47cd5b70a99de4907cc79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d14446d5496aa26a5d2f123",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-332ed8e7de355e7016f93c8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcf6620a77a44ab2732e4f4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8863390b3ad52f16fd46a5b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "446fefd2a95daf21d6d5bff75524ebc76690ae6521011926e8f4cf89cfa91705",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4d056a14-e2c0-4a51-8a80-0464d1e6c23b",
+      "inputSha256": "14483bdc0d97f0eeecf7009f312d542603613e6d71c15733905028c76f33b304",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7075ec7f0a738456d2069621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f8c9cd6ff9171d075425776",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e66122979d603b3a634418c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2141e9ee0b1ee7942b44545",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02c9c0178dd6473ace0dd9b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05cd652aaa4b3a4292c36500",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7969b13e5276744cd56138c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-847b83319552133cb977c80f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ab7cc90974acad637eb8c05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b994f21f1c9887cb802b504",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35f3e7f1003edaec5652d066",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21c7c44e016d185fa760d358",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0522192dfb581fabeba0be0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "14483bdc0d97f0eeecf7009f312d542603613e6d71c15733905028c76f33b304",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4d4df839-871a-46bc-9d47-8934e505843d",
+      "inputSha256": "44747bd16454913d959373bae4b0aa048cfd476f7c95122c36156e92139401c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a78e32927b256e29166ba5f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc1c4325b62d3bf7b7bdc380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6e78a280b8b4f7b594cffef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "44747bd16454913d959373bae4b0aa048cfd476f7c95122c36156e92139401c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-549362eb-1ca2-47ed-9b0a-dd4be7848b09",
+      "inputSha256": "601d86321e78cdbac7d2a1b5e1f7dc08311c9b31edd8aaf4ba87a0a627c7da47",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The title says cash is possible only under a sector agreement, implicit agreement or custom. Art. 5, § 6 of the quoted passage (p-1c4839a7bdee55a6279a9b36) gives another case: when the wage or the account it is paid into is subject to attachment or transfer, the part that cannot be attached or transferred is paid by hand, by circular cheque or in another way set by the King, at the worker's request. The record neither states this nor lists it as left out.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the § 6 case as an exception and adjust the word 'only' in the title.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "§ 4/1 (transfer to the Deposit and Consignment Fund for an illegally staying worker with unknown address and account) is not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention or link it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90e60a778c8216a697caccd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4839a7bdee55a6279a9b36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3df9d7196edbf56881f4aee1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-904828c5f2299f8b4c74bf22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95c9d2c4246e69f302e6fbd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08d687e7c48e9bba1e238134",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-973f8ede-2f38-43e8-ab1d-c1164f78f106": "ed3dc2435a8df392117f03a0811b0adc0845b16a42d7413fdca7f09b8f1ebb31"
+      }
+    },
+    {
+      "propositionId": "lk-620cc963-8226-4486-8f3c-21d7ff28764e",
+      "inputSha256": "0afbbcb69c7b108eaaecb6203eef572c5894eae6fa8fe2762ce396a2d1c43b70",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "The derogation for preparing a self-employed activity is stated without its limit. The next passage of art. 45 (p-ae8779dc25c0b4adcddaad6a) says it applies for at most six months and can be granted only once. The record says this was not checked, although the text is archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the maximum of six months and that it can be granted only once, and remove the limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27b97e15f0e3639db444a94f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea12490a08480f257e205d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae8779dc25c0b4adcddaad6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5440eedbdc4c04b48bc75f61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3307f104f5ebc0f2e7d7b0b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1920858742278a965f7bd775",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at af18bc10ad464d2a6b46c279ad322f5ca0b0b2a6",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at af18bc10ad464d2a6b46c279ad322f5ca0b0b2a6",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.7
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "sourceSha256": "738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c"
+    },
+    {
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    },
+    {
+      "sourceId": "royal-decree-1974-04-18",
+      "sourceSha256": "98784cc59c8c49039e5fafa07a6aa667d15148b061b1d2cf15da4ecc732b4598"
+    },
+    {
+      "sourceId": "scriptural-wage-payment-royal-decree-1986-03-05",
+      "sourceSha256": "35b7266e859852420b3bb6b9f89170971eb1d6e453601e758fcbd6ad50129d62"
+    },
+    {
+      "sourceId": "social-security-principles-act-1981",
+      "sourceSha256": "a0cf7eec36c0708902083f0affd3dd6501b255c9686c5d988ecbb522464f3ac4"
+    },
+    {
+      "sourceId": "sunday-work-distribution-royal-decree-1987-12-03",
+      "sourceSha256": "94d0c6ba4c8f362b52b83bbacadbb1b86035ac954ed643f4114e1600bc133b50"
+    },
+    {
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    },
+    {
+      "sourceId": "wage-protection-act-1965",
+      "sourceSha256": "a8b2ff0e53b3a84c6d1f7c536689f0ce5ef64ab2616e57f68bb6e94cc2ce52a8"
+    },
+    {
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "sourceSha256": "75470c71a2748a9d50619504e89b7982de8462b9d20b2fa26eeb8c1cdf5e9432"
+    }
+  ]
+}

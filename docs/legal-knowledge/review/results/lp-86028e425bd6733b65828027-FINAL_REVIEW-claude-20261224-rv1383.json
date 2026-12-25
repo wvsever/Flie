@@ -1,0 +1,464 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-86028e425bd6733b65828027",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-rv1383"
+  },
+  "baseCommit": "7296a53ad6c21026990126b5a96b15aec78d6e05",
+  "startedAt": "2026-12-24T02:24:00Z",
+  "completedAt": "2026-12-24T02:35:13Z",
+  "assigned": [
+    "lk-958945b2-0d43-4cb1-b578-bd7e90ec84be",
+    "lk-72120cff-50ba-4c97-a3db-e06d2dbf26e0",
+    "lk-764001e2-cfd2-473a-a933-8f079270ef98",
+    "lk-3b3d3879-f11b-4cae-9537-3b8110b1e1c6",
+    "lk-314efe34-7305-40a1-a776-a3e3875e9034",
+    "lk-37a8682d-bf59-4663-9d22-3a22a0e1c5fd",
+    "lk-42f2777e-5ba6-4cf9-9f10-04007ccf4769",
+    "lk-07fa74d0-855f-454c-8f7d-be38f9dea8db",
+    "lk-0fb26cb0-9963-40f9-b1b5-8ba6678275f5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-958945b2-0d43-4cb1-b578-bd7e90ec84be",
+      "inputSha256": "84221540815a7fce8b795f1b336e89e36387f1bdea49c1332bb15bd986972b77",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab607145f308f01766a85681",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf1e836742e6b8e9d9425bc1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "84221540815a7fce8b795f1b336e89e36387f1bdea49c1332bb15bd986972b77",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-72120cff-50ba-4c97-a3db-e06d2dbf26e0",
+      "inputSha256": "64a495b8993c12e876b855db3e36bbd931c012952c6fd28dbcd9aab078653f0b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-64b3d5dff0545d8db522019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c50f0401c45e6bb5d5cf126a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49cf4f13da92aa58441ca721",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "64a495b8993c12e876b855db3e36bbd931c012952c6fd28dbcd9aab078653f0b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-764001e2-cfd2-473a-a933-8f079270ef98",
+      "inputSha256": "742b841e1e31717f38989c655f18ce944ed0692c32b64aaf52efe55620e8a479",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The actor names employers and employees, and the action says they must make the declaration. Art. 1 makes the decree applicable to both, but the operative articles (arts. 4 and following) put the communication duty on the employer. The record therefore gives employees a duty the decree does not give them.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the employer as the one who declares; state employees only as persons covered by the decree.",
+          "evidenceIds": ["e1", "e7"],
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action states the exclusions of the 2002 report to the King. The record itself says that this list no longer matches art. 3, § 1, of which only point 2° remains. The main statement of a scope record must follow the operative text, not a superseded explanation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the operative exclusion of art. 3, § 1, 2°, in the action or exceptions and keep the 2002 list only as history in a limitation.",
+          "evidenceIds": ["e3", "e4", "e8", "e9"],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "Art. 7/2 covers only the persons of art. 17, § 1, first paragraph, 1° and 3° to 7°, of the 1969 decree; the condition says art. 17, § 1, without that limit.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name points 1° and 3° to 7°.",
+          "evidenceIds": ["e12"],
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e74d69280d4e4abef0f43563",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d9dd2329f1d5d5dfc0d6ebe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13c2e4d93ac408aec5defacd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66c7682040fae864da1cabc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65ade6229837ffa353b2111d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b30e2c9e38e8227f628456f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-071a909650e11a48bed6edf4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3b3d3879-f11b-4cae-9537-3b8110b1e1c6",
+      "inputSha256": "b2fc09365623ae237a194e27f4991ebfe82254a6b7fec237b5e0549b1411d1d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action rests on the 2002 report, while the operative art. 7 is placed in a condition. The title does name the report.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Base the action on art. 7 and use the report only for the replaced mailing.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4bc846c9af1845cb1018ac01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43466fcadae227899e930923",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b2fc09365623ae237a194e27f4991ebfe82254a6b7fec237b5e0549b1411d1d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-314efe34-7305-40a1-a776-a3e3875e9034",
+      "inputSha256": "58e25e747e0734416e9a6aca7a59f69ac50d6ff65de22efa6b38df914ed04c1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "For occasional workers in the hotel sector, art. 5bis, § 3, lets a day-block declaration give only the start time. The action asks for start and end time without that nuance. The fallback identification of a user without a registration number is also left out.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 5bis, § 3, nuance and the fallback identification.",
+          "evidenceIds": ["e9"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c853d16bdc6bb72302deda07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bc846c9af1845cb1018ac01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71dd376c2bb5f7468353ed45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-259f507f60119ae7f872150c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "58e25e747e0734416e9a6aca7a59f69ac50d6ff65de22efa6b38df914ed04c1b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-37a8682d-bf59-4663-9d22-3a22a0e1c5fd",
+      "inputSha256": "62dcda6afb8e3e57512db9d2a82285b1adb0e26910d64754aa7d170d11c2caaf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "According to footnote (3) of the consolidation, the durable-medium wording dates from 20 October 2018. The record does not say so.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the date of the durable-medium wording.",
+          "evidenceIds": ["e2"],
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "The copy for the credit intermediary and the repayment table are not mentioned.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4cd6bfec28816eb40214cf42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b05c39d340e12e38068c6d59",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "62dcda6afb8e3e57512db9d2a82285b1adb0e26910d64754aa7d170d11c2caaf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-42f2777e-5ba6-4cf9-9f10-04007ccf4769",
+      "inputSha256": "ad52d9614b1159148234810199f848402374f5b704eb5dba7b27f676b0239065",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The quotation cited for the actor does not support 'resident, landlord or investor'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name only the applicant, or cite the text that lists the groups.",
+          "evidenceIds": ["e3"],
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f4848c2cc4d55170fd4bb4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac52bfad5e28fefa8e518381",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ad52d9614b1159148234810199f848402374f5b704eb5dba7b27f676b0239065",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-07fa74d0-855f-454c-8f7d-be38f9dea8db",
+      "inputSha256": "9fe27bcb949dd6edc90405935859e5a3913d8a8b778330560680e4f8ca05cf4e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The title says that the duty applies from 1 June 2027. That date decides whether the rule is in force at all, but it has no timing entry and no quotation; it appears only in a limitation. The archived sources support it: art. 62 as amended (p-da66ec27b48244ef0bde6917) and art. 1 of the decree of 26 June 2026 (p-e76976572aeebbd8240d5fb6).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a timing entry for 1 June 2027 with quotations of art. 62 and of art. 1 of the amending decree.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/evidence",
+          "explanation": "The package definition reported these quotations as PASSAGE_UNVERIFIED. All six were found word for word in passage p-07eb2ebb82cb67391885fc34 when read here.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07eb2ebb82cb67391885fc34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da66ec27b48244ef0bde6917",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57ae1811c145dda158379e08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e76976572aeebbd8240d5fb6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-0fb26cb0-9963-40f9-b1b5-8ba6678275f5",
+      "inputSha256": "ba3533f411b093bfad6790875fcdd3ed32b60830d332bcb36569a1376baa9a86",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1e03ca8c1abbf1919ae5aab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0128c32a44cf25f3683d516c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e8eff7bd9138c8a1c61406c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfa6b7df65da7899d31c0aee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc854bf58775971295099e9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ba3533f411b093bfad6790875fcdd3ed32b60830d332bcb36569a1376baa9a86",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c0d27480b0ca29839d7b0b47fb14a5bc5466f38c",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c0d27480b0ca29839d7b0b47fb14a5bc5466f38c",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.9
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "sourceSha256": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f"
+    },
+    {
+      "sourceId": "construction-liability-insurance-act-2019",
+      "sourceSha256": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829"
+    },
+    {
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "sourceSha256": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf"
+    },
+    {
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349"
+    },
+    {
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+    },
+    {
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    },
+    {
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45"
+    },
+    {
+      "sourceId": "flemish-traffic-regulation-start-date-decree-2026-06-26",
+      "sourceSha256": "1e033cb0c005746b5b58276951c230182a253db87e80460adc4c0a93e5e16a78"
+    },
+    {
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+    }
+  ]
+}

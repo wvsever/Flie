@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-60a3c67e7581da9942d9db9ee84e22caf0665f0bfde312e07887012469b8d86f",
+        "assessmentSha256": "60a3c67e7581da9942d9db9ee84e22caf0665f0bfde312e07887012469b8d86f",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-3140248a6b1bfcfe94ef47c2-INITIAL_REVIEW-claude-20261224-rv832b.json"
+      },
+      {
+        "assessmentId": "qa-8c77288db5e6ede9b90ba8345c4d03b897054eae35b6efcd141cac5056c17601",
+        "assessmentSha256": "8c77288db5e6ede9b90ba8345c4d03b897054eae35b6efcd141cac5056c17601",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-e2462717f467093226f8f762-INITIAL_REVIEW-gpt-lr7c-residual-20261218-a.json"
+      },
+      {
+        "assessmentId": "qa-c44d0ea7cd9b8a35ef131ddce8f6fe29c5ec692a4e4c6404754a10393fd123c1",
+        "assessmentSha256": "c44d0ea7cd9b8a35ef131ddce8f6fe29c5ec692a4e4c6404754a10393fd123c1",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-254b5921ff106a942503f6bd-INITIAL_REVIEW-chatgpt-lr7-agent16-20261217.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "bc00baa21a70c9e3e95b2735462f76b9df8514f803af82e8dbd430945e4d15f3",
+    "propositionId": "lk-d9a1f2c8-e8d2-4c71-9a3b-f1e7a9c20003",
+    "results": [
+      {
+        "completedAt": "2026-12-17T16:13:47.981Z",
+        "disposition": "REJECT",
+        "itemSha256": "f47e161b35cf40d599631dc9a9792ae863c875214674070439185b6b50de6bcd",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-254b5921ff106a942503f6bd-INITIAL_REVIEW-chatgpt-lr7-agent16-20261217.json",
+        "resultSha256": "59f0ddb9d89e1718e8d2b747cf9c68df2c52f04c11fc1e6128a94b94bf2d430d",
+        "reviewerSession": "chatgpt-lr7-agent16-20261217"
+      },
+      {
+        "completedAt": "2026-12-24T21:36:28Z",
+        "disposition": "PASS",
+        "itemSha256": "f79a73120699d365f759e8bc20564d2d9762eee531ce944ba0c43f636a2e4145",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-3140248a6b1bfcfe94ef47c2-INITIAL_REVIEW-claude-20261224-rv832b.json",
+        "resultSha256": "5ed38d5e0573a7acecce3012f65f224755dfce59dbd5d056c7cd5e0efc407624",
+        "reviewerSession": "claude-20261224-rv832b"
+      },
+      {
+        "completedAt": "2026-12-19T09:45:43Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "c7b7678c00eb8ff7c73269a8d32813d0b9465c8d5a16d8671446cdf338b66a89",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-e2462717f467093226f8f762-INITIAL_REVIEW-gpt-lr7c-residual-20261218-a.json",
+        "resultSha256": "03aafb280447f77a6275054aa51c0dc5209b9a8a19e0b46ac5af012456c8ad10",
+        "reviewerSession": "gpt-lr7c-residual-20261218-a"
+      }
+    ],
+    "sourceDigests": {
+      "eu-cyber-resilience-act-2024-2847": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    }
+  },
+  "packageId": "lp-0dae2a2f32403bde2a4ed996",
+  "fence": 2494,
+  "reviewerSession": "claude-20261224-rc832c",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": [
+    "SCOPE",
+    "TEMPORAL_APPLICABILITY",
+    "EVIDENCE_AVAILABILITY",
+    "MATERIALITY"
+  ],
+  "scope": "Archived Dutch text of Regulation (EU) 2024/2847 (source eu-cyber-resilience-act-2024-2847, VERIFIED): article 60(1) to (5) and article 71. National rules on the powers of the Belgian authority are not in this source. Not assessed: later amending, delegated or implementing acts that are not archived, facts about any real product or body, and duplicates elsewhere in the register.",
+  "conclusion": "Article 60(1) has market surveillance authorities carry out simultaneous coordinated checks on certain products with digital elements, or categories of them, to verify compliance or detect infringements. The record says the same, and the three reviews agree on it. One rejects because this is a duty of authorities and not of a construction company. One holds back because national powers and later acts were not checked. One accepts because the words match. Paragraphs 2 to 5 cover coordination by the Commission, proposals by ENISA, investigative powers and invited participants. They add detail about how the checks are run and do not change the duty in paragraph 1. The text confirms that the application date, 11 December 2027, is missing from the record. No review found a wrong statement, and the text shows none. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-254b5921ff106a942503f6bd-INITIAL_REVIEW-chatgpt-lr7-agent16-20261217.json": "It rates the wording correct and complete, and notes that these are selected checks and not a periodic audit of every company. Article 60(1) supports that. It rejects because the duty falls on authorities, which is a judgement on usefulness to a construction company.",
+    "docs/legal-knowledge/review/results/lp-e2462717f467093226f8f762-INITIAL_REVIEW-gpt-lr7c-residual-20261218-a.json": "It finds paragraph 1 supported and describes paragraphs 2 to 5 correctly. It leaves correctness unverified because national powers and later acts were not all checked. Those sources matter for how a Belgian authority acts, not for what the record says, so INCOMPLETE reflects a wider check.",
+    "docs/legal-knowledge/review/results/lp-3140248a6b1bfcfe94ef47c2-INITIAL_REVIEW-claude-20261224-rv832b.json": "It accepts the record as a correct statement of article 60(1). Its only finding is the missing date of 11 December 2027, which article 71(2) confirms. It did not require national law, because the record makes no claim about it."
+  },
+  "evidence": [
+    {
+      "passageId": "p-113b96859dd0143fa4935c38",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "versionId": "",
+      "provision": "Article 60(1) to (5): coordinated checks (sweeps) by market surveillance authorities",
+      "passageSha256": "e70c12901d592e229081cc67372945afd478592c115bc62027ecce7923c03be0"
+    },
+    {
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "versionId": "",
+      "provision": "Article 71(1) and (2), first sentence: entry into force and general application from 11 December 2027",
+      "passageSha256": "9b517d30ae6c8bb1a795dd97baf115d83840b81082b40e413262d7282f1214ba"
+    }
+  ],
+  "blockers": []
+}

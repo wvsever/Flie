@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8c623c26913a1c37bd5c2ea5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+  "startedAt": "2026-12-24T15:40:31Z",
+  "completedAt": "2026-12-24T15:49:47Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "ghent-public-domain-works-tax-2026",
+      "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a"
+    },
+    {
+      "sourceId": "flemish-housing-codex-decree-2020-07-17",
+      "sourceSha256": "a3643875e10cbe56d973c420885d2429673f37b10875a6eda0eb36cf8e830a96"
+    }
+  ],
+  "assigned": ["lk-db0f7221-43a8-4274-a64d-af8a5f5af37f"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9645 propositions; worktree at main ece1a45cfb05 with the corrected record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9645 records, 3807 edges, 0 errors, 0 dependency cycles, 36 warnings (none on the changed record)"
+    },
+    {
+      "command": "Factory validate.proposition fr-6aa0b2c8-3e12-486b-aa21-5a857ece5a09; validate.history fr-e0530a72-5838-416d-a009-64047f26a581",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main ece1a45cfb05, no errors; expectedDigests matched; history requires this IMPROVEMENT chain 009d9b7b5a70 -> a60daa9d4e64"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-db0f7221-43a8-4274-a64d-af8a5f5af37f",
+      "inputSha256": "009d9b7b5a70cae95bb232291d918bc0cc28c22af0babe0a73e8dbf65297abf5",
+      "outputSha256": "a60daa9d4e64d09af685d538e74f56c29733293620960abb6505586e2cb4613b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 1 of the 2026 tax regulation excludes from the regulation every occupation for works in or on the public domain itself and every occupation on waterways; the record does not mention these scope exclusions, which matter for a contractor doing road or public-domain works.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation: 'Art. 1: occupations for works in or on the public domain itself, and occupations on waterways, are excluded from this tax regulation.'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Art. 1 (p-60272f386187ece97cbba5d6) reads 'Elke inname naar aanleiding van werken in of aan het openbaar domein zelf is uitgesloten van de toepassing van dit belastingreglement.' and 'Elke inname op de waterwegen is uitgesloten van de toepassing van dit belastingreglement.' Both exclusions were added as a scope condition with new evidence e5 quoting them, rather than as a bare limitation, so that the quotation is checked against the archive; a dated LR5 limitation line records the change.",
+          "resolutionEvidence": ["e5", "p-60272f386187ece97cbba5d6"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] In the archived PDF layout the sentence on a mixed building project ('gemengd bouwproject') is indented under item c (social housing project), so the pro rata rule most plausibly qualifies the social-housing exemption only; the record states it as applying to the exemptions generally.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Say that the pro rata rule follows item c (social housing) in the text and is read as qualifying that exemption; note that the text does not say so expressly.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted on the layout. In the archived PDF (pdftotext -layout, page 3) the sentence 'Wanneer de inname om een gemengd bouwproject gaat, is de vrijstelling pro rata van toepassing in verhouding tot de bruto vloeroppervlakte.' is indented under item c, aligned with its text, while 'Deze vrijstellingen zijn beperkt tot de eerste drie aanslagjaren ...' stands at the level of the item letters. Condition 0 now says the sentence follows item c and is read as qualifying that exemption, that the text does not say so expressly, and that 'gemengd bouwproject' is not defined in the regulation. The Codex provision (e6) also states 'Een sociaal woonproject is gemengd wanneer aan minstens één van de volgende voorwaarden is voldaan:'; condition 0 mentions that Codex notion without applying it, because the regulation uses the different term 'gemengd bouwproject'.",
+          "resolutionEvidence": ["e2", "e6", "p-78d7b7494c6d3380331c8693"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The record says the Vlaamse Codex Wonen is not archived and was not read, but it is archived (flemish-housing-codex-decree-2020-07-17, art. 1.3, § 1, 70°, version from 8 September 2026). That provision defines 'woonproject' with exactly the words art. 2 of the tax regulation uses for 'sociaal woonproject' ('een sociaal woonproject of een ander woonproject ...'), and then says a housing project is social only when it realises social rental dwellings, social purchase dwellings or social plots (including common facilities and modest rental dwellings), with its own notion of a mixed social project. Read alone, the record's condition lets exemption (c) cover any housing project; the referenced definition indicates it is limited to social projects. The scope of a tax exemption is thus misstated or at least left unflagged on archived binding evidence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add evidence from the archived Codex art. 1.3, § 1, 70° (passage p-c6b3de1aea68a81ae666bc24) quoting the sentence 'Een woonproject is sociaal wanneer ...', state that art. 2 of the tax regulation copies the Codex definition of 'woonproject' and that whether exemption (c) covers only social housing projects in the Codex sense or every housing project is not settled by the regulation's text (keep UNKNOWN, company decides), remove the claim that the Codex is not archived, and note that only the Codex version from 8 September 2026 is archived (earlier 2026 versions not read).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; the finding is supported by the archived Codex. The Vlaamse Codex Wonen is archived (flemish-housing-codex-decree-2020-07-17, SHA-256 a3643875…0a96); art. 1.3, § 1, 70° (p-c6b3de1aea68a81ae666bc24, version 1544698 from 8 September 2026, the only archived version of art. 1.3) reads '70° woonproject: een sociaal woonproject of een ander woonproject dat wordt opgezet om te voorzien in de huisvesting van gezinnen of alleenstaanden of om hun woonsituatie te verbeteren.' followed by 'Een woonproject is sociaal wanneer het de realisatie van sociale huurwoningen, sociale koopwoningen of sociale kavels, met inbegrip van de eventuele gemeenschappelijke voorzieningen en bescheiden huurwoningen betreft.' Art. 2 of the regulation (e3) copies the first sentence as its definition of 'Sociaal woonproject'. New evidence e6 quotes these two Codex sentences and the opening of the next one on mixed social housing projects; condition 1 now states that the regulation does not settle whether exemption (c) covers only social housing projects in the Codex sense or every housing project within the copied words (UNKNOWN, company decides with its adviser); the statement that the Codex is not archived was replaced by the archived version and the note that earlier versions were not read. The decree on recognised worship remains not archived.",
+          "resolutionEvidence": [
+            "e3",
+            "e6",
+            "p-c6b3de1aea68a81ae666bc24",
+            "p-4d5a9580fdd441b95fc96f25"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 1 excludes occupations for works in or on the public domain itself and on waterways from the whole regulation; the exemption record does not mention this scope limit.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation quoting the art. 1 exclusions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Art. 1 (p-60272f386187ece97cbba5d6) reads 'Elke inname naar aanleiding van werken in of aan het openbaar domein zelf is uitgesloten van de toepassing van dit belastingreglement.' and 'Elke inname op de waterwegen is uitgesloten van de toepassing van dit belastingreglement.' Both exclusions were added as a scope condition with new evidence e5 quoting them, rather than as a bare limitation, so that the quotation is checked against the archive; a dated LR5 limitation line records the change.",
+          "resolutionEvidence": ["e5", "p-60272f386187ece97cbba5d6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78d7b7494c6d3380331c8693",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d5a9580fdd441b95fc96f25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60272f386187ece97cbba5d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6b3de1aea68a81ae666bc24",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree on the material organisation and functioning of the recognised worship institutions: not archived.",
+        "Vlaamse Codex Wonen art. 1.3 versions before 8 September 2026 (in force when the regulation was adopted and earlier in 2026): not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-24: added Codex art. 1.3, § 1, 70° evidence and an UNKNOWN on whether exemption (c) is limited to social projects in the Codex sense; removed the claim that the Codex is not archived (CONDITIONS, MAJOR, rev-b); tied the pro rata sentence to item c per the layout and mentioned the Codex notion of a mixed social project without applying it (LOGIC, MINOR, rev-a); added the art. 1 scope exclusions (SCOPE, MINOR, both). Redo of the corrections first made under package lp-f577d3b4463ae2aba55f18b8, re-verified against the archived texts."
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-8c623c26913a1c37bd5c2ea5, fence 2047 (scope improvement:lp-faff0ee2b335db8a1884c4a0), routed by improvement.plan fr-b0477850-c611-4016-82bd-037cb2962bf5. Findings handled: the final reviews claude-w25-rev-a and claude-w25-rev-b; the one MAJOR and all MINOR findings resolved, none dismissed; no split or merge. Twins with the same missing art. 1 scope exclusions (not edited): lk-1c1d822f-af86-4c6a-9c0c-8e56911aca2d, lk-314f8d31-a053-4599-8b8d-ff6dac47de10, lk-b1190254-123a-41c3-8971-97d0eed7b8d9, lk-820a49f4-642a-4c98-a6ad-842f80a8a872, lk-af587f13-cd21-415c-bd39-e9da32ec55ab and the REMARKS records lk-56288edb-65e4-4c4a-948f-8244ef2620bf, lk-893616b6-6385-4a72-b7c5-30ab4510e8de, lk-8dac96a9-24fa-4d5d-b5cb-0af8e33c027d, lk-f48c9d03-4b3e-489c-b8b2-957176d15830."
+}

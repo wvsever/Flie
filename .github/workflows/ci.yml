@@ -991,7 +991,7 @@ jobs:
       ]
     if: always()
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 2 # takes about 5 seconds; a hung runner holds the merge queue
     permissions: {}
     steps:
       - name: Require every selected job to succeed

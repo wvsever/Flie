@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-cb7b60760a371d44ed57e2ad800b8fda03b6cbfb3bcae1ac1dbe0849449136b4",
+        "assessmentSha256": "cb7b60760a371d44ed57e2ad800b8fda03b6cbfb3bcae1ac1dbe0849449136b4",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-dc15c4edf529a3d460cfafd5-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      },
+      {
+        "assessmentId": "qa-db92690689d6d52a03ce195bc5cfb9bd48bace05de1ef24a264c2a33685ab39d",
+        "assessmentSha256": "db92690689d6d52a03ce195bc5cfb9bd48bace05de1ef24a264c2a33685ab39d",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      },
+      {
+        "assessmentId": "qa-fb54a6ecc7cf9e28c20421da63579f56ca5ed89bbae47cf1d06e5a64102a641b",
+        "assessmentSha256": "fb54a6ecc7cf9e28c20421da63579f56ca5ed89bbae47cf1d06e5a64102a641b",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-b47d1e32d0538a205b78517a-INITIAL_REVIEW-claude-20261224-rv365a.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "755911aca9166ea30268d6eb9a3f65f1ead031d5116ef33ad5cc637affc4cce6",
+    "propositionId": "lk-51db0f17-2309-465c-884e-bc68af2c4c67",
+    "results": [
+      {
+        "completedAt": "2026-12-24T21:31:21Z",
+        "disposition": "PASS",
+        "itemSha256": "372eb95efd436838b1420ac8d5e64d6d4d6cdc76cd6d6adf830b738addd371e3",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-b47d1e32d0538a205b78517a-INITIAL_REVIEW-claude-20261224-rv365a.json",
+        "resultSha256": "48477ae94522695a2aeb92eaeccb954bc839012b846489a9c4e79364d9e469aa",
+        "reviewerSession": "claude-20261224-rv365a"
+      },
+      {
+        "completedAt": "2026-12-17T21:56:38Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "332cc3f4a91202f7336eb41e4699d80a87a420c5bad6765076fb734425d8b197",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-dc15c4edf529a3d460cfafd5-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "ff062d4da3d21c8365eb4d2f7284062524fc00c26b3423b1f336b75b71b21634",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      },
+      {
+        "completedAt": "2026-12-14T19:32:34.196Z",
+        "disposition": "REJECT",
+        "itemSha256": "35d4f4aef1036f2805510e54828de0a096c825204bb309a29290c279eee421ed",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "1e05948b66f7256e7654b843e969cacd07a480eeed2798769274951cc1a65db1",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-2304ee4cfe7c8bcd10164c03",
+  "fence": 2492,
+  "reviewerSession": "claude-20261224-rc365a",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": [
+    "SCOPE",
+    "ACTOR",
+    "EVIDENCE_AVAILABILITY",
+    "MATERIALITY",
+    "REMEDIATION_STRATEGY"
+  ],
+  "scope": "Flemish Energy Decree (flemish-energy-decree-2009), article 4.5.1 §§1 to 3 and article 4.6.1 §2 (Codex versions from 1 January 2025). Government conditions for direct lines and general rules on counting time were not examined. Not assessed: authentic publication, the amending acts and legal force on any date; the version dates are Codex metadata.",
+  "conclusion": "Article 4.5.1 §2 confirms both periods: the regulator decides within sixty days after receiving the application, and the network operator has fifteen days to advise. No review disputes them. The reviews differ on how much of §2 a deadline record must carry. The four exclusive grounds for refusal, the extra test for installations connected before 2019 and the automatic lapse after five years without commissioning are all in §2, as the older reviews say, but they are other rules and do not change the two periods. Two actors share one line in the record, which the text separates. Article 4.5.1 mentions no extension, interruption or tacit authorisation; the tacit authorisation in article 4.6.1 §2 concerns closed distribution networks. The record's caution about 'possible interruption' therefore has no basis in this article, though it is only a prompt to check. The labels reflect scope and proof of current force, not a conflict about the periods. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "It confirms both periods and asks for the refusal grounds, the pre-2019 rule and the five-year lapse, all of which are in §2. It also rightly warns not to borrow the extension and tacit authorisation of article 4.6.1. Both its findings are minor, so REJECT mainly keeps the earlier rejection.",
+    "docs/legal-knowledge/review/results/lp-dc15c4edf529a3d460cfafd5-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "It reads §2 in full and correctly, and notes that the cited text contains no interruption rule, which is right. It wants the refusal grounds and the lapse mentioned as context and asks for proof of current force. INCOMPLETE rests on those two points.",
+    "docs/legal-knowledge/review/results/lp-b47d1e32d0538a205b78517a-INITIAL_REVIEW-claude-20261224-rv365a.json": "It passed the record because the two periods are right. Its remarks are confirmed: the quotations do not show the prior authorisation or the duty to ask for advice, and the two periods are not tied to their actors. It did not list the refusal grounds or the lapse as missing, because it read the record as a deadline only."
+  },
+  "evidence": [
+    {
+      "passageId": "p-3438f2c8ae1829df234f740a",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1507375",
+      "provision": "Article 4.5.1, paragraph 2: authorisation, periods, refusal grounds and lapse",
+      "passageSha256": "3151b038d9623f3c9c55f1080df20a2c2929724ac97acd61b8a30072e68672f6"
+    },
+    {
+      "passageId": "p-7acb51fee039c93c0d61c2e7",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1507377",
+      "provision": "Article 4.6.1, paragraph 2: extension and tacit authorisation for closed distribution networks",
+      "passageSha256": "6f5362db7fa2b8d2d939e7238b426fdfb91bcf166fdd58e71cb656747b5555f2"
+    }
+  ],
+  "blockers": []
+}

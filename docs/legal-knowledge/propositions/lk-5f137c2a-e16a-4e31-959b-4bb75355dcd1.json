@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1",
   "kind": "threshold",
   "title": "Ministerial decree of 25 February 2026 (Mijn VerbouwPremie), art. 2, 1°, a)-f) and annex 1 (from 1 March 2026): for the energy premium an air-to-water heat pump is the only central heating of the dwelling or building; a hybrid air-to-water heat pump combines a new electric air-to-water heat pump with a new or existing gas condensing boiler on the same emitters and a common control; an air-to-air heat pump may not be used for active cooling (a cooling function must be irreversibly disabled; software limits do not count) unless it is the only central heating and the building is fully fossil-free on the application date; heat pumps meet the annex 1 minimum per output class (ground-source label A++ up to 70 kW and 150 % ≤ ηs above; air-to-water label A+ up to 70 kW and 123 % ≤ ηs above; air-to-air label A+ up to 12 kW and 137 % ≤ ηs above, or 160 % without a combined label; hybrid package 110 % ≤ ηs) and heat is emitted at no more than 55 °C",
@@ -251,7 +251,8 @@
     "Source: Flemish ministerial decree of 25 February 2026 on the rules and technical requirements under the Energiebesluit of 19 November 2010 and art. 5.189 of the Besluit Vlaamse Codex Wonen van 2021 (Mijn VerbouwPremie), Codex Vlaanderen open data, as archived (SHA-256 905c71fa…0e0436); Codex dates the cited article versions from 1 March 2026 with no end date. The authentic Belgian Official Gazette text and any later amendment were not verified.",
     "Follow-up 10 December 2026: the table header and row 1 (passage p-ecff76706f78f9991acda914) were read. The columns are heat pump output classes (≤ 12 kW, > 12 kW and ≤ 70 kW, > 70 kW), not building types; the earlier reading of 123 % and 137 % as general minima was corrected to label requirements up to 70 kW (12 kW for air-to-air units) and efficiency requirements above. The air-to-air row is read from the extraction's cell order. Regulation 811/2013 (eu-space-heater-energy-labelling-regulation-811-2013) is archived as published; its amendments and the label rules for air-to-air units (Regulation 626/2011, not archived) were not checked.",
     "The premium amounts and the categories of applicants are in art. 6.4.1/1/1 of the Energiebesluit (flemish-energy-decree-2010); they are not part of this proposition.",
-    "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions."
+    "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-25: split. The hybrid definition of art. 2, 1°, b) (with the best-efficiency control selection) is now held in lk-698ea4c1-5b9d-4485-ae72-2f5e977082fd and the 55 °C emission requirement of f) with its declaration i), 12) in lk-71271c4c-5c54-46c2-99d6-86015e774db1. The other parts are already held as law in ACTIVE records and are not restated in a successor: a) (sole central heating of an air-to-water heat pump) in lk-5d754906-0da6-49f9-aeff-02812bbf8afc, c) and d) (air-to-air active cooling) in lk-6f2f05d8-a0e9-4d11-9334-10a67374926d, and e) with annex 1 (including the footnote bases 813/2013, COP/2.5 and 206/2012) in lk-2012e33e-179e-4109-979d-ad65cd9fa16c. This record keeps its earlier text unchanged as history."
   ],
   "secondOpinions": [
     {
@@ -261,5 +262,13 @@
       "report": "docs/legal-knowledge/research-results/p1-125-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record bundling the independently amendable technical requirements of art. 2, 1°, a) to f) of the ministerial decree of 25 February 2026, with different subjects; parts c)/d) and e) were also held in other ACTIVE records. LR5 initial review. Original meaning kept unchanged.",
+    "successorIds": [
+      "lk-698ea4c1-5b9d-4485-ae72-2f5e977082fd",
+      "lk-71271c4c-5c54-46c2-99d6-86015e774db1"
+    ]
+  }
 }

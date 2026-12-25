@@ -183,7 +183,7 @@ class GitStore:
         self.temp.cleanup()
 
     @profile_git("command")
-    def run(self, *args, data=None, index=None, fetch=False, init=False):
+    def run(self, *args, data=None, index=None, fetch=False, init=False, negotiate=True):
         # Do not inherit Git configuration, credential helpers, hooks, replace
         # refs, alternate object stores, or runner secrets other than fetch auth.
         env = {"PATH": os.environ.get("PATH", os.defpath), "HOME": str(self.root),
@@ -199,6 +199,8 @@ class GitStore:
                        GIT_CONFIG_VALUE_0="AUTHORIZATION: basic " + auth)
         command = ["git", "--no-replace-objects", "--literal-pathspecs",
                    "-c", "core.hooksPath=" + os.devnull, "-c", "protocol.ext.allow=never"]
+        if not negotiate:
+            command += ["-c", "fetch.negotiationAlgorithm=noop"]
         if not init:
             command += ["--git-dir=" + str(self.gitdir)]
         try:
@@ -386,9 +388,13 @@ class GitStore:
             if missing:
                 check(self.fetches < 128, "local Git fetch count exceeds worker bound")
                 self.fetches += 1
+                # This store holds commits and trees without their blobs. Announcing
+                # those commits lets the server assume we already have every blob they
+                # reach and omit it, so fetch exact blobs without negotiation, as Git's
+                # own lazy fetch does.
                 self.run("fetch", "--no-tags", "--no-recurse-submodules", "--no-auto-gc",
                          "--no-filter", "origin", "--stdin",
-                         data=("\n".join(missing) + "\n").encode(), fetch=True)
+                         data=("\n".join(missing) + "\n").encode(), fetch=True, negotiate=False)
                 size = sum(p.stat().st_size for p in (self.gitdir / "objects").rglob("*") if p.is_file())
                 check(size <= self.max_mib * 1024 * 1024, "local Git object store exceeds byte bound")
         raw = self.run("cat-file", "--batch", data=request)

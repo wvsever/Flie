@@ -1,5 +1,6 @@
 import type {
   DayPass,
+  Derogation,
   SiteZone,
   ZoneException,
   ZonePatch,
@@ -39,6 +40,19 @@ interface DayPassRow {
   vehicle_id: string;
   zone_id: string;
   day: string;
+  reference: string | null;
+  recorded_by: string;
+  recorded_at: string;
+  withdrawn_at: string | null;
+  withdrawal_reason: string | null;
+}
+
+interface DerogationRow {
+  id: string;
+  vehicle_id: string;
+  zone_id: string;
+  first_day: string;
+  last_day: string;
   reference: string | null;
   recorded_by: string;
   recorded_at: string;
@@ -102,6 +116,19 @@ const toDayPass = (r: DayPassRow): DayPass => ({
   withdrawalReason: r.withdrawal_reason,
 });
 
+const toDerogation = (r: DerogationRow): Derogation => ({
+  id: r.id,
+  vehicleId: r.vehicle_id,
+  zoneId: r.zone_id,
+  firstDay: r.first_day,
+  lastDay: r.last_day,
+  reference: r.reference,
+  recordedBy: r.recorded_by,
+  recordedAt: r.recorded_at,
+  withdrawnAt: r.withdrawn_at,
+  withdrawalReason: r.withdrawal_reason,
+});
+
 const changes = (result: D1Result | undefined): number => result?.meta.changes ?? 0;
 
 /** Low-emission zones in D1 (BC21, ADR 0035); every change audited by identifiers only. */
@@ -114,7 +141,12 @@ export class D1LowEmissionStore implements ZoneStore {
   private audit(
     actorId: string,
     action: string,
-    type: 'low-emission-zone' | 'low-emission-exception' | 'low-emission-day-pass' | 'worksite',
+    type:
+      | 'low-emission-zone'
+      | 'low-emission-exception'
+      | 'low-emission-day-pass'
+      | 'low-emission-derogation'
+      | 'worksite',
     id: string,
     at: string,
     metadata: Readonly<Record<string, string | number | null>> = {},
@@ -452,6 +484,80 @@ export class D1LowEmissionStore implements ZoneStore {
         pass.id,
         at,
         { vehicleId: pass.vehicleId, zoneId: pass.zoneId, day: pass.date },
+        true,
+      ),
+    ]);
+    return changes(result) === 1;
+  }
+
+  async listDerogations(from: LocalDate, to: LocalDate, limit: number): Promise<Derogation[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT * FROM low_emission_derogations
+         WHERE last_day >= ?1 AND first_day <= ?2 AND withdrawn_at IS NULL
+         ORDER BY last_day, recorded_at LIMIT ?3`,
+      )
+      .bind(from, to, limit)
+      .all<DerogationRow>();
+    return rows.results.map(toDerogation);
+  }
+
+  async getDerogation(id: string): Promise<Derogation | null> {
+    const row = await this.db
+      .prepare('SELECT * FROM low_emission_derogations WHERE id = ?')
+      .bind(id)
+      .first<DerogationRow>();
+    return row === null ? null : toDerogation(row);
+  }
+
+  async addDerogation(derogation: Derogation): Promise<'added' | 'duplicate-id'> {
+    const [result] = await this.db.batch([
+      this.db
+        .prepare(
+          `INSERT INTO low_emission_derogations (id, vehicle_id, zone_id, first_day, last_day,
+             reference, recorded_by, recorded_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING`,
+        )
+        .bind(
+          derogation.id,
+          derogation.vehicleId,
+          derogation.zoneId,
+          derogation.firstDay,
+          derogation.lastDay,
+          derogation.reference,
+          derogation.recordedBy,
+          derogation.recordedAt,
+        ),
+      // The reference stays in its row; the audit trail names the records only.
+      this.audit(
+        derogation.recordedBy,
+        'low-emission-derogation.recorded',
+        'low-emission-derogation',
+        derogation.id,
+        derogation.recordedAt,
+        { vehicleId: derogation.vehicleId, zoneId: derogation.zoneId },
+        true,
+      ),
+    ]);
+    return changes(result) === 1 ? 'added' : 'duplicate-id';
+  }
+
+  async withdrawDerogation(derogation: Derogation, actorId: string): Promise<boolean> {
+    const at = derogation.withdrawnAt ?? new Date().toISOString();
+    const [result] = await this.db.batch([
+      this.db
+        .prepare(
+          `UPDATE low_emission_derogations SET withdrawn_at = ?, withdrawal_reason = ?
+           WHERE id = ? AND withdrawn_at IS NULL`,
+        )
+        .bind(at, derogation.withdrawalReason, derogation.id),
+      this.audit(
+        actorId,
+        'low-emission-derogation.withdrawn',
+        'low-emission-derogation',
+        derogation.id,
+        at,
+        { vehicleId: derogation.vehicleId, zoneId: derogation.zoneId },
         true,
       ),
     ]);

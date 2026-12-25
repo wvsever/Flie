@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-fe2d9d1b-a9d5-4750-acbf-cb08b78df714",
   "kind": "exception",
   "title": "Flemish residential renovation obligation (government guidance page): what is demolished within six years of acquisition, temporary movable constructions used for less than two years, and residential buildings that are protected monuments, townscapes or on the established inventory of architectural heritage need not meet it; it covers holiday homes and second residences; for one apartment in co-ownership, legally required works on common parts can be decided by simple majority (50% + 1); the main purpose by largest usable floor area decides whether the residential or non-residential obligation applies, and a unit more than 70% industrial is outside both",
@@ -107,7 +107,8 @@
     "The obligation rests on the new owner or holder of the real right, not on the contractor. For a construction company it matters as context for renovation clients (deadline, target label, proof by a new EPC); Flie should not decide whether a client is subject to it.",
     "The simple-majority statement is the page's reading of co-ownership law (Civil Code), not checked. For a renovation contractor, the heritage exemption and the possible need for works on common parts are useful context when quoting.",
     "Checked by Fable on 10 December 2026 against the saved texts: Energy Decision art. 9.3.5 (flemish-energy-decree-2010, article version from 1 September 2026) exempts residential buildings demolished within six years of the transfer, protected monuments, townscapes and buildings on the established inventory of architectural heritage, and also a building lease or long lease on the roof of a residential building, which the page does not mention. For temporary movable constructions art. 9.3.5 only lets the minister provide an exemption; the archived ministerial decree of 28 December 2018 (flemish-energy-ministerial-decision, art. 93/1, in force from 18 November 2024) exempts temporary movable constructions that are not permanently anchored to the ground, and does not have the page's 'used for less than two years'. The main-purpose rule and the 70% industry rule are in the definition of 'hoofdbestemming' in Energy Decision art. 1.1.1 § 2, 47°/2/1 (version from 20 July 2026). The simple-majority statement and the holiday-home statement were not looked up in a legal instrument.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-24: split into lk-adc709ec-f8de-4d08-825a-a480efe9a538 (art. 9.3.5 exemptions, with the roof exemption), lk-d0f5f39c-e254-47e7-8348-151b36b490dd (main purpose, art. 1.1.1, § 2, 47°/2/1), lk-b1317e6b-b709-428b-9228-e8179d23d1ef (holiday homes and second residences, guidance) and lk-c7b46d43-baac-4a29-9bef-f7a722902702 (co-ownership majority, Civil Code art. 3.88), after blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b6a0d47c28327a18351ee108) found unrelated rules in one record and the page's 'less than two years' given as the exemption; the temporary-construction exemption is not repeated because lk-425dea07-2cdc-4e37-bb59-b524f500fe57 holds it. This record keeps its text and history and is no longer current."
   ],
   "secondOpinions": [
     {
@@ -117,5 +118,15 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the Energiebesluit art. 9.3.5 exemptions, the temporary-construction exemption (ministerial decree art. 93/1), holiday homes, a co-ownership majority under the Civil Code and the main-purpose classification of art. 1.1.1, § 2, 47°/2/1; blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b found these unrelated rules of different authority. The temporary-construction exemption is already held in lk-425dea07-2cdc-4e37-bb59-b524f500fe57. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-adc709ec-f8de-4d08-825a-a480efe9a538",
+      "lk-d0f5f39c-e254-47e7-8348-151b36b490dd",
+      "lk-b1317e6b-b709-428b-9228-e8179d23d1ef",
+      "lk-c7b46d43-baac-4a29-9bef-f7a722902702"
+    ]
+  }
 }

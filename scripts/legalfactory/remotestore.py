@@ -438,11 +438,16 @@ class Store:
         largest_blob = max(map(len, files.values()), default=0)
         receipt_path = next(iter(files)) if len(files) == 1 else None
         # Bound the number of Git processes on the incremental path. Large
-        # prepared/publication batches keep the existing full-index strategy.
+        # batches keep the full-index strategy. Atomic publications and guarded
+        # writes use the incremental path too: in a partial clone, write-tree
+        # first downloads every response beside the new one, which took about a
+        # minute per write and widened the window for losing the CAS.
         directories = {tuple(parts[:i]) for path in files for parts in [path.split("/")]
                        for i in range(len(parts))}
-        local_tree = (not publication and before_push is None and 0 < len(files) <= 128
-                      and len(directories) <= 32)
+        local_tree = 0 < len(files) <= 128 and len(directories) <= 32
+        # Any full-index, atomic or guarded candidate is also verified as an
+        # exact append against its parent, independently of how it was built.
+        verify_delta = not local_tree or bool(publication) or before_push is not None
         tree_strategy = ("receipt-subtree" if local_tree and receipt_path is not None
                          and re.fullmatch(r"responses/[^/]+\.json", receipt_path)
                          else "response-subtrees" if local_tree else "full-index")
@@ -520,7 +525,7 @@ class Store:
                         tree = self.git("write-tree", env=env).stdout.decode().strip()
                 commit = self.git("commit-tree", tree, *(["-p", self.tip] if self.tip else []), "-m",
                                   message).stdout.decode().strip()
-                if not local_tree:
+                if verify_delta:
                     # update-index may silently replace a file with a directory,
                     # replace a directory with a file, or discard a conflicting
                     # entry from this batch. Verify the actual candidate delta

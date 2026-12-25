@@ -14,6 +14,8 @@ import { SiteAsbestosCard } from './site-asbestos';
 import { SiteCrusherCard } from './site-crusher';
 import { SiteDewateringCard } from './site-dewatering';
 import { hasDustRules, SiteDustCard } from './site-dust';
+import { SiteFindsCard } from './site-finds';
+import { RULE_CARD_NAMES, SiteRuleCard } from './site-rule-card';
 import { SiteSoilCard } from './site-soil';
 import { SiteWasteCard } from './site-waste';
 
@@ -31,6 +33,8 @@ import { SiteWasteCard } from './site-waste';
     SiteSoilCard,
     SiteCrusherCard,
     SiteWasteCard,
+    SiteFindsCard,
+    SiteRuleCard,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -56,7 +60,19 @@ import { SiteWasteCard } from './site-waste';
       <flie-site-soil region="brussels" />
     }
     @if (shown().includes('brussels-waste')) {
-      <flie-site-waste />
+      <flie-site-waste region="brussels" />
+    }
+    @if (shown().includes('flemish-waste')) {
+      <flie-site-waste region="flanders" />
+    }
+    @if (shown().includes('walloon-waste')) {
+      <flie-site-waste region="wallonia" />
+    }
+    @if (shown().includes('finds') && site().region; as region) {
+      <flie-site-finds [region]="region" />
+    }
+    @for (rule of cards(); track rule) {
+      <flie-site-rule-card [rule]="rule" />
     }
   `,
 })
@@ -72,6 +88,9 @@ export class SiteRegionalRules {
   );
   private readonly rules = signal<readonly string[]>([]);
   protected readonly shown = computed(() => (this.asks() ? this.rules() : []));
+  protected readonly cards = computed(() =>
+    RULE_CARD_NAMES.filter((rule) => this.shown().includes(rule)),
+  );
 
   constructor() {
     effect(() => {

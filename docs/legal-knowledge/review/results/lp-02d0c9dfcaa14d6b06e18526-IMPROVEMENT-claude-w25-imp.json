@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-02d0c9dfcaa14d6b06e18526",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "1e86a847a9e3e62493e3bb5d3d8aa255975604df",
+  "startedAt": "2026-12-24T00:54:25Z",
+  "completedAt": "2026-12-24T01:03:08Z",
+  "assigned": [
+    "lk-1e72ef8f-675d-4b52-9cc6-ed187e04a0f1",
+    "lk-dc960576-2952-47ac-89d6-9a47adefe39e",
+    "lk-eeb5571d-c9fe-4113-a95e-64b13acde096"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1e72ef8f-675d-4b52-9cc6-ed187e04a0f1",
+      "inputSha256": "484a2db3e52133da91c1be42264cd70ab991838453a086851d49e4535e9d91d1",
+      "outputSha256": "484a2db3e52133da91c1be42264cd70ab991838453a086851d49e4535e9d91d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus claude-w25-rev-b f1] The existing exception record lk-7016b71a-2f4a-42a2-af92-000000000040 (art. 5.2.2.11.2 § 3, no entrance sign for waste treatment in sewage-treatment plants) derogates from exactly this paragraph but has no typed EXCEPTION_TO link to this record; the record notes the gap in its limitations.",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Add an EXCEPTION_TO relationship from lk-7016b71a-2f4a-42a2-af92-000000000040 to this record (or a DEPENDS_ON link here) so the derogation is navigable.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The derogation is real (archived art. 5.2.2.11.2 § 3: 'In afwijking van artikel 5.2.1.5, § 1, moet geen uithangbord worden voorzien', scope art. 5.2.2.11.1) and is already stated as an exception of this record with e10 and e11. The typed edge belongs on the exception record (EXCEPTION_TO runs from exception to general rule), which is not assigned to this package and was not edited; a DEPENDS_ON from this rule to its exception would not be a prerequisite edge and was not added. The gap stays recorded in this record's limitation on arts. 5.2.2.11.1 and 5.2.2.11.2; the missing edge on lk-7016b71a is reported for a later package.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "p-26b4706558ad9e766113f6a4",
+            "p-26b7929c9cb4477936a52712"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26b4706558ad9e766113f6a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26b7929c9cb4477936a52712",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and of its amending decrees: not read; force rests on the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)."
+      ],
+      "notes": "No edit: the only finding concerns an edge that must be added on an unassigned record. Read archived passages p-26b47065 and p-26b7929c."
+    },
+    {
+      "propositionId": "lk-dc960576-2952-47ac-89d6-9a47adefe39e",
+      "inputSha256": "dc72e74854b2e38e57a22be95d115ecf5d6ec530c51c347354be3a487bb05bf1",
+      "outputSha256": "dc72e74854b2e38e57a22be95d115ecf5d6ec530c51c347354be3a487bb05bf1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus claude-w25-rev-b f1] The existing exception records lk-82289a70-5bd6-40c2-a446-d272a7c49b16 (art. 5.2.2.3.2) and lk-424e3239-52cb-479e-a040-67eba7c49b19 (art. 5.2.2.3bis.2), which exempt class 3 installations from the green screen, have no typed EXCEPTION_TO link to this record; the record notes the gap.",
+          "evidenceIds": ["e11", "e13"],
+          "proposedCorrection": "Add EXCEPTION_TO relationships from those two records to this record.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The derogations are real (archived arts. 5.2.2.3.2 and 5.2.2.3bis.2: 'geen weegbrug, groenscherm noch afvalstoffenregister vereist voor inrichtingen ingedeeld in klasse 3', scopes arts. 5.2.2.3.1 and 5.2.2.3bis.1) and are already stated as an exception of this record with e10 to e13. The EXCEPTION_TO edges belong on the two exception records, which are not assigned to this package and were not edited. The gap stays recorded in this record's limitation on the derogations searched; the missing edges are reported for a later package.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-82289a705bd600c29446d272",
+            "p-424e323952cb179ee04067eb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0e6d832e1b3f19f7fdf3c6c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82289a705bd600c29446d272",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad4420b8574e9971c7577416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424e323952cb179ee04067eb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and of its amending decrees: not read; force rests on the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)."
+      ],
+      "notes": "No edit: the only finding concerns edges that must be added on unassigned records."
+    },
+    {
+      "propositionId": "lk-eeb5571d-c9fe-4113-a95e-64b13acde096",
+      "inputSha256": "a50824a5256c485f4b7c66b720560b792e4e25e1d19949b523e2b137e2315bb7",
+      "outputSha256": "fd3798ac84b17c6d1a7b23d9184170452887dad785ec6f87feafe8af60172a25",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "rootCause": "OTHER",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 4.5.4.1 § 3 (excess below 10 dB(A): the permitting authority may impose a remediation plan, on the advice of the Environment department and, for class 2, also the municipal environment service) is a separate discretionary branch with another actor, not a condition of the operator's mandatory § 2 duty that the action states. Placing it under conditions can be read as qualifying the 10 dB(A) duty.",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Move the § 3 branch to a separate condition-labelled alternative (or a note) stating that below 10 dB(A) no plan is mandatory but the permitting authority may impose one; keep the action limited to the 10 dB(A) or more case.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed in archived art. 4.5.4.1 § 3 (p-8ebfced2): 'kan de vergunningverlenende overheid, op advies van de afdeling Milieu ... een saneringsplan ter uitvoering opleggen'. The § 3 condition was removed; the quantities entry now states that below 10 dB(A) § 2 imposes no plan and that, under the separate discretionary branch of § 3, which is not a condition of the § 2 duty, the permitting authority may impose one on the stated advice. The action is unchanged (10 dB(A) or more).",
+          "resolutionEvidence": ["e3", "e4", "e5", "p-8ebfced2e761c6e9bc7b8a58"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex 4.5.2, art. 2 (and annex 4.5.3, art. 2) says the operator sends the study (plan) in three copies to the permitting authority, which submits it for assessment and approval to the Environment department competent for the environmental permit and the environmental-enforcement department; the record's wording suggests the permitting authority itself assesses and approves. Annex 4.5.2, art. 2 also allows certain measurements by the operator with the departments' consent.",
+          "evidenceIds": ["e7", "e9"],
+          "proposedCorrection": "State that the permitting authority submits the study and the plan for assessment and approval to the Environment department competent for the environmental permit and the department competent for environmental enforcement.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed in archived annexes 4.5.2 and 4.5.3, art. 2 (p-21738c00, p-9a9ca853): the permitting authority 'het ter beoordeling en goedkeuring voorlegt aan de afdeling Milieu, bevoegd voor de omgevingsvergunning, en de afdeling, bevoegd voor milieuhandhaving'. The two annex conditions now say this; added e13 (measurements by the operator with the departments' consent, under the expert's responsibility) and e14 (the plan's submission to the two departments).",
+          "resolutionEvidence": [
+            "e7",
+            "e13",
+            "e14",
+            "p-21738c00dcb7662a02e1193b",
+            "p-9a9ca853e71ca12902216ac6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ebfced2e761c6e9bc7b8a58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21738c00dcb7662a02e1193b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a9ca853e71ca12902216ac6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and of its amending decrees: not read; force rests on the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)."
+      ],
+      "notes": "Both reviewers' MINOR findings verified and fixed; art. 4.5.4.1 §§ 1-4 and annexes 4.5.2 and 4.5.3 also read in the Codex copy of 13 December 2026. One dated LR5 limitation added."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 in a worktree at main 1e86a847a9e3 with the correction; no error, no warning names lk-eeb5571d"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9049 records, 3080 edges, 0 errors, 0 dependency cycles, 30 warnings (unresolved references elsewhere)"
+    },
+    {
+      "command": "validate.proposition fr-d84952af-d251-42ae-8787-cc9f2c10d671 and validate.history fr-26056ae4-6cf1-4cd9-b4f0-865a6b49ba46",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main 1e86a847a9e3 (expectedDigests matched); history requires an IMPROVEMENT item a50824a5256c -> fd3798ac84b1"
+    }
+  ],
+  "notes": "Package scope improvement:lp-4807c80498202cf7022451e3. Missing EXCEPTION_TO edges on unassigned records lk-7016b71a-2f4a-42a2-af92-000000000040, lk-82289a70-5bd6-40c2-a446-d272a7c49b16 and lk-424e3239-52cb-479e-a040-67eba7c49b19 are reported, not edited."
+}

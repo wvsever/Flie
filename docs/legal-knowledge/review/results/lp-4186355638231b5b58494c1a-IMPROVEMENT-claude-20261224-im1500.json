@@ -1,0 +1,836 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4186355638231b5b58494c1a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-im1500"
+  },
+  "baseCommit": "50c1c711fba127848c9c63296472d5d099a4ad16",
+  "startedAt": "2026-12-24T13:26:00Z",
+  "completedAt": "2026-12-24T13:30:36Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-clp-amending-regulation-2024-2865",
+      "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20"
+    },
+    {
+      "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+      "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+    },
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    },
+    {
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+    }
+  ],
+  "assigned": [
+    "lk-8b617e5a-8d15-47ab-a983-d8c44e6b6240",
+    "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2",
+    "lk-b978e51c-f23d-4199-bcf7-c4f867cdab92"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8b617e5a-8d15-47ab-a983-d8c44e6b6240",
+      "inputSha256": "2cdf863b06282f622ebcfc2e903d38a748ea9bcbbb48d127bbedc30ce3e5602e",
+      "outputSha256": "4212e05773fb4e8189a099f802347edb0bcc7a8d6af0410a49dd85312dfe0d75",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "explanation": "The action drops the limits of both points. Point (a) requires full interoperability with other digital product passports, for the technical, semantic and organisational aspects of end-to-end communication and data transfer. Point (b) concerns access to the passport by a recipient, based on that recipient's rights of access to the construction digital product passport system. \"Ensure interoperability\" without an object can be read as general interoperability with any software.",
+          "id": "f1",
+          "path": "/action/text",
+          "proposedCorrection": "Repeat the object and aspects of point (a), and the recipient and access-right limit of point (b), in the respective successor.",
+          "resolution": "RESOLVED",
+          "rootCause": "OVERGENERALISED",
+          "severity": "MAJOR",
+          "resolutionNote": "The first successor names the other digital product passports and the technical, semantic and organisational aspects of end-to-end communication and data transfer. The second names the recipient and the limit of that recipient's access rights.",
+          "resolutionEvidence": [
+            "p-1e4b2a9fa920e1cc462ede42",
+            "p-32ffde030c717707203b6f99",
+            "p-d092721a41fab0b38bc03787",
+            "p-05f3ee3865f2d1a4a0361aba",
+            "p-ca0b2b5c209728695bbf2364",
+            "p-7b6fac3248b1310607b1d59e",
+            "p-bdda08d5f4ea468f5408a29f"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "Points (a) and (b) are two independent essential requirements: interoperability between passports, and easy and free access for a recipient. They have different beneficiaries and can be met, breached or amended separately, but the record joins them in one action.",
+          "id": "f2",
+          "path": "/action/text",
+          "proposedCorrection": "Split into one record for Article 78(a) and one for Article 78(b).",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into one record for Article 78(a) and one for Article 78(b).",
+          "resolutionEvidence": [
+            "p-1e4b2a9fa920e1cc462ede42",
+            "p-32ffde030c717707203b6f99",
+            "p-d092721a41fab0b38bc03787",
+            "p-05f3ee3865f2d1a4a0361aba",
+            "p-ca0b2b5c209728695bbf2364",
+            "p-7b6fac3248b1310607b1d59e",
+            "p-bdda08d5f4ea468f5408a29f"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "explanation": "Article 77(1)(d),(g) ties interoperability and access to the system-specific access levels; the technical-document exception in point (d) must not be generalized to Article 78 itself. An ordinary contractor is a potential recipient, not necessarily a passport system designer or operator.",
+          "id": "f3",
+          "path": "/conditions",
+          "proposedCorrection": "Record access-right conditions and the system-design scope; retain the restriction until independent review and verification of the system-specific delegated framework.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The access successor states the condition on access rights with Articles 77(1)(g) and 75(2)(c) as evidence. The interoperability successor says that the exemption for certain documents in Article 77(1)(d) is not part of Article 78(a). No delegated act is archived, so what rights a construction company gets stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-1e4b2a9fa920e1cc462ede42",
+            "p-32ffde030c717707203b6f99",
+            "p-d092721a41fab0b38bc03787",
+            "p-05f3ee3865f2d1a4a0361aba",
+            "p-ca0b2b5c209728695bbf2364",
+            "p-7b6fac3248b1310607b1d59e",
+            "p-bdda08d5f4ea468f5408a29f"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "explanation": "Article 78 names no duty-bearer: \"Het technisch ontwerp en de werking van het digitale productpaspoort voldoen aan de volgende essentiële vereisten\". \"Construction digital product passport system participants\" is not in points (a) or (b). The text speaks of authorised participants only in point (d), on stored data. The record so places a duty on an undefined group, which can be read as including contractors who only consult a passport.",
+          "id": "f4",
+          "path": "/actor/text",
+          "proposedCorrection": "State the technical design and operation of the digital product passport as the regulated object. If an actor is needed, say that Article 78 names none; keep the Commission (Article 75(1)) and the manufacturer (Article 22(7)) in their own records.",
+          "resolution": "RESOLVED",
+          "rootCause": "OVERGENERALISED",
+          "severity": "MAJOR",
+          "resolutionNote": "The actor is now the technical design and operation of the passport, as the opening words of Article 78 say. The records state that the article names no person who must meet the requirement, and refer to Articles 75(1) and 22(7) for the Commission and the manufacturer.",
+          "resolutionEvidence": [
+            "p-1e4b2a9fa920e1cc462ede42",
+            "p-32ffde030c717707203b6f99",
+            "p-d092721a41fab0b38bc03787",
+            "p-05f3ee3865f2d1a4a0361aba",
+            "p-ca0b2b5c209728695bbf2364",
+            "p-7b6fac3248b1310607b1d59e",
+            "p-bdda08d5f4ea468f5408a29f"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "explanation": "Article 78 opening makes the technical design and operation of the digital product passport the subject of the essential requirements; points (a) and (b) do not impose an undifferentiated duty on all participants. The original actor is overbroad.",
+          "id": "f5",
+          "path": "/actor/text",
+          "proposedCorrection": "Recast as a technical system requirement and recipient-access boundary, citing the opening clause and (a),(b). Preserve contextual relevance, not a general contractor obligation.",
+          "resolution": "RESOLVED",
+          "rootCause": "OVERGENERALISED",
+          "severity": "MAJOR",
+          "resolutionNote": "Restated as a requirement for the design and operation of the system, with the opening words of Article 78 as evidence. The limitations say that it is not a general duty of a construction company.",
+          "resolutionEvidence": [
+            "p-1e4b2a9fa920e1cc462ede42",
+            "p-32ffde030c717707203b6f99",
+            "p-d092721a41fab0b38bc03787",
+            "p-05f3ee3865f2d1a4a0361aba",
+            "p-ca0b2b5c209728695bbf2364",
+            "p-7b6fac3248b1310607b1d59e",
+            "p-bdda08d5f4ea468f5408a29f"
+          ]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-4d0afa27ec3d5338564b0c49cd7b7c0f738f443c7b1cb80361dcdf7c910b7d4f",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d7f9a18a862e602cb2c7f703-INITIAL_REVIEW-claude-20261224-rv1500.json",
+          "originResultSha256": "1824af796779f921fd4aa36213e1727f1da66c1ed5e1336d9464e68dbf14def7",
+          "originFindingId": "f3",
+          "originFindingSha256": "36f78f61148146775cda93e81350d4ca2c3cbe8193bb4b760dbebc946b66bb27",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-56555fb404b2bc784f67f40e3c13c3c6c7120354841bba3619960460c8cc5bce",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d7f9a18a862e602cb2c7f703-INITIAL_REVIEW-claude-20261224-rv1500.json",
+          "originResultSha256": "1824af796779f921fd4aa36213e1727f1da66c1ed5e1336d9464e68dbf14def7",
+          "originFindingId": "f2",
+          "originFindingSha256": "58ad457773327d117c91bb299aa560c37087482c6970cc1567696822fbc04f9c",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-bf3d52d2233fef0bcd60aeb483ce4727fc6d1977b07ae5eda6d43619a46bec8d",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-378cb5e4e5ab8a0a5a179815-INITIAL_REVIEW-chatgpt-p1-004-20261212-0950.json",
+          "originResultSha256": "392beb11992186df50671c3639f0fb8fac1881b6c2b4dad9e43f98e15bdf853a",
+          "originFindingId": "f2",
+          "originFindingSha256": "130ee077124cf66b5a5ae292d752ac88a1959688d21dc59d64b34ab57a47a2f6",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-bfc1d61e0f4e7f29da49f8ab19425e44ba0bbbebbf22c5e15b669c9d300a8d7e",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d7f9a18a862e602cb2c7f703-INITIAL_REVIEW-claude-20261224-rv1500.json",
+          "originResultSha256": "1824af796779f921fd4aa36213e1727f1da66c1ed5e1336d9464e68dbf14def7",
+          "originFindingId": "f1",
+          "originFindingSha256": "9d5b40a60c15eb4e9fdbcd29f20da1784dca9bdb01eed7b7aa350125acbbada6",
+          "improvementFindingId": "f4"
+        },
+        {
+          "observationId": "lf-e45f6b7de6f93d0683f2bdb2a943587bce514f48727b2acc40753c3facf12f10",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-378cb5e4e5ab8a0a5a179815-INITIAL_REVIEW-chatgpt-p1-004-20261212-0950.json",
+          "originResultSha256": "392beb11992186df50671c3639f0fb8fac1881b6c2b4dad9e43f98e15bdf853a",
+          "originFindingId": "f1",
+          "originFindingSha256": "730b6677718cf96202ac6ffaa5be4c72347218dbbb3c8297355eda0e07a88cfb",
+          "improvementFindingId": "f5"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e4b2a9fa920e1cc462ede42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32ffde030c717707203b6f99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05f3ee3865f2d1a4a0361aba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca0b2b5c209728695bbf2364",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdda08d5f4ea468f5408a29f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Actual Article 75(1) delegated framework and applicable launch date not established for a particular product; no universal current contractor duty inferred.",
+        "Actual DPP actor/access role, Article 75 delegated act and Article 80 application milestones.",
+        "Corpus-wide comparison.",
+        "Delegated act under Article 75(1) of Regulation (EU) 2024/3110 (not archived; adoption UNKNOWN)",
+        "Full linked contextual articles, amendments and concrete applicability facts have not been independently exhausted."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Articles 22(7), 75(1) and (2), 76(4), 77(1), 78, 80, 95(9) and 96 were read in the archived text. Article 80 was not covered by the latest review: it adds that the system is fully operational six months after the delegated act and that manufacturers may use it voluntarily before their duty starts. No delegated act is archived, so the gaps that name it stay in the unread list, also where another part of the same entry was read. The unread list keeps the earlier wording of the gaps that remain.",
+      "successorIds": [
+        "lk-6ed6928c-8e60-4099-bda6-11dc57ff9624",
+        "lk-172b65bf-4955-4593-98f5-5a24237714a7"
+      ]
+    },
+    {
+      "propositionId": "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2",
+      "inputSha256": "c8ebfc935251140b061520b3bfdf4b5ba8473266cdbdb0c132bcb9cc327de1bb",
+      "outputSha256": "f582937d5997a533e3cf09c2c7a796a44c9f85c0632ebb5b310ee63adf235cc2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "explanation": "Article 45(1b),(1c) and Annex VIII amendments under Regulation 2024/2865 apply from 1 January 2027, with optional early application under Article 2(5). Distributor cross-border/rebranding/relabeling notification obligations are conditional; same information already received is an exception. Do not infer this from the July 2026 archive alone.",
+          "id": "f1",
+          "path": "/timing",
+          "proposedCorrection": "Acquire primary amendment and timing passages; distinguish current and future/early-application scope and preserve uncertainty for unverified scenarios.",
+          "resolution": "RESOLVED",
+          "rootCause": "STALE_VERSION",
+          "severity": "MAJOR",
+          "resolutionNote": "The amending regulations are archived now and are quoted. The record separates the submitters until 31 December 2026 from those from 1 January 2027, with the condition and the exception for distributors in Article 45(1c).",
+          "resolutionEvidence": [
+            "p-9e3dfd11e100fe82dab3ff41",
+            "p-cb3ba1487dcce670beb8c29f",
+            "p-279884ece5e3436328e9c37d",
+            "p-aa2edba3454e27b076a45e53",
+            "p-5a02a2746f02d8be13946bee",
+            "p-56d8365323c9ccec7e27dc9e",
+            "p-347b5334483bb7e669e87931"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "explanation": "\"Submitter\" is a defined term. Until 31 December 2026 it means importers and downstream users who place mixtures on the market (Part A, point 2.1), and it matters only for mixtures for which a UFI is created: hazardous mixtures under point 3.1, outside the exclusions of point 2.2. The record gives neither the definition nor this limit, so the presentation duty can be read as covering every mixture or every company that uses one. For bespoke paint without its own submission, Article 25(8) instead requires the UFIs of certain component mixtures on the label, in accordance with point 5.",
+          "id": "f2",
+          "path": "/actor/text",
+          "proposedCorrection": "Define the actor as in point 2.1 and add the condition that a UFI has been created under point 5.1. Refer to points 2.2 and 2.2a and to Article 25(8).",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The actor is defined as in point 2.1, the creation of a UFI under point 5.1 is a condition, and points 2.2 and 2.2a and Article 25(8) are stated.",
+          "resolutionEvidence": [
+            "p-9e3dfd11e100fe82dab3ff41",
+            "p-cb3ba1487dcce670beb8c29f",
+            "p-279884ece5e3436328e9c37d",
+            "p-aa2edba3454e27b076a45e53",
+            "p-5a02a2746f02d8be13946bee",
+            "p-56d8365323c9ccec7e27dc9e",
+            "p-347b5334483bb7e669e87931"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "explanation": "Annex VIII A 2.1 and 3.1 restrict the notification regime to market actors and mixtures classified hazardous for health or physical effects. A professional end user is not automatically a notification submitter. Empty conditions do not establish this boundary.",
+          "id": "f3",
+          "path": "/conditions",
+          "proposedCorrection": "Bind actor and product scope to A 2.1, 2.2, 2.2bis and 3.1, including exemption boundaries; distinguish ordinary users from importers and downstream users placing mixtures on the market.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The actor follows point 2.1, and points 2.2, 2.2a and 3.1 are stated as conditions and exceptions with quotations. The limitations separate buying or using a mixture from placing it on the market.",
+          "resolutionEvidence": [
+            "p-9e3dfd11e100fe82dab3ff41",
+            "p-cb3ba1487dcce670beb8c29f",
+            "p-279884ece5e3436328e9c37d",
+            "p-aa2edba3454e27b076a45e53",
+            "p-5a02a2746f02d8be13946bee",
+            "p-56d8365323c9ccec7e27dc9e",
+            "p-347b5334483bb7e669e87931"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "explanation": "A 5.2 is correct as a presentation rule, but A 5.3 permits inner packaging, outer packaging when inner packaging cannot carry it, SDS or Article 29(3) copy for unpackaged mixtures and SDS option for packaged industrial-site mixtures.",
+          "id": "f4",
+          "path": "/action/text",
+          "proposedCorrection": "Retain format requirements; add legally conditional placement alternatives with exact evidence. No universal label requirement.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The presentation rule is kept, and the placement alternatives of point 5.3 are added as conditions, each limited to its own case.",
+          "resolutionEvidence": [
+            "p-9e3dfd11e100fe82dab3ff41",
+            "p-cb3ba1487dcce670beb8c29f",
+            "p-279884ece5e3436328e9c37d",
+            "p-aa2edba3454e27b076a45e53",
+            "p-5a02a2746f02d8be13946bee",
+            "p-56d8365323c9ccec7e27dc9e",
+            "p-347b5334483bb7e669e87931"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "explanation": "Both amendment originals are now archived and read. Regulation 2024/2865 Art. 1(24)(b),(d) and Annex IV apply from 1 January 2027 per 2025/2439 Art. 1(b); Art. 45(1ter) covers importers/downstream users and 1quater adds conditional onward cross-border distribution, rebranding or relabelling, except demonstrated prior receipt of the same information. Art. 1(e) permits specified early classification/labelling/packaging through 31 December 2026; it is not a blanket early notification duty. Annex IV adds emergency-response-relevant submission updates, not a universal new UFI trigger.",
+          "id": "f5",
+          "path": "/timing",
+          "proposedCorrection": "Bind exact archive passages and distinguish the operative current actor scope from the future conditional distributor scope and bounded early option. Do not treat 2028 cohort or publication date as the application date.",
+          "resolution": "RESOLVED",
+          "rootCause": "STALE_VERSION",
+          "severity": "MAJOR",
+          "resolutionNote": "The archived passages are quoted for the actor scope from 1 January 2027, the conditions for distributors and the early option. The timing says that this option speaks of classifying, labelling and packaging and does not mention submissions.",
+          "resolutionEvidence": [
+            "p-9e3dfd11e100fe82dab3ff41",
+            "p-cb3ba1487dcce670beb8c29f",
+            "p-279884ece5e3436328e9c37d",
+            "p-aa2edba3454e27b076a45e53",
+            "p-5a02a2746f02d8be13946bee",
+            "p-56d8365323c9ccec7e27dc9e",
+            "p-347b5334483bb7e669e87931"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "explanation": "A 5.2 accurately specifies format, but the actionable placement must preserve A 5.3 alternatives: inner packaging, outer packaging where inner shape/size prevents marking, SDS or applicable Article 29(3) copy for unpackaged mixtures, and SDS option for packaged mixtures supplied for industrial sites. Article 25(7), 29(4bis) confirm this relationship.",
+          "id": "f6",
+          "path": "/action/text",
+          "proposedCorrection": "Keep the exact A 5.2 wording and add bounded A 5.3 alternatives with Article 25(7) and Article 29(3)/(4bis) context.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The wording of point 5.2 is kept. The alternatives of point 5.3 are added with Article 25(7). Article 29(3) and (4a) were read; the limitations record that point 5.3 and the present wording of Article 29(3) do not match exactly.",
+          "resolutionEvidence": [
+            "p-9e3dfd11e100fe82dab3ff41",
+            "p-cb3ba1487dcce670beb8c29f",
+            "p-279884ece5e3436328e9c37d",
+            "p-aa2edba3454e27b076a45e53",
+            "p-5a02a2746f02d8be13946bee",
+            "p-56d8365323c9ccec7e27dc9e",
+            "p-347b5334483bb7e669e87931"
+          ]
+        },
+        {
+          "code": "TIME",
+          "explanation": "Point 1 of Part A applies the Annex from 1 January 2021 (consumer and professional use) and 1 January 2024 (industrial use and end uses not subject to notification); the transition in point 1.4 ended on 1 January 2025. The record states none of these dates. The archived text it cites is the consolidation of 1 July 2026. From 1 January 2027, Annex IV to Regulation (EU) 2024/2865, as rescheduled by Regulation (EU) 2025/2439, replaces points 1 and 2.1, so that \"submitters\" also includes the distributors meant in Article 45(1c). Eight days after this review the unqualified actor would therefore silently get a wider meaning.",
+          "id": "f7",
+          "path": "/actor/text",
+          "proposedCorrection": "Record the application dates of points 1.1 to 1.3, and state separately who the submitters are until 31 December 2026 and from 1 January 2027, citing the archived amending regulations. Keep the date in a validity field or separate version, not in a guess.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The application dates of points 1.1 to 1.3 and the transition of points 1.4 and 1.5 are stated, the start date is recorded in the validity field, and the two meanings of submitter are dated separately.",
+          "resolutionEvidence": [
+            "p-9e3dfd11e100fe82dab3ff41",
+            "p-cb3ba1487dcce670beb8c29f",
+            "p-279884ece5e3436328e9c37d",
+            "p-aa2edba3454e27b076a45e53",
+            "p-5a02a2746f02d8be13946bee",
+            "p-56d8365323c9ccec7e27dc9e",
+            "p-347b5334483bb7e669e87931"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "explanation": "Annex VIII A 2.1, 2.2, 2.2bis and 3.1 restrict UFI presentation to notification scope; ordinary professional end-use is not placing on the market as a notification submitter. The original unconditional conditions omit exemptions and the separate bespoke-paint alternative under Article 25(8).",
+          "id": "f8",
+          "path": "/conditions",
+          "proposedCorrection": "Bind scope, excluded mixtures, ordinary end-user boundary and bespoke-paint option to the reviewed original passages; preserve the distinction between professional and industrial uses.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "Scope, excluded mixtures and the bespoke paint rule of Article 25(8) are stated with quotations, and the limitations describe the boundary for ordinary users.",
+          "resolutionEvidence": [
+            "p-9e3dfd11e100fe82dab3ff41",
+            "p-cb3ba1487dcce670beb8c29f",
+            "p-279884ece5e3436328e9c37d",
+            "p-aa2edba3454e27b076a45e53",
+            "p-5a02a2746f02d8be13946bee",
+            "p-56d8365323c9ccec7e27dc9e",
+            "p-347b5334483bb7e669e87931"
+          ]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-0121900e811bfc1827c691545adac9e6f60344b72cc1faea99ffe1f79e325273",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-378cb5e4e5ab8a0a5a179815-INITIAL_REVIEW-chatgpt-p1-004-20261212-0950.json",
+          "originResultSha256": "392beb11992186df50671c3639f0fb8fac1881b6c2b4dad9e43f98e15bdf853a",
+          "originFindingId": "f3",
+          "originFindingSha256": "a98eb6b4f7aa021fb6a6b98711e8eabc4b5f8ba86b385618def7715804d1b311",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-03485abec8b573bc94c4520989f4bb60654736ae488ff1d3ee8ddf4f3f926033",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d7f9a18a862e602cb2c7f703-INITIAL_REVIEW-claude-20261224-rv1500.json",
+          "originResultSha256": "1824af796779f921fd4aa36213e1727f1da66c1ed5e1336d9464e68dbf14def7",
+          "originFindingId": "f1",
+          "originFindingSha256": "001fae6c83ed562b259032df58c198b059288209337827d4593e11439ab58f9c",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-364b61465288d31c674d1f00fded443d03fd26ad4bf9ac922ccb7eae17050fd3",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-378cb5e4e5ab8a0a5a179815-INITIAL_REVIEW-chatgpt-p1-004-20261212-0950.json",
+          "originResultSha256": "392beb11992186df50671c3639f0fb8fac1881b6c2b4dad9e43f98e15bdf853a",
+          "originFindingId": "f1",
+          "originFindingSha256": "1e62510436661a296cd260f8cb5f12979475c2af7aa50437581bf575453eebf7",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-720a04b9a61cf5063d37148ec0dba62ac65689c28c457fadd62c72fd36da80ea",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-378cb5e4e5ab8a0a5a179815-INITIAL_REVIEW-chatgpt-p1-004-20261212-0950.json",
+          "originResultSha256": "392beb11992186df50671c3639f0fb8fac1881b6c2b4dad9e43f98e15bdf853a",
+          "originFindingId": "f2",
+          "originFindingSha256": "58aa7354f4d080e39b70d36007de5b4fa1b6ba8a44ce98f99d00a605785ef791",
+          "improvementFindingId": "f4"
+        },
+        {
+          "observationId": "lf-72a1cfc9c32a3e3898b97e0cc9c3564490552863b401135a8ee619538d194fca",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-8acb7ca8dd965353c9e12a57-INITIAL_REVIEW-chatgpt-issue309-clp-20261215.json",
+          "originResultSha256": "f1d759ef45e0d7e26570dd8ff56f5c92f439008dd4bf72a76d37d7ea265e63fd",
+          "originFindingId": "f3",
+          "originFindingSha256": "9334fa6798a8a9e2d94343f3102a97039aa339a3487df9ef42ee3299008da854",
+          "improvementFindingId": "f5"
+        },
+        {
+          "observationId": "lf-8a360b8a9be71bbb8fe935a151601e3741f883397622d979f65830e3383f4a41",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-8acb7ca8dd965353c9e12a57-INITIAL_REVIEW-chatgpt-issue309-clp-20261215.json",
+          "originResultSha256": "f1d759ef45e0d7e26570dd8ff56f5c92f439008dd4bf72a76d37d7ea265e63fd",
+          "originFindingId": "f2",
+          "originFindingSha256": "22772402ba893a9777a2a448b8bbf858d31a29aee77801396c154e40b7afe75c",
+          "improvementFindingId": "f6"
+        },
+        {
+          "observationId": "lf-ef177b7a0fffa8bbc40ae097efe07d17192c0f5678a1e11449d171f64ca94413",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d7f9a18a862e602cb2c7f703-INITIAL_REVIEW-claude-20261224-rv1500.json",
+          "originResultSha256": "1824af796779f921fd4aa36213e1727f1da66c1ed5e1336d9464e68dbf14def7",
+          "originFindingId": "f2",
+          "originFindingSha256": "5d4d15f0903f05bca21d861e7a1de15229b386654f8fe8e94ab9c6e55f901dc1",
+          "improvementFindingId": "f7"
+        },
+        {
+          "observationId": "lf-f85d0e68353ff656475ecfae97a8bf5866cd1f9b82c2caee960e9f221c083f8c",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-8acb7ca8dd965353c9e12a57-INITIAL_REVIEW-chatgpt-issue309-clp-20261215.json",
+          "originResultSha256": "f1d759ef45e0d7e26570dd8ff56f5c92f439008dd4bf72a76d37d7ea265e63fd",
+          "originFindingId": "f1",
+          "originFindingSha256": "bed7f28852476fc5e0b3616230a20c65a4acc482ebc50e421ee2431a77a82abb",
+          "improvementFindingId": "f8"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e3dfd11e100fe82dab3ff41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-279884ece5e3436328e9c37d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a02a2746f02d8be13946bee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-347b5334483bb7e669e87931",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Company-specific facts and current legal applicability",
+        "Corpus-wide semantic duplicate check",
+        "Current legal force requires independent provision-specific verification of authentic publication, application, amendments and transition conditions as of 2026-12-17."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Source gaps closed by reading: \"Article 29(3) and Article 25(8) full context not yet bound to the reviewed record.\": read in the archived source eu-clp-regulation-1272-2008. \"Full Annex VIII A 5.2 and Article 25(7).\": read in the archived source eu-clp-regulation-1272-2008. \"Regulation (EU) 2024/2865 Article 1(24)(b),(d), Annex IV and Article 2(3),(5), as amended by Regulation (EU) 2025/2439: official texts consulted via EUR-Lex, standalone indexed archive source not found; acquire and bind exact passages before correcting post-2026 applicability.\": read in the archived sources eu-clp-amending-regulation-2024-2865 and eu-clp-application-dates-regulation-2025-2439. The unread list keeps the earlier wording of the gaps that remain."
+    },
+    {
+      "propositionId": "lk-b978e51c-f23d-4199-bcf7-c4f867cdab92",
+      "inputSha256": "887cfbe0c6b9fd8626e3e9188b4f2c133e3696248b507d5b9940b6a8c8a87540",
+      "outputSha256": "fd2b5a02eb4c2cf82bdfdfa0922fca72d860dc2845bb4119b2927dc55f6eda5c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "explanation": "A 2.1 and 3.1 restrict submission to qualifying market actors and hazardous mixtures; A 2.2 excludes research mixtures and mixtures classified solely for specified hazards. A 2.2bis allows bespoke paint submitters to opt out of notification and UFI creation subject to Article 25(8).",
+          "id": "f1",
+          "path": "/conditions",
+          "proposedCorrection": "Bind scope and exceptions with exact quotations; distinguish ordinary use from placing on the market and retain Article 25(8) dependency.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "Both successors state the actor of point 2.1, the condition of point 3.1, the exclusions of point 2.2 and the bespoke paint option of point 2.2a, which is without prejudice to Article 25(8), with quotations.",
+          "resolutionEvidence": [
+            "p-cb3ba1487dcce670beb8c29f",
+            "p-279884ece5e3436328e9c37d",
+            "p-aa2edba3454e27b076a45e53",
+            "p-56d8365323c9ccec7e27dc9e",
+            "p-347b5334483bb7e669e87931",
+            "p-f62411c3a343332d03ac7104",
+            "p-9e3dfd11e100fe82dab3ff41"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "explanation": "The revised Article 45 and Annex VIII introduce certain distributor notification duties from 1 January 2027 with optional earlier application. Current archived Annex A 2.1 is not sufficient evidence for the successor scope.",
+          "id": "f2",
+          "path": "/timing",
+          "proposedCorrection": "Acquire amendment and transitional passages and preserve predecessor/future applicability; no unconditional distributor duty.",
+          "resolution": "RESOLVED",
+          "rootCause": "STALE_VERSION",
+          "severity": "MAJOR",
+          "resolutionNote": "The amending regulations are archived now and are quoted. Distributors are covered only from 1 January 2027 and only under the condition and exception of Article 45(1c).",
+          "resolutionEvidence": [
+            "p-cb3ba1487dcce670beb8c29f",
+            "p-279884ece5e3436328e9c37d",
+            "p-aa2edba3454e27b076a45e53",
+            "p-56d8365323c9ccec7e27dc9e",
+            "p-347b5334483bb7e669e87931",
+            "p-f62411c3a343332d03ac7104",
+            "p-9e3dfd11e100fe82dab3ff41"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "explanation": "A 5.1 requires a new UFI for qualifying composition changes and provides exceptions for grouped fragrances and already-notified interchangeable component groups. The record covers initial creation only and must not be treated as a complete UFI lifecycle rule.",
+          "id": "f3",
+          "path": "/action/text",
+          "proposedCorrection": "Preserve initial creation claim, bind the scope and cross-reference or incorporate verified new-UFI triggers and exceptions after reading Part B 4.1 and checking duplication; do not broaden without evidence.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "Split. One successor covers the first UFI; the other covers the new UFI, with the triggers of Part B, point 4.1, and both derogations.",
+          "resolutionEvidence": [
+            "p-cb3ba1487dcce670beb8c29f",
+            "p-279884ece5e3436328e9c37d",
+            "p-aa2edba3454e27b076a45e53",
+            "p-56d8365323c9ccec7e27dc9e",
+            "p-347b5334483bb7e669e87931",
+            "p-f62411c3a343332d03ac7104",
+            "p-9e3dfd11e100fe82dab3ff41"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "explanation": "Both amendment originals are now archived and read. Regulation 2024/2865 Art. 1(24)(b),(d) and Annex IV apply from 1 January 2027 per 2025/2439 Art. 1(b); Art. 45(1ter) covers importers/downstream users and 1quater adds conditional onward cross-border distribution, rebranding or relabelling, except demonstrated prior receipt of the same information. Art. 1(e) permits specified early classification/labelling/packaging through 31 December 2026; it is not a blanket early notification duty. Annex IV adds emergency-response-relevant submission updates, not a universal new UFI trigger.",
+          "id": "f4",
+          "path": "/timing",
+          "proposedCorrection": "Bind exact archive passages and distinguish the operative current actor scope from the future conditional distributor scope and bounded early option. Do not treat 2028 cohort or publication date as the application date.",
+          "resolution": "RESOLVED",
+          "rootCause": "STALE_VERSION",
+          "severity": "MAJOR",
+          "resolutionNote": "The archived passages are quoted for the actor scope and its date. The early option is left out here because it concerns classifying, labelling and packaging. The limitations say that the indent added to Part B, point 4.1, does not by itself require a new UFI.",
+          "resolutionEvidence": [
+            "p-cb3ba1487dcce670beb8c29f",
+            "p-279884ece5e3436328e9c37d",
+            "p-aa2edba3454e27b076a45e53",
+            "p-56d8365323c9ccec7e27dc9e",
+            "p-347b5334483bb7e669e87931",
+            "p-f62411c3a343332d03ac7104",
+            "p-9e3dfd11e100fe82dab3ff41"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "explanation": "The record has no trigger. A UFI belongs to a submission, and point 3.1 requires a submission before placing on the market for mixtures classified as hazardous because of their health or physical effects. Point 2.2 excludes mixtures for scientific or product and process oriented research, and mixtures classified only as gases under pressure or explosives. Point 2.2a lets submitters of bespoke paint choose not to submit and not to create a UFI, without prejudice to Article 25(8). As written, the duty would cover every mixture.",
+          "id": "f5",
+          "path": "/conditions",
+          "proposedCorrection": "Add the condition of point 3.1, the exclusions of point 2.2 and the option of point 2.2a (lk-92dfc715-a2d4-4652-9886-095defa7b448).",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The condition of point 3.1, the exclusions of point 2.2 and the option of point 2.2a are stated in both successors.",
+          "resolutionEvidence": [
+            "p-cb3ba1487dcce670beb8c29f",
+            "p-279884ece5e3436328e9c37d",
+            "p-aa2edba3454e27b076a45e53",
+            "p-56d8365323c9ccec7e27dc9e",
+            "p-347b5334483bb7e669e87931",
+            "p-f62411c3a343332d03ac7104",
+            "p-9e3dfd11e100fe82dab3ff41"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "explanation": "The initial creation claim is accurate but cannot stand as the complete lifecycle: A 5.1 refers to qualifying composition changes in B 4.1 fourth indent and its second paragraph (standard formula/SDS alternatives); grouped fragrance changes and already-notified interchangeable component exceptions apply. Other B 4.1 updates do not automatically require a new UFI.",
+          "id": "f6",
+          "path": "/action/text",
+          "proposedCorrection": "Keep initial creation atomic; cross-reference verified new-UFI triggers and exceptions after checking existing coverage, without merging every notification-update trigger into the creation duty.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The first UFI stays a separate record. The other successor names only the triggers to which point 5.1 refers and says that not every update of a submission requires a new UFI.",
+          "resolutionEvidence": [
+            "p-cb3ba1487dcce670beb8c29f",
+            "p-279884ece5e3436328e9c37d",
+            "p-aa2edba3454e27b076a45e53",
+            "p-56d8365323c9ccec7e27dc9e",
+            "p-347b5334483bb7e669e87931",
+            "p-f62411c3a343332d03ac7104",
+            "p-9e3dfd11e100fe82dab3ff41"
+          ]
+        },
+        {
+          "code": "TIME",
+          "explanation": "Point 1 of Part A applies the Annex from 1 January 2021 (consumer and professional use) and 1 January 2024 (industrial use and end uses not subject to notification); the transition in point 1.4 ended on 1 January 2025. The record states none of these dates. The archived text it cites is the consolidation of 1 July 2026. From 1 January 2027, Annex IV to Regulation (EU) 2024/2865, as rescheduled by Regulation (EU) 2025/2439, replaces points 1 and 2.1, so that \"submitters\" also includes the distributors meant in Article 45(1c). Eight days after this review the unqualified actor would therefore silently get a wider meaning.",
+          "id": "f7",
+          "path": "/actor/text",
+          "proposedCorrection": "Record the application dates of points 1.1 to 1.3, and state separately who the submitters are until 31 December 2026 and from 1 January 2027, citing the archived amending regulations. Keep the date in a validity field or separate version, not in a guess.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The application dates of points 1.1 to 1.3 and the transition are stated, the start date is recorded in the validity field, and the two meanings of submitter are dated separately.",
+          "resolutionEvidence": [
+            "p-cb3ba1487dcce670beb8c29f",
+            "p-279884ece5e3436328e9c37d",
+            "p-aa2edba3454e27b076a45e53",
+            "p-56d8365323c9ccec7e27dc9e",
+            "p-347b5334483bb7e669e87931",
+            "p-f62411c3a343332d03ac7104",
+            "p-9e3dfd11e100fe82dab3ff41"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "explanation": "Annex VIII A 2.1, 2.2, 2.2bis and 3.1 limit creation to qualifying market actors and health/physical hazardous mixtures, excluding specified research and sole hazard categories. Bespoke paint may opt out under A 2.2bis subject to Article 25(8); that article requires component UFIs above 0.1% and concentrations above 5% for the specified mixtures. No general end-user duty.",
+          "id": "f8",
+          "path": "/conditions",
+          "proposedCorrection": "Bind scope, excluded mixtures, ordinary end-user boundary and bespoke-paint option to the reviewed original passages; preserve the distinction between professional and industrial uses.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "Scope, excluded mixtures and the bespoke paint option are stated with quotations, and the limitations describe the boundary for ordinary users. The component rules of Article 25(8) are in the record on presentation, lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2.",
+          "resolutionEvidence": [
+            "p-cb3ba1487dcce670beb8c29f",
+            "p-279884ece5e3436328e9c37d",
+            "p-aa2edba3454e27b076a45e53",
+            "p-56d8365323c9ccec7e27dc9e",
+            "p-347b5334483bb7e669e87931",
+            "p-f62411c3a343332d03ac7104",
+            "p-9e3dfd11e100fe82dab3ff41"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "explanation": "\"Submitter\" is a defined term that the record does not explain. Until 31 December 2026, point 2.1 limits it to importers and downstream users who place mixtures on the market. The limitation that a company using a purchased product is not automatically a submitter does not say who is.",
+          "id": "f9",
+          "path": "/actor/text",
+          "proposedCorrection": "Write the actor as defined in point 2.1 and cite that point as evidence.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The actor is written as defined in point 2.1, with that point as evidence.",
+          "resolutionEvidence": [
+            "p-cb3ba1487dcce670beb8c29f",
+            "p-279884ece5e3436328e9c37d",
+            "p-aa2edba3454e27b076a45e53",
+            "p-56d8365323c9ccec7e27dc9e",
+            "p-347b5334483bb7e669e87931",
+            "p-f62411c3a343332d03ac7104",
+            "p-9e3dfd11e100fe82dab3ff41"
+          ]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-2d2f077ad04ebc2647125edd6ea05fffcd47a28d88d88c021306b7d14374cbaf",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-378cb5e4e5ab8a0a5a179815-INITIAL_REVIEW-chatgpt-p1-004-20261212-0950.json",
+          "originResultSha256": "392beb11992186df50671c3639f0fb8fac1881b6c2b4dad9e43f98e15bdf853a",
+          "originFindingId": "f1",
+          "originFindingSha256": "143352f799326cb3bad0f0f64d2f60d92484c87a266d307dd1aab234df381540",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-39f4350f0d0d24400aa056d9d20fc76f0a82efcbda177fe7b3d57140c819bf0e",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-378cb5e4e5ab8a0a5a179815-INITIAL_REVIEW-chatgpt-p1-004-20261212-0950.json",
+          "originResultSha256": "392beb11992186df50671c3639f0fb8fac1881b6c2b4dad9e43f98e15bdf853a",
+          "originFindingId": "f3",
+          "originFindingSha256": "375da8fb68f799d7970c7bf6c4db3ff53f58ccf3c06e379399532154b00efdf7",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-6da1cdecf84e2793d27bf0769a93f9d68205c6fcd9ec5790d10cece8c45d95f8",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-378cb5e4e5ab8a0a5a179815-INITIAL_REVIEW-chatgpt-p1-004-20261212-0950.json",
+          "originResultSha256": "392beb11992186df50671c3639f0fb8fac1881b6c2b4dad9e43f98e15bdf853a",
+          "originFindingId": "f2",
+          "originFindingSha256": "f80882d95d4314e475c46c6968d17276f80227911a7072a9db99728581c35727",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-737d0acab7a365da1bedee551b5511d0cae55d3b1d56903f498d4c6deb5207e1",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-8acb7ca8dd965353c9e12a57-INITIAL_REVIEW-chatgpt-issue309-clp-20261215.json",
+          "originResultSha256": "f1d759ef45e0d7e26570dd8ff56f5c92f439008dd4bf72a76d37d7ea265e63fd",
+          "originFindingId": "f3",
+          "originFindingSha256": "9334fa6798a8a9e2d94343f3102a97039aa339a3487df9ef42ee3299008da854",
+          "improvementFindingId": "f4"
+        },
+        {
+          "observationId": "lf-7ec079c1d8dcc1bc900dbf1a2de9cc44e6ae571de9b1265f213873e9b1a68a09",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d7f9a18a862e602cb2c7f703-INITIAL_REVIEW-claude-20261224-rv1500.json",
+          "originResultSha256": "1824af796779f921fd4aa36213e1727f1da66c1ed5e1336d9464e68dbf14def7",
+          "originFindingId": "f1",
+          "originFindingSha256": "ca70d40929399df500d5f28afdb4e5c0b969873d443016b7666f9eb58c6c4853",
+          "improvementFindingId": "f5"
+        },
+        {
+          "observationId": "lf-8c4ac9b4e39f3693479cbc32dd1899b6aa3d204ec4f42852cd2f083539245bef",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-8acb7ca8dd965353c9e12a57-INITIAL_REVIEW-chatgpt-issue309-clp-20261215.json",
+          "originResultSha256": "f1d759ef45e0d7e26570dd8ff56f5c92f439008dd4bf72a76d37d7ea265e63fd",
+          "originFindingId": "f2",
+          "originFindingSha256": "53505190d117438e9c07e8f3bf804c671379d071d1456f4717457d662793e3fc",
+          "improvementFindingId": "f6"
+        },
+        {
+          "observationId": "lf-8d1aa5447641503a3b14e4fcb606dfb1a02f313b466624c40a00c7017b70bf49",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d7f9a18a862e602cb2c7f703-INITIAL_REVIEW-claude-20261224-rv1500.json",
+          "originResultSha256": "1824af796779f921fd4aa36213e1727f1da66c1ed5e1336d9464e68dbf14def7",
+          "originFindingId": "f3",
+          "originFindingSha256": "782aab150f367598ee5229d271154276c667d3794632b819d8f8a17ac803ac77",
+          "improvementFindingId": "f7"
+        },
+        {
+          "observationId": "lf-9a3439db0e87fcebec10135cc7e64d90300328e59abc997631775ea8b9155f05",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-8acb7ca8dd965353c9e12a57-INITIAL_REVIEW-chatgpt-issue309-clp-20261215.json",
+          "originResultSha256": "f1d759ef45e0d7e26570dd8ff56f5c92f439008dd4bf72a76d37d7ea265e63fd",
+          "originFindingId": "f1",
+          "originFindingSha256": "402bad32e323a7e76705de5d07a3ae499d6d713c5b00eadd9a7b76a8d01b4ee6",
+          "improvementFindingId": "f8"
+        },
+        {
+          "observationId": "lf-b7bca68b42001ddc2913b1f53e32a0adb01712c3a553fe8a9bfd1d84ef231370",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d7f9a18a862e602cb2c7f703-INITIAL_REVIEW-claude-20261224-rv1500.json",
+          "originResultSha256": "1824af796779f921fd4aa36213e1727f1da66c1ed5e1336d9464e68dbf14def7",
+          "originFindingId": "f2",
+          "originFindingSha256": "b9626c18216f51d8dd7951bd05eb58c806898d19eb94c840dc925705c5f490b6",
+          "improvementFindingId": "f9"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-279884ece5e3436328e9c37d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-347b5334483bb7e669e87931",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f62411c3a343332d03ac7104",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e3dfd11e100fe82dab3ff41",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Company-specific facts and current legal applicability",
+        "Corpus-wide semantic duplicate check",
+        "Current legal force requires independent provision-specific verification of authentic publication, application, amendments and transition conditions as of 2026-12-17."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Source gaps closed by reading: \"Full Annex VIII A 5.1, A 2.2 bis and B 4.1.\": read in the archived source eu-clp-regulation-1272-2008. \"Part B 4.1 and Article 25(8) full operative cross-references require follow-up before complete correction.\": read in the archived source eu-clp-regulation-1272-2008. \"Regulation (EU) 2024/2865 Article 1(24)(b),(d), Annex IV and Article 2(3),(5), as amended by Regulation (EU) 2025/2439: official texts consulted via EUR-Lex, standalone indexed archive source not found; acquire and bind exact passages before correcting post-2026 applicability.\": read in the archived sources eu-clp-amending-regulation-2024-2865 and eu-clp-application-dates-regulation-2025-2439. The unread list keeps the earlier wording of the gaps that remain.",
+      "successorIds": [
+        "lk-5b32ebd1-f1af-4f16-a2ea-f03bd4a08ddf",
+        "lk-09a2a69e-2735-4ac5-a9c2-468092e29ceb"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "Factory validate.proposition (schema, evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "fr-14347fbf-5c67-425c-b9eb-3c774ec3be97; all 7 records valid"
+    },
+    {
+      "command": "Factory validate.proposition (graph)",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "fr-14347fbf-5c67-425c-b9eb-3c774ec3be97; all 7 records valid"
+    },
+    {
+      "command": "Factory validate.history",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-01bdba19-715d-4593-b67a-26008497082b; all 7 records valid"
+    }
+  ],
+  "remediationClaim": {
+    "fence": 1956,
+    "findingTargetsSha256": "a1f04195c3503a53ab661238643b3e168d83a1be9fd9015df393ec46eabccc2b"
+  },
+  "notes": "Corrections by a session that wrote these revisions and may not review them."
+}

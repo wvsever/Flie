@@ -1,0 +1,792 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6792341d395656297b2d9ad2",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "cd1e933ff9225575738248fa909cc163b6e20127",
+  "startedAt": "2026-12-24T19:26:34Z",
+  "completedAt": "2026-12-24T19:26:34Z",
+  "assigned": [
+    "lk-2a31a264-1e38-46c8-95a9-ec790613f0ec",
+    "lk-2cbd709b-dbc6-4f8e-ad1e-4a19bd2d6ce2",
+    "lk-314100b2-417c-4a4e-8a33-24d6f9288da9",
+    "lk-41f02ffd-9924-468b-ac1c-226732f533b4",
+    "lk-491b1b84-0026-461a-8041-d5e9d4d954d8",
+    "lk-4feb0593-0c0e-4eba-ac24-c758ddc396f2",
+    "lk-58693728-f99b-4b30-a5d3-83e2d956b990",
+    "lk-5bfbcc7b-880c-46b2-80df-ea8e0e95e7e9",
+    "lk-5d6fe640-18ff-4be7-96ed-05c04a9488e1",
+    "lk-5ea6ed2f-d234-41d2-9c24-d41f199bd1aa",
+    "lk-6351995a-ab0d-4b34-8a00-6b88e519b929",
+    "lk-641f7e5a-6b3c-4762-969c-840b0a6fc68d",
+    "lk-67b924fc-b950-4022-bf2f-be538683fdc5",
+    "lk-7cb206b3-18f6-44d3-8711-dc76520f52a2",
+    "lk-8c09868f-7ce9-4c38-be67-49415adeee77",
+    "lk-8d178a55-8844-4796-b740-3efe668a29e0",
+    "lk-982d1102-3c05-4ac9-a228-44a2c1baf507",
+    "lk-98f04a28-a263-43c6-9a57-8a463f6159c2",
+    "lk-9d07c3bb-55cf-41b4-9bb4-72ce0f4f6c87",
+    "lk-a0e8df8f-4766-4627-aad8-2bba7dc0351a",
+    "lk-a39828f4-af4d-49b4-be29-7108b916d043",
+    "lk-a6ab22c9-372e-469f-a419-cbd6e3443e6c",
+    "lk-ad379fce-39a7-4e75-b089-98630dc667ff",
+    "lk-b750693a-dd78-4f85-89b3-6fffb29d3487",
+    "lk-bde360a7-0bd0-40f3-a1d9-89726f5ccc15"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2a31a264-1e38-46c8-95a9-ec790613f0ec",
+      "inputSha256": "5cc2a2c6e465d17b32e7cd673747df0063c24a91875ac157a4d32fb9362bc984",
+      "outputSha256": "e6480e29b54308b24c04aaa242308636ef1f508717f4d66ce26652b39bb0bdd4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that contracts below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 92 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 6). The ESPD duty applied before that date: title 2 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 April 2017, art. 131). Art. 73 § 2 (Commission model, electronic form only) followed on 18 April 2018 (same decree, art. 132, last paragraph). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-a87745043ee071a5a07da9ba", "p-75ea3212956a9ed9aa0a7e9b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2cbd709b-dbc6-4f8e-ad1e-4a19bd2d6ce2",
+      "inputSha256": "932294d3866c095d8f00f6b86f68146d911c619f5b76787d2da6c836f89f520b",
+      "outputSha256": "1695341de155428b38a9095fb96a3268a29a469c5f3830d9135fba5047c2a484",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that contracts below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 92 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 6). The archived text shows no amendment marker on art. 64, which applied before that date: title 2 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 April 2017, art. 131). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-a87745043ee071a5a07da9ba", "p-75ea3212956a9ed9aa0a7e9b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-314100b2-417c-4a4e-8a33-24d6f9288da9",
+      "inputSha256": "9c99867d8d663816748f0a7f6ed57ed8d372a2027cdcb7e929ed43b76e17f12a",
+      "outputSha256": "39767ecffb4ebeb86aec5e4303745eb0c26c9421423cb071a1a94ab1bd3d6bd8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that contracts below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 92 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 6). The archived text shows no amendment marker on art. 73, which applied before that date: title 2 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 April 2017, art. 131). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-a87745043ee071a5a07da9ba", "p-75ea3212956a9ed9aa0a7e9b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-41f02ffd-9924-468b-ac1c-226732f533b4",
+      "inputSha256": "eed6f3801329b07eb76dcdcc5e71cf5129ce53c66cfb5406031be4e6f3be0f8f",
+      "outputSha256": "c2ba3b046fc412dd600672b44619e14bd812768c06b349f689029974c9d8cc57",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that contracts below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 92 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 6). The archived text shows no amendment marker on art. 64, which applied before that date: title 2 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 April 2017, art. 131). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-a87745043ee071a5a07da9ba", "p-75ea3212956a9ed9aa0a7e9b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-491b1b84-0026-461a-8041-d5e9d4d954d8",
+      "inputSha256": "fb73204b7c0fdab55cdd8f60d2af7e17c7a66281cfd2193c794c85463fb53fae",
+      "outputSha256": "7a8d1d7b4ffa758e7e4f494c23e15daa2f8d688212ad2cb8736d66e2edcc65fc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that contracts below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 92 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 6). The archived text shows no amendment marker on art. 64, which applied before that date: title 2 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 April 2017, art. 131). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-a87745043ee071a5a07da9ba", "p-75ea3212956a9ed9aa0a7e9b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-4feb0593-0c0e-4eba-ac24-c758ddc396f2",
+      "inputSha256": "89b9fa8ea190ce4dc7f5205c348f2aa8ae31fd10993878a59d218bcc9b8ea5a8",
+      "outputSha256": "82702138598a94ca7a822d948608eba872a11ec66aaf876f671b62667d0b9816",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: point 3° of art. 162 and of art. 92 (art. 165 § 2) starts on 1 January 2025 according to the Justel markers (Act of 8 February 2023, arts. 8 and 6). The words 'to 12/8' date from 1 January 2024; the EUR 30,000 regime itself is older and an earlier wording applied. The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-8d409594d3837d1cd5617de5", "p-a87745043ee071a5a07da9ba"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-58693728-f99b-4b30-a5d3-83e2d956b990",
+      "inputSha256": "3c6a15887b5bd18cc3da8fc3af60de4ba6a170b24874144809c4fd32230cc417",
+      "outputSha256": "39ecce4841ea06c7c8b457fd842c57517d244274925053ebd118ef71a2ff40f5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that contracts below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 92 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 6). The archived text shows no amendment marker on art. 67, which applied before that date: title 2 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 April 2017, art. 131). The quoted art. 70 stands in its present wording from 31 May 2022 (Act of 18 May 2022, art. 7). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-a87745043ee071a5a07da9ba", "p-75ea3212956a9ed9aa0a7e9b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5bfbcc7b-880c-46b2-80df-ea8e0e95e7e9",
+      "inputSha256": "285953acd6ea99d450046ec6e4167db3f8edf4da94d63425e4f7305872870578",
+      "outputSha256": "ba3ab30d702363d252048ee12f7b863fca4b4b4c4e336ccddf1a57fb022c12c6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that contracts below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 92 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 6). The archived text shows no amendment marker on art. 78, which applied before that date: title 2 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 April 2017, art. 131). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-a87745043ee071a5a07da9ba", "p-75ea3212956a9ed9aa0a7e9b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5d6fe640-18ff-4be7-96ed-05c04a9488e1",
+      "inputSha256": "9c937c042c362afbf50dc61b06dc543ff3230df7f71561d4a907f3a9951af792",
+      "outputSha256": "18ecf989073e5ac3fd9c9ddf7c3969f9de51a173a0c83e2055dc665732111cfe",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that contracts below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 92 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 6). Art. 70 § 2 itself applied before that date, from 31 May 2022 (Act of 18 May 2022, art. 7). The Acts of 18 May 2022 and 8 February 2023 are not archived, so any first-application rule of their own was not checked.",
+          "resolutionEvidence": ["p-a87745043ee071a5a07da9ba"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5ea6ed2f-d234-41d2-9c24-d41f199bd1aa",
+      "inputSha256": "0e502e9f0035d17e507fad372cad152be40f37db34d324174f74e4451bb1cf99",
+      "outputSha256": "75e8ec5848ab74092c170d275b46da516fe8bb3ef010487cafc3f13647c9d153",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that the contracts of art. 94, first paragraph, 1°, below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 162 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 8). The archived text shows no amendment marker on art. 145, which applied before that date: title 3 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 June 2017, art. 129). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-8d409594d3837d1cd5617de5", "p-b4e6d6f301ab76dd56e99048"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4e6d6f301ab76dd56e99048",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-6351995a-ab0d-4b34-8a00-6b88e519b929",
+      "inputSha256": "6ca256c98c86584e80b1d29a09797bd320cddfdf72e01d7e052d0ac8e618b056",
+      "outputSha256": "b06a03d297c33b49f759c9bed240bce7249e9a6d0aebf43db02c0d65b4244129",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2018-04-18 added. Royal decree of 18 June 2017, art. 130, last paragraph: art. 73 § 2 read with art. 151 § 3, first and second paragraphs, of the Act of 17 June 2016 starts on 18 April 2018, for contracts published, or that should have been published, from that date and, without a duty to publish, for contracts for which tenders are invited from that date. Arts. 73 and 151 carry no amendment marker in the archived text.",
+          "resolutionEvidence": ["p-320054ca94981f49b0e442ac"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-320054ca94981f49b0e442ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-641f7e5a-6b3c-4762-969c-840b0a6fc68d",
+      "inputSha256": "c5a7ed43a130f520066c9326a94be6d8010175b3240f72acca8bec1ec5ac2981",
+      "outputSha256": "3c7703c5300e6568f6226ca8eddf68f5db35b533e77bf0ba1de09d4164048518",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that contracts below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 92 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 6). The archived text shows no amendment marker on art. 56, which applied before that date: title 2 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 April 2017, art. 131). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-a87745043ee071a5a07da9ba", "p-75ea3212956a9ed9aa0a7e9b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-67b924fc-b950-4022-bf2f-be538683fdc5",
+      "inputSha256": "0e3a11be990475402ac222fa3477838ef80ceeee05a69ee5160d9c2f6a977a74",
+      "outputSha256": "2b85abc2843426d5e24cb83d77fd841a089bda6789d7554eaa7101d6d7896298",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that contracts below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 92 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 6). Art. 87/1 itself applied before that date, from 9 June 2022 (Act of 18 May 2022, art. 8), and its present words on advances from 1 January 2024 (Act of 22 December 2023, art. 6). These amending Acts are not archived, so any first-application rule of their own was not checked.",
+          "resolutionEvidence": ["p-a87745043ee071a5a07da9ba", "p-2dbed3b63636d84ae851231b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dbed3b63636d84ae851231b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7cb206b3-18f6-44d3-8711-dc76520f52a2",
+      "inputSha256": "5f6099af7931af68becd01a1245b877a700b8389bb766db1a8e8af0805cd50fe",
+      "outputSha256": "8a13fcc1e170189766e205b2802e248b17aa4590276bd893cfefc2566f3d8d5b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that contracts below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 92 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 6). The archived text shows no amendment marker on arts. 66 and 7, which applied before that date: title 2 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 April 2017, art. 131). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-a87745043ee071a5a07da9ba", "p-75ea3212956a9ed9aa0a7e9b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8c09868f-7ce9-4c38-be67-49415adeee77",
+      "inputSha256": "ad888ca9a6d10200ae1fcca552d9970260d0c57c62ce681521bdbb2898ddd153",
+      "outputSha256": "c12c30af8ea58408752cd989b62dc3c51d0597226e59b8a8b4dde65fe2299674",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that the contracts of art. 94, first paragraph, 1°, below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 162 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 8). The archived text shows no amendment marker on art. 136, which applied before that date: title 3 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 June 2017, art. 129). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-8d409594d3837d1cd5617de5", "p-b4e6d6f301ab76dd56e99048"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4e6d6f301ab76dd56e99048",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8d178a55-8844-4796-b740-3efe668a29e0",
+      "inputSha256": "d729e31b226b512ac69c0086aea6b4205324f4e5a469ea9260ddb3318b453eb4",
+      "outputSha256": "a1947538d04f1bdcbcdfa66fbc549b7df6a7d1e428c0d1d11fceb8ca2f33792c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that the contracts of art. 94, first paragraph, 1°, below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 162 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 8). The archived text shows no amendment marker on art. 145, which applied before that date: title 3 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 June 2017, art. 129). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-8d409594d3837d1cd5617de5", "p-b4e6d6f301ab76dd56e99048"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4e6d6f301ab76dd56e99048",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-982d1102-3c05-4ac9-a228-44a2c1baf507",
+      "inputSha256": "ccad13f50c16d113f591e7ac19e2cc208299345dd38913e7c887b167c4ab281d",
+      "outputSha256": "1a2091474b0ce7e8a2b522ac1e09bc5741cdd8d940844fee2ca3c46fb8835caf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that the contracts of art. 94, first paragraph, 1°, below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 162 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 8). The archived text shows no amendment marker on art. 136, which applied before that date: title 3 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 June 2017, art. 129). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-8d409594d3837d1cd5617de5", "p-b4e6d6f301ab76dd56e99048"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4e6d6f301ab76dd56e99048",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-98f04a28-a263-43c6-9a57-8a463f6159c2",
+      "inputSha256": "00e60b0294ab4ecb153eafd4daba749cb46b79f115f0887853031af733ba6895",
+      "outputSha256": "2cd0ffac207875a2e78568288466da734dc266bd468682f47e84d2c3350ded62",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Start that the Justel marker shows for this wording of art. 165 (Act of 8 February 2023, art. 10). That Act is not archived, so it is not checked whether the first report was due by 15 February 2025 or 15 February 2026.",
+          "resolutionEvidence": ["p-4d33ff4369b92fe151669e06"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d33ff4369b92fe151669e06",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9d07c3bb-55cf-41b4-9bb4-72ce0f4f6c87",
+      "inputSha256": "e0e5e9b7bf209b340aeb6b3018e1c27fabfbec7b26aa1c7951a7e5f91d38cd75",
+      "outputSha256": "9e709cbca7445391a1a990832f356fcebbba99690b394f5e47ac07eaabae538a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2020-01-01 added. Start of the last stage in this timetable: electronic communication under art. 14 § 1, first paragraph, of the Act of 17 June 2016 for other contracts below the EU publication threshold (royal decree of 18 April 2017, art. 132, 4°, and of 18 June 2017, art. 130, 4°). The other stages applied earlier: titles 2 and 3 and the first electronic stage from 30 June 2017, the stage at or above the threshold from 18 October 2018. The record itself gives each date.",
+          "resolutionEvidence": ["p-bd5f373e33eabc4f9caef8d0", "p-320054ca94981f49b0e442ac"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd5f373e33eabc4f9caef8d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-320054ca94981f49b0e442ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a0e8df8f-4766-4627-aad8-2bba7dc0351a",
+      "inputSha256": "fc9f69d3f6be106b71b3bf64a7b9e3c89ae40fdbcd87718a5e0c9db511dc868a",
+      "outputSha256": "453caa6ee22dd023287d50c32ceaf07ff54a935bfefb9e181331566a5a057f2b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that contracts below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 92 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 6). The archived text shows no amendment marker on art. 57, which applied before that date: title 2 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 April 2017, art. 131). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-a87745043ee071a5a07da9ba", "p-75ea3212956a9ed9aa0a7e9b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a39828f4-af4d-49b4-be29-7108b916d043",
+      "inputSha256": "6c9f4beeb7004367c0bf30c08fb6f19fcd068d7d64a31552e12b181cc37113ab",
+      "outputSha256": "588acba343ca310438cca981b3f34ce115080b50fb275b7ad3d3e2732c7241b5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that contracts below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 92 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 6). The quoted art. 69 applied before that date: title 2 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 April 2017, art. 131). The rule that the three years may run from the decision of the competent authority dates from 31 May 2022 (Act of 18 May 2022, art. 6). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-a87745043ee071a5a07da9ba", "p-75ea3212956a9ed9aa0a7e9b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a6ab22c9-372e-469f-a419-cbd6e3443e6c",
+      "inputSha256": "328ddaec1886d8fa712aa5f931900987d06f5c243a25d17c509f8ca79f55675c",
+      "outputSha256": "2cd38d557fed2484ec080f2078c1ee88210d4fee93c363a89592b6edf12d6ccf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that contracts below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 92 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 6). The archived text shows no amendment marker on art. 56, which applied before that date: title 2 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 April 2017, art. 131). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-a87745043ee071a5a07da9ba", "p-75ea3212956a9ed9aa0a7e9b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ad379fce-39a7-4e75-b089-98630dc667ff",
+      "inputSha256": "ebb791dc4d9064108f8c958e2f65c689ff59c24507a08601c7b2f40424de0446",
+      "outputSha256": "7575df1999d783233d4f001e85415bab57329c7e60b2286ca214d6b0937cd5a2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that the contracts of art. 94, first paragraph, 1°, below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 162 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 8). The archived text shows no amendment marker on art. 136, which applied before that date: title 3 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 June 2017, art. 129). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-8d409594d3837d1cd5617de5", "p-b4e6d6f301ab76dd56e99048"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4e6d6f301ab76dd56e99048",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b750693a-dd78-4f85-89b3-6fffb29d3487",
+      "inputSha256": "1ebef5da43ca916bdb7bff8c475cebf21b447b8b70647a36797784c2ae351269",
+      "outputSha256": "1fc2edae26161b923c0c48a336464d8b0defb29697cfde289e8982f2ac54c9f7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that contracts below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 92 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 6). The archived text shows no amendment marker on art. 56, which applied before that date: title 2 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 April 2017, art. 131). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-a87745043ee071a5a07da9ba", "p-75ea3212956a9ed9aa0a7e9b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-bde360a7-0bd0-40f3-a1d9-89726f5ccc15",
+      "inputSha256": "c9b05683c6dc436e1615215f32a56670318843f61f89dcc6590139076cf84823",
+      "outputSha256": "785085a7454975a4c282c0ba5bcca47f3e17842bba04ea3681857b83cc093f5b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that the contracts of art. 94, first paragraph, 1°, below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 162 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 8). The archived text shows no amendment marker on art. 145, which applied before that date: title 3 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 June 2017, art. 129). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-8d409594d3837d1cd5617de5", "p-b4e6d6f301ab76dd56e99048"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4e6d6f301ab76dd56e99048",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-0e3c8eae-a040-4db2-85b7-dfd427466b95 and validate.history fr-bfc26f11-a37b-4669-b5e2-1c54e36afd45",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+}

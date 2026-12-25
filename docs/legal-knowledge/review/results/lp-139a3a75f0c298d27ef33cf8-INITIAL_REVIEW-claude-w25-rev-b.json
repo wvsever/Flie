@@ -1,0 +1,934 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-139a3a75f0c298d27ef33cf8",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "4e610ab0d730311df95b43b4a14a86bf54081146",
+  "startedAt": "2026-12-24T04:03:09Z",
+  "completedAt": "2026-12-24T04:09:28Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "walloon-planning-code-codt-regulatory-part-fr",
+      "sourceSha256": "8c6f2ea0f74bcc89e977884746588b9a204ca20c448fdb906013a623fe099179"
+    },
+    {
+      "sourceId": "walloon-planning-code-codt-2016-fr",
+      "sourceSha256": "62afdb54aca89726409cf3976fc3e6392816b4bd110270a3a991a27934dc70c4"
+    },
+    {
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "sourceSha256": "3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c"
+    }
+  ],
+  "assigned": [
+    "lk-056a8daf-6cd5-4dc5-b60a-a842a50c7d4e",
+    "lk-148a1311-5c8a-4a7a-8354-1384b5675788",
+    "lk-1523da15-b2a3-4f68-9f9e-2871ab862fd1",
+    "lk-1e42c036-4160-4262-9141-4c927da01c22",
+    "lk-247d1d59-02b3-4305-bbd2-a7f5a9e5048d",
+    "lk-2e5efb75-96bb-480c-8066-0756152ae4c4",
+    "lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197",
+    "lk-ba7662c5-2014-4395-a804-0ddf4d32cd33",
+    "lk-dec778f0-b293-434c-b543-173c452ff437",
+    "lk-ff0353e4-f795-433e-9056-a28b80085b23"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-056a8daf-6cd5-4dc5-b60a-a842a50c7d4e",
+      "inputSha256": "f46a5060b6f7ad6b03b92cc2271a26a0cf07f00f690c245698c815b14a7f106f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 5.1(b) makes the 5-year period after an upgraded surface conditional ('Voorwaarde is dat de synergie-aanvraag opnieuw gelanceerd werd (art. 13.3)'), and art. 5.3, point 3, bars a refusal solely because of the blocking period in the stated case. Both are disclosed in the limitations but missing from the claim arrays.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e19"],
+          "proposedCorrection": "Add the art. 13.3 relaunched-synergy condition to /conditions/1 and art. 5.3, point 3, as an exception, citing p-af2f6ba40463dfd35af265d6 and p-7c1a42bba8555b215941cff1/p-1674e4b145961627904ea04d.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ea9edbadbadbd84d0be1c26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af2f6ba40463dfd35af265d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1674e4b145961627904ea04d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c1a42bba8555b215941cff1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65b3ff26a99451306139a728",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later amendments of the Ghent NINF regulation after its approval of 25 January 2021: no consolidated or amended version is archived; force on 24 December 2026 not confirmed beyond the 2025 retribution regulation still referring to the NINF regulation",
+        "College decision setting the entry into force of chapter III (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f46a5060b6f7ad6b03b92cc2271a26a0cf07f00f690c245698c815b14a7f106f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The NINF regulation binds clients (utility companies, other opdrachtgevers) of utility and infrastructure works on Ghent public domain and their contractors (art. 1, art. 9), which covers construction contractors executing such works in Ghent.",
+        "blind": true
+      },
+      "notes": "Art. 5, 5.1, 5.3 and 5.4 and art. 69 read in full in the archived PDF; durations, start rule, exceptions a-d, case-by-case assessment and college derogation match the text."
+    },
+    {
+      "propositionId": "lk-148a1311-5c8a-4a7a-8354-1384b5675788",
+      "inputSha256": "5fa6e9f39f82bfccc73744dee6b35d9de670b8abf71c9d0bd5299101eb24b72a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb75009463a6ed7e01954542",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db7958dccc94889f3bb6142e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10683a9cccc0438d9f27f8ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f266f555cdf152b9d260ab3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Wallex consolidated CoDT regulatory part, title: updated to 12-10-2026"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY",
+          "note": "consolidated art. R.IV.1-1, only amendment ARW 2025-04-10 (in force 01-05-2025)"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "consolidated art. R.IV.1-1 definitions, same wording"
+        }
+      ],
+      "unreadSources": [
+        "Authentic French nomenclature table of the Gazette of 29 April 2025 (does not extract as text; read through the Wallex consolidation and page renderings only)",
+        "German-speaking Community version of art. R.IV.1-1 (not assessed)",
+        "Walloon PEB decree of 28 November 2013 (not needed for this pure reference)"
+      ],
+      "attestation": {
+        "propositionSha256": "5fa6e9f39f82bfccc73744dee6b35d9de670b8abf71c9d0bd5299101eb24b72a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. R.IV.1-1 governs which building and site works in the Walloon Region (outside the German-speaking Community) are permit-exempt, of limited impact or architect-free, directly relevant to construction work there.",
+        "blind": true
+      },
+      "notes": "French and Dutch text of the PEB sentence and art. 7 match. Currency: the Wallex consolidated regulatory part (updated to 12-10-2026) shows art. R.IV.1-1 changed only by ARW 2025-04-10 in force 1 May 2025, with identical wording; the limitation 'later amendments not verified' could be updated."
+    },
+    {
+      "propositionId": "lk-1523da15-b2a3-4f68-9f9e-2871ab862fd1",
+      "inputSha256": "ce0abe79be357c9b244cd81269df1293d95831826fe90604a052a14ba534b7b6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bb75009463a6ed7e01954542",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b0a102d692cf54184863bc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff2c376e8a080c62277ca7c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db7958dccc94889f3bb6142e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10683a9cccc0438d9f27f8ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f266f555cdf152b9d260ab3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af2e06d7753d513165101bb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7239f1abcd0bd6ab4f3e6465",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b00f5507d8df4d335200e61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Wallex consolidated CoDT regulatory part, title: updated to 12-10-2026"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY",
+          "note": "consolidated art. R.IV.1-1, only amendment ARW 2025-04-10 (in force 01-05-2025)"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "consolidated art. R.IV.1-1 definitions, same wording"
+        }
+      ],
+      "unreadSources": [
+        "Authentic French nomenclature table of the Gazette of 29 April 2025 (does not extract as text; read through the Wallex consolidation and page renderings only)",
+        "German-speaking Community version of art. R.IV.1-1 (not assessed)",
+        "Flood-risk map adopted under art. D.53-2 of book II of the Environment Code (outside the source)"
+      ],
+      "attestation": {
+        "propositionSha256": "ce0abe79be357c9b244cd81269df1293d95831826fe90604a052a14ba534b7b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. R.IV.1-1 governs which building and site works in the Walloon Region (outside the German-speaking Community) are permit-exempt, of limited impact or architect-free, directly relevant to construction work there.",
+        "blind": true
+      },
+      "notes": "Definitions 1 and 16 match the French Gazette text and the consolidation. A text search of the whole Wallex table found 56 line matches (outside the definitions) of the high-flood-risk situation condition, under headings B, C, E-J, L-P, T, U, V, X and Y, consistent with the claim; checked independently."
+    },
+    {
+      "propositionId": "lk-1e42c036-4160-4262-9141-4c927da01c22",
+      "inputSha256": "8b901473203faa4e8738de0bbae635179177832188b47763e6d8a5fcb3aa40ae",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/4",
+          "explanation": "The record joins two independently amendable rules from different articles with different actors and triggers: the client's duty under art. 9 to appoint and notify an independent, reachable, Dutch-speaking supervisor, and the art. 28 site rules (someone who speaks Dutch always present on site; a works diary always available on site for category 1 works), which sit among execution rules addressed to the contractor and name no actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e9", "e12", "e13"],
+          "proposedCorrection": "Split into (1) art. 9: client appoints a qualified supervisor independent of the contractor, reachable in office hours with an after-hours number, mastering Dutch, change notified in writing beforehand, category 3 and urgent works included; and (2) art. 28: a Dutch speaker always present on site and, for category 1 works, the works diary always available on site. Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 9 also requires the client to include compliance with the code in the contractor's assignment and to check and enforce it, and, for synergy works by several clients, one joint contact person independent of the contractor; not stated.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add these two art. 9 rules to the art. 9 successor, citing p-b229b762b6d4de838b74b80e and p-3b4196d25a73748592b0b1aa.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9becce572637a1801859e112",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b229b762b6d4de838b74b80e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b4196d25a73748592b0b1aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39707b1995b4e6735a36c357",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef260ef3c287ae5df51e714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d7c6a72b01f5aaf54291b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62f487df23fefa1bfcb408c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later amendments of the Ghent NINF regulation after its approval of 25 January 2021: no consolidated or amended version is archived; force on 24 December 2026 not confirmed beyond the 2025 retribution regulation still referring to the NINF regulation",
+        "College decision setting the entry into force of chapter III (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8b901473203faa4e8738de0bbae635179177832188b47763e6d8a5fcb3aa40ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The NINF regulation binds clients (utility companies, other opdrachtgevers) of utility and infrastructure works on Ghent public domain and their contractors (art. 1, art. 9), which covers construction contractors executing such works in Ghent.",
+        "blind": true
+      },
+      "notes": "Arts. 9 and 28 read in full; each quoted element is accurate."
+    },
+    {
+      "propositionId": "lk-247d1d59-02b3-4305-bbd2-a7f5a9e5048d",
+      "inputSha256": "c6771f1952db8d7d0c663829076568507122aebabcf031507dbdf5dd8d3c19f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6a5946ba62e3cd1bf8af7a09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28c65a554e44af7eabfbf693",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40ebc12a29a94fcbca3a6684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8cc7d3dc0d64284db57099c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later amendments of the Ghent NINF regulation after its approval of 25 January 2021: no consolidated or amended version is archived; force on 24 December 2026 not confirmed beyond the 2025 retribution regulation still referring to the NINF regulation",
+        "College decision setting the entry into force of chapter III (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c6771f1952db8d7d0c663829076568507122aebabcf031507dbdf5dd8d3c19f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The NINF regulation binds clients (utility companies, other opdrachtgevers) of utility and infrastructure works on Ghent public domain and their contractors (art. 1, art. 9), which covers construction contractors executing such works in Ghent.",
+        "blind": true
+      },
+      "notes": "Art. 38 read in full; parking rule comes from the Ghent interpretative note, which the regulation declares binding in Ghent. Not stated but not misleading: the stacking place is set with the City contact or police, and acute safety problems allow immediate ex officio removal."
+    },
+    {
+      "propositionId": "lk-2e5efb75-96bb-480c-8066-0756152ae4c4",
+      "inputSha256": "7054d26b861ffa5668ba85e52a7d8c7db3ed64362978cf521806520c03eed21e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 37.3 also lets the client request a deviation from the ten-working-day improved-repair term with thorough reasons (for example weather); only the extension of the definitive-repair term is listed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add: 'With thorough reasons (for example weather) the client may request a deviation from the ten-working-day term for improved repair (art. 37.3).'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cce4afbed54507ca931e0766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de581a0ae088f528ecc8275",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7838b0f4d7fb1ee176e188a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75986075d44efe85382a5c99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71ba7e7ffb082b70e2ef16be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a5946ba62e3cd1bf8af7a09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later amendments of the Ghent NINF regulation after its approval of 25 January 2021: no consolidated or amended version is archived; force on 24 December 2026 not confirmed beyond the 2025 retribution regulation still referring to the NINF regulation",
+        "College decision setting the entry into force of chapter III (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7054d26b861ffa5668ba85e52a7d8c7db3ed64362978cf521806520c03eed21e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The NINF regulation binds clients (utility companies, other opdrachtgevers) of utility and infrastructure works on Ghent public domain and their contractors (art. 1, art. 9), which covers construction contractors executing such works in Ghent.",
+        "blind": true
+      },
+      "notes": "Arts. 37.1-37.5 read in full; the four terms and their triggers match. The deadlines share one subject (repair of the same trench) and one client, so a split is not required."
+    },
+    {
+      "propositionId": "lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197",
+      "inputSha256": "c6ab738b7353e3616a93bdf4540386b396c2d2b5a8b08cafc3cca662a3511659",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The claim states that rows U1, V1 and V2 are marked exempt from a planning permit and architect-free but leaves out the conditions those rows set for the exemption: U1 only 'pour autant qu'elle soit conforme aux prescriptions décrétales et règlementaires du plan de secteur' and only outside a zone subject to a high flood risk; V1 only under cumulative conditions (shelter at most 50 m², no significant relief change, in an authorised tourist or farm campsite, caravan site or German-speaking Community campsite) and outside a high flood-risk zone; V2 only for a terrace meeting art. 249 AGW, para. 1, 3° and para. 2 of the Walloon Tourism Code, at ground level, without significant relief change and outside a high flood-risk zone. Read as it stands, the record overstates the exemptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e10", "e11", "e13"],
+          "proposedCorrection": "Either drop the description of what U1, V1 and V2 exempt (keep only that these three headings enter into force on 1 July 2025) or state each row's situation and other conditions from p-7239f1abcd0bd6ab4f3e6465, p-3e9e2de9493bbbb6a50c8851 and p-98a541db009ed06cb06cfe7a.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 4 of the same decree is a transitional rule: 'Sans préjudice de l'article 1er, la nomenclature qui suit produit ses effets jusqu'au 30 juin 2025' (its table does not extract from the Gazette copy). The limitation says no transitional rules were found. Arts. 2, 3, 5 and 6 (consequential changes to arts. R.IV.4-3 and R.IV.35-1 and to the decree of 25 April 2024) are also not mentioned. All lapsed or historical by now.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention art. 4 (a nomenclature producing effects until 30 June 2025, table to be read in the original) and that arts. 2-3 and 5-6 make consequential changes, citing p-0e53278068c0a07add82da94, p-e67da76f9a42bee3c95a10b1, p-52aef291b22cc3abaa5801b3, p-a8ab4775f2fee0128032e300 and p-7941befad215c45d62493969.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bf0feb03a2be12bbf219053",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db7958dccc94889f3bb6142e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10683a9cccc0438d9f27f8ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2298017ea6abf5f29bb7946",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0ab354a5fdcc528aa76cd8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aab43ae710ad9822d18b9a88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af2e06d7753d513165101bb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7239f1abcd0bd6ab4f3e6465",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b00f5507d8df4d335200e61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e9e2de9493bbbb6a50c8851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98a541db009ed06cb06cfe7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96b304cae3af762884f18318",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Wallex consolidated CoDT regulatory part, title: updated to 12-10-2026"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY",
+          "note": "consolidated art. R.IV.1-1, only amendment ARW 2025-04-10 (in force 01-05-2025)"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "consolidated art. R.IV.1-1 definitions, same wording"
+        },
+        {
+          "passageId": "p-e67da76f9a42bee3c95a10b1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "decree art. 2 (R.IV.4-3 references)"
+        },
+        {
+          "passageId": "p-52aef291b22cc3abaa5801b3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "decree art. 3 (R.IV.35-1 references)"
+        },
+        {
+          "passageId": "p-0e53278068c0a07add82da94",
+          "outcome": "CONTEXT_ONLY",
+          "note": "decree art. 4: transitional nomenclature producing effects until 30 June 2025; table not extractable"
+        },
+        {
+          "passageId": "p-a8ab4775f2fee0128032e300",
+          "outcome": "CONTEXT_ONLY",
+          "note": "decree art. 5"
+        }
+      ],
+      "unreadSources": [
+        "Authentic French nomenclature table of the Gazette of 29 April 2025 (does not extract as text; read through the Wallex consolidation and page renderings only)",
+        "German-speaking Community version of art. R.IV.1-1 (not assessed)",
+        "Table of art. 4 of the decree of 10 April 2025 (transitional nomenclature until 30 June 2025): image only in the archived Gazette"
+      ],
+      "attestation": {
+        "propositionSha256": "c6ab738b7353e3616a93bdf4540386b396c2d2b5a8b08cafc3cca662a3511659",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. R.IV.1-1 governs which building and site works in the Walloon Region (outside the German-speaking Community) are permit-exempt, of limited impact or architect-free, directly relevant to construction work there.",
+        "blind": true
+      },
+      "notes": "Arts. 1 and 7 (French and Dutch) verified; U1 and V1 column marks checked on a rendering of Wallex page 91 (exempt and no architect)."
+    },
+    {
+      "propositionId": "lk-ba7662c5-2014-4395-a804-0ddf4d32cd33",
+      "inputSha256": "ebc670e945c801bdf1266b5106cc7a111552e0e2eae518f09e572f86a670c8a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb75009463a6ed7e01954542",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db7958dccc94889f3bb6142e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10683a9cccc0438d9f27f8ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f266f555cdf152b9d260ab3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Wallex consolidated CoDT regulatory part, title: updated to 12-10-2026"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY",
+          "note": "consolidated art. R.IV.1-1, only amendment ARW 2025-04-10 (in force 01-05-2025)"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "consolidated art. R.IV.1-1 definitions, same wording"
+        },
+        {
+          "passageId": "p-b71326c806f573d8ad26bec2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "consolidated decretal art. D.IV.16 (updated to 13-08-2026)"
+        },
+        {
+          "passageId": "p-33693fdf6641b2b1b154ba93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "consolidated decretal art. D.IV.17"
+        }
+      ],
+      "unreadSources": [
+        "Authentic French nomenclature table of the Gazette of 29 April 2025 (does not extract as text; read through the Wallex consolidation and page renderings only)",
+        "German-speaking Community version of art. R.IV.1-1 (not assessed)"
+      ],
+      "attestation": {
+        "propositionSha256": "ebc670e945c801bdf1266b5106cc7a111552e0e2eae518f09e572f86a670c8a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. R.IV.1-1 governs which building and site works in the Walloon Region (outside the German-speaking Community) are permit-exempt, of limited impact or architect-free, directly relevant to construction work there.",
+        "blind": true
+      },
+      "notes": "French text matches; the Dutch 'eensluidend' wording of point 2° confirmed on Gazette p. 45521. Consolidated art. D.IV.16 (college decides without the delegated official's opinion for limited-impact works only if no deviation from the land-use map or regional guide) is consistent with the reference; the record's limitation that D.IV.16/17 were not read could be updated."
+    },
+    {
+      "propositionId": "lk-dec778f0-b293-434c-b543-173c452ff437",
+      "inputSha256": "ea558585360c4ebb96eb1ff20f7993152ffacf589604a8988a440b613db3350b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb75009463a6ed7e01954542",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b0a102d692cf54184863bc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff2c376e8a080c62277ca7c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db7958dccc94889f3bb6142e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10683a9cccc0438d9f27f8ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f266f555cdf152b9d260ab3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf6727183531cdc8b38a0a8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Wallex consolidated CoDT regulatory part, title: updated to 12-10-2026"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY",
+          "note": "consolidated art. R.IV.1-1, only amendment ARW 2025-04-10 (in force 01-05-2025)"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "consolidated art. R.IV.1-1 definitions, same wording"
+        }
+      ],
+      "unreadSources": [
+        "Authentic French nomenclature table of the Gazette of 29 April 2025 (does not extract as text; read through the Wallex consolidation and page renderings only)",
+        "German-speaking Community version of art. R.IV.1-1 (not assessed)"
+      ],
+      "attestation": {
+        "propositionSha256": "ea558585360c4ebb96eb1ff20f7993152ffacf589604a8988a440b613db3350b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. R.IV.1-1 governs which building and site works in the Walloon Region (outside the German-speaking Community) are permit-exempt, of limited impact or architect-free, directly relevant to construction work there.",
+        "blind": true
+      },
+      "notes": "Definitions 2, 3, 12, 13 and 15 match the French Gazette text and the consolidation; a single list of building-related definitions of one provision, no duplicate found among active records."
+    },
+    {
+      "propositionId": "lk-ff0353e4-f795-433e-9056-a28b80085b23",
+      "inputSha256": "e88ad1012e88770fe313ac53e82ec0d16fca6591b2a13aafb32ec8e5b563adea",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/jurisdiction",
+          "explanation": "The record is stated for jurisdiction BE with no territorial condition in title or claims, but the Justel consolidation notes that the ministerial decree of 7 May 1999 was repealed for the Walloon Region by the Walloon government decree of 16 December 2020, art. 72, in force 1 March 2021. Only a limitation mentions this; a Walloon site would be shown a repealed obligation as current law.",
+          "resolution": "OPEN",
+          "missingSource": "Brussels-Capital Region status of the 1999 decree after 2021 (no Brussels instrument archived)",
+          "proposedCorrection": "State in the title and as a condition that the rule no longer applies in the Walloon Region since 1 March 2021 (and keep the 1 June 2027 Flemish change as an open currency point), citing p-63e386793d173c824a48ba9a; narrow the jurisdiction if the schema allows.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "For works that hardly hinder traffic (art. 4.2.2°), the D1 sign above the start device is required only 'indien minstens een gedeelte van het werk op de rijbaan ligt'; the claim states it for all category 3 works and does not distinguish 4.1 from 4.2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Add that, for hardly hindering works, the D1 sign is needed only if at least part of the works lies on the carriageway.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5fb78e4aabd41adbba7c7986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7c965988ff729d493b9bad5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29eacceba3dda7c1ce469a24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23aa6f252b711503fac6d435",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e3eb4f14cb9ba3f295718ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a298527228db7e6bd4c7a08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26b5d3a4b167b4d65171631b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3114b3d29009e609fb30c25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d82e6bc6c0281869adb73c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel title note: repealed for the Walloon Region from 1 March 2021; text updated to 11-02-2021"
+        },
+        {
+          "passageId": "p-b9f54714fe083f514e858f07",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 4"
+        },
+        {
+          "passageId": "p-09163eaf5d12d26e7e46c833",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 4"
+        },
+        {
+          "passageId": "p-395ec86b3b08b527bf0b65e8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 4 end"
+        }
+      ],
+      "unreadSources": [
+        "Brussels-Capital Region rules replacing or keeping the ministerial decree of 7 May 1999 (none archived)",
+        "Annexes 1 to 4 drawings (images only)"
+      ],
+      "attestation": {
+        "propositionSha256": "e88ad1012e88770fe313ac53e82ec0d16fca6591b2a13aafb32ec8e5b563adea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 4 sets the signalling of category 3 road works (roads of 50 km/h or less), which construction contractors working on urban streets in Flanders and Brussels must place.",
+        "blind": true
+      },
+      "notes": "All quantities match art. 4 in the Gazette and the Justel consolidation. Related records lk-00efb3a4 and lk-5f1676d3 cover the panel rule, which this record excludes; no true duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.6
+    }
+  ],
+  "notes": "Blind INITIAL_REVIEW; no other review results, second opinions, run logs or git history read. knownReviewExposure empty."
+}

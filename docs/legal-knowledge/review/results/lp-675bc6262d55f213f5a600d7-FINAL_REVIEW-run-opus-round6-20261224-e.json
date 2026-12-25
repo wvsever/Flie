@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-675bc6262d55f213f5a600d7",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round6-20261224-e",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9c5b3ff3bb3f688ece730e67fa6985f420063ffa",
+  "startedAt": "2026-12-24T19:55:06Z",
+  "completedAt": "2026-12-24T19:55:25Z",
+  "assigned": ["lk-64bda19d-db4b-4e80-b55f-9c710b10de4e"],
+  "items": [
+    {
+      "propositionId": "lk-64bda19d-db4b-4e80-b55f-9c710b10de4e",
+      "inputSha256": "b6213c512f8f6af99d80ebd12a5f9cc295fe02790154f2cbdebd90f3b7bd5b96",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The report says that 'uitbreiden' means horizontal extensions only (passage p-0e2b826da31c506156d875fb: 'horizontale uitbreidingen worden beoogd'; a pitched roof on a flat-roofed building is not meant to be caught). The corrected action says without this qualification that an extension needs no drainage works, so an added storey could be read as covered. The archived technical background document, section 2.1.4, treats an added storey as a conversion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Write: 'A horizontal extension does not need drainage works to fall under it (per the report, only horizontal extensions are meant)', with the quote 'Het moge wel duidelijk zijn dat met uitbreiden hier horizontale uitbreidingen worden beoogd.'",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'Only if it includes works on the drainage' is right for art. 4, first paragraph, 1°, but 3° separately covers laying a drainage for a covered construction whose rainwater formerly infiltrated naturally. A conversion that adds such a drainage (rainwater side only) is therefore covered without meeting the definition of art. 2, 12°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e7"],
+          "proposedCorrection": "Write 'falls under art. 4, first paragraph, 1° only if ...' and add: 'Laying a drainage for a construction whose rainwater formerly infiltrated naturally is a separate covered act (3°).'",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f66fb89900e310db76464ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74c699d55b97d636f784c199",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85c7c8de13fcf7dbe9bfb1d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56e2e3be5445b3e86ee7e848",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4c217994722083135499f52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e2b826da31c506156d875fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17d2b85b00990a34e6b78f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8a47cc8e4e4852933e7840c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da557c0e46e3344e6ad37b43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23e3f63568f9f8939ad78680",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f7c3c0f6cd4cf1c1043fac6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b325da54cf5b29399eb0f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-278071f6-16fb-4e55-9016-5439013ddf0f": "28ec97d907998fc81752012f9c7d6e319d9ab18d01573c85818e0a0aa1498f51"
+      },
+      "unreadSources": [
+        "Technical background document on the 2023 regulation: only section 2.1 (scope) was read, not the rest."
+      ],
+      "attestation": {
+        "propositionSha256": "b6213c512f8f6af99d80ebd12a5f9cc295fe02790154f2cbdebd90f3b7bd5b96",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor converting or extending an existing building in Flanders needs the definition and the art. 4 exclusion to see whether the rainwater regulation applies to the job.",
+        "blind": true
+      },
+      "notes": "This session reviewed the previous revision and returned it; no other session's conclusion on this digest was seen. Both earlier findings are resolved: the art. 4 exclusion now stands in title, action and exceptions with exact quotes e7 and e8 and a link to the scope record, and the limitation correctly says that the background document is archived. The rule that area above underground constructions preventing infiltration does not count towards the quarter is left to the linked scope record. Non-triggering case: a conversion that only changes bathroom drains."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.5,
+      "detail": "run once by the orchestrator at 665d771a6e181e056416878388b51ba347498014 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 8.0,
+      "detail": "run once by the orchestrator at 665d771a6e181e056416878388b51ba347498014 for the wave"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-189406a7-bc38-4f11-a484-00abfcd5bf3d",
   "kind": "threshold",
   "title": "VLAREM II annex 1, rubric 55.1 (version from 3 November 2026; the archived version from 26 September 2027 has the same rubric 55.1 and 55.2 text): foundation borings, borings for monitoring wells for soil and groundwater analyses or for environmental conditions, borings to meet legal obligations and geotechnical borings up to 2.5 m below ground level are not classified under rubric 55.1; outside protection zone type III deeper geotechnical borings and borehole thermal energy storage borings no deeper than the depth criterion of annex 2quinquies are not classified either; other vertical borings are class 3 up to the depth criterion outside zone III, class 2 if deeper or inside zone III (less than 500 m), and borings from 500 m are class 1 (rubric 55.2)",
@@ -68,6 +68,36 @@
       "versionStart": "2017-02-23",
       "versionEnd": "",
       "quote": "Voor de exploitatie van een ingedeelde inrichting of activiteit van de derde klasse of voor de verandering ervan is een meldingsakte vereist"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+      "passageId": "p-6a099354249c1d25f63e3842",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "In voorkomend geval omvat een ingedeelde inrichting of activiteit van de eerste klasse ook alle inrichtingen of activiteiten van de tweede en de derde klasse die samen op de locatie worden geëxploiteerd."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+      "passageId": "p-9fc061322dd01a0afa67f13e",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "In voorkomend geval omvat een ingedeelde inrichting of activiteit van de tweede klasse ook alle inrichtingen of activiteiten van de derde klasse die samen op de locatie worden geëxploiteerd."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+      "passageId": "p-726c8a726f96d8ab662d07fe",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "§ 5. Een ingedeelde inrichting of activiteit van de derde klasse bestaat uitsluitend uit inrichtingen of activiteiten van de derde klasse."
     }
   ],
   "actor": {
@@ -75,10 +105,15 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Must notify (class 3) or obtain an environmental permit (class 2 or 1) for the boring according to rubric 55.1 or 55.2, unless the boring is one of the non-classified types.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+    "text": "Must notify (class 3) or obtain an environmental permit (class 2 or 1) for the boring according to rubric 55.1 or 55.2, unless the boring is one of the non-classified types; the notification or permit duty attaches to the classified installation or activity as a whole (DABM art. 5.2.1, §§ 3 to 5).",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The notification or permit duty attaches to the classified installation or activity as a whole (DABM art. 5.2.1, §§ 3 to 5): an installation of the first or second class also covers all installations or activities of a lower class operated together at the location, and an installation of the third class consists only of third-class installations or activities, so a class 3 boring operated together with class 1 or class 2 parts at the location falls under the environmental permit of that installation rather than a separate notification.",
+      "evidenceIds": ["e7", "e8", "e9", "e5", "e6"]
+    }
+  ],
   "exceptions": [
     {
       "text": "Not classified under rubric 55.1: borings for monitoring wells for soil and groundwater analyses, borings for monitoring wells to meet environmental conditions for operating installations, borings to meet legal obligations, foundation borings, and geotechnical borings for ground-stability research up to 2.5 m below ground level.",
@@ -108,6 +143,7 @@
     "The non-classified borings are taken out of rubric 55.1 only; a related activity can still fall under another rubric (for example pumping groundwater from a well under rubric 53).",
     "Whether a given site activity is classified, in which class, and who is the operator (contractor, specialised subcontractor or client) depends on the facts and on the permit or notification; Flie must not decide classification.",
     "LR5 improvement 2026-12-23: the earlier note that the version from 26 September 2027 is not archived was wrong (Opus initial reviews claude-w25-rev-a and -b); that version was compared and leaves rubric 55 unchanged, and the title no longer ends the rule on 25 September 2027.",
+    "LR5 improvement 2026-12-24: after blind Opus final review claude-w25-rev-a (package lp-b2d6855188f44e650d6fb369, finding f1), DABM art. 5.2.1, §§ 3 to 5 (version from 23 February 2017 in the archived DABM text) are added: the class of a classified installation or activity follows its highest-class part, and first- or second-class installations also cover the lower-class installations operated together at the location. Whether the boring and other activities form one classified installation at a location depends on the facts and was not decided.",
     "Research proposition reviewed by Opus against the saved texts, not validated: not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -124,5 +160,18 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-11-03",
+      "evidenceIds": ["e1", "e2", "e3", "e4"],
+      "note": "Start of the archived Codex Vlaanderen version of rubrics 46 to 56.2 of the classification list (annex 1 of VLAREM II). An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived version of these rubrics ends on 25 September 2027, but the archived version from 26 September 2027 repeats the quoted rules. Later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

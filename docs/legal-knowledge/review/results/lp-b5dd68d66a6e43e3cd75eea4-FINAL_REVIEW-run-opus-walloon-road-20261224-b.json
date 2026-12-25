@@ -1,0 +1,1344 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b5dd68d66a6e43e3cd75eea4",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-walloon-road-20261224-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "62dc69353b46d6495d27859558730ded48a79026",
+  "startedAt": "2026-12-24T18:23:59Z",
+  "completedAt": "2026-12-24T18:26:52Z",
+  "assigned": [
+    "lk-3a6cf537-2fd5-42ce-b3d1-9348b86fe458",
+    "lk-aae535e6-af51-4c9c-b094-7cbdb12fd945",
+    "lk-90f6d82c-d6ca-484a-b53e-422e22e666e8",
+    "lk-b7b0fa78-b0e7-477e-9230-09b6eda08cea",
+    "lk-de7e5c44-a249-4b6e-88e9-4b1247d05981",
+    "lk-4c1a212a-d544-44c9-a394-4978a3781257",
+    "lk-1738a439-4136-43c3-a39e-223c34ad3555",
+    "lk-dc05a465-6724-43b0-99d4-26a2bf9cc5b0",
+    "lk-524b45f3-15a3-4da1-860f-6085edc46408",
+    "lk-6575fe89-dbda-4f04-809e-ef148090d9e7",
+    "lk-0befad91-dfc8-4b06-85ed-204aa48f9f0d",
+    "lk-dd2de094-6e1f-4553-b95c-f8b30ba3d684",
+    "lk-01a22645-431c-489b-84c2-1437b1cba919",
+    "lk-5857f75e-244c-4f26-9899-9fb6ee8b5f8d",
+    "lk-0a178ba0-0920-48af-bbe0-d95680b21948",
+    "lk-81db6f2b-7859-4f36-82d8-28aeb7276abb",
+    "lk-642c1eb1-cbfe-4638-b01c-1e24380cc685",
+    "lk-3bb86b96-e817-449d-8823-2fd076d71d2a",
+    "lk-fb2ae472-e654-42ab-ad78-a5bc28d88d8a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3a6cf537-2fd5-42ce-b3d1-9348b86fe458",
+      "inputSha256": "e61840c5ea4f8b8771cff7b8b783eaef586c761c02b90b345a7eea0b02dc62aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 10, § 2, second and third paragraphs, let the contractor place traffic lights and priority, prohibition, mandatory, stopping and parking signs or provisional markings only with an authorisation. The record states the signalling duty without mentioning this; the rule has its own record (lk-c7864451) but nothing here points to it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation or condition that these signs may be placed only with the authorisation of art. 10, § 2, second paragraph, and refer to lk-c7864451.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e61840c5ea4f8b8771cff7b8b783eaef586c761c02b90b345a7eea0b02dc62aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor who carries out works on a Walloon public road is itself the person who must sign the works and take the signs away.",
+        "blind": true
+      },
+      "notes": "Compared with the whole of art. 10 and art. 16. Paragraph count and the two duties are right; both rest on the same person and the same signs, so they need no split. Not triggered for a site that is not on the public road."
+    },
+    {
+      "propositionId": "lk-aae535e6-af51-4c9c-b094-7cbdb12fd945",
+      "inputSha256": "b766fff126c3a6da3634d9f16f4ab816860ca30c90e7bdc1b3467be70db66dfb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 4, second paragraph (\"De verkeerstekens kunnen niet worden afgebroken of beschadigd\") is neither recorded nor named as left out, although the title cites the whole article.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the sentence, or a limitation that the second paragraph is not recorded because its Dutch wording is unclear (signs must not be, or cannot be, taken down or damaged).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56b8fb716d110f804377e155",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b5add49cf7bc46a71e797bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cea5c47c8dd002e6772deb4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French version of the Walloon signalling decree of 16 December 2020: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "b766fff126c3a6da3634d9f16f4ab816860ca30c90e7bdc1b3467be70db66dfb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The daily check and upkeep of signs fall on the contractor running a road site and can be planned as a recurring site task.",
+        "blind": true
+      },
+      "notes": "Title, action and both timings follow art. 4. Not triggered by works that carry no road signalling."
+    },
+    {
+      "propositionId": "lk-90f6d82c-d6ca-484a-b53e-422e22e666e8",
+      "inputSha256": "98b0c3ebe735dada13e94ba5b68a2902fe66dc198a0a908c8ab69181761240b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Annex 2 also covers beacons of type III, placed on a physical barrier: their stripes follow table 3-3A of PTV 662, while art. 21, § 1, names table 2-3A for the same beacons. The record speaks of beacons in general and does not say that type III is left out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add type III with both table references, or a limitation that type III beacons are not covered.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2166faa657dace2dcccd87a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5981c65423195e56c3c9277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d026d71005193326735e242d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d51f5206cf513704ef0ef0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French version of the Walloon signalling decree of 16 December 2020: not archived",
+        "Walloon government decree of 6 June 2024 (amending the signalling decree): not archived",
+        "PTV 662, NBN EN 13422 and NBN EN 12899-1: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "98b0c3ebe735dada13e94ba5b68a2902fe66dc198a0a908c8ab69181761240b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It fixes the quality of the signs, beacons and cones a contractor buys or hires for a road site.",
+        "blind": true
+      },
+      "notes": "The two different standards for beacons are really in the text (art. 8, § 1, third paragraph, and annex 2) and are shown side by side without a choice. Temporary markings (art. 8, § 2) are outside the cited paragraph."
+    },
+    {
+      "propositionId": "lk-b7b0fa78-b0e7-477e-9230-09b6eda08cea",
+      "inputSha256": "d6bf915b5e71d170562dfc1bc824dcdbe3c6fc095852f63be455468aa51c9de2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2c5a52b18030856f1c18767b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-727e576ff0dd8a504f559e76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0a1e0d209b0e48c2e905a1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French version of the Walloon signalling decree of 16 December 2020: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "d6bf915b5e71d170562dfc1bc824dcdbe3c6fc095852f63be455468aa51c9de2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It tells a contractor on which roads the advance signs of its site may stand.",
+        "blind": true
+      },
+      "notes": "Restriction (\"slechts\") and permission (\"mag\") are both kept, the second as an exception. Diversion signing under arts. 6 and 11 is a different matter."
+    },
+    {
+      "propositionId": "lk-de7e5c44-a249-4b6e-88e9-4b1247d05981",
+      "inputSha256": "b59bba47d2cd86ba446468e2679f376dc4a2ae7bdde70289bc8ce0253bfab7e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9659deda3af54a13987af3c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c36180163c89dc9bc8fe3862",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f3aeda4cf963cf01032f7a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0676ab2ff21720e6fe9b6e6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ba029449523e9b5aad72abc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-625ec103339f71348ea040f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3b611ef2a006de714224548",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d53d5699178bf2a77fe10029",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79c91353db83aceb316b4a61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French version of the Walloon signalling decree of 16 December 2020: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "b59bba47d2cd86ba446468e2679f376dc4a2ae7bdde70289bc8ce0253bfab7e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors working on motorways and roads above 90 km/h place these end signs and the name board.",
+        "blind": true
+      },
+      "notes": "Distances, the alternative reference point and the character height agree in arts. 22, § 2, and 30; art. 34 extends art. 30. The doubt on art. 26 is correctly left open. Not triggered below 90 km/h, where other categories have shorter distances."
+    },
+    {
+      "propositionId": "lk-4c1a212a-d544-44c9-a394-4978a3781257",
+      "inputSha256": "bd8d633aabf7852b8d6cac65d23f0ca3b16a790cc33a899dc6da55967111721b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The first sentence of art. 71 also requires the stripes to form an angle of about 45° with the vertical axis; the quotation stops just before it and the record does not mention it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that the stripes stand at about 45° to the vertical axis, and extend the quotation of e1.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb559d5a094a2c6e4a2ae9eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c696257c0b650bf5f79dc836",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b557b142f8cfaa1ada797d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French version of the Walloon signalling decree of 16 December 2020: not archived",
+        "Walloon government decree of 6 June 2024 (amending the signalling decree): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "bd8d633aabf7852b8d6cac65d23f0ca3b16a790cc33a899dc6da55967111721b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Skips and other obstacles that a contractor puts on the road need these stripes.",
+        "blind": true
+      },
+      "notes": "The two alternative triggers for the board, the exemption and its unclear \"en\" are correct. Other paragraphs of art. 71 have their own records."
+    },
+    {
+      "propositionId": "lk-1738a439-4136-43c3-a39e-223c34ad3555",
+      "inputSha256": "2da354fc7b78658a8cd7e2a0ef4bd182ab7ee571854d805f30219a40b8a10ffd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 21, § 1, governs category 1 works that strongly hinder traffic on a motorway, and art. 26 extends it to such works on other roads above 90 km/h. The record does not state this. Its title gives the T3, H2 and end requirements without limit, so they read as valid for any temporary barrier, also on a 50 km/h road. The first condition (\"Applies where two-way traffic is set up on one carriageway\") goes wrong the other way: two-way traffic triggers only the mandatory barrier of the fourth paragraph, whereas the levels and end rules also cover a restraint device chosen as side signalling under the first paragraph, 2°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e5"],
+          "proposedCorrection": "State in title and conditions that the article covers category 1 works that strongly hinder traffic on motorways and, through art. 26, on other roads above 90 km/h (cite p-9f0564062b04625a8c7e15c3). Limit the two-way-traffic condition to the mandatory barrier at the central reservation, and say that the T3/H2 levels, ends and one-kilometre rule apply to every temporary barrier used under art. 21.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af6dc1d5055a69b1f4426d3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f646fb03753ac6d9fda60492",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9659deda3af54a13987af3c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f0564062b04625a8c7e15c3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 26 extends arts. 21 to 23 to strongly hindering category 1 works on other roads."
+        }
+      ],
+      "unreadSources": [
+        "French version of the Walloon signalling decree of 16 December 2020: not archived",
+        "Walloon government decree of 6 June 2024 (amending the signalling decree): not archived",
+        "NBN EN 1317-2 and NBN ENV 1317-4: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "2da354fc7b78658a8cd7e2a0ef4bd182ab7ee571854d805f30219a40b8a10ffd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors on motorways and fast roads must choose and place temporary barriers that meet these levels.",
+        "blind": true
+      },
+      "notes": "Barrier duty, T3 and H2 levels, the table by duration and position, the ends and the one-kilometre rule match the text. The scope of the requirements does not."
+    },
+    {
+      "propositionId": "lk-dc05a465-6724-43b0-99d4-26a2bf9cc5b0",
+      "inputSha256": "fb890f1b4df0932f14e6ad23053bff4ebe80f525ac4e9e062b871e0e7d6bdb0e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d7c4dc9a07ef50592764c6db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf93237828b93d5e8c9a625e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84b9ad6ef60949de56c62d4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79a74d1fe4ba64ea695808d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cbd260c92c66eeb64556dff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbc1e8970bf3f3f996c1e4f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e94e1b36-d557-4c67-a616-1366ddc60c85": "9a3c5c28cbdf66b5de3b6b1a7d63d80380690e0fb7e6de703a73d921a75d8994"
+      },
+      "attestation": {
+        "propositionSha256": "fb890f1b4df0932f14e6ad23053bff4ebe80f525ac4e9e062b871e0e7d6bdb0e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It binds utilities, road managers and others entitled to use the road; a contractor meets it as a lead time of four months before a coordinated site.",
+        "blind": true
+      },
+      "notes": "Actor, addressees (registered persons of art. 8, first paragraph), area and minimum notice are right. Sites exempt from coordination (art. 12 and the exemptions regulation, art. 3) are excluded; the limitation and the linked record cover that. The missing end point of the notice is honestly stated."
+    },
+    {
+      "propositionId": "lk-524b45f3-15a3-4da1-860f-6085edc46408",
+      "inputSha256": "2b8493bd69b496af55bf4eb1d6d32e83954b2946f146d24a74fdaa2bd0592a5f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record makes the coordination applicant \"prepare the agreement\". Art. 15, § 2, only provides that the agreement is worked out during the meeting and names no author, and art. 7 of the technical regulation of 20 March 2015 gives the task to someone else: \"le coordinateur-pilote établit une convention\". The applicant does it only when it is itself the pilot coordinator.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Limit the applicant's action to calling and holding the meeting. State as a condition that the agreement is worked out at the meeting and drawn up by the pilot coordinator, citing art. 7 of the regulation (walloon-site-coordination-rules-decree-2015-07-16-fr, p-212eee2cde0f322f2fbae593).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34453acff173564971644064",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d557be8766d1c3a75a0ff3be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1e0c850813dd9e7db861392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34731178fb78d8a50bd4d55c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fafd1356013c9139ed25bfe1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-212eee2cde0f322f2fbae593",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 7 of the technical regulation: the pilot coordinator draws up the agreement."
+        }
+      ],
+      "dependencyDigests": {
+        "lk-185273ad-c016-4d49-ad9a-b95154c7ca43": "56ccbeb0ae6cf2111fa4b239d3ec083bb83c52c5b607a5865b48b99e25890c2c"
+      },
+      "attestation": {
+        "propositionSha256": "2b8493bd69b496af55bf4eb1d6d32e83954b2946f146d24a74fdaa2bd0592a5f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The meeting fixes the order of works and the pilot coordinator with whom a contractor on a coordinated road site has to deal.",
+        "blind": true
+      },
+      "notes": "Convocation, fifteen days, due-date rule and default appointment are right. Minutes (§ 7) have their own record."
+    },
+    {
+      "propositionId": "lk-6575fe89-dbda-4f04-809e-ef148090d9e7",
+      "inputSha256": "9fcfedbb1a700e5a34d59f32ca84edbefb8490ccc168c9776a896d851f2b45dd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The regulation defines the participant who pays the fixed EUR 500: \"gestionnaire de voiries et de cours d'eau et gestionnaires de câbles et de canalisations\". The record says only \"per participant\", which could be read to include a contractor at the meeting.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add that the participants are the road and watercourse managers and the cable and pipe managers.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fafd1356013c9139ed25bfe1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b24f8ad285c9b82eb6d25c24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-caf10d43940fcf158ebac4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a7d691934f5e41cc71f70f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-051ed85e68607be52c7e0625",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59332ee99a08c0cbd2f78d72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c227cd993e19da0f7f88ef0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4512485660bc6b50207616e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current indexed amounts and the scale of fees of the pilot coordinator (art. 15, § 6): not found in the archive"
+      ],
+      "attestation": {
+        "propositionSha256": "9fcfedbb1a700e5a34d59f32ca84edbefb8490ccc168c9776a896d851f2b45dd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The key divides the cost among road, watercourse, cable and pipe managers; a contractor who only carries out the works is not one of the payers.",
+        "blind": true
+      },
+      "notes": "Agreement first, key only in default, amounts, reference date and yearly indexation match art. 10 of the regulation."
+    },
+    {
+      "propositionId": "lk-0befad91-dfc8-4b06-85ed-204aa48f9f0d",
+      "inputSha256": "35a849994e6a1abe9b34f2d37768b1cd91f08c24ba091842119e1413127053df",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-98b2aa9939672cc2a3a59824",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a449a3ecb89331befd74e9ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8bd88afe0af768955f986bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-212eee2cde0f322f2fbae593",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c21f739dbb4955677e838be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cdec41727889c356f7b3ec2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c6fb3598-cf5f-4ccb-8b69-67b9e880d572": "ef1bf910707db5ad4eaa29ccfa855fd530ddcccf6e880581a10d87a325a700a2"
+      },
+      "unreadSources": [
+        "Code de bonne pratique for underground installations (art. 1, 13° of the 2009 decree): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "35a849994e6a1abe9b34f2d37768b1cd91f08c24ba091842119e1413127053df",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The file fixes the plan, techniques, period and phases to which the contractor of a coordinated site will be held.",
+        "blind": true
+      },
+      "notes": "All five items of the statutory minimum are present and the additions of art. 8 of the regulation are correctly presented as an open list. The actor follows from the first paragraph of § 1."
+    },
+    {
+      "propositionId": "lk-dd2de094-6e1f-4553-b95c-f8b30ba3d684",
+      "inputSha256": "34742e3a3a9698c5f7d4d50d7faa2e891ada442cb8c779a8bc2544ebe6dbc5c1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 18 exempts the road or watercourse manager from the authorisation for its own site in exactly the two situations of art. 17. The record names only the exempt works of lk-66dc6d4e. The exception is linked from its own record (lk-badc54ef), but a reader of this record alone, for instance for a municipal client, does not see it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the exception of art. 18 for the manager's own site, with a reference to lk-badc54ef.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d91b5bee9ca7c40c75163ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43815c8fc0ebb159aa223641",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3480c4aefa14aa77c481b5b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c21f739dbb4955677e838be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cdec41727889c356f7b3ec2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-051ed85e68607be52c7e0625",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Code de bonne pratique for underground installations (art. 1, 13° of the 2009 decree): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "34742e3a3a9698c5f7d4d50d7faa2e891ada442cb8c779a8bc2544ebe6dbc5c1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A client or applicant needs this file before a contractor may start an uncoordinated site that requires authorisation.",
+        "blind": true
+      },
+      "notes": "Both triggers are alternatives, as in the text, and the five items are complete."
+    },
+    {
+      "propositionId": "lk-01a22645-431c-489b-84c2-1437b1cba919",
+      "inputSha256": "a04d4153225ffdd9679cfe030b56d3c691ddd52b44cbb8ee37281b20bb7165f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2f004dccb03670c2ec929bfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4113d48b9b397997514ccfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5215386e08d8b3f5dca046e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-aa3a4f49-2da2-46af-9afd-d73b98342ad6": "54e06802b237efef579a88ccf5daa8ba21fc46b864ad7becf495ff974c740140"
+      },
+      "attestation": {
+        "propositionSha256": "a04d4153225ffdd9679cfe030b56d3c691ddd52b44cbb8ee37281b20bb7165f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The filing date determines when the decision periods start and so when a contractor can expect to begin.",
+        "blind": true
+      },
+      "notes": "Seven days, starting point and the separate senders for the common and the simplified file follow art. 20. The absence of a period for the simplified file is correct."
+    },
+    {
+      "propositionId": "lk-5857f75e-244c-4f26-9899-9fb6ee8b5f8d",
+      "inputSha256": "74a35d20a3c2ff972cf22162a9b920197b5956a79d248cfa542f7e7f4228647e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2dea38022a6c79513532be44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cad1700d1f0ebf47248893",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d5df10078e56ca83bd12b29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d19aa3ae462c528f8a594f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d13679b2f331635db0ae9e18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5e6225e7-d390-4e02-8d5e-affa3fafb5be": "3087b4e38f5f3cf7c3dfba02258f63440e7449defadfede9a68442ee8939a08d"
+      },
+      "attestation": {
+        "propositionSha256": "74a35d20a3c2ff972cf22162a9b920197b5956a79d248cfa542f7e7f4228647e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "No answer means refusal, so a contractor may not start on silence; the periods also drive its planning.",
+        "blind": true
+      },
+      "notes": "Starting points, the extension of § 3, the reminder and the deemed refusal match art. 24. Manager and pilot coordinator are two actors, but each step starts only when the previous one fails, so one record is defensible."
+    },
+    {
+      "propositionId": "lk-0a178ba0-0920-48af-bbe0-d95680b21948",
+      "inputSha256": "5e428eea827de34c8b11cede886a24b9dde2c97ceb3e0ec98fee6f85aba7866a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Title and first condition send an appeal against \"a ban\" to the Commission without reservation. For the three-year ban on persons who failed to register, art. 9, last paragraph, provides otherwise: \"En application de l'article 28, les personnes visées à l'article 8 peuvent introduire un recours à l'encontre de la décision d'interdiction d'exécution de chantier prévue à l'alinéa 1er auprès du Gouvernement\". A person under that ban who follows this record goes to the wrong authority within a thirty-day period. The corpus record on art. 9 (lk-a0c5dd3a) already says that this appeal goes to the Government.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add the exception that the ban of art. 9 is appealed to the Government under art. 28 (p-dbc1e8970bf3f3f996c1e4f2; lk-a0c5dd3a, lk-aa861ba6), and qualify \"a ban\" in the title. State as a limitation that arts. 9 and 26 are not aligned on which ban is meant.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65953c242ab51f985c9aaa21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87425f423ad5e19401b9687a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83b3ddbf6652c4453f253090",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee5af9a4dfcf2c6ae09c7d51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2403c56ef088d374ecd3aec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25d4c729ed8ccd3aa5c3d8d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3daa29fc4e1793c3b8d9d56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a87e54ccd66d3c942662c86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7691b57f7e3d09b617c473e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc1e8970bf3f3f996c1e4f2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 9, last paragraph: appeal against the ban to the Government."
+        },
+        {
+          "passageId": "p-e3686ec04047e88aadf3ce25",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 28: appeal to the Government."
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5857f75e-244c-4f26-9899-9fb6ee8b5f8d": "74a35d20a3c2ff972cf22162a9b920197b5956a79d248cfa542f7e7f4228647e"
+      },
+      "attestation": {
+        "propositionSha256": "5e428eea827de34c8b11cede886a24b9dde2c97ceb3e0ec98fee6f85aba7866a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The holder of a refused or silent application, for whom a contractor works, has this route; a contractor uses it only if it is itself a person of art. 8.",
+        "blind": true
+      },
+      "notes": "Thirty, sixty and seventy-five days, the registered post and the confirmation by silence are right; the start of the period in case of silence is honestly left open."
+    },
+    {
+      "propositionId": "lk-81db6f2b-7859-4f36-82d8-28aeb7276abb",
+      "inputSha256": "54ed076c8b19dbf78549ee15ef0b3a403c61e70f910184e79cdd0b1dbd99315e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says the unilateral survey counts as joint when \"the other party is absent\". Art. 31, § 2, is wider: when the survey cannot be drawn up because of one side (\"du fait soit du gestionnaire, soit ...\"). The condition in the record has it right.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Replace \"because the other party is absent\" by \"because the other side prevents a joint one\".",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50565b6c4fd4489e4e7a0da5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30824bea384fe99f6ed7d3aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e278bd318d70b3af733a231",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97bad964b7e524f654e4c71c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "54ed076c8b19dbf78549ee15ef0b3a403c61e70f910184e79cdd0b1dbd99315e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The survey protects whoever must restore the road, often through its contractor, against claims for older damage.",
+        "blind": true
+      },
+      "notes": "Default presumption, contest as trigger, actor by type of file and the seven days unless agreed otherwise match art. 31."
+    },
+    {
+      "propositionId": "lk-642c1eb1-cbfe-4638-b01c-1e24380cc685",
+      "inputSha256": "fc3dc978ba574d87ec14bb5369c72f2a57af4a763ec6cbe8abb65344790c7e94",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-97bad964b7e524f654e4c71c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f1a38132ea4009f5c296a5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f868a229804a9ede7290e89c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9ebfdd854912efccdaada2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a63abf4eb48dedac3c1ec60a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287b1870deec34dc12ea2c8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57522cf34ed07404e7695a62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab54ff10f9ee5baae002281b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f100c1f45734f48fc8b2d6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-66dc6d4e-4d98-4b7a-b664-e5788b94b358": "4f65e222ff6be1e3d7a8bd9363f0c2dbf947489c69aee61df3f466983e4d0e9d"
+      },
+      "attestation": {
+        "propositionSha256": "fc3dc978ba574d87ec14bb5369c72f2a57af4a763ec6cbe8abb65344790c7e94",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that holds the authorisation gives this notice; otherwise it must check that its client did before starting.",
+        "blind": true
+      },
+      "notes": "Actor by definition, form (\"envoi\") and seven days are right. The unclear relation between § 1 and the shorter notices for exempt works is stated as open."
+    },
+    {
+      "propositionId": "lk-3bb86b96-e817-449d-8823-2fd076d71d2a",
+      "inputSha256": "0776855661d5bcbedba3f3687e0b060a1bddb3222b64df1f9cbce41faa1909b8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7205eebad560e9a8a17ffaf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba00a802e5715af0576132ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef9cf3f9f0f79834370dcc43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f8ded47c-4969-4235-ac43-ffcbd5de95b4": "626b31c8abf9a717a66bf5e7d79e8411c7721efefbcca54b59f677973fd908d8"
+      },
+      "unreadSources": [
+        "Code de bonne pratique for underground installations (art. 1, 13° of the 2009 decree): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "0776855661d5bcbedba3f3687e0b060a1bddb3222b64df1f9cbce41faa1909b8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that hits an unknown cable or pipe must wait for the measures this meeting decides.",
+        "blind": true
+      },
+      "notes": "Actor, trigger, addressees and 24 hours match § 3. I checked § 1: the client's 24 hours do stand in the third paragraph, so the note on the outdated reference is right."
+    },
+    {
+      "propositionId": "lk-fb2ae472-e654-42ab-ad78-a5bc28d88d8a",
+      "inputSha256": "e4fc49d4f0263c986d0755f49d4ed2473f2cf2fc0be7f84860acc685cae773c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the Commission's regulation on the plan \"was not looked up here\". The archived technical regulation of 20 March 2015 has an art. 16 \"Plan de récolement\", which sets no form or content and only links the certificates of arts. 35 and 38 to the release of the guarantee. The certificate of the technical committee (art. 35, § 2, last paragraph) is not mentioned either.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say that art. 16 of the archived regulation was read and sets no form or content, and add that the technical committee certifies the entry of the plan, which is needed to release the guarantee (lk-16c67a3a).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f71655d47c202a59aa99b46f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfc78db41481906496f85bb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4147e865ef04b1c975f19dd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f26376d389ecc49298874fb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf2e68696d5526ef6cc19690",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c48e33e9c96cfd632d53bb23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ffd02063ff88a5dcf81195f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9ebfdd854912efccdaada2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a63abf4eb48dedac3c1ec60a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287b1870deec34dc12ea2c8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57522cf34ed07404e7695a62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab54ff10f9ee5baae002281b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f100c1f45734f48fc8b2d6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af73e24a693b5eb3329ab0d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 16 of the technical regulation: certificates release the guarantee."
+        }
+      ],
+      "dependencyDigests": {
+        "lk-66dc6d4e-4d98-4b7a-b664-e5788b94b358": "4f65e222ff6be1e3d7a8bd9363f0c2dbf947489c69aee61df3f466983e4d0e9d"
+      },
+      "attestation": {
+        "propositionSha256": "e4fc49d4f0263c986d0755f49d4ed2473f2cf2fc0be7f84860acc685cae773c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The contractor usually measures the installations before backfilling, so the data must be collected during its work.",
+        "blind": true
+      },
+      "notes": "Collection before reinstatement, six months from the final exit survey, delivery to the manager and entry in the platform are right, as is the extension to exempt persons by art. 5 of the exemptions regulation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 24.4,
+      "detail": "run once by the orchestrator at 62dc69353b46d6495d27859558730ded48a79026 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.3,
+      "detail": "run once by the orchestrator at 62dc69353b46d6495d27859558730ded48a79026 for the wave"
+    }
+  ]
+}

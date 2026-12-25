@@ -1,0 +1,255 @@
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import type { MessageKey } from '../i18n/messages';
+import { PAPER_KINDS, paperMark, type CompanyPaper, type Mark } from './office-rules';
+import { RegisterForm, type FieldValues, type FormField } from './register-form';
+import { RegisterPage } from './register-page';
+
+/**
+ * The company's own papers with an end or notice day (BC67, ADR 0137), for administrators:
+ * insurance, leases, recognition and contracts, where each is kept and to whom a copy went. The
+ * office types the days from the paper; Flie works out no term and gives no notice itself.
+ */
+@Component({
+  selector: 'flie-company-papers',
+  imports: [RouterLink, RegisterForm],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="page">
+      <header class="page-header">
+        <h1>{{ i18n.t('companyPapers.title') }}</h1>
+        <p class="muted">{{ i18n.t('companyPapers.hint') }}</p>
+        <p>
+          <a routerLink="/office-year">{{ i18n.t('officeYear.title') }}</a> ·
+          <a routerLink="/damage-files">{{ i18n.t('damage.title') }}</a> ·
+          <a routerLink="/settings/choices">{{ i18n.t('choices.officeMail.title') }}</a>
+        </p>
+      </header>
+      @if (message(); as message) {
+        <p
+          class="notice"
+          [class.notice-error]="message.error"
+          [attr.role]="message.error ? 'alert' : 'status'"
+        >
+          {{ message.text }}
+        </p>
+      }
+      @if (enabled()) {
+        <section class="card" aria-labelledby="paper-form">
+          <h2 id="paper-form">{{ i18n.t(heading()) }}</h2>
+          @if (renews(); as old) {
+            <p class="small">{{ i18n.t('companyPapers.renews', { name: old.name }) }}</p>
+          }
+          <flie-register-form
+            prefix="paper"
+            [fields]="fields()"
+            [value]="value()"
+            [busy]="busy()"
+            [cancellable]="editing() !== null || renews() !== null"
+            (saved)="savePaper($event)"
+            (cancelled)="reset()"
+          />
+        </section>
+        <section class="card" aria-labelledby="paper-list">
+          <h2 id="paper-list">{{ i18n.t('companyPapers.list') }}</h2>
+          <ul class="rows">
+            @for (line of lines(); track line.paper.id) {
+              <li class="row">
+                <div class="row-main">
+                  <span class="row-title">
+                    {{ line.paper.name }}
+                    @if (line.mark !== null) {
+                      <span class="badge" [attr.data-status]="tones[line.mark]">{{
+                        i18n.t(markKey(line.mark))
+                      }}</span>
+                    }
+                  </span>
+                  <span class="row-meta">{{ details(line.paper) }}</span>
+                  @if (line.paper.sentTo !== null || line.paper.sentOn !== null) {
+                    <span class="row-meta">{{ copies(line.paper) }}</span>
+                  }
+                </div>
+                <div class="row-actions">
+                  @if (line.mark !== 'renewed' && line.mark !== 'closed') {
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [disabled]="busy()"
+                      [attr.aria-label]="i18n.t('companyPapers.renew') + ': ' + line.paper.name"
+                      (click)="renew(line.paper)"
+                    >
+                      {{ i18n.t('companyPapers.renew') }}
+                    </button>
+                  }
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    [disabled]="busy()"
+                    [attr.aria-label]="i18n.t('office.changeOne', { name: line.paper.name })"
+                    (click)="change(line.paper)"
+                  >
+                    {{ i18n.t('office.change') }}
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    [disabled]="busy()"
+                    [attr.aria-label]="i18n.t('office.removeOne', { name: line.paper.name })"
+                    (click)="remove(line.paper, line.paper.name)"
+                  >
+                    {{ i18n.t('office.remove') }}
+                  </button>
+                </div>
+              </li>
+            } @empty {
+              <li class="muted">{{ i18n.t('companyPapers.none') }}</li>
+            }
+          </ul>
+          @if (past() > 0) {
+            <button
+              type="button"
+              class="link-button"
+              [attr.aria-pressed]="all()"
+              (click)="all.set(!all())"
+            >
+              {{ i18n.t('companyPapers.past', { count: past() }) }}
+            </button>
+          }
+        </section>
+        <section class="card" aria-labelledby="paper-copies">
+          <h2 id="paper-copies">{{ i18n.t('companyPapers.copies') }}</h2>
+          <ul>
+            <li>{{ i18n.t('companyPapers.copies.tenYear') }}</li>
+            <li>{{ i18n.t('companyPapers.copies.public') }}</li>
+          </ul>
+          <p class="small muted">{{ i18n.t('companyPapers.copies.source') }}</p>
+        </section>
+      }
+    </div>
+  `,
+})
+export class CompanyPapers extends RegisterPage<CompanyPaper> {
+  protected readonly path = '/company-papers';
+  protected readonly all = signal(false);
+  protected readonly tones: Readonly<Record<NonNullable<Mark>, string>> = {
+    closed: 'archived',
+    renewed: 'active',
+    ended: 'expired',
+    noticePassed: 'expired',
+    noticeSoon: 'pending',
+    endsSoon: 'pending',
+  };
+  /** The paper a new one takes over from. */
+  protected readonly renews = signal<CompanyPaper | null>(null);
+  protected readonly fields = computed((): FormField[] => [
+    {
+      name: 'kind',
+      label: 'companyPapers.kind',
+      type: 'select',
+      required: true,
+      options: PAPER_KINDS.map((kind) => ({ value: kind, label: this.kind(kind) })),
+    },
+    { name: 'name', label: 'companyPapers.name', type: 'text', max: 100, required: true },
+    {
+      name: 'otherParty',
+      label: 'companyPapers.otherParty',
+      hint: 'companyPapers.otherPartyHint',
+      type: 'text',
+      max: 100,
+    },
+    { name: 'reference', label: 'companyPapers.reference', type: 'text', max: 60 },
+    { name: 'startsOn', label: 'companyPapers.startsOn', type: 'date' },
+    {
+      name: 'endsOn',
+      label: 'companyPapers.endsOn',
+      hint: 'companyPapers.endsOnHint',
+      type: 'date',
+    },
+    {
+      name: 'noticeBy',
+      label: 'companyPapers.noticeBy',
+      hint: 'companyPapers.noticeByHint',
+      type: 'date',
+    },
+    { name: 'keptAt', label: 'companyPapers.keptAt', type: 'text', max: 100 },
+    { name: 'sentTo', label: 'companyPapers.sentTo', type: 'text', max: 160 },
+    { name: 'sentOn', label: 'companyPapers.sentOn', type: 'date', max: this.today() },
+    {
+      name: 'closedOn',
+      label: 'companyPapers.closedOn',
+      hint: 'companyPapers.closedOnHint',
+      type: 'date',
+      max: this.today(),
+    },
+  ]);
+  private readonly marked = computed(() =>
+    this.records().map((paper) => ({
+      paper,
+      mark: paperMark(paper, this.records(), this.today()),
+    })),
+  );
+  protected readonly past = computed(
+    () => this.marked().filter(({ mark }) => mark === 'closed' || mark === 'renewed').length,
+  );
+  protected readonly lines = computed(() =>
+    this.marked().filter(({ mark }) => this.all() || (mark !== 'closed' && mark !== 'renewed')),
+  );
+  protected readonly heading = computed((): MessageKey =>
+    this.editing() !== null
+      ? 'companyPapers.changing'
+      : this.renews() !== null
+        ? 'companyPapers.renewing'
+        : 'companyPapers.add',
+  );
+
+  protected markKey(mark: NonNullable<Mark>): MessageKey {
+    return `companyPapers.mark.${mark}`;
+  }
+  private kind(kind: CompanyPaper['kind']): string {
+    return this.i18n.t(`companyPapers.kind.${kind}`);
+  }
+  protected details(paper: CompanyPaper): string {
+    return [
+      this.kind(paper.kind),
+      paper.otherParty,
+      paper.reference,
+      paper.endsOn === null
+        ? this.i18n.t('companyPapers.noEnd')
+        : this.i18n.t('companyPapers.endsShown', { date: this.date(paper.endsOn) }),
+      paper.noticeBy === null
+        ? null
+        : this.i18n.t('companyPapers.noticeShown', { date: this.date(paper.noticeBy) }),
+      paper.keptAt === null
+        ? null
+        : this.i18n.t('companyPapers.keptShown', { place: paper.keptAt }),
+    ]
+      .filter((part) => part !== null)
+      .join(' · ');
+  }
+  protected copies(paper: CompanyPaper): string {
+    return this.i18n.t('companyPapers.sentShown', {
+      to: paper.sentTo ?? '…',
+      date: paper.sentOn === null ? '…' : this.date(paper.sentOn),
+    });
+  }
+  protected change(paper: CompanyPaper): void {
+    this.renews.set(null);
+    this.edit(paper);
+  }
+  /** A new paper from the old one: its days, number and copies are typed again. */
+  protected renew(paper: CompanyPaper): void {
+    this.reset();
+    this.renews.set(paper);
+    const { kind, name, otherParty, keptAt } = paper;
+    this.value.set({ kind, name, otherParty, keptAt });
+    this.focusForm();
+  }
+  protected override reset(): void {
+    super.reset();
+    this.renews.set(null);
+  }
+  protected savePaper(fields: FieldValues): Promise<void> {
+    const replacesId = this.editing()?.replacesId ?? this.renews()?.id ?? null;
+    return this.save({ ...fields, replacesId });
+  }
+}

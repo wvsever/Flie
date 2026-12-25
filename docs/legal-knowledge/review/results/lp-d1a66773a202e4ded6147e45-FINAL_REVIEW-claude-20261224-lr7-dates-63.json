@@ -1,0 +1,1120 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d1a66773a202e4ded6147e45",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-63"
+  },
+  "baseCommit": "1d035a24fa1671eda5893490c31375f70af9b6a3",
+  "startedAt": "2026-12-24T07:36:29Z",
+  "completedAt": "2026-12-24T07:42:57Z",
+  "assigned": [
+    "lk-21b7f3cc-fb84-4353-8755-f368fdf153d8",
+    "lk-21e5db3d-bbee-424c-831f-090c527c9160",
+    "lk-228d84cc-3f41-4946-a1a1-6dff072f7c4b",
+    "lk-269e9259-c5dd-404d-9151-02b7cc6e8bbe",
+    "lk-2748369f-576b-4f56-abf6-501c039a335a",
+    "lk-27df9230-78d7-4ef7-8ab2-279236eaa5b7",
+    "lk-296adfe5-9744-4dbf-a4ac-9b82e7d897bd",
+    "lk-2eefc8d0-7c97-45c8-a0f7-8855b0d14a98",
+    "lk-345b8a0a-ac6e-4ba2-af68-5771576922ad",
+    "lk-37df5a05-969a-4bbd-a102-567a13a80d21",
+    "lk-381c19f8-e092-4d90-8f78-8058529949c4",
+    "lk-3e2f16bf-0534-4688-98c1-b113d907d7c1",
+    "lk-402c77ca-843a-4040-b596-d185230b7f84",
+    "lk-424f2aa0-b76f-46f2-a503-c9bc740f0a54",
+    "lk-434a3efd-e5b0-4229-b3f0-87da9d16c8e4",
+    "lk-439c97e0-9b51-4f52-b673-c04092ea8e1b",
+    "lk-44ea3271-b739-431b-a366-00cf24db1eda",
+    "lk-4d1060e7-be03-4f2d-9692-2a395586ba97",
+    "lk-552195ba-d973-4a06-8f8c-0af2932981d2",
+    "lk-554d00ca-8cbd-4eb5-8103-1f483d6aeb73"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-21b7f3cc-fb84-4353-8755-f368fdf153d8",
+      "inputSha256": "6032e5f167879ad0811d61f0d59e7ba73168956b27f0360daa4672acb29c9732",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The start date is right, but a transitional limit is missing: article 88 of the act of 2 September 2022 allows this premium only if the fieldwork starts after 1 January 2023. The section was also new on that date, so the remark that an earlier version may have applied is not correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the note that the premium was introduced on 1 January 2023 and covers only research whose fieldwork starts after that date (act of 2 September 2022, arts. 78, 88 and 94).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3af2591d9175b9e3374a1020",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22ab96f8afee967a364b0a6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5d00cf930189d65e9caa435",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4307bba4e6b3180e441d2cee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60af0d4f696b2d05997e535a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the act and its amendments; the amending acts were read in the official Codex Vlaanderen version only."
+      ],
+      "notes": "Start date 2023-01-01 checked against the archived article versions, the amending acts and their entry-into-force and transitional articles; no end date or scheduled future version found.",
+      "attestation": {
+        "propositionSha256": "6032e5f167879ad0811d61f0d59e7ba73168956b27f0360daa4672acb29c9732",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders only if the company itself applies for or receives this heritage premium.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-21e5db3d-bbee-424c-831f-090c527c9160",
+      "inputSha256": "537712a6ee1c2845852c737560a05722a85c3bb1cf11689bc73c19cd57d6d544",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dfd527d85eb22ef07f06cfcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcd64420a76bc80ae93d2bda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-605529a659812006b0cb54e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc6ebc0dd3e5545dd9f1eda1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the act and its amendments; the amending acts were read in the official Codex Vlaanderen version only."
+      ],
+      "notes": "Start date 2020-12-15 checked against the archived article versions, the amending acts and their entry-into-force and transitional articles; no end date or scheduled future version found. The act of 11 December 2020 entered into force on publication, 15 December 2020 (art. 76); admissible premium applications filed earlier follow the older rules (art. 73). Not blind: the limitations of the record mention an earlier review and its result.",
+      "attestation": {
+        "propositionSha256": "537712a6ee1c2845852c737560a05722a85c3bb1cf11689bc73c19cd57d6d544",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a company that commissions works with a heritage premium; it also fixes the start of the works for its contractor.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-228d84cc-3f41-4946-a1a1-6dff072f7c4b",
+      "inputSha256": "68b7a860f863a9481c6452cb0ab1829596babc9ed44c6862198523faa611e667",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-98ea19434678d5b17c3e9cb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96fa6faea1cc1af34a4dfc46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cf4d27a0f8726370bccb463",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the act and its amendments; the amending acts were read in the official Codex Vlaanderen version only."
+      ],
+      "notes": "Start date 2020-12-15 checked against the archived article versions, the amending acts and their entry-into-force and transitional articles; no end date or scheduled future version found. The act of 11 December 2020 entered into force on publication, 15 December 2020 (art. 76); admissible premium applications filed earlier follow the older rules (art. 73).",
+      "attestation": {
+        "propositionSha256": "68b7a860f863a9481c6452cb0ab1829596babc9ed44c6862198523faa611e667",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the contract between the premium beneficiary and the contractor for works with a heritage premium in Flanders.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-269e9259-c5dd-404d-9151-02b7cc6e8bbe",
+      "inputSha256": "10ede781f6a73bea1cf0c65520ad67ed0af518618ae7ecbb9a98a32cc5e8907a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bdd17017c1f2f5d86bccb926",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ae70e6a17960a6029a6dd71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-805fbfb4f46c6145ebb86833",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e60c57b5c54c6146e56e8d18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e5a990d3a474372ddb8b232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-366c27092409ec55fde17112",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc60617f9b73de5640e9f8f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc6ebc0dd3e5545dd9f1eda1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfd527d85eb22ef07f06cfcd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the act and its amendments; the amending acts were read in the official Codex Vlaanderen version only."
+      ],
+      "notes": "Start date 2020-12-15 checked against the archived article versions, the amending acts and their entry-into-force and transitional articles; no end date or scheduled future version found. The act of 11 December 2020 entered into force on publication, 15 December 2020 (art. 76); admissible premium applications filed earlier follow the older rules (art. 73).",
+      "attestation": {
+        "propositionSha256": "10ede781f6a73bea1cf0c65520ad67ed0af518618ae7ecbb9a98a32cc5e8907a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to whoever applies for authorisation for works on protected property, including a construction company.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2748369f-576b-4f56-abf6-501c039a335a",
+      "inputSha256": "c212277c97ce478244501422d73aec0c49755d4b600546ff4818b0fcbd25570f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e48568e1fc3795054c9f1cbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8de9272c119e2af27b3cfbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bca3fa844743fcd2438773c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4307bba4e6b3180e441d2cee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the act and its amendments; the amending acts were read in the official Codex Vlaanderen version only."
+      ],
+      "notes": "Start date 2023-01-01 checked against the archived article versions, the amending acts and their entry-into-force and transitional articles; no end date or scheduled future version found.",
+      "attestation": {
+        "propositionSha256": "c212277c97ce478244501422d73aec0c49755d4b600546ff4818b0fcbd25570f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The rule concerns a recognised heritage municipality and the Flemish agency, not a construction company.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-27df9230-78d7-4ef7-8ab2-279236eaa5b7",
+      "inputSha256": "089f31adf8ef8275f9ada6884d3b3eeb4a210a880954fabc2f131fd14ecefa8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ddbb8aa48c6aac7e16478bfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd15647ecb670db30c34aee2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e60c57b5c54c6146e56e8d18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70b3f0e8061fcfaeee8fbce1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-405918af06522bc8afe20dc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5bccbd299566102ff29428d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the act and its amendments; the amending acts were read in the official Codex Vlaanderen version only."
+      ],
+      "notes": "Start date 2019-04-01 checked against the archived article versions, the amending acts and their entry-into-force and transitional articles; no end date or scheduled future version found.",
+      "attestation": {
+        "propositionSha256": "089f31adf8ef8275f9ada6884d3b3eeb4a210a880954fabc2f131fd14ecefa8e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The rule binds the recognised archaeologist, not the construction company as such.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-296adfe5-9744-4dbf-a4ac-9b82e7d897bd",
+      "inputSha256": "14a839beaed7e2e52cbf47288c3a90a995c0be81357497936fe2343cd85c2a65",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date 2025-01-01 is later than necessary. Checked in the official Codex Vlaanderen Open Data version, not archived: the version of Article 2 from 1 January 2025 only added point 11°/2 (act of 26 January 2024, art. 1); point 4° (belanghebbende) was not touched. The latest wording that the record relies on is the thirty-day term of Article 6.3.8, from 1 January 2019. The rule is in force today, so the date hides nothing now, but it understates how long the stated wording has applied.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set the start to 2019-01-01 and name the amending act in the note.",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0cdeb3df3fe6aa0e2e4f79a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3352869d63c2d2c14d08e2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a567f1665d31aca195f80cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b79164b2e0f0b9cb1c61595",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ead9b535dee7b476e253736",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0e66d658ac1d467a329734f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e5a990d3a474372ddb8b232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-366c27092409ec55fde17112",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82868714a79eab6b3db037b4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the act and its amendments; the amending acts were read in the official Codex Vlaanderen version only."
+      ],
+      "notes": "Start date 2025-01-01 checked against the archived article versions, the amending acts and their entry-into-force and transitional articles; no end date or scheduled future version found.",
+      "attestation": {
+        "propositionSha256": "14a839beaed7e2e52cbf47288c3a90a995c0be81357497936fe2343cd85c2a65",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to the holder of a heritage authorisation, including a construction company that applied for it.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2eefc8d0-7c97-45c8-a0f7-8855b0d14a98",
+      "inputSha256": "d02d649c064e083ceab69396bb0c4ec4a5393bbc9aba38de1aad293cae77172f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date 2025-01-01 is later than necessary. Checked in the official Codex Vlaanderen Open Data version, not archived: the version of Article 2 from 1 January 2025 only added point 11°/2 (act of 26 January 2024, art. 1). Point 22° (premienemer) got its present wording on 15 December 2020, the same day as Articles 11.4.8 and 11.4.9. The rule is in force today, so the date hides nothing now, but it understates how long the stated wording has applied.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set the start to 2020-12-15 and name the amending act in the note.",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e1", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65e93c7f5b1092360d61f2f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09e529ee3ec0e2e28b53ae70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efb5f03a4245bd41c8ed551e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b57fbc51dc9ede74e036a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d959453f7cab7b537f9c2e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0cdeb3df3fe6aa0e2e4f79a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3352869d63c2d2c14d08e2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e66d658ac1d467a329734f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41a1f0bd522afebc50b1dc80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9eab03632a41c60c0d8d7f41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the act and its amendments; the amending acts were read in the official Codex Vlaanderen version only."
+      ],
+      "notes": "Start date 2025-01-01 checked against the archived article versions, the amending acts and their entry-into-force and transitional articles; no end date or scheduled future version found. The act of 11 December 2020 entered into force on publication, 15 December 2020 (art. 76); admissible premium applications filed earlier follow the older rules (art. 73).",
+      "attestation": {
+        "propositionSha256": "d02d649c064e083ceab69396bb0c4ec4a5393bbc9aba38de1aad293cae77172f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders only if the company itself applies for or receives this heritage premium.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-df599afe-dc3c-4d02-bbcd-d88683037285": "b15ea0cb70df03d74061af7302236bb23f4cefb51aad05b7f97853a48b9b44d4"
+      }
+    },
+    {
+      "propositionId": "lk-345b8a0a-ac6e-4ba2-af68-5771576922ad",
+      "inputSha256": "3b365aad25ad6ae038ead688b08f379e962e45f2f0e63399a3796e074dd2a0ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says that the entry into force is UNKNOWN, while the record now gives 3 December 2026 as a known start. Checked in the official Codex Vlaanderen Open Data version, not archived: the act of 16 October 2026 (Belgian Official Gazette 23 November 2026) inserted Articles 10.1.44 to 10.1.55 with effect from 3 December 2026 and has no transitional rule. The date is therefore right, and the note that an earlier version may have applied is not.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the act of 16 October 2026 and its start of 3 December 2026 in the limitation and the note.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf34630773a7a366b970c3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-094aa5d3b1d12073fa2f9e18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b1d244964c072d9c121ce92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ac0c9d5859e2ebfe4c8210b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3528b61912dac75c02e06467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-372eff048513144bfb73cd84",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the act and its amendments; the amending acts were read in the official Codex Vlaanderen version only."
+      ],
+      "notes": "Start date 2026-12-03 checked against the archived article versions, the amending acts and their entry-into-force and transitional articles; no end date or scheduled future version found. Not blind: the limitations of the record mention an earlier review and its result.",
+      "attestation": {
+        "propositionSha256": "3b365aad25ad6ae038ead688b08f379e962e45f2f0e63399a3796e074dd2a0ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The rule concerns an operating subsidy for a foundation or association in heritage policy, not an ordinary construction company.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-37df5a05-969a-4bbd-a102-567a13a80d21",
+      "inputSha256": "37b7c571a80feef9affac4dfaf1236c74726d8b3714d41e55311cbbcc3add628",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af6edd337521d29cd4c80f66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3910e96e815dae1d5acfb6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c39ca5babedd770b0edf13f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the act and its amendments; the amending acts were read in the official Codex Vlaanderen version only."
+      ],
+      "notes": "Start date 2019-04-01 checked against the archived article versions, the amending acts and their entry-into-force and transitional articles; no end date or scheduled future version found.",
+      "attestation": {
+        "propositionSha256": "37b7c571a80feef9affac4dfaf1236c74726d8b3714d41e55311cbbcc3add628",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders only if the company itself applies for or receives this heritage premium.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-381c19f8-e092-4d90-8f78-8058529949c4",
+      "inputSha256": "041c49ae0ad0d487c2f7ffccf66b2a04dc397e1a8d49ea1b98a69f7eb4a14a94",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date 2026-07-23 is later than necessary. Checked in the official Codex Vlaanderen Open Data version, not archived: the change of Article 6.4.4 on 23 July 2026 only repealed paragraph 4 (act of 3 July 2026, art. 8). Paragraphs 2 and 3, which the record quotes, date from 1 January 2023 at the latest, and the exemption of Article 6.1.4 itself from 1 January 2015. The rule is in force today, so the date hides nothing now, but it understates how long the stated wording has applied.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set the start to 2023-01-01 and name the amending act in the note.",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e1", "e8", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a00944a7b917bb42dc35ae62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-108654efafecca40f6170072",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b4cc0b156fd1fcdc9231c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e66d658ac1d467a329734f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41a1f0bd522afebc50b1dc80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9eab03632a41c60c0d8d7f41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b79164b2e0f0b9cb1c61595",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ead9b535dee7b476e253736",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa7930ebf302f7fb387f19dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3dc37ed3fdd344be97f3b91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0b4bff087e168931329fbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-195bf4a666d85a9101e82877",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77efab05f3a9ad6abad53142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3265583087cc27982e4b2f8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95941c6eabb820cc45d941a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ddc6951825e94bc7e019cdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8a4a3d264a87226098f1907",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17d70a887ea9bba5ba202708",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-100455ed9a8bc7a3a0d9da3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c8de4ad7035a67cca9dbff9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-649ffaad829a831d3891eec7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c38b2194f8ce1e183fd7d163",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-491309badacaa5cd956c6351",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4307bba4e6b3180e441d2cee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the act and its amendments; the amending acts were read in the official Codex Vlaanderen version only."
+      ],
+      "notes": "Start date 2026-07-23 checked against the archived article versions, the amending acts and their entry-into-force and transitional articles; no end date or scheduled future version found.",
+      "attestation": {
+        "propositionSha256": "041c49ae0ad0d487c2f7ffccf66b2a04dc397e1a8d49ea1b98a69f7eb4a14a94",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to regular maintenance of protected property, including by a contractor.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-402c77ca-843a-4040-b596-d185230b7f84": "1f734a4094c013099712babf45f555ab57978be2bee55c605089cadce5537d81"
+      }
+    },
+    {
+      "propositionId": "lk-3e2f16bf-0534-4688-98c1-b113d907d7c1",
+      "inputSha256": "9b9e8ac3df52ffb093bf4d1cf9540e189e790720bec83cab8f002b3e82a1b9b4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8c8a3b01de3da80c489e53c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-318d73ecc59d95c4b2f64cc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd0d60ea34323f9a86625ceb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-363ae16a99c394e6a4756bbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c209691b1bab3db6da76915",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7edd32686a3277ee67592c08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebd1e5d501dd0751c2a0bbf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-594963e020bc05018a7b2659",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-475cb2fe3aac6d5b45b67b93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4307bba4e6b3180e441d2cee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the act and its amendments; the amending acts were read in the official Codex Vlaanderen version only."
+      ],
+      "notes": "Start date 2023-01-01 checked against the archived article versions, the amending acts and their entry-into-force and transitional articles; no end date or scheduled future version found. Not blind: the limitations of the record mention an earlier review and its result.",
+      "attestation": {
+        "propositionSha256": "9b9e8ac3df52ffb093bf4d1cf9540e189e790720bec83cab8f002b3e82a1b9b4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to whoever carries out acts on protected property, including a contractor.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-402c77ca-843a-4040-b596-d185230b7f84",
+      "inputSha256": "1f734a4094c013099712babf45f555ab57978be2bee55c605089cadce5537d81",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fa7930ebf302f7fb387f19dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3dc37ed3fdd344be97f3b91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a00944a7b917bb42dc35ae62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c8de4ad7035a67cca9dbff9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-649ffaad829a831d3891eec7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c38b2194f8ce1e183fd7d163",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the act and its amendments; the amending acts were read in the official Codex Vlaanderen version only."
+      ],
+      "notes": "Start date 2015-01-01 checked against the archived article versions, the amending acts and their entry-into-force and transitional articles; no end date or scheduled future version found.",
+      "attestation": {
+        "propositionSha256": "1f734a4094c013099712babf45f555ab57978be2bee55c605089cadce5537d81",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a rights holder or user of protected property, which a construction company can be.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-424f2aa0-b76f-46f2-a503-c9bc740f0a54",
+      "inputSha256": "8bb4187a58994aa958cce2fff0ed6dd19e1e21b71b35c7a64e276e32d01e06bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2d683ab1aa5e5df0271eb00d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4642eed1b1bd58a4ba72ce65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa541fadefce8e806050aa94",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the act and its amendments; the amending acts were read in the official Codex Vlaanderen version only."
+      ],
+      "notes": "Start date 2015-01-01 checked against the archived article versions, the amending acts and their entry-into-force and transitional articles; no end date or scheduled future version found.",
+      "attestation": {
+        "propositionSha256": "8bb4187a58994aa958cce2fff0ed6dd19e1e21b71b35c7a64e276e32d01e06bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the contractor that subcontracts specialised works under a heritage premium in Flanders.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-434a3efd-e5b0-4229-b3f0-87da9d16c8e4",
+      "inputSha256": "c69dd33af1bbda042c257ac0b1af9638c09f9e1faa0af848ff5ac103486be16f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The start date is right, but a transitional limit is missing: article 88 of the act of 2 September 2022 allows this premium only if the fieldwork starts after 1 January 2023. The section was also new on that date, so the remark that an earlier version may have applied is not correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the note that the premium was introduced on 1 January 2023 and covers only research whose fieldwork starts after that date (act of 2 September 2022, arts. 78, 88 and 94).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0b4caf58b19318f49cd0a8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c0791efe746f563b79f3956",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b79164b2e0f0b9cb1c61595",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ff5b0d8b5b23158c49edce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4307bba4e6b3180e441d2cee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60af0d4f696b2d05997e535a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the act and its amendments; the amending acts were read in the official Codex Vlaanderen version only."
+      ],
+      "notes": "Start date 2023-01-01 checked against the archived article versions, the amending acts and their entry-into-force and transitional articles; no end date or scheduled future version found. Not blind: the limitations of the record mention an earlier review and its result.",
+      "attestation": {
+        "propositionSha256": "c69dd33af1bbda042c257ac0b1af9638c09f9e1faa0af848ff5ac103486be16f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders only if the company itself applies for or receives this heritage premium.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-439c97e0-9b51-4f52-b673-c04092ea8e1b",
+      "inputSha256": "fbf14c93864e3c8554de01fe13836efeb985afc679d244ce0759be3350d02182",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f4a8fd9f820797d657e666aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1215e3a1308454601fa32964",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the act and its amendments; the amending acts were read in the official Codex Vlaanderen version only."
+      ],
+      "notes": "Start date 2026-12-03 checked against the archived article versions, the amending acts and their entry-into-force and transitional articles; no end date or scheduled future version found.",
+      "attestation": {
+        "propositionSha256": "fbf14c93864e3c8554de01fe13836efeb985afc679d244ce0759be3350d02182",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders only if the company itself applies for or receives this heritage premium.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-44ea3271-b739-431b-a366-00cf24db1eda",
+      "inputSha256": "6bb22a0915db160d52ad6e6fbcbf53c7b24cf30b22cfcb1ebcbba087ae67007d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d57c3ca7742d064c053ee521",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a35230b04f132de00e46d92f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b57fbc51dc9ede74e036a45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the act and its amendments; the amending acts were read in the official Codex Vlaanderen version only."
+      ],
+      "notes": "Start date 2020-12-15 checked against the archived article versions, the amending acts and their entry-into-force and transitional articles; no end date or scheduled future version found. The act of 11 December 2020 entered into force on publication, 15 December 2020 (art. 76); admissible premium applications filed earlier follow the older rules (art. 73). Not blind: the limitations of the record mention an earlier review and its result.",
+      "attestation": {
+        "propositionSha256": "6bb22a0915db160d52ad6e6fbcbf53c7b24cf30b22cfcb1ebcbba087ae67007d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders only if the company itself applies for or receives this heritage premium.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-4d1060e7-be03-4f2d-9692-2a395586ba97",
+      "inputSha256": "3b1b548e2ea14c111fd24fec906c52371e0cd19e84229994e10c5622e2194880",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f87c981b39ae3fbed6c64c0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb3ed4001b511622f43a785c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53cb26466235b178258738e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3b85661ad32fd3382228216",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the act and its amendments; the amending acts were read in the official Codex Vlaanderen version only."
+      ],
+      "notes": "Start date 2015-01-01 checked against the archived article versions, the amending acts and their entry-into-force and transitional articles; no end date or scheduled future version found.",
+      "attestation": {
+        "propositionSha256": "3b1b548e2ea14c111fd24fec906c52371e0cd19e84229994e10c5622e2194880",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a natural person who seeks the voluntary quality label as heritage contractor in Flanders.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-552195ba-d973-4a06-8f8c-0af2932981d2",
+      "inputSha256": "9cfd47b6d03f7da66814fd839931cf5cc368e799be95ee915464dc0cac389440",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9cf4d27a0f8726370bccb463",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-529aad8212086a9a778037f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80513826d57eb928397caffd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f13496e837d563cc313653c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-897e00855ef8e063928ba92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88dd710a28962393d0a5e720",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the act and its amendments; the amending acts were read in the official Codex Vlaanderen version only."
+      ],
+      "notes": "Start date 2020-12-15 checked against the archived article versions, the amending acts and their entry-into-force and transitional articles; no end date or scheduled future version found. The act of 11 December 2020 entered into force on publication, 15 December 2020 (art. 76); admissible premium applications filed earlier follow the older rules (art. 73). Not blind: the limitations of the record mention an earlier review and its result.",
+      "attestation": {
+        "propositionSha256": "9cfd47b6d03f7da66814fd839931cf5cc368e799be95ee915464dc0cac389440",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders only if the company itself applies for or receives this heritage premium.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-554d00ca-8cbd-4eb5-8103-1f483d6aeb73",
+      "inputSha256": "5c25411498c186c864958125437d85564b5e2777178181ccc30319f4aa48c9b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9a60d94269add89c9e541fa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e72595d9cb3b4855121149cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6aba67d1b6b25826325e8b74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be734c063d02f2506550a9ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8fa338279a7a83515644b12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e400b4feb485097dc06fd806",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a51062051e48937fcf499a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the act and its amendments; the amending acts were read in the official Codex Vlaanderen version only."
+      ],
+      "notes": "Start date 2026-04-15 checked against the archived article versions, the amending acts and their entry-into-force and transitional articles; no end date or scheduled future version found. Not blind: the limitations of the record mention an earlier review and its result.",
+      "attestation": {
+        "propositionSha256": "5c25411498c186c864958125437d85564b5e2777178181ccc30319f4aa48c9b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders only if the company receives a special heritage project subsidy.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.9,
+      "detail": "run by the remote factory executor at 1d035a24fa1671eda5893490c31375f70af9b6a3"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.9,
+      "detail": "run by the remote factory executor at 1d035a24fa1671eda5893490c31375f70af9b6a3"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+    },
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    },
+    {
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629"
+    },
+    {
+      "sourceId": "flemish-heritage-subsidy-amendment-2026-04-03",
+      "sourceSha256": "610224c21fbb513ebe7662e59455203ff552c0bf469aa441818e845182514e5c"
+    }
+  ]
+}

@@ -344,6 +344,75 @@ describe('ProjectChain', () => {
     party({ id: 'd', parentId: 'r', role: 'subcontractor', name: 'Deeper' }),
   ];
 
+  // BC36, ADR 0031 amendment of 24 December 2026; in every region.
+  it('counts who has no signed statement on wages due, and records a signature', async () => {
+    const { fixture, http, root } = await render(HIRED);
+    const block = root.querySelector('flie-chain-wages');
+    const read = () => block?.textContent.replace(/\s+/g, ' ') ?? '';
+    expect(read()).toContain('Statement on wages due: 1 of 1 not recorded');
+    expect(read()).toContain('Roofing: no signed statement recorded.');
+    expect(read()).not.toContain('Deeper');
+    const press = async (name: string) => {
+      [...(block?.querySelectorAll('button') ?? [])]
+        .find((button) => button.textContent.trim() === name)
+        ?.click();
+      await settle(fixture);
+    };
+    await press('Record the signature');
+    for (const [name, value] of [
+      ['wageStatementSignedOn', '2026-12-10'],
+      ['wageStatementReference', ' SYN-1 '],
+    ] as const) {
+      const field = block?.querySelector<HTMLInputElement>(`input[name=${name}]`);
+      if (!field) throw new Error(`no ${name}`);
+      field.value = value;
+      field.dispatchEvent(new Event('input'));
+    }
+    await press('Save');
+    const request = http.expectOne('/api/v1/chain-parties/r');
+    expect(request.request.body).toEqual({
+      version: 1,
+      wageStatementSignedOn: '2026-12-10',
+      wageStatementReference: 'SYN-1',
+    });
+    request.flush({});
+    await settle(fixture);
+    http.expectOne('/api/v1/projects/p1/chain').flush({
+      parties: HIRED.map((p) =>
+        p.id === 'r'
+          ? {
+              ...p,
+              version: 2,
+              wageStatementSignedOn: '2026-12-10',
+              wageStatementReference: 'SYN-1',
+            }
+          : p,
+      ),
+    });
+    await settle(fixture);
+    expect(read()).toContain('0 of 1 not recorded');
+    expect(read()).toContain('signed on 10 Dec 2026, kept as SYN-1.');
+  });
+
+  it('prints the statement both sign, in the chosen language', async () => {
+    const { fixture, root } = await render(HIRED);
+    const block = root.querySelector('flie-chain-wages');
+    block?.querySelector<HTMLButtonElement>('button[aria-expanded]')?.click();
+    await settle(fixture);
+    const language = block?.querySelector<HTMLSelectElement>('select[name=wageLanguage]');
+    if (!language) throw new Error('no language');
+    language.value = 'nl';
+    language.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    const sheet = block?.querySelector('.wage-statement');
+    expect(sheet?.getAttribute('lang')).toBe('nl');
+    expect(sheet?.textContent).toContain('https://www.minimumlonen.be');
+    expect(sheet?.textContent).toContain(
+      'Roofing bevestigt dat hij het verschuldigd loon aan zijn werknemers betaalt en zal betalen.',
+    );
+    expect(sheet?.querySelectorAll('.signature')).toHaveLength(2);
+  });
+
   it('asks for the Flemish statement only of a company hired directly, on a Flemish site', async () => {
     const { root } = await render(HIRED);
     expect(root.querySelector('flie-chain-statement')).toBeNull();
@@ -391,6 +460,96 @@ describe('ProjectChain', () => {
     await settle(fixture);
     expect(root.querySelector('.chain-request')?.getAttribute('lang')).toBe('nl');
     expect(letter()).toContain('Wij verklaren dat wij geen illegaal verblijvende');
+    expect(letter()).toContain('geen zelfstandige beroepsactiviteit uitoefenen');
     expect(letter()).not.toContain('Limosa');
+  });
+});
+
+// BC2, ADR 0030 amendment of 24 December 2026; synthetic companies.
+describe('ChainLiability in the chain', () => {
+  const own = party({
+    id: 'm',
+    parentId: 'c',
+    role: 'main-contractor',
+    name: 'Us',
+    ownCompany: true,
+  });
+  const roofer = party({
+    id: 'r',
+    parentId: 'm',
+    role: 'subcontractor',
+    name: 'Roofer',
+    contractValueExclVatCents: 1_250_000,
+  });
+
+  it('says who comes before the company, and the recorded price as the limit', async () => {
+    const { root } = await render([
+      party({}),
+      own,
+      roofer,
+      party({ id: 'h', parentId: 'r', role: 'subcontractor', name: 'Helper' }),
+    ]);
+    const block = root.querySelector('flie-chain-liability');
+    const lines = [...(block?.querySelectorAll('li') ?? [])].map((item) =>
+      item.textContent.replace(/\s+/g, ' ').trim(),
+    );
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toContain('Roofer: your company hired it, so it can be called on directly');
+    expect(lines[0]).toContain('12,500.00');
+    expect(lines[1]).toContain('Helper: first Roofer, in that order; then your company');
+    expect(block?.textContent).toContain('Flie does not know whether any of these companies has');
+  });
+
+  it('shows nothing while the company hired nobody', async () => {
+    const { root } = await render([party({}), own]);
+    expect(root.querySelector('flie-chain-liability details')).toBeNull();
+  });
+});
+
+// BC3, ADR 0041 amendment of 24 December 2026; synthetic companies.
+describe('ChainChecks in the chain', () => {
+  const own = party({
+    id: 'm',
+    parentId: 'c',
+    role: 'main-contractor',
+    name: 'Us',
+    ownCompany: true,
+  });
+  const hired = (id: string, companyNumber: string | null, parentId = 'm') =>
+    party({ id, parentId, role: 'subcontractor', name: `Sub ${id}`, companyNumber });
+
+  it('suggests a check for a company it hired without one, and no other', async () => {
+    const { fixture, http, root } = await render([
+      party({ companyNumber: '0200000008' }),
+      own,
+      hired('a', '0200000107'),
+      hired('b', '0200000206'),
+      hired('c', null),
+      hired('d', '0200000305', 'a'),
+    ]);
+    expect(root.querySelector('flie-chain-checks li')).toBeNull();
+    http.expectOne('/api/v1/withholding-checks').flush({
+      checks: [{ companyNumber: '0200000206' }],
+      counterparties: [],
+      projects: [],
+      staleAfterDays: 1,
+      settingsVersion: 0,
+    });
+    await settle(fixture);
+    const links = [...root.querySelectorAll('flie-chain-checks a')];
+    expect(links.map((link) => link.textContent.trim())).toEqual(['Sub a']);
+    expect(links[0]?.getAttribute('href')).toContain('project=p1');
+  });
+
+  it('says nothing when the checks cannot be read, and reads none without a hired company', async () => {
+    const { fixture, http, root } = await render([party({}), own, hired('a', '0200000107')]);
+    http
+      .expectOne('/api/v1/withholding-checks')
+      .flush({ status: 503 }, { status: 503, statusText: 'Service Unavailable' });
+    await settle(fixture);
+    expect(root.querySelector('flie-chain-checks .notice')).toBeNull();
+    TestBed.resetTestingModule();
+    const { http: other } = await render([party({}), own]);
+    other.expectNone('/api/v1/withholding-checks');
   });
 });

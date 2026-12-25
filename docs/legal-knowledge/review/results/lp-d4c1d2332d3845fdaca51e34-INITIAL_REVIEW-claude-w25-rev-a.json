@@ -1,0 +1,541 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d4c1d2332d3845fdaca51e34",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "ea13c6262a7943e897a756a37853b492066cda4e",
+  "startedAt": "2026-12-24T23:57:36Z",
+  "completedAt": "2026-12-25T00:02:35Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9"
+    }
+  ],
+  "assigned": [
+    "lk-74ac8214-e3b5-4b52-a928-19a66cf1a2cb",
+    "lk-794713c5-a289-401b-b5cd-c7f986a1e16f",
+    "lk-9d18b865-dd40-4f00-9250-88f7a78b68e0",
+    "lk-b2c970c1-7804-4d19-a7c2-2bb7b87ce335",
+    "lk-bab03e64-b5f4-4431-b2f2-97666a04b421",
+    "lk-bd08bdf2-a975-4112-9314-e78c2afed52d",
+    "lk-c1b779b8-8bc2-41a0-859b-4d054b46736c",
+    "lk-d22378bb-cc9b-4783-9e04-b51919e8763d",
+    "lk-dd05f7d5-5633-4607-8d56-c9313b0b2e82",
+    "lk-f158739d-2da4-4bc4-95fe-e4a0080eadf6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-74ac8214-e3b5-4b52-a928-19a66cf1a2cb",
+      "inputSha256": "e29ea87f0cb898c6ac735bf405064e104a307e309e7af49120aba70be2b49d1d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3fbb203e3288de2a105cc253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Brussels Planning Code (brussels-planning-code-cobat-2004, SHA-256 35ad18cc..., Dutch Justel consolidation updated to 27 October 2026): read in full for the cited and neighbouring articles; the equally authentic French text and any amendment published after 27 October 2026 are not archived and were not read."
+      ],
+      "attestation": {
+        "propositionSha256": "e29ea87f0cb898c6ac735bf405064e104a307e309e7af49120aba70be2b49d1d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region planning or heritage rule that applies to construction works, permit holders or contractors on Brussels sites.",
+        "blind": true
+      },
+      "notes": "All quotes match art. 245 § 2 and art. 300, 10°; single rule; no active duplicate found."
+    },
+    {
+      "propositionId": "lk-794713c5-a289-401b-b5cd-c7f986a1e16f",
+      "inputSha256": "10d9b99ad2bc900ab56df3bff97fb0e8f205784c57e74beb1cc6a2fa2d67cd4c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 101/1 derogates from art. 101 for permits executed in phases (the permit fixes when the § 1 lapse period starts for each later phase, at most three years apart) and art. 102 excludes lapse for non-start and interruption of limited-duration permits; neither is mentioned or cross-referenced (art. 101/1 is record lk-584b9c65-...).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a short exception or limitation pointing to art. 101/1 (record lk-584b9c65) and art. 102 limited-duration permits.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3409117934461ffb4d492d91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3663205304eedc3b690c3f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8deedec846c6b5a8f2e42a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5918e3c8f40623e8bc7a8c60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5bb04c112b26d30bf3c83ab",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 102 limited-duration permits: non-start and interruption do not cause lapse."
+        }
+      ],
+      "unreadSources": [
+        "Brussels Planning Code (brussels-planning-code-cobat-2004, SHA-256 35ad18cc..., Dutch Justel consolidation updated to 27 October 2026): read in full for the cited and neighbouring articles; the equally authentic French text and any amendment published after 27 October 2026 are not archived and were not read."
+      ],
+      "attestation": {
+        "propositionSha256": "10d9b99ad2bc900ab56df3bff97fb0e8f205784c57e74beb1cc6a2fa2d67cd4c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region planning or heritage rule that applies to construction works, permit holders or contractors on Brussels sites.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 101 §§ 1-2; art. 98 § 1, 1°, 2°, 4° checked; §§ 3-8 are in lk-20f7ec38."
+    },
+    {
+      "propositionId": "lk-9d18b865-dd40-4f00-9250-88f7a78b68e0",
+      "inputSha256": "1d596f3fef82b528211ef4a1e2bb2191addd30103ed86d11129499519945b5f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 236 makes all effects of protection, hence the art. 232 prohibitions, apply to property under a pending protection procedure from publication or notification of the decision opening it; the condition names only protected heritage, the pending-procedure scope appears only indirectly in the art. 300, 5° limitation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the condition that the prohibitions also apply during a pending protection procedure (art. 236), and cross-reference art. 234 (mayor demolition order with Government approval, record lk-507e9ebd).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8db9b7e39a8df7f54213b013",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e92b45d5211460577d7ace8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8724f9e278cf9af9395e316",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8750464401ff9ab1eec40038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d6e5beb24a98195d5620428",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 236: all effects of protection apply during a pending protection procedure."
+        }
+      ],
+      "unreadSources": [
+        "Brussels Planning Code (brussels-planning-code-cobat-2004, SHA-256 35ad18cc..., Dutch Justel consolidation updated to 27 October 2026): read in full for the cited and neighbouring articles; the equally authentic French text and any amendment published after 27 October 2026 are not archived and were not read."
+      ],
+      "attestation": {
+        "propositionSha256": "1d596f3fef82b528211ef4a1e2bb2191addd30103ed86d11129499519945b5f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region planning or heritage rule that applies to construction works, permit holders or contractors on Brussels sites.",
+        "blind": true
+      },
+      "notes": "Quotes match arts. 232 and 233; art. 206, 1° and art. 300, 5° a) checked."
+    },
+    {
+      "propositionId": "lk-b2c970c1-7804-4d19-a7c2-2bb7b87ce335",
+      "inputSha256": "75c452b1a0a04751f00ce74c80b0ee6762a6958a2dda44a4f0d72ed3ba23dde9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 197/21, third paragraph (in force 20 August 2026) excludes art. 191 during the processing of all chapter IIIter applications (art. 197/19 § 1, 1° to 4°); the record mentions this only in limitations and without its date.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move the art. 197/21, third paragraph, exclusion into exceptions with its 20 August 2026 start and cite p-2d53381212edcff5113b3b4d.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7189edd1c71d96e5fd760930",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels Planning Code (brussels-planning-code-cobat-2004, SHA-256 35ad18cc..., Dutch Justel consolidation updated to 27 October 2026): read in full for the cited and neighbouring articles; the equally authentic French text and any amendment published after 27 October 2026 are not archived and were not read."
+      ],
+      "attestation": {
+        "propositionSha256": "75c452b1a0a04751f00ce74c80b0ee6762a6958a2dda44a4f0d72ed3ba23dde9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region planning or heritage rule that applies to construction works, permit holders or contractors on Brussels sites.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 191 §§ 1-6."
+    },
+    {
+      "propositionId": "lk-bab03e64-b5f4-4431-b2f2-97666a04b421",
+      "inputSha256": "a7f9c6b9d8143bcc3c8ee009ceef0e8c2fde2ab4871ea7708ee813d63c59201f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says both applications undergo joint publicity without the art. 176/1, 4° qualifier that this applies as soon as the special publicity rules apply to at least one of them; the condition states it correctly.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the qualifier to the title.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-055b33bd8ce6ffc0df4cf4c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a51994d0af8062373c35767f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels Planning Code (brussels-planning-code-cobat-2004, SHA-256 35ad18cc..., Dutch Justel consolidation updated to 27 October 2026): read in full for the cited and neighbouring articles; the equally authentic French text and any amendment published after 27 October 2026 are not archived and were not read."
+      ],
+      "attestation": {
+        "propositionSha256": "a7f9c6b9d8143bcc3c8ee009ceef0e8c2fde2ab4871ea7708ee813d63c59201f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region planning or heritage rule that applies to construction works, permit holders or contractors on Brussels sites.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 176/1, 1° to 10°."
+    },
+    {
+      "propositionId": "lk-bd08bdf2-a975-4112-9314-e78c2afed52d",
+      "inputSha256": "a84360212da9d24fe3b861b90286bcfc04b5cc04e21e3a01e05d3961258c2637",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8c0fe34c6958923cd04a73ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a365ef4ac7f17a633c48b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36da89fedce9b53a4fb49a0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels Planning Code (brussels-planning-code-cobat-2004, SHA-256 35ad18cc..., Dutch Justel consolidation updated to 27 October 2026): read in full for the cited and neighbouring articles; the equally authentic French text and any amendment published after 27 October 2026 are not archived and were not read."
+      ],
+      "attestation": {
+        "propositionSha256": "a84360212da9d24fe3b861b90286bcfc04b5cc04e21e3a01e05d3961258c2637",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region planning or heritage rule that applies to construction works, permit holders or contractors on Brussels sites.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 116/2; art. 105/1 scope and arts. 116/1, 117 checked."
+    },
+    {
+      "propositionId": "lk-c1b779b8-8bc2-41a0-859b-4d054b46736c",
+      "inputSha256": "264e5cf06bd23357be12699a90c85ffb7485440afa5be4ae4bdf01583ad3185b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e7", "e8", "e9", "e10"],
+          "explanation": "Art. 197/19 § 1, second subparagraph, limits chapter IIIter for property covered by art. 123/2 § 1, 3° (on the safeguard list, protected or under a listing or protection procedure) to solar applications (1°) only, so heat-pump-only and combined solar/heat-pump applications on such heritage property still go to the fire service under art. 177 § 2; the exception states the 1° to 3° carve-out without this restriction and so wrongly exempts those heritage applications from the mandatory consultation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote the art. 197/19 § 1, second subparagraph, and limit the exception: for property under art. 123/2 § 1, 3°, only applications exclusively for solar installations of 100 kW or less escape the consultation; heat-pump and combined applications on such property remain subject to it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e907d820578e7b925178f6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a66bcf47dd4333ca4a8ed9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-055b33bd8ce6ffc0df4cf4c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a51994d0af8062373c35767f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4763ce615c6465e17ca8d00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-924759a41fc0c37660bf7eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1eb7a260d242e6b55bb152d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-854df7ed0e3b3575aea4aa98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e89b27fae240e9dcd9310bea",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Brussels Planning Code (brussels-planning-code-cobat-2004, SHA-256 35ad18cc..., Dutch Justel consolidation updated to 27 October 2026): read in full for the cited and neighbouring articles; the equally authentic French text and any amendment published after 27 October 2026 are not archived and were not read."
+      ],
+      "attestation": {
+        "propositionSha256": "264e5cf06bd23357be12699a90c85ffb7485440afa5be4ae4bdf01583ad3185b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region planning or heritage rule that applies to construction works, permit holders or contractors on Brussels sites.",
+        "blind": true
+      },
+      "notes": "Quotes match arts. 126 §§ 2-4, 177 § 2, 197/19, 197/21 and 123/2 § 1, 6°; the heritage restriction of art. 197/19 § 1 is missing."
+    },
+    {
+      "propositionId": "lk-d22378bb-cc9b-4783-9e04-b51919e8763d",
+      "inputSha256": "1f7a91f8305bd4c81585d8965b23c2158fc243bc6e8e19eef29e169a1895316f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ff89f29eaa1adf0fb208f5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e046f08c9b193c525444bec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a5ba7c3adb3bda19244ad5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Brussels Planning Code (brussels-planning-code-cobat-2004, SHA-256 35ad18cc..., Dutch Justel consolidation updated to 27 October 2026): read in full for the cited and neighbouring articles; the equally authentic French text and any amendment published after 27 October 2026 are not archived and were not read."
+      ],
+      "attestation": {
+        "propositionSha256": "1f7a91f8305bd4c81585d8965b23c2158fc243bc6e8e19eef29e169a1895316f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region planning or heritage rule that applies to construction works, permit holders or contractors on Brussels sites.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 246 § 1, first paragraph, art. 206, 5° and 9°, and art. 300, 11°."
+    },
+    {
+      "propositionId": "lk-dd05f7d5-5633-4607-8d56-c9313b0b2e82",
+      "inputSha256": "32e0340ad7d00e798daced0ece7eee254663689af7100521a6043cec00d9e620",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8d0ba2fd86af8d37ad8771e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eb6a2c67b298a1830db9b7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a127ffc2c3f8cccb4f37750",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels Planning Code (brussels-planning-code-cobat-2004, SHA-256 35ad18cc..., Dutch Justel consolidation updated to 27 October 2026): read in full for the cited and neighbouring articles; the equally authentic French text and any amendment published after 27 October 2026 are not archived and were not read."
+      ],
+      "attestation": {
+        "propositionSha256": "32e0340ad7d00e798daced0ece7eee254663689af7100521a6043cec00d9e620",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region planning or heritage rule that applies to construction works, permit holders or contractors on Brussels sites.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 98 §§ 2, 2/1 and 3."
+    },
+    {
+      "propositionId": "lk-f158739d-2da4-4bc4-95fe-e4a0080eadf6",
+      "inputSha256": "b67839803622d0d8b53a39a32ed1ccfc9180192a4fcfde3f0bbab9a7c77015e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3fbb203e3288de2a105cc253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Brussels Planning Code (brussels-planning-code-cobat-2004, SHA-256 35ad18cc..., Dutch Justel consolidation updated to 27 October 2026): read in full for the cited and neighbouring articles; the equally authentic French text and any amendment published after 27 October 2026 are not archived and were not read."
+      ],
+      "attestation": {
+        "propositionSha256": "b67839803622d0d8b53a39a32ed1ccfc9180192a4fcfde3f0bbab9a7c77015e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region planning or heritage rule that applies to construction works, permit holders or contractors on Brussels sites.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-74ac8214-e3b5-4b52-a928-19a66cf1a2cb": "e29ea87f0cb898c6ac735bf405064e104a307e309e7af49120aba70be2b49d1d"
+      },
+      "notes": "Quotes match art. 245 § 3, first to third paragraphs, and art. 300, 12°; DEPENDS_ON target lk-74ac8214 read at its current digest."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.9
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  },
+  "notes": "Blind initial review against the archived Dutch Justel consolidation of the Brussels Planning Code; no other review results, second opinions or record history were read."
+}

@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a13d95ef-c1ae-4d38-8f07-52d6b1a39e84",
   "kind": "financial",
-  "title": "Historical total-renovation voucher: one per dwelling",
+  "title": "Historical total-renovation voucher (Energiebesluit art. 6.4.1/1/3): only one could be activated per dwelling or housing unit; no new vouchers since 1 January 2021, apart from a choice for 2021 invoices applied for before 1 July 2022",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -65,6 +65,16 @@
       "versionStart": "2026-01-01",
       "versionEnd": "",
       "quote": "4° de aanvraag van de premie voor de investeringen die op de eindfactuur, vermeld in punt 2°, vermeld zijn, wordt ingediend voor 1 juli 2022."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-5f0b638e9bafb0b6ca4932b1",
+      "versionId": "1536094",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "In afwijking van het eerste tot en met het derde lid komen aanvragers die vanaf 1 januari 2021 de nieuwe houder van het zakelijk recht van de woning, het collectieve woongebouw of de wooneenheid zijn geworden, in aanmerking voor de premie, vermeld in dit artikel."
     }
   ],
   "actor": {
@@ -72,7 +82,7 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Limit activation to one voucher per dwelling/unit, which remains attached to it",
+    "text": "Could activate at most one voucher per dwelling or housing unit; an activated voucher stays attached to it",
     "evidenceIds": ["e1"]
   },
   "conditions": [
@@ -101,8 +111,26 @@
   "limitations": [
     "Archived article 6.4.1/1/3., publisher version 1447951; start metadata 2022-07-01T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
     "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
-    "Historical voucher scheme; read the combined-premium exclusion in the same article and the transition rules of art. 6.4.1/1/4 before assessing an old claim. Art. 6.4.1/1/4 is cited in its version from 1 January 2026 (1536094); earlier versions of that article were not compared.",
-    "LR5 improvement 2026-12-17: after package lp-1b65025d4d4b5c09c97f4087, blind Opus initial reviews run-lr5-opus-w23-1b65-a and -b (MAJOR EXCEPTIONS and TIME): added the pre-2006 scope condition, the art. 6.4.1/1/4, § 3 end of the voucher right for a new holder of the real right from 1 January 2021, and the activation period (from 1 January 2017; no new activations from 1 January 2021 apart from the 2021 transitional choice)."
+    "Historical voucher scheme; read the combined-premium exclusion in the same article and the transition rules of art. 6.4.1/1/4 before assessing an old claim. Art. 6.4.1/1/4 is cited in its version from 1 January 2026 (1536094); earlier versions of that article were not compared."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "UNKNOWN",
+      "note": "The text says that a voucher could be activated from 1 January 2017, but the quoted versions of arts. 6.4.1/1/3 and 6.4.1/1/4 start on 1 July 2022 and 1 January 2026. The wording that applied when vouchers were activated is not archived."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2022-07-01",
+      "evidenceIds": ["e4", "e5", "e6"],
+      "note": "Exclusive, for the activation of vouchers. New activations stopped on 1 January 2021 (art. 6.4.1/1/4, § 4, first paragraph); the only later route, for a first final invoice dated in 2021, needed a premium application before 1 July 2022 (second paragraph, 4°). Art. 6.4.1/1/3 itself has no end date."
+    },
+    "transitional": [
+      {
+        "text": "A voucher that was activated in time stays attached to the dwelling or housing unit; for a person who became the new holder of the real right from 1 January 2021 the right to it ends on the date of the transfer of ownership.",
+        "evidenceIds": ["e1", "e3", "e7"]
+      }
+    ],
+    "verifiedOn": "2026-12-24"
+  }
 }

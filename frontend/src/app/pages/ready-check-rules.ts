@@ -17,10 +17,27 @@ import type {
   SiteTemporaryMobile,
   Worksite,
 } from '../api/models';
+import {
+  noticeIssues,
+  removalTraining,
+  type NoticeIssue,
+  type PlannedRemoval,
+} from './asbestos-removal-rules';
 import { installationWide } from './compliance-summary';
+import { earlyStarts, type EarlyStart, type OpenWithdrawal } from './early-start-rules';
 import { adviserQuestions, currentEngagement, validity } from './dossier-rules';
 import { confirmStartBy } from './ground-works-notes';
-import { firstSiteDayOf, isAdvice, lacking, requiredKinds, type SafetyLack } from './safety-rules';
+import {
+  covers,
+  addYears,
+  firstSiteDayOf,
+  isAdvice,
+  lacking,
+  requiredKinds,
+  type SafetyLack,
+  temporaryMobileAt,
+} from './safety-rules';
+import type { ComingStart } from './start-notices-rules';
 import { permitGaps, type SitePermit, type SitePermitKind } from './site-permit-rules';
 import { shiftDays } from '../shared/today';
 import {
@@ -29,6 +46,12 @@ import {
   type CoordinatorAdvice,
   type SiteCoordination,
 } from './site-coordination-rules';
+
+const EARLY_CODES = {
+  request: 'early-start',
+  information: 'early-start-uninformed',
+  'never-informed': 'early-start-never-informed',
+} as const satisfies Record<EarlyStart['missing'], ReadyCode>;
 
 /** A planned shift as `GET /plan` returns it. */
 export interface PlannedShift {
@@ -71,16 +94,69 @@ export type ReadyCode =
   | 'ground-region-unknown'
   // BC27, ADR 0090: a marked order near a transport pipeline with a step not recorded.
   | 'pipeline-steps'
+  // BC61, ADR 0121: an order in a customer's business with work that can cause fire: no signed
+  // paper recorded, one that is not valid that day, or not known whether people work there.
+  | 'fire-permission-missing'
+  | 'fire-permission-ended'
+  | 'fire-permission-early'
+  | 'fire-employer-unknown'
   // BC36, ADR 0031 amendment: a direct subcontractor in Flanders without a recorded statement or
   // documents; only where the company switched the check on.
   | 'chain-check'
+  // BC48, ADR 0096: a work order with no answer on asbestos, or in doubt; a company choice.
+  | 'asbestos-open'
+  | 'asbestos-doubt'
+  // BC48, ADR 0198: own asbestos removal without a notice, with one sent late or for another day,
+  // and a planned worker without the training or whose yearly refresher was missed.
+  | 'asbestos-notice'
+  | 'asbestos-notice-short'
+  | 'asbestos-notice-moved'
+  | 'asbestos-training'
+  | 'asbestos-refresher'
   // The site's recorded facts say a prior notice or a coordinator appears to be needed and none
   // is recorded (BC23, ADR 0046 amendment of 7 December 2026).
   | 'prior-notice-missing'
-  | 'coordinator-missing';
+  | 'coordinator-missing'
+  // BC49, ADR 0114: a product with diisocyanates in use on the site and no training recorded for a
+  // planned worker; or a product nobody recorded an answer for. Notes, never gaps.
+  | 'diisocyanate-training'
+  | 'diisocyanates-unknown'
+  // BC79, ADR 0145: planned while a private customer can still withdraw, with no recorded request
+  // to start; administrators only.
+  | 'early-start'
+  | 'early-start-uninformed'
+  | 'early-start-never-informed'
+  // BC80, ADR 0149: nobody planned holds a first-aid record and the card names nobody else.
+  | 'first-aid-open'
+  // BC56, ADR 0122: installed equipment in Brussels of which no day the network operator was told
+  // is recorded, or on a site without a region; administrators only.
+  | 'operator-before-placing'
+  | 'operator-before-service'
+  | 'operator-region-unknown';
+
+/** Devices the network operator is told of; an oil boiler is not one. */
+export type OperatorDevice = 'solar' | 'battery' | 'heat-pump' | 'charging-point';
+/** An order planned that day with equipment nobody recorded a notice for (BC56, ADR 0122). */
+export interface UntoldDevices {
+  readonly workOrderId: string;
+  readonly title: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly region: 'brussels' | null;
+  readonly devices: readonly OperatorDevice[];
+}
 
 /** A step near a transport pipeline with no day recorded (BC27, ADR 0090). */
 export type PipelineStep = 'answers' | 'confirmation' | 'findings';
+
+/** A work order planned that day whose asbestos question is open (BC48, ADR 0096). */
+export interface ReadyAsbestos {
+  readonly workOrderId: string;
+  readonly title: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly doubt: boolean;
+}
 
 /** What has no day recorded for a direct subcontractor in Flanders (BC36, ADR 0031). */
 export type ChainCheckPart = 'statement' | 'documents';
@@ -103,6 +179,8 @@ export interface ReadyItem {
   readonly lacks?: readonly SafetyLack[];
   /** The kind of permit that ended; its name, for another kind, is in `label`. */
   readonly permitKind?: SitePermitKind;
+  /** For early-start: the contract's quotation; `endedOn` is the last day to withdraw. */
+  readonly quotationId?: string;
   /** For limosa-missing: the company itself is the employer, so it declares. */
   readonly ownCompany?: boolean;
   /** For a1-abroad: the ISO code of the country of the site (BC28, ADR 0048). */
@@ -113,6 +191,8 @@ export interface ReadyItem {
   readonly confirmBy?: string;
   /** For chain-check: what has no day recorded; the company's name is in `label`. */
   readonly parts?: readonly ChainCheckPart[];
+  /** For the operator codes: which equipment. */
+  readonly devices?: readonly OperatorDevice[];
   /** For coordinator-missing: who appoints, as the site's advice reads it (BC23). */
   readonly appointer?: CoordinatorAdvice['appointer'];
 }
@@ -247,6 +327,19 @@ export interface ReadyGroundWorks {
   readonly plansReceived: boolean;
 }
 
+/** An order in a customer's business with work that can cause fire, that day (BC61, ADR 0121). */
+export interface PlannedFireWork {
+  readonly workOrderId: string;
+  readonly title: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly country: string;
+  readonly customerEmploys: 'yes' | 'no' | 'unknown';
+  readonly signed: boolean;
+  readonly validFrom: string | null;
+  readonly validUntil: string | null;
+}
+
 /** A marked order near a transport pipeline, planned from the checked day on (BC27, ADR 0090). */
 export interface PipelineWorks {
   readonly workOrderId: string;
@@ -258,6 +351,20 @@ export interface PipelineWorks {
   readonly answered: boolean;
   readonly startConfirmed: boolean;
   readonly findingsSigned: boolean;
+}
+
+/** Who gives first aid on a planned site and from which day (BC80, ADR 0149). */
+export interface ReadyFirstAid {
+  readonly worksiteId: string;
+  readonly by: string | null;
+  readonly from: string | null;
+}
+
+/** A hazardous product in use on a planned site that contains diisocyanates, or may (BC49). */
+export interface ReadyProduct {
+  readonly worksiteId: string;
+  readonly name: string;
+  readonly diisocyanates: 'yes' | 'unknown';
 }
 
 /** A direct subcontractor on a planned Flemish site with something not recorded (BC36). */
@@ -289,11 +396,29 @@ export interface ReadyCheckAnswer {
   readonly groundWorks?: readonly ReadyGroundWorks[];
   /** The company's choice to see the note on plans; absent (on) in an older answer. */
   readonly groundPlansNote?: boolean;
+  readonly products?: readonly ReadyProduct[];
+  /** Who gives first aid at the planned sites (BC80); absent in an older answer. */
+  readonly firstAid?: readonly ReadyFirstAid[];
   readonly pipelineWorks?: readonly PipelineWorks[];
+  /** Work that can cause fire in a customer's business (BC61); absent in an older answer. */
+  readonly fireWorks?: readonly PlannedFireWork[];
   /** Direct subcontractors in Flanders; absent for a supervisor or while switched off (BC36). */
   readonly chainChecks?: readonly ReadyChainCheck[];
+  readonly asbestos?: readonly ReadyAsbestos[];
+  /** The day's own removal work, while the company records it (ADR 0198). */
+  readonly removals?: readonly PlannedRemoval[];
+  /** Administrators only, while the company keeps its installer's notices (BC56). */
+  readonly untoldDevices?: readonly UntoldDevices[];
+  /** Administrators only, while the company keeps flexi-jobs (BC89, ADR 0154). */
+  readonly flexiJobs?: true;
+  /** Administrators only, while the company keeps apprentices (BC75, ADR 0180). */
+  readonly apprentices?: true;
   /** The planned sites' coordination facts (BC23); never the reference, company or person. */
   readonly coordination?: readonly ReadyCoordination[];
+  /** Contracts a customer may still withdraw from (BC79); administrators only. */
+  readonly withdrawals?: readonly OpenWithdrawal[];
+  /** Administrators only: the coming starts, for the countdown of notices (BC11, ADR 0032). */
+  readonly starts?: readonly ComingStart[];
   /** Administrators only (BC28, ADR 0048 amendment): days planned or worked abroad. */
   readonly abroad?: AbroadAnswer;
 }
@@ -367,11 +492,21 @@ export interface ReadyInputs {
   readonly groundWorks?: readonly ReadyGroundWorks[];
   /** The company's choice to see the note on plans; absent (on) in an older answer. */
   readonly groundPlansNote?: boolean;
+  readonly products?: readonly ReadyProduct[];
+  /** Who gives first aid at the planned sites (BC80); absent in an older answer. */
+  readonly firstAid?: readonly ReadyFirstAid[];
   readonly pipelineWorks?: readonly PipelineWorks[];
+  /** Work that can cause fire in a customer's business (BC61); absent in an older answer. */
+  readonly fireWorks?: readonly PlannedFireWork[];
   /** Direct subcontractors in Flanders; absent for a supervisor or while switched off (BC36). */
   readonly chainChecks?: readonly ReadyChainCheck[];
+  readonly asbestos?: readonly ReadyAsbestos[];
+  readonly removals?: readonly PlannedRemoval[];
+  readonly untoldDevices?: readonly UntoldDevices[];
   /** The planned sites' coordination facts (BC23); a site without any gives no item. */
   readonly coordination?: readonly ReadyCoordination[];
+  /** Contracts a customer may still withdraw from (BC79); absent for a supervisor. */
+  readonly withdrawals?: readonly OpenWithdrawal[];
   /** Days abroad (BC28, ADR 0048 amendment); absent for a supervisor. */
   readonly abroad?: AbroadAnswer;
 }
@@ -499,18 +634,25 @@ function siteItems(worksiteId: string, name: string, inputs: ReadyInputs): Ready
   return items;
 }
 
+/** How many days before a site's start a missing prior notice is listed already. */
+const NOTICE_AHEAD_DAYS = 30;
+
 /**
  * BC23, ADR 0046 amendment of 7 December 2026: a site planned that day, whose recorded first
  * working day is that day or earlier (or not recorded), and whose recorded facts make the site
  * page's advice say that a prior notice or an execution coordinator appears to be needed, with
  * none recorded, is a gap. The same advice as on the site page, from the typed facts; an unknown
  * there gives nothing here, since the site page already lists what is missing. A site whose
- * recorded start is later gives nothing yet: its page shows the days still ahead.
+ * recorded start is later gives no question about the coordinator yet: its page shows the days
+ * still ahead. The prior notice is due fifteen calendar days before the start (art. 46), so it is
+ * already a gap for a planned site that starts within `NOTICE_AHEAD_DAYS`.
  */
 function coordinationItems(worksiteId: string, name: string, inputs: ReadyInputs): ReadyItem[] {
   const recorded = inputs.coordination?.find((entry) => entry.worksiteId === worksiteId);
   if (recorded === undefined) return [];
-  if (recorded.startsOn !== null && recorded.startsOn > inputs.date) return [];
+  const startsWithin = (days: number): boolean =>
+    recorded.startsOn === null || recorded.startsOn <= shiftDays(inputs.date, days);
+  if (!startsWithin(NOTICE_AHEAD_DAYS)) return [];
   const facts: SiteCoordination = {
     ...recorded,
     noticeReference: null,
@@ -523,6 +665,7 @@ function coordinationItems(worksiteId: string, name: string, inputs: ReadyInputs
   const base = { subject: 'site', id: worksiteId, name, kind: 'gap' } as const;
   const items: ReadyItem[] = [];
   if (noticeAdvice(facts).state === 'likely') items.push({ ...base, code: 'prior-notice-missing' });
+  if (!startsWithin(0)) return items;
   const coordinator = coordinatorAdvice(facts);
   if (coordinator.state === 'needed')
     items.push({ ...base, code: 'coordinator-missing', appointer: coordinator.appointer });
@@ -668,6 +811,169 @@ function safetyItems(
 }
 
 /**
+ * BC49, ADR 0114: a planned worker with no diisocyanate training valid that day, on a site where a
+ * product the office marked as containing them is in use. Flie does not know who will handle it,
+ * nor which level a task needs, so it is an open note per worker and site, never a gap.
+ */
+function trainingItems(
+  workerId: string,
+  name: string,
+  shifts: readonly PlannedShift[],
+  inputs: ReadyInputs,
+): ReadyItem[] {
+  if (inputs.safety === undefined) return [];
+  const trained = inputs.safety.qualifications.some(
+    (record) =>
+      record.workerId === workerId &&
+      record.kind === 'diisocyanate-training' &&
+      covers(record, inputs.date),
+  );
+  if (trained) return [];
+  const sites = new Map(
+    shifts
+      .filter((shift) => shift.workerId === workerId)
+      .map((shift) => [shift.worksiteId, shift.worksiteLabel]),
+  );
+  return [...sites].flatMap(([worksiteId, site]): ReadyItem[] => {
+    const label = productNames(inputs, worksiteId, 'yes');
+    return label === ''
+      ? []
+      : [
+          {
+            subject: 'worker',
+            id: workerId,
+            name,
+            kind: 'unknown',
+            code: 'diisocyanate-training',
+            site,
+            label,
+          },
+        ];
+  });
+}
+
+/**
+ * BC48, ADR 0198: a planned worker on a site where the company removes asbestos itself that day,
+ * without the training for it, or whose refresher was missed (Code, arts. VI.3-67 and VI.3-68). The
+ * plan does not say who does the removal, so it is an open note per worker and site, never a gap.
+ */
+function removalTrainingItems(
+  workerId: string,
+  name: string,
+  shifts: readonly PlannedShift[],
+  inputs: ReadyInputs,
+): ReadyItem[] {
+  if (inputs.safety === undefined) return [];
+  const records = inputs.safety.qualifications.filter((record) => record.workerId === workerId);
+  const sites = new Map(
+    shifts
+      .filter((shift) => shift.workerId === workerId)
+      .map((shift) => [shift.worksiteId, shift.worksiteLabel]),
+  );
+  return [...sites].flatMap(([worksiteId, site]): ReadyItem[] => {
+    const removals = (inputs.removals ?? []).filter((order) => order.worksiteId === worksiteId);
+    if (removals.length === 0) return [];
+    // The strictest work of the day decides: the short training is for simple operations only.
+    const method = removals.some((order) => order.method === 'other') ? 'other' : 'simple';
+    const state = removalTraining(records, method, inputs.date);
+    return state === 'held'
+      ? []
+      : [
+          {
+            subject: 'worker',
+            id: workerId,
+            name,
+            kind: 'unknown',
+            code: state === 'none' ? 'asbestos-training' : 'asbestos-refresher',
+            site,
+          },
+        ];
+  });
+}
+
+const NOTICE_CODES: Readonly<Record<NoticeIssue, ReadyCode>> = {
+  missing: 'asbestos-notice',
+  short: 'asbestos-notice-short',
+  moved: 'asbestos-notice-moved',
+};
+
+/** What is open about the notice for the day's own removal work (Code, art. VI.3-27, § 2). */
+const removalItems = (inputs: ReadyInputs): ReadyItem[] =>
+  (inputs.removals ?? []).flatMap((order) =>
+    noticeIssues(order, inputs.date).map((issue): ReadyItem => ({
+      subject: 'order',
+      id: order.workOrderId,
+      name: order.title,
+      site: order.worksiteLabel,
+      kind: 'unknown',
+      code: NOTICE_CODES[issue],
+    })),
+  );
+
+const productNames = (
+  inputs: ReadyInputs,
+  worksiteId: string,
+  answer: ReadyProduct['diisocyanates'],
+): string =>
+  (inputs.products ?? [])
+    .filter((product) => product.worksiteId === worksiteId && product.diisocyanates === answer)
+    .map((product) => product.name)
+    .join(', ');
+
+/**
+ * Who gives first aid on a temporary or mobile site in Belgium where nobody planned that day holds a
+ * first-aid record (royal decree of 25 January 2001, annex III, part A, item 13; BC80, ADR 0149).
+ * Somebody else's first-aider, named on the site's card, is an answer. A question, never a gap.
+ * A record without an end date answers for a year: the refresher is yearly unless the employer's
+ * risk assessment allows two years (Codex, art. I.5-9), and then the office records the end date.
+ */
+function firstAidItems(worksiteId: string, name: string, inputs: ReadyInputs): ReadyItem[] {
+  const { date, safety } = inputs;
+  if (safety === undefined || inputs.firstAid === undefined) return [];
+  if (countryOf(inputs, worksiteId) !== BELGIUM) return [];
+  if (temporaryMobileAt(safety.temporaryMobile, worksiteId) !== 'yes') return [];
+  const planned = new Set(
+    inputs.shifts
+      .filter((shift) => shift.worksiteId === worksiteId)
+      .map(({ workerId }) => workerId),
+  );
+  const held = safety.qualifications.some(
+    (record) =>
+      planned.has(record.workerId) &&
+      record.kind === 'first-aid' &&
+      covers(record, date) &&
+      (record.validUntil !== null || date <= addYears(record.obtainedOn, 1)),
+  );
+  const elsewhere = inputs.firstAid.some(
+    (entry) =>
+      entry.worksiteId === worksiteId &&
+      entry.by !== null &&
+      entry.by !== 'own' &&
+      (entry.from === null || entry.from <= date),
+  );
+  return held || elsewhere
+    ? []
+    : [{ subject: 'site', id: worksiteId, name, kind: 'unknown', code: 'first-aid-open' }];
+}
+
+/** A product nobody recorded an answer for: the label or sheet says it (BC49, ADR 0114). */
+function productItems(worksiteId: string, name: string, inputs: ReadyInputs): ReadyItem[] {
+  const label = productNames(inputs, worksiteId, 'unknown');
+  return label === ''
+    ? []
+    : [
+        {
+          subject: 'site',
+          id: worksiteId,
+          name,
+          kind: 'unknown',
+          code: 'diisocyanates-unknown',
+          label,
+        },
+      ];
+}
+
+/**
  * A newcomer without a welcome recorded (BC44, ADR 0065): one gap, advice only. For an agency
  * engagement read by an administrator, the workstation sheet is drawn up "voor elke uitzendkracht
  * die tewerkgesteld wordt op een werkpost of functie waarvoor gezondheidstoezicht verplicht is"
@@ -753,6 +1059,71 @@ function pipelineItems(inputs: ReadyInputs): ReadyItem[] {
   });
 }
 
+/**
+ * BC61, ADR 0121: the customer decides whether its permission is needed (Code of well-being at
+ * work, art. III.3-28), so a missing or expired paper is a question, never a gap. The rules are
+ * for a customer who employs people there; while that is not recorded, that is asked first.
+ */
+function fireItems(inputs: ReadyInputs): ReadyItem[] {
+  const codeOf = (order: PlannedFireWork): ReadyCode | null => {
+    if (order.country !== BELGIUM || order.customerEmploys === 'no') return null;
+    if (!order.signed)
+      return order.customerEmploys === 'unknown'
+        ? 'fire-employer-unknown'
+        : 'fire-permission-missing';
+    if (order.validUntil !== null && order.validUntil < inputs.date) return 'fire-permission-ended';
+    if (order.validFrom !== null && order.validFrom > inputs.date) return 'fire-permission-early';
+    return null;
+  };
+  return (inputs.fireWorks ?? []).flatMap((order): ReadyItem[] => {
+    const code = codeOf(order);
+    if (code === null) return [];
+    return [
+      {
+        subject: 'order',
+        id: order.workOrderId,
+        name: order.title,
+        site: order.worksiteLabel,
+        kind: 'unknown',
+        code,
+        ...(code === 'fire-permission-ended' && order.validUntil !== null
+          ? { endedOn: order.validUntil }
+          : {}),
+      },
+    ];
+  });
+}
+
+/**
+ * BC56, ADR 0122: in Brussels the installer tells the network operator together with the customer,
+ * solar panels and batteries before they are placed (technical regulation, arts. 3.25, § 7, and
+ * 3.71, § 3), the others before they go into service or, as the same article also says, within
+ * thirty days after (art. 2.5). An open question until the day it was told is recorded.
+ */
+function operatorItems(inputs: ReadyInputs): ReadyItem[] {
+  return (inputs.untoldDevices ?? []).flatMap((order): ReadyItem[] => {
+    const power = (device: OperatorDevice): boolean => device === 'solar' || device === 'battery';
+    const lines: [ReadyCode, readonly OperatorDevice[]][] =
+      order.region === null
+        ? [['operator-region-unknown', order.devices]]
+        : [
+            ['operator-before-placing', order.devices.filter(power)],
+            ['operator-before-service', order.devices.filter((device) => !power(device))],
+          ];
+    return lines
+      .filter(([, devices]) => devices.length > 0)
+      .map(([code, devices]) => ({
+        subject: 'order',
+        id: order.workOrderId,
+        name: order.title,
+        site: order.worksiteLabel,
+        kind: 'unknown',
+        code,
+        devices,
+      }));
+  });
+}
+
 /** Each planned worker and site once, in the order first planned, with what is not ready. */
 export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   const shifts = inputs.shifts.filter((shift) => shift.date === inputs.date);
@@ -769,6 +1140,8 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
     const found = [
       ...workerItems(id, name, shifts, inputs),
       ...safetyItems(id, name, shifts, inputs),
+      ...trainingItems(id, name, shifts, inputs),
+      ...removalTrainingItems(id, name, shifts, inputs),
       ...abroadItems(id, name, shifts, inputs),
       ...welcomeItems(id, name, inputs),
     ];
@@ -777,9 +1150,34 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   }
   const ground = groundWorksItems(inputs);
   const pipelines = pipelineItems(inputs);
+  const fire = fireItems(inputs);
   const chain = chainItems(sites, inputs);
+  // BC48, ADR 0096: an open question per order (Code of well-being, art. VI.3-10, § 1), never a gap.
+  const asbestos = (inputs.asbestos ?? []).map((order): ReadyItem => ({
+    subject: 'order',
+    id: order.workOrderId,
+    name: order.title,
+    site: order.worksiteLabel,
+    kind: 'unknown',
+    code: order.doubt ? 'asbestos-doubt' : 'asbestos-open',
+  }));
+  const removals = removalItems(inputs);
+  const early = earlyStarts(inputs.withdrawals ?? [], shifts).map((start): ReadyItem => ({
+    subject: 'site',
+    id: start.worksiteId,
+    name: start.worksiteLabel,
+    kind: 'gap',
+    code: EARLY_CODES[start.missing],
+    endedOn: start.until,
+    quotationId: start.quotationId,
+  }));
   // A site is not ready when an order planned there that day is not; a later one leaves it be.
-  const groundSites = new Set([
+  const orderSites = new Set([
+    ...(inputs.asbestos ?? []).map((order) => order.worksiteId),
+    ...(inputs.untoldDevices ?? []).map((order) => order.worksiteId),
+    ...(inputs.removals ?? [])
+      .filter((order) => removals.some((item) => item.id === order.workOrderId))
+      .map((order) => order.worksiteId),
     ...(inputs.groundWorks ?? [])
       .filter((order) => ground.some((item) => item.id === order.workOrderId))
       .map((order) => order.worksiteId),
@@ -790,13 +1188,22 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
           pipelines.some((item) => item.id === order.workOrderId),
       )
       .map((order) => order.worksiteId),
+    ...(inputs.fireWorks ?? [])
+      .filter((order) => fire.some((item) => item.id === order.workOrderId))
+      .map((order) => order.worksiteId),
   ]);
   for (const [id, name] of sites) {
-    const found = [...siteItems(id, name, inputs), ...chain.filter((item) => item.id === id)];
-    if (found.length === 0 && !groundSites.has(id)) readySites.push(name);
+    const found = [
+      ...siteItems(id, name, inputs),
+      ...firstAidItems(id, name, inputs),
+      ...productItems(id, name, inputs),
+      ...chain.filter((item) => item.id === id),
+      ...early.filter((item) => item.id === id),
+    ];
+    if (found.length === 0 && !orderSites.has(id)) readySites.push(name);
     items.push(...found);
   }
-  items.push(...ground, ...pipelines);
+  items.push(...ground, ...pipelines, ...asbestos, ...removals, ...fire, ...operatorItems(inputs));
   // Gaps before unknowns, each in planning order.
   items.sort((a, b) => Number(a.kind === 'unknown') - Number(b.kind === 'unknown'));
   const abroadSites = [...sites]

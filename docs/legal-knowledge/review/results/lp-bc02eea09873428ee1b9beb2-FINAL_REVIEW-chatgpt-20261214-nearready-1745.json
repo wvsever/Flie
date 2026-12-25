@@ -1,0 +1,363 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bc02eea09873428ee1b9beb2",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261214-nearready-1745"
+  },
+  "baseCommit": "07412150da6eedf441df513a0ea0d3acdf70775d",
+  "startedAt": "2026-12-15T09:37:00Z",
+  "completedAt": "2026-12-15T14:51:20Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+    },
+    {
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+    },
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    },
+    {
+      "sourceId": "flemish-nonresidential-renovation-obligation",
+      "sourceSha256": "0a3d9dbb026f62887f7e9abd369e3acc381bbca8f4809bafe35cb903f51a2ac0"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+    }
+  ],
+  "assigned": [
+    "lk-0235126e-035f-4369-bd17-710737d820c2",
+    "lk-0344dcf5-87c4-4df9-9f93-2a8ce67143f2",
+    "lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4",
+    "lk-5911cf88-dcb7-4f65-847b-939adb14c723",
+    "lk-6e64fd9e-4903-484f-84f9-84586c33aea3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0235126e-035f-4369-bd17-710737d820c2",
+      "inputSha256": "ea198d720230c934ba2a095a071b5c7f13dad3e2af454b75ea6a46954ea670e9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "evidenceIds": ["e6", "e10"],
+          "explanation": "VLAREL art.32 retains a reference to 2015/2067, repealed by 2024/2215 Art.11; correlation Annex II and transitional certification provisions must be accounted for. The proposition presents the former certificate basis as current without qualification. EUR-Lex also lists subsequent 2026 amendment; its exact effect requires archival verification.",
+          "proposedCorrection": "Preserve literal Flemish wording; add current EU successor and correlation, verify applicable transitional certificates and amendments before any recognition conclusion.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN",
+          "missingSource": "https://eur-lex.europa.eu/eli/reg_impl/2024/2215/oj/eng"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/timing/1/text",
+          "evidenceIds": ["e6", "e10"],
+          "explanation": "The same archived passage requires foreign-certified companies to present the certificate and, if applicable, translation in NL/FR/DE/EN when notifying use. This condition is omitted.",
+          "proposedCorrection": "Add presentation and translation requirements for the Art.32 §2 12° b route.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e9fe6adf8511efc897f52738",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97f81b3139c4262e6cef0788",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f92605f6a45319d2a2a29260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34f6a752ec9a67d05d67054f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51b97d46d0a78c39a0e3e32e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": [
+        "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+      ],
+      "notes": "National qualification text is supported but cross-border recognition is incomplete."
+    },
+    {
+      "propositionId": "lk-0344dcf5-87c4-4df9-9f93-2a8ce67143f2",
+      "inputSha256": "b1ba9f5ba4ba6ec19dd64a699dfbca3db3331cf85fd12e0b7608510b44bfa4af",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/1/text",
+          "evidenceIds": ["e1", "e6", "e9", "e10", "e11"],
+          "explanation": "Annex 1 art.28 still lists 517/2014; 2024/573 Article 37(5) redirects references via Annex X and Article 7 now includes additional information. Article 7(2) keeps five-year retention with database exception. The archived text does not settle whether the Flemish administrative infringement classification extends to all successor duties under strict legality.",
+          "proposedCorrection": "Bind the correlation table and current Article 7(1)-(2); distinguish directly applicable EU duty from unresolved sanction classification. Record the latter as an open question for qualified legal review; do not infer a penalty or compliance status.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN",
+          "missingSource": "https://eur-lex.europa.eu/eli/reg/2024/573/oj"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-810553eaa6dabd9854b3228b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e7edad199579e18abe6860c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34fc72a794ef32b0eb20e226",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb6ddc02ae00df48cda1a69b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d9ceef39b619d073b25fd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aedb66dee82941a2b87665ca",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": [
+        "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+      ],
+      "notes": "Keep unresolved enforcement classification explicitly unknown; current duty and sanction are distinct."
+    },
+    {
+      "propositionId": "lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4",
+      "inputSha256": "4762b2d2b082db431ad9e25621def7ce715b8a3af662d9d3f1a3b11f772b1fc5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e9", "e17", "e18", "e19", "e20", "e23"],
+          "explanation": "The action summarizes measures but omits their operative numeric trigger/target conditions: roof R-value 0.75 and U-value 0.24, single glazing U-value 1, heating/cooling age over 15 years and cooling ODS or GWP at least 2500. The roof and age triggers use deed date. Current legal source gives these values; guidance alone cannot establish them.",
+          "proposedCorrection": "Encode the four distinct measures and triggering conditions with direct legislative evidence, or split into separate linked propositions; resolve the old refrigerant-method cross-reference and distinguish EPC requirement and §5 exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0/text",
+          "evidenceIds": ["e1", "e9"],
+          "explanation": "The six-year term is supported by current archived §1, but extension to all still-running transfers since 2022 rests here on guidance, not verified transitional amending legislation.",
+          "proposedCorrection": "Bind authentic transitional provision or explicitly mark historical transfer cohort extension unknown.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-206f4c5b61a9c6a9f64ab63a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e9906b1789bf3262c1b895f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ef7dd0038f80793a0e3108f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2163353dacfe20a89d31ad49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ac43d1d3c75426d279a6a0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c699504935b8857f61e03d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": [
+        "REG-4819b631-7f3c-4896-8dbc-69b6f477665c",
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+      ],
+      "notes": "Correct six-year statutory term as archived; precise earlier-cohort application still unverified."
+    },
+    {
+      "propositionId": "lk-5911cf88-dcb7-4f65-847b-939adb14c723",
+      "inputSha256": "e2ba5561b2c895de637e6315d5388363ddf270477b58e18cb977fd2164ca5be3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/2/text",
+          "evidenceIds": ["e5", "e7", "e8"],
+          "explanation": "VLAREL reproduces references to repealed 517/2014 and 1005/2009; successor Regulations 2024/573 and 2024/590 and their correlation tables need to be identified. Old references cannot be used unqualified for current leak-check scope.",
+          "proposedCorrection": "Retain literal Flemish wording, link successor leak-check provisions and clarify current applicability; distinguish mobile list (no reason for top-up, no company fields in that list) from stationary list.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN",
+          "missingSource": "https://eur-lex.europa.eu/eli/reg/2024/590/oj/eng"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "evidenceIds": ["e2", "e7", "e8"],
+          "explanation": "Recycled/reclaimed gas entry also requires recycling/regeneration company's name and address; the mobile records are not identical to stationary fields.",
+          "proposedCorrection": "Add missing name/address and enumerate separate vehicle record fields or split.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c2e52a9041e9e6698f0693f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d38b99ade3ee9fdcc16de03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11c21afcd42298f0121a4475",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": [
+        "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+      ],
+      "notes": "Stationary and vehicle records differ; five-year rule in point 9 applies to point 8."
+    },
+    {
+      "propositionId": "lk-6e64fd9e-4903-484f-84f9-84586c33aea3",
+      "inputSha256": "f9e98c1aa56af7f0472669de05c634fe19fa20c54450ea1e952fc701cb3678dc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0/text",
+          "evidenceIds": ["e3"],
+          "explanation": "Art.53/7 point 3(c) covers both fluorinated greenhouse gases and ozone-depleting substances removed; the summary's 'disposed quantities' is ambiguous and the title only names F-gas. The complete point 2 records must be bound, not assumed identical without checking scope.",
+          "proposedCorrection": "Specify both gas groups for removed quantities, explicitly distinguish purchased F-gases; bind full point 2 fields or link independently reviewed exact content.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Current recognition-bound work and leak-check references require successor EU context, not only the archived national wording.",
+          "proposedCorrection": "Clarify that the regional obligations are distinct from EU certification scope; bind 2024/573, 2024/590 and 2024/2215 as applicable, preserving transitional status.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN",
+          "missingSource": "https://eur-lex.europa.eu/eli/reg_impl/2024/2215/oj/eng"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c390905117a6255981c1902",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b20cf43ad91d55180370518",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": [
+        "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+      ],
+      "notes": "Five-year retention is correctly stated, but scope and successor context need correction."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 8aff18631bdd5ac9056da9f84bd47e9a165ba9f2",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 6.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 8aff18631bdd5ac9056da9f84bd47e9a165ba9f2",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2
+    }
+  ],
+  "notes": "Independent review of unchanged digest-bound records, with current digest revalidation and renewed lease. Non-blind conservatively because previous session context/raw metadata was available. Archived binding evidence and context consulted; official EUR-Lex successor instruments checked for identified currency findings. No proposition edited; not an executable compliance rule."
+}

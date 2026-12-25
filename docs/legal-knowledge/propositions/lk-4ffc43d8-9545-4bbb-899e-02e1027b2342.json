@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-4ffc43d8-9545-4bbb-899e-02e1027b2342",
+  "kind": "obligation",
+  "title": "Precautions and removal request before demolition of a building with a Walloon gas connection (ORES connections below 250 m³(n)/h): under the ORES gas connection regulation (2014), section IV.f (operator conditions approved by CWaPE, not law), the network user (URD) or, where applicable, the building owner must take all necessary and useful precautions to avoid any damage to the connection and, where applicable, in particular for the demolition of the building, ask the distribution system operator (GRD) beforehand to remove the connection, at the building owner's cost; under the binding R.T. Gaz (Government decree of 12 July 2007) art. 106 a connection may be removed on the owner's written request provided no URD still uses it, and the removal and restoration costs are borne by the owner",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-cdeeb8fae935f7906e796052",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L’URD ou le cas échéant le propriétaire de l’immeuble concerné a l’obligation de prendre toutes les\nprécautions nécessaires et utiles pour éviter tout dommage au raccordement. Le cas échéant, en\nparticulier en vue de la démolition de l’immeuble, il demandera préalablement au GRD l’enlèvement"
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-2659f5d527a56564ad27c875",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "du raccordement, aux frais du propriétaire de l’immeuble."
+    },
+    {
+      "id": "e3",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-aba027f90bf1fa4111eebc13",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Tout ouvrage de raccordement peut être enlevé sur demande écrite du propriétaire du bien concerné à condition qu'aucun URD n'en fasse encore usage."
+    },
+    {
+      "id": "e4",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-5f097187cb8879c0e15ce814",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Les frais de l'enlèvement d'un ouvrage de raccordement, de même que les frais pour la remise en pristin état des locaux, voies privées et terrains, sont à charge du propriétaire du bien concerné."
+    }
+  ],
+  "actor": {
+    "text": "The URD or, where applicable, the building owner (including a client preparing the demolition of the building).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Takes all necessary and useful precautions to avoid any damage to the connection and, where applicable, in particular for the demolition of the building, asks the GRD beforehand to remove the connection.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Binding rule (R.T. Gaz art. 106, § 1): removal is made on the written request of the owner of the property, provided no URD still uses the connection.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The removal request is made before the demolition (préalablement).",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "The removal is at the building owner's cost (ORES IV.f); R.T. Gaz art. 106, § 2 charges the removal and restoration costs to the owner of the property.",
+      "evidenceIds": ["e2", "e4"]
+    }
+  ],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "Binding text: the Walloon Government decree of 12 July 2007 on the technical regulation for gas distribution networks (R.T. Gaz), archived as walloon-gas-distribution-technical-regulation-2007 (Wallex web text, French); whether it includes every later amendment was not verified. The ORES regulation is subordinate to it; where the two differ, the R.T. Gaz text leads and the ORES wording is stated only as an operator condition.",
+    "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+    "Related records: removal on request, its procedure and its costs are in lk-fb37e62b-41c6-4357-9562-c5294e17f131; the corresponding condition for connections of 250 m³(n)/h or more is in lk-074fe988-cd5c-4047-b336-5cd8e2d577ad. Lead times for removal are not stated in the quoted texts.",
+    "For Flie: a demolition work order could carry a checklist item 'gas connection removal requested from GRD', with dates and references entered by the company; Flie must not mark the connection as removed or safe.",
+    "LR5 improvement 2026-12-24: split from the compound record lk-e8a45c5b-e92e-4329-9570-c2836e548b95, which two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-30a8f1840a47677b433ab040) found joined duties with different actors and triggers and relied only on the operator regulation although the binding R.T. Gaz regulates the same matter; this record states the precaution duty and the removal request before demolition (ORES IV.f; R.T. Gaz art. 106). Other successors: lk-ca24060f-521f-4f10-bdb7-4c192fedf94d, lk-e91caf59-3e3b-4341-8828-ca27d28e84f3, lk-a3e12789-1b99-4cda-bb7e-1d2d9b893d7c. Quotations re-checked against the archived texts.",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-e8a45c5b-e92e-4329-9570-c2836e548b95",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Atomic successor: precautions and removal request before demolition (ORES IV.f; R.T. Gaz art. 106)."
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-52cd32c1-1b78-43c0-883a-25304730da88",
   "kind": "obligation",
   "title": "Green roof vegetation limits around roof openings",
@@ -45,6 +45,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Indien de opening verhoogd is door wanden E 30, dan is he gelijk aan hun hoogte."
+    },
+    {
+      "id": "e5",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<KB 2022-05-20/16, art. 53, 010; Inwerkingtreding : 01-07-2022>"
     }
   ],
   "actor": {
@@ -77,14 +87,18 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-632154b9-1590-46b5-90ea-d48b126b1246",
-    "propositionSha256": "389112f2c3d5807d9fab7705abf7add263e22c55265c7a7ba3829a4b7df0dc58",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: annex 7 points 5.2 and 5.6 of the royal decree of 7 July 1994 were read with points 5.4 to 5.8; the quotes are exact and the link to the BROOF (t1) relief is now in the limitations. It is reference data for green roofs a contractor builds."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2022-07-01",
+      "evidenceIds": ["e5"],
+      "note": "Start of the wording quoted in this record: the latest start date that the cited texts show for the quoted parts of Art. 7. An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }
