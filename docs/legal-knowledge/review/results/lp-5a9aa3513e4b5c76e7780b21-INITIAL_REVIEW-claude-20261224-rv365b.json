@@ -1,0 +1,567 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5a9aa3513e4b5c76e7780b21",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-rv365b"
+  },
+  "baseCommit": "a75bc59f2ff86d3aeb183d68965fa13c4b55dbb7",
+  "startedAt": "2026-12-24T21:41:20Z",
+  "completedAt": "2026-12-24T21:47:17Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "be-2023047706-gazette-article",
+      "sourceSha256": "92a8dc605e9cc2fc3e5113011f6f8638b40ccfa2a9edac8abcadbd088454fb7c"
+    },
+    {
+      "sourceId": "flemish-energy-amending-decree-2021-12-17-codex",
+      "sourceSha256": "dee294dd7ff6ebcaed23ba8bb5e897cf3ce4e0e10248b71c9c8c5f30cf02a499"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    },
+    {
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+    }
+  ],
+  "assigned": [
+    "lk-9b1d0536-5a8d-4fc7-a3e5-28a1c189ac9f",
+    "lk-9bb4c712-ddd2-48c6-a69d-636bd18a58e0",
+    "lk-a57ad1e6-aa53-46f2-ade9-900a45b7f4d0",
+    "lk-abf94503-3706-4b35-b654-630332e91879",
+    "lk-ac85b269-8095-40f4-909a-5b347702a908",
+    "lk-b665b45a-a5e1-4db4-b725-83cc051b99d1",
+    "lk-c68de29f-98bd-4686-bf5a-64088950aba2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9b1d0536-5a8d-4fc7-a3e5-28a1c189ac9f",
+      "inputSha256": "de33b724d7da9b5395833891cd0dc5f7d125ade2b32bccd99f3ddd77cca52f6f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 4.6.1 § 2, first paragraph, says that the authorisation is deemed tacitly granted if the regulator does not decide in time. The record states the need for a prior authorisation without this rule. A reader would conclude that only an express decision allows construction. The limitation only says to verify it, although the rule stands in the cited passage.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception with an exact quotation: without a decision within 60 days of receipt (90 days after a reasoned extension) the authorisation is deemed tacitly granted.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The decision term (60 days after receipt, extendable to 90) and the 15-day advice term of the network operator are missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the three terms from § 2, first paragraph.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record does not say that a network that crosses the public domain or a municipal road also needs the procedure of arts. 4.1.27 and 4.1.28, which can start only after this authorisation; nor that art. 1.1.3, 56°/2 defines a closed distribution network.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "explanation": "The record has no legalValidity. The archived Codex text shows this version as current, but its version date is publisher metadata. The start date from the amending instrument still has to be added.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3f613257eaab63d48fce4fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7acb51fee039c93c0d61c2e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6252877070c7aa6127bc6086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44849e3efcb7c61a2f614a21",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 4 exemptions"
+        },
+        {
+          "passageId": "p-6a16ab1ee73d81c9cefec5a6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 5 exemptions"
+        },
+        {
+          "passageId": "p-0488577c61ea1a0f542c1836",
+          "outcome": "CONTEXT_ONLY",
+          "note": "definition of closed distribution network, 56°/2"
+        },
+        {
+          "passageId": "p-f19bbe04f3a608980dd66e0b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.1.27 § 1, applies to crossings"
+        },
+        {
+          "passageId": "p-d01180e745d10faaaea83535",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.1.28"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9bb4c712-ddd2-48c6-a69d-636bd18a58e0",
+      "inputSha256": "8b8e0e4d6ce8c546cac648e471af46b6842c73498cefe22af83104cd4abb478f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 12 of the decree of 17 December 2021 inserts a § 2/1 that makes some certificate data public (address, dates, label, score, building type). The archived Codex copy of that decree shows 1 October 2023 as its start and art. 24 lets the Flemish Government set the date, but the archived text of art. 11.2.3 has no § 2/1. Why is UNKNOWN. It does not change the quoted sentence on own files, but the record should not be read as saying that owners can see no data on other buildings.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that names § 2/1 and its unclear status."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "explanation": "The record has no legalValidity. The archived Codex text shows this version as current, but its version date is publisher metadata. The start date from the amending instrument still has to be added.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12b52cf37a3dff0d80286659",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-198001c87f135bd004c5b58f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b21fe7f91539dd10aba46014",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d2394936a0b270e3ad935c5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 12 of the 2021 decree inserts § 2/1"
+        },
+        {
+          "passageId": "p-6a4959bda4b85366eb4ab6b1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2023 amendment of § 3"
+        },
+        {
+          "passageId": "p-5f383b20131d90f94327cebb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "closing sentence of art. 24: art. 12 starts on a date set by the Government"
+        },
+        {
+          "passageId": "p-d1927178c7088da4f9123d96",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 24, entry into force"
+        },
+        {
+          "passageId": "p-b55cc61a6147e3322a50e4d1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "definition of energy expert, 39°"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "8b8e0e4d6ce8c546cac648e471af46b6842c73498cefe22af83104cd4abb478f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule addresses the energy expert and the owner of a building with a certificate.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a57ad1e6-aa53-46f2-ade9-900a45b7f4d0",
+      "inputSha256": "32b95cbf456ec54a9555cb81128459b492e4d8d865ee051f675b1990f6eecc2d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 4.1.27 § 2 holds separate rules with their own actor, trigger and time: the applicant files both applications together (first paragraph); the permit authority asks each domain manager within 10 days (second paragraph); the domain manager decides within 30 days, with one extension of 15 days in one of the two cases (points 1° and 2°), or the authorisation is deemed granted (third paragraph); the authority notifies the applicant (fourth paragraph). The record joins them under three actors.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into: joint filing; request to the domain managers within 10 days; decision term with the deemed grant; notification to the applicant.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "\"Applicant\" is too general. § 2 covers the works of § 1, which are works of the network operator. A contractor or building owner could wrongly read the rule as theirs.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the network operator as applicant.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/action/evidenceIds",
+          "explanation": "Every claim cites all six quotations, so it is not visible which paragraph supports which claim.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record does not mention two archived texts on the same step: Energiebesluit art. 3.1.42 (prior consultation with the domain managers for complex files such as crossing waterways or regional roads) and § 1, second paragraph (network operators owned by municipalities may use the domain of their participating municipalities).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "explanation": "The record has no legalValidity. The archived Codex text shows this version as current, but its version date is publisher metadata. The start date from the amending instrument still has to be added.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f19bbe04f3a608980dd66e0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-087d19dd62d67cb0224086aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dd889999a5643fed6bf7dd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6157f12d726a598a2c11fe76",
+          "outcome": "CONTEXT_ONLY",
+          "note": "future version of § 2, start date not set"
+        },
+        {
+          "passageId": "p-339bb7081ee7a16268e5447e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 3.1.42, prior consultation"
+        },
+        {
+          "passageId": "p-54f200c67e67ee3c1a645cad",
+          "outcome": "CONTEXT_ONLY",
+          "note": "definition of secure delivery in the permit decree"
+        },
+        {
+          "passageId": "p-33f5f7bab4c49d41e140256f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "definition of network operator, 90°"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-abf94503-3706-4b35-b654-630332e91879",
+      "inputSha256": "83f4a78bc941adce3b41ce2c7b35383ea0a5d73b5b8277e33a3031ab38144bbf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Under art. 8.1.1 support is granted only within the available credits of the Energy Fund or the general budget. The record does not mention this limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the budget limit of art. 8.1.1 as a condition or limitation."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "explanation": "The record has no legalValidity. The archived Codex text shows this version as current, but its version date is publisher metadata. The start date from the amending instrument still has to be added.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bbcce2fe3da826a901feb9bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e8e8046cf6395509a3f2bf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61087a4225f67341177b8384",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d14118ddba6c764bb3b670c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "budget limit"
+        },
+        {
+          "passageId": "p-7f2ee419e93a2262a686f4fa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "delegation on amounts and conditions"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "83f4a78bc941adce3b41ce2c7b35383ea0a5d73b5b8277e33a3031ab38144bbf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The power belongs to the Flemish Government.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ac85b269-8095-40f4-909a-5b347702a908",
+      "inputSha256": "aaa349e64f3f8c0632228d603ece6a6684c6bdfa8741ef2d316fe7734e84f514",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 13.1.5 § 2 has three rules that can change separately: free access to documents on ownership and use (first paragraph); the power to request and use identification numbers (second paragraph, added in 2022); the retention term and the controller (third paragraph, added in 2022). They have different actors and the retention term covers only the data of the second rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into: document access; use of identification numbers; retention term and controller.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record leaves out the purpose of the second paragraph: the numbers may be requested and used for the unique identification of the owner of a building that needs a certificate. For national register numbers this purpose is a real limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add \"for the unique identification of the owner of a building that must have a certificate\".",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record leaves out that each authority gives access only for its own area (\"elk voor hun ambtsgebied\").",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "explanation": "The record has no legalValidity. Art. 18 of the decree of 17 December 2021, which added the second and third paragraphs, is archived and can support the date for those two rules.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0900f4302bf6ea1e65c7f08c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1825548ec8a57f7d57daf304",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d902a2464f154da476cdd9c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "certificate requirement"
+        },
+        {
+          "passageId": "p-d9332679cb1f5a76296f39de",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 18 of the 2021 decree"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b665b45a-a5e1-4db4-b725-83cc051b99d1",
+      "inputSha256": "db2862f72b83251de594c90b259708a58f9b4f9a310efabc901b30ba5a59bea0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The text lets the Government set conditions, but if it does, they must in any case (\"in ieder geval\") cover the three subjects. \"May set conditions covering\" does not show that minimum content.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Write \"may set conditions, which must at least cover …\".",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "explanation": "The record has no legalValidity. The archived Codex text shows this version as current, but its version date is publisher metadata. The start date from the amending instrument still has to be added.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7d14118ddba6c764bb3b670c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91cbd65472e6cb22cbe7bbc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2539e5a19a4f300d06a0927",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20805244c5a07ee3722284c1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 10.1.2, categories and recognition"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "db2862f72b83251de594c90b259708a58f9b4f9a310efabc901b30ba5a59bea0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The power belongs to the Flemish Government.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c68de29f-98bd-4686-bf5a-64088950aba2",
+      "inputSha256": "bf4a4935b49ddcc54e1eaaa17b76d4656f269a7a3768eaa81bc0c19b508a2370",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "§ 4 names no actor. § 3 divides the role of controller between the appointed Flemish service and the distribution network operator or its operating company, according to their tasks. \"Single grant portal controller\" suggests one controller.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Refer to the two controllers of § 3, or say that § 4 names no actor.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "explanation": "The record has no legalValidity. The archived Codex text shows this version as current, but its version date is publisher metadata. The start date from the amending instrument still has to be added.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35218e4af3ce3dedd082daad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdfd8764df95ba7b277d968",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72ebf91a9bee1c6684437964",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fe1d97dee63739c89f28960",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 1"
+        },
+        {
+          "passageId": "p-5fe265e27ad2c0fee6a192e8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2"
+        },
+        {
+          "passageId": "p-e8ee39f70dd8bcec39509c72",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 6"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "bf4a4935b49ddcc54e1eaaa17b76d4656f269a7a3768eaa81bc0c19b508a2370",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule covers application data in the single desk.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a75bc59f2ff86d3aeb183d68965fa13c4b55dbb7",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a75bc59f2ff86d3aeb183d68965fa13c4b55dbb7",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.2
+    }
+  ]
+}

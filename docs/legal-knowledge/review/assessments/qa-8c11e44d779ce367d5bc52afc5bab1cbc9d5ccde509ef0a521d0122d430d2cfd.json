@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-ac5fdc0b-8ca4-4187-83f3-e5e1487a326e",
+  "propositionDigest": "bbca5dcb00d2f3d2dc7b95db8df696a3f6712214993f72150b094adf9b5e173d",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+    "adaptation-premium-ministerial-decree-2019": "d12c08219b56046011ac75a4283de5df75ace73db321dfa0dadb09081a531bec",
+    "brussels-public-road-works-ordinance-2018-recopy-2026-12": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f",
+    "brussels-roadworks-decree-2019-gazette-annexes": "1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4",
+    "brussels-roadworks-delegation-ministerial-decree-2019-04-04": "ff0df0360598f44438dd44063f726fcf979ef7be5a88ce7fb63d9bda33d98faa",
+    "flemish-dabm-decree-1995": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+    "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+    "flemish-housing-code-government-decree-2021": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+    "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+    "vcro-codex": "ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad",
+    "wellbeing-at-work-code-2017": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-24",
+  "reviewerSession": "claude-20261224-rv832b",
+  "resultReference": "docs/legal-knowledge/review/results/lp-4dd8d44b5839accf8cdbcace-INITIAL_REVIEW-claude-20261224-rv832b.json",
+  "resultSha256": "7a5bf13e1e469d52729b4a471134dc0f98cd203e7371552247d2636dd7e06c74",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "CORRECT",
+      "rationale": "Definition 21° reads as the record says: outdoor air in the troposphere, without the workplaces it refers to. The record correctly reports that the cited article 'III.1-1.2' does not exist under that number in the archived Code on well-being at work and leaves open what that means for a construction site.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The wider reach of the definition is missing and the official meaning of the wrong article number is not known.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "p-32ab89813443395a383e7820",
+        "p-60c08c22d6f7ea1d47f31e3d",
+        "p-aa0e03bae59da47b0a11d80b"
+      ],
+      "missingSources": [
+        "Official correction or explanation of the reference to article III.1-1.2 in definition 21°"
+      ]
+    },
+    "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The definition and its date are quoted, and the archived consolidated text is identical.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "In force since 11 December 2026 (article 42), confirmed by the consolidated text.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e4", "p-32ab89813443395a383e7820"],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "Clear for ordinary outdoor air; for a construction site it cannot be settled from the text.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Anyone who applies the air-quality rules of VLAREM II",
+        "jurisdiction": "BE-VLG",
+        "facts": ["Ambient air is assessed under VLAREM II"],
+        "sectorContext": {
+          "status": "UNKNOWN"
+        }
+      }
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One definition with its exclusion.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNKNOWN",
+      "rationale": "Related records were seen only as titles, not compared in full, to keep this review blind.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "AMBIGUOUS",
+      "rationale": "The exclusion refers to an article number that does not exist.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Helps to separate outdoor-air standards from rules on air at the workplace; it creates no duty for a contractor.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "INCORRECT_SCOPE"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "AMBIGUOUS_LOGIC"
+    }
+  ]
+}

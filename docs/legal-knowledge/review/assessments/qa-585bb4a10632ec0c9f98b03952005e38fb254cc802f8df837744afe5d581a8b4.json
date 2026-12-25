@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-40607c35-6cd6-4774-9450-860dff434c8e",
+  "propositionDigest": "de231ec776f3e74df4a283fd1711929a830ab9ec675a8d39a8f7b6d5d50337b0",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+    "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+    "arei-amendment-royal-decree-2026-07-20": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+    "arei-amendment-royal-decree-2026-07-20-gazette": "4097dbe280f487a4a7c5535ed40e7bc191ef2776c8b0af949ff34e455de8fe8c",
+    "electrical-installations-book-3-2025-nl": "5da9ae88167fe3001b5931d3ad3311ed52eb145162ef40655632686ccecf71b9",
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+    "judicial-code-part-3-competence-1967": "6e0192aae4cf1df5c73af84a6d3ea69fd37fd02ca24579a3785512d1098306c1"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-24",
+  "reviewerSession": "claude-20261224-rv365c",
+  "resultReference": "docs/legal-knowledge/review/results/lp-ff7c1c2398598e2f720da849-INITIAL_REVIEW-claude-20261224-rv365c.json",
+  "resultSha256": "e23b7f82691f118c9e2f0773f0d10fa3e743b9440bb3adafec3250b765f24ec2",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "Every PM10 and PM2.5 value, exceedance count and table date matches both archived copies, but the 2030 date is stated without the postponement rule.",
+      "reviewedScope": "Title, action, timing and quantities.",
+      "evidenceRefs": [
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "p-f02fc436399ae77cc42e4a90",
+        "p-2348d2295bdd2d5fe87eaf70"
+      ],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The postponement and the articles giving the values effect are missing.",
+      "reviewedScope": "Annex 2.5.3.1 section 1 and articles 2.5.2.3.1 to 2.5.2.4.1/1.",
+      "evidenceRefs": ["p-f02fc436399ae77cc42e4a90", "p-f336c767941fd9c75cf0cfea"],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The quotations support the values and dates; none covers the postponement.",
+      "reviewedScope": "Quotations e1 to e7.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "Article 42 sets commencement at 11 December 2026 and the consolidated copy of 13 December 2026 holds the annex.",
+      "reviewedScope": "The replaced annex on 24 December 2026; table 1 has a later attainment date.",
+      "evidenceRefs": ["e7", "p-174b689b379f7c67c2f1555e"],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "The values concern the levels in zones; they are not addressed directly to a company.",
+      "reviewedScope": "Named facts only.",
+      "evidenceRefs": ["e1", "p-f02fc436399ae77cc42e4a90", "p-7ee85cd1a6cdf5056db532c5"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Flemish authorities assessing and managing ambient air quality",
+        "jurisdiction": "BE-VLG",
+        "facts": [
+          "Outdoor air in a zone designated in the Flemish Region",
+          "The place is not a workplace excluded by the definition of air"
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "COMPOUND",
+      "rationale": "Two pollutants and two attainment dates in one annex; the values stay tied to their own table, so a split is optional.",
+      "reviewedScope": "Quantities and timing.",
+      "evidenceRefs": ["e2", "e3", "e4", "e5"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "No other record cites the quoted annex tables.",
+      "reviewedScope": "All records in the corpus that cite the passages quoted here.",
+      "evidenceRefs": ["e3", "e5"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The values are complete for PM; the conditional change of the 2030 date is missing.",
+      "reviewedScope": "PM10 and PM2.5 limit values.",
+      "evidenceRefs": ["e3", "e5", "p-2348d2295bdd2d5fe87eaf70"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "INDIRECT",
+      "rationale": "No duty for a construction company. Short-term action plans may consider measures on construction works, so the values can matter indirectly.",
+      "reviewedScope": "Construction companies in the Flemish Region.",
+      "evidenceRefs": ["p-05137fec9946590a6bb4d997", "p-7ee85cd1a6cdf5056db532c5"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "MISSING_EXCEPTION"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "MISSING_CONTEXT"
+    },
+    {
+      "findingId": "f4",
+      "subcode": "NON_ATOMIC"
+    }
+  ]
+}

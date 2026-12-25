@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-e9d7b1c2-a71c-4bd3-9e82-c8d2a7f1000a",
+  "propositionDigest": "e5d4ec9de0a69f949b2aadd6ada73acf1400a377a9d14ffdae1727b7ff6931bd",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "eu-cyber-resilience-act-2024-2847": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+    "eu-ai-act-regulation-2024-1689": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-24",
+  "reviewerSession": "claude-20261224-rv832b",
+  "resultReference": "docs/legal-knowledge/review/results/lp-3140248a6b1bfcfe94ef47c2-INITIAL_REVIEW-claude-20261224-rv832b.json",
+  "resultSha256": "5ed38d5e0573a7acecce3012f65f224755dfce59dbd5d056c7cd5e0efc407624",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "CORRECT",
+      "rationale": "Annex IV, point 2, lists smart meter gateways in smart metering systems as defined in article 2(23) of Directive (EU) 2019/944 and other devices for advanced security purposes, including secure cryptoprocessing. The record carries over the category correctly.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The core rule is complete, but the record leaves out context listed in the findings, such as the application date.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": [
+        "e1",
+        "p-3ea3848bfd46c583fe14ae28",
+        "p-90b34054b794b3e4673b4c87",
+        "p-2dc03ba5e5ffec6f81844187"
+      ],
+      "missingSources": [
+        "Commission Implementing Regulation (EU) 2025/2392 (technical descriptions of the categories)"
+      ]
+    },
+    "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Every statement in the record is covered by the cited quote, compared with the archived consolidated text.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "The Regulation entered into force on the twentieth day after publication (article 71(1)). This provision is in force but applies only from 11 December 2027.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["p-3ea3848bfd46c583fe14ae28", "p-90b34054b794b3e4673b4c87"],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "The actor is clear, but the provision applies only from 11 December 2027, so it binds nobody today.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Manufacturer deciding whether a product is a critical product",
+        "jurisdiction": "SUPRANATIONAL_APPLICABLE_BE",
+        "facts": [
+          "The core functionality of the product is that of a category in annex IV, point 2"
+        ],
+        "sectorContext": {
+          "status": "UNKNOWN"
+        }
+      }
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One entry of the list in annex IV.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNKNOWN",
+      "rationale": "Related records were seen only as titles, not compared in full, to keep this review blind.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The rule and its conditions as far as the cited text states them are carried over.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "An installer may place smart metering equipment, but the category matters for the maker of the device.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "INCORRECT_SCOPE"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "MISSING_CONDITION"
+    },
+    {
+      "findingId": "f4",
+      "subcode": "INCORRECT_TIMING"
+    }
+  ]
+}
