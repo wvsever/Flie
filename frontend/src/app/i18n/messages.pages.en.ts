@@ -1596,6 +1596,13 @@ export const pagesEn = {
   'claimStatement.kind.item': 'Item of the priced list',
   'claimStatement.kind.order': 'Extra work on a written order',
   'claimStatement.kind.proposed': 'Work at a proposed price, not accepted yet',
+  'claimStatement.kind.revision': 'Price revision',
+  'claimStatement.revisionHint':
+    'Only when your contract has a revision clause. Type the coefficient p that its formula gives; Flie holds no index values and does not check whether a revision is due.',
+  'claimStatement.revisionFactor': 'Revision coefficient (for example 1.0345)',
+  'claimStatement.revisionBase': 'Amount it applies to (€), when not the total of the lines above',
+  'claimStatement.revisionCalculator': 'Open the price revision calculator in a new tab',
+  'claimStatement.revisionLine': 'Price revision of {base} at coefficient {factor}',
   'claimStatement.description': 'Description',
   'claimStatement.unit': 'Unit',
   'claimStatement.price': 'Unit price without VAT (€)',

@@ -216,6 +216,46 @@ describe('ClaimStatementPage (BC25)', () => {
     expect(root().textContent).toContain('Save your changes to print the statement.');
   });
 
+  it('adds the price revision as a line of its own and shows it again', async () => {
+    await load([SECOND], []);
+    type('Quantity in this claim (m)', '100');
+    type('Revision coefficient', '0,98765');
+    await settle(fixture);
+    // 4,250.00 × (0.98765 − 1), rounded once.
+    expect(text('[data-revision]')).toBe(
+      'Price revision of €4,250.00 at coefficient 0.98765: -€52.49',
+    );
+    type('Amount it applies to', '1000');
+    type('Revision coefficient', '1.0345');
+    await settle(fixture);
+    expect(text('[data-total]')).toContain('€4,284.50');
+    await submit();
+    const put = http.expectOne(PUT);
+    const { lines } = put.request.body as { lines: ClaimLine[] };
+    expect(lines[1]).toEqual({
+      kind: 'revision',
+      itemKey: null,
+      description: 'Price revision of €1,000.00 at coefficient 1.0345',
+      unit: 'lump-sum',
+      unitPriceCents: 3_450,
+      listedThousandths: null,
+      quantityThousandths: 1_000,
+      revisionFactor: 103_450,
+      revisionBaseCents: 100_000,
+    });
+    put.flush({ claim: { ...SECOND, amountCents: 428_450, version: 2 }, lines });
+    await settle(fixture);
+    expect(root().querySelector('[data-other]')).toBeNull();
+    expect(root().querySelector<HTMLInputElement>('#claim-factor')?.value).toBe('1.03450');
+    expect(root().querySelector<HTMLInputElement>('#claim-base')?.value).toBe('1000.00');
+    expect(text('.claim-doc')).toContain('coefficient 1.0345 €34.50');
+    // An amount without a coefficient, or a percentage typed as one, is not sent.
+    type('Revision coefficient', '103,45');
+    await submit();
+    expect(text('[role="alert"]')).toContain('Check line “Price revision”');
+    http.expectNone(PUT);
+  });
+
   it('names a line it cannot read and sends nothing', async () => {
     await load([SECOND], []);
     await submit();

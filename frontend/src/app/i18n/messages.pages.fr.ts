@@ -1642,6 +1642,15 @@ export const pagesFr: PageMessages = {
   'claimStatement.kind.item': 'Poste du métré',
   'claimStatement.kind.order': 'Travaux supplémentaires sur ordre écrit',
   'claimStatement.kind.proposed': 'Travaux à un prix proposé, pas encore accepté',
+  'claimStatement.kind.revision': 'Révision des prix',
+  'claimStatement.revisionHint':
+    'Uniquement si votre marché contient une clause de révision. Indiquez le coefficient p que donne sa formule ; Flie n’a pas d’indices et ne vérifie pas si une révision est due.',
+  'claimStatement.revisionFactor': 'Coefficient de révision (par exemple 1,0345)',
+  'claimStatement.revisionBase':
+    'Montant concerné (€), si ce n’est pas le total des lignes ci-dessus',
+  'claimStatement.revisionCalculator':
+    'Ouvrir le calculateur de révision des prix dans un nouvel onglet',
+  'claimStatement.revisionLine': 'Révision des prix de {base} au coefficient {factor}',
   'claimStatement.description': 'Description',
   'claimStatement.unit': 'Unité',
   'claimStatement.price': 'Prix unitaire hors TVA (€)',

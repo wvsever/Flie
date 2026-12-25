@@ -1624,6 +1624,15 @@ export const pagesNl: PageMessages = {
   'claimStatement.kind.item': 'Post van de opmetingsstaat',
   'claimStatement.kind.order': 'Bijkomend werk op schriftelijk bevel',
   'claimStatement.kind.proposed': 'Werk aan een voorgestelde prijs, nog niet aanvaard',
+  'claimStatement.kind.revision': 'Prijsherziening',
+  'claimStatement.revisionHint':
+    'Alleen als je opdracht een herzieningsclausule heeft. Vul de coëfficiënt p in die de formule geeft; Flie heeft geen indexcijfers en gaat niet na of een herziening verschuldigd is.',
+  'claimStatement.revisionFactor': 'Herzieningscoëfficiënt (bijvoorbeeld 1,0345)',
+  'claimStatement.revisionBase':
+    'Bedrag waarop hij geldt (€), als dat niet het totaal van de regels hierboven is',
+  'claimStatement.revisionCalculator':
+    'De rekenhulp voor prijsherziening openen in een nieuw tabblad',
+  'claimStatement.revisionLine': 'Prijsherziening van {base} met coëfficiënt {factor}',
   'claimStatement.description': 'Omschrijving',
   'claimStatement.unit': 'Eenheid',
   'claimStatement.price': 'Eenheidsprijs zonder btw (€)',

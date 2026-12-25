@@ -25049,10 +25049,10 @@ components:
       properties:
         kind:
           type: string
-          enum: [item, order, proposed]
+          enum: [item, order, proposed, revision]
           description: >-
-            An item of the priced list, extra work on a written order, or work at a unit price the authority has not
-            accepted yet.
+            An item of the priced list, extra work on a written order, work at a unit price the authority has not
+            accepted yet, or the price revision by the contract (at most one).
         itemKey:
           type: [string, 'null']
           format: uuid
@@ -25066,6 +25066,14 @@ components:
         quantityThousandths:
           type: integer
           description: Carried out in this claim; negative to correct an earlier one, never 0.
+        revisionFactor:
+          type: [integer, 'null']
+          minimum: 1
+          maximum: 1000000
+          description: For a revision only, the coefficient times 100 000 that the office worked out by its contract.
+        revisionBaseCents:
+          type: [integer, 'null']
+          description: For a revision only, the amount the coefficient applies to; the line holds the difference.
     CertificateKind:
       type: string
       enum:
