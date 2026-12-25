@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a0aeede0-3e44-43cd-99b8-f90a41631124",
   "kind": "definition",
   "title": "Scope of VLAREM II section 6.2.2 on non-classified discharges (art. 6.2.2.1.1): the section governs discharges of domestic wastewater from dwellings, other domestic wastewater up to 600 m³ a year, non-polluted rainwater and non-polluted dewatering water, and the operation and maintenance of individual pre-treatment installations, in municipalities whose municipal zoning plan is definitively adopted; domestic wastewater outside the treatment zones follows the rules for the individually optimised outlying area unless connection to the central or collectively optimised area is possible; other domestic wastewater above 600 m³ a year (rubric 3) falls under part 4",
@@ -200,16 +200,17 @@
     "The proposition lk-7016b71a-2f4a-42a2-af92-000000000036 (another batch) quotes an older hierarchy from art. 6.2.1.2 § 3 (reinfiltrate, else surface water or rainwater drain, sewer only if technically impossible). It is historical: art. 197 of the Flemish government decree of 23 December 2011 (flemish-environment-technical-update-decree-2011-12-23, passage p-44b50ab7535ae4b0a658377d) repeals section 6.2.1, arts. 6.2.1.1 to 6.2.1.4, from 31 March 2012 according to Codex, and that proposition is now marked as historical. The current cascade of art. 5.53.6.1.3 (version from 8 April 2025) adds limiting the pumped volume and useful use, allows the rainwater part of a separate sewer, tests sewer discharge against best available techniques and the 200 m rule, and requires the plant operator's consent above 10 m³ an hour.",
     "In municipalities without a definitive zoning plan other rules apply that were not read in this batch.",
     "For Flie: a site that uses dewatering can record whether the water is discharged and where, as company-entered data; Flie must not decide that water is 'non-polluted' or that the cascade was followed.",
+    "LR5 improvement 2026-12-25: split into lk-cf64e87b-9f60-4e71-b2ac-b28fbd34e200 (scope of section 6.2.2, art. 6.2.2.1.1 § 1, with the referral of § 3 and the boundary towards rubric 3.8 discharges under chapter 4.2), lk-2c2bb4e9-62f9-4db4-b9a0-42ac334c1be1 (§ 2, domestic wastewater outside the treatment zones) and lk-0e43bbf9-bbf0-40d8-bf88-bfbfebe2d71d (classes of subrubric 3.2, 2° of the classification list): the article's §§ 1 and 2 and the classification list have separate triggers and versions. The original text is kept for history.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "72285fdfb87c7fbce7246dc59766a2a3048a25edb824ace42ef56b7f4823dc38",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 6.2.2.1.1 §§ 1 to 3 (version from 4 October 2014) and rubric 3 with note 2 and subrubric 3.2 (version from 3 November 2026) were read, with art. 41 of the industrial emissions decree and art. 197 of the decree of 23 December 2011. All 15 quotes are exact; the scope, the zoning-plan condition, the rule for domestic wastewater outside the treatment zones and the 600 m³ a year boundary with part 4 follow from the text. The two limitations rewritten in round 3 are right: rubric 53 is now read from the per-rubric source, and art. 6.2.1.2 is repealed by the instrument. A definition of scope; it concerns site wastewater and dewatering water of a construction company."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the scope of section 6.2.2 (art. 6.2.2.1.1 § 1 and the referral of § 3), the separate rule of § 2 on domestic wastewater outside the treatment zones and the classes of subrubric 3.2 of the classification list, each with its own trigger and version. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-cf64e87b-9f60-4e71-b2ac-b28fbd34e200",
+      "lk-2c2bb4e9-62f9-4db4-b9a0-42ac334c1be1",
+      "lk-0e43bbf9-bbf0-40d8-bf88-bfbfebe2d71d"
+    ]
   }
 }
