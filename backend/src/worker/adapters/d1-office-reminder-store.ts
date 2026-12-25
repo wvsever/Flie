@@ -7,6 +7,7 @@ import { HELD_INVOICE_CENTS, OPEN_INVOICE_CENTS } from './d1-customer-payment-st
 import { UNANSWERED } from './d1-follow-up-store';
 import { paperworkStatements, readPaperwork } from './d1-open-paperwork';
 import { OPEN_DOCUMENT_CENTS } from './d1-settlement-store';
+import { PUBLIC_ADVANCES_WAITING } from './public-advances-waiting';
 import { PUBLIC_LETTERS_DUE } from './public-letters-due';
 import { PUMPING_RETURNS_DUE } from './pumping-returns-due';
 
@@ -56,7 +57,8 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
            ${PUMPING_RETURNS_DUE} AS pumpingReturns,
            (SELECT count(*) FROM maintained_appliances) AS maintainedAppliances,
            ${PLANNED_SITES} AS plannedSites,
-           ${PUBLIC_LETTERS_DUE} AS publicLetters`,
+           ${PUBLIC_LETTERS_DUE} AS publicLetters,
+           ${PUBLIC_ADVANCES_WAITING} AS publicAdvances`,
         )
         .bind(days.today, days.invoicesSince, days.dueUntil, days.claimsUntil),
       ...paperworkStatements(this.db, days.today),
@@ -72,6 +74,7 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
       plannedSites: JSON.parse(row?.plannedSites ?? '[]') as PlannedSite[],
       maintainedAppliances: row?.['maintainedAppliances'] ?? 0,
       publicLetters: row?.['publicLetters'] ?? 0,
+      publicAdvances: row?.['publicAdvances'] ?? 0,
       paperwork: readPaperwork(open, holds),
     };
   }

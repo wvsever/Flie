@@ -9867,6 +9867,9 @@ export const pagesNl: PageMessages = {
   'followUps.validUntil': 'De prijs geldt tot en met',
   'followUps.askAgainOn': 'Opnieuw navragen op',
   'followUps.askIn': 'Over {days} dagen',
+  'followUps.holdsFor': 'Prijs geldt tot {days} dagen na verzending',
+  'followUps.lostHint':
+    'Bedragen zijn inclusief btw en tellen de nieuwste versie van elke offerte.',
   'followUps.reason': 'Waarom ging ze verloren?',
   'followUps.reason.none': 'Geen reden opgegeven',
   'followUps.reason.price': 'Prijs',
@@ -12568,6 +12571,10 @@ export const pagesNl: PageMessages = {
     '{count} bemalingen van vorig jaar: ga na wie voor 15 maart de aangifte indient',
   'officeReminder.pumping.one':
     '1 bemaling van vorig jaar: ga na wie voor 15 maart de aangifte indient',
+  'officeReminder.publicAdvances':
+    '{count} voorschotten op overheidsopdrachten zijn 30 dagen of langer geleden gevraagd en nog niet ontvangen',
+  'officeReminder.publicAdvances.one':
+    '1 voorschot op een overheidsopdracht is 30 dagen of langer geleden gevraagd en nog niet ontvangen',
   'officeReminder.publicLetters':
     '{count} brieven bij overheidsopdrachten moeten snel weg, of zijn te laat',
   'officeReminder.publicLetters.one':
