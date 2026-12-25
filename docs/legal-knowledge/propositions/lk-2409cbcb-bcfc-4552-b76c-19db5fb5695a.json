@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2409cbcb-bcfc-4552-b76c-19db5fb5695a",
   "kind": "obligation",
   "title": "REACH Annex I 0.7 — exposure scenarios attached to supplied SDS",
@@ -15,6 +15,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Indien de stof in de handel wordt gebracht, worden de toepasselijke blootstellingsscenario's, met inbegrip van de risicobeheersmaatregelen en operationele omstandigheden, overeenkomstig bijlage II in een bijlage bij het veiligheidsinformatieblad vermeld."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-0e4de4660094ecec83326dbd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De titels II, III, V, VI, VII, XI en XII, alsmede de artikelen 128 en 136, zijn van toepassing vanaf 1 juni 2008."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-a7a92a8b7357a56d3b91b987",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In het chemischeveiligheidsrapport wordt de chemischeveiligheidsbeoordeling gedocumenteerd die overeenkomstig de leden 2 tot en met 7 en bijlage I wordt uitgevoerd"
     }
   ],
   "actor": {
@@ -38,14 +58,18 @@
     "Read Article 31(7), Article 14 and Annex II together; this does not require exposure scenarios for every SDS irrespective of applicability.",
     "Actual locator: Annex I, not the mechanical Art. 135 index label. Draft reading of archived Dutch consolidation of 22 June 2026; verify authentic text, amendments, scope, effective period and exceptions independently. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "0f2e3e0c8d3d8de2b19173cfd67da9773d2b662e649ebc4b9a2f8c8940e66be5",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex I, points 0.6.4 to 0.13, of REACH were read; where the substance is placed on the market, the applicable exposure scenarios with risk management measures go in an annex to the safety data sheet, as quoted. It tells a company which annexes to expect with its suppliers' sheets, and the limitation says it is not required for every sheet."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2008-06-01",
+      "evidenceIds": ["e1", "e2", "e3"],
+      "note": "Annex I governs the chemical safety assessment and report under REACH Art. 14, in Title II, which applies since 1 June 2008 (Art. 141(2)). Art. 141 does not mention Annex I itself; if it is read as in force with the Regulation, the start is 1 June 2007. The quoted sentence of point 0.7 carries the marker for the original text as corrected in 2007. The current Annex II, to which it refers, has its own, later dates."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }
