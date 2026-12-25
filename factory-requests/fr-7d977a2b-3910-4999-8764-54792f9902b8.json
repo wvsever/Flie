@@ -1,0 +1,563 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-7d977a2b-3910-4999-8764-54792f9902b8",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2809,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-98cd46ac8fbe16be43bc3e16",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "6c1e6760864ce063020123bb8cdf5722454fe3a4",
+      "startedAt": "2026-12-25T09:22:29Z",
+      "completedAt": "2026-12-25T09:29:43Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+          "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        },
+        {
+          "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+          "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+        },
+        {
+          "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+          "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+        },
+        {
+          "sourceId": "flemish-vlarebo-2007",
+          "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+        }
+      ],
+      "assigned": [
+        "lk-29ff227e-c759-4435-8bee-9bc7834be3a9",
+        "lk-7016b71a-2f4a-42a2-af92-000000000155",
+        "lk-889cc951-4068-4c77-9e38-0c8090998d9d",
+        "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+        "lk-d3df466e-e3fd-41a2-8536-1e756708fdf2",
+        "lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-29ff227e-c759-4435-8bee-9bc7834be3a9",
+          "inputSha256": "15ec95add4b6b6cd5421746c71fe10ad25e331311c4e5803dca9fbf3d982a19e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "Art. 6.4.1/6, \u00a7 6 (version 1545978 and the Codex snapshot of 7 January 2027) excludes woonmaatschappijen from the premiums of arts. 6.4.1/1 and 6.4.1/1/1 for dwellings within their art. 4.40 tasks; the record does not mention this exclusion of part of the premiums the minimum names.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add a limitation pointing to \u00a7 6 (woonmaatschappijen excluded) so the minimum is not read as covering those applicants.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-340f1787b5a6bce02506ad24",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "\u00a7 5, fifth sentence, version 1545978 from 2027-01-01: wording confirmed."
+            },
+            {
+              "passageId": "p-cb907779d5159db7e3920032",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 18 amends only \u00a7 5, first paragraph."
+            },
+            {
+              "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 69: arts. 17, 18 and 26 in force 1 January 2027."
+            },
+            {
+              "passageId": "p-1ba85ef08a11d2f6708239f4",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 66 transition concerns art. 6.4.1/5/2 applications only."
+            },
+            {
+              "passageId": "p-2a1acc49ff737f3dd350cc60",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Same sentence in version 1527401."
+            },
+            {
+              "passageId": "p-e330c2f301946885529868c7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "\u00a7 6 woonmaatschappijen exclusion."
+            },
+            {
+              "passageId": "p-09d24244780d49baf595ce7c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex snapshot valid on 7 January 2027: \u00a7 5 sentence unchanged."
+            },
+            {
+              "passageId": "p-8cf9410b2980835166b6f08a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Snapshot \u00a7 6."
+            }
+          ],
+          "unreadSources": [
+            "flemish-energy-decree-2010 consolidated versions of art. 6.4.1/6 between 1 July 2022 and 30 June 2025 (not archived); later amendments after the archived Codex snapshot of 7 January 2027 not checked."
+          ],
+          "attestation": {
+            "propositionSha256": "15ec95add4b6b6cd5421746c71fe10ad25e331311c4e5803dca9fbf3d982a19e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "Flemish construction contractors issue the invoices on which the per-category minimum for these premiums is assessed; the premium applicant, not the contractor, is the addressee."
+          },
+          "notes": "Blind false: the record's own limitations state earlier LR5 review conclusions (ATOMICITY MAJOR; review B CURRENCY MINOR). Pair check with lk-d3df466e: same sentence, consecutive versions; no overlap from this record's side (it starts 2027-01-01). The overlap arises from lk-d3df466e being OPEN_ENDED and is to be bounded there."
+        },
+        {
+          "propositionId": "lk-d3df466e-e3fd-41a2-8536-1e756708fdf2",
+          "inputSha256": "796e64610d0f1f8dd8259f21d048ac2b4baeb04d23fdd5893ad21e235334157a",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/legalValidity/applicationUntil",
+              "explanation": "applicationUntil is OPEN_ENDED although the quoted version 1527401 ends on 31 December 2026 and lk-29ff227e-c759-4435-8bee-9bc7834be3a9 states the identical sentence for version 1545978 from 1 January 2027 (arts. 18 and 69 of the decree of 29 May 2026). Two active records therefore state the same rule for the same period from 1 January 2027 (time-overlapping duplicate).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Bound this record: applicationUntil KNOWN 2027-01-01 (exclusive), with evidence of version 1545978 (p-340f1787b5a6bce02506ad24) and art. 69 (p-af3bdf0dcf39ffa497ece9d5), and a note that the rule continues unchanged in lk-29ff227e-c759-4435-8bee-9bc7834be3a9 (the same treatment already given to lk-9f291f8a). Alternatively MERGE the two records into one keeping both version quotations; do not keep both open.",
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom/note",
+              "explanation": "The same sentence was already in \u00a7 5 as replaced by art. 23 of the decree of 4 February 2022, in force from 1 July 2022 (art. 50). Both 2022-wording records that carried it (lk-28fa8957, lk-b1d68f6f) are SPLIT, so no active record covers 1 July 2022 to 30 June 2025.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "State in the applicationFrom note that the 2022 wording (p-4acd3ff82dcc79a686f5f91f, block 426; art. 50 p-e8e046a2d64c8cee7989f67d) already contained the minimum, or add a bounded record for 2022-07-01 to 2025-07-01.",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "\u00a7 6 of the same article (p-e330c2f301946885529868c7) excludes woonmaatschappijen from the premiums of arts. 6.4.1/1 and 6.4.1/1/1; not mentioned.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add a limitation referring to \u00a7 6.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2a1acc49ff737f3dd350cc60",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "\u00a7 5, version 1527401 (2025-07-01 to 2026-12-31)."
+            },
+            {
+              "passageId": "p-340f1787b5a6bce02506ad24",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Identical sentence from 2027-01-01."
+            },
+            {
+              "passageId": "p-cb907779d5159db7e3920032",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1ba85ef08a11d2f6708239f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e330c2f301946885529868c7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4acd3ff82dcc79a686f5f91f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "2022 wording of \u00a7 5 contains the same minimum."
+            },
+            {
+              "passageId": "p-e8e046a2d64c8cee7989f67d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 50: in force 1 July 2022."
+            }
+          ],
+          "unreadSources": [
+            "flemish-energy-decree-2010 consolidated versions of art. 6.4.1/6 between 1 July 2022 and 30 June 2025 (not archived); later amendments after the archived Codex snapshot of 7 January 2027 not checked."
+          ],
+          "attestation": {
+            "propositionSha256": "796e64610d0f1f8dd8259f21d048ac2b4baeb04d23fdd5893ad21e235334157a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "Flemish construction contractors issue the invoices on which the per-category minimum is assessed; the applicant is the addressee."
+          },
+          "notes": "Blind false: the record's own limitations state an earlier LR5 review conclusion (ATOMICITY, MAJOR) on its original. Pair verdict: not a SPLIT problem, a time overlap with lk-29ff227e; bound to 2027-01-01 (or merge)."
+        },
+        {
+          "propositionId": "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+          "inputSha256": "4c303cb03442d52c2589d00b26dc9acfa550e5a2386809db33ddb7c1cbe43236",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "INFO",
+              "path": "/limitations/6",
+              "explanation": "The open overlap with lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 (same five-year sentence, 2022 wording, applicationFrom 2022-07-01, applicationUntil UNKNOWN) is real for 1 July 2025 to 31 December 2026, but the correction belongs on lk-fef3afda (bound it before 2025-07-01, see that item); this record's own period (2025-07-01 to 2027-01-01 exclusive) and its handover to lk-8048817a from 1 January 2027 are correct.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e7e35217be8bdd125da67a49",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "\u00a7 3, third paragraph, version 1527401."
+            },
+            {
+              "passageId": "p-ca73309b2420e30882c78401",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Same sentence in version 1545978 from 2027-01-01."
+            },
+            {
+              "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 6.4.1/5 premiums until 28 February 2026."
+            },
+            {
+              "passageId": "p-893a202e173824c08b9cbd68",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 6.4.1/1 amount periods."
+            },
+            {
+              "passageId": "p-2a6a4f4d9a382749bbaf7847",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 6.4.1/2, \u00a7 2 co-owners route from 1 March 2026."
+            },
+            {
+              "passageId": "p-1ba85ef08a11d2f6708239f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb907779d5159db7e3920032",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4acd3ff82dcc79a686f5f91f",
+              "outcome": "DUPLICATE",
+              "note": "2022 wording of the same sentence (lk-fef3afda)."
+            },
+            {
+              "passageId": "p-0eeb44d2aa0563c8fc981842",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex snapshot of 7 January 2027: \u00a7 3 unchanged."
+            }
+          ],
+          "unreadSources": [
+            "flemish-energy-decree-2010 consolidated versions of art. 6.4.1/6 between 1 July 2022 and 30 June 2025 (not archived); later amendments after the archived Codex snapshot of 7 January 2027 not checked."
+          ],
+          "attestation": {
+            "propositionSha256": "4c303cb03442d52c2589d00b26dc9acfa550e5a2386809db33ddb7c1cbe43236",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "Repeat-premium bar affects Flemish construction clients' ability to finance repeat works of the same category on the same building; the investor is the addressee."
+          },
+          "notes": "Blind false: the record's own limitations name this session (claude-w25-rev-b) and claude-w25-rev-a as earlier final reviewers and state their conclusions (MERGE, MAJOR GRAPH), plus earlier MAJOR CURRENCY reviews. Law verified independently: quotations, version dates, art. 66/69 and the timing items match the archived text."
+        },
+        {
+          "propositionId": "lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250",
+          "inputSha256": "ff1a047d18376e26d94e3b1f9a64fbf4dd0ccc19bbe8fee631659d6efee917c8",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The record joins three independently amendable sentences of art. 6.4.1/6, \u00a7 3 (2022 wording): the grouping of works into one category and one application (first and second paragraphs), the five-year bar for arts. 6.4.1/1 and 6.4.1/5 (third paragraph) and the ten-year bar for arts. 6.4.1/1/1 and 6.4.1/5/1 (fourth paragraph).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "proposedCorrection": "Split: keep the grouping rule (e1, e2) as its own record; it is stated by no other active record and reads the same in versions 1527401, 1545978 and the Codex snapshot of 7 January 2027. Handle the five-year and ten-year bars as in f2.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/legalValidity/applicationUntil",
+              "explanation": "With applicationUntil UNKNOWN from 2022-07-01, the five-year bar duplicates active lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 (2025-07-01 to 2026-12-31) and lk-8048817a-c9b4-48ef-9994-c50111bec685 (from 2027-01-01), and the ten-year bar duplicates active lk-8dd7889d-af6a-4fb1-a544-18723cc51335 (from 2025-07-01) and lk-bff6e9cc-5066-4ff8-b42b-7573220947cd (from 2027-01-01): the same sentences, word for word, for overlapping periods.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "proposedCorrection": "Bound the 2022-wording waiting-period successors to applicationFrom 2022-07-01 (art. 50; art. 46 keeps the older text for premiums requested from the network operators before that date) and applicationUntil KNOWN 2025-07-01 (exclusive), where Energiebesluit version 1527401 and the records lk-9f291f8a and lk-8dd7889d take over; state that the consolidated versions between 2022 and 2025 are not archived. Alternatively MERGE the five-year bar into lk-9f291f8a and the ten-year bar into lk-8dd7889d by adding the 2022 quotation and moving their applicationFrom to 2022-07-01. Either way no two active records may state the same bar for the same period.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4acd3ff82dcc79a686f5f91f",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 23 (new art. 6.4.1/6, \u00a7 3, four sentences)."
+            },
+            {
+              "passageId": "p-e8e046a2d64c8cee7989f67d",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 50: in force 1 July 2022, art. 23 not excepted."
+            },
+            {
+              "passageId": "p-1697e59ffd9b2af88223e8f9",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 46 transition for requests before 1 July 2022."
+            },
+            {
+              "passageId": "p-e7e35217be8bdd125da67a49",
+              "outcome": "DUPLICATE",
+              "note": "Same four sentences in version 1527401 (lk-9f291f8a, lk-8dd7889d)."
+            },
+            {
+              "passageId": "p-ca73309b2420e30882c78401",
+              "outcome": "DUPLICATE",
+              "note": "Same in version 1545978 (lk-8048817a, lk-bff6e9cc)."
+            },
+            {
+              "passageId": "p-0eeb44d2aa0563c8fc981842",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex snapshot of 7 January 2027, \u00a7 3 unchanged."
+            }
+          ],
+          "unreadSources": [
+            "flemish-energy-decree-2010 consolidated versions of art. 6.4.1/6 between 1 July 2022 and 30 June 2025 (not archived); later amendments after the archived Codex snapshot of 7 January 2027 not checked."
+          ],
+          "attestation": {
+            "propositionSha256": "ff1a047d18376e26d94e3b1f9a64fbf4dd0ccc19bbe8fee631659d6efee917c8",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Waiting periods and grouping affect when Flemish construction clients can obtain energy premiums for contractor works; the investor is the addressee."
+          },
+          "notes": "Pair verdict with lk-9f291f8a: true duplicate and time overlap from 1 July 2025; fix by bounding this record's successors before 2025-07-01 or merging. Outside the package: lk-8dd7889d (OPEN_ENDED) appears to overlap lk-bff6e9cc from 2027-01-01 in the same way and should be bounded too."
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000155",
+          "inputSha256": "b7ed1140531ddefa41b77f3e7c8a67208de803bf5b7841c5b316c9b89d83f03d",
+          "digestVersion": "2",
+          "disposition": "MERGE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "True duplicate: lk-889cc951-4068-4c77-9e38-0c8090998d9d states the same VLAREBO Annex I rubric 20.3.8 (drying or calcining gypsum, plasterboard and other gypsum products, combustion units above 20 MW) with the same category A, from the consolidated Annex I version 1356683 (from 2019-04-01); this record quotes the identical row from the segmented Codex item version 1540441 (from 2016-02-01). Both are open-ended in publisher metadata, so both state the same rule for the same period. The current revision's new limitation acknowledges the duplicate but leaves both records ACTIVE pending a MERGED_FROM back-edge, so the duplicate remains open.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "MERGE into lk-889cc951-4068-4c77-9e38-0c8090998d9d (keep it: it quotes the current consolidated Annex I with its art. 21 heading and the category A legend). Move this record's art. 21 applicability guard and legalValidity into the kept record, keep this record as history (MERGED into lk-889cc951) with its evidence.",
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "Version 1540441 (2016-02-01) is one of the segmented Annex I items; the Codex also holds the whole Annex I as version 1356683 from 2019-04-01 with the same row. Neither shows an end date, so the 2016 item may be superseded; the action text 'Category A above stated thermal input' also omits the legend meaning of A (investigation on transfer, closure, bankruptcy and every twenty years).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "STALE_VERSION"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9307f8c796479e4404f603f6",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Row 20.3.8, version 1540441."
+            },
+            {
+              "passageId": "p-49187057208961b4566085e9",
+              "outcome": "DUPLICATE",
+              "note": "Identical row in version 1356683 (lk-889cc951)."
+            },
+            {
+              "passageId": "p-cb728d0ab4e198c709a5925f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex I heading (art. 21, operation begun before 1 June 2015) and legend."
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "CONTEXT_ONLY",
+              "note": "VLAREBO art. 21, version 1494946: Annex I for operation begun before 1 June 2015, column 8 after 31 May 2015, exclusions."
+            }
+          ],
+          "unreadSources": [
+            "VLAREBO Annex I versions before 2016-02-01 and the authentic Belgian Official Journal publication; VLAREM column 8 classification list (not read)."
+          ],
+          "attestation": {
+            "propositionSha256": "b7ed1140531ddefa41b77f3e7c8a67208de803bf5b7841c5b316c9b89d83f03d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": false,
+            "applicabilityBasis": "Gypsum and plasterboard production with combustion units above 20 MW is a building-materials activity a Flemish construction group may operate; it is not ordinary site work."
+          },
+          "notes": "Pair verdict: true duplicate; MERGE, keep lk-889cc951. Reviewed first at digest 579c24c7...; main changed this record during the review (one limitation added, publish commit 912652bb). Blind false for the current digest: its new limitation states earlier final-review conclusions naming claude-w25-rev-a and this session (claude-w25-rev-b). Substance re-checked against the current text; the finding is unchanged."
+        },
+        {
+          "propositionId": "lk-889cc951-4068-4c77-9e38-0c8090998d9d",
+          "inputSha256": "bd33e03d3eeceb96340c6d77748ce83c4ce5df763bfeced002ad67eac9ecd5b6",
+          "digestVersion": "2",
+          "disposition": "MERGE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "True duplicate of lk-7016b71a-2f4a-42a2-af92-000000000155 (same rubric 20.3.8, same wording, same category A, overlapping open-ended periods; only the Codex item differs: 1356683 here, 1540441 there).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "proposedCorrection": "Keep this record as the surviving one: absorb lk-7016b71a's art. 21 applicability guard and add a legalValidity block (applicationFrom of version 1356683, 2019-04-01, with a note that the 2016 item 1540441 carried the same row; applicationUntil OPEN_ENDED, later amendments not checked); add a MERGED_FROM-type relationship and retire lk-7016b71a as history.",
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "VLAREBO art. 21, second paragraph (version 1494946) excludes from risk-installation status installations closed before 11 February 1946, temporary and mobile installations or activities, functional paving with waste, and installations within soil remediation works; the record only says to match 'applicable exceptions'.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e4"
+              ],
+              "proposedCorrection": "List the art. 21 exclusions (or link a record stating them) when merging.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-49187057208961b4566085e9",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Row 20.3.8, version 1356683."
+            },
+            {
+              "passageId": "p-cb728d0ab4e198c709a5925f",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Annex I heading and legend A."
+            },
+            {
+              "passageId": "p-9307f8c796479e4404f603f6",
+              "outcome": "DUPLICATE",
+              "note": "Identical row, version 1540441 (lk-7016b71a)."
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "CONTEXT_ONLY",
+              "note": "VLAREBO art. 21 scope and exclusions."
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Journal publication of VLAREBO Annex I; Bodemdecreet provisions on the investigation duty; VLAREM column 8 list (not read)."
+          ],
+          "attestation": {
+            "propositionSha256": "bd33e03d3eeceb96340c6d77748ce83c4ce5df763bfeced002ad67eac9ecd5b6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Gypsum and plasterboard production with combustion units above 20 MW is a building-materials activity a Flemish construction group may operate; it is not ordinary site work."
+          },
+          "notes": "Pair verdict: true duplicate; keep this record, merge lk-7016b71a into it."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 6c1e6760864ce063020123bb8cdf5722454fe3a4",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 12.2
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 6c1e6760864ce063020123bb8cdf5722454fe3a4",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 6.9
+        }
+      ],
+      "effort": {
+        "toolCalls": 48
+      }
+    }
+  },
+  "baseCommit": "27e8723a93b5b89f03bee97183f2be023825ce92",
+  "createdAt": "2026-12-25T09:29:49Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
