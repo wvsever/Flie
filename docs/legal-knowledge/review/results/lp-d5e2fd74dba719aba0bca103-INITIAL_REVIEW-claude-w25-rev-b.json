@@ -1,0 +1,1009 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d5e2fd74dba719aba0bca103",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "5799fa08152963ca262f0f36f023683f9c7cf215",
+  "startedAt": "2026-12-25T20:45:22Z",
+  "completedAt": "2026-12-25T20:51:15Z",
+  "assigned": [
+    "lk-6cdacea7-f4b5-4295-a551-03a72101e339",
+    "lk-78cdc09e-c42a-471f-b12d-d2f1ca1d8110",
+    "lk-7c116ee8-0535-4e52-ac77-f2994619d011",
+    "lk-89cb50ab-75fa-4001-ae1b-076790a38d5b",
+    "lk-9d8be6a5-4ff2-48ff-8e38-73e17d046b1c",
+    "lk-a4d9000f-0b2a-40f6-a23c-4ca81fed03b5",
+    "lk-a540a991-9766-44b2-b878-8815f76c6342",
+    "lk-a8c8df04-c544-4536-b622-fb73530bb751",
+    "lk-a9f72c59-4474-41b8-b682-dc5b8f922080",
+    "lk-abac22df-f0e2-4e79-abb8-9b70552eb1ec"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6cdacea7-f4b5-4295-a551-03a72101e339",
+      "inputSha256": "38638562863b295af320d4c99b290d08a820c72e1724207b8fb1b858e7e36a41",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Annex 5.17.2 point 6, third paragraph, is worded impersonally ('voldoen dubbelwandige houders'); it does not name the expert who carries out the general inspection as an addressee. Naming the expert in the actor goes slightly beyond the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "State the operator as actor and mention the expert only as the person who carries out the general inspection that sets the deadline.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da22ed0b9544e428d3702f4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-898beabcb97888fa6bf65810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-521422fd200c1c2bbc84c1ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f23226341a3f3e74ef99d384",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5bef836f6ddc9fc88b4faa5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-be0d4e74-5566-4289-8279-f42201c4ea8a": "254ab1051b184d602afd92c7ef198e7168dd06e346fc9f0e1845c3f9dd85e263"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of VLAREM II and its amending decrees: not archived; force rests on the archived Codex Vlaanderen consolidations"
+      ],
+      "attestation": {
+        "propositionSha256": "38638562863b295af320d4c99b290d08a820c72e1724207b8fb1b858e7e36a41",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction company that operates a classified installation of this kind (depot tank store, separator, dewatering or borehole on its sites) is directly bound as operator.",
+        "blind": false
+      },
+      "notes": "Quotes e1, e2, e5, e6 checked against flemish-vlarem-ii-1995 annex 5.17.2 (vanaf 2025-01-01), point 6 and point 1, and the Codex copy of 13 December 2026 (same text, only version 01/01/2025 - ...). Point 6 second paragraph (former annex for tanks built before 2025) is the target of EXCEPTION_TO lk-be0d4e74, digest bound. No active duplicate found. Not blind: the record's own limitations describe earlier review findings and name this session (claude-w25-rev-b)."
+    },
+    {
+      "propositionId": "lk-78cdc09e-c42a-471f-b12d-d2f1ca1d8110",
+      "inputSha256": "2bbe50decf24f8c924ad7bec6d414a1d80b4bc38d3edbb3d75fe04b4ce4c83b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Point 3.2.3, first paragraph, is a cross-reference to art. 4.2.3bis.4 (three-monthly operator inspection), which lk-6dae2550 already states; the record's own rule is the six-yearly internal inspection of single-walled separators with the double-walled exemption. Restating the art. 4.2.3bis.4 content adds a second rule, though correctly linked by DEPENDS_ON and evidenced.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e14"],
+          "proposedCorrection": "Keep the art. 4.2.3bis.4 reference as a condition pointing to lk-6dae2550 and centre the action on the internal inspection.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e3c10cc98e4a645217a341a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f8b3198ac9d0c083b26ed41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f032c885f5f4c0eaf3a4c3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be669dc62386a80440ae33e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4620d838f664fc18710ea44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f7cbb6acb8603031a222b6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a268e1fb586c12b5a395f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d1f5835c5a2a44116480c61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-715f114a8cfdd6080769c370",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6c3d3674378628b99850d9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95627f356b66439df1b67ae2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2147d7cf2eaaf65aa637389c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1a60f2fc07852e24641927f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7101ff7e8ad4340e1dcf302c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dae2550-2efe-4010-974f-b8bb62fc12a2": "e199cc5ca4fba4ed9bbe2f87d21f5ae1b938fafb43ec674ab4ce7757ae7aba2f"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of VLAREM II and its amending decrees: not archived; force rests on the archived Codex Vlaanderen consolidations",
+        "VLAREM II annex 5.3.2 points 52-53 (referred to in point 3.2): not read for this review"
+      ],
+      "attestation": {
+        "propositionSha256": "2bbe50decf24f8c924ad7bec6d414a1d80b4bc38d3edbb3d75fe04b4ce4c83b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction company that operates a classified installation of this kind (depot tank store, separator, dewatering or borehole on its sites) is directly bound as operator.",
+        "blind": false
+      },
+      "notes": "Quotes checked against annex 5.17.7 (vanaf 2025-01-01) points 3.2, 3.2.2, 3.2.3 and 3.4, and arts. 4.2.3bis.1, 4.2.3bis.4 (vanaf 2019-10-01) and 4.2.3bis.5 (vanaf 2025-01-01); the Codex copy of 13 December 2026 lists no later version. Dependency lk-6dae2550 digest bound. No true duplicate: lk-6dae2550 summarises the annex only as a condition. Not blind: the record's own limitations describe earlier review findings and name this session (claude-w25-rev-b)."
+    },
+    {
+      "propositionId": "lk-7c116ee8-0535-4e52-ac77-f2994619d011",
+      "inputSha256": "64d93ddb11feb3adce16883711fe65f0f40daccdb58b98c53ce3699d78d3115b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-494c4c0c513b9ebdd58bcef6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-406a8c8321bf296eb0375225",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c010b21e46f8964f1d336461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3838cabb-89b5-4db1-84d9-0f97d9e12e50": "e3afe68afa6ccb2f9293df50f7dc885fa330249a8716cc663d7e4926eddc40e1",
+        "lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56": "ee5cd23164e7b5bda0ed4329b3219109e457d777d72ebe7531f1a4c27d799fe5"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of VLAREM II and its amending decrees: not archived; force rests on the archived Codex Vlaanderen consolidations"
+      ],
+      "attestation": {
+        "propositionSha256": "64d93ddb11feb3adce16883711fe65f0f40daccdb58b98c53ce3699d78d3115b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction company that operates a classified installation of this kind (depot tank store, separator, dewatering or borehole on its sites) is directly bound as operator.",
+        "blind": true
+      },
+      "notes": "Art. 5.6.1.3.2 (vanaf 2015-06-01), art. 5.6.1.1.1 § 1, art. 5.6.1.3.17 §§ 1, 2, 4, 5 and art. 5.6.1.3.18 §§ 1-4 and 7 read in flemish-vlarem-ii-1995; the Codex copy of 13 December 2026 lists the same versions only. Transitional exceptions are stated correctly. No active duplicate (art. 5.17.4.3.2 in lk-493a7dbb is a different article for rubric 17). Dependencies digest bound."
+    },
+    {
+      "propositionId": "lk-89cb50ab-75fa-4001-ae1b-076790a38d5b",
+      "inputSha256": "8c8a4ec2926e6eecb1b9c486414cae6d8c2bbe0a679d02c3b5e0bf9604d13ae0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ada0f334b0bfda3e43f2c72b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d79e3cfab5097dc64ab6660",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39d07117689ee416171611be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a376648d0ab0d76ba372635d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70b52d584cba3c1f34e5f66e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91bc893f83584fa577bba9d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64ef32f62e7ec7914f0fd324",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of VLAREM II and its amending decrees: not archived; force rests on the archived Codex Vlaanderen consolidations"
+      ],
+      "attestation": {
+        "propositionSha256": "8c8a4ec2926e6eecb1b9c486414cae6d8c2bbe0a679d02c3b5e0bf9604d13ae0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it operates an LPG refuelling station of subrubric 16.4, for example at its own depot; the record says classification was not checked.",
+        "blind": true
+      },
+      "notes": "Art. 5.16.4.4.7 § 9 read in both archived copies (vanaf 2019-10-01 and undated, same wording) and art. 5.16.4.1.1 scope with its exclusion of loading and unloading of tank vehicles; the Codex copy of 13 December 2026 lists no later version. Other paragraphs of art. 5.16.4.4.7 are in separate records; no duplicate of § 9."
+    },
+    {
+      "propositionId": "lk-9d8be6a5-4ff2-48ff-8e38-73e17d046b1c",
+      "inputSha256": "4d11c9d6d9975ca49dfc1e1079f67a3e45303ba9b58a0dcd1ba6b7ba21e10970",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "Rubric 53 exception d (version 1553171) ends with 'Het nuttige gebruik tot 5000 m³ bemalingswater per jaar is inbegrepen in deze uitzondering.'; the paraphrase of exception d omits this sentence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add that useful use of up to 5,000 m³ of dewatering water a year is included in exception d.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d39c921b1966fad187a5c447",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-052c41a519fa0dac1bcb47a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c2759759b4315dd5594c710",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cafc00278df0126aa3c5101",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb9904cf6cac8210dfd71c00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fc0aeceae4d5d3fa56e8cda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71c1ef07d662b2559e980e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94e8e348bad6d85577a83d8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10361296d71c4248d336d390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbf02fd1940ababf20d76b1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c00852eac63ef2dc62405329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74b99b8f8db05b4d46d67a22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e857962f3142980f4ed4818",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5967124b1d41b550b774c5f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29bbad36c11baa6c20d044f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2668b2eb6182126b0dd95070",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37f9dc2f47b859f328695fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad42f094a977d869041f4ce8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f39a341ae24ee37e217d2396",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3b915f8b49a954309af79ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf1c83f46003809e659f3c55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f401d51052aba3bdf5c5faac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97b518794857b1f03b30c4d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17a64a5ff032853ff8f46f04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10a22a0672646e788f6c412d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92258e43f5ff47c7fb951c34",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-46f3dd8f-b598-4fd2-b3b3-5a151f870de9": "7e11820edcdba2b7b78c91b19b5355b5d769bf91486316c1e23ebf582cc47f8e"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of VLAREM II and its amending decrees: not archived; force rests on the archived Codex Vlaanderen consolidations"
+      ],
+      "attestation": {
+        "propositionSha256": "4d11c9d6d9975ca49dfc1e1079f67a3e45303ba9b58a0dcd1ba6b7ba21e10970",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Dewatering technically necessary for works or utilities (subrubric 53.2) is typical construction-site work, so a Flemish construction company running the dewatering is bound.",
+        "blind": true
+      },
+      "notes": "Art. 5.53.6.1.1 and 5.53.6.1.3 §§ 1-5 (vanaf 2025-04-08), art. 6.9.0.1 and 6.9.1.4 §§ 1-4, art. 24 of the decree of 21 June 2024 and art. 1 of the ministerial commencement decree (8 April 2025) read; rubric 53 introduction and exception d checked in the 2026-11-03 and 2027-09-26 rubric copies (same wording). Codex copy of 13 December 2026 lists 08/04/2025 - ... only. No active duplicate. Dependency lk-46f3dd8f digest bound."
+    },
+    {
+      "propositionId": "lk-a4d9000f-0b2a-40f6-a23c-4ca81fed03b5",
+      "inputSha256": "cad3d0b48ce68e5bb09e85def3bf92f9fb312f785ab028b1cdd42fc8e8da3dba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-572f98e7f93f53e03073c68a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9f61c82ddf76f187b9da439",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2299fb3f49a03d011abafa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0757740560e4a7619726e12c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cb6be9a58efa360ed48daf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-432deb3289d9f7977a22b3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fa0e166a226a0e54c523dab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of VLAREM II and its amending decrees: not archived; force rests on the archived Codex Vlaanderen consolidations"
+      ],
+      "attestation": {
+        "propositionSha256": "cad3d0b48ce68e5bb09e85def3bf92f9fb312f785ab028b1cdd42fc8e8da3dba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binding on a construction company only if its installation is class 1; the record keeps open whether the class of the store or of the whole installation counts.",
+        "blind": false
+      },
+      "notes": "Art. 5.6.1.1.7 §§ 1-2 (vanaf 2015-06-01) read in flemish-vlarem-ii-1995 and in the Codex copy of 13 December 2026 (only version 01/06/2015 - ...). Rubric 6.4 rows, the art. 1.1.2 definition (version from 12 December 2026) and the rubric 17 note checked. The unresolved class-1 question is correctly kept as a limitation. No active duplicate. Not blind: listed in the prepared response's knownReviewExposure."
+    },
+    {
+      "propositionId": "lk-a540a991-9766-44b2-b878-8815f76c6342",
+      "inputSha256": "d23d0d6c1381cbc5c35f6d61a5fe2a0ca9b41fa66f66b9e9fadd5456a3c865ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record joins § 1 (cover the aquifer exposure with impermeable material whenever a borehole is taken out of service) and § 2 (fill it under annex 5.53.1 only where it is a potential danger to groundwater quality). Both concern the same decommissioning event and actor and the condition is stated separately, so the Boolean logic stays clear, but they are two duties with different triggers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Consider splitting § 1 and § 2 into two records at the next improvement.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7381abcb682cd388c348ec47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d06dd26fbb65b7964bf56f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-292b8c8bc6effe3f6e6bd3ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c70bc5d0260b18722a80c34",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of VLAREM II and its amending decrees: not archived; force rests on the archived Codex Vlaanderen consolidations",
+        "VLAREM II annex 5.53.1 (code of good practice, archived as Gazette PDF of 27 January 2009): not read for this review"
+      ],
+      "attestation": {
+        "propositionSha256": "d23d0d6c1381cbc5c35f6d61a5fe2a0ca9b41fa66f66b9e9fadd5456a3c865ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that drills or decommissions boreholes classified under rubric 55 is bound as operator.",
+        "blind": true
+      },
+      "notes": "Art. 5.55.1.3 §§ 1-3 (vanaf 2022-11-26) and art. 5.55.1.1 (scope rubric 55) read; the Codex copy of 13 December 2026 lists 26/11/2022 - ... only. Annex 5.53.1 not read, as the record says. No active duplicate."
+    },
+    {
+      "propositionId": "lk-a8c8df04-c544-4536-b622-fb73530bb751",
+      "inputSha256": "4f89f582e3f9e551fb398790e1a24eb0ffdf2820894f271860f090756638da1d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record states the art. 5.17.4.3.7 bund capacities as the rule for every store of dangerous liquids, but the same subsection limits it by transitional rules that it neither states nor links: art. 5.17.4.3.19 (version from 6 December 2026) § 7 makes existing tanks (as defined in § 1-2) that are not part of a tank park meet art. 5.17.3.6-5.17.3.8 'zoals van toepassing vóór 1 juni 2015' instead, and § 5 2° excepts the construction and tightness of the bund of existing tank parks; art. 5.17.4.3.20 § 1 makes the bund provisions inapplicable to above-ground tanks first classified in rubric 17.2 or 17.3 on 1 June 2015, with § 4 requiring those outside a tank park to meet art. 5.17.4.3.7 by 1 June 2020 and § 7 keeping former art. 5.17.3.7 for tanks permitted under the former rubrics outside a tank park; art. 3.2.3.3 applies art. 5.17.4.3.7 to existing storage only from 1 June 2018. For many depot tanks the stated capacities are therefore not the applicable rule. The parallel records lk-7c116ee8 and lk-a9f72c59 state the equivalent rules for rubric 6.4.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions (with quotes) for art. 5.17.4.3.19 §§ 1, 5 and 7, art. 5.17.4.3.20 §§ 1, 4 and 7 and art. 3.2.3.3, or link the existing records lk-086af440-e408-4a13-8f52-ca988674ed96 and lk-a5850cbb-ad45-44a6-af90-f556432e671d with EXCEPTION_TO relationships and state in the conditions that the capacities apply to tanks that are neither existing tanks nor tanks first classified on 1 June 2015 (or to their replacements).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3de926d61478449a41b51358",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86f05fd85bb4b4746c75ab22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb8d26f088b3266f9cf00d1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9754b1bf44fd01587c929551",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2acf5a1fd124bf2b1d43b329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27d9c78135abda8c71f50e86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-828b6d89193f148c522bcffa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eedb8a127291e7d94c33c59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca8ab011699a36bf880a2977",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.17.4.3.19 § 5 (existing tanks): exception not stated in the record"
+        },
+        {
+          "passageId": "p-547f0786e1f04932729c69b5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.17.4.3.19 § 7: existing tanks outside a tank park follow former art. 5.17.3.7"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.17.4.3.19 § 1 definition of existing tanks"
+        },
+        {
+          "passageId": "p-9f4f9d1c26069a75f657aa5c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.17.4.3.20 § 1: bund provisions do not apply to tanks first classified on 1 June 2015"
+        },
+        {
+          "passageId": "p-93f969338ba0a6e5517597ce",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.17.4.3.20 § 4: such tanks outside a tank park meet art. 5.17.4.3.7 by 1 June 2020"
+        },
+        {
+          "passageId": "p-5a4d8e12a56114b773aeb567",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.17.4.3.20 § 7: tanks permitted under former rubrics 17.2/17.3 outside a tank park keep former art. 5.17.3.7"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 3.2.3.3: art. 5.17.4.3.7 applies to existing storage from 1 June 2018"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of VLAREM II and its amending decrees: not archived; force rests on the archived Codex Vlaanderen consolidations"
+      ],
+      "notes": "Art. 5.17.4.3.7 §§ 1-4 (vanaf 2015-06-01) quotes are exact and the capacities are correctly read; the Codex copy of 13 December 2026 lists 01/06/2015 - ... only. Group 1 definition (art. 1.1.2, version from 12 December 2026) checked. Not a duplicate of lk-318f3654 (art. 5.6.1.3.7, rubric 6.4). Not blind: listed in the prepared response's knownReviewExposure."
+    },
+    {
+      "propositionId": "lk-a9f72c59-4474-41b8-b682-dc5b8f922080",
+      "inputSha256": "52fab43ccd091f6acfb8d6a567f04a228db7351824bcd2c85334e303d1a7b625",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-406a8c8321bf296eb0375225",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883cf182650ba895a87cf23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33ad535767c2693419686cef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4b858bd3d792b75befebdbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e61a5bce0b1ccc30e76113a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c010b21e46f8964f1d336461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751baa7d49015bbe83d08cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b329b7f66f0dbfae1c07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56": "ee5cd23164e7b5bda0ed4329b3219109e457d777d72ebe7531f1a4c27d799fe5"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of VLAREM II and its amending decrees: not archived; force rests on the archived Codex Vlaanderen consolidations"
+      ],
+      "attestation": {
+        "propositionSha256": "52fab43ccd091f6acfb8d6a567f04a228db7351824bcd2c85334e303d1a7b625",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction company that operates a classified installation of this kind (depot tank store, separator, dewatering or borehole on its sites) is directly bound as operator.",
+        "blind": false
+      },
+      "notes": "Art. 5.6.1.3.6 § 6 (vanaf 2015-06-01), art. 5.6.1.1.1, art. 5.6.1.3.17 §§ 1, 2, 4-6, art. 5.6.1.3.18 §§ 1, 2, 4, 7 and art. 3.2.3.3 read; quotes exact; the Codex copy of 13 December 2026 lists the same versions. The tank-park reading is properly kept as a limitation. Not a duplicate of lk-96396793 (art. 5.17.4.3.6 § 6, rubric 17). Dependency lk-894d0923 digest bound. Not blind: the record's own limitations mention earlier initial reviews and name this session (claude-w25-rev-b)."
+    },
+    {
+      "propositionId": "lk-abac22df-f0e2-4e79-abb8-9b70552eb1ec",
+      "inputSha256": "762bb810bd4ac95363417c24522f43535ab305dfb2d7e983f3de1798b27596c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record joins the ongoing maintenance records and logbook (point 3.2.3, third paragraph) with keeping the sizing calculation and CE declaration of performance available to the commissioning expert (fourth paragraph), which has a different trigger. Each duty is separately evidenced and listed, so the record stays usable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Consider stating the commissioning documents in a separate record at the next improvement.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "explanation": "'De resultaten van die controles worden opgenomen in de verslagen van periodieke keuring' is passive; the periodic-inspection report is drawn up by the inspecting expert, so this sentence may not address the operator named as sole actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Say that the sentence names no addressee and that the periodic-inspection report is not drawn up by the operator.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e3c10cc98e4a645217a341a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f8b3198ac9d0c083b26ed41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f032c885f5f4c0eaf3a4c3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be669dc62386a80440ae33e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4620d838f664fc18710ea44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f7cbb6acb8603031a222b6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a268e1fb586c12b5a395f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d1f5835c5a2a44116480c61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-715f114a8cfdd6080769c370",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6c3d3674378628b99850d9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95627f356b66439df1b67ae2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dae2550-2efe-4010-974f-b8bb62fc12a2": "e199cc5ca4fba4ed9bbe2f87d21f5ae1b938fafb43ec674ab4ce7757ae7aba2f"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of VLAREM II and its amending decrees: not archived; force rests on the archived Codex Vlaanderen consolidations",
+        "VLAREM II annex 5.3.2 points 52-53 (referred to in point 3.2): not read for this review"
+      ],
+      "attestation": {
+        "propositionSha256": "762bb810bd4ac95363417c24522f43535ab305dfb2d7e983f3de1798b27596c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction company that operates a classified installation of this kind (depot tank store, separator, dewatering or borehole on its sites) is directly bound as operator.",
+        "blind": false
+      },
+      "notes": "Quotes checked against annex 5.17.7 (vanaf 2025-01-01) points 3.2, 3.2.3 and 3.4 and arts. 4.2.3bis.1 and 4.2.3bis.5; the Codex copy of 13 December 2026 lists no later version. Dependency lk-6dae2550 digest bound. No active duplicate. Not blind: the record's own limitations describe earlier review findings and name this session (claude-w25-rev-b)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5799fa08152963ca262f0f36f023683f9c7cf215",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5799fa08152963ca262f0f36f023683f9c7cf215",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.9
+    }
+  ]
+}

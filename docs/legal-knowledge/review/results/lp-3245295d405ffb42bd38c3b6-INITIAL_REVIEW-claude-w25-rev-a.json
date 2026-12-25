@@ -1,0 +1,528 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3245295d405ffb42bd38c3b6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "5799fa08152963ca262f0f36f023683f9c7cf215",
+  "startedAt": "2026-12-25T20:45:22Z",
+  "completedAt": "2026-12-25T20:52:01Z",
+  "assigned": [
+    "lk-0bbbee60-3d35-464b-b883-64106c39d2f8",
+    "lk-0e477f84-9dd6-4184-a93d-bdb75cd820e5",
+    "lk-50472125-f40c-4fac-849b-855fe40a869f",
+    "lk-5dbc1ec9-6f6b-497f-b7ea-8115bc1e526b",
+    "lk-5f6e1832-311f-4b6f-96d9-50b8e827d823",
+    "lk-70015619-4f26-4909-8d8f-ab850f25c646",
+    "lk-783027f4-8a6a-4c86-9020-33f16ea58c08",
+    "lk-8c77a728-0fdd-4533-92af-0dba058a63ab",
+    "lk-944c1352-d9b8-4010-977c-fce0a8ebe086",
+    "lk-cc9dabfc-c795-4a70-9abf-4275a6f469cb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0bbbee60-3d35-464b-b883-64106c39d2f8",
+      "inputSha256": "d8bd521f4a8635a317475988ae17775e2bf40faac6b0256b20eca3a343e6e89c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9548939a016bd318fac66902",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c63b938fd01460c91772054",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4e081732cb1019a5445fade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5369be22c8aada4a914f7689",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e429e9799c94a226938d932b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8230b467ff4b6eb6a6b4466e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9624af50e97b094757a5d41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-440a7abdd1dc5ac721240cee",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated Brussels ordinance of 5 June 1997 on environmental permits (current text of the inserted art. 13ter and arts. 48 and 62): not archived; only the inserting provision art. 4.1.1 of CoBrACE was read.",
+        "Brussels ordinance of 6 July 2022 (published 8 September 2022) listed by Justel as amending arts. 2.3.51 and 2.3.52: not archived.",
+        "Government decree of 16 January 2014 fixing the entry into force of arts. 2.3.51-2.3.61: not archived; only the Justel note was read."
+      ],
+      "attestation": {
+        "propositionSha256": "d8bd521f4a8635a317475988ae17775e2bf40faac6b0256b20eca3a343e6e89c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as holder of a Brussels environmental permit, running when arts. 2.3.53-2.3.54 entered into force, for a car park (own offices or a client's) with excess spaces.",
+        "blind": true
+      },
+      "notes": "Verified against CoBrACE arts. 2.3.51, 2.3.52, 2.3.54 § 4, 4.1.1 §§ 4, 8 and 9, 4.3.1 § 3 and 4.4.1 (Dutch, updated to 28 March 2025) and art. 13ter in the French text; the Dutch/French difference on the moment of § 3 is real and correctly left unresolved. No active duplicate found (§ 1 and the charge are separate records). Atomicity accepted: §§ 2-4 are alternative routes to keep excess spaces against the art. 2.3.55 charge."
+    },
+    {
+      "propositionId": "lk-0e477f84-9dd6-4184-a93d-bdb75cd820e5",
+      "inputSha256": "d8684a7cfb70a8afa7e18f2810752fa174a5f0e207eb54d6cdecef9c0f854827",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/1",
+          "explanation": "The DEPENDS_ON edge targets lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa, which on current main is no longer ACTIVE: its lifecycle is SPLIT with successors lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1 §§ 1-3, the chapter 8 scope this record relies on), lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 (§ 4) and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (§ 5). The edge note still calls the target 'the target record for §§ 1-5'. The actual scope prerequisite is therefore not linked, a dependency digest can only bind a retired record, and a later change to the active scope record would not trigger a recheck of this record (graph DEPENDENCY_ON_INACTIVE). The legal content of the record itself matches the archived Brudalex text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Retarget the DEPENDS_ON edge to lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1 §§ 1-3) and, because the scope condition also relies on § 5, add DEPENDS_ON lk-ea1f6703-466f-4629-abd5-23a848b5a1a1; update the note (the § 6 and § 7 extension remains quoted in this record). No change to the legal statements is needed.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0f9987fce4c41dd4bedde18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e09bfb412663a20dd55ada",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa": "ab6a2e304047b1ac9f3f0c7db2b7281cc504df5781b164e06d078e7a9feb18d9"
+      },
+      "unreadSources": [
+        "brussels-brudalex-2016 annex 20 (minimum form content): not in the archived Justel copy (annex image not included).",
+        "Brussels Government decree of 24 October 2024 (BESL 2024-10-24/16) as published, including any own transitional provisions: not archived; only the Justel consolidation updated to 13 February 2025 was read.",
+        "Consolidated Brussels ordinance of 5 June 1997 on environmental permits (registration conditions) and the current consolidated classification list of 4 March 1999: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "d8684a7cfb70a8afa7e18f2810752fa174a5f0e207eb54d6cdecef9c0f854827",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A demolition or construction company operating a mobile crusher on a Brussels site must register and therefore affiliate beforehand.",
+        "blind": false
+      },
+      "notes": "Art. 4.8.3 § 5 and the 13 August 2027 start of art. 4.8.5 verified in the archived Brudalex text; the gap before 2027 is correctly left open. Only the stale dependency edge blocks. Not blind: the record's own limitations report earlier blind review conclusions (session IDs, finding codes and severities) on its predecessor or earlier revisions."
+    },
+    {
+      "propositionId": "lk-50472125-f40c-4fac-849b-855fe40a869f",
+      "inputSha256": "157c1ec72e8c71dcd3df2ac381d6f7b3d9a3c3edfeb130a776f445d0c8d34440",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ac4efe40d47e88d026e4c19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b431338dee4f067749534853",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d6519cd9-5b6b-4cf4-9b1b-0746765a2c6f": "02830cdeadf3137db7525429ed991596cc8308691ef85529115b6e183e498b2a"
+      },
+      "unreadSources": [
+        "French text of the Brussels Planning Code: not archived.",
+        "Annexes A and B of the Planning Code: not re-read for this review."
+      ],
+      "attestation": {
+        "propositionSha256": "157c1ec72e8c71dcd3df2ac381d6f7b3d9a3c3edfeb130a776f445d0c8d34440",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company acting as applicant or developer for a Brussels urban planning permit after a certificate that went through an impact assessment.",
+        "blind": false
+      },
+      "notes": "Art. 205 § 2 (both paragraphs) and art. 204 § 1 verified in the archived Dutch CoBAT (updated to 27 October 2026); in force 1 September 2019 per Justel note. The art. 204 § 2 suspension for mixed projects is covered by the dependency record. Not blind: the record's own limitations report earlier blind review conclusions (session IDs, finding codes and severities) on its predecessor or earlier revisions."
+    },
+    {
+      "propositionId": "lk-5dbc1ec9-6f6b-497f-b7ea-8115bc1e526b",
+      "inputSha256": "c96772fca606ed8817b9bd7bcda5326177bcea343bca3e02bb08ca5333f1d0a6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-499ac9397219a75b8466f424",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9009d272fb4fd9b48083387",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-673d574fc6a45ed59149b7e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8396367cbb4965c960513e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f75a1dcf9d75403cb114c4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b8541450932728292c2c06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2eb49c51635a1563937dfca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b56c7a9d9ec2c19527654f9a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 1 October 2026 fixing the entry into force of the decree of 10 July 2026: not read.",
+        "Belgian Official Gazette text of the decree of 10 July 2026: only the Justel copy was read."
+      ],
+      "attestation": {
+        "propositionSha256": "c96772fca606ed8817b9bd7bcda5326177bcea343bca3e02bb08ca5333f1d0a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates a first-class classified installation or activity, or a designated second-class one, in Flanders, or on which the permit imposes a coordinator.",
+        "blind": false
+      },
+      "notes": "Art. 3.2.1 §§ 1-4 (from 3 November 2026) verified in the archived Codex DABM text; no future article version listed; amending decree arts. 5 and 23 read. Three alternative triggers for one appointment duty: atomic. Not blind: the record's own limitations report earlier blind review conclusions (session IDs, finding codes and severities) on its predecessor or earlier revisions."
+    },
+    {
+      "propositionId": "lk-5f6e1832-311f-4b6f-96d9-50b8e827d823",
+      "inputSha256": "090683db19db0398548d9e7d62fdc62c5ef623bdd86ad589487dbe6c9db7a0ba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/1",
+          "explanation": "The DEPENDS_ON edge targets lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa, which on current main is no longer ACTIVE: its lifecycle is SPLIT with successors lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1 §§ 1-3, the chapter 8 scope this record relies on), lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 (§ 4) and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (§ 5). The edge note still calls the target 'the target record for §§ 1-5'. The actual scope prerequisite is therefore not linked, a dependency digest can only bind a retired record, and a later change to the active scope record would not trigger a recheck of this record (graph DEPENDENCY_ON_INACTIVE). The legal content of the record itself matches the archived Brudalex text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Retarget the DEPENDS_ON edge to lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1 §§ 1-3) and, because the scope condition also relies on § 5, add DEPENDS_ON lk-ea1f6703-466f-4629-abd5-23a848b5a1a1; update the note (the § 6 and § 7 extension remains quoted in this record). No change to the legal statements is needed.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0f9987fce4c41dd4bedde18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa": "ab6a2e304047b1ac9f3f0c7db2b7281cc504df5781b164e06d078e7a9feb18d9",
+        "lk-cc9dabfc-c795-4a70-9abf-4275a6f469cb": "fa41fb0bd898f0476e2d2b2a109d8a4796508f0b6af5bd20433c0c6c2c24ea49",
+        "lk-70015619-4f26-4909-8d8f-ab850f25c646": "442c1471934ba5ebe72df9f65cc7f6c01faff53c0405e338acb9c7287e752014"
+      },
+      "unreadSources": [
+        "brussels-brudalex-2016 annex 20 (minimum form content): not in the archived Justel copy (annex image not included).",
+        "Brussels Government decree of 24 October 2024 (BESL 2024-10-24/16) as published, including any own transitional provisions: not archived; only the Justel consolidation updated to 13 February 2025 was read.",
+        "Consolidated Brussels ordinance of 5 June 1997 on environmental permits (registration conditions) and the current consolidated classification list of 4 March 1999: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "090683db19db0398548d9e7d62fdc62c5ef623bdd86ad589487dbe6c9db7a0ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or demolition company applying for a crusher permit or registration in Brussels must add the form and meet art. 3.1.3.",
+        "blind": false
+      },
+      "notes": "Art. 4.8.3 §§ 1-4, art. 3.1.3 and art. 3.1.4 §§ 1-2 verified; the art. 3.1.3 summary in the limitations is complete. Only the stale dependency edge blocks. Not blind: the record's own limitations report earlier blind review conclusions (session IDs, finding codes and severities) on its predecessor or earlier revisions."
+    },
+    {
+      "propositionId": "lk-70015619-4f26-4909-8d8f-ab850f25c646",
+      "inputSha256": "442c1471934ba5ebe72df9f65cc7f6c01faff53c0405e338acb9c7287e752014",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/1",
+          "explanation": "The DEPENDS_ON edge targets lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa, which on current main is no longer ACTIVE: its lifecycle is SPLIT with successors lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1 §§ 1-3, the chapter 8 scope this record relies on), lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 (§ 4) and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (§ 5). The edge note still calls the target 'the target record for §§ 1-5'. The actual scope prerequisite is therefore not linked, a dependency digest can only bind a retired record, and a later change to the active scope record would not trigger a recheck of this record (graph DEPENDENCY_ON_INACTIVE). The legal content of the record itself matches the archived Brudalex text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Retarget the DEPENDS_ON edge to lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1 §§ 1-3) and, because the scope condition also relies on § 5, add DEPENDS_ON lk-ea1f6703-466f-4629-abd5-23a848b5a1a1; update the note (the § 6 and § 7 extension remains quoted in this record). No change to the legal statements is needed.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0f9987fce4c41dd4bedde18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa": "ab6a2e304047b1ac9f3f0c7db2b7281cc504df5781b164e06d078e7a9feb18d9"
+      },
+      "unreadSources": [
+        "brussels-brudalex-2016 annex 20 (minimum form content): not in the archived Justel copy (annex image not included).",
+        "Brussels Government decree of 24 October 2024 (BESL 2024-10-24/16) as published, including any own transitional provisions: not archived; only the Justel consolidation updated to 13 February 2025 was read.",
+        "Consolidated Brussels ordinance of 5 June 1997 on environmental permits (registration conditions) and the current consolidated classification list of 4 March 1999: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "442c1471934ba5ebe72df9f65cc7f6c01faff53c0405e338acb9c7287e752014",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly relevant: a demolition contractor operating a mobile crusher on a Brussels building or demolition site must register.",
+        "blind": false
+      },
+      "notes": "Art. 4.8.2 § 2 and the footnote dates (4.8.4 from 13 August 2027) verified in the archived Brudalex text. Only the stale dependency edge blocks. Not blind: the record's own limitations report earlier blind review conclusions (session IDs, finding codes and severities) on its predecessor or earlier revisions."
+    },
+    {
+      "propositionId": "lk-783027f4-8a6a-4c86-9020-33f16ea58c08",
+      "inputSha256": "14acf16d3e582dbe03e4e0e30118dfe4d00d37ddd9075d26375b5061172f6330",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3c3aced08615a1cc32c86673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: only Codex copies were read."
+      ],
+      "attestation": {
+        "propositionSha256": "14acf16d3e582dbe03e4e0e30118dfe4d00d37ddd9075d26375b5061172f6330",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it operates a rubric 60 pit-filling installation in Flanders; deliveries of its excavated soil are recorded by that operator.",
+        "blind": false
+      },
+      "notes": "Art. 5.60.3 § 4 (version from 1 April 2019) identical in the Codex copy of 13 December 2026; art. 5.60.1 and the rubric 60 row (from 3 November 2026, including the cellar and above-ground exclusions) verified. Not a duplicate of the §§ 1-3 records. Not blind: the record's own limitations report earlier blind review conclusions (session IDs, finding codes and severities) on its predecessor or earlier revisions."
+    },
+    {
+      "propositionId": "lk-8c77a728-0fdd-4533-92af-0dba058a63ab",
+      "inputSha256": "2fc07d960ec898ac826cd36ed381263c2add7e744baf7b5fe3aa15f28dffc31a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "applicationFrom is set to 2026-11-03, the start of the quoted rubric 60 row, although art. 5.60.3 § 2 itself stands in its version from 1 April 2019; the note explains this, but the field can be read as if the acceptance conditions only apply from 3 November 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Either date applicationFrom for the rule itself (2019-04-01 for this wording) and keep the 3 November 2026 rubric version in the note, or align with lk-783027f4, which leaves legalValidity empty."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-59ce9ca44525dc3de2016390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385": "b3190b43b30405ea083b2a7af868f6592097d3426dc6a2967485c5a697df5cd1"
+      },
+      "unreadSources": [
+        "VLAREBO title III, chapter XIII (use and traceability of soil materials): not read.",
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: only Codex copies were read."
+      ],
+      "attestation": {
+        "propositionSha256": "2fc07d960ec898ac826cd36ed381263c2add7e744baf7b5fe3aa15f28dffc31a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it operates a rubric 60 pit-filling installation in Flanders; it affects contractors delivering soil to such an installation.",
+        "blind": false
+      },
+      "notes": "Art. 5.60.3 § 2 (three cumulative conditions and the conformity check) identical in the Codex copy of 13 December 2026; no permit reservation in § 2, correctly stated. Not blind: the record's own limitations report earlier blind review conclusions (session IDs, finding codes and severities) on its predecessor or earlier revisions."
+    },
+    {
+      "propositionId": "lk-944c1352-d9b8-4010-977c-fce0a8ebe086",
+      "inputSha256": "23b826eee887e7e7dc4864b8b7f27ba2fb101174b871217e92446c6988188384",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f7e96d9b8bc4728a3abe8db6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cdfd03d113dd56f0741a8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62f595df2caef1ad2cdd0abf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-690f254e-cdec-424f-aa1d-c1a61849b3f5": "5405ce6984f4a6fea43ff2728413e8ad43051dbbe38f0fb7f05cf3f55f13171a"
+      },
+      "unreadSources": [
+        "French text of the Brussels Planning Code: not archived.",
+        "Government decree of 9 July 2026 (BESL 2026-07-09/28) as published: not archived; only the Justel marker was read."
+      ],
+      "attestation": {
+        "propositionSha256": "23b826eee887e7e7dc4864b8b7f27ba2fb101174b871217e92446c6988188384",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company acting as applicant for a Brussels certificate or permit for an annex B project.",
+        "blind": false
+      },
+      "notes": "Art. 175/16 verified in the archived Dutch CoBAT: five paragraphs, the 2026 paragraph derogates from the fourth (later-request rule); 30/45-day periods and art. 12/1 counting correct. Not blind: the record's own limitations report earlier blind review conclusions (session IDs, finding codes and severities) on its predecessor or earlier revisions."
+    },
+    {
+      "propositionId": "lk-cc9dabfc-c795-4a70-9abf-4275a6f469cb",
+      "inputSha256": "fa41fb0bd898f0476e2d2b2a109d8a4796508f0b6af5bd20433c0c6c2c24ea49",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/1",
+          "explanation": "The DEPENDS_ON edge targets lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa, which on current main is no longer ACTIVE: its lifecycle is SPLIT with successors lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1 §§ 1-3, the chapter 8 scope this record relies on), lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 (§ 4) and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (§ 5). The edge note still calls the target 'the target record for §§ 1-5'. The actual scope prerequisite is therefore not linked, a dependency digest can only bind a retired record, and a later change to the active scope record would not trigger a recheck of this record (graph DEPENDENCY_ON_INACTIVE). The legal content of the record itself matches the archived Brudalex text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Retarget the DEPENDS_ON edge to lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (art. 4.8.1 §§ 1-3) and, because the scope condition also relies on § 5, add DEPENDS_ON lk-ea1f6703-466f-4629-abd5-23a848b5a1a1; update the note (the § 6 and § 7 extension remains quoted in this record). No change to the legal statements is needed.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0f9987fce4c41dd4bedde18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa": "ab6a2e304047b1ac9f3f0c7db2b7281cc504df5781b164e06d078e7a9feb18d9",
+        "lk-349a1333-7f41-4ac3-aee0-3d21d7aab860": "06c0c40276905ecff29028e91e6526bb234cce3d418083db0ee7fb410f09a1c0"
+      },
+      "unreadSources": [
+        "brussels-brudalex-2016 annex 20 (minimum form content): not in the archived Justel copy (annex image not included).",
+        "Brussels Government decree of 24 October 2024 (BESL 2024-10-24/16) as published, including any own transitional provisions: not archived; only the Justel consolidation updated to 13 February 2025 was read.",
+        "Consolidated Brussels ordinance of 5 June 1997 on environmental permits (registration conditions) and the current consolidated classification list of 4 March 1999: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "fa41fb0bd898f0476e2d2b2a109d8a4796508f0b6af5bd20433c0c6c2c24ea49",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or recycling company operating a fixed crusher in Brussels needs a rubric 48 environmental permit.",
+        "blind": false
+      },
+      "notes": "Art. 4.8.2 § 1 and the chapter 8 scope (art. 4.8.1 §§ 1, 5-7) verified in the archived Brudalex text. Only the stale dependency edge blocks. Not blind: the record's own limitations report earlier blind review conclusions (session IDs, finding codes and severities) on its predecessor or earlier revisions."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5799fa08152963ca262f0f36f023683f9c7cf215",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5799fa08152963ca262f0f36f023683f9c7cf215",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.4
+    }
+  ],
+  "notes": "Sources read from origin/main 672642ae5213b4dbbc75035688e2925921de6d76 (archived originals); member digests recomputed there and equal to the prepared bundle. Only passages cited by the records are listed."
+}
