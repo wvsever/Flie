@@ -1128,6 +1128,11 @@ export const pagesFr: PageMessages = {
     'Ensemble, les textes dépassent 4 000 caractères. Raccourcissez d’abord le vôtre.',
   'quotes.plan.prevention': 'Mesure de prévention du plan de sécurité',
   'quotes.premium.title': 'Données pour une prime à la rénovation',
+  'quotes.premium.open': 'Encore ouvert pour la fiche de prime : {fields}.',
+  'quotes.premium.low':
+    '{field} est inférieure à {limit}, la valeur minimale acceptée par la région selon les règles actuelles dans Flie.',
+  'quotes.premium.high':
+    '{field} est supérieure à {limit}, la valeur maximale acceptée par la région selon les règles actuelles dans Flie.',
   'quotes.premium.hint':
     'Facultatif. La fiche de prime de la facture les reprend. Elles ne figurent pas sur l’exemplaire du client.',
   'quotes.plan.tag': 'prévention',
@@ -10979,12 +10984,17 @@ export const pagesFr: PageMessages = {
   'damage.paid': 'Payé par l’assureur',
   'damage.closedOn': 'Clôturé le',
   'damage.term': 'Compter le délai de votre police',
-  'damage.termDays': 'Jours dans la police',
+  'damage.termDays': 'Durée du délai dans la police',
   'damage.termFrom': 'Le jour où il commence',
   'damage.termEnds': 'Dernier jour : {date}',
   'damage.termUse': 'Mettre dans le formulaire',
+  'damage.termUnit': 'Compté en',
+  'damage.termUnit.days': 'Jours',
+  'damage.termUnit.hours': 'Heures',
+  'damage.termAt': 'L’heure où il commence',
+  'damage.termEndsAt': 'Se termine à {time} le {date}',
   'damage.termHint':
-    'Jours calendrier, le premier non compté. Votre police fixe la manière de compter, et certains délais sont en heures.',
+    'Un délai en jours compte les jours calendrier, le premier non compté. Un délai en heures compte chaque heure, aussi la nuit et les jours de repos. Le formulaire ne garde que le jour : retenez l’heure vous-même. La police fixe la manière de compter et le début du délai.',
   'damage.list': 'Dossiers',
   'damage.none': 'Aucun dossier.',
   'damage.noPolicy': 'pas de police',

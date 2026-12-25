@@ -1109,6 +1109,11 @@ export const pagesNl: PageMessages = {
   'quotes.plan.tooLong': 'Samen zijn de teksten langer dan 4.000 tekens. Kort eerst uw tekst in.',
   'quotes.plan.prevention': 'Preventiemaatregel uit het veiligheidsplan',
   'quotes.premium.title': 'Gegevens voor een renovatiepremie',
+  'quotes.premium.open': 'Nog open voor de premiefiche: {fields}.',
+  'quotes.premium.low':
+    '{field} is lager dan {limit}, de laagste waarde die het gewest aanvaardt volgens de regels die nu in Flie staan.',
+  'quotes.premium.high':
+    '{field} is hoger dan {limit}, de hoogste waarde die het gewest aanvaardt volgens de regels die nu in Flie staan.',
   'quotes.premium.hint':
     'Niet verplicht. De premiefiche bij de factuur neemt ze over. Ze staan niet op het exemplaar voor de klant.',
   'quotes.plan.tag': 'preventie',
@@ -10884,12 +10889,17 @@ export const pagesNl: PageMessages = {
   'damage.paid': 'Betaald door de verzekeraar',
   'damage.closedOn': 'Afgesloten op',
   'damage.term': 'De termijn in uw polis tellen',
-  'damage.termDays': 'Dagen in de polis',
+  'damage.termDays': 'Lengte van de termijn in de polis',
   'damage.termFrom': 'De dag waarop hij begint',
   'damage.termEnds': 'Laatste dag: {date}',
   'damage.termUse': 'In het formulier zetten',
+  'damage.termUnit': 'Geteld in',
+  'damage.termUnit.days': 'Dagen',
+  'damage.termUnit.hours': 'Uren',
+  'damage.termAt': 'Het uur waarop hij begint',
+  'damage.termEndsAt': 'Eindigt om {time} op {date}',
   'damage.termHint':
-    'Kalenderdagen, de eerste niet meegeteld. Uw polis bepaalt hoe dagen tellen, en sommige termijnen zijn in uren.',
+    'Een termijn in dagen telt kalenderdagen, de eerste niet meegeteld. Een termijn in uren telt elk uur, ook ’s nachts en op vrije dagen. Het formulier bewaart alleen de dag, dus onthoud het uur zelf. De polis bepaalt hoe er geteld wordt en wanneer de termijn begint.',
   'damage.list': 'Dossiers',
   'damage.none': 'Geen dossiers.',
   'damage.noPolicy': 'geen polis',

@@ -360,6 +360,7 @@ type Parsed = TotalsLine & {
                     class="wide"
                     [premium]="line.premium"
                     [index]="i"
+                    [squareMetres]="line.unit === 'square-metre'"
                     (changed)="setPremium(i, $event)"
                   />
                   <p class="field wide small" [attr.data-line-amount]="i + 1">
