@@ -1,0 +1,558 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1948c2c2f00ce7bb6f20cc9c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5799fa08152963ca262f0f36f023683f9c7cf215",
+  "startedAt": "2026-12-25T20:45:22Z",
+  "completedAt": "2026-12-25T20:49:21Z",
+  "assigned": [
+    "lk-2e8a6068-877a-4b31-9d1f-92be269b39e1",
+    "lk-409a84c2-8771-48a0-abe4-1012f1839c5d",
+    "lk-5a2ee198-8081-4ea2-93ae-644f897e872d",
+    "lk-5af706ec-9856-4523-a1bf-4cf1ef270479",
+    "lk-5ed6752f-4bf0-4b34-8b82-9120832922f3",
+    "lk-802f18eb-caa4-450d-919f-5556e628aee2",
+    "lk-b04fef4f-f70a-4ce9-b617-947f75d47a9f",
+    "lk-bc8aa3e7-789e-4313-bf72-1db62e1f9437"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2e8a6068-877a-4b31-9d1f-92be269b39e1",
+      "inputSha256": "71fd0b706c40f4612bc891871286f86adec84eca05a077ffbe22ac990989ba35",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins three separate exemptions of the permit-free acts decree (art. 4.1 constructions, art. 4.2 paving, art. 4.3 buildings), each with its own object, conditions and limits, read with art. 4.4; it is a compound record, not one rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e8", "e12"],
+          "proposedCorrection": "Retire this record as merged into the existing atomic ACTIVE records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3), keeping its history.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/limitations/5",
+          "explanation": "True duplicate: the same rules of arts. 4.1, 4.2 and 4.3, each read with art. 4.4, are stated in the ACTIVE records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb (which also give the seaport values); the record's own limitation says to use those records. Two ACTIVE statements of one rule must not coexist.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e8"],
+          "proposedCorrection": "MERGE: keep lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb; mark this record MERGED with MERGED_FROM edges on the kept records.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c05ab76186f3e24bedc530ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-236bb62c07b42eac8ea5d508",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d9f5c361efa5e4b5b131b6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9d51ed3810aca06b209473a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e586142a503bf3c9bab36661",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-999d1597d3f5001aec0d828a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8480e827bb4a07e1d8e9a372",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ea61b9b53b4a54371e22903",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-c17b50d2-b4b1-440b-9288-16437ee1fc81",
+        "lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6",
+        "lk-31630df3-35b1-4391-8b50-b49eca2651cb"
+      ],
+      "unreadSources": [
+        "Permit-free acts decree arts. 1.1-1.6 (general limits, project zone definition): not re-read beyond the bundle; not needed for the MERGE finding."
+      ],
+      "attestation": {
+        "propositionSha256": "71fd0b706c40f4612bc891871286f86adec84eca05a077ffbe22ac990989ba35",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Flemish environmental permit procedures and digital-filing rules apply to a construction company in the Flemish Region that applies for permits for its own works or yard, files notifications or operates classified installations.",
+        "blind": false
+      },
+      "notes": "Quotations checked against the archived Justel text of arts. 3.2 (context), 4.1-4.4 (footnotes to BVR 2026-02-06/03, in force 1 March 2026) and 5.1: the stated outside-port values (30 m radius, 10 m height, 200/200/100 m² per project zone, 100 % ground-area caps, 30/10/30 m and 5/3/5 m setbacks, 350 MJ/m², art. 4.4 conditions) match. Substance is correct; the blocking issues are compound content and duplication of the three atomic records. Not blind: the record's own limitations contain an LR5 improvement note (2026-12-23) recording corrections made after an earlier review cycle."
+    },
+    {
+      "propositionId": "lk-409a84c2-8771-48a0-abe4-1012f1839c5d",
+      "inputSha256": "fe9e434e4788df0c0da50d6b3a2de31155617b81324121545d94e6340bd17ae8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-69895b3f44ba44374f4103b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3c4c9293170448c0da47777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64ee1fc6d2c7fc15b63a0f65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b447d78815d982366734fd74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a39630564231c3c48a68b3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce3621ff4b2c0a36eec7c686",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20818f5d529b7a4d6e4fe6bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d404a2c2e05d2279ac855364",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c38e20ce50ebd8c9651c9ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8671cdd393691dcf5bedd2f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2b305f72801aa9e877a501e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-953d71056089535ed79a5b0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4": "21819d9528987ca27617e027b14c199afd8d80c253bdc17943b72f13779d03db",
+        "lk-f3d8d795-30e2-4864-9cbd-37810a49e1e6": "507826e14ba04a448fcf0fe135754eeffc674d80d5fb6e52047f63fbabb83415"
+      },
+      "unreadSources": [
+        "vcro-codex: VCRO arts. 4.4.1-4.4.26 referred to in art. 13, 1°, b), 9): archived but not read; the record only lists them."
+      ],
+      "attestation": {
+        "propositionSha256": "fe9e434e4788df0c0da50d6b3a2de31155617b81324121545d94e6340bd17ae8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Flemish environmental permit procedures and digital-filing rules apply to a construction company in the Flemish Region that applies for permits for its own works or yard, files notifications or operates classified installations.",
+        "blind": false
+      },
+      "notes": "Verified against the archived Codex JSON: art. 13 (version 1406271 from 23 October 2020, no future version) first paragraph 1° a) and b) 1)-9) and the definition of industrial area in the broad sense; art. 11 (version 1406270) 2° and 5°; art. 14 (version from 1 August 2018) 2°; art. 17 §§ 2-4 of the decree of 25 April 2014 (version from 1 September 2019, ending 2999-12-31) and its future version (3000-01-01, competent authorities). Alternative a)/b) logic, height, length, area, volume, land-use and function-change limits and the industrial-area restriction to b) 3)-5) are stated correctly; exclusions of art. 17 §§ 3-4 are present. No duplicate ACTIVE record found. Not blind: member listed in knownReviewExposure, and the record's limitations name earlier review sessions including this session (claude-w25-rev-a) and describe their findings."
+    },
+    {
+      "propositionId": "lk-5a2ee198-8081-4ea2-93ae-644f897e872d",
+      "inputSha256": "3bb0d15f68ff31becef75f685e2ae6b9c46e13a8b97cc4bae6d3c4cf3f9040b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The art. 162/2 duty of the department to keep, publish and provide the list of failure days is a separate obligation of a different actor; it is restated here and in lk-5ed6752f-4bf0-4b34-8b82-9120832922f3 and in the title. It is useful context but not part of the art. 162/3 rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Mark the art. 162/2 list as context (or move it to its own record) and drop it from the title.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd9ae08de058341ce75ba672",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b29784a2079ea17dd06c4703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a54633c5e41619ccf46c035d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc6660a88973b1c7f5d8e525",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62c3ff1f37a2288a7c3088a0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3bb0d15f68ff31becef75f685e2ae6b9c46e13a8b97cc4bae6d3c4cf3f9040b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Flemish environmental permit procedures and digital-filing rules apply to a construction company in the Flemish Region that applies for permits for its own works or yard, files notifications or operates classified installations.",
+        "blind": false
+      },
+      "notes": "Verified against the archived Codex JSON: arts. 162/1, 162/2, 162/3 (second paragraph), 162/4 and 162/5, all in versions from 1 June 2017 with no future version. The fourteen-day look-back, the more-than-four-hours definition, the midnight rule and the deemed filing date 'voor die regelgeving' are stated correctly; limitations correctly leave 162/4 and 162/5 out. Not a duplicate of its sibling (first paragraph). Not blind: the record's own limitations contain an earlier LR5 improvement note (dated 2026-12-25) recording a correction/split conclusion reached in an earlier review cycle."
+    },
+    {
+      "propositionId": "lk-5af706ec-9856-4523-a1bf-4cf1ef270479",
+      "inputSha256": "0d0128161263c192e0dbf5983341717d097163d53d93775d25548f0bd918f439",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ea88ce358a89afbddf8f88a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b033d1d21b53676655cc739a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e66cd6e0167741ef6015116b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-319ec940cf677ae41494fea4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ac10a81ee6d0f7df915f403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a23442e2d54ae00cf79261",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e1a160f714581b77db80b9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-229b4b0566810472f3d7fdc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d69ec717258dcd9637287594",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-825fd0b2601c75e4fd8f2f5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6677041dea1428e79672609",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc6660a88973b1c7f5d8e525",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6a36b30db567d42a2e1770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2931f830d6ad47f466890cc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-210790d469a8215ad33e1a72",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-97f0e961-a06a-4460-ac0a-540746bf9270": "38d2ead6af5a7211c48996b2dba0699c8a21b10f3c3720ec2815948bc41320c3"
+      },
+      "attestation": {
+        "propositionSha256": "0d0128161263c192e0dbf5983341717d097163d53d93775d25548f0bd918f439",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Flemish environmental permit procedures and digital-filing rules apply to a construction company in the Flemish Region that applies for permits for its own works or yard, files notifications or operates classified installations.",
+        "blind": false
+      },
+      "notes": "Verified against the archived Codex JSON: art. 153/1 (version from 3 November 2020, no future version), arts. 147 and 154; art. 14/1 of the decree of 25 April 2014 (version from 18 August 2023, ending 2999-12-31) second, third and fifth paragraphs and its future version (3000-01-01, DateToBeDeterminedByFlemishGovernment). The form OV-07 statements are quoted as form text and the limitation correctly says art. 153/1 itself does not settle the French-language point. Not a duplicate: lk-97f0e961 covers art. 14/1 and cross-refers to this record for art. 153/1. Not blind: member listed in knownReviewExposure, and the record's limitations name earlier review sessions including this session (claude-w25-rev-a)."
+    },
+    {
+      "propositionId": "lk-5ed6752f-4bf0-4b34-8b82-9120832922f3",
+      "inputSha256": "a4511ae330616fa651eb24aa13138160cc5519fad7e936105211404744c0d456",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The art. 162/2 duty of the department to keep, publish and provide the list of failure days is a separate obligation of a different actor; it is restated here and in lk-5a2ee198-8081-4ea2-93ae-644f897e872d and in the title. It is useful context but not part of the art. 162/3 rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Mark the art. 162/2 list as context (or move it to its own record) and drop it from the title.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd9ae08de058341ce75ba672",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b29784a2079ea17dd06c4703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a54633c5e41619ccf46c035d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc6660a88973b1c7f5d8e525",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62c3ff1f37a2288a7c3088a0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "flemish-permit-decree-2014 arts. 70 and 390: archived but not read in this review; the record states it does not restate them."
+      ],
+      "attestation": {
+        "propositionSha256": "a4511ae330616fa651eb24aa13138160cc5519fad7e936105211404744c0d456",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Flemish environmental permit procedures and digital-filing rules apply to a construction company in the Flemish Region that applies for permits for its own works or yard, files notifications or operates classified installations.",
+        "blind": false
+      },
+      "notes": "Verified against the archived Codex JSON: arts. 162/1-162/3 (first paragraph, 1° and 2°) in versions from 1 June 2017, no future version. Reduction of the twelve- and thirty-six-month periods by failure days in the fourteen days before their start is stated correctly; arts. 70 and 390 are honestly marked as not restated. Not blind: the record's own limitations contain an earlier LR5 improvement note (dated 2026-12-25) recording a correction/split conclusion reached in an earlier review cycle."
+    },
+    {
+      "propositionId": "lk-802f18eb-caa4-450d-919f-5556e628aee2",
+      "inputSha256": "ee3e43040439238f0e5b0962408988134c4a1790bb56a6ca0ca7782717644c7f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a18d6d13d01672b3aead957f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e49e2fdd7189641472349cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6561b7c92b9a03e699f2d70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e256c483881efc18fcf677f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fa2d95477bbc858edeb0161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cc569bcb54a1e445965f012",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b92e0b1fcd183b54212b75d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-516d783deee75cd5865ea7a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d2c2f27dca92e43d4f91c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f5632c1a861164362d93bde",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "flemish-permit-decree-2014 arts. 15 and 29: archived but not read in this review; the record does not restate them."
+      ],
+      "attestation": {
+        "propositionSha256": "ee3e43040439238f0e5b0962408988134c4a1790bb56a6ca0ca7782717644c7f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Flemish environmental permit procedures and digital-filing rules apply to a construction company in the Flemish Region that applies for permits for its own works or yard, files notifications or operates classified installations.",
+        "blind": false
+      },
+      "notes": "Verified against the archived Codex JSON: art. 134 §§ 1-4 (version from 23 February 2017, no future version); art. 92 of the decree of 25 April 2014 (version from 23 February 2017, ending 2999-12-31, future version without text) and art. 397 §§ 1-4 (transitional rules, including the extension to suspension and revocation procedures). Actor, advice exception, sixty-day lapse period, 120-day decision period and ten-day notification with the three recipients are correct. No duplicate ACTIVE record found (the compound predecessor is SPLIT). Not blind: the record's own limitations contain an earlier LR5 improvement note (dated 2026-12-25) recording a correction/split conclusion reached in an earlier review cycle."
+    },
+    {
+      "propositionId": "lk-b04fef4f-f70a-4ce9-b617-947f75d47a9f",
+      "inputSha256": "0bb8043a3f21c8b7e9a987842ea73d07764739bae3fb418c7b05d1f89d5aae8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d4ae9971ef48fb225f0c9888",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-860da2b5703d0d37a7f32299",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e47b445e92103a209ba90d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fd52e77b1a47c3c4c993261",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "vcro-codex art. 4.2.1: archived but not read; the record only refers to it."
+      ],
+      "attestation": {
+        "propositionSha256": "0bb8043a3f21c8b7e9a987842ea73d07764739bae3fb418c7b05d1f89d5aae8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Flemish environmental permit procedures and digital-filing rules apply to a construction company in the Flemish Region that applies for permits for its own works or yard, files notifications or operates classified installations.",
+        "blind": false
+      },
+      "notes": "Verified against the archived Codex JSON: art. 62 (version 1533857 from 1 December 2025, no future version), all three paragraphs. Ten-day period from decision or expiry of the decision period, secure delivery recipients, digital recipients and third-paragraph bodies including the water/sewer operators for demolition and the sewer-manager definition are stated correctly; the limitation says the list is selective. No duplicate ACTIVE record found. Not blind: member listed in knownReviewExposure, and the record's limitations contain an earlier LR5 improvement note recording review-driven corrections."
+    },
+    {
+      "propositionId": "lk-bc8aa3e7-789e-4313-bf72-1db62e1f9437",
+      "inputSha256": "d3ae2715b037a6ebb4d7d0f157244b2ddde26d97fc42925bc3a5daf137d238aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9fa2d95477bbc858edeb0161",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc569bcb54a1e445965f012",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f23ea3a9853dc35f18ea663",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0f919ad534ef7c1f2d75367",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48a748deb9f364fe44d4f57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b29784a2079ea17dd06c4703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a54633c5e41619ccf46c035d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8671cdd393691dcf5bedd2f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-516d783deee75cd5865ea7a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d2c2f27dca92e43d4f91c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f5632c1a861164362d93bde",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-802f18eb-caa4-450d-919f-5556e628aee2": "ee3e43040439238f0e5b0962408988134c4a1790bb56a6ca0ca7782717644c7f"
+      },
+      "unreadSources": [
+        "flemish-permit-government-decree-2015 arts. 110-114: archived but not read in this review; the record does not restate them."
+      ],
+      "attestation": {
+        "propositionSha256": "d3ae2715b037a6ebb4d7d0f157244b2ddde26d97fc42925bc3a5daf137d238aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Flemish environmental permit procedures and digital-filing rules apply to a construction company in the Flemish Region that applies for permits for its own works or yard, files notifications or operates classified installations.",
+        "blind": false
+      },
+      "notes": "Verified against the archived Codex JSON: art. 135 §§ 1-3 (version from 23 February 2017, no future version) and art. 162/4, third paragraph (version from 1 June 2017). Exception for decisions of the Flemish Government, suspensive effect, thirty-day lapse period from the day after the art. 134 § 4 notification, secure delivery to the minister for the environment and the § 3 cross-reference are correct. Not blind: the record's own limitations contain an earlier LR5 improvement note (dated 2026-12-25) recording a correction/split conclusion reached in an earlier review cycle."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.7,
+      "detail": "run by the remote factory executor at 5799fa08152963ca262f0f36f023683f9c7cf215"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.4,
+      "detail": "run by the remote factory executor at 5799fa08152963ca262f0f36f023683f9c7cf215"
+    }
+  ],
+  "notes": "Archived texts read from main: Codex JSON of the Flemish Government decree of 27 November 2015 and of the decree of 25 April 2014 (including future article versions), and the bundle's Justel passages of the permit-free acts decree. No passages outside the bundle are cited."
+}

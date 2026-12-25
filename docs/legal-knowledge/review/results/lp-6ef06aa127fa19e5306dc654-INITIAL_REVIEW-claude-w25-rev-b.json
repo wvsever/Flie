@@ -1,0 +1,827 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6ef06aa127fa19e5306dc654",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "5799fa08152963ca262f0f36f023683f9c7cf215",
+  "startedAt": "2026-12-25T20:45:22Z",
+  "completedAt": "2026-12-25T20:52:12Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+      "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    }
+  ],
+  "assigned": [
+    "lk-0bb54cf8-5d59-4af6-a59a-f14e3d153ba5",
+    "lk-11bc3282-bb2d-40e4-a9e4-188ac38e574d",
+    "lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee",
+    "lk-18d31b37-19af-41b4-af8e-3a54a04fbd28",
+    "lk-22ddbc40-4f2d-419d-809f-a4e0c8085988",
+    "lk-28b832bb-fc68-4570-963c-cd963dcc7983",
+    "lk-290a6499-51fa-4200-9775-9b45211ccaf0",
+    "lk-6113cbd1-ae74-4da6-a17f-bc312d5bc5b1",
+    "lk-9324ce56-5e2a-4f83-8c8d-3c3d4d46f328",
+    "lk-d186f75b-30af-474f-8d0f-8e941f0a842d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0bb54cf8-5d59-4af6-a59a-f14e3d153ba5",
+      "inputSha256": "ace686999eaaed6e407ef7e927413501c1ec62491621d3ce82023fa560e63102",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "VLAREM II art. 6.8.1.3 (version from 5 September 2016) applies the conditions of art. 5.16.3.3, § 3, 4° also to non-classified stationary refrigeration installations, so the report content, duplicate and five-year availability rules are not confined to subrubric 16.3 installations; the record states only the section 5.16.3 scope.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that art. 6.8.1.3 extends § 3, 4° to non-classified stationary refrigeration installations (stated with the chapter 6.8 records).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e16bd475214ec7e16606597",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96c670cf8f08b43a3ea7fe58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da4e59eb4615ddfcd60b4639",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6be92769453c9643f4fb0e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-361c3634d533370540abf974",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.8.1.3: non-classified stationary refrigeration installations follow art. 5.16.3.3, § 3, 4°."
+        }
+      ],
+      "dependencyDigests": {
+        "lk-9324ce56-5e2a-4f83-8c8d-3c3d4d46f328": "96bd402dc394fce06ebff088bf748561c6a0395501d865170ebe01473fcdfd19"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees setting the 1 January 2026 version of art. 5.16.3.3 (not archived; Codex consolidations read)."
+      ],
+      "attestation": {
+        "propositionSha256": "ace686999eaaed6e407ef7e927413501c1ec62491621d3ce82023fa560e63102",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binding Flemish environmental condition on the operator and building owner; a construction company is concerned as operator of a classified cooling installation or as owner of a building with such a system.",
+        "blind": true
+      },
+      "notes": "Text of art. 5.16.3.3, § 3, 4° (version from 1 January 2026) checked in flemish-vlarem-ii-1995 and in the 13 December 2026 consolidation (table of contents lists only 01/01/2026 - ...). Report content, duplicate to the owner and five-year availability are accurately stated; one rule bound to the inspection record lk-9324ce56. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-11bc3282-bb2d-40e4-a9e4-188ac38e574d",
+      "inputSha256": "c31459e8762bd0b75573f01e988cb4cd04ae0e6c63c35a4d31925022e6c57b25",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1634b1c944b114de6e20a7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ae0bc4f1-359c-4106-be16-b08ea012be19": "81cf59bf8ac4ab194e49680bb21dbfb3ba05e2e1656057b15725d0c6268ccae2"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees setting the 23 February 2017 version of art. 5.17.3.3.17 (not archived)."
+      ],
+      "attestation": {
+        "propositionSha256": "c31459e8762bd0b75573f01e988cb4cd04ae0e6c63c35a4d31925022e6c57b25",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binding Flemish condition for existing stores of dangerous gases in fixed tanks, which a construction company may operate (e.g. LPG or gas tanks at a yard).",
+        "blind": false
+      },
+      "notes": "The record's own limitations name this session (claude-w25-rev-b) and/or state earlier review conclusions, so the assessment is not blind; the law was verified independently. Opening words of art. 5.17.3.3.17 and art. 5.17.3.3.1 §§ 1-2 match the archived text; the 13 December 2026 consolidation lists no later version. Art. 3.2.3.3 is quoted accurately with its uncertainty kept open. Atomic: the list of applicable articles only."
+    },
+    {
+      "propositionId": "lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee",
+      "inputSha256": "d315996b60b4ebf7dcc90b6cf0c503aa887344df8a8bba198d8338abbe2939c0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "The record frames the open question (hot whirlpools only versus every swimming pool) without the binding definitions of VLAREM II art. 1.1.2 for section 5.32.8: 'zwembaden' are defined as 'de andere circulatiebaden dan natuurlijke zwembaden, hot whirlpools en therapiebaden', and hot whirlpools are a separate defined kind of circulation bath. The article uses the defined term 'zwembad', which on its definition excludes hot whirlpools, so reading (a) requires setting aside a defined term, not only correcting a loose word. Presenting reading (a) as favoured by placement and calling 'zwembad' a possible drafting slip, without this definition, misstates the material for the human decision the record asks for.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Quote the art. 1.1.2 definitions of 'circulatiebaden', 'zwembaden' and 'hot whirlpools' (section 5.32.8 definitions, archived version from 12 December 2026; check the earlier version in force since 1 October 2019) and state that the defined term 'zwembad' excludes hot whirlpools, which textually supports reading (b) while the placement under the hot-whirlpool subsection supports reading (a); keep the question open for human decision.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78cb4f9a8cb1a88e68c8660a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6462a4e2b1c2cccaa5a5bd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e314e1aae33aa11d42d45f08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1247c6feb969ab80e2f4e4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-324cd789d45b6f698ef64d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a524a4fb5ada49b4727ecf03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b211a1c24fe77fe1ca8e353",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREM II art. 1.1.2 definitions for section 5.32.8: circulatiebaden, zwembaden, hot whirlpools."
+        }
+      ],
+      "unreadSources": [
+        "Earlier archived version of VLAREM II art. 1.1.2 in force between 1 October 2019 and 11 December 2026 was not compared for this item; Belgian Official Gazette text and any corrigendum not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "d315996b60b4ebf7dcc90b6cf0c503aa887344df8a8bba198d8338abbe2939c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds operators of classified baths (rubric 32.8); a construction company is concerned as builder or renovator of a pool through the operator's order.",
+        "blind": false
+      },
+      "notes": "The record's own limitations name this session (claude-w25-rev-b) and/or state earlier review conclusions, so the assessment is not blind; the law was verified independently. The article text, its placement under 'Onderafdeling 5.32.8.2.2. Hot whirlpools' and the scope article 5.32.8.1.1 (version from 9 March 2024) are accurately quoted; the omission is the art. 1.1.2 definition of 'zwembaden'. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-18d31b37-19af-41b4-af8e-3a54a04fbd28",
+      "inputSha256": "94fb74b8e2b4d74989c71ae9d70df88302c440c79197491dcecceb0f40861a9b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4c038979db98f02370a19dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cc892f45fc83f89f3ac4353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-130414d4b37045b82d239545",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-964d7cdaa6087cbe5e19ac4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-236d1a6e0ea211886920556c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c947bf759a4d40ece351b1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64355c1237098c156a1d4786",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-193d6f52d441ab3732c3f8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9d07c8c51cab214f2b9eaf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf6830a23512227aff866b4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees setting the 1 January 2025 versions (not archived)."
+      ],
+      "attestation": {
+        "propositionSha256": "94fb74b8e2b4d74989c71ae9d70df88302c440c79197491dcecceb0f40861a9b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binding Flemish rule for private heating-oil tanks; directly relevant to groundworks and paving over buried tanks in renovation work.",
+        "blind": false
+      },
+      "notes": "The record's own limitations name this session (claude-w25-rev-b) and/or state earlier review conclusions, so the assessment is not blind; the law was verified independently. Art. 6.5.3.1 § 3, the chapter scope art. 6.5.1.1, the section heading and the existing-tank rule of art. 6.5.7.1 match the archived text (versions from 1 January 2025; 13 December 2026 consolidation lists no later version). Reading § 3 as covering tanks in a pit follows the wording."
+    },
+    {
+      "propositionId": "lk-22ddbc40-4f2d-419d-809f-a4e0c8085988",
+      "inputSha256": "1e99bbf2d489fb1706d3f003e74fc40e67909f497ffc22648994d38dda6fa906",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 5.6.1.1.1 § 2 excludes short-term storage connected with transport (road, rail, inland or sea waters, air, including loading, unloading and transfer in ports, on quays or in rail yards) from the decree's requirements, except stores there intended for regular short-term storage; the record states only § 1.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the § 2 transport exclusion and its counter-exception to the scope condition or limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-406a8c8321bf296eb0375225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883cf182650ba895a87cf23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d26ecd875ff5f64e32748647",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fe4741f6beef2e9033e15ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33ad535767c2693419686cef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c010b21e46f8964f1d336461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751baa7d49015bbe83d08cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b329b7f66f0dbfae1c07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56": "ee5cd23164e7b5bda0ed4329b3219109e457d777d72ebe7531f1a4c27d799fe5"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees setting the archived versions (not archived)."
+      ],
+      "attestation": {
+        "propositionSha256": "1e99bbf2d489fb1706d3f003e74fc40e67909f497ffc22648994d38dda6fa906",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binding Flemish condition for classified stores of flammable liquids (rubric 6.4); a construction company may operate such a store or build its bund.",
+        "blind": false
+      },
+      "notes": "The record's own limitations name this session (claude-w25-rev-b) and/or state earlier review conclusions, so the assessment is not blind; the law was verified independently. Art. 5.6.1.3.6 § 4, art. 5.6.1.3.17 §§ 1, 2, 5, 6, art. 5.6.1.3.18 §§ 1, 2, 4 and art. 3.2.3.3 are accurately quoted; transitional rules complete for this paragraph. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-28b832bb-fc68-4570-963c-cd963dcc7983",
+      "inputSha256": "c362fc849213bdb1359180bd3ca05f6515352297951b9eb2d178d7055c834b80",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1634b1c944b114de6e20a7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6113cbd1-ae74-4da6-a17f-bc312d5bc5b1": "4faa56f843e72be9e14e6d64478cc04e58e5f9a4d47a39837bbe08e821154d8e"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees setting the 23 February 2017 version of art. 5.17.3.3.17 (not archived)."
+      ],
+      "attestation": {
+        "propositionSha256": "c362fc849213bdb1359180bd3ca05f6515352297951b9eb2d178d7055c834b80",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binding Flemish condition for existing stores of dangerous gases in fixed tanks operated by a company, including construction companies.",
+        "blind": false
+      },
+      "notes": "The record's own limitations name this session (claude-w25-rev-b) and/or state earlier review conclusions, so the assessment is not blind; the law was verified independently. Art. 5.17.3.3.17, 1° (marks, latest moment and exception for tanks checked at construction) matches the archived text."
+    },
+    {
+      "propositionId": "lk-290a6499-51fa-4200-9775-9b45211ccaf0",
+      "inputSha256": "c848cd01179b91b2d7e05ea40990a7ef6d4fb97c935b94841f975416e3180c23",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says later amendments were not verified; the archived Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists art. 6.9.1.1ter only as '01/10/2019 - ...' and gives the same wording, which can be recorded (a consolidation is not the Official Gazette).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Record that the 13 December 2026 consolidation shows no later version of art. 6.9.1.1ter, and add a legalValidity block.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7031adb5640329e6c78901f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c67e0db8ea46bb7d9310854e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9c123f096449e8f9ccf302e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3b915f8b49a954309af79ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Protection-zone delimitation decisions and maps (not archived); Belgian Official Gazette text not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "c848cd01179b91b2d7e05ea40990a7ef6d4fb97c935b94841f975416e3180c23",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binding Flemish prohibition on non-classified groundwater extractions and borings; relevant to construction dewatering, foundation and geothermal borings in drinking-water protection zones.",
+        "blind": false
+      },
+      "notes": "Not blind: the prepared response lists this member under knownReviewExposure. Art. 6.9.1.1ter and the chapter 6.9 scope art. 6.9.0.1 match the archived text; piezometer exception correct. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-6113cbd1-ae74-4da6-a17f-bc312d5bc5b1",
+      "inputSha256": "4faa56f843e72be9e14e6d64478cc04e58e5f9a4d47a39837bbe08e821154d8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "In art. 5.17.3.3.17, 3°, 'ter gelegenheid van dat onderzoek stelt de milieudeskundige een verslag op' follows the sentence on the thorough examination made 'bij gebrek aan bewijskrachtige documenten', so 'dat onderzoek' can be read as that thorough examination only; 4° (the operator keeps 'het verslag van onderzoek') supports the record's reading that every first examination ends in a report, but the text is not explicit.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation noting that 'dat onderzoek' in 3° may refer to the thorough examination without conclusive documents, and that 4° supports reading a report for every first examination.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1634b1c944b114de6e20a7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cbfd3493fc2fc2aa55f4602",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db41fda4fc80c77c1e860707",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8702a5aef11c0669a6e95ef2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Art. 5.17.3.1.8, § 2 periods not restated (as the record says); Belgian Official Gazette texts not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "4faa56f843e72be9e14e6d64478cc04e58e5f9a4d47a39837bbe08e821154d8e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binding Flemish condition for existing stores of dangerous gases in fixed tanks operated by a company, including construction companies.",
+        "blind": false
+      },
+      "notes": "The record's own limitations name this session (claude-w25-rev-b) and/or state earlier review conclusions, so the assessment is not blind; the law was verified independently. Deadline, content a) to c) and report with safe-use period match art. 5.17.3.3.17, 1° to 3°; art. 5.17.3.3.8 § 1 reference accurate. The unresolved 'dit besluit' date is honestly left open."
+    },
+    {
+      "propositionId": "lk-9324ce56-5e2a-4f83-8c8d-3c3d4d46f328",
+      "inputSha256": "96bd402dc394fce06ebff088bf748561c6a0395501d865170ebe01473fcdfd19",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "Energiebesluit art. 9.4.1 (archived version from 10 July 2026) provides that the requirements of Energy Decree art. 11.1/1.2 do not apply to buildings with only one of space heating, space cooling or ventilation, fixes how the nominal output referred to in art. 11.1/1.2 is calculated, and lets the minister set requirements for building automation and control systems; this bears on which systems count as systems 'as referred to in art. 11.1/1.2' for exemption c), and the record only says that further Government requirements were not assessed.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention Energiebesluit art. 9.4.1 (from 10 July 2026) in the limitation on exemption c) as relevant implementing context, without deciding whether it narrows the exemption.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e16bd475214ec7e16606597",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96c670cf8f08b43a3ea7fe58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da4e59eb4615ddfcd60b4639",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c1ca820e9c3a8c1585974f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f660237f78ba9688a5e91eb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd93079f4308aeb744242792",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6be92769453c9643f4fb0e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44a619b4a2c3fb9d46eefa4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-919799b66148ab8069308a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84df1f2cd73a65b8fa39c6ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0414579a2de727ab082964a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a2b0ecf1a126e960ee89c46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0b38dcce34c23d764697046",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.4.1, version from 10 July 2026."
+        }
+      ],
+      "unreadSources": [
+        "VLAREL art. 6, 1°, f) (recognition of the airco energy expert) not re-read for this item.",
+        "Belgian Official Gazette texts of the amending decrees (not archived; Codex consolidations read)."
+      ],
+      "attestation": {
+        "propositionSha256": "96bd402dc394fce06ebff088bf748561c6a0395501d865170ebe01473fcdfd19",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binding Flemish environmental condition on operators of classified cooling installations (and via art. 6.8.1.3 non-classified ones); relevant where a construction company operates or installs air-conditioning above 70 kW.",
+        "blind": false
+      },
+      "notes": "The record's own limitations name this session (claude-w25-rev-b) and/or state earlier review conclusions, so the assessment is not blind; the law was verified independently. Inspection duty, first inspection within twelve months, content, annex 5.16.8 and exemptions a) to c) match art. 5.16.3.3, § 3, 4° (version from 1 January 2026) and Energy Decree art. 11.1/1.2 (version 1540859 from 21 March 2026); the 12 kW to 70 kW change matches art. 3 of the decree of 12 December 2025. The undecided threshold question for exemption c) is kept open. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-d186f75b-30af-474f-8d0f-8e941f0a842d",
+      "inputSha256": "57a7a860a8fe2c789e2f2b98606f2f4ca431b4b500b66bdd8c43e088ee1336dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1634b1c944b114de6e20a7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6113cbd1-ae74-4da6-a17f-bc312d5bc5b1": "4faa56f843e72be9e14e6d64478cc04e58e5f9a4d47a39837bbe08e821154d8e"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees setting the 23 February 2017 version of art. 5.17.3.3.17 (not archived)."
+      ],
+      "attestation": {
+        "propositionSha256": "57a7a860a8fe2c789e2f2b98606f2f4ca431b4b500b66bdd8c43e088ee1336dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binding Flemish duty of the tank owner, which can be a construction company owning a gas tank at a yard.",
+        "blind": false
+      },
+      "notes": "The record's own limitations name this session (claude-w25-rev-b) and/or state earlier review conclusions, so the assessment is not blind; the law was verified independently. Art. 5.17.3.3.17, 3°, first clause matches the archived text; actor (owner) correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5799fa08152963ca262f0f36f023683f9c7cf215",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5799fa08152963ca262f0f36f023683f9c7cf215",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.9
+    }
+  ],
+  "notes": "Blind INITIAL_REVIEW from the prepared bundle fr-78ebf283-17d6-4248-b0c2-ea3041c0a5b1 and the archived sources on main. Blind true only for lk-0bb54cf8, whose own text shows no earlier review conclusion and does not name this session; the other records name this session or earlier review conclusions, or are listed in knownReviewExposure."
+}

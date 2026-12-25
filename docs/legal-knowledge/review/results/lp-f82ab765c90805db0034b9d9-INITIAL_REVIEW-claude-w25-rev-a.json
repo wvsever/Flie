@@ -1,0 +1,541 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f82ab765c90805db0034b9d9",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "5799fa08152963ca262f0f36f023683f9c7cf215",
+  "startedAt": "2026-12-25T20:45:22Z",
+  "completedAt": "2026-12-25T20:50:33Z",
+  "assigned": [
+    "lk-13ad73d3-237a-4805-87bd-f5a3e969304b",
+    "lk-162e76b4-d7f0-4d23-87bc-17a69dafc86b",
+    "lk-17203221-bdae-40c2-9801-5a1115038f3b",
+    "lk-17b38cdd-ffbc-4f15-b0b4-da57b8d51c23",
+    "lk-253dbd36-d50a-4abb-9dd2-c2369a00dde7",
+    "lk-26697241-2698-43d3-ade2-bc06a7c49b08",
+    "lk-2e850b1f-99f9-4003-a53a-a37e8a44ba48",
+    "lk-33c871f6-53f9-4d7a-9acf-0db1e10da82c",
+    "lk-43408afd-584e-4eac-81bd-cc1ace4fd191",
+    "lk-500a346e-7341-4d25-80af-94bc1fdd74cb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-13ad73d3-237a-4805-87bd-f5a3e969304b",
+      "inputSha256": "591dbf58c3590233634c32056c12f6b9aae96a91b8c97eae2194c55af45f6f72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6834de3be56f462fcd8ba52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adf5222c998169ea3903e6c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0783415fc995ea87fa41d188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14aee1e494f1d917ca142080",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the VLAREM II provisions (only the Codex Vlaanderen consolidation was read)",
+        "ISO 22475-1:2006, ISO/TS 22475-2:2006, ISO 17025 and SB260 chapter 22 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "591dbf58c3590233634c32056c12f6b9aae96a91b8c97eae2194c55af45f6f72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Geotechnical borings for soil-stability investigation are routine on Flemish construction projects; the recognised-driller requirement binds whoever has them carried out.",
+        "blind": true
+      },
+      "notes": "Annex 5.53.1 ch. 4 point 1 first sentence, VLAREL art. 6, 7° (versions 1 Jan 2026, 11 Dec 2026, 1 Jan 2027), arts. 5.55.1.2 and 6.9.1.1 and rubric 55.1 checked in the archived Codex texts (also the 13 Dec 2026 copy). The outdated '7°, c)' reference is reported as such, not corrected. No active duplicate found; lk-7535fbb8 and lk-c13acc08 state the parallel article-level rules."
+    },
+    {
+      "propositionId": "lk-162e76b4-d7f0-4d23-87bc-17a69dafc86b",
+      "inputSha256": "60374b0a3fe1dd0c012b1ae3dfd9182ca09f3b2cf02c5ee048917b436c957fba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor text and the limitations still name lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697 for point 1 of chapter 4; that record is now SPLIT and its successors are lk-13ad73d3-237a-4805-87bd-f5a3e969304b (recognised driller) and lk-17203221-bdae-40c2-9801-5a1115038f3b (staff and expert).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the references to lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697 with lk-13ad73d3-237a-4805-87bd-f5a3e969304b (and, in the limitations list, lk-17203221-bdae-40c2-9801-5a1115038f3b and lk-cceb7b8a-6c00-4faa-a499-561843c0c13e).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the VLAREM II provisions (only the Codex Vlaanderen consolidation was read)",
+        "ISO 22475-1:2006, ISO/TS 22475-2:2006 and SB260 chapter 22 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "60374b0a3fe1dd0c012b1ae3dfd9182ca09f3b2cf02c5ee048917b436c957fba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to geotechnical borings carried out for construction projects in Flanders.",
+        "blind": true
+      },
+      "notes": "Point 3 wording matches the archived annex and the 13 Dec 2026 Codex copy; one rule (normal and artesian water level). Only a stale cross-reference."
+    },
+    {
+      "propositionId": "lk-17203221-bdae-40c2-9801-5a1115038f3b",
+      "inputSha256": "6cc6f568e378a5146cbbf62ac7b4bb70229c46b56c2a22c309d3bc7d275039a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6834de3be56f462fcd8ba52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the VLAREM II provisions (only the Codex Vlaanderen consolidation was read)",
+        "ISO/TS 22475-2:2006 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6cc6f568e378a5146cbbf62ac7b4bb70229c46b56c2a22c309d3bc7d275039a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the company that carries out geotechnical borings, which may be a construction or foundation contractor.",
+        "blind": true
+      },
+      "notes": "Second paragraph of point 1 matches the archived annex; staffing and the geotechnical expert are one staffing requirement of the same paragraph."
+    },
+    {
+      "propositionId": "lk-17b38cdd-ffbc-4f15-b0b4-da57b8d51c23",
+      "inputSha256": "927526808b7fb03de22850bd62bee43e289b85755a0521c33e15a746348ff834",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-17b38cddffbcef15d0b4da57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6c0f7a3cc5db9512e8356b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09d865463330abeaba03910f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-487b00b697adf4e5c7ceeb9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d36e56dc9d1e611c8d8e99e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the VLAREM II provisions (only the Codex Vlaanderen consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "927526808b7fb03de22850bd62bee43e289b85755a0521c33e15a746348ff834",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds operators of rubric 35 mourning rooms; a construction company is not the addressee.",
+        "blind": true
+      },
+      "notes": "Art. 5.35.1.2 § 4 (version 5 March 2010), § 1 and art. 5.35.1.1 read; same wording in the 13 Dec 2026 copy. The use restriction and the separation of other funeral activities form the single rule of § 4; § 5 is the separate record lk-b2ac177a."
+    },
+    {
+      "propositionId": "lk-253dbd36-d50a-4abb-9dd2-c2369a00dde7",
+      "inputSha256": "b4f6641d4c679b9eb3ffb9e02c7a8cf389781e970326f7f20c6736270ec0ce89",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f1f4d7ddbbcae6c739923629",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25899327a8da70b915a15994",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the VLAREM II provisions (only the Codex Vlaanderen consolidation was read)",
+        "Federal pressure-equipment legislation behind the EC declaration and CE marking"
+      ],
+      "attestation": {
+        "propositionSha256": "b4f6641d4c679b9eb3ffb9e02c7a8cf389781e970326f7f20c6736270ec0ce89",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to operators of rubric 16 gas installations, which a construction company can operate at its premises.",
+        "blind": true
+      },
+      "notes": "Art. 5.16.1.3 second paragraph and art. 5.16.1.1 § 1 checked in both Codex copies; separate from the first-paragraph presumption (lk-a814782d)."
+    },
+    {
+      "propositionId": "lk-26697241-2698-43d3-ade2-bc06a7c49b08",
+      "inputSha256": "7ec5cb4a391b5c452721ecf1061d8c4831069c15580fd08fd8453d7fa7fe3d11",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-26697241269883d3ade2bc06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-304fc4986021f55039ae74ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-356339e7db841da8fc21be10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56c3bdc57df0cc3b765c7968",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e1ff4e96fbc29c823ef3fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-054c2c42b0d559d89f1089df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-381c7dbe6281b0b164472406",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the VLAREM II provisions (only the Codex Vlaanderen consolidation was read)",
+        "Directive 83/477/EEC and the 'richtlijn' referred to in annex 4.4.5"
+      ],
+      "attestation": {
+        "propositionSha256": "7ec5cb4a391b5c452721ecf1061d8c4831069c15580fd08fd8453d7fa7fe3d11",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds whoever measures asbestos duct emissions of a classified installation by the counted-fibre method; relevant only where a construction company operates such an installation.",
+        "blind": true
+      },
+      "notes": "Annex 4.4.5 part B II point 6.1 and art. 4.4.4.2 § 2 (version 1 Oct 2019) checked in both Codex copies; the gravimetric twin (part B I, 7.1) is correctly left out."
+    },
+    {
+      "propositionId": "lk-2e850b1f-99f9-4003-a53a-a37e8a44ba48",
+      "inputSha256": "2e6753a23c017534773fc559a1d8081c34e67299ff2774f7399115a043d1b9e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The record ties the rule to subrubric 53.5 but does not say that a dewatering of at most 150 m³ net a year for the uses of 53.5 outside protection zone type III is not classified (rubric 53, exception c), so subsection 5.53.6.1/1 and this paragraph do not reach it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the scope condition that the introduction to rubric 53 (exception c) leaves such small dewatering outside protection zone type III unclassified, so this paragraph does not apply to it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f3ef1699b4485562e99b58f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c6a1be363269fae2242a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-726cf1a7afb0579acacec5e1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the VLAREM II provisions (only the Codex Vlaanderen consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "2e6753a23c017534773fc559a1d8081c34e67299ff2774f7399115a043d1b9e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Permanent dewatering of existing constructions (basements, car parks) is operated or installed in construction practice.",
+        "blind": true
+      },
+      "notes": "Art. 5.53.6.1/1.2 § 2 and its transition (permitted or acknowledged before 1 July 2025: from 1 July 2026) match both Codex copies."
+    },
+    {
+      "propositionId": "lk-33c871f6-53f9-4d7a-9acf-0db1e10da82c",
+      "inputSha256": "28371d6f223b21cdf9c0a8bb5f27ddffb701974d0fa203e577a93b2449ae773f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4026e9f42b4fc21cec648144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea4f02aaa79d9a12b535ce6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e81a5ebb6b77c37ef6410193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8f37c4ff8928518442c92f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adf02303995314f3cfe5c9de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29bbad36c11baa6c20d044f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad42f094a977d869041f4ce8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d83190e145aa5bb85c4c22a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6ce3226f9fa938ac4d45fbe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Detailed map of the areas designated by the ministerial decree of 19 May 2025 (only the small Gazette map is archived)",
+        "Belgian Official Gazette text of the VLAREM II provisions (only the Codex Vlaanderen consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "28371d6f223b21cdf9c0a8bb5f27ddffb701974d0fa203e577a93b2449ae773f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "New or fully renewed gravity drainage of land is built by construction companies in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 5.53.6.1/2.1-2.2 (version 6 Oct 2024), subrubric 53.3 and the rubric 53 exemptions (annex 1 version 3 Nov 2026) and the designation decree checked; the explanatory report is labelled as such."
+    },
+    {
+      "propositionId": "lk-43408afd-584e-4eac-81bd-cc1ace4fd191",
+      "inputSha256": "0648d11d5a3671b4e13cf66652c0e743b1ff1fe94053ec229e10bf312aff4d84",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The list of the other rules of § 3 names this record itself (lk-43408afd-584e-4eac-81bd-cc1ace4fd191) as one of the other records.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Drop the self-reference from the list of sibling records.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c2759759b4315dd5594c710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-189d62bb323299464c6216da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-086976b085a6314103af797c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ef432f0721bdec21c046588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the VLAREM II provisions (only the Codex Vlaanderen consolidation was read)",
+        "Soil Decree of 27 October 2006 and the VLAREBO decisions of 14 December 2007 and 27 October 2006"
+      ],
+      "attestation": {
+        "propositionSha256": "0648d11d5a3671b4e13cf66652c0e743b1ff1fe94053ec229e10bf312aff4d84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction dewatering of subrubric 53.2 is operated by construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 5.53.6.1.1 and 5.53.6.1.3 § 3 first sentence with 1°-4° (version 8 April 2025) checked in both Codex copies. Dependency lk-46f3dd8f bound at its current main digest.",
+      "dependencyDigests": {
+        "lk-46f3dd8f-b598-4fd2-b3b3-5a151f870de9": "7e11820edcdba2b7b78c91b19b5355b5d769bf91486316c1e23ebf582cc47f8e"
+      }
+    },
+    {
+      "propositionId": "lk-500a346e-7341-4d25-80af-94bc1fdd74cb",
+      "inputSha256": "c34159bd2f7d0f5511e7fd3092f04fb544b02cfac1a1d8ccb9d28d5b5b756a2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8a3063657d44c3313626995d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9594fc4aefe84d6c98cbbaec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d3453c245856b65012f9482",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the VLAREM II provisions (only the Codex Vlaanderen consolidation was read)",
+        "VLAREM II annex 2C (list of hazardous substances)"
+      ],
+      "attestation": {
+        "propositionSha256": "c34159bd2f7d0f5511e7fd3092f04fb544b02cfac1a1d8ccb9d28d5b5b756a2e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Discharge of dewatering water from construction dewatering is a construction-site activity.",
+        "blind": true
+      },
+      "notes": "Art. 4.2.9.1 §§ 1 and 3, 1° (version 8 April 2025) checked in both Codex copies; 2°-4° are other records."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5799fa08152963ca262f0f36f023683f9c7cf215",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5799fa08152963ca262f0f36f023683f9c7cf215",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.6
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  }
+}
