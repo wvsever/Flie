@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-683f8345-7219-4faf-9907-2b8b9d22f592",
+  "propositionDigest": "a1d868cfc0b05297427878214101ce1f5beb6212b1ffca9890221e41925f0a75",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "brussels-roadworks-delegation-ministerial-decree-2019-04-04": "ff0df0360598f44438dd44063f726fcf979ef7be5a88ce7fb63d9bda33d98faa",
+    "brussels-public-road-works-ordinance-2018-recopy-2026-12": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f",
+    "be-2025004846-gazette-article": "d7189ba7d0ccd7f3718c632bc1df189b6e3d54fad1caf3b11e746641ce4d0075",
+    "be-2024011752-gazette-article": "f58c4c90c0d2662f10b8e5e69de02fb0504d0504f9ca942b59150fab2ccc1aa8",
+    "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+    "flemish-soil-decree-2006": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+    "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+    "ovam-vlarem-i-annex1-2015-05-31": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8",
+    "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-25",
+  "reviewerSession": "claude-20261225-fv1739",
+  "resultReference": "docs/legal-knowledge/review/results/lp-9b40ff1a552fc851754c0591-FINAL_REVIEW-claude-20261225-fv1739.json",
+  "resultSha256": "b9d61c4630069b4024db068095a899790fe80bc80b008ee1e02ecea86ee2360a",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "INDEPENDENT_ACCEPTANCE",
+  "dimensions": {
+    "correctness": {
+      "value": "CORRECT",
+      "rationale": "Every statement matches the quoted text; the remaining remarks are minor and do not change the rule.",
+      "reviewedScope": "All statements of this record against each quoted passage and the neighbouring articles.",
+      "evidenceRefs": ["e2", "e3", "e12"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Related rules that bear on the aid are not all archived; the record names them.",
+      "reviewedScope": "All statements of this record against each quoted passage and the neighbouring articles.",
+      "evidenceRefs": ["e2", "e3", "e12"],
+      "missingSources": [
+        "Brussels Government decree of 14 February 2019 on the flat-rate compensation (not archived)",
+        "Act of the Director-General of 25 March 2025, NUMAC 2025002689 (not archived; only seen in an archived list)"
+      ]
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The rule itself is quoted; some related acts are not archived.",
+      "reviewedScope": "All statements of this record against each quoted passage and the neighbouring articles.",
+      "evidenceRefs": ["e2", "e3", "e12"],
+      "missingSources": [
+        "Brussels Government decree of 14 February 2019 on the flat-rate compensation (not archived)",
+        "Act of the Director-General of 25 March 2025, NUMAC 2025002689 (not archived; only seen in an archived list)"
+      ]
+    },
+    "legalForce": {
+      "value": "UNKNOWN",
+      "rationale": "The 2025 decree is in force since 2 July 2025. It neither repeals nor mentions the 2019 decree, so whether that decree still applies is UNKNOWN.",
+      "reviewedScope": "Start and end of both ministerial decrees.",
+      "evidenceRefs": ["e10", "e13", "e14"],
+      "missingSources": [
+        "A text that states whether the 2019 decree still applies beside the 2025 decree"
+      ]
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "The addressee and region follow from the text; the survival of the 2019 decree is UNKNOWN.",
+      "reviewedScope": "The scenario named here; no real company was assessed.",
+      "evidenceRefs": ["e2", "e3", "e12"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "The Director-General of Brussels Economy and Employment (Bruxelles Economie et Emploi), Brussels regional public service.",
+        "jurisdiction": "BE-BRU",
+        "facts": [
+          "The Brussels ministerial decree of 18 June 2025 (arts. 3 and 9) gives this power to the Director-General in the Brussels-Capital Region from 2 July 2025. Whether the 2019 decree still applies beside it stays UNKNOWN."
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One rule for one addressee.",
+      "reviewedScope": "All statements of this record against each quoted passage and the neighbouring articles.",
+      "evidenceRefs": ["e2", "e3", "e12"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "No other current record that cites the same passages states this rule; the related records state other paragraphs, powers or rows.",
+      "reviewedScope": "Current records that cite the same main passages.",
+      "evidenceRefs": ["e2", "e3", "e12"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Actor, action, conditions and limits fit together.",
+      "reviewedScope": "All statements of this record against each quoted passage and the neighbouring articles.",
+      "evidenceRefs": ["e2", "e3", "e12"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "The aid goes to shops beside road works; the rule concerns the powers of the administration, not a duty of the contractor.",
+      "reviewedScope": "Construction companies in Belgium.",
+      "evidenceRefs": ["e2", "e3", "e12"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "MISSING_CONDITION"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "MISSING_CONTEXT"
+    },
+    {
+      "findingId": "f3",
+      "subcode": "MISSING_SOURCE"
+    }
+  ]
+}

@@ -69,6 +69,10 @@ test('a hired machine, and things handed to a worker once the company turns it o
   await expect(page.getByRole('article', { name: 'Still on hire' })).toContainText(
     '2 days: €290.00',
   );
+  await page.getByLabel('Where', { exact: true }).selectOption('');
+  await expect(page.getByRole('article', { name: 'Check what is there' })).toContainText(
+    'Mini digger (demo)',
+  );
   await expectNoAxeViolations(page);
 
   await page.goto('/worker-items');
@@ -100,10 +104,13 @@ test('a theft with a photo and a summary, and the products on board of a van', a
   await page
     .getByLabel('Add a photo')
     .setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: PNG });
-  await expect(page.getByRole('status')).toContainText('Photo saved.');
+  await expect(page.getByRole('status').filter({ hasText: 'Photo saved.' })).toBeVisible();
   const sheet = page.getByRole('article', { name: 'Summary for the insurer' });
   await expect(sheet.getByRole('img')).toHaveCount(1);
   await expect(sheet).toContainText('Two drills gone.');
+  const letter = page.getByRole('article', { name: 'Letter: report to the insurer' });
+  await expect(letter).toContainText('Two drills gone.');
+  await expect(letter).toContainText('Photos enclosed: 1.');
   await expectNoAxeViolations(page);
 
   const made = await page.evaluate(async () => {

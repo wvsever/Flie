@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-8af354ae-d323-4ab8-ac6e-2b9b836c3036",
   "kind": "threshold",
   "title": "Flemish low-emission zones, access stages under the 2023 wording (government decree of 26 February 2016, art. 2 § 1 as replaced by the decree of 22 September 2023; historical wording, applicable from 27 April 2024 to 14 December 2025): for M and N vehicles diesel Euro 5/V or petrol and natural gas Euro 2/II from 1 January 2020 to 31 December 2025, then diesel Euro 6/VI or petrol and gas Euro 3/III in 2026 and 2027 (in 2027 for listed M classes and N), diesel Euro 6d (M1, M2 class III or B, N) or Euro VI (buses and coaches of class III or B, N) and petrol or gas Euro 4 from 2028 to 2030, stricter steps from 2031 to 2034 and Euro VIe for heavy buses, N2 and N3 from 2035; for T vehicles stage IIIb until 31 December 2025, stage IV from 2026 and stage V from 2028; always admitted: electric and hydrogen vehicles (plug-in hybrids no longer), mobile cranes under art. 1 § 2, 74 of the royal decree of 15 March 1968, T under 130 kW until 31 December 2030 and other listed groups; LPG, natural gas and bio-ethanol count as petrol and hybrids are judged on their combustion engine; the decree of 28 November 2025 replaced § 1 again from 15 December 2025, keeping only the stages to 2019 and from 1 January 2020, so none of the stages from 2026 ever applied",
@@ -288,6 +288,7 @@
     "Quoted from the Codex Vlaanderen copy of the Flemish government decree of 22 September 2023 (source flemish-lez-amendment-decree-2023-09-22, Codex document 1038882). The version dates the check prints are Codex's article-version dates; they are the dates the amendments took effect in the consolidated decree, not dates read from a Gazette.",
     "Only some rows of the 2023 § 1 are quoted; points 2°, d) and f) list further vehicle classes, and points b) to j) of 4° the social and disability exemptions (now in lk-cd79b01a-eebc-4ca1-b72f-0ef742478cc3 in their 2025 wording). The wording in force from 15 December 2025 is lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a; the 2017 wording it replaced is lk-e0d92153-7351-4c90-af85-44b80950ee16 (M and N), lk-bffff4e5-fd40-4d86-8b02-deca459886f3 (T) and lk-676dac31-6049-4efc-8015-6664d1c266d2 (always admitted). The amending decree itself is lk-5f794f4e-13c4-4abd-ba45-8a930abeb0d3.",
     "A pending annulment action against the decree of 28 November 2025 is recorded in Codex metadata (see lk-bafa4bb9-15fd-487e-9d5b-351d96a5b223); what an annulment would mean for the 2023 stages was not examined. Municipal regulations (Ghent, Antwerp) may have announced dates based on the 2023 wording; they were not read here. Flie ships no zone criteria (ADR 0035); this is history and context for a company that records LEZ facts per vehicle.",
+    "LR5 improvement 2026-12-25: split into lk-76c807dd-9df4-4d7c-98b5-a226f334174b, lk-307e7e57-9e3d-491c-a35d-11b6410f0aef, lk-81e0bab0-38ba-4889-8a90-c2e98896e33e, lk-8ef552e0-68e2-417e-982f-d0d38536c638: conditions for M and N (2°), conditions for T (3°), vehicles always admitted (4°, complete list a) to l) plus points m) and n) added by the decree of 26 April 2024) and the fuel and hybrid rule (second paragraph), each with the period 27 April 2024 to 14 December 2025. The original text is kept for history and must not be used.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -298,14 +299,15 @@
       "report": "docs/legal-knowledge/research-results/p1-111-115-followup.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
-    "propositionSha256": "3bd98c2edc7a9dfbcccc914cf9fa6c520b1b9a731416047cc3fc65339b69a1af",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read art. 2 § 1 as replaced by the decree of 22 September 2023 row by row, and the decree of 28 November 2025; the stages for M, N and T, the always-admitted list without plug-in hybrids and the period 27 April 2024 to 14 December 2025 are as stated, and no stage from 2026 took effect. It is history, kept beside the successor proposition named in the limitations; Flie ships no zone criteria."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining separately numbered and separately amendable points of art. 2 § 1 in the 2023 wording: the M and N conditions (2°), the T conditions (3°), the always-admitted vehicles (4°, only partly listed here and completed by points m) and n) in 2024) and the fuel and hybrid rule (second paragraph). Original meaning and history are kept.",
+    "successorIds": [
+      "lk-76c807dd-9df4-4d7c-98b5-a226f334174b",
+      "lk-307e7e57-9e3d-491c-a35d-11b6410f0aef",
+      "lk-81e0bab0-38ba-4889-8a90-c2e98896e33e",
+      "lk-8ef552e0-68e2-417e-982f-d0d38536c638"
+    ]
   }
 }

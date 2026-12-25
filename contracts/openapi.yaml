@@ -1884,7 +1884,8 @@ paths:
       description: >-
         version is the claim's version read; a repeat of the same save answers alike, another stored version is 409
         stale-version. No lines removes the statement. The values are the office's own; nothing is compared with the
-        quotation and nothing is sent to the authority.
+        quotation and nothing is sent to the authority. acceptedCents notes what the authority's record accepts for a
+        line; it changes no claim amount.
       requestBody:
         required: true
         content:
@@ -25109,6 +25110,11 @@ components:
         revisionBaseCents:
           type: [integer, 'null']
           description: For a revision only, the amount the coefficient applies to; the line holds the difference.
+        acceptedCents:
+          type: [integer, 'null']
+          minimum: -100000000000
+          maximum: 100000000000
+          description: What the authority's record accepts for this line without VAT; null when no correction is noted.
     CertificateKind:
       type: string
       enum:

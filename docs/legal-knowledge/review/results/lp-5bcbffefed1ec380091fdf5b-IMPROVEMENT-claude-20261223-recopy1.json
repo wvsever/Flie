@@ -1,0 +1,419 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5bcbffefed1ec380091fdf5b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-recopy1"
+  },
+  "baseCommit": "50a8115df319aca1bd0c891cb6ed0744579c738e",
+  "startedAt": "2026-12-25T11:10:00Z",
+  "completedAt": "2026-12-25T13:11:19Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "be-2025004846-gazette-article",
+      "sourceSha256": "d7189ba7d0ccd7f3718c632bc1df189b6e3d54fad1caf3b11e746641ce4d0075"
+    },
+    {
+      "sourceId": "brussels-planning-code-cobat-2004-recopy-2026-12",
+      "sourceSha256": "bb50f23a0706d3a07651971bbcb1d0b7a3967b8473395dba05d260aac688ba7d"
+    },
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "sourceSha256": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f"
+    },
+    {
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "sourceSha256": "ff0df0360598f44438dd44063f726fcf979ef7be5a88ce7fb63d9bda33d98faa"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8"
+    }
+  ],
+  "assigned": [
+    "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f",
+    "lk-7016b71a-2f4a-42a2-af92-000000000111",
+    "lk-a3b802ef-1f73-4246-a2e8-dea784f72702",
+    "lk-bbfa0f92-4dcf-410b-92bd-001784cbc984"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f",
+      "inputSha256": "8c5fe61edec25b2b5a80aacfa0c1b476393de463a097d1752d08f70babec4c79",
+      "outputSha256": "6bade2e9db13a4a15b1b60e267dafef82e37cb2a2dc663186208caf83506f86e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "For the 450-day case the record omits art. 175/12 § 1, third paragraph (in force since 1 September 2019, passage p-197bb3f6cd0b9fa0383cb3a4): when, after the impact study is closed, the applicant announces under art. 175/11, 2° that the application will be amended, the period for issuing the permit is suspended from that announcement until the amendments are filed, which may take up to six months. The timing entry says that the periods are subject to the extensions and suspensions listed in the exceptions and dates the deemed refusal from there. For an impact-study project it therefore gives a deemed refusal, and a start of the thirty-day appeal of art. 188/1, that can be months too early. The art. 177/1 suspension that is listed is a different rule with its own trigger and end. No other record in the corpus mentions art. 175/12.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception with a quotation of art. 175/12 § 1, third paragraph, and name it in the timing entry.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The suspension of art. 175/12 § 1, third paragraph, is added as an exception with quotations and named in the default timing.",
+          "resolutionEvidence": ["e29", "e30", "e31", "e32", "e33", "e34"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/3/text",
+          "explanation": "The text says only that the period is suspended on an amendment. Under arts. 177/1 § 6 and 191 § 5 a more than minor amendment ends the suspension and the whole decision period starts anew from the new acknowledgement. The linked record on art. 177/1 says so; the linked record on art. 191 does not.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Say in one sentence that a full new period runs after a more than minor amendment.",
+          "evidenceIds": ["e9", "e10"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The exception on amendments now says that the period starts anew after a more than minor amendment, with quotations of arts. 177/1 § 6 and 191 § 5.",
+          "resolutionEvidence": ["e29", "e30", "e31", "e32", "e33", "e34"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title sentence is broken: \"the period may be extended by thirty days around the summer holidays is extended by the days of delay when the fire service sends its opinion late\". The meaning can only be recovered from the exceptions.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Put a comma and \"it\" between the two rules: \"… around the summer holidays, it is extended by the days of delay …\".",
+          "rootCause": "OTHER",
+          "resolutionNote": "The title sentence is repaired.",
+          "resolutionEvidence": ["e29", "e30", "e31", "e32", "e33", "e34"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The limitation names the SHA-256 35ad18cc… of the earlier copy, while the evidence binds the new copy bb50f23a…. The last limitation explains this, so nobody is misled about the text.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the hash of the copy that is now quoted.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The first limitation now names the hash of the copy that is quoted.",
+          "resolutionEvidence": ["e29", "e30", "e31", "e32", "e33", "e34"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-197bb3f6cd0b9fa0383cb3a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cae5599ca4090f82e80d280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdbf8898f370633049a6a5f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e30bc7d353ac0c5c8c47970d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000111",
+      "inputSha256": "c789c4bc5ad483962d760e5b6639df2c9e1d5664a4d5b15de5b519100cb8627b",
+      "outputSha256": "85b6f608ad50f93a3bb56c8ecace994816ff00759243c1e3724775c566122093",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The general rules at the front of the archived VLAREM I list are not mentioned. The capacities of several activities of the same rubric in one establishment or place are added together, and research, development and the testing of new products are deemed not classified under a rubric marked X or Y. The first rule can decide whether the 200 kW threshold is passed. Footnote 4 of Annex I takes over only the remarks in the description of the rubrics, so whether these general rules also count for the soil investigation category is UNKNOWN.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e17"],
+          "proposedCorrection": "Add a limitation that names these general rules and says that their effect on the soil investigation category is UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Two limitations are added: the general rules at the front of the VLAREM I list, whose effect on the category is UNKNOWN, and the separate duty of owners under art. 31 of the Soil Decree.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 31 of the Soil Decree puts a separate duty, with its own final dates for categories A and B, on owners of risk land without an exploratory investigation. The limitations name the transfer, closure and bankruptcy rules but not this one. The record does not claim to list every duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Name art. 31 of the Soil Decree among the rules that are not restated here.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Two limitations are added: the general rules at the front of the VLAREM I list, whose effect on the category is UNKNOWN, and the separate duty of owners under art. 31 of the Soil Decree.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The content of the rubric heading and points was read in an unofficial consolidation published by OVAM. The record says so, and the category itself comes from VLAREBO.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e17"],
+          "missingSource": "Official text of the VLAREM I list as it stood on 31 May 2015 (not archived)",
+          "resolutionNote": "The official text of the VLAREM I list of 31 May 2015 is not archived. The first limitation says so; the category itself comes from VLAREBO.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The value 2026-12-06 is the start of the newest version of art. 62. As the note itself says, that change concerns only the other classification list and the words on Annex I stayed the same, so nothing in this rule began on that day. The note discloses this, but the bare date can mislead. The sister record on points b) to d) uses 2024-02-12, the start of the archived version of art. 21.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e12"],
+          "proposedCorrection": "Use 2024-02-12 with e3 (art. 21), as in the sister record on points b) to d), and keep the note that an earlier version may have applied.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The start date is now 12 February 2024, from the archived version of art. 21. The two archived versions of art. 62 were compared: only the words on the other classification list changed on 6 December 2026.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-a3b802ef-1f73-4246-a2e8-dea784f72702",
+      "inputSha256": "d3afe3c3f8320d3c34d7480d3793e074370005ad920a8970d9b665fd30c46512",
+      "outputSha256": "1b1fa2fb71d9901527178096f10eb6f9c3de553533782be68efcd25addf01b52",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "evidenceIds": ["e5", "e18"],
+          "explanation": "The text ties the signing words for absence to the 2025 decree alone. Art. 8, second paragraph, of the 2019 decree has the same rule: the replacing official puts \"pour le Directeur général, absent\" above the grade and signature. The recovery power in this record rests on the 2019 decree, so the rule of that decree is the relevant one, and the text suggests a difference between the decrees that does not exist.",
+          "proposedCorrection": "Say that both decrees require it (2019 decree, art. 8, second paragraph; 2025 decree, art. 5) and quote the second paragraph of art. 8 of the 2019 decree.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The condition on replacement now names the acting official and the case of being prevented, and quotes the signature words of both decrees (2019 decree, art. 8; 2025 decree, art. 5).",
+          "resolutionEvidence": ["e25", "e26", "e27"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "evidenceIds": ["e5", "e17"],
+          "explanation": "Both decrees name two officials: the one who acts in the post of the holder (\"chargé de la suppléance de la fonction du titulaire\"; \"met de waarneming van het ambt van de titularis is belast\") and the one who replaces the holder during a temporary absence or when the holder is prevented. The text names only the replacement during a temporary absence. The quotations are complete, so the omission is visible.",
+          "proposedCorrection": "Name the acting official as well, and add \"or when prevented from acting\".",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The condition on replacement now names the acting official and the case of being prevented, and quotes the signature words of both decrees (2019 decree, art. 8; 2025 decree, art. 5).",
+          "resolutionEvidence": ["e25", "e26", "e27"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e5", "e7"],
+          "explanation": "Arts. 8 and 11 of the 2019 decree make replacement and onward delegation subject to the Brussels Government decree of 25 March 1999 on signing powers in financial matters. The record does not mention that condition outside the quotations, and does not say that the 1999 decree is not archived and was not read. The preamble of the 2025 decree cites a decree of 12 November 2020 on delegation of powers instead; its effect on the 1999 decree could not be checked.",
+          "proposedCorrection": "Add to condition 4 that this happens under the decree of 25 March 1999, and add a limitation that this decree and the decree of 12 November 2020 are not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "missingSource": "Brussels Government decree of 25 March 1999 on delegation of signing powers in financial matters",
+          "resolutionNote": "The condition on passing on powers names the decree of 25 March 1999, and a limitation says that this decree and the decree of 12 November 2020 are not archived.",
+          "resolutionEvidence": ["e25", "e26", "e27"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/conditions/1",
+          "evidenceIds": ["e4", "e15", "e16"],
+          "explanation": "The short description of the businesses leaves out that agency workers and students are not counted and that public companies and some other undertakings are excluded (art. 84, § 1). This does not change who may carry out the recovery.",
+          "proposedCorrection": "Optional: add \"temporary agency workers and students are not counted\" and name the excluded undertakings.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The description of the businesses now names the workers who are not counted, the excluded undertakings and the power to exclude sectors, with quotations of art. 84, § 1.",
+          "resolutionEvidence": ["e25", "e26", "e27"]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "explanation": "The record says only for the 2025 decree (art. 5) that a replacement signs with words saying that the Director-General is absent. Art. 8, second paragraph, of the 2019 decree requires the same (\"pour le Directeur général, absent\"). Nothing stated is wrong, but a reader may think the 2019 decree has no such rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "State that a replacement signs with words saying that the Director-General is absent under both decrees (2019 decree, art. 8; 2025 decree, art. 5).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The condition on replacement now names the acting official and the case of being prevented, and quotes the signature words of both decrees (2019 decree, art. 8; 2025 decree, art. 5).",
+          "resolutionEvidence": ["e25", "e26", "e27"]
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "The description of who can get the aid leaves out the third paragraph of art. 84, § 1: public undertakings and undertakings with a task of general interest, those with a non-commercial social purpose, and those publicly funded above the stated share are excluded, and the Government may exclude sectors. It bears on the aid, not on the delegated power that this record states; the limitation that arts. 84 to 86 set the conditions of the aid bounds it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add that art. 84, § 1, third paragraph, excludes some undertakings and lets the Government exclude sectors.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The description of the businesses now names the workers who are not counted, the excluded undertakings and the power to exclude sectors, with quotations of art. 84, § 1.",
+          "resolutionEvidence": ["e25", "e26", "e27"]
+        },
+        {
+          "id": "f7",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The decree of 14 February 2019 and the act of 25 March 2025 are not archived. The record says so and keeps the point UNKNOWN. The remark that a contractor can only refer a shopkeeper to the administration has no quoted source.",
+          "resolution": "BOUNDED",
+          "missingSource": "Brussels Government decree of 14 February 2019 on the flat-rate compensation (not archived); Act of the Director-General of 25 March 2025, NUMAC 2025002689 (not archived; only seen in an archived list)",
+          "resolutionNote": "The missing decrees, the act and the ordinance are not archived. The limitations say so and keep the points UNKNOWN.",
+          "resolutionEvidence": ["e25", "e26", "e27"]
+        },
+        {
+          "id": "f8",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "explanation": "The rules of the 2025 decree on replacement, superiors, sub-delegation, signature and the minister's right to take over a file are attached to \"the same powers\", while the record itself says that the 2025 decree does not name carrying out the recovery. The last condition and the first limitation (UNKNOWN since 2 July 2025) prevent a wrong conclusion.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e17", "e20"],
+          "proposedCorrection": "Say that the 2025 rules apply to this power only if it still exists under that decree, which is UNKNOWN.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The last condition now says that the rules of the 2025 decree apply to this power only if it still exists under that decree, which is UNKNOWN.",
+          "resolutionEvidence": ["e25", "e26", "e27"]
+        },
+        {
+          "id": "f9",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "The ordinance of 8 October 2015 on withholding and recovering subsidies governs the recovery and was not available. The record says so.",
+          "resolution": "BOUNDED",
+          "missingSource": "Brussels ordinance of 8 October 2015 on withholding and recovering subsidies (not archived)",
+          "resolutionNote": "The missing decrees, the act and the ordinance are not archived. The limitations say so and keep the points UNKNOWN.",
+          "resolutionEvidence": ["e25", "e26", "e27"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61e0b2fe9401e92b4d4c3984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ae87e5cc3a63808568a17ee",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-bbfa0f92-4dcf-410b-92bd-001784cbc984",
+      "inputSha256": "8ae49b199ededb3c1557ba0919d38cd477b5dd82d14753fcce25dc5382430ab9",
+      "outputSha256": "79053cbb809c6c7937acd03e7f5e2deaf349de779fadc0a03ee24191086a2dda",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "The record limits the duty to annex A projects. Under art. 175/21 § 2, second paragraph (passage p-e2935b3554a9df53d7a722a2 of the new copy), when the Government orders a study for an annex B project the procedure continues under arts. 175/5 and following, and that includes art. 175/7. The applicant of such a project therefore also bears the cost and is bound in the contract. The title and the condition leave that applicant out, although the cost falls on that applicant. The sister records on arts. 175/5 (lk-d10a5c87) and 175/8 (lk-be573282) already state both cases.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Use the condition of lk-d10a5c87 with quotations of art. 175/21 §§ 1 and 2, and adapt the title and the actor.",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The art. 175/21 route for annex B projects is added to the condition, the title and the actor, with quotations.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 205 § 2 exempts a permit application from the impact assessment formalities after an assessed planning certificate. Without a study there is no cost. The sister records state this exception; this record has no exception.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 205 § 2 exception as in lk-d10a5c87.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The art. 205 § 2 exemption is added as an exception, as in the sister records.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The quotations still cite the earlier copy, which has lost characters; the four quoted passages themselves are intact and equal the new copy. The limitation that the quotations keep U+FFFD characters is not true for these four.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite brussels-planning-code-cobat-2004-recopy-2026-12 and drop the limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The quotations now cite the readable copy and the limitation on lost characters is removed.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c6dada2869b25d7df4ba84df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b30b4a2b7a457310c52c1338",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2935b3554a9df53d7a722a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a6ac01a69d6f69ae2216960",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-4d9c530f-3740-446f-8faa-628a4e52035e",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema and archived evidence valid for every record"
+    },
+    {
+      "command": "validate.history fr-128c87dd-de49-49ee-9094-50e69a6bd6d1",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "only the required improvement chain is noted, which this result supplies"
+    }
+  ]
+}

@@ -17,6 +17,20 @@ def http(code, body=b"", headers=None):
     return urllib.error.HTTPError("https://api.github.com/example", code, "", headers or {}, io.BytesIO(body))
 
 
+class WorkerCheckoutTests(unittest.TestCase):
+    def test_stalled_checkout_cannot_occupy_the_only_worker(self):
+        workflow = Path(__file__).resolve().parents[1] / "workflows/merge-queue.yml"
+        checkout = workflow.read_text().split("- uses: actions/checkout@", 1)[1].split("\n      - ", 1)[0]
+        for setting in ("timeout-minutes: 5", "GIT_HTTP_LOW_SPEED_LIMIT: '1000'", "GIT_HTTP_LOW_SPEED_TIME: '60'"):
+            self.assertIn(setting, checkout)
+
+    def test_stalled_checkout_cannot_use_up_a_ci_job(self):
+        workflow = Path(__file__).resolve().parents[1] / "workflows/ci.yml"
+        shared = workflow.read_text().split("\nenv:\n", 1)[1].split("\njobs:\n", 1)[0]
+        for setting in ("GIT_HTTP_LOW_SPEED_LIMIT: '1000'", "GIT_HTTP_LOW_SPEED_TIME: '60'"):
+            self.assertIn(setting, shared)
+
+
 class ReservationTests(unittest.TestCase):
     def setUp(self):
         self.now = datetime.datetime(2026, 12, 20, 10, 4, 45, tzinfo=datetime.timezone.utc)

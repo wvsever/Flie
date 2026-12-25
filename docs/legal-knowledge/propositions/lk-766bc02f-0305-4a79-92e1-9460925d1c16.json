@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-766bc02f-0305-4a79-92e1-9460925d1c16",
   "kind": "obligation",
   "title": "COBRACE art. 3.2.18: the LEZ fine is owed by the driver at the time of the facts, presumed until proof to the contrary to be the person in whose name the vehicle is registered; to rebut the presumption that person must also give the driver's identity; the registration holder remains jointly liable when the driver is insolvent, in a listed social situation or has not paid in time; where a legal person contests the presumption, its legal representatives must identify the driver or, failing that, the natural person responsible for the vehicle",
@@ -89,7 +89,8 @@
     "Justel amendment markers such as '[3 … ]3' are part of the quoted text.",
     "Possible Flie function (E3): the existing vehicle assignment history could help the office identify who drove a company vehicle at a given time; disclosing a worker's identity to an authority is a personal-data decision for the company and must stay a manual office action.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
-    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from brussels-air-climate-energy-code-2013 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed."
+    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from brussels-air-climate-energy-code-2013 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed.",
+    "LR5 improvement 2026-12-25: split into lk-fdfe970a-5fb5-4110-a0cd-d06b11ae2416, lk-0907a324-b017-4024-869e-d5c3020145be, lk-6ac4eec3-29f2-48af-ad31-cc889aeb66c3 after blind Opus reviews (claude-w25-rev-a, claude-w25-rev-b, final review of package lp-4e532aef85168e43980bbe36, and the earlier reviews named in the IMPROVEMENT result) found the record compound; the successors state the debtor and the presumption, the joint liability of the registration holder, and the identification duty of a legal person's representatives. The original text is kept for history."
   ],
   "secondOpinions": [
     {
@@ -99,5 +100,14 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining three rules of COBRACE art. 3.2.18 with different actors and consequences: the debtor of the fine with the rebuttable presumption (§ 1, first and second paragraphs, and § 2), the joint liability of the registration holder (§ 1, third paragraph) and the identification duty of a legal person's representatives (§ 3); blind Opus reviews claude-w25-rev-b (final) and claude-w25-rev-a (initial) (SPLIT) asked for separate records. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-fdfe970a-5fb5-4110-a0cd-d06b11ae2416",
+      "lk-0907a324-b017-4024-869e-d5c3020145be",
+      "lk-6ac4eec3-29f2-48af-ad31-cc889aeb66c3"
+    ]
+  }
 }

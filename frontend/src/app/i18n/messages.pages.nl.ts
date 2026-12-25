@@ -1671,6 +1671,19 @@ export const pagesNl: PageMessages = {
   'claimStatement.signature': 'Naam en handtekening van de aannemer:',
   'claimStatement.source':
     'Koninklijk besluit van 14 januari 2013, art. 95, § 1; geen specialist heeft dit nagekeken. De overheid kijkt de staat na en kan hem verbeteren. Je opdrachtdocumenten kunnen een andere vorm vragen.',
+  'claimAccepted.title': 'Wat de overheid aanvaardde',
+  'claimAccepted.hint':
+    'De overheid kan je staat verbeteren. Haar proces-verbaal vermeldt welke werken zij aanvaardt en welk bedrag volgens haar verschuldigd is; zij vraagt je een factuur voor dat bedrag (koninklijk besluit van 14 januari 2013, art. 95, § 2). Vul alleen de regels in die zij verbeterde, zonder btw. Je schuldvordering en het document blijven zoals ze zijn.',
+  'claimAccepted.line': '{name}: gevraagd {amount}, aanvaard (€)',
+  'claimAccepted.bad': 'Vul een bedrag in, bijvoorbeeld 1250,00.',
+  'claimAccepted.less': '{amount} minder dan gevraagd',
+  'claimAccepted.more': '{amount} meer dan gevraagd',
+  'claimAccepted.same': 'evenveel als gevraagd',
+  'claimAccepted.none': 'Geen verbetering genoteerd.',
+  'claimAccepted.total':
+    'Met de andere regels zoals gevraagd is {amount} aanvaard: {difference}. Vergelijk dit met het bedrag in het proces-verbaal.',
+  'claimAccepted.save': 'Verbeteringen opslaan',
+  'claimAccepted.saved': 'Verbeteringen opgeslagen; de schuldvordering zelf blijft {amount}.',
   'tender.title': 'Openbare aanbesteding',
   'tender.intro':
     'Voor een offerte die u bij een overheid indient. Neem de dagen over uit de uitnodiging en de brieven, en Flie berekent voor elke stap de laatste dag. Flie dient geen offerte in, verstuurt niets en noemt geen enkele prijs normaal.',
@@ -7788,6 +7801,17 @@ export const pagesNl: PageMessages = {
   'priceRevision.same': 'De prijs verandert niet.',
   'priceRevision.weights': 'De twee gewichten zijn samen meer dan 1. Kijk ze na in uw contract.',
   'priceRevision.incomplete': 'Vul de prijs, beide gewichten en de indexwaarden die meetellen in.',
+  'priceRevision.line.link': 'Een prijsherziening voor deze factuur berekenen',
+  'priceRevision.line.title': 'Op de ontwerpfactuur zetten',
+  'priceRevision.line.notDraft': 'Dit is geen ontwerpfactuur meer, dus er kan niets meer bij.',
+  'priceRevision.line.nothing':
+    'Zodra de berekening een verschil geeft, kun je het hier toevoegen.',
+  'priceRevision.line.amount': 'Toe te voegen regel: {amount}, exclusief btw',
+  'priceRevision.line.hint':
+    'Voegt één regel toe met alleen het verschil. De prijs zelf moet al op deze of een vroegere factuur staan. Kijk daarna de btw op de factuur na.',
+  'priceRevision.line.add': 'Aan het ontwerp toevoegen',
+  'priceRevision.line.text': 'Prijsherziening: {worked}',
+  'priceRevision.line.short': 'Prijsherziening volgens het contract',
   'priceRevision.note.contract':
     'Alleen uw contract zegt of de prijs wordt herzien, met welke formule en op welke datums. Een andere formule geeft een ander resultaat. De herziene prijs wordt één keer afgerond, op de cent; uw contract kan anders afronden.',
   'priceRevision.note.public':
@@ -10778,6 +10802,14 @@ export const pagesNl: PageMessages = {
   'tools.hireSoon': 'Huur eindigt binnenkort',
   'tools.inspectionPassed': 'Keuringsdag voorbij',
   'tools.inspectionSoon': 'Keuring binnenkort',
+  'tools.siteClosed': 'Nog op een afgesloten werf',
+  'tools.check.title': 'Nakijken wat er is',
+  'tools.check.hint':
+    'Een lijst per werf of voertuig om af te drukken en ter plaatse aan te vinken. Pas daarna het register aan; wat je op papier aanvinkt, verandert niets in Flie.',
+  'tools.check.choose': 'Kies een plaats',
+  'tools.check.sheet': '{company}: {place}, {date}',
+  'tools.check.there': 'Aanwezig',
+  'tools.check.remark': 'Opmerking',
   'tools.hireShown': 'huur eindigt op {date}',
   'tools.inspectionShown': 'keuring tegen {date}',
   'workerItems.title': 'Materiaal aan werknemers',
@@ -10873,7 +10905,29 @@ export const pagesNl: PageMessages = {
     'Hoogstens 20, zonder herkenbare mensen. Ze blijven zolang het dossier blijft.',
   'damage.summary': 'Samenvatting voor de verzekeraar',
   'damage.summaryHint':
-    'Gemaakt van wat het kantoor intypte. Kijk na voor u het verstuurt: Flie verstuurt niets.',
+    'Gemaakt van wat het kantoor intypte. Kijk het na voor je het verstuurt: Flie verstuurt niets.',
+  'damage.letter.report': 'Brief: aangifte bij de verzekeraar',
+  'damage.letter.ask': 'Brief: vraag over het schadedossier',
+  'damage.letterHint':
+    'Een ontwerp met wat je in dit dossier typte. Vul de stippellijnen in en leg de brief naast je polis. Flie verstuurt niets.',
+  'damage.doc.to': 'Aan: {name}',
+  'damage.doc.policy': 'Polisnummer: {number}',
+  'damage.doc.claim': 'Nummer van het schadedossier: {number}',
+  'damage.doc.report': 'Wij melden u het volgende. {what}: {happened}.',
+  'damage.doc.items': 'Het gaat om: {names}.',
+  'damage.doc.police': 'Nummer van het proces-verbaal: {number}.',
+  'damage.doc.estimated': 'Wij schatten de schade op {amount}. Dit is een eerste schatting.',
+  'damage.doc.photos': 'Foto’s als bijlage: {count}.',
+  'damage.doc.confirm':
+    'Wilt u bevestigen dat u deze aangifte ontving, en ons het nummer van het schadedossier meedelen en wat u nog van ons nodig hebt?',
+  'damage.doc.told': 'Op {date} meldden wij u het volgende. {what}: {happened}.',
+  'damage.doc.askNumber':
+    'Wij hebben nog geen nummer van het schadedossier. Wilt u ons dat bezorgen?',
+  'damage.doc.askDecision':
+    'Wilt u ons laten weten hoever het dossier staat, wat u nog van ons nodig hebt en wanneer wij uw beslissing mogen verwachten?',
+  'damage.doc.askRest':
+    'U betaalde {amount}. Wilt u ons laten weten hoe u aan dit bedrag komt en of er nog een betaling volgt?',
+  'damage.doc.sign': 'Voor de onderneming:',
   'loads.title': 'Gevaarlijke producten in de bestelwagen',
   'loads.hint': 'Wat er in elk voertuig ligt, met een lijst om af te drukken en erin te leggen.',
   'loads.never':

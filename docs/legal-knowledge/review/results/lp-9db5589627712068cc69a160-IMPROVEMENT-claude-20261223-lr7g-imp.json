@@ -1,0 +1,633 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9db5589627712068cc69a160",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+  "startedAt": "2026-12-25T13:58:53Z",
+  "completedAt": "2026-12-25T13:58:53Z",
+  "assigned": [
+    "lk-194459f8-1941-4862-9bcc-102b1b46877a",
+    "lk-5e2b8712-b20f-46ec-9e57-d4717c6039e8",
+    "lk-78ed5d5c-1758-42e0-9bbe-d13356e9aa31",
+    "lk-f69eba7c-e12d-4217-b0bb-fc3a2c264e25"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-194459f8-1941-4862-9bcc-102b1b46877a",
+      "inputSha256": "9b7db77fee5a0bb6de5cac53363669563eeb1b9d1382b344ecf442819dbe3c31",
+      "outputSha256": "f612effa90584d1461f0677f106fbfa674cf6d563e07517c1080e87b74b7f3ed",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title sends the reader to Brussel Fiscaliteit only, while the tax department of Atlas.brussels takes over on 1 January 2027 at the latest.",
+          "resolutionNote": "The title names both authorities and the last possible date of the change.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The text named only the old authority.",
+          "resolutionNote": "The text names the authority so that it is right before and after the change.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record named the keeper of the vehicle as the applicant; arts. 5 and 8 do not say that.",
+          "resolutionNote": "The actor is now the applicant, with the remark that the articles do not say who may apply.",
+          "resolutionEvidence": ["p-99d42a57000233a4893b95ad", "p-756546e065983f62f9a84f8a"]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say, outside the limitations, who is competent before and after the change.",
+          "resolutionNote": "A new entry names the authority before and after the change, with the definition in art. 1, 2°, the replacement and the last date.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-40345026e13b47144db22bd4"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The definition of the authority, its replacement, the date of the change and the word applicant in art. 8 were not quoted.",
+          "resolutionNote": "Added e7, e8, e9, e10, e11 and e12.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-a4a349373cc0624f3992e882",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-40345026e13b47144db22bd4",
+            "p-756546e065983f62f9a84f8a"
+          ],
+          "evidenceIds": ["e7", "e8", "e9", "e10", "e11", "e12"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation said that the new decree does not amend arts. 5, 6 or 8, which reads as if the authority for derogations stays the same.",
+          "resolutionNote": "It says that the change of the definition reaches the whole decree, that no ministerial date is archived and what was not checked.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "SELF_REVIEW",
+          "severity": "INFO",
+          "path": "/limitations/5",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation named earlier reviewers, which prevents a blind review.",
+          "resolutionNote": "Only the origin and the scope of the record are kept.",
+          "resolutionEvidence": ["p-99d42a57000233a4893b95ad"]
+        },
+        {
+          "id": "f8",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "RESOLVED",
+          "explanation": "The text named only the old authority.",
+          "resolutionNote": "It now speaks of the authority in charge.",
+          "resolutionEvidence": ["p-f2fc9059583bcdf96a96d108", "p-c3c607b823e188b555f77704"]
+        },
+        {
+          "id": "f9",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of 11 July 2022 from the Justel notes under arts. 5 and 1; the note says that the new authority starts later.",
+          "resolutionEvidence": ["p-99d42a57000233a4893b95ad", "p-a4a349373cc0624f3992e882"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40345026e13b47144db22bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5e2b8712-b20f-46ec-9e57-d4717c6039e8",
+      "inputSha256": "7a200c4e47fd53f88fc3bd642d47f596e5c6a5c75d9338a02aac3cea677c1abf",
+      "outputSha256": "6d0c332677c8de947118551e538ed062a455f990ec5765b1c733e005ac6e8cc9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title sends the reader to Brussel Fiscaliteit only, while the tax department of Atlas.brussels takes over on 1 January 2027 at the latest.",
+          "resolutionNote": "The title names both authorities and the last possible date of the change.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The text named only the old authority.",
+          "resolutionNote": "The text names the authority so that it is right before and after the change.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record named the keeper of the vehicle as the applicant; arts. 5 and 8 do not say that.",
+          "resolutionNote": "The actor is now the applicant, with the remark that the articles do not say who may apply.",
+          "resolutionEvidence": ["p-99d42a57000233a4893b95ad", "p-756546e065983f62f9a84f8a"]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say, outside the limitations, who is competent before and after the change.",
+          "resolutionNote": "A new entry names the authority before and after the change, with the definition in art. 1, 2°, the replacement and the last date.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-40345026e13b47144db22bd4"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The definition of the authority, its replacement, the date of the change and the word applicant in art. 8 were not quoted.",
+          "resolutionNote": "Added e7, e8, e9, e10, e11 and e12.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-a4a349373cc0624f3992e882",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-40345026e13b47144db22bd4",
+            "p-756546e065983f62f9a84f8a"
+          ],
+          "evidenceIds": ["e7", "e8", "e9", "e10", "e11", "e12"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation said that the new decree does not amend arts. 5, 6 or 8, which reads as if the authority for derogations stays the same.",
+          "resolutionNote": "It says that the change of the definition reaches the whole decree, that no ministerial date is archived and what was not checked.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "SELF_REVIEW",
+          "severity": "INFO",
+          "path": "/limitations/5",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation named earlier reviewers, which prevents a blind review.",
+          "resolutionNote": "Only the origin and the scope of the record are kept.",
+          "resolutionEvidence": ["p-99d42a57000233a4893b95ad"]
+        },
+        {
+          "id": "f8",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "RESOLVED",
+          "explanation": "The text named only the old authority.",
+          "resolutionNote": "It now speaks of the authority in charge.",
+          "resolutionEvidence": ["p-f2fc9059583bcdf96a96d108", "p-c3c607b823e188b555f77704"]
+        },
+        {
+          "id": "f9",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of 11 July 2022 from the Justel notes under arts. 5 and 1; the note says that the new authority starts later.",
+          "resolutionEvidence": ["p-99d42a57000233a4893b95ad", "p-a4a349373cc0624f3992e882"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40345026e13b47144db22bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-78ed5d5c-1758-42e0-9bbe-d13356e9aa31",
+      "inputSha256": "8476704f69a3792573224f98a694d24602302773df880bbe4ed9d595ba9cea4d",
+      "outputSha256": "214792db7ea9dc0bb5d5814e1ec3c5ef82a14db77bcaed20a26a9b935b896cc6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title sends the reader to Brussel Fiscaliteit only, while the tax department of Atlas.brussels takes over on 1 January 2027 at the latest.",
+          "resolutionNote": "The title names both authorities and the last possible date of the change.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The text named only the old authority.",
+          "resolutionNote": "The text names the authority so that it is right before and after the change.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record named the keeper of the vehicle as the applicant; arts. 5 and 8 do not say that.",
+          "resolutionNote": "The actor is now the applicant, with the remark that the articles do not say who may apply.",
+          "resolutionEvidence": ["p-99d42a57000233a4893b95ad", "p-756546e065983f62f9a84f8a"]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say, outside the limitations, who is competent before and after the change.",
+          "resolutionNote": "A new entry names the authority before and after the change, with the definition in art. 1, 2°, the replacement and the last date.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-40345026e13b47144db22bd4"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The definition of the authority, its replacement, the date of the change and the word applicant in art. 8 were not quoted.",
+          "resolutionNote": "Added e7, e8, e9, e10, e11 and e12.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-a4a349373cc0624f3992e882",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-40345026e13b47144db22bd4",
+            "p-756546e065983f62f9a84f8a"
+          ],
+          "evidenceIds": ["e7", "e8", "e9", "e10", "e11", "e12"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation said that the new decree does not amend arts. 5, 6 or 8, which reads as if the authority for derogations stays the same.",
+          "resolutionNote": "It says that the change of the definition reaches the whole decree, that no ministerial date is archived and what was not checked.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "SELF_REVIEW",
+          "severity": "INFO",
+          "path": "/limitations/4",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation named earlier reviewers, which prevents a blind review.",
+          "resolutionNote": "Only the origin and the scope of the record are kept.",
+          "resolutionEvidence": ["p-99d42a57000233a4893b95ad"]
+        },
+        {
+          "id": "f8",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of 11 July 2022 from the Justel notes under arts. 5 and 1; the note says that the new authority starts later.",
+          "resolutionEvidence": ["p-99d42a57000233a4893b95ad", "p-a4a349373cc0624f3992e882"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40345026e13b47144db22bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f69eba7c-e12d-4217-b0bb-fc3a2c264e25",
+      "inputSha256": "5ea941b2a30940f1e13e9af5fa71956205d0c910d0ecece3222260f19d80da4c",
+      "outputSha256": "b180f30adc45a84b137e4d2575eee72ff221e1cdf8e86784243bf8aeda0ebf74",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title sends the reader to Brussel Fiscaliteit only, while the tax department of Atlas.brussels takes over on 1 January 2027 at the latest.",
+          "resolutionNote": "The title names both authorities and the last possible date of the change.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The text named only the old authority.",
+          "resolutionNote": "The text names the authority so that it is right before and after the change.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record named the keeper of the vehicle as the applicant; arts. 5 and 8 do not say that.",
+          "resolutionNote": "The actor is now the applicant, with the remark that the articles do not say who may apply.",
+          "resolutionEvidence": ["p-99d42a57000233a4893b95ad", "p-756546e065983f62f9a84f8a"]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say, outside the limitations, who is competent before and after the change.",
+          "resolutionNote": "A new entry names the authority before and after the change, with the definition in art. 1, 2°, the replacement and the last date.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-40345026e13b47144db22bd4"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The definition of the authority, its replacement, the date of the change and the word applicant in art. 8 were not quoted.",
+          "resolutionNote": "Added e7, e8, e9, e10, e11 and e12.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-a4a349373cc0624f3992e882",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71",
+            "p-40345026e13b47144db22bd4",
+            "p-756546e065983f62f9a84f8a"
+          ],
+          "evidenceIds": ["e7", "e8", "e9", "e10", "e11", "e12"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation said that the new decree does not amend arts. 5, 6 or 8, which reads as if the authority for derogations stays the same.",
+          "resolutionNote": "It says that the change of the definition reaches the whole decree, that no ministerial date is archived and what was not checked.",
+          "resolutionEvidence": [
+            "p-f2fc9059583bcdf96a96d108",
+            "p-c3c607b823e188b555f77704",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "SELF_REVIEW",
+          "severity": "INFO",
+          "path": "/limitations/5",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation named earlier reviewers, which prevents a blind review.",
+          "resolutionNote": "Only the origin and the scope of the record are kept.",
+          "resolutionEvidence": ["p-99d42a57000233a4893b95ad"]
+        },
+        {
+          "id": "f8",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of 11 July 2022 from the Justel notes under arts. 5 and 1; the note says that the new authority starts later.",
+          "resolutionEvidence": ["p-99d42a57000233a4893b95ad", "p-a4a349373cc0624f3992e882"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40345026e13b47144db22bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-215f6d07-58f8-4215-af6f-97ae30b42eac and validate.history fr-2aa677f0-ee01-4e53-878a-6ccb345d1572",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}

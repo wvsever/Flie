@@ -1,0 +1,1507 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6357c1e638faa2d66aa83e5d",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-220"
+  },
+  "baseCommit": "010a59240a907d50a7af7e4a66282d3980285f7d",
+  "startedAt": "2026-12-25T12:22:39Z",
+  "completedAt": "2026-12-25T12:31:29Z",
+  "assigned": [
+    "lk-168338db-2e35-43b1-8915-bcb7091fa213",
+    "lk-29bdf983-193c-40df-b0f2-19f0f3b24cde",
+    "lk-3b55890d-21e2-4d93-9178-207fb56cc615",
+    "lk-516a2659-947d-49de-aeef-3ba7c7f3cbff",
+    "lk-52699fd6-9fa2-4721-ba48-77cb25549ed6",
+    "lk-6693ce8b-7e54-42a5-a7f9-6f165045c211",
+    "lk-66af3a45-2217-4cda-8790-87cf26131fa3",
+    "lk-71b9bfc5-791d-4171-8dd6-1290f4adb885",
+    "lk-86e2b09d-4c58-46c5-808c-d1cd8463d3b6",
+    "lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a",
+    "lk-bc2b4cc7-12aa-4476-9e99-acc81be034bf",
+    "lk-cd991ff5-da3b-4f02-972f-7c7814da1ddf",
+    "lk-d4cec883-2b76-44c4-96ff-937adca08ba1",
+    "lk-d4dc3699-a4ab-494a-83d1-1365660dd1fd",
+    "lk-ea2c7ac9-91aa-4ee7-a36a-43d9488e7cfc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-168338db-2e35-43b1-8915-bcb7091fa213",
+      "inputSha256": "aaeba0e7b22bde0e79621f115b19103a8f7e660e6d9447a2b9e6412d8c9b031f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The amounts depend on tariff class A, B or C, but the record does not say what the classes are and points to no record that does. Art. 3 of the same regulation (passage p-f8716e1bc5fade973442e0b4) defines them: A = M1; B = M2 and N1; C = M3, N2, N3 and T. Without this a contractor cannot pick the right amount for a van or a lorry.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the quantities or conditions: class A = M1, class B = M2 and N1 (vans up to 3.5 t), class C = M3, N2, N3 and T (art. 3), with a quotation of art. 3, or refer to lk-1e98d88f-b74e-497c-a2d4-5de98253f3db.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The amounts are payable tariffs only up to 31 December 2026, as the record itself says, but the machine-readable end stays OPEN_ENDED because the vehicle list goes on. A search for a date in 2027 would return the 2026 amounts as current. The title, timing, quantities and note state the limit clearly, so a reader is not misled.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep the text; preferably move the 2026 table to its own record with applicationUntil 2027-01-01 (exclusive), and leave the vehicle list open-ended.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e3", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-277c3e4ec3dd551f8d059b58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efce293da44c093a358a71ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63f3dd8d771ec335c9babee2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86e2155567e28ac703e97e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2497b8ec86feffe2d3560de2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8716e1bc5fade973442e0b4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any Ghent council decision after 17 December 2025 and the indexed tariffs for 2027: not archived.",
+        "Flemish decree and Government decree on low-emission zones: not re-read."
+      ],
+      "notes": "Read the whole four-page Ghent fee regulation and art. 4 § 3 of the Ghent LEZ regulation. Art. 4 § 1 a names exactly the three groups in the record: Euro 4/IV diesels not under b, Euro 3/III diesels for infrastructure or emergencies, and ceremonial vehicles without a Euro condition. I compared the ordinary-tariff table with the rendered PDF page 2: all twelve amounts are right (A 30/60/160/420, B 45/105/350/1,010, C 55/140/475/1,405). The head of art. 4 carries the mark 'gewijzigd gemeenteraad december 2025; treedt in werking 01/01/2026', so the start of 1 January 2026 belongs to this article. The regulation calls the table the base tariff of 2026 and indexes it each year, rounded to 5 euro, so 31 December 2026 as last day of these amounts holds, and 'other amounts can apply' is correctly cautious. The Ghent LEZ regulation admits the same groups and sets no end date for Euro 4 diesels. Two minor remarks: tariff classes undefined; open end next to amounts for one year.",
+      "attestation": {
+        "propositionSha256": "aaeba0e7b22bde0e79621f115b19103a8f7e660e6d9447a2b9e6412d8c9b031f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor's Euro 4/IV diesel van or lorry, or a Euro 3/III vehicle equipped for infrastructure maintenance, that enters the Ghent zone pays this fee.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-29bdf983-193c-40df-b0f2-19f0f3b24cde",
+      "inputSha256": "42745fff6f55da6fd9cca1b36beaa75e675e8fe05ee40e5927be7985efede126",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The start date 15 July 2026 belongs to art. 14/2 (eBox), which is only an added condition here. The rule of this record is the 62-day period and the refusal by silence of art. 8, third and fourth paragraphs, which carry no amendment mark and are older. A search for a date before 15 July 2026 would wrongly leave this rule out. The note says that the rule is older, so a reader is not misled. The records split from the same article use 11 July 2022.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set applicationFrom to 2022-07-11 (present definition in art. 1, 2°, evidence e9) and keep 15 July 2026 only in the condition on eBox notification.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e4", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61ad6382c8ce2c216485d577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-376702a5e35ed2a1a0106489",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1f5bee5814e62d1fd64763c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08b48fca1c29a01c1fee4e64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fa82446d7246fa19a251258",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebe422b496f183e3712dfc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c4495a53d3f7230d872dda9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07cadd71f198a9ebb05dc3a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f678d05191f5f7381ef98ead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff56aae6c4aafceb5a2d174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b40343b9edc2fcfa3c93f431",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12dd24cd3b3d42ecfe0dedd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40345026e13b47144db22bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23871f36bee008d4aa44184",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec80f3dd519626048657ef42",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree of 9 July 2026 creating Atlas.brussels (arts. 8 and 23) and any ministerial decision on the integration date: not archived.",
+        "French text of art. 8 of the decree of 25 January 2018: not compared."
+      ],
+      "notes": "Read art. 8 in full in the Justel text updated to 9 July 2026 and counted its paragraphs: the period of 62 days from the seventh day after receipt is the third, the refusal by silence ('beslissing betekend binnen deze termijn') the fourth. Art. 3.2.23 § 1, second paragraph, of the Code gives the same 62 days. The exception holds: the tenth paragraph lets the authority grant the derogations of points 1° (Belgian vehicles), 5°, 6° and 15° to 18° from register data. Art. 14/2 on the eBox was inserted from 15 July 2026 and applies only with the addressee's consent, as stated. Arts. 29 and 48 of the decree of 17 September 2026 replace the definition of the authority on a date set by the minister or on 1 January 2027; art. 29 is not among the articles that art. 48 excepts. One minor remark: the start date is that of the eBox article, not of the 62-day rule.",
+      "attestation": {
+        "propositionSha256": "42745fff6f55da6fd9cca1b36beaa75e675e8fe05ee40e5927be7985efede126",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that requests a Brussels LEZ derogation, for example for an infrastructure-maintenance vehicle or a mobile crane (art. 5 § 2, 9° and 12°), depends on this period.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3b55890d-21e2-4d93-9178-207fb56cc615",
+      "inputSha256": "7fd70c5ab1dd4f896713b7fa5e57e2a215be041f3ceb43c07feadc033d69b809",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b0e5b2721f2481c544cd412b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd5a135d2d3c7bd26bc6877e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcac36058082b3e2378292b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-100cea3e098f58bbbd34c650",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49d3b1b04519cce134fc817e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8e5f1409478d28b5b69290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e69fbd0ab8948ae258fe7f29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a559cd9fd765d19a7d03d1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b00953f4fd2f6504b62d181a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0438d2aed4a3e64ba6d84e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3c7eaa6b34345e3a7c4390e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b615a1f53346bd45a10ce8a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38995dfabb56c1b9aa0070b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7e8b69c236978988e8886e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current French Justel text of the Brussels Government decree of 31 March 2022: one fetch on 25 December 2026 returned a page without usable article text; not retried.",
+        "Decree of the Brussels Government of 9 February 2012 on energy premiums: not archived, not read."
+      ],
+      "notes": "Read art. 16 with arts. 12 to 15 and 23. Art. 16 § 1: decision made known within ninety days of receipt. § 2: ninety days to complete the file, thirty more on request before that term ends, suspension of the decision period meanwhile, and inadmissibility if the documents are not all supplied. Each step is quoted and stated correctly, and the record rightly says that art. 16 sets no consequence for a late decision. Start 31 March 2022 is art. 23, first paragraph; the text has no amendment mark. I compared the quoted copy with the new readable copy of 23 December 2026: same text apart from lost characters. The limitation that the later Justel reading was 'not kept' is therefore out of date, without effect on the rule. A fresh fetch of the regional page be.brussels on 25 December 2026 still says that no application with a final invoice of 2025 or 2026 can be filed, and renolution.brussels (French page) says that the filing period for 2024 invoices is closed. The record marks this as guidance and leaves the end UNKNOWN, which is right: nothing archived repeals art. 16 and pending files keep these periods. Blindness: while looking up a source ID I ran a text search that also covered the results folder and printed a source list of another session's result file on RENOLUTION sources. It showed no disposition or finding, but the folder was off limits, so I attest blind: false.",
+      "attestation": {
+        "propositionSha256": "7fd70c5ab1dd4f896713b7fa5e57e2a215be041f3ceb43c07feadc033d69b809",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty lies on the administration and on the contractor's customer; it matters to a renovation contractor because the file rests on its invoice and attestation.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-516a2659-947d-49de-aeef-3ba7c7f3cbff",
+      "inputSha256": "8bb3658f93711891e99f2dabb3c804727040a2b7f96ba8330ff675654ec4e367",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-61ad6382c8ce2c216485d577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-376702a5e35ed2a1a0106489",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebe422b496f183e3712dfc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c4495a53d3f7230d872dda9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07cadd71f198a9ebb05dc3a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f678d05191f5f7381ef98ead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff56aae6c4aafceb5a2d174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b40343b9edc2fcfa3c93f431",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12dd24cd3b3d42ecfe0dedd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40345026e13b47144db22bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23871f36bee008d4aa44184",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree of 9 July 2026 creating Atlas.brussels (arts. 8 and 23) and any ministerial decision on the integration date: not archived.",
+        "French text of art. 8 of the decree of 25 January 2018: not compared."
+      ],
+      "notes": "Read art. 8 in full: the ninth paragraph says that the applicant informs Brussel Fiscaliteit 'onverwijld' when they no longer meet the conditions. Actor, trigger and 'without delay' without a number of days match; the text gives no form and no sanction of its own, as the limitation says, and the seventh paragraph separately ties validity to the conditions. The paragraph carries no amendment mark: the marks in art. 8 sit in the first, seventh and tenth paragraphs only. The start of 11 July 2022 is that of the present art. 1 (decree of 30 June 2022, art. 1), whose point 2° defines the addressee of the report; the note says that the duty itself is older, so nothing is antedated. The later change of addressee follows arts. 29 and 48 of the decree of 17 September 2026 and is stated as future, at the latest 1 January 2027. No finding.",
+      "attestation": {
+        "propositionSha256": "8bb3658f93711891e99f2dabb3c804727040a2b7f96ba8330ff675654ec4e367",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that holds a Brussels LEZ derogation for a vehicle must report the loss of the conditions.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-52699fd6-9fa2-4721-ba48-77cb25549ed6",
+      "inputSha256": "7ff208333eaeafc8d3e31073b942f66026cb6dad559ed81b465e2575fbac6a6c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The decree of 31 March 2022 is only one part of the RENOLUTION premiums. The regional page that this record cites (e18, same passage) says that RENOLUTION also covers offices, shops, schools and industry and applicants such as tenants, and that it merges the energy premiums. The title speaks of the 'RENOLUTION premium decree' and lists who may not apply, so a reader could think that a municipality or a tenant is excluded from every RENOLUTION premium. The limitation says 'under this decree' but does not name the other part.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation: the exclusions apply only to the housing-improvement premium of this decree; other RENOLUTION premiums (energy premiums) have their own rules on applicants, which are not archived here.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d73d8c1abccf90ba661c9214",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5490fce5345c71c9d4b035cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93687573c08f9517076718b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35ce44ffc205433413c358df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aab62368f6258944dae64663",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcac36058082b3e2378292b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-100cea3e098f58bbbd34c650",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49d3b1b04519cce134fc817e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8e5f1409478d28b5b69290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e69fbd0ab8948ae258fe7f29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a559cd9fd765d19a7d03d1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b00953f4fd2f6504b62d181a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0438d2aed4a3e64ba6d84e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3c7eaa6b34345e3a7c4390e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fdcfab887664b4c16f24c37",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current French Justel text of the Brussels Government decree of 31 March 2022: one fetch on 25 December 2026 returned a page without usable article text; not retried.",
+        "Decree of the Brussels Government of 9 February 2012 on energy premiums: not archived, not read."
+      ],
+      "notes": "Read arts. 1 to 5 and 23. Art. 2: the minister grants the premium within the available credits. Art. 3, 1° a to d and 2° give the applicants for private parts and for common parts; the nine years count 'na de werken', which the conditions state although the title leaves it out. Art. 4, 1° to 7° gives the seven exclusions, with the exception for student residences under a social rental agency; all are present. Art. 1, 17° confirms 'social housing companies' (public housing companies and the Housing Fund). Start 31 March 2022 is art. 23, and arts. 2 to 4 carry no amendment mark in either archived copy. A fresh fetch of the regional page be.brussels on 25 December 2026 still says that no application with a final invoice of 2025 or 2026 can be filed, and renolution.brussels (French page) says that the filing period for 2024 invoices is closed. The record states this as guidance, not law. One minor remark on the other RENOLUTION premiums. Blindness: while looking up a source ID I ran a text search that also covered the results folder and printed a source list of another session's result file on RENOLUTION sources. It showed no disposition or finding, but the folder was off limits, so I attest blind: false.",
+      "attestation": {
+        "propositionSha256": "7ff208333eaeafc8d3e31073b942f66026cb6dad559ed81b465e2575fbac6a6c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It tells which customers of a renovation or façade contractor may ask for this premium; the contractor itself has no duty.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6693ce8b-7e54-42a5-a7f9-6f165045c211",
+      "inputSha256": "21555aef4e61e3241c36a39a2b831b8454863e5374719262e95489551bebcdc2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 20 of the same decree and art. 3.4.1/1 §§ 1 and 3 of the Code say that no fine is imposed during a transition period: the driver gets a warning. For vehicles shut out by the criteria of 2025 or later, that period ends, per vehicle, on the first day an infringement is found. The record leaves this out and calls the meaning of 'transition period' UNKNOWN, although these two articles set it. The record therefore overstates the fine risk a little; it does not tell anyone to do something wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the exception: during a transition period under art. 20 of the decree no fine is imposed (Code art. 3.4.1/1 § 3). Replace the UNKNOWN about transition periods by the periods of art. 20 and refer to lk-96b6f07d-9c18-43cc-b5e3-5b1e6940592b.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61ad6382c8ce2c216485d577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-376702a5e35ed2a1a0106489",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa20eea70a592a6059ac9fba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec80f3dd519626048657ef42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d29ee0bf7de0bbc1e997d09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebe422b496f183e3712dfc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c4495a53d3f7230d872dda9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07cadd71f198a9ebb05dc3a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f678d05191f5f7381ef98ead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff56aae6c4aafceb5a2d174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b40343b9edc2fcfa3c93f431",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12dd24cd3b3d42ecfe0dedd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40345026e13b47144db22bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23871f36bee008d4aa44184",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-550b20685396844a876f436d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81a1b3e07d000963097c155b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree of 9 July 2026 creating Atlas.brussels (arts. 8 and 23) and any ministerial decision on the integration date: not archived.",
+        "French text of art. 8 of the decree of 25 January 2018: not compared."
+      ],
+      "notes": "Read art. 8, fifth paragraph: as long as Brussel Fiscaliteit has taken no final decision, a fine under art. 3.4.1/1 of the Code 'kan worden opgelopen'. The claim keeps that modality. The exception is the last paragraph of art. 3.2.23 § 2 of the Code, in force from 1 January 2018; I also read the French text ('afin d'éteindre le paiement de l'amende'), which confirms that payment lapses for a derogation requested before or during a transition period and accepted late. The start of 11 July 2022 comes from the present definition in art. 1, 2°; the fifth paragraph has no amendment mark and the note says it is older. The change to Atlas.brussels is stated as future. I then read art. 20 of the decree and art. 3.4.1/1 of the Code, which define the transition periods that the record calls UNKNOWN: one minor remark.",
+      "attestation": {
+        "propositionSha256": "21555aef4e61e3241c36a39a2b831b8454863e5374719262e95489551bebcdc2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that drives into the Brussels zone while its derogation request is pending can be fined.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-66af3a45-2217-4cda-8790-87cf26131fa3",
+      "inputSha256": "4586af3fe7337778350ff7d8c42cf60f5467bf9971591c4f3d929882898b4920",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dec270cc35d161f21cc24e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7e05102350ef088b88c1ff9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fdcfab887664b4c16f24c37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcac36058082b3e2378292b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-100cea3e098f58bbbd34c650",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49d3b1b04519cce134fc817e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8e5f1409478d28b5b69290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e69fbd0ab8948ae258fe7f29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a559cd9fd765d19a7d03d1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b00953f4fd2f6504b62d181a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0438d2aed4a3e64ba6d84e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3c7eaa6b34345e3a7c4390e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b199b9e9b730f60da1ad9d9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b615a1f53346bd45a10ce8a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current French Justel text of the Brussels Government decree of 31 March 2022: one fetch on 25 December 2026 returned a page without usable article text; not retried.",
+        "Decree of the Brussels Government of 9 February 2012 on energy premiums: not archived, not read.",
+        "Rules on regulated access to the profession: not read for this record."
+      ],
+      "notes": "Read art. 1, 7° (contractor) and 9° (invoice), and arts. 12, 13 and 23. The four elements are all in 7°: registration in the Crossroads Bank, VAT liability, a works contract with the applicant as building owner, and regulated access to the profession for the eligible works. Point 9° requires an invoice drawn up by such a contractor. In the Dutch sentence 'uiterlijk op het ogenblik van de uitvoering van de werken' stands next to registration and VAT; the record applies it to all four. That is the natural sense, since a contract and access must exist when the works are done, so I raise no finding. Not legally defined access and subcontracting are left open honestly. Start 31 March 2022 and the invoice year 2022 follow art. 23; 7° and 9° have no amendment mark. A fresh fetch of the regional page be.brussels on 25 December 2026 still says that no application with a final invoice of 2025 or 2026 can be filed, and renolution.brussels (French page) says that the filing period for 2024 invoices is closed. Blindness: while looking up a source ID I ran a text search that also covered the results folder and printed a source list of another session's result file on RENOLUTION sources. It showed no disposition or finding, but the folder was off limits, so I attest blind: false.",
+      "attestation": {
+        "propositionSha256": "4586af3fe7337778350ff7d8c42cf60f5467bf9971591c4f3d929882898b4920",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It sets what a contractor must be for its customer's premium file: registered, liable to VAT, under contract and with access to the profession.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-71b9bfc5-791d-4171-8dd6-1290f4adb885",
+      "inputSha256": "291c2671bb055273aa4b334af6ed39e86f832cfdcc3dfb7fb7eed280bd68732f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The amounts depend on tariff class A, B or C, but the record does not say what the classes are and points to no record that does. Art. 3 of the same regulation (passage p-f8716e1bc5fade973442e0b4) defines them: A = M1; B = M2 and N1; C = M3, N2, N3 and T. Without this a contractor cannot pick the right amount for a van or a lorry.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the quantities or conditions: class A = M1, class B = M2 and N1 (vans up to 3.5 t), class C = M3, N2, N3 and T (art. 3), with a quotation of art. 3, or refer to lk-1e98d88f-b74e-497c-a2d4-5de98253f3db.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The amounts are payable tariffs only up to 31 December 2026, as the record itself says, but the machine-readable end stays OPEN_ENDED because the vehicle list goes on. A search for a date in 2027 would return the 2026 amounts as current. The title, timing, quantities and note state the limit clearly, so a reader is not misled.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep the text; preferably move the 2026 table to its own record with applicationUntil 2027-01-01 (exclusive), and leave the vehicle list open-ended.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e4", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-efce293da44c093a358a71ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63f3dd8d771ec335c9babee2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86e2155567e28ac703e97e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3336bf12d6708f70779b5713",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2497b8ec86feffe2d3560de2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-277c3e4ec3dd551f8d059b58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8716e1bc5fade973442e0b4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any Ghent council decision after 17 December 2025 and the indexed tariffs for 2027: not archived.",
+        "Flemish decree and Government decree on low-emission zones: not re-read."
+      ],
+      "notes": "Read art. 4 § 1 b across the page break of the Ghent fee regulation (pages 2 and 3). All three groups need a Euro 4/IV diesel of category M or N: plate holder entitled to increased reimbursement, vehicle specially equipped for infrastructure of general interest, or use for emergencies. The record keeps the Euro 4 condition on each, which separates it from the Euro 3 groups of the ordinary tariff. The reduced-tariff table on the rendered page 3 gives A 15/25/65/170, B 20/45/140/405 and C 25/60/195/560: all twelve amounts match. The amendment mark of December 2025 with effect from 1 January 2026 stands above the whole of art. 4. The amounts are the 2026 base tariff and are indexed for 2027, so their limit of 31 December 2026 is right. The warning not to infer a plate holder's social status is sound. Two minor remarks: tariff classes not explained; open end next to one-year amounts.",
+      "attestation": {
+        "propositionSha256": "291c2671bb055273aa4b334af6ed39e86f832cfdcc3dfb7fb7eed280bd68732f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor or utility company with a Euro 4/IV diesel vehicle specially equipped for infrastructure maintenance pays this reduced fee in Ghent.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-86e2b09d-4c58-46c5-808c-d1cd8463d3b6",
+      "inputSha256": "f04aef57a266fd8d5aba2db2f020efd95bfa11f4fae89fe281c45fffb981983a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2870a172cbab2cf97a27f60d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa4990fe358c97d792fb51a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2990ba9189feb9dae10cdd1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fda4b72ebe0f8709da855131",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57b2efd56d9d5898a3a8d4d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecc5b8da5380941236150bec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61ad6382c8ce2c216485d577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-376702a5e35ed2a1a0106489",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff56aae6c4aafceb5a2d174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c92ddc9bf5e3fe842256af00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3929148ea663350266c4f04d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e929dac6f720da49792c7e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94baebafd2c2700b70257f14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0201175b6ba69f80658a85c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-552ef62876efbe071fb10edc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f02280cdf7a8401bdcf1840",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1c9bfa02d1c00679ef716f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf31ec2d216e141ec7ea368",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e5ec32683a601d3cbef204f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5d30d1a60d7e0c17e3f9be1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd1f8558cdecd411b99ba9a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bf9fb43b75c349e611280a7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 15 March 1968 (vehicle categories, body code BC): not read.",
+        "Version of art. 5 before 11 July 2022: not archived."
+      ],
+      "notes": "Read art. 5 §§ 1 to 6 in the consolidated decree and point 18° in the Gazette of 11 July 2022, in Dutch and French ('jusqu'au 31 décembre 2024'). The point covers vehicles outside M1, M2, M3 and N1-I to N1-III, so lorries N2 and N3, and N1 with body code BC. 'Tot en met 31 december 2024' makes 1 January 2025 the correct exclusive end. Start 11 July 2022: art. 3 of the decree of 30 June 2022 with art. 14 (day of publication). I checked whether the attempts to postpone the 2025 phase revived the point: the ordinances of 17 October 2024 and 21 March 2025 change art. 3.2.16 of the Code, not point 18°, and Constitutional Court ruling 174/2025 (B.1.5, B.6.1) holds that the 2025 phase did start and annuls the second ordinance. The title and action present the rule as past. Art. 8, tenth paragraph, still names 18°, as the limitation warns. No finding.",
+      "attestation": {
+        "propositionSha256": "f04aef57a266fd8d5aba2db2f020efd95bfa11f4fae89fe281c45fffb981983a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical: until 31 December 2024 it covered contractors' lorries of categories N2 and N3; it gives no access today.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a",
+      "inputSha256": "ffdf38be210dff5e6b688148d12a7f0c991c18f270748207c92c97c818bfb489",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d513a628d35a72b06873c154",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b199b9e9b730f60da1ad9d9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b615a1f53346bd45a10ce8a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38995dfabb56c1b9aa0070b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7e8b69c236978988e8886e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcac36058082b3e2378292b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-100cea3e098f58bbbd34c650",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49d3b1b04519cce134fc817e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8e5f1409478d28b5b69290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e69fbd0ab8948ae258fe7f29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a559cd9fd765d19a7d03d1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b00953f4fd2f6504b62d181a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0438d2aed4a3e64ba6d84e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3c7eaa6b34345e3a7c4390e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current French Justel text of the Brussels Government decree of 31 March 2022: one fetch on 25 December 2026 returned a page without usable article text; not retried.",
+        "Decree of the Brussels Government of 9 February 2012 on energy premiums: not archived, not read.",
+        "Art. 10 § 3 on income categories: not read for this record."
+      ],
+      "notes": "Read art. 12 § 1 and all of art. 13. Art. 12 § 1 lists four elements 'op straffe van niet-ontvankelijkheid': the online form, a complete file under art. 13, the competent administration, and filing within twelve months of the date of the invoice with the final settlement. The claim gives all four and runs the term from the invoice date, not from the end of the works. The exception is the last paragraph of art. 13: only the income elements of 2°, c) and 3°, d) may be missing, with income category I as result. The calculation for today is right: an invoice of 31 December 2024 allowed filing until the end of 2025. A fresh fetch of the regional page be.brussels on 25 December 2026 still says that no application with a final invoice of 2025 or 2026 can be filed, and renolution.brussels (French page) says that the filing period for 2024 invoices is closed. That supports the timing entry. Start 31 March 2022 is art. 23; art. 12 has no amendment mark in the copy of 23 December 2026. The end is rightly UNKNOWN. Blindness: while looking up a source ID I ran a text search that also covered the results folder and printed a source list of another session's result file on RENOLUTION sources. It showed no disposition or finding, but the folder was off limits, so I attest blind: false.",
+      "attestation": {
+        "propositionSha256": "ffdf38be210dff5e6b688148d12a7f0c991c18f270748207c92c97c818bfb489",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The filing duty lies on the customer; the twelve months run from the date of the contractor's final invoice.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-bc2b4cc7-12aa-4476-9e99-acc81be034bf",
+      "inputSha256": "f8de3d1477f25c6cb74a2bfdb4132cc4d12d9d0ec4b065e516366ee249c98fbe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a5ff236877c8af4ef25ac4e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-631839d06efe212727cee28f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0384f160c3163b62e5988786",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1127551080d00b8cf8c0a8c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ba1921667d3838641408db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b10c5e73b3e44fbdb7d4f7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8df80e29370d913567e38001",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf978dc7f890f115355f7493",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8e5f1409478d28b5b69290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e69fbd0ab8948ae258fe7f29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a559cd9fd765d19a7d03d1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b00953f4fd2f6504b62d181a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0438d2aed4a3e64ba6d84e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3c7eaa6b34345e3a7c4390e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex I itself (Gazette of 20 January 2023, pages 8558 and following): the text layer is unreadable, so works and amounts were not reviewed."
+      ],
+      "notes": "Read the ministerial decree of 19 December 2022 in the Gazette of 20 January 2023 (recital, arts. 1 to 3) in both languages, and the Justel text of the ministerial decree of 31 March 2022. Art. 1 replaces annex I; art. 2, 1° sets 1 January 2023; art. 2, 2° sets the scope. The record is right that the languages differ: French 'datées de 2023 ou plus' speaks of invoices, Dutch 'uitgevoerd door de aannemer in 2023 of later' can be read as works; it follows the French and says so. The aim is attributed to the recital, not turned into a rule. Justel confirms 'MB 2022-12-19/12, art. 1; Inwerkingtreding : 01-01-2023' and lists nothing later. Publication after the start date is disclosed. The annex pages give only glyph codes, as stated. A fresh fetch of the regional page be.brussels on 25 December 2026 still says that no application with a final invoice of 2025 or 2026 can be filed, and renolution.brussels (French page) says that the filing period for 2024 invoices is closed. Blindness: while looking up a source ID I ran a text search that also covered the results folder and printed a source list of another session's result file on RENOLUTION sources. It showed no disposition or finding, but the folder was off limits, so I attest blind: false.",
+      "attestation": {
+        "propositionSha256": "f8de3d1477f25c6cb74a2bfdb4132cc4d12d9d0ec4b065e516366ee249c98fbe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It decides which list of eligible works applies to a customer's file, depending on the date of the contractor's final invoice.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-cd991ff5-da3b-4f02-972f-7c7814da1ddf",
+      "inputSha256": "876c8bc29363525b6cea04206194f3aaf287bc15b444c3c181cd6618a7d50c8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-914ade3c3000af11d70957a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-552ef62876efbe071fb10edc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f02280cdf7a8401bdcf1840",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1c9bfa02d1c00679ef716f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf31ec2d216e141ec7ea368",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e5ec32683a601d3cbef204f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5d30d1a60d7e0c17e3f9be1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eab78c71211a6557868d0995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee7d2ac626062c002db2286e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4d1d8c7aa578680c469931",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c28df3c770d3515c0e11235b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c92ddc9bf5e3fe842256af00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3929148ea663350266c4f04d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 2 itself (list of roads, image in the Gazette of 11 July 2022): not readable in the text layer, not reviewed."
+      ],
+      "notes": "Read arts. 13 and 14 of the decree of 30 June 2022 in the Gazette, and art. 4 § 2 and the note under annex 2 in the consolidated decree. Art. 13 replaces annex 2; art. 14 excepts art. 13 from entry into force on publication and gives it effect 'met ingang vanaf 1 april 2021' (French: 'à compter du 1er avril 2021'). Justel gives the same date, 01-04-2021, for this change only, and lists it after an earlier change of 12 December 2019 and with none later. Publication on 11 July 2022 is the date of the Gazette page. So the application date before publication is what the text orders, and the title and note say that it works back. The record does not list roads and sends the reader to the Gazette image, which is right: the annex pages contain only glyph codes. No finding.",
+      "attestation": {
+        "propositionSha256": "876c8bc29363525b6cea04206194f3aaf287bc15b444c3c181cd6618a7d50c8e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It concerns which access roads to car parks and the Ring lie outside the Brussels zone, relevant to a contractor's routes.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d4cec883-2b76-44c4-96ff-937adca08ba1",
+      "inputSha256": "03edcef135e7a51624e23e3f28a31290aadbe4fe70937e3a1eaf27e19f0916c1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-95fa2b1eada15e39b9acb75e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90771842a33077e81a298818",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-745e5400088b8dabce23ebfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcac36058082b3e2378292b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-100cea3e098f58bbbd34c650",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49d3b1b04519cce134fc817e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8e5f1409478d28b5b69290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e69fbd0ab8948ae258fe7f29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a559cd9fd765d19a7d03d1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b00953f4fd2f6504b62d181a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0438d2aed4a3e64ba6d84e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3c7eaa6b34345e3a7c4390e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current French Justel text of the Brussels Government decree of 31 March 2022: one fetch on 25 December 2026 returned a page without usable article text; not retried.",
+        "Decree of the Brussels Government of 9 February 2012 on energy premiums: not archived, not read."
+      ],
+      "notes": "Read arts. 18 to 20, 22 and 23. Art. 19, first paragraph: during the examination of the file the applicant must allow a visit by the administration's delegate; second paragraph: without the visit 'wordt de premieaanvraag geweigerd'. The claim keeps the duty on the applicant and the refusal as an automatic result, and says rightly that no notice period is set and that the contractor has no duty here. A nuance without effect on the applicant: the delegate 'kan' check the works but 'dient' to establish whether the conditions are met, while the title puts both under 'may'. The refusal sits under exceptions though it is a consequence; the text itself is clear. Start 31 March 2022 is art. 23, and art. 19 has no amendment mark in the copy of 23 December 2026. A fresh fetch of the regional page be.brussels on 25 December 2026 still says that no application with a final invoice of 2025 or 2026 can be filed, and renolution.brussels (French page) says that the filing period for 2024 invoices is closed. The record limits the visit to files under examination, which stay possible. Blindness: while looking up a source ID I ran a text search that also covered the results folder and printed a source list of another session's result file on RENOLUTION sources. It showed no disposition or finding, but the folder was off limits, so I attest blind: false.",
+      "attestation": {
+        "propositionSha256": "03edcef135e7a51624e23e3f28a31290aadbe4fe70937e3a1eaf27e19f0916c1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty is the customer's; it touches the contractor because the visit checks the works it carried out.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d4dc3699-a4ab-494a-83d1-1365660dd1fd",
+      "inputSha256": "c1aa6c7c314e35af84179975b0f311776d655830ab8d227f47ed6dd189fba82f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-61ad6382c8ce2c216485d577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-376702a5e35ed2a1a0106489",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa20eea70a592a6059ac9fba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec80f3dd519626048657ef42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d29ee0bf7de0bbc1e997d09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebe422b496f183e3712dfc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c4495a53d3f7230d872dda9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07cadd71f198a9ebb05dc3a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f678d05191f5f7381ef98ead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff56aae6c4aafceb5a2d174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b40343b9edc2fcfa3c93f431",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12dd24cd3b3d42ecfe0dedd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40345026e13b47144db22bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23871f36bee008d4aa44184",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8633a477c4490babcdb9a76c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2a209fa64f2aa88915e76c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1f5bee5814e62d1fd64763c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree of 9 July 2026 creating Atlas.brussels (arts. 8 and 23) and any ministerial decision on the integration date: not archived.",
+        "French text of art. 8 of the decree of 25 January 2018: not compared."
+      ],
+      "notes": "Read art. 8, sixth paragraph, and art. 14 of the decree, and the whole of art. 3.2.23 of the Code in Dutch and French. The written appeal goes to the director-general (art. 8; art. 14, first paragraph). The 30 days from the seventh day after the refusal are in both texts; the duty to state reasons and the loss of the right ('op straffe van verval', 'à peine de déchéance') come from art. 3.2.23 § 2, and later written grounds from § 5. The record attributes each part to the right text. The amendment of 1 April 2024 only changes a reference in § 1, first paragraph, on fines, so the start of the used parts stays 1 January 2018. The date of 11 July 2022 is that of the present definition of the authority; the replacement rules of art. 14 date from 1 September 2021, so nothing is later. The unknown start of the term after a silent refusal and the unknown head of the tax department after the change to Atlas.brussels are open questions in the texts themselves. No finding.",
+      "attestation": {
+        "propositionSha256": "c1aa6c7c314e35af84179975b0f311776d655830ab8d227f47ed6dd189fba82f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor whose Brussels LEZ derogation is refused, expressly or by silence, must appeal within this period.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ea2c7ac9-91aa-4ee7-a36a-43d9488e7cfc",
+      "inputSha256": "aac7d4f81432ec51c3b945d66197f887f746bb85f86f4c1443322c07a7083f97",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bcf31ec2d216e141ec7ea368",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e5ec32683a601d3cbef204f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5d30d1a60d7e0c17e3f9be1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-552ef62876efbe071fb10edc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f02280cdf7a8401bdcf1840",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1c9bfa02d1c00679ef716f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a58dd1f20aecd0a5df1cb47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a5f27bc7c30ebedddcf088f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5af9e3e17b5bbba425d6626e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f0ca26cfd5e1eefbc669d9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea878d9191ddf102690c80d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-346d6806cf8436039271cea5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdbd9a0101ac056454001b02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a32375f48ff0e21d6e0137",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51296c12a5d7292f03f9eb8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-382b3c06d950bd1b9815bb93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e77528766f491c72afbe4b29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14f03bb454ae41e3d0a41f91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b40343b9edc2fcfa3c93f431",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2870a172cbab2cf97a27f60d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa4990fe358c97d792fb51a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d14b4cc1785c0b165de48666",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-054bfcf574bd7212e93f9323",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0299c0c237396fbf7972cccb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c13bde9c0a7aff6b697be2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd1f8558cdecd411b99ba9a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bf9fb43b75c349e611280a7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 and 2 in the Gazette of 11 July 2022: not readable in the text layer."
+      ],
+      "notes": "Read arts. 1 to 15 of the decree of 30 June 2022 in the Gazette. Arts. 1 and 3 replace arts. 1 and 5 of the 2018 decree, art. 4 changes the day pass in art. 6, and art. 11 replaces the second paragraph of art. 20: as claimed. The list of unstated changes (arts. 3, 8, 10, 11, 12, 18, 19 and annex 1) matches arts. 2, 5 to 10 and 12 exactly. Art. 14 fixes entry into force on the day of publication, 11 July 2022, except art. 13. The two later first days are in the text: 15 July 2022 for 24 day passes, 1 January 2025 for the table. I checked the later acts named: the decree of 14 March 2024 (arts. 2, 4 and 7) changes the L1/L2 petrol cells, the late day pass and one cell of annex 1, and ruling 174/2025 annuls the ordinance of 21 March 2025 and holds that the 2025 phase started on time. The Gazette notice of 13 October 2022 only adds the report to the Government and changes no article. No finding.",
+      "attestation": {
+        "propositionSha256": "aac7d4f81432ec51c3b945d66197f887f746bb85f86f4c1443322c07a7083f97",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It is the act that brought lorries and the 2025-2036 criteria into the Brussels zone; the operative rules for contractors are in the linked records.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.9,
+      "detail": "run by the remote factory executor at 010a59240a907d50a7af7e4a66282d3980285f7d"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.3,
+      "detail": "run by the remote factory executor at 010a59240a907d50a7af7e4a66282d3980285f7d"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    },
+    {
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "sourceSha256": "2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882"
+    },
+    {
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba"
+    },
+    {
+      "sourceId": "brussels-lez-decree-2024-03-14",
+      "sourceSha256": "deefea5e79e5dcc2bd50737c1e2ba04ac07679da62b87fc099438580408be85e"
+    },
+    {
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "sourceSha256": "3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c"
+    },
+    {
+      "sourceId": "brussels-renolution-premiums-guidance-2026-12-fr",
+      "sourceSha256": "4c9d0f3a3275448799c3d07d43680b2207123c260dbc85371ea60e627ee94b44"
+    },
+    {
+      "sourceId": "brussels-renolution-premiums-guidance-2026-12-nl",
+      "sourceSha256": "e8116783ece43dd780794b13dc16b848871255d37a342352d812e544fbb23679"
+    },
+    {
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "sourceSha256": "d4957402410658c54e46036b13272fecccf0e3e10407b6f148ac1b6d825fa4b9"
+    },
+    {
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3"
+    },
+    {
+      "sourceId": "constitutional-court-2025-174",
+      "sourceSha256": "6d4b952ffc668d3c988fc5fe28363b410acfc8f41e7ef8622951399e73d8ce89"
+    },
+    {
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a"
+    },
+    {
+      "sourceId": "ghent-lez-regulation-2026",
+      "sourceSha256": "9bdd2c43da4dd821f30c8c2d11ece796f5090ccaf8bef434a30dd5e281b0e32d"
+    }
+  ]
+}

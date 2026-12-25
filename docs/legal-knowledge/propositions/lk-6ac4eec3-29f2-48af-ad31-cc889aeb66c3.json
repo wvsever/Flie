@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-6ac4eec3-29f2-48af-ad31-cc889aeb66c3",
+  "kind": "obligation",
+  "title": "COBRACE art. 3.2.18 § 3: where a legal person contests the presumption that it is the driver, the natural persons who represent it in law must give the identity of the driver at the time of the facts or, if they do not know it, the identity of the natural person responsible for the vehicle",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-6afc8fd670db5e6fa3bd5283",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "3. Indien het vermoeden betwist wordt door een rechtspersoon, zijn de natuurlijke personen die de rechtspersoon in rechte vertegenwoordigen verplicht de identiteit van de bestuurder op het ogenblik van de betrokken feiten mee te delen of, indien ze deze niet kennen, de identiteit van de natuurlijke persoon verantwoordelijk voor het voertuig.]1"
+    },
+    {
+      "id": "e2",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-6afc8fd670db5e6fa3bd5283",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<Ingevoegd bij ORD 2017-12-07/03, art. 5, 006; Inwerkingtreding : 01-01-2018>"
+    }
+  ],
+  "actor": {
+    "text": "The natural persons who represent the legal person in law.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Give the identity of the driver at the time of the facts or, if they do not know it, the identity of the natural person responsible for the vehicle.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "A legal person contests the presumption.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Art. 3.2.18 was inserted by the ordinance of 7 December 2017, in force 1 January 2018.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Successors of lk-766bc02f-0305-4a79-92e1-9460925d1c16: lk-fdfe970a-5fb5-4110-a0cd-d06b11ae2416 (debtor of the fine and the rebuttable presumption, §§ 1-2), lk-0907a324-b017-4024-869e-d5c3020145be (joint liability of the registration holder, § 1, third paragraph) and lk-6ac4eec3-29f2-48af-ad31-cc889aeb66c3 (identification duty of a legal person's representatives, § 3). The fine itself is in lk-69bec9d0-b443-4634-884d-0253b70cceec.",
+    "Archived Justel consolidation of the Brussels Ordinance of 2 May 2013 holding the Brussels Code of Air, Climate and Energy Management (COBRACE / BWLKE), Dutch text updated to 28 March 2025 (source brussels-air-climate-energy-code-2013, SHA-256 3ecf26ae…). Later amendments and whether the quoted wording is still in force on 25 December 2026 were not verified; the equally authentic French text was not compared. Justel amendment markers such as '[1 … ]1' are part of the quoted text.",
+    "Possible Flie function (E3): the existing vehicle assignment history could help the office identify who drove a company vehicle at a given time; disclosing a worker's identity to an authority is a personal-data decision for the company and must stay a manual office action.",
+    "LR5 improvement 2026-12-25: split from the compound record lk-766bc02f-0305-4a79-92e1-9460925d1c16 after blind Opus reviews (claude-w25-rev-a and claude-w25-rev-b, final review of package lp-4e532aef85168e43980bbe36 and initial review of package lp-b7ead29ba28f7ff0ef94de2e) found that it joined rules with different actors, triggers or amending acts; this record states only the identification duty of a legal person's representatives (§ 3). Quotations re-read against the archived text.",
+    "Research proposition, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-766bc02f-0305-4a79-92e1-9460925d1c16",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor of the compound original: identification duty of a legal person's representatives, from the same archived text."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-fdfe970a-5fb5-4110-a0cd-d06b11ae2416",
+      "evidenceIds": ["e1"],
+      "note": "The duty arises where a legal person contests the presumption of § 1."
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2018-01-01",
+      "evidenceIds": ["e2"],
+      "note": "Art. 3.2.18 of the Brussels Code of Air, Climate and Energy Management was inserted by the Ordinance of 7 December 2017, art. 5, from this day (Justel note under the article). The article shows no later amendment mark. The entry-into-force clause of the Ordinance itself is not archived."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text, which is updated to 28 March 2025; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}
