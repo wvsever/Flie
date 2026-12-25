@@ -1,0 +1,1268 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T11:08:48Z",
+  "executorCommit": "b1458f87a8f74cd70e53520dfa0a3565735d1429",
+  "requestCommit": "00495b842906e8b552449eb54dba3c062b42baad",
+  "resourceUsage": {
+   "processCpuNanoseconds": 685107408,
+   "processPeakRssBytes": 1024430080,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 685107254,
+   "waitedChildCpuNanoseconds": 3205000,
+   "waitedChildPeakRssBytes": 1024430080
+  },
+  "runAttempt": "1",
+  "runId": "51775277374",
+  "startedAt": "2026-12-25T11:08:47Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-bd993f38-e7db-44f7-8e4f-fe8407f37ba9",
+ "requestSha256": "715f841814e93c84b0cf9ecf198a71c9e0bb92a5772a773ddcc38c26d12f310b",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "f5965b976b843321be067bd549d11f0e1bd4689e8a5841a86010d19090f16d2b",
+   "digestVersion": "2",
+   "executorCommit": "b1458f87a8f74cd70e53520dfa0a3565735d1429",
+   "mainCommit": "b1458f87a8f74cd70e53520dfa0a3565735d1429",
+   "propositionDigests": {
+    "lk-8c0c6658-07a0-4680-8eb0-39532428a2df": "84e12b1824b8dc85358e795934629830f4cd7f1bcde4a2b12d971553f6e99e4b",
+    "lk-968f587f-38f2-4304-9bf1-ee3089524766": "a1368ccb97fe74c96dfff4dd37d761f605543c174ca0abc566683ffa15c9c0c7",
+    "lk-a20e0bcc-f28f-4382-961a-133198557bbd": "5554f9a1da74699b59360e1d3b93c6ebb23c97347425ba881875678997235ec9",
+    "lk-a89dab3c-4541-4595-8624-7d51518c6f44": "482e97c3ef08b5e2ff52986f2a27948c87fb3a8970247b418f4f0ac06c38519a",
+    "lk-a94fcee1-aacf-48ce-923f-0cdfc153dff8": "2d28cd0e159551293bf47df6e9766e422b17b47b521ebc24b12a3d3c7a6aa68e",
+    "lk-aca556d1-07ca-47a9-8593-559e4cec323b": "4d0b9a165ca99b17d6afb96070bcbb0f627a3deb9ec19a2a4fe805be8cd7c854",
+    "lk-af4c6746-9449-4849-9838-03522eb0149f": "e3b519a8a7d2a070cce096fdd9ecae4b6ce57c21c913ef174fc15616ae5547c9",
+    "lk-b360a6c7-55bb-4f0b-8fa3-bab71d38878b": "83401c6bd52247f9957b2d3fae3e697fa417355cbf211f26d6df1e258d383470",
+    "lk-c31d4114-cce0-466c-b7dd-a759c315cf58": "6acea605eb474dc4c84f3c6cf2f5232dae1f903cfa71cb88464a2383fb70ceb2",
+    "lk-cf907de1-0cbd-4a17-a514-f7dfec18d9fa": "855933f0b5c36641d9e53946565f05db7e950cebc2734cd60fe2f8748250c4a4",
+    "lk-d2a01470-0c92-4018-870b-32f6f757d15f": "c7531b67866b93425740d00de4406a1bc6781f607650d50054869e2f6453f9d2",
+    "lk-d747507c-9bd9-4515-9ff9-ae5ab367f32f": "a95394412aff8ea2a4cb3e8daa4f26d08d0f143a2280e0026736868b4cc50c28",
+    "lk-da869569-47a9-4349-a4ba-d0e85838fd20": "31c4f9e6aa7a67d66ae4c2fb811493d10028bfe1f17991aa5cc7966ad6e3e89f",
+    "lk-f27039f0-5b21-4326-aae1-00713850c28e": "17fc12dff673d9b6b67339d8f3859f18ff59f0ce17620f7ffdb16b69e41914a5",
+    "lk-f51d4aae-173d-469a-9f58-68b2b561dcc1": "aae272e22befa14b5d90fb5a3edf3e3a73b34b654d012b6a570f6be7dddb66a6",
+    "lk-fe61ccf5-cf4c-4b77-9dc5-101ec04dc246": "ba1c2a01a57b83fcb900467beec4d0785c5c71161cd256812c896670349e6439"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "f8f5a9937cb0649e14e16883890a1e59cd5e0e76c7e8bfeecd495cefcd8a3e43",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "79ff4d44da0f5bd992348c48bda22691dd553a89f5f3837f89ee85763488dd39",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 79ff4d44da0f; this record has 84e12b1824b8",
+      "propositionId": "lk-8c0c6658-07a0-4680-8eb0-39532428a2df",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "84e12b1824b8dc85358e795934629830f4cd7f1bcde4a2b12d971553f6e99e4b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-22a96af34aa7779253a26a02",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0b061f507b0a41faca9eaf0c",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0b061f507b0a41faca9eaf0c",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-508f6b4595fb33da7d04b83c",
+      "sourceId": "flemish-environmental-permit-entry-into-force-amendment-decree-2017-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-508f6b4595fb33da7d04b83c",
+      "sourceId": "flemish-environmental-permit-entry-into-force-amendment-decree-2017-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-2d63a39ac981aad94f38ef89",
+      "sourceId": "flemish-vlarem-amendment-2022-06-24",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8c0c6658-07a0-4680-8eb0-39532428a2df",
+    "valid": true
+   },
+   {
+    "currentDigest": "9a701ac9c06905674cf2014f524e7bfc9ff06923f3206cee390a1eff801ce4b9",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9a701ac9c069; this record has a1368ccb97fe",
+      "propositionId": "lk-968f587f-38f2-4304-9bf1-ee3089524766",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a1368ccb97fe74c96dfff4dd37d761f605543c174ca0abc566683ffa15c9c0c7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-42346bc451cc6d84066dafe1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e34df77c3fc8ae915b09fe24",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-25899327a8da70b915a15994",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b460ef8515fb95841eac9c23",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a732b6a0e8dee6ec7d6c2189",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-099eb7ec7d377d3a1f246522",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f9348f975666dc8470e1bffb",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-bcd0a58f981c3076044fcd07",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-7f064424e5966952ac4cea4f",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-968f587f-38f2-4304-9bf1-ee3089524766",
+    "valid": true
+   },
+   {
+    "currentDigest": "46119af1b8cd2452b346ac8d4115b56bffe6fbeabec263d35eb2145442b6ab35",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 46119af1b8cd; this record has 5554f9a1da74",
+      "propositionId": "lk-a20e0bcc-f28f-4382-961a-133198557bbd",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "5554f9a1da74699b59360e1d3b93c6ebb23c97347425ba881875678997235ec9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-42346bc451cc6d84066dafe1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e34df77c3fc8ae915b09fe24",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-25899327a8da70b915a15994",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b460ef8515fb95841eac9c23",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-fe7223c8d77071559d2b125a",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-fee501086fc19440841a13c0",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f9348f975666dc8470e1bffb",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-bcd0a58f981c3076044fcd07",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b611617a9da70294d6519552",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a20e0bcc-f28f-4382-961a-133198557bbd",
+    "valid": true
+   },
+   {
+    "currentDigest": "c3691029d4cbf29ee8c76d53aca8f9ac8385f059af2b18941944436eb7720efd",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c3691029d4cb; this record has 482e97c3ef08",
+      "propositionId": "lk-a89dab3c-4541-4595-8624-7d51518c6f44",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "482e97c3ef08b5e2ff52986f2a27948c87fb3a8970247b418f4f0ac06c38519a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c0690100b031bffcc5725bad",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-613c0deed116cd01a5462207",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-613c0deed116cd01a5462207",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-613c0deed116cd01a5462207",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-613c0deed116cd01a5462207",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-893ab63fd4143c759914c6dc",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-aedfcbde5aa31129adfea2b9",
+      "sourceId": "flemish-environmental-permit-entry-into-force-amendment-decree-2017-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-7839e6c3a8d64656cae2c86f",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a89dab3c-4541-4595-8624-7d51518c6f44",
+    "valid": true
+   },
+   {
+    "currentDigest": "91ac68971cf670a0073a0850966b44bcf30c663c1b370aeb278ba8363d0c5d9c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 91ac68971cf6; this record has 2d28cd0e1595",
+      "propositionId": "lk-a94fcee1-aacf-48ce-923f-0cdfc153dff8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2d28cd0e159551293bf47df6e9766e422b17b47b521ebc24b12a3d3c7a6aa68e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0ab6e9ae32706fd01536c7e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-eb3537e571214dd8a41c2adb",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-dcd1062d42c0ce1370720f92",
+      "sourceId": "flemish-industrial-emissions-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0b38ace441c1329b577b77a9",
+      "sourceId": "flemish-industrial-emissions-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0b38ace441c1329b577b77a9",
+      "sourceId": "flemish-industrial-emissions-decree-2026-10-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a94fcee1-aacf-48ce-923f-0cdfc153dff8",
+    "valid": true
+   },
+   {
+    "currentDigest": "f42eb949b8809aab091a172385efeedfade8e95d91af11586bceb9656da0330e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f42eb949b880; this record has 4d0b9a165ca9",
+      "propositionId": "lk-aca556d1-07ca-47a9-8593-559e4cec323b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4d0b9a165ca99b17d6afb96070bcbb0f627a3deb9ec19a2a4fe805be8cd7c854",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-20c18d93c7eb9423bb9dad51",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a212a2242eb578072d9cc995",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a212a2242eb578072d9cc995",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a212a2242eb578072d9cc995",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a212a2242eb578072d9cc995",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-be34f758add79b8a9acbefd7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-fcef8027ca7ba6b9d12538aa",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-fcef8027ca7ba6b9d12538aa",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b6ab68ec5b9a37883d709caf",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-04520f92d1dcb01a7a7d1822",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-0598643e2fc05bc42a234921",
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-0598643e2fc05bc42a234921",
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-4a2bd3c2131939975fa419b6",
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-4a2bd3c2131939975fa419b6",
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-9277940993c007a797e02c9a",
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-aca556d1-07ca-47a9-8593-559e4cec323b",
+    "valid": true
+   },
+   {
+    "currentDigest": "568b74ede9734e39f636f4fa12c7fc439c18cae82113f3436ad69ee401101b6f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 568b74ede973; this record has e3b519a8a7d2",
+      "propositionId": "lk-af4c6746-9449-4849-9838-03522eb0149f",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e3b519a8a7d2a070cce096fdd9ecae4b6ce57c21c913ef174fc15616ae5547c9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-874aba393bb5bf67bb21fab4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-874aba393bb5bf67bb21fab4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b7bb40509e778f8fc5bc94f2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-874aba393bb5bf67bb21fab4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-090402b9f017dd6a114719f9",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-fa9353fa300e7194e7e68bd7",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-981413ab8d99dbfcf43acfdd",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-dfcae8c1ac2cec15bba1487f",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-8b94ca74db3b0e7e92b71159",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-af4c6746-9449-4849-9838-03522eb0149f",
+    "valid": true
+   },
+   {
+    "currentDigest": "fd8cc8512de83026d8560cb300419ae99d2a300de59d66f90a02fca7029f2bb5",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest fd8cc8512de8; this record has 83401c6bd522",
+      "propositionId": "lk-b360a6c7-55bb-4f0b-8fa3-bab71d38878b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "83401c6bd52247f9957b2d3fae3e697fa417355cbf211f26d6df1e258d383470",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0ab6e9ae32706fd01536c7e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f9d0b6f5515eaa5a645745eb",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f9d0b6f5515eaa5a645745eb",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2ff4013acf9f2da7caaf1394",
+      "sourceId": "flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-2ff4013acf9f2da7caaf1394",
+      "sourceId": "flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b360a6c7-55bb-4f0b-8fa3-bab71d38878b",
+    "valid": true
+   },
+   {
+    "currentDigest": "93219c23b074465b5cbe3b44bf70bc6038aae693a1e60422f793bdb125a88a65",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 93219c23b074; this record has 6acea605eb47",
+      "propositionId": "lk-c31d4114-cce0-466c-b7dd-a759c315cf58",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "6acea605eb474dc4c84f3c6cf2f5232dae1f903cfa71cb88464a2383fb70ceb2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c0690100b031bffcc5725bad",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0029e68bef9e4282fe1655f4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-7839e6c3a8d64656cae2c86f",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-7839e6c3a8d64656cae2c86f",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-aedfcbde5aa31129adfea2b9",
+      "sourceId": "flemish-environmental-permit-entry-into-force-amendment-decree-2017-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-893ab63fd4143c759914c6dc",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c31d4114-cce0-466c-b7dd-a759c315cf58",
+    "valid": true
+   },
+   {
+    "currentDigest": "c7f5c3c9f38944548190a440e270cb760d845c82aee758c032335b869bbd1ee6",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c7f5c3c9f389; this record has 855933f0b5c3",
+      "propositionId": "lk-cf907de1-0cbd-4a17-a514-f7dfec18d9fa",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "855933f0b5c36641d9e53946565f05db7e950cebc2734cd60fe2f8748250c4a4",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-aebfeaa35e2e35ad48ad398b",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-5aaf83faa9b0096411424869",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-5aaf83faa9b0096411424869",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-aebfeaa35e2e35ad48ad398b",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-4c98356f99a2da63cb233fcc",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d231159b672c06a6c6ab57cd",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-bcd0a58f981c3076044fcd07",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cf907de1-0cbd-4a17-a514-f7dfec18d9fa",
+    "valid": true
+   },
+   {
+    "currentDigest": "05fe6f831951d6dd441ca2860524fd54abf1ed35f61124842c071f3432b7c358",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 05fe6f831951; this record has c7531b67866b",
+      "propositionId": "lk-d2a01470-0c92-4018-870b-32f6f757d15f",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c7531b67866b93425740d00de4406a1bc6781f607650d50054869e2f6453f9d2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b8f16aefaeada2b9395b98f4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0f774482b41e248fe316019b",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0f774482b41e248fe316019b",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b8f16aefaeada2b9395b98f4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d24af76ddcefa5685de029a0",
+      "sourceId": "flemish-environment-amendment-decree-2016-03-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d24af76ddcefa5685de029a0",
+      "sourceId": "flemish-environment-amendment-decree-2016-03-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-bc56fe7802fbeb11062cfd4a",
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-4c596267cc4290e44a28ea3f",
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d2a01470-0c92-4018-870b-32f6f757d15f",
+    "valid": true
+   },
+   {
+    "currentDigest": "d01503890b8e233cb07b59b29c156804b1ac0229c5dc00da8e67a193a56a2a57",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d01503890b8e; this record has a95394412aff",
+      "propositionId": "lk-d747507c-9bd9-4515-9ff9-ae5ab367f32f",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a95394412aff8ea2a4cb3e8daa4f26d08d0f143a2280e0026736868b4cc50c28",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b8f16aefaeada2b9395b98f4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0f774482b41e248fe316019b",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0f774482b41e248fe316019b",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b8f16aefaeada2b9395b98f4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b8f16aefaeada2b9395b98f4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b8f16aefaeada2b9395b98f4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-bc56fe7802fbeb11062cfd4a",
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-bc56fe7802fbeb11062cfd4a",
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-9277940993c007a797e02c9a",
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d747507c-9bd9-4515-9ff9-ae5ab367f32f",
+    "valid": true
+   },
+   {
+    "currentDigest": "6c4965f96f0d51cefbd46394e6379a98056733c25d6d1edfd8882e588c0e7b36",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6c4965f96f0d; this record has 31c4f9e6aa7a",
+      "propositionId": "lk-da869569-47a9-4349-a4ba-d0e85838fd20",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "31c4f9e6aa7a67d66ae4c2fb811493d10028bfe1f17991aa5cc7966ad6e3e89f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-76b9ca247a2b39a0f7d2e1a3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-21b3ce47e643b0f82c0add35",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-21b3ce47e643b0f82c0add35",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-4c4f21627c46eacc47da6b28",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-435c3cb5be66d57deba089f5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-435c3cb5be66d57deba089f5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-42198dc15b86f54f16453870",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-99891934c77ec615385ddb73",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-b676a91dc5a6ee89cc2251b3",
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-8da3ef28a6ed45f73dcf409a",
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-9277940993c007a797e02c9a",
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-49efa7a1972290509f95e658",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-da869569-47a9-4349-a4ba-d0e85838fd20",
+    "valid": true
+   },
+   {
+    "currentDigest": "fe237683cace151bfb4b8e17d07e1195f419e2d3840e67ba83934bf69b989849",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest fe237683cace; this record has 17fc12dff673",
+      "propositionId": "lk-f27039f0-5b21-4326-aae1-00713850c28e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "17fc12dff673d9b6b67339d8f3859f18ff59f0ce17620f7ffdb16b69e41914a5",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-20c18d93c7eb9423bb9dad51",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d0b761213e52dbe9459354ca",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d0b761213e52dbe9459354ca",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-be34f758add79b8a9acbefd7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f944a07956ca007ccff8f119",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f944a07956ca007ccff8f119",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b6ab68ec5b9a37883d709caf",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-04520f92d1dcb01a7a7d1822",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-0598643e2fc05bc42a234921",
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-0598643e2fc05bc42a234921",
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-4a2bd3c2131939975fa419b6",
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-4a2bd3c2131939975fa419b6",
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-9277940993c007a797e02c9a",
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-9adf76b5dc313fce34c0366f",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f27039f0-5b21-4326-aae1-00713850c28e",
+    "valid": true
+   },
+   {
+    "currentDigest": "87da56776e9f65eac3c5e6e9804c7050d8d04643f477340dfe231f6299006bb0",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 87da56776e9f; this record has aae272e22bef",
+      "propositionId": "lk-f51d4aae-173d-469a-9f58-68b2b561dcc1",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "aae272e22befa14b5d90fb5a3edf3e3a73b34b654d012b6a570f6be7dddb66a6",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-42346bc451cc6d84066dafe1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e34df77c3fc8ae915b09fe24",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-25899327a8da70b915a15994",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b460ef8515fb95841eac9c23",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8b8d94daf02c3fa770fadd97",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-ddf0de2f9790279597933031",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-bcd0a58f981c3076044fcd07",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-6bb01cb5461e3845f654b35d",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f51d4aae-173d-469a-9f58-68b2b561dcc1",
+    "valid": true
+   },
+   {
+    "currentDigest": "d07b4e8f5b778320337abc5d123d78d1d2b63e0d255854ee4d1297a123967105",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d07b4e8f5b77; this record has ba1c2a01a57b",
+      "propositionId": "lk-fe61ccf5-cf4c-4b77-9dc5-101ec04dc246",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "ba1c2a01a57b83fcb900467beec4d0785c5c71161cd256812c896670349e6439",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-42346bc451cc6d84066dafe1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e34df77c3fc8ae915b09fe24",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-25899327a8da70b915a15994",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b460ef8515fb95841eac9c23",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-604229024e4224915f19692b",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-604229024e4224915f19692b",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b0f51fcce82edca127be4d14",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b0f51fcce82edca127be4d14",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-f9348f975666dc8470e1bffb",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-bcd0a58f981c3076044fcd07",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-d1d37c7650e4102fa1a6380d",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fe61ccf5-cf4c-4b77-9dc5-101ec04dc246",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 16
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 16,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 16,
+   "valid": 16
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
