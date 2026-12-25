@@ -1,0 +1,287 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6129a834d5590c78813d778a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "63ad476181068da9dcf3aa9ad21b80de0c6aab3d",
+  "startedAt": "2026-12-25T16:59:51Z",
+  "completedAt": "2026-12-25T16:59:51Z",
+  "assigned": [
+    "lk-26809330-af43-4a4c-b272-767107832885",
+    "lk-3649200b-a22c-45b5-b8e6-d832b8d51c21",
+    "lk-7016b71a-2f4a-42a2-af92-000000000034"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-26809330-af43-4a4c-b272-767107832885",
+      "inputSha256": "f945bab6949620fd8241251a44cea269d36e1ca685e8955acba1e590f3ea1c72",
+      "outputSha256": "6b722ab7a28158ccc9d50461febf9c3b24668048add79fd3041be8edb413971c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The rule starts on 1 January 2027, but the record has no start date, so search could show it as current law in 2026.",
+          "resolutionNote": "Start 2027-01-01 added, from arts. 3 and 4 of the amending decree.",
+          "resolutionEvidence": [
+            "p-90dfdb131f812d849c0c7bc2",
+            "p-923d4e83d916477823739f3f",
+            "p-a6a3363f70ac64f5cd87eb51"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "resolution": "RESOLVED",
+          "explanation": "The record says that the amending act is not archived and that no transition rule was found. The amending decree is archived, and its art. 3 applies the article to all new and ongoing projects.",
+          "resolutionNote": "The limitation now names only what the decree does not settle: production months before 2027.",
+          "resolutionEvidence": ["p-923d4e83d916477823739f3f", "p-a6a3363f70ac64f5cd87eb51"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say which projects are covered, so an owner of an older project could think that the rule is not for them.",
+          "resolutionNote": "Condition added: all new and ongoing projects, whatever their start date.",
+          "resolutionEvidence": ["p-923d4e83d916477823739f3f"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "\"Next version\" becomes wrong on 1 January 2027 and does not say which projects are covered.",
+          "resolutionNote": "The title now gives the start date and the projects.",
+          "resolutionEvidence": ["p-923d4e83d916477823739f3f", "p-a6a3363f70ac64f5cd87eb51"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The quoted text does not show that the version to 31 December 2026 has no such estimate.",
+          "resolutionNote": "The instruction in the amending decree that inserts the three paragraphs is now quoted.",
+          "resolutionEvidence": ["p-a6a3363f70ac64f5cd87eb51", "p-af08705a3e8baaa83f72ac03"],
+          "evidenceIds": ["e10", "e9"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation says that the start is only the publisher's date and that earlier wordings are not archived. Both are out of date.",
+          "resolutionNote": "It now names art. 4 of the amending decree and the record on the earlier version.",
+          "resolutionEvidence": ["p-a6a3363f70ac64f5cd87eb51"]
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation gives the date of the earlier check.",
+          "resolutionNote": "Date changed to 25 December 2026; the rule is still future law on that day.",
+          "resolutionEvidence": ["p-a6a3363f70ac64f5cd87eb51"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90dfdb131f812d849c0c7bc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-923d4e83d916477823739f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6a3363f70ac64f5cd87eb51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af08705a3e8baaa83f72ac03",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3649200b-a22c-45b5-b8e6-d832b8d51c21",
+      "inputSha256": "5439b7901fd391e8ba6ad5628702d1b9aedb2c51035ad22a2329538052adf7f3",
+      "outputSha256": "680ee9c4c3dddbc0070afd242fd18bea8238e86c6da9a4852d205a0c499fda4a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "\"Historical\" reads as an ended rule. Only the start date has passed; art. 5.4.3.2.3, § 4 still applies to this activity.",
+          "resolutionNote": "The title now names the article, the activity and the start date, and says that the rule still applies.",
+          "resolutionEvidence": ["p-3649200ba22cc5b5e8e6d832"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2010-01-01 added, the date named in the article.",
+          "resolutionEvidence": ["p-3649200ba22cc5b5e8e6d832"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action does not say that the start date has passed and that § 4 applies today.",
+          "resolutionNote": "Both are now stated.",
+          "resolutionEvidence": ["p-3649200ba22cc5b5e8e6d832"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say what § 4 is about, and its content changed on 1 October 2019.",
+          "resolutionNote": "The first sentence of § 4 and the change of 2019 are now stated with quotes.",
+          "resolutionEvidence": ["p-4c13b371ebebfbed3a0a77cd", "p-c9d314b0245f46dd32ca2225"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The date stands alone, so it is unclear whether it is a start or an end.",
+          "resolutionNote": "It is now called a start date.",
+          "resolutionEvidence": ["p-3649200ba22cc5b5e8e6d832"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "RESOLVED",
+          "explanation": "\"Historical date or transition\" supports the wrong reading that the rule has ended.",
+          "resolutionNote": "The limitation now says that the date is a past start date and names what is not stated.",
+          "resolutionEvidence": ["p-3649200ba22cc5b5e8e6d832", "p-4c13b371ebebfbed3a0a77cd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3649200ba22cc5b5e8e6d832",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c13b371ebebfbed3a0a77cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9d314b0245f46dd32ca2225",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000034",
+      "inputSha256": "9d9e1a24f85dbbdd38c482876fb690907b42dcf5dd2409e57db5071ee6a78cf2",
+      "outputSha256": "c7d09832f222579fbcdfde5912814ed6d2310ed0cfadf1e777f083afc8125948",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record states a repealed rule, but has no end date, so search could show it as current law.",
+          "resolutionNote": "Exclusive end and repeal 2012-03-31 added; the start stays UNKNOWN because the wording is undated.",
+          "resolutionEvidence": [
+            "p-b91530af477835aa355d543a",
+            "p-44b50ab7535ae4b0a658377d",
+            "p-1fa46494327cc1183e91413e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/lifecycle",
+          "resolution": "RESOLVED",
+          "explanation": "The record is not marked as historical.",
+          "resolutionNote": "Lifecycle HISTORICAL added with the reason.",
+          "resolutionEvidence": ["p-44b50ab7535ae4b0a658377d"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation names an earlier reviewer and a tool status that the end date replaces.",
+          "resolutionNote": "Both remarks removed; the statement on the version date of e5 stays.",
+          "resolutionEvidence": ["p-44b50ab7535ae4b0a658377d"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/4",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation names an earlier reviewer, which prevents a blind review.",
+          "resolutionNote": "The remark is removed.",
+          "resolutionEvidence": ["p-44b50ab7535ae4b0a658377d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44b50ab7535ae4b0a658377d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa46494327cc1183e91413e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-d1df02d4-44fc-4ae6-bdf0-f37b15e9018e and validate.history fr-85c42538-b2c5-4c0c-8620-03562966b434",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}
