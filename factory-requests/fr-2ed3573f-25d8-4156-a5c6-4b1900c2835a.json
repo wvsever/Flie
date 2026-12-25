@@ -1,0 +1,1009 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-2ed3573f-25d8-4156-a5c6-4b1900c2835a",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2744,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-e11e09d3343f470cdc1aa902",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "908d450c673e0fd11832965509cfb7e7b38beb6b",
+      "startedAt": "2026-12-25T06:39:09Z",
+      "completedAt": "2026-12-25T06:50:45Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "civil-code-book-3-property-2020",
+          "sourceSha256": "c813505f343a5e768caa47e5ff1be5221118047cd4aa0664d2d4d7f42c1cf732"
+        },
+        {
+          "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+          "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+        },
+        {
+          "sourceId": "flemish-energy-climate-various-provisions-2025-12-12",
+          "sourceSha256": "6f1dedd32998682e49b4c0d5895cce7843d943bbb465ed3bd376732bb61dc01a"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+          "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+        },
+        {
+          "sourceId": "flemish-energy-ministerial-decision",
+          "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+        },
+        {
+          "sourceId": "flemish-residential-renovation-obligation",
+          "sourceSha256": "49aa405d457ae94413a40f5a959456608bf5f8a341ee4759234c17184374998b"
+        }
+      ],
+      "assigned": [
+        "lk-adc709ec-f8de-4d08-825a-a480efe9a538",
+        "lk-c7b46d43-baac-4a29-9bef-f7a722902702"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-adc709ec-f8de-4d08-825a-a480efe9a538",
+          "inputSha256": "dcd4319367f0af81d6ed652535d4bff55d819e975d9e57f6c801a7495debfd92",
+          "outputSha256": "2bfb292ab11b530b2896c8664639f4199cb9e0337220f5a198a880d9720c9720",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "id": "f1",
+              "explanation": "[Opus claude-w25-rev-a f1] The record joins the five separate paragraphs of Energiebesluit art. 9.3.5, each a distinct rule with its own trigger or actor: the demolition exemption (first paragraph, whose term was amended on its own by art. 77 of the decision of 12 December 2025), the heritage exemption (second), the roof building-right/long-lease exemption (third), and two ministerial powers (fourth: power to exempt temporary movable constructions; fifth: power to regulate proof). These are independently amendable and apply in different scenarios, so one record states several rules; the corpus elsewhere holds such provisions paragraph by paragraph (e.g. art. 11.2/2.1, \u00a7 2).",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "proposedCorrection": "Split into atomic successors: (1) art. 9.3.5, first paragraph, demolition within six years (with the art. 77 / art. 95 timing); (2) second paragraph, heritage exemption; (3) third paragraph, roof building right or long lease; (4) fourth and fifth paragraphs, the ministerial powers (or rely on lk-425dea07 for the ministerial exemption and state the proof power separately). Keep the EXCEPTION_TO edges to lk-388e2baf and lk-523a2ad6 on each exemption successor.",
+              "rootCause": "COMPOUND",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted; claude-w25-rev-b called the grouping acceptable, but the archived text supports the split: art. 9.3.5 (version 1546006, same wording in the Codex text valid on 7 January 2027) has five paragraphs with distinct triggers or actors (demolition, heritage, roof right, ministerial power for temporary movable constructions, ministerial power on proof), and art. 77 of the decision of 12 December 2025 amended the first paragraph alone ('vijf' to 'zes'). Split into lk-3989c52d (first paragraph, with the art. 77/art. 95 timing), lk-d6de5849 (second), lk-03bbe6b1 (third), lk-0cce0a49 (fourth, cross-referring lk-425dea07 for the exemption made under it) and lk-b363661d (fifth, DEPENDS_ON the four). The three exemption successors keep the EXCEPTION_TO edges to lk-388e2baf and lk-523a2ad6.",
+              "resolutionEvidence": [
+                "p-3d78a705446151c2c4ea14da",
+                "p-7884f8d4b744c3eb03756b57",
+                "p-b151dc99fd85a1b9b88c7b0a"
+              ]
+            },
+            {
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/title",
+              "id": "f2",
+              "explanation": "[Opus claude-w25-rev-a f2] The title cites \"art. 9.3.5, first to third paragraphs\" but the record also states the fourth paragraph (ministerial power for temporary movable constructions) and the fifth (proof).",
+              "evidenceIds": [
+                "e4",
+                "e5"
+              ],
+              "proposedCorrection": "Make the paragraph locator match the content of each successor.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Each successor's title names only its own paragraph; the original's title locator now reads 'first to fifth paragraphs'.",
+              "resolutionEvidence": [
+                "p-3d78a705446151c2c4ea14da"
+              ]
+            },
+            {
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "id": "f3",
+              "explanation": "[Opus claude-w25-rev-b f1] The title says 'first to third paragraphs' but the record also states the fourth paragraph (ministerial power for temporary movable constructions) and the fifth paragraph (proof rules), both quoted as e4 and e5.",
+              "evidenceIds": [
+                "e4",
+                "e5"
+              ],
+              "proposedCorrection": "Say 'art. 9.3.5 (all five paragraphs)' or 'first to fifth paragraphs' in the title.",
+              "rootCause": "OTHER",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Same as f2: the original's title now names the first to fifth paragraphs and each successor its own paragraph.",
+              "resolutionEvidence": [
+                "p-3d78a705446151c2c4ea14da"
+              ]
+            }
+          ],
+          "successorIds": [
+            "lk-3989c52d-23c4-4ca1-8f24-144058b80566",
+            "lk-d6de5849-8dac-4042-9d74-47eef3aa6c59",
+            "lk-03bbe6b1-d72a-4846-b4b6-4680ee5cbe68",
+            "lk-0cce0a49-c283-4ca2-a531-f519994e9b70",
+            "lk-b363661d-bd82-4215-b972-0c7b7747185f"
+          ],
+          "passages": [
+            {
+              "passageId": "p-3d78a705446151c2c4ea14da",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7884f8d4b744c3eb03756b57",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b151dc99fd85a1b9b88c7b0a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1ef7dd0038f80793a0e3108f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-388e2baf-ac41-4b8d-bd31-200a54d19de3": "a7255864b0d06c201b4290afbec958ebd7f8794a75754ad28418d110296319a2",
+            "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9": "1aa8f2d583e9c6a820eb078d96d755c346dd7ab5c882cb6c156a048631e139ce"
+          },
+          "unreadSources": [
+            "Ministerial rule on how an exemption under art. 9.3.5 is proven: Title 7/1 of the archived ministerial decree of 28 December 2018 holds only art. 93/1; no other ministerial instrument was read."
+          ],
+          "notes": "Lifecycle SPLIT with five successors. Also read: art. 46 of the decision of 29 May 2026 ('notari\u00eble overdracht' replaced), Energiebesluit art. 1.1.1, \u00a7 2, 72\u00b0/0/1 and 87\u00b0 (version 1545945 and Codex text valid on 7 January 2027), ministerial decree art. 93/1, and the guidance page's exemption list. No typed edge from another record targets this record; text cross-references to it remain in the unassigned lk-2f745f2c, lk-388e2baf, lk-523a2ad6 and lk-f84eb84a."
+        },
+        {
+          "propositionId": "lk-c7b46d43-baac-4a29-9bef-f7a722902702",
+          "inputSha256": "c44f8e8476ceb9b7db9f12e4962d2fc91e32743e6ac448f8605c9b8fc0142523",
+          "outputSha256": "c2bbf941f7eb7a5a11bc38d044734e96bcefc535e40158ffc8b513f30e72cb3a",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/jurisdiction",
+              "id": "f1",
+              "explanation": "[Opus claude-w25-rev-a f1] The operative rule is federal law: Civil Code Book 3 art. 3.88, \u00a7 1, 1\u00b0, b) applies to every building in forced co-ownership in Belgium, not only in Flanders. The record sets jurisdiction BE-VLG and links only the Flemish renovation register, so the majority rule would be missing for co-ownerships in Brussels and Wallonia and appears as a Flemish rule. Only the VEKA page reading (e3) is Flemish.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Set jurisdiction to BE for the Civil Code majority rule and keep the VEKA reading as Flemish guidance context (or hold the page reading in a separate BE-VLG guidance record linked to this one).",
+              "rootCause": "OTHER",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted (claude-w25-rev-b f1 agrees). Art. 3.88, \u00a7 1, 1\u00b0, b) is in Civil Code Book 3, a federal act; jurisdiction is now BE and the title says the rule applies to every building in forced co-ownership in Belgium. The VEKA reading is marked as Flemish guidance in the title, condition and limitations; the Flemish renovation register link is kept for that context.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3"
+              ]
+            },
+            {
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "id": "f2",
+              "explanation": "[Opus claude-w25-rev-a f2] The archived Justel text shows Book 3 in force from 1 September 2021 and lists no amendment of art. 3.88 (only arts. 3.62, 3.89, 3.133, 3.154, 3.157, 3.161, 3.182 are amended); art. 3.89, \u00a7 5, 2\u00b0 gives the syndic the power to take all conservatory measures and acts of provisional management. The limitation that no version date was available and that the reservation was not read can be made precise.",
+              "proposedCorrection": "State that art. 3.88 is unchanged since Book 3 entered into force on 1 September 2021 and what art. 3.89, \u00a7 5, 2\u00b0 reserves.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified in the archived Justel text (updated to 16 February 2026; Book 3 in force 1 September 2021): art. 3.88 carries no amendment note. Art. 3.89, \u00a7 5, 2\u00b0 (syndic's task to take all conservatory measures and acts of provisional management) and art. 3.87, \u00a7 8, second paragraph (abstentions, blank and invalid votes not counted) are now quoted as e4 and e5, and limitation 0 states this.",
+              "resolutionEvidence": [
+                "e4",
+                "e5"
+              ]
+            },
+            {
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/jurisdiction",
+              "id": "f3",
+              "explanation": "[Opus claude-w25-rev-b f1] The leading rule is federal Civil Code law (art. 3.88) that applies in all regions, but the record is tagged BE-VLG only, so a query outside Flanders would miss the majority rule; only the guidance link to the Flemish renovation obligation is regional.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Tag the Civil Code majority rule as BE (federal), or state in the title/limitations that the majority rule itself is federal and only the page context is Flemish.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Same as f1: jurisdiction BE; only the page reading is Flemish.",
+              "resolutionEvidence": [
+                "e1",
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d4987256e73d842b06d14cf0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a9937f8888016e9f47f88983",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-93109edfe96d7077624a8f81",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b134a154a60949b85135934a",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": []
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 10056 propositions, worktree at main 908d450c673e with two corrections and five new records; no warning names a changed or new record"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "10056 records, 4388 edges: 0 errors, 66 warnings, 0 dependency cycles; no warning names a changed or new record"
+        },
+        {
+          "command": "Factory validate.proposition fr-4703eb11-9f51-404f-aa31-b94428d668e8; validate.history fr-ffb204bc-2f87-477a-b829-ec81c20a087b",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 7 records at main d0d5e2a87802; only DIFFERS_FROM_MAIN/NEW_RECORD info and IMPROVEMENT_CHAIN_REQUIRED; expectedDigests matched"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-e11e09d3343f470cdc1aa902, fence 2744 (scope improvement:lp-5c3f28b95892821fcac88eab), routed by improvement.plan fr-8d43b268-076b-41ab-8faf-a45efa4f844e. Findings handled: published blind Opus final reviews claude-w25-rev-a and claude-w25-rev-b of lp-5c3f28b95892821fcac88eab; no unpublished review. Both MAJOR findings resolved, none dismissed. lk-adc709ec SPLIT into five successors (reviewers disagreed on atomicity; the binding text supports the split). lk-c7b46d43 corrected (jurisdiction BE). Typed edges to the split original: none from other records. Twin with the same atomicity defect (not edited, unassigned): lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4 joins the non-residential obligation of art. 9.3.1, \u00a7 1 with the art. 9.3.2 heritage, demolition, temporary-construction and roof exemptions and art. 9.3.7. No other record states Civil Code art. 3.88."
+    },
+    "propositions": {
+      "lk-adc709ec-f8de-4d08-825a-a480efe9a538": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-adc709ec-f8de-4d08-825a-a480efe9a538",
+        "kind": "exception",
+        "title": "Energiebesluit art. 9.3.5, first to fifth paragraphs (version from 1 September 2026): exempt from the residential renovation obligation of art. 9.3.4 are residential buildings demolished within six years after the qualifying transaction, residential buildings that are a protected monument, townscape or village view or appear on the established inventory of architectural heritage, and the creation or transfer of a building right or long lease on the roof of a residential building; the minister may exempt residential temporary movable constructions not permanently anchored to the ground and may regulate how an exemption is proven",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d78a705446151c2c4ea14da",
+            "versionId": "1546006",
+            "versionStart": "2026-09-01",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.3.4 zijn residenti\u00eble gebouwen die binnen zes jaar na de verkoop, ruil, schenking of inbreng in een rechtspersoon in volle eigendom of na de vestiging of overdracht van de erfpacht of het opstalrecht worden gesloopt vrijgesteld van de renovatieverplichting, vermeld in artikel 9.3.4."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d78a705446151c2c4ea14da",
+            "versionId": "1546006",
+            "versionStart": "2026-09-01",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.3.4 is een residentieel gebouw dat een beschermd monument is, stads- of dorpsgezicht of voorkomt op de vastgestelde inventaris van bouwkundig erfgoed, vrijgesteld van de verplichtingen, vermeld in artikel 9.3.4."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d78a705446151c2c4ea14da",
+            "versionId": "1546006",
+            "versionStart": "2026-09-01",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.3.4 is het vestigen of overdragen van een opstalrecht of erfpacht op het dak van een residentieel gebouw vrijgesteld van de renovatieverplichting, vermeld in artikel 9.3.4."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d78a705446151c2c4ea14da",
+            "versionId": "1546006",
+            "versionStart": "2026-09-01",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.3.4 kan de minister voorzien in een vrijstelling van de renovatieverplichting voor residenti\u00eble tijdelijke verplaatsbare constructies die niet op permanente wijze met de grond verankerd zijn. De minister kan hierbij een onderscheid maken naargelang het type van verplaatsbare constructie."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d78a705446151c2c4ea14da",
+            "versionId": "1546006",
+            "versionStart": "2026-09-01",
+            "versionEnd": "",
+            "quote": "De minister kan de wijze waarop aangetoond wordt dat het residentieel gebouw valt onder de uitzonderingen, vermeld in het eerste tot en met vierde lid, nader regelen."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-climate-various-provisions-2025-12-12",
+            "sourceSha256": "6f1dedd32998682e49b4c0d5895cce7843d943bbb465ed3bd376732bb61dc01a",
+            "passageId": "p-7884f8d4b744c3eb03756b57",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In artikel 9.3.5 van hetzelfde besluit, ingevoegd bij het besluit van de Vlaamse Regering van 8 juli 2022 en gewijzigd bij de besluiten van de Vlaamse Regering van 2 december 2022 en 16 juni 2023, wordt het woord \u201cvijf\u201d vervangen door het woord \u201czes\u201d."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-climate-various-provisions-2025-12-12",
+            "sourceSha256": "6f1dedd32998682e49b4c0d5895cce7843d943bbb465ed3bd376732bb61dc01a",
+            "passageId": "p-b151dc99fd85a1b9b88c7b0a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 3, artikel 4, artikel 7, artikel 8, artikel 39, artikel 40, artikel 42, artikel 57, artikel 58, artikel 59, artikel 60, artikel 74, artikel 75, artikel 76, artikel 77, artikel 78 en artikel 84 tot en met 91 treden in werking op 1 januari 2026."
+          }
+        ],
+        "actor": {
+          "text": "The owner, building-right holder or long leaseholder of a residential building that would otherwise fall under art. 9.3.4.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Is exempt from the art. 9.3.4 renovation obligation in the listed cases; the exemptions are derogations ('In afwijking van artikel 9.3.4').",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The minister may regulate how it is shown that a residential building falls under one of the exemptions of the first to fourth paragraphs; no such ministerial rule was read.",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Demolition: residential buildings demolished within six years after the sale, exchange, gift or contribution to a legal person in full ownership or after the creation or transfer of the long lease or building right.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Heritage: a residential building that is a protected monument, a townscape or village view (stads- of dorpsgezicht), or appears on the established inventory of architectural heritage, is exempt from the obligations of art. 9.3.4.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Roof: the creation or transfer of a building right or long lease on the roof of a residential building is exempt.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Temporary movable constructions: the article only empowers the minister to exempt residential temporary movable constructions not permanently anchored to the ground, possibly by type; the exemption itself is in ministerial decree art. 93/1 (lk-425dea07-2cdc-4e37-bb59-b524f500fe57).",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The demolition term is six years: art. 77 of the decision of 12 December 2025 replaced 'vijf' by 'zes' in art. 9.3.5, in force from 1 January 2026 (art. 95).",
+            "evidenceIds": [
+              "e1",
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: Energiebesluit (flemish-energy-decree-2010, Codex Vlaanderen, LEGISLATION), art. 9.3.5, version 1546006 from 1 September 2026 (art. 46 of the decree of 29 May 2026 replaced 'notari\u00eble overdracht' by 'verkoop, ruil, schenking of inbreng in een rechtspersoon'); earlier versions were not read.",
+          "The guidance page says that temporary movable constructions 'die minder dan 2 jaar in gebruik worden genomen' need not meet the obligation. Neither art. 9.3.5 nor ministerial decree art. 93/1 (version from 18 November 2024) has a duration condition, and the definition of a residential building (Energiebesluit art. 1.1.1, \u00a7 2, 87\u00b0) has no two-year exclusion; a two-year criterion appears only in the definition of a non-residential unit (72\u00b0/0/1, a), lk-9d89f00d-ec0b-467a-8b86-fcef4c3470f1). The page's duration is therefore its own wording. The page does not mention the roof exemption.",
+          "The heritage exemption covers the obligations of art. 9.3.4 only; it says nothing about other duties (permits, heritage rules, EPB).",
+          "For a construction company: the heritage and demolition exemptions matter when quoting renovation works; Flie must not decide whether a client's building is exempt.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-fe2d9d1b-a9d5-4750-acbf-cb08b78df714 after the blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b6a0d47c28327a18351ee108) found separate rules of different authority in one record; this record states the art. 9.3.5 exemptions. Quotations re-checked against the archived text. The original keeps its text and history.",
+          "LR5 improvement 2026-12-25: split after the blind Opus final review claude-w25-rev-a (package lp-5c3f28b95892821fcac88eab) found the five separately amendable paragraphs of art. 9.3.5 joined in one record (claude-w25-rev-b accepted the grouping; the text supports the split: the first paragraph alone was amended by art. 77 of the decision of 12 December 2025). Successors: lk-3989c52d (first paragraph, demolition), lk-d6de5849 (second, heritage), lk-03bbe6b1 (third, roof), lk-0cce0a49 (fourth, ministerial power for temporary movable constructions) and lk-b363661d (fifth, proof). The title locator now names the first to fifth paragraphs; otherwise this record keeps its text and history.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-fe2d9d1b-a9d5-4750-acbf-cb08b78df714",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor: the Energiebesluit art. 9.3.5 exemptions"
+          },
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-388e2baf-ac41-4b8d-bd31-200a54d19de3",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "note": "Derogation from the art. 9.3.4 label-D obligation stated in the target"
+          },
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "note": "Derogation from the later art. 9.3.4 label steps stated in the target"
+          }
+        ],
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining the five paragraphs of Energiebesluit art. 9.3.5 (demolition, heritage and roof exemptions and two ministerial powers); the blind Opus final review claude-w25-rev-a found them separately amendable rules with distinct triggers or actors. Original meaning and history are kept.",
+          "successorIds": [
+            "lk-3989c52d-23c4-4ca1-8f24-144058b80566",
+            "lk-d6de5849-8dac-4042-9d74-47eef3aa6c59",
+            "lk-03bbe6b1-d72a-4846-b4b6-4680ee5cbe68",
+            "lk-0cce0a49-c283-4ca2-a531-f519994e9b70",
+            "lk-b363661d-bd82-4215-b972-0c7b7747185f"
+          ]
+        }
+      },
+      "lk-c7b46d43-baac-4a29-9bef-f7a722902702": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-c7b46d43-baac-4a29-9bef-f7a722902702",
+        "kind": "threshold",
+        "title": "Civil Code art. 3.88, \u00a7 1, 1\u00b0, b) (federal law, every building in forced co-ownership in Belgium): the general meeting of co-owners decides works on the common parts by a two-thirds majority of the votes, except legally imposed works and works to preserve the property and acts of provisional management, which can be decided by an absolute majority of the votes of the co-owners present or represented; the Flemish VEKA residential page says works needed for the renovation obligation are such legally required works (guidance)",
+        "jurisdiction": "BE",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "civil-code-book-3-property-2020",
+            "sourceSha256": "c813505f343a5e768caa47e5ff1be5221118047cd4aa0664d2d4d7f42c1cf732",
+            "passageId": "p-d4987256e73d842b06d14cf0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 1. De algemene vergadering beslist:\n1\u00b0 bij meerderheid van twee derde van de stemmen:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "civil-code-book-3-property-2020",
+            "sourceSha256": "c813505f343a5e768caa47e5ff1be5221118047cd4aa0664d2d4d7f42c1cf732",
+            "passageId": "p-d4987256e73d842b06d14cf0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "b) over alle werken betreffende de gemeenschappelijke gedeelten, met uitzondering van de wettelijk opgelegde werken en de werken tot behoud van het goed en daden van voorlopig beheer, waartoe kan worden besloten bij volstrekte meerderheid van de stemmen van de aanwezige of vertegenwoordigde mede-eigenaars, onverminderd artikel 3.89, \u00a7 5, 2\u00b0 ;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-residential-renovation-obligation",
+            "sourceSha256": "49aa405d457ae94413a40f5a959456608bf5f8a341ee4759234c17184374998b",
+            "passageId": "p-b134a154a60949b85135934a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor de renovatie kunnen werken nodig zijn aan delen van het gebouw die eigendom zijn van de gemeenschap, zoals de schildelen of collectieve verwarming.\nWettelijk verplichte werken kunnen beslist worden met een gewone meerderheid (50% + 1)."
+          },
+          {
+            "id": "e4",
+            "sourceId": "civil-code-book-3-property-2020",
+            "sourceSha256": "c813505f343a5e768caa47e5ff1be5221118047cd4aa0664d2d4d7f42c1cf732",
+            "passageId": "p-a9937f8888016e9f47f88983",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2\u00b0 alle bewarende maatregelen te treffen en alle daden van voorlopig beheer te stellen;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "civil-code-book-3-property-2020",
+            "sourceSha256": "c813505f343a5e768caa47e5ff1be5221118047cd4aa0664d2d4d7f42c1cf732",
+            "passageId": "p-93109edfe96d7077624a8f81",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor de berekening van de vereiste meerderheid worden de onthoudingen, de blanco- en de ongeldige stemmen, niet beschouwd als uitgebrachte stemmen."
+          }
+        ],
+        "actor": {
+          "text": "The general meeting of the association of co-owners of a building in co-ownership.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Decides works on the common parts by a two-thirds majority of the votes, or by an absolute majority of the votes of the co-owners present or represented for legally imposed works, conservation works and acts of provisional management.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The rule applies without prejudice to art. 3.89, \u00a7 5, 2\u00b0, which makes it the syndic's task to take all conservatory measures and perform all acts of provisional management.",
+            "evidenceIds": [
+              "e2",
+              "e4"
+            ]
+          },
+          {
+            "text": "According to the Flemish page, works on common parts (such as the building envelope or collective heating) may be needed to renovate one apartment under the Flemish renovation obligation and, as legally required works, can be decided by a 'gewone meerderheid (50% + 1)' (guidance).",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Two-thirds of the votes for works on the common parts; absolute majority of the votes of the co-owners present or represented for legally imposed works, conservation works and acts of provisional management.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e5"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: Civil Code Book 3 (civil-code-book-3-property-2020, Justel consolidation updated to 16 February 2026, LEGISLATION), art. 3.88, \u00a7 1, 1\u00b0, b); Book 3 entered into force on 1 September 2021 and the archived text shows no amendment note for art. 3.88, so it reads as unchanged since then (earlier archived versions were not read). Under art. 3.87, \u00a7 8 abstentions, blank and invalid votes are not counted as votes cast for the required majority.",
+          "Only the guidance is Flemish: flemish-residential-renovation-obligation is a text-only snapshot of the Vlaanderen.be page 'Renovatieverplichting voor residenti\u00eble gebouwen' (authority INSTRUCTION): the administration's explanation, not law; it cannot change what the instruments require, and its snapshot date was not verified. Whether works needed for one owner's renovation obligation are 'wettelijk opgelegde werken' within art. 3.88 is the page's reading and was not found in a legal instrument; the page states the majority as '50% + 1' without saying of which votes, while the Code counts the votes of co-owners present or represented.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-fe2d9d1b-a9d5-4750-acbf-cb08b78df714 after the blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b6a0d47c28327a18351ee108) found separate rules of different authority in one record; this record states the co-ownership majority for works on common parts. Quotations re-checked against the archived text. The original keeps its text and history.",
+          "LR5 improvement 2026-12-25: after the blind Opus final reviews claude-w25-rev-a and claude-w25-rev-b (package lp-5c3f28b95892821fcac88eab), jurisdiction changed from BE-VLG to BE because art. 3.88 is federal Civil Code law applying to every forced co-ownership of buildings in Belgium; the VEKA reading stays marked as Flemish guidance and the Flemish renovation register link is kept for that context. The art. 3.89, \u00a7 5, 2\u00b0 reservation and the art. 3.87, \u00a7 8 vote counting were read and quoted.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-fe2d9d1b-a9d5-4750-acbf-cb08b78df714",
+            "evidenceIds": [
+              "e3"
+            ],
+            "note": "Atomic successor: the co-ownership majority for works on common parts"
+          }
+        ]
+      },
+      "lk-3989c52d-23c4-4ca1-8f24-144058b80566": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-3989c52d-23c4-4ca1-8f24-144058b80566",
+        "kind": "exception",
+        "title": "Energiebesluit art. 9.3.5, first paragraph (version from 1 September 2026): in derogation from art. 9.3.4, residential buildings demolished within six years after the sale, exchange, gift or contribution to a legal person in full ownership, or after the creation or transfer of the long lease or building right, are exempt from the residential renovation obligation of art. 9.3.4",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d78a705446151c2c4ea14da",
+            "versionId": "1546006",
+            "versionStart": "2026-09-01",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.3.4 zijn residenti\u00eble gebouwen die binnen zes jaar na de verkoop, ruil, schenking of inbreng in een rechtspersoon in volle eigendom of na de vestiging of overdracht van de erfpacht of het opstalrecht worden gesloopt vrijgesteld van de renovatieverplichting, vermeld in artikel 9.3.4."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-climate-various-provisions-2025-12-12",
+            "sourceSha256": "6f1dedd32998682e49b4c0d5895cce7843d943bbb465ed3bd376732bb61dc01a",
+            "passageId": "p-7884f8d4b744c3eb03756b57",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In artikel 9.3.5 van hetzelfde besluit, ingevoegd bij het besluit van de Vlaamse Regering van 8 juli 2022 en gewijzigd bij de besluiten van de Vlaamse Regering van 2 december 2022 en 16 juni 2023, wordt het woord \u201cvijf\u201d vervangen door het woord \u201czes\u201d."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-climate-various-provisions-2025-12-12",
+            "sourceSha256": "6f1dedd32998682e49b4c0d5895cce7843d943bbb465ed3bd376732bb61dc01a",
+            "passageId": "p-b151dc99fd85a1b9b88c7b0a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 3, artikel 4, artikel 7, artikel 8, artikel 39, artikel 40, artikel 42, artikel 57, artikel 58, artikel 59, artikel 60, artikel 74, artikel 75, artikel 76, artikel 77, artikel 78 en artikel 84 tot en met 91 treden in werking op 1 januari 2026."
+          }
+        ],
+        "actor": {
+          "text": "The owner, building-right holder or long leaseholder of a residential building that would otherwise fall under art. 9.3.4.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Is exempt from the art. 9.3.4 renovation obligation when the residential building is demolished within six years after the qualifying transaction ('In afwijking van artikel 9.3.4').",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The building is demolished within six years after the sale, exchange, gift or contribution to a legal person in full ownership, or after the creation or transfer of the long lease or building right.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The demolition term is six years: art. 77 of the decision of 12 December 2025 replaced 'vijf' by 'zes' in art. 9.3.5, in force from 1 January 2026 (art. 95).",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Six years after the qualifying transaction.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: Energiebesluit (flemish-energy-decree-2010, Codex Vlaanderen, LEGISLATION), art. 9.3.5, first paragraph, version 1546006 from 1 September 2026, the only archived version (the archived Codex text valid on 7 January 2027 has the same wording); earlier versions were not read. Art. 46 of the decision of 29 May 2026 replaced 'notari\u00eble overdracht' by 'verkoop, ruil, schenking of inbreng in een rechtspersoon' in art. 9.3.5.",
+          "Art. 9.3.5, fifth paragraph, lets the minister regulate how it is shown that a building falls under this exemption (lk-b363661d-bd82-4215-b972-0c7b7747185f); no such ministerial rule was found.",
+          "For a construction company: the exemption matters when quoting renovation works; Flie must not decide whether a client's building is exempt.",
+          "LR5 improvement 2026-12-25: split from lk-adc709ec-f8de-4d08-825a-a480efe9a538 after the blind Opus final review claude-w25-rev-a (package lp-5c3f28b95892821fcac88eab) found the five paragraphs of art. 9.3.5 joined in one record; this record states the demolition exemption of the first paragraph only. Quotation re-checked against the archived text.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-adc709ec-f8de-4d08-825a-a480efe9a538",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 9.3.5, first paragraph (demolition within six years)"
+          },
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-388e2baf-ac41-4b8d-bd31-200a54d19de3",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "The demolition exemption derogates from the art. 9.3.4 label-D obligation stated in the target"
+          },
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "The demolition exemption derogates from the later art. 9.3.4 label steps stated in the target"
+          }
+        ]
+      },
+      "lk-d6de5849-8dac-4042-9d74-47eef3aa6c59": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-d6de5849-8dac-4042-9d74-47eef3aa6c59",
+        "kind": "exception",
+        "title": "Energiebesluit art. 9.3.5, second paragraph (version from 1 September 2026): in derogation from art. 9.3.4, a residential building that is a protected monument, a townscape or village view, or appears on the established inventory of architectural heritage is exempt from the obligations of art. 9.3.4",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d78a705446151c2c4ea14da",
+            "versionId": "1546006",
+            "versionStart": "2026-09-01",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.3.4 is een residentieel gebouw dat een beschermd monument is, stads- of dorpsgezicht of voorkomt op de vastgestelde inventaris van bouwkundig erfgoed, vrijgesteld van de verplichtingen, vermeld in artikel 9.3.4."
+          }
+        ],
+        "actor": {
+          "text": "The owner, building-right holder or long leaseholder of a residential building that would otherwise fall under art. 9.3.4.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Is exempt from the obligations of art. 9.3.4 when the residential building is a protected monument, a townscape or village view (stads- of dorpsgezicht), or appears on the established inventory of architectural heritage ('In afwijking van artikel 9.3.4').",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The residential building is a protected monument, a townscape or village view, or appears on the established inventory of architectural heritage.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: Energiebesluit (flemish-energy-decree-2010, Codex Vlaanderen, LEGISLATION), art. 9.3.5, second paragraph, version 1546006 from 1 September 2026, the only archived version (the archived Codex text valid on 7 January 2027 has the same wording); earlier versions were not read.",
+          "The exemption covers the obligations of art. 9.3.4 only; it says nothing about other duties (permits, heritage rules, EPB).",
+          "Art. 9.3.5, fifth paragraph, lets the minister regulate how it is shown that a building falls under this exemption (lk-b363661d-bd82-4215-b972-0c7b7747185f); no such ministerial rule was found.",
+          "For a construction company: the exemption matters when quoting renovation works; Flie must not decide whether a client's building is exempt.",
+          "LR5 improvement 2026-12-25: split from lk-adc709ec-f8de-4d08-825a-a480efe9a538 after the blind Opus final review claude-w25-rev-a (package lp-5c3f28b95892821fcac88eab) found the five paragraphs of art. 9.3.5 joined in one record; this record states the heritage exemption of the second paragraph only. Quotation re-checked against the archived text.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-adc709ec-f8de-4d08-825a-a480efe9a538",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 9.3.5, second paragraph (protected heritage or inventory)"
+          },
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-388e2baf-ac41-4b8d-bd31-200a54d19de3",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "The heritage exemption derogates from the art. 9.3.4 label-D obligation stated in the target"
+          },
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "The heritage exemption derogates from the later art. 9.3.4 label steps stated in the target"
+          }
+        ]
+      },
+      "lk-03bbe6b1-d72a-4846-b4b6-4680ee5cbe68": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-03bbe6b1-d72a-4846-b4b6-4680ee5cbe68",
+        "kind": "exception",
+        "title": "Energiebesluit art. 9.3.5, third paragraph (version from 1 September 2026): in derogation from art. 9.3.4, the creation or transfer of a building right or long lease on the roof of a residential building is exempt from the residential renovation obligation of art. 9.3.4",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d78a705446151c2c4ea14da",
+            "versionId": "1546006",
+            "versionStart": "2026-09-01",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.3.4 is het vestigen of overdragen van een opstalrecht of erfpacht op het dak van een residentieel gebouw vrijgesteld van de renovatieverplichting, vermeld in artikel 9.3.4."
+          }
+        ],
+        "actor": {
+          "text": "The person who creates, transfers or acquires a building right (opstalrecht) or long lease (erfpacht) on the roof of a residential building.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "The creation or transfer of such a right on the roof is exempt from the art. 9.3.4 renovation obligation ('In afwijking van artikel 9.3.4').",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The building right or long lease is created or transferred on the roof of a residential building.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: Energiebesluit (flemish-energy-decree-2010, Codex Vlaanderen, LEGISLATION), art. 9.3.5, third paragraph, version 1546006 from 1 September 2026, the only archived version (the archived Codex text valid on 7 January 2027 has the same wording); earlier versions were not read.",
+          "The archived guidance page 'Renovatieverplichting voor residenti\u00eble gebouwen' (flemish-residential-renovation-obligation) lists the demolition, temporary-construction and heritage exemptions but does not mention this one.",
+          "Art. 9.3.5, fifth paragraph, lets the minister regulate how it is shown that a building falls under this exemption (lk-b363661d-bd82-4215-b972-0c7b7747185f); no such ministerial rule was found.",
+          "LR5 improvement 2026-12-25: split from lk-adc709ec-f8de-4d08-825a-a480efe9a538 after the blind Opus final review claude-w25-rev-a (package lp-5c3f28b95892821fcac88eab) found the five paragraphs of art. 9.3.5 joined in one record; this record states the roof building-right and long-lease exemption of the third paragraph only. Quotation re-checked against the archived text.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-adc709ec-f8de-4d08-825a-a480efe9a538",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 9.3.5, third paragraph (building right or long lease on the roof)"
+          },
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-388e2baf-ac41-4b8d-bd31-200a54d19de3",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "The roof exemption derogates from the art. 9.3.4 label-D obligation stated in the target"
+          },
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "The roof exemption derogates from the later art. 9.3.4 label steps stated in the target"
+          }
+        ]
+      },
+      "lk-0cce0a49-c283-4ca2-a531-f519994e9b70": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-0cce0a49-c283-4ca2-a531-f519994e9b70",
+        "kind": "reference",
+        "title": "Energiebesluit art. 9.3.5, fourth paragraph (version from 1 September 2026): in derogation from art. 9.3.4, the minister may provide an exemption from the renovation obligation for residential temporary movable constructions not permanently anchored to the ground and may distinguish by type of movable construction; the exemption itself is in ministerial decree art. 93/1 (lk-425dea07)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d78a705446151c2c4ea14da",
+            "versionId": "1546006",
+            "versionStart": "2026-09-01",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.3.4 kan de minister voorzien in een vrijstelling van de renovatieverplichting voor residenti\u00eble tijdelijke verplaatsbare constructies die niet op permanente wijze met de grond verankerd zijn. De minister kan hierbij een onderscheid maken naargelang het type van verplaatsbare constructie."
+          }
+        ],
+        "actor": {
+          "text": "The minister (de minister).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "May provide an exemption from the art. 9.3.4 renovation obligation for residential temporary movable constructions not permanently anchored to the ground, and may distinguish by type of movable construction.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: Energiebesluit (flemish-energy-decree-2010, Codex Vlaanderen, LEGISLATION), art. 9.3.5, fourth paragraph, version 1546006 from 1 September 2026, the only archived version (the archived Codex text valid on 7 January 2027 has the same wording); earlier versions were not read.",
+          "This paragraph grants a power and exempts nothing by itself. The exemption made under it is ministerial decree of 28 December 2018 art. 93/1 (version from 18 November 2024), held in lk-425dea07-2cdc-4e37-bb59-b524f500fe57; that article exempts temporary movable constructions not permanently anchored to the ground with no duration condition and makes no distinction by type.",
+          "The guidance page says that temporary movable constructions 'die minder dan 2 jaar in gebruik worden genomen' need not meet the obligation. Neither art. 9.3.5 nor ministerial decree art. 93/1 has a duration condition, and the definition of a residential building (Energiebesluit art. 1.1.1, \u00a7 2, 87\u00b0, version from 20 July 2026, same wording in the Codex text valid on 7 January 2027) has no two-year exclusion; a two-year criterion appears only in the definition of a non-residential unit (72\u00b0/0/1, a), lk-9d89f00d-ec0b-467a-8b86-fcef4c3470f1). The page's duration is therefore its own wording.",
+          "Art. 9.3.5, fifth paragraph, lets the minister regulate how it is shown that a building falls under the exemption made under this paragraph (lk-b363661d-bd82-4215-b972-0c7b7747185f); no such ministerial rule was found.",
+          "LR5 improvement 2026-12-25: split from lk-adc709ec-f8de-4d08-825a-a480efe9a538 after the blind Opus final review claude-w25-rev-a (package lp-5c3f28b95892821fcac88eab) found the five paragraphs of art. 9.3.5 joined in one record; this record states the ministerial power of the fourth paragraph only. Quotation re-checked against the archived text.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-adc709ec-f8de-4d08-825a-a480efe9a538",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 9.3.5, fourth paragraph (ministerial power to exempt temporary movable constructions)"
+          }
+        ]
+      },
+      "lk-b363661d-bd82-4215-b972-0c7b7747185f": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-b363661d-bd82-4215-b972-0c7b7747185f",
+        "kind": "reference",
+        "title": "Energiebesluit art. 9.3.5, fifth paragraph (version from 1 September 2026): the minister may further regulate how it is shown that a residential building falls under the exemptions of the first to fourth paragraphs of art. 9.3.5; no such ministerial rule was found",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d78a705446151c2c4ea14da",
+            "versionId": "1546006",
+            "versionStart": "2026-09-01",
+            "versionEnd": "",
+            "quote": "De minister kan de wijze waarop aangetoond wordt dat het residentieel gebouw valt onder de uitzonderingen, vermeld in het eerste tot en met vierde lid, nader regelen."
+          }
+        ],
+        "actor": {
+          "text": "The minister (de minister).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "May further regulate how it is shown that a residential building falls under the exemptions of art. 9.3.5, first to fourth paragraphs.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: Energiebesluit (flemish-energy-decree-2010, Codex Vlaanderen, LEGISLATION), art. 9.3.5, fifth paragraph, version 1546006 from 1 September 2026, the only archived version (the archived Codex text valid on 7 January 2027 has the same wording); earlier versions were not read.",
+          "Title 7/1 'Renovatieverplichting' of the archived ministerial decree of 28 December 2018 (flemish-energy-ministerial-decision) holds only art. 93/1, which sets no rule of proof; no ministerial rule on how an exemption under art. 9.3.5 is proven was found, and other ministerial instruments were not read. How the exemptions are proven therefore stays unknown.",
+          "The exemptions concerned are held in lk-3989c52d-23c4-4ca1-8f24-144058b80566 (demolition), lk-d6de5849-8dac-4042-9d74-47eef3aa6c59 (heritage), lk-03bbe6b1-d72a-4846-b4b6-4680ee5cbe68 (roof) and lk-0cce0a49-c283-4ca2-a531-f519994e9b70 with lk-425dea07-2cdc-4e37-bb59-b524f500fe57 (temporary movable constructions).",
+          "LR5 improvement 2026-12-25: split from lk-adc709ec-f8de-4d08-825a-a480efe9a538 after the blind Opus final review claude-w25-rev-a (package lp-5c3f28b95892821fcac88eab) found the five paragraphs of art. 9.3.5 joined in one record; this record states the ministerial power of the fifth paragraph only. Quotation re-checked against the archived text.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-adc709ec-f8de-4d08-825a-a480efe9a538",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 9.3.5, fifth paragraph (ministerial power to regulate proof)"
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-3989c52d-23c4-4ca1-8f24-144058b80566",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "The proof power applies to the exemption 'vermeld in het eerste tot en met vierde lid' stated in the target"
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-d6de5849-8dac-4042-9d74-47eef3aa6c59",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "The proof power applies to the exemption 'vermeld in het eerste tot en met vierde lid' stated in the target"
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-03bbe6b1-d72a-4846-b4b6-4680ee5cbe68",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "The proof power applies to the exemption 'vermeld in het eerste tot en met vierde lid' stated in the target"
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-0cce0a49-c283-4ca2-a531-f519994e9b70",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "The proof power applies to the exemption 'vermeld in het eerste tot en met vierde lid' stated in the target"
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "d0d5e2a87802b69755eb02bd6c0845058484a6da",
+  "createdAt": "2026-12-25T06:50:52Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
