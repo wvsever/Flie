@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9367b3b8a628435cddf3ed45",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "bbe91f609843cf56ecab9ebfa6c9a6d595a749e4",
+  "startedAt": "2026-12-25T18:56:35Z",
+  "completedAt": "2026-12-25T19:04:25Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-water-amendment-decree-2024-06-21",
+      "sourceSha256": "3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5"
+    }
+  ],
+  "assigned": [
+    "lk-0c201edd-7150-4234-b63b-2f3b0cd9bb7d",
+    "lk-ad220bef-ecc8-4694-83ad-5763ff18a250"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0c201edd-7150-4234-b63b-2f3b0cd9bb7d",
+      "inputSha256": "a948ba2c4ec3052a27f1cecd666bc490acba0a8f66e42ab14d1b164109efae0f",
+      "outputSha256": "3223ae64b7718368b0db970347cc2cf75b368c8f4f8505f32cdfa92ae3bb30b2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[a f1] The record states that the meter requirement covers every groundwater extraction except one operated only by a hand, foot or nose pump. VLAREM II art. 5.53.6.1/2.3 (version from 6 October 2024, open-ended, passage p-64c0d467e1dd4c0c24f6dcdb, subsection 5.53.6.1/2 on drainages) provides, in derogation from art. 5.53.3.1, that the obligation to provide a measuring device does not apply to drainages of subrubric 53.3. The record omits this statutory exception and affirmatively states a narrower one, so it wrongly extends the rule to subrubric 53.3 drainages (relevant to construction, e.g. drainage around underground constructions).",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to the exceptions (and to the scope condition) that, under art. 5.53.6.1/2.3, no measuring device is required for drainages of subrubric 53.3 of the classification list (non-gravitational drainage falls under other subrubrics per rubric 53.3), citing passage p-64c0d467e1dd4c0c24f6dcdb; reword the condition so it no longer says the hand/foot/nose-pump case is the only exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 5.53.6.1/2.3 (version from 6 October 2024, same wording in the 2026-12-13 Codex copy): 'In afwijking van artikel 5.53.3.1 geldt de opgelegde verplichting om te voorzien in een meetinrichting, niet voor draineringen als vermeld in subrubriek 53.3 van de indelingslijst.' Added as evidence e5, as an exception and in the scope condition, which no longer presents the hand, foot or nose pump case as the only exemption.",
+          "resolutionEvidence": ["e5", "p-64c0d467e1dd4c0c24f6dcdb"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[b f1] The condition (and the exceptions list) says every rubric-53 groundwater extraction except one worked only by a hand, foot or nose pump must have a measuring device under art. 5.53.3.1. Art. 5.53.6.1/2.3 (version from 6 October 2024, inserted by BVR 21 June 2024) derogates from art. 5.53.3.1: the measuring-device obligation does not apply to drainages of subrubric 53.3. So the record overstates who is bound. This is a derogation in the same chapter, and it matters for construction because subrubric 53.3 covers drainage that keeps land or sites usable.",
+          "proposedCorrection": "Add as an exception (with evidence from p-64c0d467e1dd4c0c24f6dcdb): under art. 5.53.6.1/2.3 drainages of subrubric 53.3 need no measuring device, in derogation from art. 5.53.3.1. Rephrase the condition so it no longer says that only hand, foot or nose pumps are exempt.",
+          "resolutionNote": "Verified in art. 5.53.6.1/2.3 (version from 6 October 2024, same wording in the 2026-12-13 Codex copy): 'In afwijking van artikel 5.53.3.1 geldt de opgelegde verplichting om te voorzien in een meetinrichting, niet voor draineringen als vermeld in subrubriek 53.3 van de indelingslijst.' Added as evidence e5, as an exception and in the scope condition, which no longer presents the hand, foot or nose pump case as the only exemption.",
+          "resolutionEvidence": ["e5", "p-64c0d467e1dd4c0c24f6dcdb"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[b f2] The limitation says the content of art. 5.53.3.2 § 2 is unknown because the archived text shows only '...'. Art. 19, 2° of BVR 21 June 2024 (archived as flemish-vlarem-ii-water-amendment-decree-2024-06-21, version from 6 October 2024) repealed § 2, and the same article inserted the 'unless the permit states otherwise' clause in § 1.",
+          "proposedCorrection": "State that § 2 was repealed by art. 19, 2° of BVR 21 June 2024 (from 6 October 2024), and cite p-d84b8e628dc600f92183834c.",
+          "resolutionNote": "Verified art. 19 of the decree of 21 June 2024 (Codex version from 6 October 2024): '1° in paragraaf 1 worden de woorden “De meetinrichting is” vervangen door ...; 2° paragraaf 2 wordt opgeheven.' Added as evidence e6; the timing item and the limitation now state that § 2 was repealed and § 1 received the permit clause from that date.",
+          "resolutionEvidence": ["e6", "p-d84b8e628dc600f92183834c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-64c0d467e1dd4c0c24f6dcdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6ae632584b3dad89292cb6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d84b8e628dc600f92183834c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publication of VLAREM II and of the decree of 21 June 2024 (only the archived Codex texts were read)"
+      ],
+      "notes": "Both exceptions findings point to the same derogation and agree with the archived text; the § 2 repeal is confirmed by art. 19, 2° of the amending decree."
+    },
+    {
+      "propositionId": "lk-ad220bef-ecc8-4694-83ad-5763ff18a250",
+      "inputSha256": "a90405f65064e5c0ff81d170971064981326af30a3649bf190c7c6c9eaf775d7",
+      "outputSha256": "c3642121f71388e39f8f7941fed48082b5bed50e08f4e91aa59f593220882611",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[a f1] The record states that the meter requirement covers every groundwater extraction except one operated only by a hand, foot or nose pump. VLAREM II art. 5.53.6.1/2.3 (version from 6 October 2024, open-ended, passage p-64c0d467e1dd4c0c24f6dcdb, subsection 5.53.6.1/2 on drainages) provides, in derogation from art. 5.53.3.1, that the obligation to provide a measuring device does not apply to drainages of subrubric 53.3. The record omits this statutory exception and affirmatively states a narrower one, so it wrongly extends the rule to subrubric 53.3 drainages (relevant to construction, e.g. drainage around underground constructions).",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to the exceptions (and to the scope condition) that, under art. 5.53.6.1/2.3, no measuring device is required for drainages of subrubric 53.3 of the classification list (non-gravitational drainage falls under other subrubrics per rubric 53.3), citing passage p-64c0d467e1dd4c0c24f6dcdb; reword the condition so it no longer says the hand/foot/nose-pump case is the only exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 5.53.6.1/2.3 (version from 6 October 2024, same wording in the 2026-12-13 Codex copy): 'In afwijking van artikel 5.53.3.1 geldt de opgelegde verplichting om te voorzien in een meetinrichting, niet voor draineringen als vermeld in subrubriek 53.3 van de indelingslijst.' Added as evidence e5, as an exception and in the scope condition, which no longer presents the hand, foot or nose pump case as the only exemption.",
+          "resolutionEvidence": ["e5", "p-64c0d467e1dd4c0c24f6dcdb"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[b f1] The condition (and the exceptions list) says every rubric-53 groundwater extraction except one worked only by a hand, foot or nose pump must have a measuring device under art. 5.53.3.1. Art. 5.53.6.1/2.3 (version from 6 October 2024, inserted by BVR 21 June 2024) derogates from art. 5.53.3.1: the measuring-device obligation does not apply to drainages of subrubric 53.3. So the record overstates who is bound. This is a derogation in the same chapter, and it matters for construction because subrubric 53.3 covers drainage that keeps land or sites usable.",
+          "proposedCorrection": "Add as an exception (with evidence from p-64c0d467e1dd4c0c24f6dcdb): under art. 5.53.6.1/2.3 drainages of subrubric 53.3 need no measuring device, in derogation from art. 5.53.3.1. Rephrase the condition so it no longer says that only hand, foot or nose pumps are exempt.",
+          "resolutionNote": "Verified in art. 5.53.6.1/2.3 (version from 6 October 2024, same wording in the 2026-12-13 Codex copy): 'In afwijking van artikel 5.53.3.1 geldt de opgelegde verplichting om te voorzien in een meetinrichting, niet voor draineringen als vermeld in subrubriek 53.3 van de indelingslijst.' Added as evidence e5, as an exception and in the scope condition, which no longer presents the hand, foot or nose pump case as the only exemption.",
+          "resolutionEvidence": ["e5", "p-64c0d467e1dd4c0c24f6dcdb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-64c0d467e1dd4c0c24f6dcdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6ae632584b3dad89292cb6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publication of VLAREM II and of the decree of 21 June 2024 (only the archived Codex texts were read)"
+      ],
+      "notes": "Both exceptions findings point to the same derogation and agree with the archived text; the § 2 repeal is confirmed by art. 19, 2° of the amending decree."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 in a local worktree at bbe91f609843"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors"
+    },
+    {
+      "command": "validate.proposition fr-5dd55452-d9cb-4c9a-b9aa-de2bb9d36b62",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "allValid true, 0 errors, at main d40f0f8dfa18"
+    },
+    {
+      "command": "validate.history fr-04ac3957-a012-47f6-816b-6cb2c81cf288",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true; IMPROVEMENT_CHAIN_REQUIRED warnings satisfied by this result"
+    }
+  ]
+}
