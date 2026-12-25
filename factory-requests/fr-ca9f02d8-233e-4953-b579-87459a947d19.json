@@ -1,0 +1,365 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-ca9f02d8-233e-4953-b579-87459a947d19",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2740,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-f07f2a6988fca01edab4189a",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "908d450c673e0fd11832965509cfb7e7b38beb6b",
+      "startedAt": "2026-12-25T06:39:10Z",
+      "completedAt": "2026-12-25T06:46:46Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+          "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        }
+      ],
+      "assigned": [
+        "lk-8048817a-c9b4-48ef-9994-c50111bec685"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+          "inputSha256": "c137efdb01235c476e74834c02feabcb8bd5ef18a0ce05e9787e862e4b8ce8b9",
+          "outputSha256": "205ad3db21df805ee60b1fc16fe4a5c2bf32a50f7fa4531da125c584455451ef",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "[Opus claude-w25-rev-b f1] True duplicate: ACTIVE record lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 states the same rule (same actor 'Same investor', same action text, same art. 6.4.1/6, \u00a7 3, third paragraph, five-year bar for the same investor, building and category of works for premiums of arts. 6.4.1/1 and 6.4.1/5) and is OPEN_ENDED because, as it notes, the version from 1 January 2027 repeats the same words. Both records therefore state the identical rule for the period from 1 January 2027. I verified that versions 1527401 (1 July 2025 to 31 December 2026) and 1545978 (from 1 January 2027) contain identical wording for this paragraph; art. 18 of the decree of 29 May 2026 changes only \u00a7 5, first paragraph.",
+              "proposedCorrection": "Merge into lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 (keep it): add the quotation from version 1545978 and the note that arts. 18 and 69 of the decree of 29 May 2026 do not change this paragraph, then mark lk-8048817a-c9b4-48ef-9994-c50111bec685 MERGED with a MERGED_FROM edge on the kept record.",
+              "rootCause": "OTHER",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Not merged, and kept as this record. Verified in the archive: art. 6.4.1/6, \u00a7 3, third paragraph reads the same in version 1527401 (1 July 2025 to 31 December 2026, passage p-e7e35217be8bdd125da67a49) and version 1545978 (from 1 January 2027, e1); art. 18 of the decree of 29 May 2026 (p-cb907779d5159db7e3920032) changes only \u00a7 5, first paragraph. So both records state the same rule. But lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 quotes only version 1527401, and this record holds the only quotation of version 1545978, so it adds evidence the other lacks. Marking this record MERGED would need a MERGED_FROM back-edge on lk-9f291f8a, which is outside this package and was not edited. The overlap from 1 January 2027 comes from the open end of lk-9f291f8a (applicationUntil OPEN_ENDED although its quoted version ends on 31 December 2026). It is recorded as an explicit limitation here and reported as a follow-up: bound lk-9f291f8a to 31 December 2026, or merge with a MERGED_FROM edge there.",
+              "resolutionEvidence": [
+                "e1",
+                "p-e7e35217be8bdd125da67a49",
+                "p-cb907779d5159db7e3920032"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "resolution": "BOUNDED",
+              "explanation": "[Opus claude-w25-rev-a f1] The predecessor lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 quotes the version to 31 December 2026 but keeps applicationUntil OPEN_ENDED, so from 1 January 2027 two active records state the identical five-year bar. This record is the correct one for the version from 1 January 2027; the overlap is a defect of the predecessor rather than a true duplicate of this record.",
+              "proposedCorrection": "Bound lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 to 31 December 2026 (with the art. 66 transitional cases) so that this record alone covers the version from 1 January 2027.",
+              "resolutionNote": "Agreed on the text: version 1545978 (e1) is quoted only here, and lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 quotes version 1527401, which ends on 31 December 2026 (p-e7e35217be8bdd125da67a49), but keeps an open end. That record is outside this package and was not edited. The overlap is now stated in a limitation of this record and reported as a follow-up for lk-9f291f8a.",
+              "resolutionEvidence": [
+                "e1",
+                "p-e7e35217be8bdd125da67a49"
+              ],
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f3",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "evidenceIds": [
+                "e3"
+              ],
+              "explanation": "[Opus claude-w25-rev-b f2] Art. 66 of the decree of 29 May 2026 keeps arts. 6.4.1/5/2 and 6.4.1/6 as in force on 31 December 2026 for art. 6.4.1/5/2 applications made before 1 January 2027. The five-year bar concerns only premiums of arts. 6.4.1/1 and 6.4.1/5 and has the same wording in both versions, so art. 66 is not an exception to this rule.",
+              "proposedCorrection": "Move the art. 66 statement to the limitations as context, or drop it.",
+              "rootCause": "OTHER",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Art. 66 (e3) keeps arts. 6.4.1/5/2 and 6.4.1/6 as in force on 31 December 2026 for art. 6.4.1/5/2, \u00a7\u00a7 1, 2 and 4 applications made before 1 January 2027. The five-year bar covers premiums of arts. 6.4.1/1 and 6.4.1/5 and reads the same in both versions (e1, p-e7e35217be8bdd125da67a49), so it is no exception. The statement moved from exceptions to timing, where it is marked as context that does not change this rule.",
+              "resolutionEvidence": [
+                "e3",
+                "e1",
+                "p-e7e35217be8bdd125da67a49"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom/note",
+              "explanation": "[Opus claude-20261224-lr7-dates-150 f1] Art. 18 of the decree of 29 May 2026 changes only \u00a7 5 of art. 6.4.1/6. The five-year rule in \u00a7 3 is unchanged and already applies before 1 January 2027 (twin record lk-9f291f8a covers the current version). The date is right for this version-bound record, but the note reads as if the rule itself changed.",
+              "resolution": "RESOLVED",
+              "rootCause": "OTHER",
+              "proposedCorrection": "State that \u00a7 3 is unchanged and that 1 January 2027 is only the start of this version of the article.",
+              "resolutionNote": "Accepted. Art. 18 of the decree of 29 May 2026 (p-cb907779d5159db7e3920032) replaces '6.4.1/5/2, \u00a7 1,' by '6.4.1/5/1,' in \u00a7 5, first paragraph only, and art. 69 (e2) brings it into force on 1 January 2027. \u00a7 3, third paragraph has the same wording in version 1527401 (p-e7e35217be8bdd125da67a49) and version 1545978 (e1). The applicationFrom note now says that 1 January 2027 is only the start of this version, that \u00a7 3 is unchanged and that the rule already stood in the earlier version.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "p-cb907779d5159db7e3920032",
+                "p-e7e35217be8bdd125da67a49"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ca73309b2420e30882c78401",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1ba85ef08a11d2f6708239f4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e7148795b0f4d77300ec59b0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-062ea6898ae290ef6a331717",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-548792c22869b91fb5037903",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-340f1787b5a6bce02506ad24",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e750025e269678049f07e8e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-db54228601a030646c1d5822",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e7e35217be8bdd125da67a49",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2a1acc49ff737f3dd350cc60",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7369de9097f82bead196f68d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb907779d5159db7e3920032",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette text of the decree of 29 May 2026 and of earlier amending acts: only the archived Codex Vlaanderen consolidation and the archived decree were read.",
+            "Evidence passages of arts. 6.4.1/1, 6.4.1/2 and 6.4.1/5 (e4 to e6) and their timing statements were not re-read in this improvement; they are unchanged."
+          ],
+          "notes": "LR5 improvement 2026-12-25: art. 66 transition moved from exceptions to timing as context; applicationFrom note corrected; overlap with lk-9f291f8a recorded as a limitation. Art. 6.4.1/6 versions 1527401 and 1545978 read in full; arts. 17, 18, 66 and 69 of the decree of 29 May 2026 read."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "10051 propositions, worktree at main 908d450c673e with the correction"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "10051 records, 4373 edges, 0 errors, 66 warnings (none on lk-8048817a or lk-9f291f8a), 0 dependency cycles"
+        },
+        {
+          "command": "Factory validate.proposition fr-a90f7c12-3ec6-4407-b608-cc06cdc674c2 and validate.history fr-c32eb66e-ed79-48db-a1b0-6afcdbff5dcf",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true at main d0d5e2a87802, 0 errors; expectedDigest c137efdb0123 matched; history requires this IMPROVEMENT chain c137efdb0123 -> 205ad3db21df"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-f07f2a6988fca01edab4189a, fence 2740 (scope improvement:lp-1a09811c656dc7ccf22effd1), routed by improvement.plan fr-b0a5f57f-784b-4100-b147-bf8f1d3ee7ac. Findings handled: blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b and FINAL_REVIEW claude-20261224-lr7-dates-150. The MAJOR merge finding (rev-b f1) is BOUNDED, not merged: this record holds the only quotation of the 2027 version, and a merge would need a MERGED_FROM edge on the unassigned lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684. Follow-up for lk-9f291f8a (not edited): it quotes version 1527401 ending 31 December 2026 but keeps applicationUntil OPEN_ENDED, so it overlaps this record from 1 January 2027. Overlapping twin also not edited: lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 (2022 wording of \u00a7 3, five- and ten-year bars, applicationUntil UNKNOWN). No split; no typed edges point to this record."
+    },
+    "propositions": {
+      "lk-8048817a-c9b4-48ef-9994-c50111bec685": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+        "kind": "prohibition",
+        "title": "Flemish Energiebesluit: Five-year repeat energy premium restriction (version from 1 January 2027)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+          "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-ca73309b2420e30882c78401",
+            "versionId": "1545978",
+            "versionStart": "2027-01-01",
+            "versionEnd": "",
+            "quote": "Gedurende een periode van vijf jaar te rekenen vanaf de aanvraagdatum van de toegekende aanvraag van een premie, vermeld in artikel 6.4.1/1 en 6.4.1/5, kan dezelfde investeerder voor dezelfde categorie van werken waarvoor een premie is toegekend, niet opnieuw een premie aanvragen voor hetzelfde gebouw."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+            "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c",
+            "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikelen 17, 18 en 26 treden in werking op 1 januari 2027."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+            "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c",
+            "passageId": "p-1ba85ef08a11d2f6708239f4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Art. 66. Artikel 6.4.1/5/2 en artikel 6.4.1/6 van het Energiebesluit van 19 november 2010, zoals van kracht op 31 december 2026, blijven van toepassing op de aanvragen op grond van artikel 6.4.1/5/2, \u00a7 1, \u00a7 2 en \u00a7 4 die zijn aangevraagd v\u00f3\u00f3r 1 januari 2027."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+            "versionId": "1536097",
+            "versionStart": "2026-01-01",
+            "versionEnd": "",
+            "quote": "De premies, vermeld in dit artikel, kunnen uiterlijk tot 28 februari 2026 worden aangevraagd."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-893a202e173824c08b9cbd68",
+            "versionId": "1536065",
+            "versionStart": "2026-01-01",
+            "versionEnd": "",
+            "quote": "premieaanvragen die vanaf 1 juli 2025 tot en met 28 februari 2026 zijn ingediend 8 euro/m2 begrensd op 100 m2"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-2a6a4f4d9a382749bbaf7847",
+            "versionId": "1536095",
+            "versionStart": "2026-01-01",
+            "versionEnd": "",
+            "quote": "1\u00b0 bij premieaanvragen die vanaf 1 maart 2026 zijn ingediend voor investeringen in de gemeenschappelijke delen in woongebouwen zijn de premies, vermeld in artikel 6.4.1/1, \u00a72, die tot en met 28 februari 2026 kunnen worden ingediend, van toepassing."
+          }
+        ],
+        "actor": {
+          "text": "Same investor",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Cannot request another premium for the same building and same awarded work category under the listed provisions within five years from the granted application's date",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "This version applies from 1 January 2027 (art. 69 of the decree of 29 May 2026, which brings its arts. 17, 18 and 26 into force on that date).",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Transition, not an exception to this rule: art. 66 of the decree of 29 May 2026 keeps arts. 6.4.1/5/2 and 6.4.1/6 as in force on 31 December 2026 applicable to applications under art. 6.4.1/5/2, \u00a7\u00a7 1, 2 and 4 made before 1 January 2027. The five-year bar concerns premiums of arts. 6.4.1/1 and 6.4.1/5, and \u00a7 3, third paragraph, reads the same in the version to 31 December 2026 and in this version, so art. 66 does not change it.",
+            "evidenceIds": [
+              "e3",
+              "e1"
+            ]
+          },
+          {
+            "text": "The premiums of art. 6.4.1/5 (non-residential buildings) can be applied for until 28 February 2026 at the latest (version from 1 January 2026, not amended by the decree of 29 May 2026); no new application under that article is possible since then, so for those premiums the five-year bar only concerns applications granted on requests filed by that date.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "Art. 6.4.1/1 (version from 1 January 2026, not amended by the decree of 29 May 2026) sets premium amounts only for applications filed before 1 July 2025 and from 1 July 2025 up to and including 28 February 2026; it contains no amount for later individual applications.",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "Not closed for every case: art. 6.4.1/2, \u00a7 2, third paragraph, 1\u00b0 (version from 1 January 2026, not amended by the decree of 29 May 2026) applies the art. 6.4.1/1, \u00a7 2 premiums to applications filed from 1 March 2026 by an association of co-owners for investments in the common parts of residential buildings (capped at 40% of eligible costs, without an m2 cap); the archived text gives no end date for this. Whether such an application counts as a premium 'vermeld in artikel 6.4.1/1' for the five-year bar is not settled by the text and stays unknown.",
+            "evidenceIds": [
+              "e6",
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Successor of lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 for publisher version 1545978 (from 2027-01-01), the version that replaces the one the earlier proposition quotes. Comparison with the current version: the quoted wording is unchanged. Re-check of 9 December 2026: docs/legal-knowledge/research-results/version-recheck-2026-12-09.md. Amending act: Flemish government decree of 29 May 2026 on various energy and climate provisions (Gazette 10 July 2026, numac 2026005059), read on 9 December 2026.",
+          "Version dates are publisher metadata, not verified legal applicability. Verify the authentic amending act and its commencement before relying on this; empty arrays do not establish absence of conditions or exceptions.",
+          "No executable rule, eligibility determination or government submission.",
+          "LR5 improvement 2026-12-17: aligned with the corrected twin lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 (orchestrator finding after wave 23): added the closing date of 28 February 2026 for art. 6.4.1/5 premiums, the art. 6.4.1/1 amount periods, and the continuing art. 6.4.1/2, \u00a7 2 route for associations of co-owners from 1 March 2026. Arts. 6.4.1/1, 6.4.1/2 and 6.4.1/5 each have one archived version (from 1 January 2026) with no future version, and the decree of 29 May 2026 amends only arts. 6.4.1/5/2 and 6.4.1/6, \u00a7 5 among these premium articles, so the periods are the same for this 2027 version. The earlier review record no longer binds this digest. Network-operator practice and the single-desk procedure were not checked.",
+          "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from flemish-energy-climate-amending-decree-2026-05-29 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed.",
+          "LR5 improvement 2026-12-25: after package lp-1a09811c656dc7ccf22effd1 (blind Opus initial reviews claude-w25-rev-a and -b) and final review claude-20261224-lr7-dates-150: the art. 66 transition moved from the exceptions to the timing as context, since it does not change \u00a7 3, third paragraph; the start-date note now says that only \u00a7 5 changed on 1 January 2027 and that the rule is the same in the earlier version. Not merged into lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684: that record quotes version 1527401 (1 July 2025 to 31 December 2026), while this record holds the quotation of version 1545978 from 1 January 2027. The two records state the same rule, and they overlap from 1 January 2027 only because lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 keeps an open end; bounding that record to 31 December 2026 was not done here, since it was outside this package."
+        ],
+        "review": null,
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+          }
+        ],
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2027-01-01",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Start of this version of art. 6.4.1/6 (publisher version 1545978), as changed by art. 18 of the decree of 29 May 2026, which enters into force on 1 January 2027 (art. 69 of that decree). Art. 18 changes only \u00a7 5, first paragraph; \u00a7 3, third paragraph, the rule stated here, has the same wording in the earlier version from 1 July 2025 to 31 December 2026, so the rule itself already applied before this date. The other quoted articles start earlier."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date in the archived text; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      }
+    }
+  },
+  "baseCommit": "d0d5e2a87802b69755eb02bd6c0845058484a6da",
+  "createdAt": "2026-12-25T06:47:00Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
