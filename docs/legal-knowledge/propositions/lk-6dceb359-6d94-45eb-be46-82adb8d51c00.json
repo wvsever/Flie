@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-6dceb359-6d94-45eb-be46-82adb8d51c00",
   "kind": "exception",
-  "title": "Archived installation distance rules and permit exception",
+  "title": "VLAREM II art. 5.30.1.2 (section 5.30.1, installations of subrubrics 20.3.5, 30.2.1° and 30.9): the distance rule of art. 5.30.0.2 § 1, 2° (no class 1 installation with business buildings or storage areas less than 100 m from a residential area) applies unless the permit provides otherwise",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,27 +15,92 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "[De afstandsregels vermeld in artikel 5.30.0.2, § 1, 2°, zijn van toepassing, tenzij anders bepaald in de vergunning. (verv. B.V.R. 21 maart 2003, art. 4, I: 11 augustus 2003)]"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-440a23799222a08235b5ab85",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "[De bepalingen van deze afdeling zijn van toepassing op de inrichtingen bedoeld in de sub-rubrieken 20.3.5, 30.2.1° en 30.9 van de indelingslijst. (verv. B.V.R. 21 maart 2003, art. 4, I: 11 augustus 2003) ]"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-490c1a0244a3d3f030797452",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 1. Het is verboden een inrichting die overeenkom­stig één of meer van de subrubrieken 30.2, 30.3, 30.4, 30.5, 30.7, 30.9 en 30.10 van de indelings­lijst in de eerste klasse is inge­deeld, te ex­ploi­teren:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-490c1a0244a3d3f030797452",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2° waarvan de bedrijfsgebouwen en/of opslagruimten gelegen zijn op minder dan 100 m afstand van een woonge­bied."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-89c82018280a6de0ff658e82",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 2. De verbodsbepalingen van § 1 gelden niet voor bestaande inrich­tingen of gedeelten ervan."
     }
   ],
   "actor": {
-    "text": "Operator of installation within article 5.30.1.2 scope",
-    "evidenceIds": ["e1"]
+    "text": "Operator of an installation of subrubric 20.3.5, 30.2.1° or 30.9 of the classification list, to which section 5.30.1 applies (art. 5.30.1.1).",
+    "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Apply the distances in article 5.30.0.2 §1 2°.",
-    "evidenceIds": ["e1"]
+    "text": "Applies the distance rule of art. 5.30.0.2 § 1, 2°: an installation classified in class 1 under one or more of subrubrics 30.2, 30.3, 30.4, 30.5, 30.7, 30.9 and 30.10 may not be operated if its business buildings or storage areas lie less than 100 m from a residential area (woongebied).",
+    "evidenceIds": ["e1", "e3", "e4"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The installation falls under subrubric 20.3.5, 30.2.1° or 30.9 (art. 5.30.1.1).",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "The rule referred to is a prohibition for installations classified in class 1 under the subrubrics listed in art. 5.30.0.2 § 1, which names 30.2 and 30.9 but not 20.3.5.",
+      "evidenceIds": ["e3"]
+    }
+  ],
   "exceptions": [
     {
-      "text": "Permit may provide otherwise.",
+      "text": "The permit may provide otherwise (art. 5.30.1.2).",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The prohibitions of art. 5.30.0.2 § 1 do not apply to existing installations or parts of them (art. 5.30.0.2 § 2).",
+      "evidenceIds": ["e5"]
     }
   ],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Draft reading of archived VLAREM II only. Verify original, applicable version, scope, referenced provisions, amendments, permits and effective dates. Actor may be implicit. Empty arrays do not establish absence. No executable rule."
+    "Text read in the archived Codex Vlaanderen consolidation of VLAREM II (flemish-vlarem-ii-1995). Arts. 5.30.1.1 and 5.30.1.2 carry no version date there; the archived Codex copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) has the same text. The Belgian Official Gazette text was not compared.",
+    "The distance prohibition itself, with the chapter scope (art. 5.30.0.1), the definition of residential area and existing installation (art. 1.1.2), and the siting exemptions for acquired rights to operate (arts. 3.1.1 § 5, 3.2.1.1 and 3.2.2.2), is stated in lk-2459b341-61ec-4221-8c61-a9434a0eebd4. That record also states the art. 5.30.1.2 permit deviation as one of its exceptions; this record holds it as a separate exception record.",
+    "Whether the class 1 condition of art. 5.30.0.2 § 1 also limits the rule for subrubric 20.3.5, which § 1 does not list, is not settled by the text.",
+    "LR5 improvement 2026-12-25: scope of section 5.30.1 (art. 5.30.1.1) and the content of the referenced distance rule (art. 5.30.0.2 § 1, 2°, class 1, 100 m from a residential area, not for existing installations under § 2) stated with their passages; title and actor made specific; typed EXCEPTION_TO edge to the record holding the prohibition added.",
+    "Research proposition only; empty arrays do not establish the absence of conditions or exceptions. Permit conditions may add to or deviate from these rules and were not read. Not legal advice and no executable rule."
   ],
-  "review": null
+  "review": null,
+  "relationships": [
+    {
+      "type": "EXCEPTION_TO",
+      "target": "lk-2459b341-61ec-4221-8c61-a9434a0eebd4",
+      "evidenceIds": ["e1", "e2"],
+      "note": "For installations of section 5.30.1 (art. 5.30.1.1), art. 5.30.1.2 lets the permit provide otherwise than the distance prohibition of art. 5.30.0.2 § 1, 2° stated in the target."
+    }
+  ]
 }

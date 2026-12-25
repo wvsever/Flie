@@ -1,0 +1,792 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ab114279c1260f2217ee8dc8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "63ad476181068da9dcf3aa9ad21b80de0c6aab3d",
+  "startedAt": "2026-12-25T16:36:28Z",
+  "completedAt": "2026-12-25T16:57:08Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+    },
+    {
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+    },
+    {
+      "sourceId": "vcro-codex",
+      "sourceSha256": "ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad"
+    },
+    {
+      "sourceId": "flemish-notification-acts-amendment-decree-2026-02-06",
+      "sourceSha256": "7dbea71df5fc3c6d9987daf6f5624ddaac1e92b3739d2e7f2e2e0eb500bc4985"
+    },
+    {
+      "sourceId": "flemish-notification-acts-decree-2010-07-16",
+      "sourceSha256": "4d3fe1ebea66823568c07efdf2d1af1fe3a1b996a360f6eecdd9b7e0527143b9"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16-codex",
+      "sourceSha256": "ce0e2a7423767d22f1927775adf3f322bb637f7ffa9b8fad08c44ee2161f3d8a"
+    },
+    {
+      "sourceId": "flemish-municipal-permit-acts-list-decree-2026-02-06",
+      "sourceSha256": "b660c8885b7fe0fab488461290240717f52214cff86782f4d201a613a6d2988a"
+    }
+  ],
+  "assigned": [
+    "lk-5af706ec-9856-4523-a1bf-4cf1ef270479",
+    "lk-aa9d66ab-4b3b-401e-9a72-f9e53e965275",
+    "lk-b04fef4f-f70a-4ce9-b617-947f75d47a9f",
+    "lk-ebfae28d-403c-4852-811e-d870e1d36c90",
+    "lk-ed8ae202-ff5c-4f9e-9767-262677b59fc7",
+    "lk-f3d8d795-30e2-4864-9cbd-37810a49e1e6",
+    "lk-fda7d3ee-533a-48b4-973b-f492ba8f0040"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10231 propositions, worktree at main 63ad47618106 with the 7 corrected and 9 new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10231 records, 4603 edges, 0 errors, 0 dependency cycles, 69 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-d2dbed2e-3f13-4241-a690-5a3aef626dd2 and validate.history fr-89e8179b-6b1b-4007-ab26-3d3c9a6f3a3e",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 16 records at main 63ad47618106; only DIFFERS_FROM_MAIN info and IMPROVEMENT_CHAIN_REQUIRED warnings; expectedDigests matched; history gives the inputSha256 -> outputSha256 chains used here"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-ab114279c1260f2217ee8dc8, fence 2982 (scope improvement:lp-f3eda91e7df211306d18f562), routed by improvement.plan fr-9d4e874f-160c-49be-a103-0c87aa9d65a1. Findings handled: the published INITIAL_REVIEW results named in the plan; finding tags A = lp-f3eda91e7df211306d18f562-INITIAL_REVIEW-claude-w25-rev-a.json, B = lp-f3eda91e7df211306d18f562-INITIAL_REVIEW-claude-w25-rev-b.json, G = lp-402fa0ac194ca3a9735400fb-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json. No unpublished review this round. All MAJOR and MINOR findings resolved, none dismissed. Four splits (lk-aa9d66ab, lk-ebfae28d, lk-ed8ae202, lk-fda7d3ee) into nine new records; no typed edges on main point to the split originals (text-only references remain in lk-25165a94-d2ef-4f27-bdb1-3edc581a73df limitations). lk-409a84c2-8771-48a0-abe4-1012f1839c5d (NO_EDIT) keeps its DEPENDS_ON to the corrected lk-f3d8d795. Twin with the same stale reference: lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c cites the SPLIT record lk-72979cee-72b3-41bc-a522-72c4120461fc in its limitations (not assigned, not edited). Arts. 4.1, 4.2 and 4.4 of the permit-free acts decree and art. 29 of the decree of 25 April 2014 were read in the archived Codex JSON directly.",
+  "items": [
+    {
+      "propositionId": "lk-5af706ec-9856-4523-a1bf-4cf1ef270479",
+      "inputSha256": "24801f72f4aed03e47a25886c22d51e9af5bc3b081d79caa7c07bf869cbf46ca",
+      "outputSha256": "b028245f5f4cf5e9f3e17948d13f24ce840e0e3d6b1a89e7043a30ea510ce3d9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/0",
+          "explanation": "[A f1] The DEPENDS_ON target lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e has lifecycle SPLIT on main; the art. 14/1, second, third and fifth paragraph content this record relies on (digital-filing list, French-language derogation, list power) now sits in the ACTIVE successor lk-97f0e961-a06a-4460-ac0a-540746bf9270. A dependency on a split record binds the rule to a non-current digest.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Retarget the DEPENDS_ON relationship from lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e to lk-97f0e961-a06a-4460-ac0a-540746bf9270 and update the note accordingly.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Retargeted the DEPENDS_ON relationship from the SPLIT record lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e to its ACTIVE successor lk-97f0e961-a06a-4460-ac0a-540746bf9270, which holds art. 14/1, second, third and fifth (and sixth) paragraphs (list, French-language derogation, list power); the note now names those paragraphs. The legal statement of the record is unchanged.",
+          "resolutionEvidence": ["e2", "e3", "e4", "p-0ac10a81ee6d0f7df915f403"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships/0",
+          "explanation": "[B f1] The DEPENDS_ON target lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e has lifecycle state SPLIT; its art. 14/1 second, third and fifth paragraph content now lives in the active successor lk-97f0e961-a06a-4460-ac0a-540746bf9270. The legal statement of this record is unaffected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Retarget the DEPENDS_ON relationship to lk-97f0e961-a06a-4460-ac0a-540746bf9270 (art. 14/1, second, third, fifth and sixth paragraphs).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Retargeted the DEPENDS_ON relationship from the SPLIT record lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e to its ACTIVE successor lk-97f0e961-a06a-4460-ac0a-540746bf9270, which holds art. 14/1, second, third and fifth (and sixth) paragraphs (list, French-language derogation, list power); the note now names those paragraphs. The legal statement of the record is unchanged.",
+          "resolutionEvidence": ["e2", "e3", "e4", "p-0ac10a81ee6d0f7df915f403"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b033d1d21b53676655cc739a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ac10a81ee6d0f7df915f403",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-97f0e961-a06a-4460-ac0a-540746bf9270": "38d2ead6af5a7211c48996b2dba0699c8a21b10f3c3720ec2815948bc41320c3"
+      }
+    },
+    {
+      "propositionId": "lk-aa9d66ab-4b3b-401e-9a72-f9e53e965275",
+      "inputSha256": "165785b3ebd9776c0d9035e0f702d50a0f4de490b243a52ae2704790146fed3f",
+      "outputSha256": "17d080afdec5f8bca8f224e420665ef7092c9ec1ae0ae8ebe879a6b1c0c6286b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "[G f1] Art. 162/3 confirms 14-day lookback and deemed earlier filing date only for determination of applicable rules; separately reduces specified 12/36-month periods. Art. 162/2 expressly supplies the departmental list of general technical failure days, updated immediately and no later than first working day thereafter; record says announcement not found. Art. 162/4 suspends advice, decision and public-inquiry clocks during processing but not appeal filing periods. Do not equate any private IT outage with recorded general failure.",
+          "proposedCorrection": "Add official outage-list verification and distinguish deemed filing date, reduced periods, suspended administrative clocks and unsuspended appeal period.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both successors quote art. 162/1, first and second paragraphs (version 1317611, from 1 June 2017): a failure established by the department of the omgevingsloket or the exchange platform making it unavailable or insufficiently available for more than four hours of the day, with midnight-to-midnight day counting, and art. 162/2 (department keeps and publishes the list of failure days by the first working day after the failure); the 'not found' limitation is removed. Whether a day missing from the list can still count is stated as not settled by the text. The successors keep the deemed filing date and the reduced periods apart, state that the deemed date applies only for determining the applicable rules, and name art. 162/4 (suspension of advice, decision and public-inquiry periods; period for lodging appeals not suspended) as a separate rule; the appeal successor lk-bc8aa3e7-789e-4313-bf72-1db62e1f9437 states the art. 162/4 rule on appeal periods. The definition does not cover failures of other systems.",
+          "resolutionEvidence": [
+            "p-62c3ff1f37a2288a7c3088a0",
+            "p-bd9ae08de058341ce75ba672",
+            "p-a54633c5e41619ccf46c035d",
+            "p-b29784a2079ea17dd06c4703"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[A f1] The record says what counts as a 'general technical failure' was not found, but art. 162/1 of the same chapter 4 (version 1317611 from 1 June 2017, passage p-62c3ff1f37a2288a7c3088a0) defines it for the whole chapter: a failure of the omgevingsloket or the exchange platform established by the department, making it unavailable or insufficiently available for more than four hours of the day, with failure days running from the midnight before to the midnight after the failure; art. 162/2 (passage p-bd9ae08de058341ce75ba672, in the bundle) has the department keep and publish the list of failure days. Without this definition the condition is overbroad (any outage, not only a department-established one over four hours).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Quote art. 162/1, first and second paragraphs, and art. 162/2 and state the defined condition (department-established failure of the omgevingsloket or exchange platform for more than four hours of a day, midnight-to-midnight counting, published list); remove the limitation sentence saying the definition was not found.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors quote art. 162/1, first and second paragraphs (version 1317611, from 1 June 2017): a failure established by the department of the omgevingsloket or the exchange platform making it unavailable or insufficiently available for more than four hours of the day, with midnight-to-midnight day counting, and art. 162/2 (department keeps and publishes the list of failure days by the first working day after the failure); the 'not found' limitation is removed. Whether a day missing from the list can still count is stated as not settled by the text.",
+          "resolutionEvidence": ["p-62c3ff1f37a2288a7c3088a0", "p-bd9ae08de058341ce75ba672"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[A f2] Art. 162/3 holds two rules with different triggers and effects: the first paragraph shortens the twelve-month period of art. 70, § 1, second paragraph, and the thirty-six-month period of art. 390, § 1, first paragraph, 1°, after a failure in the fourteen days before those periods start; the second paragraph backdates the deemed filing date of a mandatory digital filing for determining the applicable rules. The record joins them in one title and action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into one record for the deemed filing date (art. 162/3, second paragraph) and one for the reduction of the twelve- and thirty-six-month periods (art. 162/3, first paragraph), each carrying the art. 162/1 definition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split by paragraph into lk-5a2ee198-8081-4ea2-93ae-644f897e872d (art. 162/3, second paragraph: deemed earlier filing date, only for determining the applicable rules) and lk-5ed6752f-4bf0-4b34-8b82-9120832922f3 (art. 162/3, first paragraph: reduction of the twelve- and thirty-six-month periods); the original is SPLIT with successorIds and each successor carries SPLIT_FROM.",
+          "resolutionEvidence": ["e1", "e2", "p-b29784a2079ea17dd06c4703"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[B f1] Art. 162/3 contains two independently amendable rules with different triggers and consequences: the first paragraph shortens the twelve-month period of art. 70, § 1, second paragraph (renewal application allowing continued operation) and the thirty-six-month period of art. 390, § 1, 1° (conversion notice) when a failure occurs in the fourteen days before those periods start; the second paragraph deems a mandatory digital filing made earlier for determining the applicable rules. The record joins both.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) the deemed filing date rule of art. 162/3, second paragraph, and (b) the reduction of the 12- and 36-month periods of art. 162/3, first paragraph; keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split by paragraph into lk-5a2ee198-8081-4ea2-93ae-644f897e872d (art. 162/3, second paragraph: deemed earlier filing date, only for determining the applicable rules) and lk-5ed6752f-4bf0-4b34-8b82-9120832922f3 (art. 162/3, first paragraph: reduction of the twelve- and thirty-six-month periods); the original is SPLIT with successorIds and each successor carries SPLIT_FROM.",
+          "resolutionEvidence": ["e1", "e2", "p-b29784a2079ea17dd06c4703"]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "[B f2] The limitation says what counts as a 'general technical failure' and how it is established was not found. Art. 162/1 of the same chapter (version 1317611, from 1 June 2017, passage p-62c3ff1f37a2288a7c3088a0) defines it for the chapter: a failure, established by the department, of the omgevingsloket or the exchange platform making it unavailable or insufficiently available for more than four hours of the day; failure days run from the midnight before to the midnight after the failure. Art. 162/2 (p-bd9ae08de058341ce75ba672) requires the department to keep and publish the list of failure days by the first working day after the failure. Without this definition the trigger reads as any outage.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "In each successor, add the art. 162/1 definition (department-established failure of the omgevingsloket or platform exceeding four hours in a day; midnight-to-midnight day counting) as a condition with evidence from p-62c3ff1f37a2288a7c3088a0, cite the art. 162/2 published list, and remove the 'not found' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors quote art. 162/1, first and second paragraphs (version 1317611, from 1 June 2017): a failure established by the department of the omgevingsloket or the exchange platform making it unavailable or insufficiently available for more than four hours of the day, with midnight-to-midnight day counting, and art. 162/2 (department keeps and publishes the list of failure days by the first working day after the failure); the 'not found' limitation is removed. Whether a day missing from the list can still count is stated as not settled by the text.",
+          "resolutionEvidence": ["p-62c3ff1f37a2288a7c3088a0", "p-bd9ae08de058341ce75ba672"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b29784a2079ea17dd06c4703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62c3ff1f37a2288a7c3088a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd9ae08de058341ce75ba672",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a54633c5e41619ccf46c035d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-5a2ee198-8081-4ea2-93ae-644f897e872d",
+        "lk-5ed6752f-4bf0-4b34-8b82-9120832922f3"
+      ]
+    },
+    {
+      "propositionId": "lk-b04fef4f-f70a-4ce9-b617-947f75d47a9f",
+      "inputSha256": "3000c57eb51ff8730d21793ee28aecb097158ebee06bb23afa9f368b76697e5b",
+      "outputSha256": "e1b7acce7d62625209556af66804dc2643c1dbb8b777064c62ad6fba92150e9c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "explanation": "[G f1] Ten-day rule and secure/digital delivery recipient categories are supported. Demolition recipient clause defines sewer manager by water-policy sanitation arrangements; proposition is selective and not a complete recipient matrix. Expiry of decision period does not by itself establish the legal outcome as a tacit grant. Authority, not contractor, has notification duty.",
+          "proposedCorrection": "Use as administrative tracking context, separate delivery channels and recipient conditions; avoid predicting legal decision on expiry.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added the art. 62 definition of sewer manager (fourth point of the third paragraph, e7) to the demolition condition; removed the interpretive '(tacit decision)' from the timing, so expiry of the decision period is stated only as the start of the ten-day period, with no legal outcome; a limitation now says the recipient list is selective (names which points are not restated) and that the notification duty is the authority's, creating no duty for the applicant or a contractor. Delivery channels stay separate in the action (secure delivery, digital delivery, sending).",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e4",
+            "e6",
+            "e7",
+            "p-860da2b5703d0d37a7f32299",
+            "p-9e47b445e92103a209ba90d0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-860da2b5703d0d37a7f32299",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e47b445e92103a209ba90d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ebfae28d-403c-4852-811e-d870e1d36c90",
+      "inputSha256": "161b3a74d8d14fcc67a02b50e53ac9c20664acf73f26ffa5c7fe8d71609998d5",
+      "outputSha256": "1c08a350ea4259a6293ab9f5aaae4366b267cca74ed37827ca4860216c450278",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "explanation": "[G f1] Archived clauses confirm secure notice, hearing on request, same-day advice request, 60-day lapse period, 120-day decision clock, 10-day notice, 30-day appeal from day after notification and suspensive effect except no appeal to Flemish Government against its own decision. Art. 134 §2 also makes art. 29 applicable by analogy and §4 includes supervisor and municipal college unless it decided. Art. 162/4 must be distinguished from appeal filing; no comprehensive deadline calculation established.",
+          "proposedCorrection": "Split authority workflow from operator hearing and appeal rights; record triggers and limitations, not automatically computed deadlines.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split by article into lk-802f18eb-caa4-450d-919f-5556e628aee2 (art. 134: notice and hearing on request, same-day advice request with sixty-day lapse period, art. 29 cross-reference, decision within 120 days, secure notification within ten days to the holder or operator, the supervisor and the college unless it decided) and lk-bc8aa3e7-789e-4313-bf72-1db62e1f9437 (art. 135, §§ 1 and 2: appeal to the Flemish Government by secure delivery within thirty days from the day after the art. 134, § 4 notification, suspensive effect, no appeal against a Flemish Government decision, § 3 cross-reference to arts. 110 to 114); lk-bc8aa3e7-789e-4313-bf72-1db62e1f9437 has DEPENDS_ON lk-802f18eb-caa4-450d-919f-5556e628aee2. The art. 29 cross-reference and the § 4 recipients are added; lk-bc8aa3e7-789e-4313-bf72-1db62e1f9437 states that art. 162/4 keeps the appeal period running during a general technical failure; lk-802f18eb-caa4-450d-919f-5556e628aee2 says that the consequence of a lapsed advice or decision period is not inferred, so no deadline outcome is computed.",
+          "resolutionEvidence": [
+            "p-b6561b7c92b9a03e699f2d70",
+            "p-9fa2d95477bbc858edeb0161",
+            "p-4f23ea3a9853dc35f18ea663",
+            "p-a54633c5e41619ccf46c035d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[A f1] The record joins the competent authority's suspension or revocation procedure of art. 134 (notice, advice within sixty days, decision within 120 days, notification within ten days) with the permit holder's or operator's separate appeal right of art. 135, §§ 1-2 (appeal to the Flemish Government by secure delivery within a thirty-day lapse period from the day after the art. 134, § 4 notification, suspensive effect, exception where the Flemish Government decided). These are different actors, triggers and deadlines.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into one record for the authority's procedure under art. 134 and one for the holder's or operator's appeal under art. 135, §§ 1-2 (with § 3 referring to arts. 110 to 114).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split by article into lk-802f18eb-caa4-450d-919f-5556e628aee2 (art. 134: notice and hearing on request, same-day advice request with sixty-day lapse period, art. 29 cross-reference, decision within 120 days, secure notification within ten days to the holder or operator, the supervisor and the college unless it decided) and lk-bc8aa3e7-789e-4313-bf72-1db62e1f9437 (art. 135, §§ 1 and 2: appeal to the Flemish Government by secure delivery within thirty days from the day after the art. 134, § 4 notification, suspensive effect, no appeal against a Flemish Government decision, § 3 cross-reference to arts. 110 to 114); lk-bc8aa3e7-789e-4313-bf72-1db62e1f9437 has DEPENDS_ON lk-802f18eb-caa4-450d-919f-5556e628aee2.",
+          "resolutionEvidence": ["e1", "e4", "e5", "e8", "p-0cc569bcb54a1e445965f012"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[A f2] Art. 134, § 2, third paragraph, declares art. 29 of the decree of 25 April 2014 applicable mutatis mutandis to the advice, and § 4 also notifies the supervisor and the college of mayor and aldermen (unless it decided); neither is stated.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention the art. 29 cross-reference and the other § 4 recipients, or state them as not restated.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-802f18eb-caa4-450d-919f-5556e628aee2 quotes art. 134, § 2, third paragraph ('Artikel 29 van het decreet van 25 april 2014 is van overeenkomstige toepassing') and the full § 4 list (holder or operator, supervisor of § 2, college of mayor and aldermen unless it decided); the content of art. 29 is not restated.",
+          "resolutionEvidence": ["p-b6561b7c92b9a03e699f2d70", "p-9fa2d95477bbc858edeb0161"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[B f1] The record joins the competent authority's procedural duties of art. 134 (notice of initiative, hearing on request, advice request with a sixty-day lapse period, decision within 120 days, notification within ten days) with the permit holder's or operator's appeal right of art. 135 (no appeal against a Flemish Government decision, suspensive effect, thirty-day lapse period by secure delivery). These have different actors, triggers and consequences and sit in separately amendable articles.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into (a) art. 134: the authority's suspension or revocation procedure and decision notification, and (b) art. 135, §§ 1-2: the holder's or operator's appeal to the Flemish Government, its suspensive effect and the thirty-day lapse period starting the day after the notification of art. 134, § 4; keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split by article into lk-802f18eb-caa4-450d-919f-5556e628aee2 (art. 134: notice and hearing on request, same-day advice request with sixty-day lapse period, art. 29 cross-reference, decision within 120 days, secure notification within ten days to the holder or operator, the supervisor and the college unless it decided) and lk-bc8aa3e7-789e-4313-bf72-1db62e1f9437 (art. 135, §§ 1 and 2: appeal to the Flemish Government by secure delivery within thirty days from the day after the art. 134, § 4 notification, suspensive effect, no appeal against a Flemish Government decision, § 3 cross-reference to arts. 110 to 114); lk-bc8aa3e7-789e-4313-bf72-1db62e1f9437 has DEPENDS_ON lk-802f18eb-caa4-450d-919f-5556e628aee2.",
+          "resolutionEvidence": ["e1", "e4", "e5", "e8", "p-0cc569bcb54a1e445965f012"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e49e2fdd7189641472349cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6561b7c92b9a03e699f2d70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e256c483881efc18fcf677f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fa2d95477bbc858edeb0161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cc569bcb54a1e445965f012",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f23ea3a9853dc35f18ea663",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0f919ad534ef7c1f2d75367",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a54633c5e41619ccf46c035d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-802f18eb-caa4-450d-919f-5556e628aee2",
+        "lk-bc8aa3e7-789e-4313-bf72-1db62e1f9437"
+      ]
+    },
+    {
+      "propositionId": "lk-ed8ae202-ff5c-4f9e-9767-262677b59fc7",
+      "inputSha256": "c61699cb41cc686bc220187e15ac0742439d8fc41e4793c3bd4af30a1028a221",
+      "outputSha256": "8766f4e2fac7c9456de922ea75878207530465cb4493d3a688ae3ddf75c54e05",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "explanation": "[G f1] Form accurately quotes historic categories and limits but arts. 2–5 of the notification decree were repealed from 1 March 2026; pre-effective-date notifications retain procedural rules at notification date. The record acknowledges this, yet action still says use notification route. Attached outbuilding form branch also requires no permit-requiring change of use or number of dwellings, not stated in its structured condition. Current alternative route cannot be inferred merely from repealing text. Part g municipal transition unresolved.",
+          "proposedCorrection": "Keep pre-repeal form as historical reference; separate remaining categories and verify new permit/exemption regime from operative law before product use.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-1883ceb0-3eb0-4922-b6ba-613e40f40c7b (part c), stability works, old arts. 2 and 3), lk-4643da74-0ef5-4482-b6b2-40e3e168f9c0 (part d), attached outbuildings, old art. 4) and lk-7177bb08-a6f5-4b03-b81a-630c737b71eb (part g), acts notifiable only under a municipal regulation). Art. 2, 1°, of the decree of 6 February 2026 repeals arts. 2 to 4 of the notification decree from 1 March 2026 (art. 4), and art. 3 keeps the old procedural rules only for acts notified before that date, so lk-1883ceb0-3eb0-4922-b6ba-613e40f40c7b and lk-4643da74-0ef5-4482-b6b2-40e3e168f9c0 are lifecycle HISTORICAL with titles starting 'Historical (notification route ended 1 March 2026)', past-tense actor and action, the repeal and transitional rule in timing, and the art. 6 exclusions of the notification decree; part g) rests on municipal regulations, not on the repealed articles, and lk-7177bb08-a6f5-4b03-b81a-630c737b71eb stays ACTIVE with VCRO arts. 4.2.5 and 4.2.6 quoted (a municipal regulation can now impose only a permit duty; existing municipal notification duties lapse by law two years after the list was established, lapse date not settled). The current rules are not inferred from the repealing text: the successors point to lk-25165a94-d2ef-4f27-bdb1-3edc581a73df (repeal and report, marked as explanation) and lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3 (permit-free stability works) without restating them. Supersession was not used because the permit-free exemptions are a different regime, not a restatement of the same rule; legalValidity was not added, as for the historical sibling lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c. The change-of-use and dwelling-number conditions of the attached-outbuilding branch are now in the structured conditions of lk-4643da74-0ef5-4482-b6b2-40e3e168f9c0.",
+          "resolutionEvidence": [
+            "p-afd5d0d1695cfe9152320d03",
+            "p-da3d76fae107b527d3539c12",
+            "p-c3d01c53412c531904c2cdf5",
+            "p-d1622ac9c89d841b30daeb5f",
+            "p-598982f71e4140d4a06dc4f5",
+            "p-2926c75157a1cb2268911a51"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[A f1] Arts. 2 to 4 of the notification decree of 16 July 2010, on which form parts c) and d) rest, were repealed by art. 2 of the Flemish Government decree of 6 February 2026 in force on 1 March 2026 (art. 4), with art. 3 keeping the old procedure only for acts notified before that date (e7-e9). The record stays ACTIVE and its actor and action present the notification route for stability works and attached outbuildings as a current option; the comparable addendum B37 record lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c is HISTORICAL. Form text in a 2025 annex cannot keep a repealed route alive.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Mark the stability-works and attached-outbuilding content HISTORICAL (notification route ended 28 February 2026; acts notified before 1 March 2026 handled under the old rules), state the action in the past tense and point to the current permit-free or permit records.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Split into lk-1883ceb0-3eb0-4922-b6ba-613e40f40c7b (part c), stability works, old arts. 2 and 3), lk-4643da74-0ef5-4482-b6b2-40e3e168f9c0 (part d), attached outbuildings, old art. 4) and lk-7177bb08-a6f5-4b03-b81a-630c737b71eb (part g), acts notifiable only under a municipal regulation). Art. 2, 1°, of the decree of 6 February 2026 repeals arts. 2 to 4 of the notification decree from 1 March 2026 (art. 4), and art. 3 keeps the old procedural rules only for acts notified before that date, so lk-1883ceb0-3eb0-4922-b6ba-613e40f40c7b and lk-4643da74-0ef5-4482-b6b2-40e3e168f9c0 are lifecycle HISTORICAL with titles starting 'Historical (notification route ended 1 March 2026)', past-tense actor and action, the repeal and transitional rule in timing, and the art. 6 exclusions of the notification decree; part g) rests on municipal regulations, not on the repealed articles, and lk-7177bb08-a6f5-4b03-b81a-630c737b71eb stays ACTIVE with VCRO arts. 4.2.5 and 4.2.6 quoted (a municipal regulation can now impose only a permit duty; existing municipal notification duties lapse by law two years after the list was established, lapse date not settled). The current rules are not inferred from the repealing text: the successors point to lk-25165a94-d2ef-4f27-bdb1-3edc581a73df (repeal and report, marked as explanation) and lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3 (permit-free stability works) without restating them. Supersession was not used because the permit-free exemptions are a different regime, not a restatement of the same rule; legalValidity was not added, as for the historical sibling lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c.",
+          "resolutionEvidence": [
+            "p-afd5d0d1695cfe9152320d03",
+            "p-da3d76fae107b527d3539c12",
+            "p-c3d01c53412c531904c2cdf5",
+            "p-c93b136aacede46842d8cb1f",
+            "p-d1622ac9c89d841b30daeb5f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[A f2] The record joins three distinct routes with different legal bases and different current status: stability works (old BVR arts. 2-3, repealed), attached outbuildings (old BVR art. 4, repealed) and part g) acts notifiable only under a municipal regulation (still possible subject to the municipal permit-duty list decree).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "proposedCorrection": "Split part g) (municipal-regulation notifications) from the historical parts c) and d), each with its own currency statement.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-1883ceb0-3eb0-4922-b6ba-613e40f40c7b (part c), stability works, old arts. 2 and 3), lk-4643da74-0ef5-4482-b6b2-40e3e168f9c0 (part d), attached outbuildings, old art. 4) and lk-7177bb08-a6f5-4b03-b81a-630c737b71eb (part g), acts notifiable only under a municipal regulation). Art. 2, 1°, of the decree of 6 February 2026 repeals arts. 2 to 4 of the notification decree from 1 March 2026 (art. 4), and art. 3 keeps the old procedural rules only for acts notified before that date, so lk-1883ceb0-3eb0-4922-b6ba-613e40f40c7b and lk-4643da74-0ef5-4482-b6b2-40e3e168f9c0 are lifecycle HISTORICAL with titles starting 'Historical (notification route ended 1 March 2026)', past-tense actor and action, the repeal and transitional rule in timing, and the art. 6 exclusions of the notification decree; part g) rests on municipal regulations, not on the repealed articles, and lk-7177bb08-a6f5-4b03-b81a-630c737b71eb stays ACTIVE with VCRO arts. 4.2.5 and 4.2.6 quoted (a municipal regulation can now impose only a permit duty; existing municipal notification duties lapse by law two years after the list was established, lapse date not settled).",
+          "resolutionEvidence": [
+            "e2",
+            "e4",
+            "e5",
+            "p-c93b136aacede46842d8cb1f",
+            "p-d1622ac9c89d841b30daeb5f"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[A f3] The limitation cites lk-72979cee-72b3-41bc-a522-72c4120461fc, which is SPLIT on main; its successor lk-25165a94-d2ef-4f27-bdb1-3edc581a73df states the repeal.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Refer to lk-25165a94-d2ef-4f27-bdb1-3edc581a73df.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The successors cite lk-25165a94-d2ef-4f27-bdb1-3edc581a73df, the ACTIVE successor of the SPLIT record lk-72979cee-72b3-41bc-a522-72c4120461fc, for the repeal; the original keeps its text as history.",
+          "resolutionEvidence": [
+            "p-afd5d0d1695cfe9152320d03",
+            "p-da3d76fae107b527d3539c12",
+            "p-c3d01c53412c531904c2cdf5"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[B f1] The action and conditions state, in the present tense and with no end date, that the notifier 'uses the notification route' for the stability works of part c) and attached outbuildings of part d). Art. 2 of the Flemish Government decree of 6 February 2026 (in force 1 March 2026, art. 4) repealed arts. 2 to 5 of the notification decree, so for acts notified from 1 March 2026 that route does not exist; art. 3 keeps the old procedural rules only for acts notified before that date. The form annex (version from 1 December 2025) is a summary in a form and cannot keep a repealed route alive. The title and exceptions mention the repeal, but the operative fields still read as a current rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e7", "e8", "e9"],
+          "proposedCorrection": "Frame the record as historical: limit the action and conditions to acts notified before 1 March 2026, add legalValidity with applicationUntil 2026-02-28 (or retire it as SUPERSEDED, pointing to lk-72979cee-72b3-41bc-a522-72c4120461fc), and start the title with 'Historical (notification route ended 1 March 2026)', as the sibling B37 record does.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Split into lk-1883ceb0-3eb0-4922-b6ba-613e40f40c7b (part c), stability works, old arts. 2 and 3), lk-4643da74-0ef5-4482-b6b2-40e3e168f9c0 (part d), attached outbuildings, old art. 4) and lk-7177bb08-a6f5-4b03-b81a-630c737b71eb (part g), acts notifiable only under a municipal regulation). Art. 2, 1°, of the decree of 6 February 2026 repeals arts. 2 to 4 of the notification decree from 1 March 2026 (art. 4), and art. 3 keeps the old procedural rules only for acts notified before that date, so lk-1883ceb0-3eb0-4922-b6ba-613e40f40c7b and lk-4643da74-0ef5-4482-b6b2-40e3e168f9c0 are lifecycle HISTORICAL with titles starting 'Historical (notification route ended 1 March 2026)', past-tense actor and action, the repeal and transitional rule in timing, and the art. 6 exclusions of the notification decree; part g) rests on municipal regulations, not on the repealed articles, and lk-7177bb08-a6f5-4b03-b81a-630c737b71eb stays ACTIVE with VCRO arts. 4.2.5 and 4.2.6 quoted (a municipal regulation can now impose only a permit duty; existing municipal notification duties lapse by law two years after the list was established, lapse date not settled). The current rules are not inferred from the repealing text: the successors point to lk-25165a94-d2ef-4f27-bdb1-3edc581a73df (repeal and report, marked as explanation) and lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3 (permit-free stability works) without restating them. Supersession was not used because the permit-free exemptions are a different regime, not a restatement of the same rule; legalValidity was not added, as for the historical sibling lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c.",
+          "resolutionEvidence": [
+            "p-afd5d0d1695cfe9152320d03",
+            "p-da3d76fae107b527d3539c12",
+            "p-c3d01c53412c531904c2cdf5",
+            "p-c93b136aacede46842d8cb1f",
+            "p-d1622ac9c89d841b30daeb5f"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[B f2] Parts c) (stability works) and d) (attached outbuildings) and the part g) municipal-regulation route are distinct triggers. This is acceptable for a historical form-summary reference record, but not if the record is kept as an operative rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "If it is kept as an operative record instead of history, split parts c), d) and g).",
+          "resolutionNote": "Split into lk-1883ceb0-3eb0-4922-b6ba-613e40f40c7b (part c), stability works, old arts. 2 and 3), lk-4643da74-0ef5-4482-b6b2-40e3e168f9c0 (part d), attached outbuildings, old art. 4) and lk-7177bb08-a6f5-4b03-b81a-630c737b71eb (part g), acts notifiable only under a municipal regulation). Art. 2, 1°, of the decree of 6 February 2026 repeals arts. 2 to 4 of the notification decree from 1 March 2026 (art. 4), and art. 3 keeps the old procedural rules only for acts notified before that date, so lk-1883ceb0-3eb0-4922-b6ba-613e40f40c7b and lk-4643da74-0ef5-4482-b6b2-40e3e168f9c0 are lifecycle HISTORICAL with titles starting 'Historical (notification route ended 1 March 2026)', past-tense actor and action, the repeal and transitional rule in timing, and the art. 6 exclusions of the notification decree; part g) rests on municipal regulations, not on the repealed articles, and lk-7177bb08-a6f5-4b03-b81a-630c737b71eb stays ACTIVE with VCRO arts. 4.2.5 and 4.2.6 quoted (a municipal regulation can now impose only a permit duty; existing municipal notification duties lapse by law two years after the list was established, lapse date not settled).",
+          "resolutionEvidence": [
+            "e2",
+            "e4",
+            "e5",
+            "p-c93b136aacede46842d8cb1f",
+            "p-d1622ac9c89d841b30daeb5f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c93b136aacede46842d8cb1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1622ac9c89d841b30daeb5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afd5d0d1695cfe9152320d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3d76fae107b527d3539c12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d01c53412c531904c2cdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-faca9d0c88ea1099bd6b3730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598982f71e4140d4a06dc4f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2926c75157a1cb2268911a51",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-1883ceb0-3eb0-4922-b6ba-613e40f40c7b",
+        "lk-4643da74-0ef5-4482-b6b2-40e3e168f9c0",
+        "lk-7177bb08-a6f5-4b03-b81a-630c737b71eb"
+      ],
+      "notes": "Reviewers differed (SUPERSEDE, SPLIT, CORRECT as historical). The binding text supports a split: arts. 2 to 4 of the notification decree are repealed with a transitional rule (decree of 6 February 2026, arts. 2 to 4), while part g) depends on municipal regulations governed by VCRO arts. 4.2.5 and 4.2.6 and has a different currency."
+    },
+    {
+      "propositionId": "lk-f3d8d795-30e2-4864-9cbd-37810a49e1e6",
+      "inputSha256": "7cb5a9976b5ea76405f127c48737f9fcc21e808accda6bae05753c9291bba51f",
+      "outputSha256": "507826e14ba04a448fcf0fe135754eeffc674d80d5fb6e52047f63fbabb83415",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "explanation": "[G f1] Article 11 supports listed project types, subject to statutory exclusions. Art. 17 §3 excludes projects requiring environmental-impact report, safety report or appropriate assessment; §4 excludes projects requiring municipal council road decision. These are acknowledged but not resolved in the record. Art. 14 specifies combined project conditions. Archived future Art.17 numbered version starts 3000-01-01 as placeholder, cannot be treated as currently operative or literal real commencement.",
+          "proposedCorrection": "Bind statutory exclusions and mixed-project requirements to separate explicit routing conditions; avoid universal simplified procedure.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The art. 17, §§ 3 and 4, exclusions of the decree of 25 April 2014 (version 1382418, from 1 September 2019) are now quoted (e5, e6) and stated as exceptions: no simplified procedure where the application must include an environmental impact report, a safety report or an appropriate assessment, or where art. 31 requires a municipal council decision on a municipal road; the 'not read' wording is removed and a DEPENDS_ON relationship to lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4 (art. 17, §§ 2 to 4) is added. DEPENDS_ON was chosen over EXCEPTION_TO because art. 11 applies the procedure 'conform artikel 17, § 2' and 'met behoud van' §§ 3 and 4, so it rests on the whole target. Points 3° and 4° of art. 11 and the cumulative art. 14 conditions for mixed projects are stated (e7 to e9). On the future-version remark: the archived decree of 25 April 2014 holds only one version of art. 17 (Codex 1382418, from 1 September 2019, end shown 2999-12-31), so no future version of art. 17 is cited.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e6",
+            "e9",
+            "p-20818f5d529b7a4d6e4fe6bc",
+            "p-d404a2c2e05d2279ac855364",
+            "p-b2b305f72801aa9e877a501e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[A f1] Art. 11 applies the simplified procedure 'met behoud van de toepassing van artikel 17, § 3 en § 4' of the decree of 25 April 2014, and the record says those paragraphs were not read, although they are archived (version 1382418 from 1 September 2019, passages p-20818f5d529b7a4d6e4fe6bc and p-d404a2c2e05d2279ac855364): the simplified procedure does not apply where the application must include an environmental impact report, a safety report or an appropriate assessment (§ 3), or where a municipal council decision on a municipal road is required under art. 31 (§ 4). These exclusions decide whether any art. 11 category actually gets the simplified procedure. The record also has no relationship to lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4, which records them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the art. 17, §§ 3 and 4 exclusions with quotations from the archived 2014 decree (or add DEPENDS_ON lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4) and remove the 'not read' wording.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The art. 17, §§ 3 and 4, exclusions of the decree of 25 April 2014 (version 1382418, from 1 September 2019) are now quoted (e5, e6) and stated as exceptions: no simplified procedure where the application must include an environmental impact report, a safety report or an appropriate assessment, or where art. 31 requires a municipal council decision on a municipal road; the 'not read' wording is removed and a DEPENDS_ON relationship to lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4 (art. 17, §§ 2 to 4) is added. DEPENDS_ON was chosen over EXCEPTION_TO because art. 11 applies the procedure 'conform artikel 17, § 2' and 'met behoud van' §§ 3 and 4, so it rests on the whole target.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e6",
+            "p-20818f5d529b7a4d6e4fe6bc",
+            "p-d404a2c2e05d2279ac855364"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[B f1] Art. 11 applies the simplified procedure 'met behoud van de toepassing van artikel 17, § 3 en § 4' of the decree of 25 April 2014, and the record says those paragraphs 'were not read'. They are archived (version 1382418, from 1 Sept 2019; passages p-20818f5d529b7a4d6e4fe6bc and p-d404a2c2e05d2279ac855364) and are material exclusions: the simplified procedure does not apply where the application must include an environmental impact report, a safety report or an appropriate assessment, or where art. 31 requires a municipal council decision on a municipal road. The active record lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4 states them, but this record does not link it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the two exclusions of art. 17, §§ 3 and 4, with quotations from p-20818f5d529b7a4d6e4fe6bc and p-d404a2c2e05d2279ac855364, add an EXCEPTION_TO or DEPENDS_ON relationship to lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4, and remove the 'not read' wording.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The art. 17, §§ 3 and 4, exclusions of the decree of 25 April 2014 (version 1382418, from 1 September 2019) are now quoted (e5, e6) and stated as exceptions: no simplified procedure where the application must include an environmental impact report, a safety report or an appropriate assessment, or where art. 31 requires a municipal council decision on a municipal road; the 'not read' wording is removed and a DEPENDS_ON relationship to lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4 (art. 17, §§ 2 to 4) is added. DEPENDS_ON was chosen over EXCEPTION_TO because art. 11 applies the procedure 'conform artikel 17, § 2' and 'met behoud van' §§ 3 and 4, so it rests on the whole target.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e6",
+            "p-20818f5d529b7a4d6e4fe6bc",
+            "p-d404a2c2e05d2279ac855364"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[B f2] The limitation says art. 14 was not read, but it is archived (version 1336762, p-b2b305f72801aa9e877a501e): a mixed project follows the simplified procedure only if every permit component meets its own criterion (art. 11, 1°, a), b) and d); art. 13; art. 11, 3° and 4°). Points 3° and 4° are left out while the title says 'among other cases'.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Briefly state the cumulative art. 14 conditions, or say they are recorded elsewhere, and list points 3° (retail of at most 20,000 m² net sales area) and 4° (vegetation changes) for completeness.",
+          "resolutionNote": "Art. 14 (version 1336762, from 1 August 2018) is quoted and its cumulative conditions stated (operation under art. 11, 1°, a), b) and d); works under art. 13; retail under art. 11, 3°; vegetation changes under art. 11, 4°); points 3° (retail of at most 20,000 m² net sales area) and 4° (vegetation changes) of art. 11 are added and the title no longer says 'among other cases'.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "p-b2b305f72801aa9e877a501e",
+            "p-69895b3f44ba44374f4103b1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69895b3f44ba44374f4103b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2b305f72801aa9e877a501e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20818f5d529b7a4d6e4fe6bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d404a2c2e05d2279ac855364",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4": "21819d9528987ca27617e027b14c199afd8d80c253bdc17943b72f13779d03db"
+      }
+    },
+    {
+      "propositionId": "lk-fda7d3ee-533a-48b4-973b-f492ba8f0040",
+      "inputSha256": "fa19d761550cfc9d6357113580c84e5d11854ec468918ae81104820117e0c695",
+      "outputSha256": "c388277fd6c4491a6f470a4577981d91609ec721b01c54567827b364877c4531",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11"],
+          "explanation": "[G f1] Form reproduces the former numeric thresholds after repeal on 1 March 2026, confirmed by operative amendment and transitional rule. Its old route must not be used for new notifications. The original form excludes park areas from vulnerable-area setback condition and refers to predominantly permitted or deemed-permitted buildings/paving; structured summary loses these qualifiers. Existing limitations acknowledge historical status and successor differences, but successor operative arts. 4.1-4.4 were not independently read.",
+          "proposedCorrection": "Retain historical form scope only; separately verify permit-free successor conditions and distinctions including park-area exclusion, cumulative area and legal status.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 2, 2°, of the decree of 6 February 2026 repeals art. 5 of the notification decree from 1 March 2026 (art. 4); art. 3 keeps the old procedural rules only for acts notified before that date. Both successors lk-30176799-236d-4fc3-9e1a-a75e5bc21060 (addendum B35) and lk-5dde66aa-8c74-4075-ae8a-8186a18c84dc (addendum B36) are lifecycle HISTORICAL, titled 'Historical (notification route ended 1 March 2026)' like the B37 sibling lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c, with past-tense actor and action, the repeal and transitional rule in timing, and pointers to lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1) and lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) for the current exemption; arts. 4.1, 4.2 and 4.4 of the permit-free acts decree (Codex versions 1539367, 1539368 and 1512641) were re-read and the differing art. 4.4 conditions are named, without treating the exemption as the same rule. legalValidity was not added, as for the sibling. The park-area exception ('niet zijnde parkgebied') and the 'mainly permitted or deemed-permitted' qualifiers are kept in the structured conditions.",
+          "resolutionEvidence": [
+            "p-afd5d0d1695cfe9152320d03",
+            "p-da3d76fae107b527d3539c12",
+            "p-c3d01c53412c531904c2cdf5",
+            "p-88a64c4a9ca61c7bc4baa5e4",
+            "p-de682da48f662371f2f96359"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[A f1] Art. 5 of the notification decree, which addenda B35 and B36 print, was repealed by art. 2, 2°, of the Flemish Government decree of 6 February 2026 in force on 1 March 2026; only acts notified before that date keep the old procedure (e9-e11). The record stays ACTIVE and its title, actor and action state the seaport notification route as current; the parallel addendum B37 record lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c is HISTORICAL, and the current exemptions are recorded in lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (constructions) and lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (paving). A form that still prints the repealed article does not restore the route.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e9", "e10", "e11"],
+          "proposedCorrection": "Mark the record HISTORICAL (notification route ended 28 February 2026), title it as historical like lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c and point to the permit-free records for the current rule.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Art. 2, 2°, of the decree of 6 February 2026 repeals art. 5 of the notification decree from 1 March 2026 (art. 4); art. 3 keeps the old procedural rules only for acts notified before that date. Both successors lk-30176799-236d-4fc3-9e1a-a75e5bc21060 (addendum B35) and lk-5dde66aa-8c74-4075-ae8a-8186a18c84dc (addendum B36) are lifecycle HISTORICAL, titled 'Historical (notification route ended 1 March 2026)' like the B37 sibling lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c, with past-tense actor and action, the repeal and transitional rule in timing, and pointers to lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1) and lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) for the current exemption; arts. 4.1, 4.2 and 4.4 of the permit-free acts decree (Codex versions 1539367, 1539368 and 1512641) were re-read and the differing art. 4.4 conditions are named, without treating the exemption as the same rule. legalValidity was not added, as for the sibling.",
+          "resolutionEvidence": [
+            "p-afd5d0d1695cfe9152320d03",
+            "p-da3d76fae107b527d3539c12",
+            "p-c3d01c53412c531904c2cdf5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[A f2] The record joins two separate routes from two addenda and two paragraphs (art. 5, § 1 constructions via B35; art. 5, § 2 paving via B36) with different conditions and limits, while § 3 buildings (B37) has its own record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Split into a constructions (B35, art. 5, §§ 1 and 4) record and a paving (B36, art. 5, §§ 2 and 4) record, both historical.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split by paragraph into lk-30176799-236d-4fc3-9e1a-a75e5bc21060 (old art. 5, §§ 1 and 4, constructions, addendum B35) and lk-5dde66aa-8c74-4075-ae8a-8186a18c84dc (old art. 5, §§ 2 and 4, paving, addendum B36): the two paragraphs have their own conditions and limits, and § 3 (B37) already has its own record. Each successor quotes § 4 from its own addendum and adds the art. 6 exclusions of the notification decree.",
+          "resolutionEvidence": [
+            "e1",
+            "e4",
+            "p-88a64c4a9ca61c7bc4baa5e4",
+            "p-de682da48f662371f2f96359",
+            "p-7ee9afad90facb1f3318e1bd"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[A f3] The limitation cites lk-72979cee-72b3-41bc-a522-72c4120461fc, which is SPLIT on main; its successor lk-25165a94-d2ef-4f27-bdb1-3edc581a73df states the repeal.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Refer to lk-25165a94-d2ef-4f27-bdb1-3edc581a73df.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The successors cite lk-25165a94-d2ef-4f27-bdb1-3edc581a73df, the ACTIVE successor of the SPLIT record lk-72979cee-72b3-41bc-a522-72c4120461fc, for the repeal; the original keeps its text as history.",
+          "resolutionEvidence": ["p-afd5d0d1695cfe9152320d03", "p-da3d76fae107b527d3539c12"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[B f1] The record is a 'threshold' whose action says the notifier 'uses the notification route instead of a permit' if the conditions are met, with no end date. Art. 5 of the notification decree, which the addenda B35 and B36 quote, was repealed from 1 March 2026 (decree of 6 February 2026, arts. 2 and 4); only acts notified before that date keep the old procedural rules (art. 3). The addenda's version of 3 November 2026 still printing the article is form text and does not revive the route. Since 1 March 2026 the same seaport acts are permit-free under arts. 4.1 and 4.2 of the permit-free acts decree (versions 1539367 and 1539368, from 1 March 2026), read with art. 4.4 (version 1512641), whose general conditions differ (industrial area in the broad sense, ecological-network zone, rainwater). Those are stated in the active records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 and lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6. The operative fields therefore present a repealed rule as current.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e9", "e10", "e11"],
+          "proposedCorrection": "Frame the record as historical: limit the action to acts notified before 1 March 2026, add legalValidity applicationUntil 2026-02-28, start the title with 'Historical (notification route ended 1 March 2026)' as the B37 sibling lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c does, and point to lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 and lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 for the current exemption.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Art. 2, 2°, of the decree of 6 February 2026 repeals art. 5 of the notification decree from 1 March 2026 (art. 4); art. 3 keeps the old procedural rules only for acts notified before that date. Both successors lk-30176799-236d-4fc3-9e1a-a75e5bc21060 (addendum B35) and lk-5dde66aa-8c74-4075-ae8a-8186a18c84dc (addendum B36) are lifecycle HISTORICAL, titled 'Historical (notification route ended 1 March 2026)' like the B37 sibling lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c, with past-tense actor and action, the repeal and transitional rule in timing, and pointers to lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1) and lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) for the current exemption; arts. 4.1, 4.2 and 4.4 of the permit-free acts decree (Codex versions 1539367, 1539368 and 1512641) were re-read and the differing art. 4.4 conditions are named, without treating the exemption as the same rule. legalValidity was not added, as for the sibling.",
+          "resolutionEvidence": [
+            "p-afd5d0d1695cfe9152320d03",
+            "p-da3d76fae107b527d3539c12",
+            "p-c3d01c53412c531904c2cdf5"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[B f2] Constructions (B35, old art. 5, § 1) and paving (B36, old art. 5, § 2) are distinct triggers with different limits. This is acceptable for a historical form record, but they should be separate records if it is kept as an operative rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "If it is kept operative, split it into a constructions record and a paving record.",
+          "resolutionNote": "Split by paragraph into lk-30176799-236d-4fc3-9e1a-a75e5bc21060 (old art. 5, §§ 1 and 4, constructions, addendum B35) and lk-5dde66aa-8c74-4075-ae8a-8186a18c84dc (old art. 5, §§ 2 and 4, paving, addendum B36): the two paragraphs have their own conditions and limits, and § 3 (B37) already has its own record. Each successor quotes § 4 from its own addendum and adds the art. 6 exclusions of the notification decree.",
+          "resolutionEvidence": [
+            "e1",
+            "e4",
+            "p-88a64c4a9ca61c7bc4baa5e4",
+            "p-de682da48f662371f2f96359"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88a64c4a9ca61c7bc4baa5e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4e8f44ff7cf038b07219e43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3251a060db8bd37f70862c11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de682da48f662371f2f96359",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ee9afad90facb1f3318e1bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0dc845b480bb675770c833f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afd5d0d1695cfe9152320d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3d76fae107b527d3539c12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d01c53412c531904c2cdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-faca9d0c88ea1099bd6b3730",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-30176799-236d-4fc3-9e1a-a75e5bc21060",
+        "lk-5dde66aa-8c74-4075-ae8a-8186a18c84dc"
+      ],
+      "notes": "Reviewers differed on splitting (one MAJOR ATOMICITY, one MINOR acceptable-if-historical). The binding text supports a split: art. 5, §§ 1 and 2, as printed by addenda B35 and B36 are separate paragraphs with different conditions and limits, and the § 3 route already has its own record."
+    }
+  ]
+}
