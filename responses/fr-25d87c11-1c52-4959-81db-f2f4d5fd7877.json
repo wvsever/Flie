@@ -1,0 +1,335 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T12:14:43Z",
+  "executorCommit": "b2d55582ea425ff5256f8f381690724354e6e5e1",
+  "requestCommit": "fe526c4c84e8b702c0cf757ad8b2d345f0a74457",
+  "resourceUsage": {
+   "processCpuNanoseconds": 207613046,
+   "processPeakRssBytes": 978161664,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 207612864,
+   "waitedChildCpuNanoseconds": 10579000,
+   "waitedChildPeakRssBytes": 978161664
+  },
+  "runAttempt": "1",
+  "runId": "51783196298",
+  "startedAt": "2026-12-25T12:14:43Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-25d87c11-1c52-4959-81db-f2f4d5fd7877",
+ "requestSha256": "b2a6b2743f254d73cc18bef72b29f6fb8f3007173f5823da509b0ae2c0645578",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "3f55722674c9c66d0be4e59737b1f784348b5fc786cf182359135acb390273c0",
+   "digestVersion": "2",
+   "executorCommit": "b2d55582ea425ff5256f8f381690724354e6e5e1",
+   "mainCommit": "b2d55582ea425ff5256f8f381690724354e6e5e1",
+   "propositionDigests": {
+    "lk-1e98d88f-b74e-497c-a2d4-5de98253f3db": "e7eba8ac4c23cd3e92d9c158db24777fd2f9aa8289031fb31b965c18e30a667d",
+    "lk-2584fe2e-9903-42fb-af36-060dfa8471bd": "7ccf8339e3be203a5ec8acb66fb6ce46c5922119e612d498bab76c1edc28e173",
+    "lk-2e0b9209-8202-4e4a-9c5e-2cc8cfe24b57": "8b475b40a1e38d63c34c5868ddba9914a7beb30c1aec292002b1903b3211a34f",
+    "lk-5687a211-47f8-4445-9c82-6834cb4b31f2": "7950e4bdb112389f7ffe785b362004b139da102f5b2b5bdce0aa2ad41fb4a2c0",
+    "lk-579166cc-d483-4536-92a9-cd80a4d0be3c": "6f139fb5ad7dffea74048d54f90684e4b1baa92a544ff254762a08c2e24a879b",
+    "lk-79d3d9b2-f5c1-45a1-8a08-88e4fa2585d4": "33983eaed2cb7fa1bc0688f8b4e24fcc879397e84244922b58681bdefed69767",
+    "lk-c9b3b267-c6fa-4b9f-8c4a-f6fb544120ff": "95ef32eac779b678976b3f0695be201eb6e1e8321cf1cd6314b7d6da89e5b29e"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "97c1048119574c846a4bebb57f9083faf076d2e4c56ff9fb4f2e37521bd29826",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "fd14cfa0b450519d508564d5ea8b1913c9f6381c79d17a6fbfac2dcb2da3e6af",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest fd14cfa0b450; this record has e7eba8ac4c23",
+      "propositionId": "lk-1e98d88f-b74e-497c-a2d4-5de98253f3db",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e7eba8ac4c23cd3e92d9c158db24777fd2f9aa8289031fb31b965c18e30a667d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-242f7729396231c7282e26a4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-242f7729396231c7282e26a4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-cc341a0968a19f16c0cd37dd",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1e98d88f-b74e-497c-a2d4-5de98253f3db",
+    "valid": true
+   },
+   {
+    "currentDigest": "45e3fead67c37f250fe64902a6292fe272af1e7ec71c79b7738d85283ce9e702",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 45e3fead67c3; this record has 7ccf8339e3be",
+      "propositionId": "lk-2584fe2e-9903-42fb-af36-060dfa8471bd",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7ccf8339e3be203a5ec8acb66fb6ce46c5922119e612d498bab76c1edc28e173",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-cc6d8401fffea3a3e8403ecf",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d8234eed821a693d85d069db",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ad8fdc20788c08cbbaef6367",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2584fe2e-9903-42fb-af36-060dfa8471bd",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "8b475b40a1e38d63c34c5868ddba9914a7beb30c1aec292002b1903b3211a34f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-242f7729396231c7282e26a4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-242f7729396231c7282e26a4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-cc341a0968a19f16c0cd37dd",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2e0b9209-8202-4e4a-9c5e-2cc8cfe24b57",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "7950e4bdb112389f7ffe785b362004b139da102f5b2b5bdce0aa2ad41fb4a2c0",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5687a211-47f8-4445-9c82-6834cb4b31f2",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "33983eaed2cb7fa1bc0688f8b4e24fcc879397e84244922b58681bdefed69767",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-cc6d8401fffea3a3e8403ecf",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-79d3d9b2-f5c1-45a1-8a08-88e4fa2585d4",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "6f139fb5ad7dffea74048d54f90684e4b1baa92a544ff254762a08c2e24a879b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d8234eed821a693d85d069db",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-579166cc-d483-4536-92a9-cd80a4d0be3c",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "95ef32eac779b678976b3f0695be201eb6e1e8321cf1cd6314b7d6da89e5b29e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ad8fdc20788c08cbbaef6367",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ad8fdc20788c08cbbaef6367",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c9b3b267-c6fa-4b9f-8c4a-f6fb544120ff",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 7,
+   "valid": 7
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
