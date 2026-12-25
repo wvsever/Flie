@@ -6,6 +6,12 @@ Your company's own AI assistant can fill in papers for Flie's dossier: insurance
 
 **Status:** tried with invented papers on a local Flie only. No company has used it yet. Start with the [test papers](#try-it-with-invented-papers), not with real ones.
 
+## Integration direction
+
+The assistant runs outside Flie and is selected, operated and paid for (if applicable) by your company. Flie never needs your AI provider API key. The Flie agent key or OAuth grant below only authenticates calls to your own Flie installation; ordinary Flie features work without an assistant.
+
+The five tools described below are the currently supported capabilities. Broader authorised reads, deterministic legal and readiness evaluations, and additional human-reviewed proposals are planned development directions, not available tools or permission grants. Flie remains the source of truth and will not delegate legal or business integrity decisions to an assistant. See [architecture](../ARCHITECTURE.md#company-owned-ai-agents) and [ADR 0071](adr/0071-company-agents.md#extension-direction-25-december-2026). No production use is currently planned.
+
 ## Before you start
 
 - May your company share these data with the AI provider behind the assistant? Whatever the agent reads goes there. **Settings → Agents** lists the fields.

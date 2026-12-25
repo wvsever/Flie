@@ -37,6 +37,12 @@ Flie is a free, open-source app for small companies in Belgium, starting with co
 - **Built to keep running.** A tested [backup and restore runbook](docs/deployment.md#backup-and-restore), automatic clean-up of old photos within a storage budget you set, and accessibility checks on every screen.
 - **Sign in your way.** Workers sign in through an OpenID Connect identity provider your company chooses, one or several.
 
+## Bring your own AI agent
+
+Flie is AI-ready, not AI-dependent. Each construction company chooses and operates its own assistant, provider, credentials, subscription and data-sharing policy. Flie does not call an AI model, store an AI provider's API key, or require an AI subscription to use its normal features. Optional, company-authorised connections use scoped Flie credentials or OAuth, via MCP or the agent REST API; these are not AI provider credentials.
+
+The current connector reads authorised dossier information and proposes papers for an administrator to review. Wider workforce, construction and verified legal intelligence capabilities are the development direction, not available tools today. Flie remains the system of record; deterministic rules and server-side checks remain authoritative, and proposals are not business records until an authorised person records them. See the [architecture](ARCHITECTURE.md#company-owned-ai-agents) and [connector guide](docs/agent-connector.md).
+
 ## Official attendance registration
 
 Flie records internal hours. It does not yet make any official attendance registration, such as the Belgian Checkinatwork or Check In and Out at Work, and using Flie alone does not fulfil that duty. An administrator can store a site's official Check In and Out at Work link, and Today then offers **Register official attendance**, which opens the government service where the worker registers personally; Flie sends nothing there. The government adapters are planned. See [Belgian statutory attendance](docs/belgium.md).
