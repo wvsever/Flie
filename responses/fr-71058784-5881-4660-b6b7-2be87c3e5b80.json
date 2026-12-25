@@ -1,0 +1,81 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T11:06:34Z",
+  "executorCommit": "b1458f87a8f74cd70e53520dfa0a3565735d1429",
+  "requestCommit": "67ddf9f9c6cc7f7ce6f2134e8c568d942772c3ab",
+  "resourceUsage": {
+   "processCpuNanoseconds": 28910224198,
+   "processPeakRssBytes": 1571282944,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 28910224398,
+   "waitedChildCpuNanoseconds": 2007277000,
+   "waitedChildPeakRssBytes": 1571282944
+  },
+  "runAttempt": "1",
+  "runId": "51774933212",
+  "startedAt": "2026-12-25T11:06:03Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 17846,
+   "path": "responses/fr-71058784-5881-4660-b6b7-2be87c3e5b80/queue.json",
+   "sha256": "f2a8a810b113b94971fa0365d57d0de0fd2c96261f191ddebb8831a697e7158d"
+  }
+ ],
+ "operation": "packages.find",
+ "requestId": "fr-71058784-5881-4660-b6b7-2be87c3e5b80",
+ "requestSha256": "8c6709916aeaf09cc7cba50d9bb6556464595593325f8df50ddaf4b1e81a16f8",
+ "result": {
+  "hint": "a record that is not queued (for example factory-ready) can be re-examined in a package made with packages.define; claim a listed package with this response as queueRequestId",
+  "matchedPropositions": 15,
+  "notQueued": [],
+  "notQueuedTotal": 0,
+  "packages": [
+   {
+    "matchingMembers": [
+     "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f",
+     "lk-795a4740-e72d-4e6d-9140-d53c55624b16",
+     "lk-9d18b865-dd40-4f00-9250-88f7a78b68e0",
+     "lk-bbfa0f92-4dcf-410b-92bd-001784cbc984",
+     "lk-be573282-3935-44a6-9303-99645a289248",
+     "lk-cfe26579-a09c-42a8-9621-a45ddd3f75b3",
+     "lk-d10a5c87-8c07-4a60-9b74-d1321434d7e8",
+     "lk-d1debbad-1d85-4564-8893-8d95e5736f30"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-574ab8ddad4ff4fb58baad25",
+    "priority": "P2",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-6693ce8b-7e54-42a5-a7f9-6f165045c211"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-1cb01b12d195d2e0e1960f15",
+    "priority": "P2",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-0e109133-60be-467e-acc4-311aaf612c7a",
+     "lk-29bdf983-193c-40df-b0f2-19f0f3b24cde",
+     "lk-516a2659-947d-49de-aeef-3ba7c7f3cbff",
+     "lk-912f07ab-631d-4408-8d1a-902465e68cd0",
+     "lk-ae5f6931-0240-4db8-8bf0-18fe14c0db1e",
+     "lk-d4dc3699-a4ab-494a-83d1-1365660dd1fd"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-82d76468229f1e3a5f05f2ef",
+    "priority": "P2",
+    "size": 20
+   }
+  ],
+  "packagesTruncated": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261225-rv1745a",
+ "status": "OK"
+}
