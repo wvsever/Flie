@@ -1,0 +1,776 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-be1443f2-b9ec-422f-bb7e-f64100928efb",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2723,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-326b1c54173587f000fe7f0a",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp"
+      },
+      "baseCommit": "1ff93b67c13b4629059aa84c5377893bc3684525",
+      "startedAt": "2026-12-25T05:12:34Z",
+      "completedAt": "2026-12-25T05:19:59Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "brussels-planning-code-cobat-2004",
+          "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        },
+        {
+          "sourceId": "flemish-housing-code-government-decree-2021",
+          "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+        },
+        {
+          "sourceId": "mvp-contractor-information-sheet",
+          "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0"
+        },
+        {
+          "sourceId": "mvp-guidance-windows-doors",
+          "sourceSha256": "e35a9009769dca9939873adbe7f3b1a6d690ecbe3b4a36c1a68ce120b556b619"
+        },
+        {
+          "sourceId": "mvp-technical-ministerial-decree-2026",
+          "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436"
+        }
+      ],
+      "assigned": [
+        "lk-49859f35-9d34-49b2-938e-2713be68ba41",
+        "lk-efea4d7b-4465-4963-80d7-16e3825658c2"
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 13,
+          "detail": "exit 0; 10031 propositions (worktree at main 1ff93b67c13b with the corrections); no warning names a changed or new record"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "10031 records, 4349 edges: 0 error(s), 62 warning(s), 0 dependency cycle(s); register errors 0; no warning names a changed or new record"
+        },
+        {
+          "command": "validate.proposition fr-d1dfe195-40c5-4764-bd1a-998846b65dbe and validate.history fr-ef511b4e-3d63-49e0-a581-e3d6d541365c",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 4 records at main 1ff93b67c13b (expectedDigests matched; only INFO DIFFERS_FROM_MAIN); history requires an IMPROVEMENT chain from the two starting digests; 2 new successor records"
+        }
+      ],
+      "items": [
+        {
+          "propositionId": "lk-49859f35-9d34-49b2-938e-2713be68ba41",
+          "inputSha256": "88c721318f118d4b178d84060842737e12afd69ee4e6f61ed492b4c86e88c27e",
+          "outputSha256": "b402d066979fae4ecdb3f9107bad658c79498dc84432e0f6c78010f58b42fbae",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "OTHER",
+              "proposedCorrection": "Let the title and action lead with the comparison of the guidance fallback with the binding text (no fallback provided; binding reading is the default) and refer to lk-e402136b for the requirement itself instead of restating it as this record's action.",
+              "id": "f1",
+              "explanation": "[Opus claude-w25-rev-a f1] The action and the first condition restate the binding ventilation requirement of BVCW art. 5.189, \u00a7 2, fourth and fifth paragraphs, which the ACTIVE dependency lk-e402136b already states. This is not a true duplicate, because this record's own content is the contested glazing-only fallback and the Energiebesluit parallel, but two records now return the same binding rule as their main action.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified in the archived Besluit Vlaamse Codex Wonen van 2021 (version 1535853 from 1 January 2026), art. 5.189, \u00a7 2: the fourth paragraph 'Als de werkzaamheden, vermeld in het eerste lid, 3\u00b0, a) en b), niet vergunningsplichtig zijn ... wordt voldaan aan tenminste \u00e9\u00e9n van de volgende eisen' and the fifth 'De minister bepaalt met welk bewijsstuk de aanvrager aantoont dat aan de eisen vermeld in het vierde lid is voldaan' (passage p-1459c0367d2506cff31218ce, e1, e2) are the binding requirement that the ACTIVE record lk-e402136b-c00f-49e4-83a6-37285d059bd8 (digest 379567485ec9) already states. The title and action now lead with the guidance claim, quoted from the sheet (p-a736bdfcb1d95dad4cb74267: 'Als er niet aan minimale ventilatie-eisen is voldaan, kan de aanvrager enkel een premie voor de beglazing krijgen, en niet voor het schrijnwerk', e8, e9), compared with the windows page (p-37f9873a98d50f618aeeaf7b, p-404256a5f613849e7f17f9b9: fallback 'tot en met 30 juni 2025'; from 1 July 2025 'Dan krijgt u geen premie in deze categorie van werken', e10-e13) and with the binding text, which provides no fallback (3\u00b0, a) and d) in p-8570c1348485bbb5715fb9ec, e3, e4). The binding requirement stays only as a leading condition that refers to lk-e402136b through the existing DEPENDS_ON edge and is no longer this record's action. Quotations unchanged; limitation line added.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e8",
+                "e9",
+                "e13",
+                "p-1459c0367d2506cff31218ce",
+                "p-a736bdfcb1d95dad4cb74267",
+                "p-404256a5f613849e7f17f9b9"
+              ]
+            },
+            {
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e12",
+                "e13"
+              ],
+              "proposedCorrection": "Keep lk-e402136b-c00f-49e4-83a6-37285d059bd8 as the holder of the binding requirement. Recast this record as the guidance claim only: title and action state, as guidance (INSTRUCTION, not law), that the contractor information sheet of 1 June 2026 says that if the minimum ventilation requirements are not met only the glazing and not the joinery qualifies, while the agency's windows page limits that fallback to applications up to 30 June 2025 and, for later applications, grants no premium in the category; keep the binding text (5.189, \u00a7 2, first paragraph, 3\u00b0, a) and d), fourth paragraph; Energiebesluit art. 6.4.1/1, \u00a7 1 for 1 July 2025 to 28 February 2026) as leading conditions/limitations stating that it provides no fallback, and keep the DEPENDS_ON edge rather than restating the requirement as the action.",
+              "rootCause": "COMPOUND",
+              "id": "f2",
+              "explanation": "[Opus claude-w25-rev-b f1] The record's operative action restates the binding ventilation requirement of art. 5.189, \u00a7 2, fourth and fifth paragraphs of the Besluit Vlaamse Codex Wonen van 2021 (e1, e2), which the ACTIVE record lk-e402136b-c00f-49e4-83a6-37285d059bd8 already states with the same scope and which this record itself names as the holder of that requirement (DEPENDS_ON and second limitation). Two active records thus carry the same binding rule, and the record joins that rule with a separate guidance claim (the contractor sheet's glazing-only fallback and its conflict with the agency's windows page and the binding text).",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified in the archived Besluit Vlaamse Codex Wonen van 2021 (version 1535853 from 1 January 2026), art. 5.189, \u00a7 2: the fourth paragraph 'Als de werkzaamheden, vermeld in het eerste lid, 3\u00b0, a) en b), niet vergunningsplichtig zijn ... wordt voldaan aan tenminste \u00e9\u00e9n van de volgende eisen' and the fifth 'De minister bepaalt met welk bewijsstuk de aanvrager aantoont dat aan de eisen vermeld in het vierde lid is voldaan' (passage p-1459c0367d2506cff31218ce, e1, e2) are the binding requirement that the ACTIVE record lk-e402136b-c00f-49e4-83a6-37285d059bd8 (digest 379567485ec9) already states. The title and action now lead with the guidance claim, quoted from the sheet (p-a736bdfcb1d95dad4cb74267: 'Als er niet aan minimale ventilatie-eisen is voldaan, kan de aanvrager enkel een premie voor de beglazing krijgen, en niet voor het schrijnwerk', e8, e9), compared with the windows page (p-37f9873a98d50f618aeeaf7b, p-404256a5f613849e7f17f9b9: fallback 'tot en met 30 juni 2025'; from 1 July 2025 'Dan krijgt u geen premie in deze categorie van werken', e10-e13) and with the binding text, which provides no fallback (3\u00b0, a) and d) in p-8570c1348485bbb5715fb9ec, e3, e4). The binding requirement stays only as a leading condition that refers to lk-e402136b through the existing DEPENDS_ON edge and is no longer this record's action. Quotations unchanged; limitation line added.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e8",
+                "e9",
+                "e13",
+                "p-1459c0367d2506cff31218ce",
+                "p-a736bdfcb1d95dad4cb74267",
+                "p-404256a5f613849e7f17f9b9"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1459c0367d2506cff31218ce",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8570c1348485bbb5715fb9ec",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fddcf9c3f713787d95b6f22f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-648b5d0470274538d4c83dad",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a736bdfcb1d95dad4cb74267",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-37f9873a98d50f618aeeaf7b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-404256a5f613849e7f17f9b9",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-e402136b-c00f-49e4-83a6-37285d059bd8": "379567485ec9a5e8eca5018fb79644d027b9d1292a3b1c692269938e0a06b775"
+          },
+          "unreadSources": [
+            "Annex IX of the Energiebesluit and part IX.2 of annex 18/4 of the ministerial decree of 28 December 2018: content not read; stays unknown.",
+            "Whether the contractor information sheet and the agency windows page are still current on 25 December 2026: not verified (guidance, not law)."
+          ],
+          "notes": "Title and action recast as the guidance's glazing-only fallback compared with the binding text; the binding ventilation requirement is kept only as a leading condition referring to lk-e402136b (DEPENDS_ON unchanged). Evidence, quotations and the other conditions unchanged.",
+          "changeKind": "SUBSTANTIVE"
+        },
+        {
+          "propositionId": "lk-efea4d7b-4465-4963-80d7-16e3825658c2",
+          "inputSha256": "5afad7baab9985ebca8345ea09f5d4ddf9c8cef8985276b24e07ca538bc44099",
+          "outputSha256": "1bc21f6a311ef25fb5d662ea50a9113480d47a81627dc04f702b1858ecc38164",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "rootCause": "COMPOUND",
+              "proposedCorrection": "Split into two successors: (a) art. 240, \u00a7 1, first and second sentences: Region and municipality concerned, conservation works within art. 206, 2\u00b0 on a protected property or works required by a heritage management plan, on conditions set by the Government (art. 241), keeping the \u00a7 2 substitution and recovery as a limitation; (b) art. 240, \u00a7 4: the Region, within the limits of budget appropriations, may contribute to the cost of conserving small heritage on conditions set by the Government. Keep this record as the SPLIT composite with successor edges.",
+              "id": "f1",
+              "explanation": "[Opus claude-w25-rev-a f1] The record joins two separate powers of CoBAT art. 240: \u00a7 1 lets the Region and the municipality concerned contribute to the cost of conservation works within art. 206, 2\u00b0 on a protected property (and works a heritage management plan requires), while \u00a7 4 lets the Region alone, within budget appropriations, contribute to the conservation of small heritage (art. 206, 11\u00b0). Actor, object and condition differ and the paragraphs are independently amendable; the record gives no justification for keeping them together.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified in the archived Justel text of CoBAT art. 240 (passage p-2512de123ec4d9030f21e1d1): \u00a7 1 'kan het Gewest en de gemeente die erbij betrokken zijn bijdragen in de kosten van deze werken' for conservation works within art. 206, 2\u00b0 on a protected property, with the heritage-management-plan sentence 'Hetzelfde geldt ...', and \u00a7 4 'Binnen de perken van de begrotingskredieten, kan het Gewest tussenkomen in de kosten voor het behoud van klein erfgoed' are separate paragraphs with different actors (Region and municipality / Region alone), objects and conditions, inserted at different times (\u00a7 4 by ORD 2009-05-14, art. 110). The text supports the split proposed by claude-w25-rev-a; claude-w25-rev-b's optional split is implemented the same way. Split into lk-ffc6108c-e5db-4fe7-8c93-cb5faa8502ed (\u00a7 1, original e1 and e3; \u00a7 2 substitution kept as a limitation) and lk-4585fe5e-378c-4f4b-80b4-01b43155bd29 (\u00a7 4, original e2, plus the art. 206, 11\u00b0, b) definition of small heritage 'uitzonderlijk buitenschrijnwerk dat deel uitmaakt van de gevel van het gebouw aan de straatzijde' from p-8e046f08c9b193c525444bec); art. 241 (p-37fa9a8c182a0d2325a5954d: the Government sets the conditions for the subsidy of art. 240) is kept as a limitation in both. The original is kept as the SPLIT composite with successorIds; each successor carries SPLIT_FROM.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "p-2512de123ec4d9030f21e1d1",
+                "p-8e046f08c9b193c525444bec",
+                "p-37fa9a8c182a0d2325a5954d"
+              ]
+            },
+            {
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/title",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "proposedCorrection": "Optionally split \u00a7 4 (small heritage) into its own record; otherwise state in a limitation why the two powers are kept together.",
+              "rootCause": "COMPOUND",
+              "id": "f2",
+              "explanation": "[Opus claude-w25-rev-b f1] Art. 240, \u00a7 1 (Region and municipality, conservation works on protected property or under a heritage management plan) and \u00a7 4 (Region alone, small heritage, within budget appropriations) are separate paragraphs with different actors and objects, so they are independently amendable. Both are discretionary funding powers on Government-set conditions and the record keeps each condition attributed, so a split is optional.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified in the archived Justel text of CoBAT art. 240 (passage p-2512de123ec4d9030f21e1d1): \u00a7 1 'kan het Gewest en de gemeente die erbij betrokken zijn bijdragen in de kosten van deze werken' for conservation works within art. 206, 2\u00b0 on a protected property, with the heritage-management-plan sentence 'Hetzelfde geldt ...', and \u00a7 4 'Binnen de perken van de begrotingskredieten, kan het Gewest tussenkomen in de kosten voor het behoud van klein erfgoed' are separate paragraphs with different actors (Region and municipality / Region alone), objects and conditions, inserted at different times (\u00a7 4 by ORD 2009-05-14, art. 110). The text supports the split proposed by claude-w25-rev-a; claude-w25-rev-b's optional split is implemented the same way. Split into lk-ffc6108c-e5db-4fe7-8c93-cb5faa8502ed (\u00a7 1, original e1 and e3; \u00a7 2 substitution kept as a limitation) and lk-4585fe5e-378c-4f4b-80b4-01b43155bd29 (\u00a7 4, original e2, plus the art. 206, 11\u00b0, b) definition of small heritage 'uitzonderlijk buitenschrijnwerk dat deel uitmaakt van de gevel van het gebouw aan de straatzijde' from p-8e046f08c9b193c525444bec); art. 241 (p-37fa9a8c182a0d2325a5954d: the Government sets the conditions for the subsidy of art. 240) is kept as a limitation in both. The original is kept as the SPLIT composite with successorIds; each successor carries SPLIT_FROM.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "p-2512de123ec4d9030f21e1d1",
+                "p-8e046f08c9b193c525444bec",
+                "p-37fa9a8c182a0d2325a5954d"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2512de123ec4d9030f21e1d1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8e046f08c9b193c525444bec",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 206, 11\u00b0, b) small heritage definition, quoted in lk-4585fe5e-378c-4f4b-80b4-01b43155bd29"
+            },
+            {
+              "passageId": "p-37fa9a8c182a0d2325a5954d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 241: Government sets the subsidy conditions"
+            },
+            {
+              "passageId": "p-0f8b7c11cea818a63367f25d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "amendment markers of art. 240"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Brussels Government decrees setting the conditions, rates and procedure under arts. 240-241 CoBAT: not read.",
+            "Authentic Belgian Official Gazette text: only the Justel consolidation (updated to 27 October 2026) was read."
+          ],
+          "notes": "Compound record of art. 240, \u00a7 1 and \u00a7 4 split into two atomic successors; the original keeps its text and history as the SPLIT composite. No proposition has a typed edge to the original.",
+          "changeKind": "SUBSTANTIVE",
+          "successorIds": [
+            "lk-ffc6108c-e5db-4fe7-8c93-cb5faa8502ed",
+            "lk-4585fe5e-378c-4f4b-80b4-01b43155bd29"
+          ]
+        }
+      ],
+      "notes": "lk-efea4d7b split into lk-ffc6108c-e5db-4fe7-8c93-cb5faa8502ed (art. 240, \u00a7 1) and lk-4585fe5e-378c-4f4b-80b4-01b43155bd29 (art. 240, \u00a7 4); lk-49859f35 recast so that it no longer restates the binding requirement of lk-e402136b. No typed edges point to the split original."
+    },
+    "propositions": {
+      "lk-49859f35-9d34-49b2-938e-2713be68ba41": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-49859f35-9d34-49b2-938e-2713be68ba41",
+        "kind": "obligation",
+        "title": "Mijn VerbouwPremie windows and doors, contested glazing-only fallback (guidance, not law): the contractor information sheet (published 1 June 2026) says that if the minimum ventilation requirements are not met the applicant can get a premium only for the glazing and not for the joinery; the agency's windows page limits that fallback to applications up to 30 June 2025 and, for applications from 1 July 2025, grants no premium in the category; the binding wording read (art. 5.189, \u00a7 2, first paragraph, 3\u00b0, a) and d), and fourth paragraph of the Besluit Vlaamse Codex Wonen van 2021, version from 1 January 2026) provides no such fallback, so its reading, the ventilation requirement held in lk-e402136b-c00f-49e4-83a6-37285d059bd8 as a condition of 3\u00b0, a) and b) works, is the default; the conflict between the two guidance documents is not settled",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-housing-code-government-decree-2021",
+            "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+            "passageId": "p-1459c0367d2506cff31218ce",
+            "versionId": "1535853",
+            "versionStart": "2026-01-01",
+            "versionEnd": "",
+            "quote": "Als de werkzaamheden, vermeld in het eerste lid, 3\u00b0, a) en b), niet vergunningsplichtig zijn of niet onderworpen zijn aan de meldingsplicht, vermeld in de Vlaamse Codex Ruimtelijke Ordening van 15 mei 2009, en het buitenschrijnwerk wordt geplaatst in een woonkamer, slaapkamer, studeerkamer, speelkamer of analoge ruimte wordt voldaan aan tenminste \u00e9\u00e9n van de volgende eisen:\n1\u00b0 aan de luchttoevoereisen vermeld in bijlage IX van het Energiebesluit van 19 november 2010, voor de woonkamers, slaapkamers, studeerkamers, speelkamers of analoge ruimten waarin het buitenschrijnwerk wordt geplaatst;\n2\u00b0 aan de minimale ventilatievoorzieningen, vermeld in deel IX.2 van bijlage 18/4 van het ministerieel besluit van 28 december 2018 houdende algemene bepalingen inzake de energieprestatieregelgeving, energieprestatiecertificaten en de certificering van aannemers en installateurs."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-housing-code-government-decree-2021",
+            "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+            "passageId": "p-1459c0367d2506cff31218ce",
+            "versionId": "1535853",
+            "versionStart": "2026-01-01",
+            "versionEnd": "",
+            "quote": "De minister bepaalt met welk bewijsstuk de aanvrager aantoont dat aan de eisen vermeld in het vierde lid is voldaan."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-housing-code-government-decree-2021",
+            "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+            "passageId": "p-8570c1348485bbb5715fb9ec",
+            "versionId": "1535853",
+            "versionStart": "2026-01-01",
+            "versionEnd": "",
+            "quote": "a) de afbraak en plaatsing van buitenschrijnwerk met beglazing samen met de afbraak en plaatsing van oppervlakte beglazing volgens de criteria door of krachtens artikel 6.4.1/1, eerste lid, \u00a71, 6\u00b0, van het Energiebesluit van 19 november 2010;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-housing-code-government-decree-2021",
+            "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+            "passageId": "p-8570c1348485bbb5715fb9ec",
+            "versionId": "1535853",
+            "versionStart": "2026-01-01",
+            "versionEnd": "",
+            "quote": "d) de afbraak en plaatsing van oppervlakte beglazing volgens de criteria door of krachtens artikel 6.4.1/1, eerste lid, \u00a71, 6\u00b0, van het Energiebesluit van 19 november 2010 in het bestaande buitenschrijnwerk;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-fddcf9c3f713787d95b6f22f",
+            "versionId": "1539780",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "6\u00b0 wat betreft de oppervlakte beglazing, vermeld in artikel 5.189, \u00a72, 3\u00b0, a) en d), van het Besluit Vlaamse Codex Wonen van 2021"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-648b5d0470274538d4c83dad",
+            "versionId": "1536065",
+            "versionStart": "2026-01-01",
+            "versionEnd": "",
+            "quote": "Als de plaatsing van de nieuwe oppervlaktebeglazing, vermeld in het eerste lid, 6\u00b0, gepaard gaat met de vervanging van buitenschrijnwerk, wordt bij premieaanvragen die vanaf 1 juli 2025 tot en met 28 februari 2026 zijn ingediend ook voldaan aan tenminste een van de volgende eisen:"
+          },
+          {
+            "id": "e7",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-a736bdfcb1d95dad4cb74267",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "plaatsing van ramen en deuren met hoogrendementsglas/transparante kunststofplaten, eventueel met"
+          },
+          {
+            "id": "e8",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-a736bdfcb1d95dad4cb74267",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de aanvrager moet aantonen dat aan de minimale ventilatie-eisen is voldaan. Als er niet aan minimale"
+          },
+          {
+            "id": "e9",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-a736bdfcb1d95dad4cb74267",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "ventilatie-eisen is voldaan, kan de aanvrager enkel een premie voor de beglazing krijgen, en niet voor het"
+          },
+          {
+            "id": "e10",
+            "sourceId": "mvp-guidance-windows-doors",
+            "sourceSha256": "e35a9009769dca9939873adbe7f3b1a6d690ecbe3b4a36c1a68ce120b556b619",
+            "passageId": "p-37f9873a98d50f618aeeaf7b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor aanvragen Mijn VerbouwPremie tot en met 30 juni 2025:"
+          },
+          {
+            "id": "e11",
+            "sourceId": "mvp-guidance-windows-doors",
+            "sourceSha256": "e35a9009769dca9939873adbe7f3b1a6d690ecbe3b4a36c1a68ce120b556b619",
+            "passageId": "p-37f9873a98d50f618aeeaf7b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Als u niet aan die ventilatievoorwaarden voldoet, kunt u enkel een premie krijgen voor de nieuwe geplaatste hoogrendementsbeglazing"
+          },
+          {
+            "id": "e12",
+            "sourceId": "mvp-guidance-windows-doors",
+            "sourceSha256": "e35a9009769dca9939873adbe7f3b1a6d690ecbe3b4a36c1a68ce120b556b619",
+            "passageId": "p-404256a5f613849e7f17f9b9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor aanvragen Mijn VerbouwPremie vanaf 1 juli 2025:"
+          },
+          {
+            "id": "e13",
+            "sourceId": "mvp-guidance-windows-doors",
+            "sourceSha256": "e35a9009769dca9939873adbe7f3b1a6d690ecbe3b4a36c1a68ce120b556b619",
+            "passageId": "p-404256a5f613849e7f17f9b9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voldoet uw woning niet aan de ventilatie-eisen? Dan krijgt u geen premie in deze categorie van werken."
+          },
+          {
+            "id": "e14",
+            "sourceId": "mvp-guidance-windows-doors",
+            "sourceSha256": "e35a9009769dca9939873adbe7f3b1a6d690ecbe3b4a36c1a68ce120b556b619",
+            "passageId": "p-404256a5f613849e7f17f9b9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "enkel het plaatsen van hoogrendementsbeglazing in bestaand schrijnwerk in een eengezinswoning of appartement;"
+          }
+        ],
+        "actor": {
+          "text": "The premium applicant, to whom the sheet's statement is addressed; the window contractor's quotes and invoices support the application.",
+          "evidenceIds": [
+            "e8",
+            "e9"
+          ]
+        },
+        "action": {
+          "text": "According to the contractor information sheet (guidance), can, if the minimum ventilation requirements are not met for windows and doors with high-efficiency glazing, get a premium only for the glazing and not for the joinery. The binding wording read does not provide this fallback (see the conditions).",
+          "evidenceIds": [
+            "e7",
+            "e8",
+            "e9"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Binding text leads: art. 5.189, \u00a7 2, fourth paragraph makes one of two ventilation requirements a condition of the works of the first paragraph, 3\u00b0, a) and b) that need no planning permit and no notification under the Flemish Spatial Planning Code and whose joinery is placed in a living room, bedroom, study, playroom or similar room, and the fifth paragraph leaves the proof to the minister. That requirement is held in lk-e402136b-c00f-49e4-83a6-37285d059bd8 (DEPENDS_ON) and is not restated here as this record's rule.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "text": "The Besluit lists glazing placed in the existing joinery as a separate work (3\u00b0, d)), to which the fourth paragraph does not refer, and art. 6, 6\u00b0 of the ministerial decree of 25 February 2026 sets its glazing rules for both 3\u00b0, a) and d). No binding text read says that glazing placed with new joinery (3\u00b0, a)) may be treated as glazing in existing joinery (3\u00b0, d)) when the ventilation requirement is not met.",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e5",
+              "e1"
+            ]
+          },
+          {
+            "text": "For the energy premium of the Energiebesluit, art. 6.4.1/1, \u00a7 1 attaches one of the same ventilation requirements to new surface glazing placed with replaced joinery for premium applications filed from 1 July 2025 to 28 February 2026.",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Guidance only, two readings: the agency's windows page gives the glazing-only fallback for applications up to 30 June 2025; for applications from 1 July 2025 it grants no premium in the category when the ventilation requirements are not met and, for a house or apartment, exempts from the condition only high-efficiency glazing placed in existing joinery. The contractor information sheet published on 1 June 2026 states the fallback without a date limit.",
+            "evidenceIds": [
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "e9"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Sources: Besluit Vlaamse Codex Wonen van 2021 (flemish-housing-code-government-decree-2021, Codex version from 1 January 2026), Energiebesluit (flemish-energy-decree-2010, version from 1 January 2026), ministerial decree of 25 February 2026 (mvp-technical-ministerial-decree-2026, version from 1 March 2026), all as archived; the agency's 'Informatieblad aannemers' for Mijn VerbouwPremie and Mijn VerbouwLening marked 'gepubliceerd op 1-jun-26' (SHA-256 96b5ee5d\u2026ed9b0) and the agency's windows and doors page (mvp-guidance-windows-doors) are guidance (INSTRUCTION), not law. Whether the sheet and page are still current on 24 December 2026 was not verified.",
+          "The binding ventilation requirement is held in lk-e402136b-c00f-49e4-83a6-37285d059bd8 (DEPENDS_ON); the binding proof (art. 5 of the ministerial decree of 28 June 2022) is held in lk-35558040-4906-4204-ab1b-54d38afa8eba, and the sheet's proof routes are compared with it in lk-539db5fe-9237-4af6-801a-3a2a7a12eecc. The sheet's cost-eligibility lines on grilles and verandas are in lk-8496503d-1101-4a38-9c7b-6dce029309aa; the U value of at most 1.0 W/m\u00b2K for new glazing is held, from the Energiebesluit, in lk-c5d7f0b3-c5c1-40c5-a576-4da8d360279a.",
+          "Conflict, not settled (second reading by Fable, 10 December 2026, re-checked in this improvement): the sheet keeps the glazing-only fallback; the windows page limits it to applications up to 30 June 2025. On the wording read, the binding texts do not provide the fallback: art. 5.189, \u00a7 2, first paragraph, 3\u00b0, d) covers glazing in the existing joinery, the fourth paragraph makes a ventilation requirement a condition of 3\u00b0, a) and b) works, and no saved text says what happens to the glazing part of a 3\u00b0, a) work that fails it. Neither the sheet nor the page can change the binding text; under the project's conflict procedure the reading of the legal instrument (the requirement as a condition, no fallback stated) is the default. The point is not recorded in the open-question register; whether to record it is left to a human reviewer.",
+          "Annex IX of the Energiebesluit and part IX.2 of annex 18/4 of the ministerial decree of 28 December 2018 were not read; what the two ventilation requirements contain is not stated here.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-e04b32e1-8d02-4850-b84f-c20135304f9a, which the blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-ce44ec33361bd16013b1e915) found to join separate premium categories; this record holds the ventilation condition, led by the binding text, with the guidance's glazing-only fallback kept as a contested guidance reading rather than an exception. Quotations taken from the archived passages and re-read; the original keeps its text and history.",
+          "LR5 improvement 2026-12-25: after the blind Opus final reviews claude-w25-rev-a (MINOR) and claude-w25-rev-b (MAJOR) (package lp-a8d19cb41c2add3363c3084c) found that the action restated the binding ventilation requirement already held in the ACTIVE record lk-e402136b-c00f-49e4-83a6-37285d059bd8, the title and action were recast as the guidance's glazing-only fallback compared with the binding text, and the binding requirement is kept only as a leading condition that refers to lk-e402136b. Quotations, evidence and the DEPENDS_ON edge are unchanged; the binding passages and guidance passages were re-read.",
+          "Research proposition only, not legal advice and not an executable rule; guidance is never stated as law here. Empty arrays do not establish the absence of conditions or exceptions."
+        ],
+        "relationships": [
+          {
+            "evidenceIds": [
+              "e8"
+            ],
+            "type": "SPLIT_FROM",
+            "target": "lk-e04b32e1-8d02-4850-b84f-c20135304f9a",
+            "note": "Atomic successor: the ventilation condition for windows and doors and the contested glazing-only fallback."
+          },
+          {
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "type": "DEPENDS_ON",
+            "target": "lk-e402136b-c00f-49e4-83a6-37285d059bd8",
+            "note": "The binding ventilation requirement of art. 5.189, \u00a7 2, fourth and fifth paragraphs is held in the target."
+          }
+        ],
+        "review": null
+      },
+      "lk-efea4d7b-4465-4963-80d7-16e3825658c2": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-efea4d7b-4465-4963-80d7-16e3825658c2",
+        "kind": "financial",
+        "title": "Brussels CoBAT art. 240 \u00a7\u00a7 1 and 4: the Region and the municipality concerned may contribute to the cost of conservation works on protected heritage, including works required by a heritage management plan, and the Region may, within budget limits, contribute to the conservation of small heritage, on conditions set by the Government",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-planning-code-cobat-2004",
+            "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+            "passageId": "p-2512de123ec4d9030f21e1d1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien werken tot behoud in de zin van artikel 206, 2\ufffd, moeten worden uitgevoerd aan een beschermd goed dat tot het onroerende erfgoed behoort, kan het Gewest en de gemeente die erbij betrokken zijn bijdragen in de kosten van deze werken, volgens de voorwaarden die door de Regering worden vastgesteld."
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-planning-code-cobat-2004",
+            "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+            "passageId": "p-2512de123ec4d9030f21e1d1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Binnen de perken van de begrotingskredieten, kan het Gewest tussenkomen in de kosten voor het behoud van klein erfgoed, volgens voorwaarden vastgesteld door de Regering."
+          },
+          {
+            "id": "e3",
+            "sourceId": "brussels-planning-code-cobat-2004",
+            "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+            "passageId": "p-2512de123ec4d9030f21e1d1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Hetzelfde geldt als de [2 in de zin van hoofdstuk VIbis]2 door een plan voor erfgoedbeheer bedoelde werken aan een beschermd goed noodzakelijk zijn."
+          }
+        ],
+        "actor": {
+          "text": "The Brussels-Capital Region and the municipality concerned (granting). Art. 240 does not name the beneficiary; the conditions of the contribution are set by the Government.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "May contribute to the cost of conservation works on protected heritage, or of conserving small heritage, on conditions set by the Government.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The works are conservation works within art. 206, 2\u00b0 on a protected property, or works required by a heritage management plan.",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ]
+          },
+          {
+            "text": "Small heritage contributions only within the limits of budget appropriations.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidated text of the Brussels Planning Code (BWRO/CoBAT) of 9 April 2004, text updated to 27 October 2026 (SHA-256 35ad18cc\u2026). The Justel copy replaces accented characters with a placeholder character, which the quotations keep; check them against the authentic text. Whether the article is unchanged on 9 December 2026 was not verified.",
+          "The quoted text only empowers the Region and municipality; the subsidy rates, eligible costs and application procedure are in Government decrees that were not read. No entitlement follows from the article alone.",
+          "Separate power, not a condition of the contribution: under art. 240, \u00a7 2, if the owner refuses to have the necessary works of \u00a7 1 carried out, the Region or the municipality may act in its place; failing agreement with the owner, the Region, the province or the municipality may recover the costs incurred, repayment is requested by registered letter and, if the owner does not pay, recovery may be continued by the official designated by the Government, who may issue a warrant (dwangbevel).",
+          "LR5 improvement 2026-12-24: after the blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-ce44ec33361bd16013b1e915), the \u00a7 2 substitution was removed from the conditions (with its quotation) and kept as a limitation, and the actor no longer names the owner as beneficiary, which the article does not do (art. 241 leaves the conditions of the contribution to the Government).",
+          "LR5 improvement 2026-12-25: split into lk-ffc6108c-e5db-4fe7-8c93-cb5faa8502ed (art. 240, \u00a7 1) and lk-4585fe5e-378c-4f4b-80b4-01b43155bd29 (art. 240, \u00a7 4) after the blind Opus final reviews claude-w25-rev-a and claude-w25-rev-b (package lp-a8d19cb41c2add3363c3084c); this record is kept unchanged as the historical composite.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Opus",
+            "reviewedOn": "2026-12-10",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
+          }
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining two separate powers of CoBAT art. 240 with different actors and objects (\u00a7 1: Region and municipality, conservation works on a protected property; \u00a7 4: Region alone, small heritage within budget appropriations); the blind Opus final reviews claude-w25-rev-a (SPLIT) and claude-w25-rev-b (PASS, optional split) (package lp-a8d19cb41c2add3363c3084c). Original meaning and history are kept unchanged.",
+          "successorIds": [
+            "lk-ffc6108c-e5db-4fe7-8c93-cb5faa8502ed",
+            "lk-4585fe5e-378c-4f4b-80b4-01b43155bd29"
+          ]
+        }
+      },
+      "lk-ffc6108c-e5db-4fe7-8c93-cb5faa8502ed": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-ffc6108c-e5db-4fe7-8c93-cb5faa8502ed",
+        "kind": "financial",
+        "title": "Brussels CoBAT art. 240, \u00a7 1: where conservation works within art. 206, 2\u00b0 must be carried out on a protected property belonging to the immovable heritage, or works on a protected property are required by a heritage management plan, the Region and the municipality concerned may contribute to the cost of those works, on conditions set by the Government",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-planning-code-cobat-2004",
+            "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+            "passageId": "p-2512de123ec4d9030f21e1d1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien werken tot behoud in de zin van artikel 206, 2\ufffd, moeten worden uitgevoerd aan een beschermd goed dat tot het onroerende erfgoed behoort, kan het Gewest en de gemeente die erbij betrokken zijn bijdragen in de kosten van deze werken, volgens de voorwaarden die door de Regering worden vastgesteld."
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-planning-code-cobat-2004",
+            "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+            "passageId": "p-2512de123ec4d9030f21e1d1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Hetzelfde geldt als de [2 in de zin van hoofdstuk VIbis]2 door een plan voor erfgoedbeheer bedoelde werken aan een beschermd goed noodzakelijk zijn."
+          }
+        ],
+        "actor": {
+          "text": "The Brussels-Capital Region and the municipality concerned (granting). Art. 240, \u00a7 1 does not name the beneficiary; the conditions of the contribution are set by the Government.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "May contribute to the cost of conservation works on a protected property, on conditions set by the Government.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The works are conservation works within art. 206, 2\u00b0 that must be carried out on a protected property belonging to the immovable heritage, or works on a protected property that a heritage management plan within chapter VIbis requires.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidated text of the Brussels Planning Code (BWRO/CoBAT) of 9 April 2004, text updated to 27 October 2026 (SHA-256 35ad18cc\u2026). The Justel copy replaces accented characters with a placeholder character, which the quotations keep; check them against the authentic text. Whether the article is unchanged on 9 December 2026 was not verified.",
+          "Art. 241 leaves to the Government the conditions for granting the subsidy of art. 240, the application file, the procedure and the financial contributions of the Region and the municipality; those Government decrees were not read, so the rates, eligible costs and procedure are unknown here. No entitlement follows from the article alone.",
+          "Separate power, not a condition of the contribution: under art. 240, \u00a7 2, if the owner refuses to have the necessary works of \u00a7 1 carried out, the Region or the municipality may act in its place; failing agreement with the owner, the Region, the province or the municipality may recover the costs incurred, repayment is requested by registered letter and, if the owner does not pay, recovery may be continued by the official designated by the Government, who may issue a warrant (dwangbevel).",
+          "The separate power of the Region alone, within budget appropriations, to contribute to the cost of conserving small heritage (art. 240, \u00a7 4) is held in lk-4585fe5e-378c-4f4b-80b4-01b43155bd29.",
+          "LR5 improvement 2026-12-25: split from the compound record lk-efea4d7b-4465-4963-80d7-16e3825658c2 after the blind Opus final reviews claude-w25-rev-a (SPLIT, MAJOR) and claude-w25-rev-b (MINOR, optional split) (package lp-a8d19cb41c2add3363c3084c); this record holds art. 240, \u00a7 1. Quotations taken unchanged from the original and re-read in the archived Justel text of art. 240 and art. 241.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-efea4d7b-4465-4963-80d7-16e3825658c2",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor: art. 240, \u00a7 1, contribution of the Region and the municipality to conservation works on a protected property."
+          }
+        ],
+        "review": null
+      },
+      "lk-4585fe5e-378c-4f4b-80b4-01b43155bd29": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-4585fe5e-378c-4f4b-80b4-01b43155bd29",
+        "kind": "financial",
+        "title": "Brussels CoBAT art. 240, \u00a7 4: within the limits of budget appropriations, the Region may contribute to the cost of conserving small heritage (art. 206, 11\u00b0, which includes exceptional exterior joinery forming part of the street facade of the building), on conditions set by the Government",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-planning-code-cobat-2004",
+            "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+            "passageId": "p-2512de123ec4d9030f21e1d1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Binnen de perken van de begrotingskredieten, kan het Gewest tussenkomen in de kosten voor het behoud van klein erfgoed, volgens voorwaarden vastgesteld door de Regering."
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-planning-code-cobat-2004",
+            "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+            "passageId": "p-8e046f08c9b193c525444bec",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "b) uitzonderlijk buitenschrijnwerk dat deel uitmaakt van de gevel van het gebouw aan de straatzijde;"
+          }
+        ],
+        "actor": {
+          "text": "The Brussels-Capital Region (granting). Art. 240, \u00a7 4 does not name the beneficiary; the conditions are set by the Government.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "May contribute to the cost of conserving small heritage, on conditions set by the Government.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Only within the limits of budget appropriations.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The object is small heritage as defined in art. 206, 11\u00b0: among others, exceptional exterior joinery forming part of the street facade of the building (11\u00b0, b)).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidated text of the Brussels Planning Code (BWRO/CoBAT) of 9 April 2004, text updated to 27 October 2026 (SHA-256 35ad18cc\u2026). The Justel copy replaces accented characters with a placeholder character, which the quotations keep; check them against the authentic text. Whether the article is unchanged on 9 December 2026 was not verified.",
+          "Art. 206, 11\u00b0 also lists as small heritage (a)) particularly remarkable decorative elements added to the structure of the building and fixed to the street facade, the door or the windows, particularly remarkable elements adorning the street-side facade structures, and particularly remarkable elements forming an integral part of the enclosure or decoration of street-side front gardens, and (c)) trees entered in the inventory of the immovable heritage of arts. 207 to 209; only point b) is quoted here.",
+          "Art. 241 leaves to the Government the conditions for granting the subsidy of art. 240, the application file, the procedure and the financial contributions of the Region and the municipality; those Government decrees were not read, so the rates, eligible costs and procedure are unknown here. No entitlement follows from the article alone.",
+          "The contribution of the Region and the municipality to conservation works on a protected property (art. 240, \u00a7 1) is held in lk-ffc6108c-e5db-4fe7-8c93-cb5faa8502ed.",
+          "LR5 improvement 2026-12-25: split from the compound record lk-efea4d7b-4465-4963-80d7-16e3825658c2 after the blind Opus final reviews claude-w25-rev-a (SPLIT, MAJOR) and claude-w25-rev-b (MINOR, optional split) (package lp-a8d19cb41c2add3363c3084c); this record holds art. 240, \u00a7 4. The \u00a7 4 quotation is taken unchanged from the original; the art. 206, 11\u00b0, b) quotation was added from the archived definition article, and both were re-read with art. 241.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-efea4d7b-4465-4963-80d7-16e3825658c2",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 240, \u00a7 4, contribution of the Region to the conservation of small heritage."
+          }
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "1ff93b67c13b4629059aa84c5377893bc3684525",
+  "createdAt": "2026-12-25T05:20:10Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
