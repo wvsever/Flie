@@ -12459,6 +12459,8 @@ export const pagesNl: PageMessages = {
   'officeReminder.term.one': '1 termijn die je een onderaannemer of leverancier gaf, is verstreken',
   'officeReminder.contract': '{count} contracten met particuliere klanten hebben een uiterste dag',
   'officeReminder.contract.one': '1 contract met een particuliere klant heeft een uiterste dag',
+  'officeReminder.toilets':
+    '{site}: {people} mensen samen gepland op {day}. De sector-cao vraagt dan meer: toiletten {toilets}, urinoirs {urinals}',
   'officeReminder.review': '{site}: {count} risicoanalyses om opnieuw te bekijken',
   'officeReminder.review.one': '{site}: 1 risicoanalyse om opnieuw te bekijken',
   'officeReminder.reviewMore': 'Nog {count} werven met een risicoanalyse om opnieuw te bekijken',

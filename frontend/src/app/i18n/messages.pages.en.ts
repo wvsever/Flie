@@ -12248,6 +12248,8 @@ export const pagesEn = {
   'officeReminder.term.one': '1 term you gave a subcontractor or supplier has passed',
   'officeReminder.contract': '{count} contracts with private customers have a last day to meet',
   'officeReminder.contract.one': '1 contract with a private customer has a last day to meet',
+  'officeReminder.toilets':
+    '{site}: {people} people planned together on {day}. The sector agreement then asks for more: toilets {toilets}, urinals {urinals}',
   'officeReminder.review': '{site}: {count} risk assessments to look at again',
   'officeReminder.review.one': '{site}: 1 risk assessment to look at again',
   'officeReminder.reviewMore': '{count} more sites with a risk assessment to look at again',

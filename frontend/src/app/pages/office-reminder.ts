@@ -15,6 +15,7 @@ import { I18n } from '../i18n/i18n.service';
 import { answerBy, notifyBy } from '../shared/privacy-log';
 import { localToday, shiftDays } from '../shared/today';
 import { lastNoticeDay } from './asbestos-removal-rules';
+import { moreToilets, type PlannedDay } from './facility-rules';
 import type { MaintenanceRegister } from './maintenance';
 import { maintenanceTasks } from './maintenance-rules';
 import { declareBy } from './payment-hold-rules';
@@ -31,6 +32,8 @@ interface OfficeReminders {
   readonly supplierInvoicesDue: number;
   readonly claimDays: readonly string[];
   readonly inspectionDay: string | null;
+  /** Absent in an answer from before it (BC80). */
+  readonly plannedSites?: readonly PlannedSite[];
   /** The days claim letters came, and the size of the register; absent before them (BC82, BC57). */
   readonly undeclaredHolds?: readonly string[];
   readonly maintainedAppliances?: number;
@@ -59,6 +62,12 @@ interface OfficeReminders {
   /** Own asbestos removal and its trainings, absent in an answer from before it (BC48). */
   readonly asbestosNotices?: readonly OpenNotice[];
   readonly asbestosTrainings?: number;
+}
+interface PlannedSite {
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly others: number;
+  readonly planned: readonly PlannedDay[];
 }
 interface OpenPollution {
   readonly worksiteId: string;
@@ -213,6 +222,7 @@ export class OfficeReminder implements OnInit {
       ...counted('officeReminder.training', found.trainingsEnding ?? 0, '/dossier'),
       ...counted('officeReminder.certificate', found.certificatesEnding ?? 0, '/dossier'),
       ...counted('officeReminder.products', found.productsToComplete ?? 0, '/hazardous-products'),
+      ...this.toilets(found.plannedSites ?? []),
       ...this.removals('review', found.assessmentsToReview ?? []),
       ...this.removals('receipts', found.wasteReceipts ?? []),
       ...this.removals('register', found.wasteRegister ?? []),
@@ -248,6 +258,29 @@ export class OfficeReminder implements OnInit {
         text: this.i18n.t('officeReminder.privacyPapers'),
       });
     return lines;
+  }
+
+  /** The next two weeks' plan passes a step in toilets or urinals (BC80, ADR 0149). */
+  private toilets(sites: readonly PlannedSite[]): Line[] {
+    return sites
+      .flatMap(({ worksiteId, worksiteLabel, planned, others }) => {
+        const step = moreToilets(planned, others);
+        return step === null
+          ? []
+          : [
+              {
+                link: `/sites/${worksiteId}/facilities`,
+                text: this.i18n.t('officeReminder.toilets', {
+                  site: worksiteLabel,
+                  day: this.i18n.formatLocalDate(step.from),
+                  people: step.people,
+                  toilets: step.needs.toilets,
+                  urinals: step.needs.urinals,
+                }),
+              },
+            ];
+      })
+      .slice(0, SITES_NAMED);
   }
 
   private removals(

@@ -497,6 +497,34 @@ describe('OfficeReminder', () => {
     expect(page.root.querySelector('a[href="/maintenance"]')).not.toBeNull();
   });
 
+  it('says when the plan asks for more toilets on a site (BC80)', async () => {
+    const site = (id: string, workers: number) => ({
+      worksiteId: id,
+      worksiteLabel: `Site ${id}`,
+      others: 6,
+      planned: [
+        { date: TODAY, workers: 4 },
+        { date: shiftDays(TODAY, 3), workers },
+      ],
+    });
+    const page = await render(OfficeReminder, [
+      '/office-reminders',
+      {
+        lateInvoices: 0,
+        quotationsToAsk: 0,
+        supplierInvoicesDue: 0,
+        claimDays: [],
+        inspectionDay: null,
+        // 10 people today: 1 toilet and 1 urinal; 11 need a second urinal.
+        plannedSites: [site('a', 5), site('b', 4)],
+      },
+    ]);
+    expect(page.text()).toContain('Site a: 11 people planned together on');
+    expect(page.text()).toContain('toilets 1, urinals 2');
+    expect(page.root.querySelector('a[href="/sites/a/facilities"]')).not.toBeNull();
+    expect(page.text()).not.toContain('Site b');
+  });
+
   it('asks who files the return for pumped water (BC88)', async () => {
     const page = await render(OfficeReminder, [
       '/office-reminders',

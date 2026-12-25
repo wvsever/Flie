@@ -12578,6 +12578,8 @@ export const pagesFr: PageMessages = {
     '{count} contrats avec des clients particuliers ont un dernier jour à respecter',
   'officeReminder.contract.one':
     '1 contrat avec un client particulier a un dernier jour à respecter',
+  'officeReminder.toilets':
+    '{site} : {people} personnes prévues ensemble le {day}. La CCT sectorielle en demande alors plus : toilettes {toilets}, urinoirs {urinals}',
   'officeReminder.review': '{site} : {count} analyses des risques à revoir',
   'officeReminder.review.one': '{site} : 1 analyse des risques à revoir',
   'officeReminder.reviewMore': '{count} autres chantiers avec une analyse des risques à revoir',
