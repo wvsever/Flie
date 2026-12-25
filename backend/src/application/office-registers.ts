@@ -34,6 +34,18 @@ export interface ToolPlace {
   readonly recordedAt: string;
 }
 
+/** A tool as its site sees it: no hire company, cost or paper, which stay with the office. */
+export interface SiteTool {
+  readonly id: string;
+  readonly kind: string;
+  readonly name: string;
+  readonly identifier: string | null;
+  readonly placedOn: LocalDate | null;
+  /** Null for an own tool, or when the office typed none. */
+  readonly hireEndsOn: LocalDate | null;
+  readonly nextInspectionOn: LocalDate | null;
+}
+
 export interface OfficeRegisterStore {
   list(spec: RegisterSpec): Promise<RegisterRecord[]>;
   get(spec: RegisterSpec, id: string): Promise<RegisterRecord | null>;
@@ -54,6 +66,8 @@ export interface OfficeRegisterStore {
   remove(spec: RegisterSpec, id: string, actorId: string, at: string): Promise<boolean>;
   /** The newest place first; null when there is no such tool. */
   toolPlaces(id: string): Promise<ToolPlace[] | null>;
+  /** What is at a site and not gone, by name. */
+  siteTools(worksiteId: string): Promise<SiteTool[]>;
   due(today: LocalDate): Promise<OfficeDue>;
 }
 
@@ -200,6 +214,36 @@ export async function listToolPlaces(
   if (!allowed.ok) return allowed;
   const places = isRecordId(id) ? await deps.registers.toolPlaces(id) : null;
   return places === null ? fail({ kind: 'not-found' }) : ok({ places });
+}
+
+export interface SiteToolList {
+  readonly siteLabel: string;
+  readonly today: LocalDate;
+  readonly tools: readonly SiteTool[];
+}
+
+/** For administrators and the site's supervisors today (BC72); another site is "not found". */
+export async function listSiteTools(
+  deps: OfficeRegisterDeps,
+  actor: Actor | null,
+  worksiteId: string,
+): Promise<Result<SiteToolList>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const admin = hasPermission(actor.role, 'sites:manage');
+  if (!admin && !hasPermission(actor.role, 'sites:read-supervised'))
+    return fail({ kind: 'forbidden' });
+  const site = isRecordId(worksiteId) ? await deps.store.getWorksite(worksiteId) : null;
+  if (site === null) return fail({ kind: 'not-found' });
+  const day = await today(deps);
+  if (!admin) {
+    const supervised = await deps.store.worksiteIdsForUser(actor.userId, day, 'supervisor');
+    if (!supervised.includes(worksiteId)) return fail({ kind: 'not-found' });
+  }
+  return ok({
+    siteLabel: site.label,
+    today: day,
+    tools: await deps.registers.siteTools(worksiteId),
+  });
 }
 
 /** What asks for a look, as counts only. */

@@ -8,13 +8,13 @@ A hired machine that stays a weekend too long costs money, and an office often d
 
 ## Decision
 
-- **Tools** (`tools`, migration 0191, a register of [ADR 0137](0137-office-registers.md)) are company data: own, hired or leased, at a site or in a vehicle, never both, and **never with a person**. A move changes the line; its earlier places are kept since 25 December 2026 (last amendment).
+- **Tools** (`tools`, migration 0191, a register of [ADR 0137](0137-office-registers.md)) are company data: own, hired or leased, at a site or in a vehicle, never both, and **never with a person**. A move changes the line; its earlier places are kept since 25 December 2026 (amendment below).
 - **Hire:** first and last day and a cost per day. The page lists what is still on hire, first end first, with the calendar days and cost so far, to print. It says that the hire company may count weekends, idle days and transport differently, and marks an end on a weekend day or public holiday. Hire facts on an own tool are refused.
 - **The next inspection and the declaration of conformity** are what the office typed. Flie knows no interval. The register of inspections of [ADR 0111](0111-equipment-inspections.md) stays separate.
 - **Things handed to a worker** (`worker_items`) are personal data, so they are a company choice, off by default (`workerItems`, [ADR 0045](0045-company-choices.md)). A line holds the worker, the kind, a name and number, how many, and the days given and returned. No size, value, signature or health. While the choice is off the server lists, adds and changes nothing; a line can still be removed.
 - **The page for a worker who leaves** ([ADR 0095](0095-worker-leaving.md)) names what is not returned. A return can be recorded after the last day.
 - **A receipt** prints what one worker still has, to sign on paper. Flie works out no deduction from a wage.
-- **Administrators only**, for both.
+- **Administrators only**, for both; a site's supervisors read its tools since 25 December 2026 (last amendment).
 
 ## Retention, export and erasure
 
@@ -26,7 +26,7 @@ Linking a tool to a worker, which would make the whole register personal data; s
 
 ## Consequences
 
-Not built: a scan code, and a worker's or supervisor's view. An inspection can start from a tool since 25 December 2026 ([ADR 0111](0111-equipment-inspections.md)). For a specialist: whether a company needs this list of protective equipment, for which no text was found.
+Not built: a scan code, and a worker's view. A supervisor sees the tools at their site since 25 December 2026 (last amendment). An inspection can start from a tool since 25 December 2026 ([ADR 0111](0111-equipment-inspections.md)). For a specialist: whether a company needs this list of protective equipment, for which no text was found.
 
 ## Amendment: a list per place, and tools at a closed site (25 December 2026)
 
@@ -43,3 +43,12 @@ Accepted by the agent for [BC72](../belgian-construction/bc72.md). It replaces "
 - The office opens **Where it was** on a line of the list (`GET /tools/{id}/places`). Without a typed day it shows the day the change was entered, and says so.
 - It stays company data: sites and vehicles only, never a person, and it does not say who moved a tool. It is no tracking of a vehicle or worker: it changes only when the office edits the register.
 - The last fifty lines per tool are kept. They go with the tool, and a line goes with the site or vehicle it names.
+
+## Amendment: the tools at a site, for its supervisors (25 December 2026)
+
+Accepted by the agent for [BC72](../belgian-construction/bc72.md). No migration and no personal data.
+
+- The site page links to **Tools on this site** (`GET /worksites/{id}/tools`), for administrators and the supervisors who lead that site today. Another site is "not found".
+- It shows the name, number, kind, day placed, end of hire and next inspection, with a mark as far ahead as the office's own reminder: seven days for a hire, thirty for an inspection.
+- The hire company, cost per day and papers stay with the office. Tools in a vehicle or marked as gone are not listed.
+- It is for reading. A supervisor who finds a difference tells the office, which keeps the register.

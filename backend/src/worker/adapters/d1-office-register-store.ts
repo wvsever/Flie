@@ -3,6 +3,7 @@ import type {
   OfficeRegisterStore,
   RegisterRecord,
   RegisterRefusal,
+  SiteTool,
   ToolPlace,
 } from '../../application/office-registers';
 import type { RegisterSpec } from '../../domain/office-registers';
@@ -215,6 +216,18 @@ export class D1OfficeRegisterStore implements OfficeRegisterStore {
       this.db.prepare(`DELETE FROM ${spec.table} WHERE id = ?`).bind(id),
     ]);
     return changed(result);
+  }
+
+  async siteTools(worksiteId: string): Promise<SiteTool[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT id, kind, name, identifier, placed_on AS placedOn, hire_ends_on AS hireEndsOn,
+           next_inspection_on AS nextInspectionOn
+         FROM tools WHERE worksite_id = ? AND gone_on IS NULL ORDER BY name, id LIMIT 500`,
+      )
+      .bind(worksiteId)
+      .all<SiteTool>();
+    return rows.results;
   }
 
   async due(today: LocalDate): Promise<OfficeDue> {

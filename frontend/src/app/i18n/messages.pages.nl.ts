@@ -12324,6 +12324,14 @@ export const pagesNl: PageMessages = {
   'sites.offline': 'Geen signaal. Dit zijn de werven die deze telefoon het laatst las.',
   'sites.offlineSite':
     'Geen signaal. Hieronder staat wat je nog kunt registreren; de rest van deze pagina heeft signaal nodig.',
+  'siteTools.title': 'Gereedschap op deze werf',
+  'siteTools.hint':
+    'Wat het kantoor op deze werf heeft genoteerd. Zeg het aan het kantoor als er iets ontbreekt, of als hier iets staat dat niet in de lijst zit.',
+  'siteTools.none': 'Het kantoor heeft op deze werf geen gereedschap genoteerd.',
+  'siteTools.hireEnds': 'Huur eindigt binnenkort',
+  'siteTools.hireEnded': 'Einde van de huur is voorbij',
+  'siteTools.inspection': 'Keuring binnenkort',
+  'siteTools.inspectionPast': 'Dag van de keuring is voorbij',
   'siteLog.onSite': 'Wat over deze werf wordt bijgehouden',
   'siteLog.offline':
     'Geen signaal. Je ziet wat deze telefoon bewaarde; wat je toevoegt, wordt later één keer verstuurd.',

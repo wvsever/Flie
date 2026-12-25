@@ -15,6 +15,7 @@ import SitePublicEvents from './site-public-events';
 import SitePollution from './site-pollution';
 import SitePumping from './site-pumping';
 import SiteSigns from './site-signs';
+import SiteTools from './site-tools';
 
 // BC80, BC84, BC87 and BC88 (ADRs 0149 to 0152). Every site, person and number is invented.
 const TODAY = localToday('Europe/Brussels');
@@ -445,6 +446,50 @@ describe('SiteFacilities', () => {
   });
 });
 
+describe('SiteTools (BC72)', () => {
+  const tool = {
+    id: 't1',
+    kind: 'machine',
+    name: 'Mini digger (demo)',
+    identifier: 'SYNTH-1',
+    placedOn: TODAY,
+    hireEndsOn: shiftDays(TODAY, 7),
+    nextInspectionOn: shiftDays(TODAY, -1),
+  };
+  const path = `/worksites/${SITE}/tools`;
+
+  it('lists what is there and marks the days that come up', async () => {
+    await render(SiteTools, 'supervisor');
+    await answer(path, {
+      siteLabel: 'Harbour Lane (demo)',
+      today: TODAY,
+      tools: [
+        tool,
+        {
+          ...tool,
+          id: 't2',
+          identifier: null,
+          hireEndsOn: shiftDays(TODAY, 8),
+          nextInspectionOn: shiftDays(TODAY, 31),
+        },
+      ],
+    });
+    const rows = [...root.querySelectorAll('li')];
+    expect(rows[0]?.textContent).toContain('Mini digger (demo) (SYNTH-1)');
+    expect(
+      rows.map((row) => [...row.querySelectorAll('.badge')].map((b) => b.textContent)),
+    ).toEqual([['Hire ends soon', 'Inspection day has passed'], []]);
+    expect(root.querySelector('a[href="/tools"]')).toBeNull();
+  });
+
+  it('says when nothing is recorded, and links the office to its register', async () => {
+    await render(SiteTools, 'admin');
+    await answer(path, { siteLabel: 'Harbour Lane (demo)', today: TODAY, tools: [] });
+    expect(text('.rows')).toBe('The office recorded no tool at this site.');
+    expect(root.querySelector('a[href="/tools"]')).not.toBeNull();
+  });
+});
+
 describe('SiteLogLinks', () => {
   const inputs = { siteId: SITE, country: 'BE', region: 'flanders' };
   const links = (): (string | null)[] =>
@@ -455,15 +500,19 @@ describe('SiteLogLinks', () => {
     await answer('/company-choices', { pollutionLog: true, signRounds: true, pumpingLog: true });
     await answer(`/site-permits?worksiteId=${SITE}`, { permits: [] });
     expect(links()).toEqual([
+      `/sites/${SITE}/tools`,
       `/sites/${SITE}/facilities`,
       `/sites/${SITE}/pollution`,
       `/sites/${SITE}/pumping`,
     ]);
   });
 
-  it('shows a supervisor nothing while every choice is off', async () => {
+  it('shows a supervisor only the tools while every choice is off, and abroad', async () => {
     await render(SiteLogLinks, 'supervisor', inputs);
     await answer('/company-choices', {});
-    expect(root.querySelector('section')).toBeNull();
+    expect(links()).toEqual([`/sites/${SITE}/tools`]);
+    fixture.componentRef.setInput('country', 'NL');
+    await settle(fixture);
+    expect(links()).toEqual([`/sites/${SITE}/tools`]);
   });
 });

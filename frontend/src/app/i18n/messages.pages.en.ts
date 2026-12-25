@@ -12114,6 +12114,14 @@ export const pagesEn = {
   'sites.offline': 'No signal. These are the sites this phone read last.',
   'sites.offlineSite':
     'No signal. Below is what you can still record; the rest of this page needs a signal.',
+  'siteTools.title': 'Tools on this site',
+  'siteTools.hint':
+    'What the office recorded at this site. Tell the office when something is missing, or is here and not in the list.',
+  'siteTools.none': 'The office recorded no tool at this site.',
+  'siteTools.hireEnds': 'Hire ends soon',
+  'siteTools.hireEnded': 'Hire end has passed',
+  'siteTools.inspection': 'Inspection soon',
+  'siteTools.inspectionPast': 'Inspection day has passed',
   'siteLog.onSite': 'What is kept about this site',
   'siteLog.offline': 'No signal. You see what this phone kept; what you add is sent once later.',
   'siteLog.refused': 'Not recorded: {reason}',

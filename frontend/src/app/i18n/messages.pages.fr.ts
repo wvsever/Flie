@@ -12438,6 +12438,14 @@ export const pagesFr: PageMessages = {
   'sites.offline': 'Pas de réseau. Voici les chantiers que ce téléphone a lus en dernier.',
   'sites.offlineSite':
     'Pas de réseau. Voici ce que vous pouvez encore noter ; le reste de cette page demande du réseau.',
+  'siteTools.title': 'Outils sur ce chantier',
+  'siteTools.hint':
+    'Ce que le bureau a noté sur ce chantier. Prévenez le bureau s’il manque quelque chose, ou si quelque chose est ici sans être dans la liste.',
+  'siteTools.none': 'Le bureau n’a noté aucun outil sur ce chantier.',
+  'siteTools.hireEnds': 'Fin de location proche',
+  'siteTools.hireEnded': 'Fin de location dépassée',
+  'siteTools.inspection': 'Contrôle proche',
+  'siteTools.inspectionPast': 'Jour du contrôle dépassé',
   'siteLog.onSite': 'Ce qui est noté sur ce chantier',
   'siteLog.offline':
     'Pas de réseau. Vous voyez ce que ce téléphone a gardé ; vos ajouts seront envoyés une seule fois plus tard.',

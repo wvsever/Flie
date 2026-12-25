@@ -10044,6 +10044,31 @@ paths:
                     items: { $ref: '#/components/schemas/ToolPlace' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/tools:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listSiteTools
+      summary: The tools and hired machines the office recorded at a site (BC72, ADR 0138).
+      description: >-
+        Administrators and the site's supervisors today; another site is 404. Without the hire
+        company, the cost and the papers. What is gone, or in a vehicle, is not listed.
+      responses:
+        '200':
+          description: By name.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [siteLabel, today, tools]
+                properties:
+                  siteLabel: { type: string }
+                  today: { type: string, format: date }
+                  tools:
+                    type: array
+                    items: { $ref: '#/components/schemas/SiteTool' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /worker-items:
     get:
       operationId: listWorkerItems
@@ -22191,6 +22216,17 @@ components:
         goneOn: { type: [string, 'null'], format: date, description: Not after today. }
         conformity: { type: string, enum: ['yes', 'no', unknown] }
         conformityPlace: { type: [string, 'null'], maxLength: 100 }
+        nextInspectionOn: { type: [string, 'null'], format: date }
+    SiteTool:
+      type: object
+      required: [id, kind, name, identifier, placedOn, hireEndsOn, nextInspectionOn]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [machine, tool, scaffold, container, other] }
+        name: { type: string }
+        identifier: { type: [string, 'null'] }
+        placedOn: { type: [string, 'null'], format: date }
+        hireEndsOn: { type: [string, 'null'], format: date }
         nextInspectionOn: { type: [string, 'null'], format: date }
     ToolPlace:
       type: object
