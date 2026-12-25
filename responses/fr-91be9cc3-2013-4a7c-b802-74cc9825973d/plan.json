@@ -1,0 +1,298 @@
+{
+ "baseCommit": "1ebbec2eb146c8b1edb066d7ae1bc61ed90dad44",
+ "counts": {
+  "EXCLUDED": 0,
+  "IMPROVE": 2,
+  "NO_EDIT": 3,
+  "RECHECK": 1,
+  "REMARKS": 3
+ },
+ "items": [
+  {
+   "currentDigest": "3135ff065f70dc189dbda5e99924cd2627aa90b477824f7cf97b1785bda2716b",
+   "id": "lk-097a27f1-de15-4266-88fe-5f80711056b4",
+   "pinnedDigest": "3135ff065f70dc189dbda5e99924cd2627aa90b477824f7cf97b1785bda2716b",
+   "readinessReasons": [],
+   "reason": "current gate met and no review findings or follow-ups",
+   "reviewResults": [
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-89c6c133cd6a9ce054af5900-INITIAL_REVIEW-claude-w25-rev-a.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-89c6c133cd6a9ce054af5900-INITIAL_REVIEW-claude-w25-rev-b.json"
+    }
+   ],
+   "route": "NO_EDIT"
+  },
+  {
+   "currentDigest": "82b50b556137c271896ab156d6ab9fb6844bf5096cec4ec212b8803ae1a993db",
+   "id": "lk-0b6b381a-d7d0-4f1b-99f1-1fb2aabe2be9",
+   "pinnedDigest": "82b50b556137c271896ab156d6ab9fb6844bf5096cec4ec212b8803ae1a993db",
+   "readinessReasons": [
+    "Opus claude-w25-rev-b: SPLIT with 1 open material finding(s)"
+   ],
+   "reason": "review finding or explicit follow-up requires investigation",
+   "reviewResults": [
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-5dd0a760efa72492d90d3855-FINAL_REVIEW-run-lr5-opus-w24-g2-fa.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-5dd0a760efa72492d90d3855-FINAL_REVIEW-run-lr5-opus-w24-g2-fb.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [
+      "f1"
+     ],
+     "result": "lp-89c6c133cd6a9ce054af5900-INITIAL_REVIEW-claude-w25-rev-a.json"
+    },
+    {
+     "disposition": "SPLIT",
+     "findingIds": [
+      "f1"
+     ],
+     "result": "lp-89c6c133cd6a9ce054af5900-INITIAL_REVIEW-claude-w25-rev-b.json"
+    }
+   ],
+   "route": "IMPROVE"
+  },
+  {
+   "currentDigest": "51476b7a99163ad3224912b1b15aa3da7b003f7494599ccfa439dffbb5c8050c",
+   "id": "lk-0ed5eac7-3054-48d3-b327-35df478cc161",
+   "pinnedDigest": "51476b7a99163ad3224912b1b15aa3da7b003f7494599ccfa439dffbb5c8050c",
+   "readinessReasons": [
+    "Opus claude-w25-rev-a: SPLIT with 1 open material finding(s)",
+    "Opus claude-w25-rev-b: SPLIT with 1 open material finding(s)",
+    "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+   ],
+   "reason": "review finding or explicit follow-up requires investigation",
+   "reviewResults": [
+    {
+     "disposition": "SPLIT",
+     "findingIds": [
+      "f1",
+      "f2"
+     ],
+     "result": "lp-89c6c133cd6a9ce054af5900-INITIAL_REVIEW-claude-w25-rev-a.json"
+    },
+    {
+     "disposition": "SPLIT",
+     "findingIds": [
+      "f1",
+      "f2"
+     ],
+     "result": "lp-89c6c133cd6a9ce054af5900-INITIAL_REVIEW-claude-w25-rev-b.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [
+      "f1"
+     ],
+     "result": "lp-eab5ddcfc9810c0a2015adf1-FINAL_REVIEW-claude-20261224-lr7-dates-159.json"
+    }
+   ],
+   "route": "IMPROVE"
+  },
+  {
+   "currentDigest": "44e7f91ecf936577653dd6c60a47963f7b8b2f284806eebeb373f7098d5874c4",
+   "id": "lk-1251c5e7-ef55-4aeb-89f5-172135bb81e2",
+   "pinnedDigest": "44e7f91ecf936577653dd6c60a47963f7b8b2f284806eebeb373f7098d5874c4",
+   "readinessReasons": [
+    "GPT-6.2 chatgpt-20261221-lr7c-1016-f9c2: blocked (LEGISLATIVE_CONTEXT_INCOMPLETE: VLAREMA art. 7.1.3 main text read; material current Chapter 7 derogations and the 2 April 2004 integrated annual environmental report decree arts. 2-3 (including successor/amendment applicability) not yet verified. No complete reassessment asserted.)"
+   ],
+   "reason": "review recorded a blocker; resolve or escalate",
+   "reviewResults": [
+    {
+     "disposition": "PASS",
+     "findingIds": [
+      "f1",
+      "f2"
+     ],
+     "result": "lp-89c6c133cd6a9ce054af5900-INITIAL_REVIEW-claude-w25-rev-a.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [
+      "f1"
+     ],
+     "result": "lp-89c6c133cd6a9ce054af5900-INITIAL_REVIEW-claude-w25-rev-b.json"
+    },
+    {
+     "blockedReason": "LEGISLATIVE_CONTEXT_INCOMPLETE: VLAREMA art. 7.1.3 main text read; material current Chapter 7 derogations and the 2 April 2004 integrated annual environmental report decree arts. 2-3 (including successor/amendment applicability) not yet verified. No complete reassessment asserted.",
+     "disposition": "BLOCKED",
+     "findingIds": [],
+     "result": "lp-b2d23799e7d2c5aae75d9395-INITIAL_REVIEW-chatgpt-20261221-lr7c-1016-f9c2.json",
+     "supersededBy": []
+    }
+   ],
+   "route": "RECHECK"
+  },
+  {
+   "currentDigest": "aea26ab2f536c9f7f1ef168cda03b9d5726f9881da4235d66a5e73346839813b",
+   "id": "lk-2bc9e849-2d4b-4925-ba68-f8aaf4a91d4c",
+   "pinnedDigest": "aea26ab2f536c9f7f1ef168cda03b9d5726f9881da4235d66a5e73346839813b",
+   "readinessReasons": [],
+   "reason": "current gate met and no review findings or follow-ups",
+   "reviewResults": [
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-5dd0a760efa72492d90d3855-FINAL_REVIEW-run-lr5-opus-w24-g2-fa.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-5dd0a760efa72492d90d3855-FINAL_REVIEW-run-lr5-opus-w24-g2-fb.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-89c6c133cd6a9ce054af5900-INITIAL_REVIEW-claude-w25-rev-a.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-89c6c133cd6a9ce054af5900-INITIAL_REVIEW-claude-w25-rev-b.json"
+    }
+   ],
+   "route": "NO_EDIT"
+  },
+  {
+   "currentDigest": "81cf59bf8ac4ab194e49680bb21dbfb3ba05e2e1656057b15725d0c6268ccae2",
+   "id": "lk-ae0bc4f1-359c-4106-be16-b08ea012be19",
+   "pinnedDigest": "81cf59bf8ac4ab194e49680bb21dbfb3ba05e2e1656057b15725d0c6268ccae2",
+   "readinessReasons": [],
+   "reason": "current gate met; only minor remarks. An edit needs new reviews, so name the record as a follow-up only if a remark could mislead about a duty",
+   "reviewResults": [
+    {
+     "disposition": "PASS",
+     "findingIds": [
+      "f1"
+     ],
+     "result": "lp-89c6c133cd6a9ce054af5900-INITIAL_REVIEW-claude-w25-rev-a.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-89c6c133cd6a9ce054af5900-INITIAL_REVIEW-claude-w25-rev-b.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-b2a85e992d6bb28ce4b33dd6-FINAL_REVIEW-claude-20261224-lr7-dates-161.json"
+    }
+   ],
+   "route": "REMARKS"
+  },
+  {
+   "currentDigest": "48897716d858be201c6fdd0c88644bfdfa62709a6b1d68e4cbe3c93c9e44f653",
+   "id": "lk-dc05416d-5947-473a-92a6-ab4fcc813803",
+   "pinnedDigest": "48897716d858be201c6fdd0c88644bfdfa62709a6b1d68e4cbe3c93c9e44f653",
+   "readinessReasons": [],
+   "reason": "current gate met and no review findings or follow-ups",
+   "reviewResults": [
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-89c6c133cd6a9ce054af5900-INITIAL_REVIEW-claude-w25-rev-a.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-89c6c133cd6a9ce054af5900-INITIAL_REVIEW-claude-w25-rev-b.json"
+    }
+   ],
+   "route": "NO_EDIT"
+  },
+  {
+   "currentDigest": "e93bed31303c2eafeca5e9985c9409d4c607a490c0cb1d69cb750b51b358a6b0",
+   "id": "lk-e5b0ea76-3ab2-4daa-9d57-deed3b98920c",
+   "pinnedDigest": "e93bed31303c2eafeca5e9985c9409d4c607a490c0cb1d69cb750b51b358a6b0",
+   "readinessReasons": [],
+   "reason": "current gate met; only minor remarks. An edit needs new reviews, so name the record as a follow-up only if a remark could mislead about a duty",
+   "reviewResults": [
+    {
+     "disposition": "PASS",
+     "findingIds": [
+      "f1"
+     ],
+     "result": "lp-89c6c133cd6a9ce054af5900-INITIAL_REVIEW-claude-w25-rev-a.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [
+      "f1"
+     ],
+     "result": "lp-89c6c133cd6a9ce054af5900-INITIAL_REVIEW-claude-w25-rev-b.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [
+      "f1"
+     ],
+     "result": "lp-969ade22c91b4cef69df6804-FINAL_REVIEW-claude-20261224-lr7-dates-172.json"
+    }
+   ],
+   "route": "REMARKS"
+  },
+  {
+   "currentDigest": "ce4b68fc9ca5b0fdab127f7e2dd9bf177291e1ae25e93bdd56cf4626ed05bf12",
+   "id": "lk-f1315dac-d94a-4569-abb4-36d3bcf74e9d",
+   "pinnedDigest": "ce4b68fc9ca5b0fdab127f7e2dd9bf177291e1ae25e93bdd56cf4626ed05bf12",
+   "readinessReasons": [],
+   "reason": "current gate met; only minor remarks. An edit needs new reviews, so name the record as a follow-up only if a remark could mislead about a duty",
+   "reviewResults": [
+    {
+     "disposition": "PASS",
+     "findingIds": [
+      "f1",
+      "f2"
+     ],
+     "result": "lp-89c6c133cd6a9ce054af5900-INITIAL_REVIEW-claude-w25-rev-a.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [
+      "f1"
+     ],
+     "result": "lp-89c6c133cd6a9ce054af5900-INITIAL_REVIEW-claude-w25-rev-b.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [
+      "f1"
+     ],
+     "result": "lp-fcbadb46bc7803907ddb5005-FINAL_REVIEW-claude-20261224-lr7-dates-172.json"
+    }
+   ],
+   "route": "REMARKS"
+  }
+ ],
+ "packages": [
+  {
+   "members": [
+    {
+     "digest": "82b50b556137c271896ab156d6ab9fb6844bf5096cec4ec212b8803ae1a993db",
+     "id": "lk-0b6b381a-d7d0-4f1b-99f1-1fb2aabe2be9"
+    },
+    {
+     "digest": "51476b7a99163ad3224912b1b15aa3da7b003f7494599ccfa439dffbb5c8050c",
+     "id": "lk-0ed5eac7-3054-48d3-b327-35df478cc161"
+    }
+   ],
+   "packageId": "lp-8f237f8b9402158aee696d6f",
+   "protocolVersion": "1.1.0",
+   "scope": "improvement:lp-89c6c133cd6a9ce054af5900"
+  }
+ ],
+ "parentPackageId": "lp-89c6c133cd6a9ce054af5900",
+ "schemaVersion": "1.0.0"
+}
