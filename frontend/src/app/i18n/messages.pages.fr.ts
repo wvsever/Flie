@@ -10982,6 +10982,29 @@ export const pagesFr: PageMessages = {
   'damage.summary': 'Résumé pour l’assureur',
   'damage.summaryHint':
     'Établi d’après ce que le bureau a saisi. Vérifiez-le avant de l’envoyer : Flie n’envoie rien.',
+  'damage.letter.report': 'Lettre : déclaration à l’assureur',
+  'damage.letter.ask': 'Lettre : question sur le sinistre',
+  'damage.letterHint':
+    'Un projet établi d’après ce que vous avez saisi dans ce dossier. Complétez les pointillés et comparez avec votre police. Flie n’envoie rien.',
+  'damage.doc.to': 'À : {name}',
+  'damage.doc.policy': 'Numéro de police : {number}',
+  'damage.doc.claim': 'Numéro du sinistre : {number}',
+  'damage.doc.report': 'Nous vous déclarons ce qui suit. {what} : {happened}.',
+  'damage.doc.items': 'Sont concernés : {names}.',
+  'damage.doc.police': 'Numéro du procès-verbal : {number}.',
+  'damage.doc.estimated':
+    'Nous estimons les dommages à {amount}. Il s’agit d’une première estimation.',
+  'damage.doc.photos': 'Photos jointes : {count}.',
+  'damage.doc.confirm':
+    'Veuillez confirmer la réception de cette déclaration et nous communiquer le numéro du sinistre ainsi que ce qu’il vous faut encore de notre part.',
+  'damage.doc.told': 'Le {date}, nous vous avons déclaré ce qui suit. {what} : {happened}.',
+  'damage.doc.askNumber':
+    'Nous n’avons pas encore de numéro de sinistre. Veuillez nous le communiquer.',
+  'damage.doc.askDecision':
+    'Veuillez nous dire où en est le dossier, ce qu’il vous faut encore de notre part et quand nous pouvons attendre votre décision.',
+  'damage.doc.askRest':
+    'Vous avez payé {amount}. Veuillez nous dire comment vous avez calculé ce montant et si un autre paiement suivra.',
+  'damage.doc.sign': 'Pour l’entreprise :',
   'loads.title': 'Produits dangereux dans la camionnette',
   'loads.hint': 'Ce qui se trouve dans chaque véhicule, avec une liste à imprimer et à y garder.',
   'loads.never':

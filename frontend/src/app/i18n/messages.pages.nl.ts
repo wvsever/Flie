@@ -10886,7 +10886,29 @@ export const pagesNl: PageMessages = {
     'Hoogstens 20, zonder herkenbare mensen. Ze blijven zolang het dossier blijft.',
   'damage.summary': 'Samenvatting voor de verzekeraar',
   'damage.summaryHint':
-    'Gemaakt van wat het kantoor intypte. Kijk na voor u het verstuurt: Flie verstuurt niets.',
+    'Gemaakt van wat het kantoor intypte. Kijk het na voor je het verstuurt: Flie verstuurt niets.',
+  'damage.letter.report': 'Brief: aangifte bij de verzekeraar',
+  'damage.letter.ask': 'Brief: vraag over het schadedossier',
+  'damage.letterHint':
+    'Een ontwerp met wat je in dit dossier typte. Vul de stippellijnen in en leg de brief naast je polis. Flie verstuurt niets.',
+  'damage.doc.to': 'Aan: {name}',
+  'damage.doc.policy': 'Polisnummer: {number}',
+  'damage.doc.claim': 'Nummer van het schadedossier: {number}',
+  'damage.doc.report': 'Wij melden u het volgende. {what}: {happened}.',
+  'damage.doc.items': 'Het gaat om: {names}.',
+  'damage.doc.police': 'Nummer van het proces-verbaal: {number}.',
+  'damage.doc.estimated': 'Wij schatten de schade op {amount}. Dit is een eerste schatting.',
+  'damage.doc.photos': 'Foto’s als bijlage: {count}.',
+  'damage.doc.confirm':
+    'Wilt u bevestigen dat u deze aangifte ontving, en ons het nummer van het schadedossier meedelen en wat u nog van ons nodig hebt?',
+  'damage.doc.told': 'Op {date} meldden wij u het volgende. {what}: {happened}.',
+  'damage.doc.askNumber':
+    'Wij hebben nog geen nummer van het schadedossier. Wilt u ons dat bezorgen?',
+  'damage.doc.askDecision':
+    'Wilt u ons laten weten hoever het dossier staat, wat u nog van ons nodig hebt en wanneer wij uw beslissing mogen verwachten?',
+  'damage.doc.askRest':
+    'U betaalde {amount}. Wilt u ons laten weten hoe u aan dit bedrag komt en of er nog een betaling volgt?',
+  'damage.doc.sign': 'Voor de onderneming:',
   'loads.title': 'Gevaarlijke producten in de bestelwagen',
   'loads.hint': 'Wat er in elk voertuig ligt, met een lijst om af te drukken en erin te leggen.',
   'loads.never':

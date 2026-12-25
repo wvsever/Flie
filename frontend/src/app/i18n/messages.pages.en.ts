@@ -10698,6 +10698,27 @@ export const pagesEn = {
   'damage.summary': 'Summary for the insurer',
   'damage.summaryHint':
     'Made from what the office typed. Check it before you send it: Flie sends nothing.',
+  'damage.letter.report': 'Letter: report to the insurer',
+  'damage.letter.ask': 'Letter: ask about the claim',
+  'damage.letterHint':
+    'A draft from what you typed in this file. Fill in what is dotted and check it with your policy. Flie sends nothing.',
+  'damage.doc.to': 'To: {name}',
+  'damage.doc.policy': 'Policy number: {number}',
+  'damage.doc.claim': 'Claim number: {number}',
+  'damage.doc.report': 'We report the following to you. {what}: {happened}.',
+  'damage.doc.items': 'Concerned: {names}.',
+  'damage.doc.police': 'Number of the police report: {number}.',
+  'damage.doc.estimated': 'We estimate the damage at {amount}. This is a first estimate.',
+  'damage.doc.photos': 'Photos enclosed: {count}.',
+  'damage.doc.confirm':
+    'Please confirm that you received this report, and tell us the claim number and what else you need from us.',
+  'damage.doc.told': 'On {date} we reported the following to you. {what}: {happened}.',
+  'damage.doc.askNumber': 'We have no claim number yet. Please send it to us.',
+  'damage.doc.askDecision':
+    'Please tell us how far the claim is, what you still need from us, and when we can expect your decision.',
+  'damage.doc.askRest':
+    'You have paid {amount}. Please tell us how you worked out this amount, and whether another payment follows.',
+  'damage.doc.sign': 'For the company:',
   'loads.title': 'Dangerous products in the van',
   'loads.hint': 'What is on board of each vehicle, with a list to print and keep in it.',
   'loads.never':
