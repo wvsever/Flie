@@ -1,0 +1,772 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4e532aef85168e43980bbe36",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6c1e6760864ce063020123bb8cdf5722454fe3a4",
+  "startedAt": "2026-12-25T09:22:30Z",
+  "completedAt": "2026-12-25T09:28:59Z",
+  "assigned": [
+    "lk-00302ab6-fac6-4326-bea6-f519b56d7678",
+    "lk-227ee8a2-5b0f-4664-a9f5-df17107ffe8a",
+    "lk-265f9eb8-5c76-463d-8f18-062a17e04d8c",
+    "lk-48846062-50a7-4786-b4e2-0b5c0cdfe30e",
+    "lk-5c88221f-c2d8-413e-9a3f-b36ed2ee36ee",
+    "lk-6daa3bbe-c924-4b9d-a4bc-a60324da2c54",
+    "lk-766bc02f-0305-4a79-92e1-9460925d1c16",
+    "lk-79580889-f2a1-4f41-9581-ad14854a4f64",
+    "lk-910c345d-ab13-491f-a033-b7c545c75b20",
+    "lk-96b6f07d-9c18-43cc-b5e3-5b1e6940592b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00302ab6-fac6-4326-bea6-f519b56d7678",
+      "inputSha256": "fcea66da96454955858c44457ad4d35c1e5f3b10532ab02034f5c4f0f2988a21",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-90ee082d2bb9e46366e49dfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed6ab233811665d8f3de93d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ca86ec131eef202410f4b89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fcd60803821c02055d9771a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d840455479b30ef6a4024d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f0f1b63555f874deb6f11dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d707dbd13a7f05c28be02561",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3ea4e20b1294d8e0f15a547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2870a172cbab2cf97a27f60d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa4990fe358c97d792fb51a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated text of the Brussels LEZ decree of 25 January 2018 after 9 July 2026: the archived Justel copies do not work in the decree of 17 September 2026 or anything later; later amendments are UNKNOWN."
+      ],
+      "attestation": {
+        "propositionSha256": "fcea66da96454955858c44457ad4d35c1e5f3b10532ab02034f5c4f0f2988a21",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that drives vans, lorries, mobile cranes or other site vehicles in the Brussels-Capital Region is subject to the Brussels low-emission zone rules.",
+        "blind": false
+      },
+      "notes": "Art. 5 § 6 read in full in both archived copies (identical apart from characters lost in brussels-lez-decree-2018); the quotations, actor, action and conditions match the text, and the record does not overstate it as general access. Art. 4 (zone scope, Ring excluded), art. 5 §§ 1-5 and arts. 19-20 checked for interaction; no other exception changes this rule. No other active record states this Brussels rule (lk-97f9a1f3 is the different Antwerp art. 7.4). Blindness: attested false because the record itself carries an LR5 improvement note describing what an earlier correction clarified, which reveals an earlier review outcome on this record."
+    },
+    {
+      "propositionId": "lk-227ee8a2-5b0f-4664-a9f5-df17107ffe8a",
+      "inputSha256": "ae3bfe1b412774c40f9a88c4d43ecbece3661887ad36c1a40f9e10b73cb1f68d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines several independently amendable rules of art. 6 that were in fact amended separately: eligibility and the yearly cap of 8/24 passes per number plate (§§ 1-2, cap amended by the decree of 30 June 2022, art. 4), the duty to buy before entry with conditional late purchase up to the fifth day and on-the-spot regularisation (§ 3, second paragraph, inserted by the decree of 14 March 2024, art. 4, in force 26 March 2024; the same rule is already stated from the amending decree in lk-cae88e0b-2d18-4523-8ba4-803b7e375bf2), the fee amounts and online/electronic payment (§ 4, amended 2022), and non-refundability (§ 5). Each has its own trigger and consequence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5", "e7", "e11", "e13", "e15"],
+          "proposedCorrection": "Keep this record as SPLIT history and create atomic successors: (1) day-pass definition, validity window and yearly cap per number plate (art. 1, 18°, art. 6 §§ 1-3 first paragraph); (2) purchase before entry, conditional late purchase up to the fifth day and on-the-spot regularisation (relate to or merge with lk-cae88e0b); (3) fee of 20/50/35 EUR, online purchase only and electronic payment (§ 4); (4) purchase unconditional, non-refundable and validity date unchangeable (§ 5). Keep the 1 October 2018 start of art. 6 and the 9 July 2026 consolidation caveat in each.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation still says that two archived Justel copies (brussels-lez-decree-2018 and brussels-lez-decree-2018-consolidated-2026-11) are quoted, but after the evidence repair every quotation cites only brussels-lez-decree-2018-consolidated-2026-11 (e1 and e2 are now the same quotation from the same passage). The note is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that all quotations come from brussels-lez-decree-2018-consolidated-2026-11 (text consolidated to 9 July 2026) and drop the duplicated evidence entry.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fcd60803821c02055d9771a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d840455479b30ef6a4024d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff56aae6c4aafceb5a2d174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aa4990fe358c97d792fb51a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2d2913cc3af35b2a46166a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated text of the Brussels LEZ decree of 25 January 2018 after 9 July 2026: the archived Justel copies do not work in the decree of 17 September 2026 or anything later; later amendments are UNKNOWN."
+      ],
+      "attestation": {
+        "propositionSha256": "ae3bfe1b412774c40f9a88c4d43ecbece3661887ad36c1a40f9e10b73cb1f68d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that drives vans, lorries, mobile cranes or other site vehicles in the Brussels-Capital Region is subject to the Brussels low-emission zone rules.",
+        "blind": true
+      },
+      "notes": "All quoted text matches art. 1, 18° and art. 6 of the 2026-11 copy; amounts, cap, five-day rule and non-refund are correct. The only blocking issue is atomicity."
+    },
+    {
+      "propositionId": "lk-265f9eb8-5c76-463d-8f18-062a17e04d8c",
+      "inputSha256": "0c94be2231e423c93bb41b5225c11fd7c0e041f50dec0466a506d65b523796f1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 3.4.1/1 contains distinct offences with distinct triggers, actors and amounts, and the record bundles them all: the 350-euro fine for any breach of arts. 3.2.16-3.2.27 (§ 1), the government power to set tolerance periods (§ 2) and transition periods (§ 3), the duty of persons owing payment to give information within a month or immediately at a roadside check with 25-euro fines for refusal, inaccurate, incomplete or late information (§ 4, first and second paragraphs), the 25-euro fine for inaccurate or incomplete registration information (§ 4, third paragraph), and the 150-euro fine for failing to register outside transition periods (§ 6). Each is independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Keep as SPLIT history and create successors: (1) § 1 fine of 350 euro after the transition period, with §§ 2-3 tolerance and transition periods as exceptions (relate to the decree arts. 19-20 record lk-96b6f07d); (2) § 4 information duty within one month or immediately at a roadside check and its 25-euro fines; (3) § 4 third paragraph, 25 euro for inaccurate or incomplete registration information; (4) § 6, 150 euro for failure to register outside transition periods.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the quotations keep U+FFFD replacement characters, but none of the current quotations contains one; the title also renders \"onjuiste of onvolledige\" as only \"inaccurate\" and omits \"incomplete\".",
+          "resolution": "OPEN",
+          "proposedCorrection": "Drop or correct the extraction-anomaly note and say \"inaccurate or incomplete\" in the title/quantities.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1477b75a5bf145cb2606f0dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81a1b3e07d000963097c155b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d13143edbf86ea94470ccf25",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "COBRACE consolidations after 28 March 2025: the archived Dutch copy is updated only to that date; the French text (brussels-air-climate-energy-code-2013-fr) was not compared."
+      ],
+      "attestation": {
+        "propositionSha256": "0c94be2231e423c93bb41b5225c11fd7c0e041f50dec0466a506d65b523796f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that drives vans, lorries, mobile cranes or other site vehicles in the Brussels-Capital Region is subject to the Brussels low-emission zone rules.",
+        "blind": true
+      },
+      "notes": "Read art. 3.4.1/1 in full plus arts. 3.2.16, 3.2.18, 3.2.21, 3.4.1 and 3.4.2 for context. Amounts 350/25/150 euro match. These are fixed administrative fines, not criminal fines, so the Criminal Code Book I art. 78 multiplier is not relevant."
+    },
+    {
+      "propositionId": "lk-48846062-50a7-4786-b4e2-0b5c0cdfe30e",
+      "inputSha256": "55a811965aba8cb1a7984653ba4561f50925024bee8a48237c28c648ee4b4706",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/0",
+          "explanation": "e1, e3 and e5 still cite brussels-lez-decree-2018, the copy flagged for encoding review that lost characters such as the paragraph sign, while sister records were repaired to cite brussels-lez-decree-2018-consolidated-2026-11; the quoted words themselves are identical in both copies.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "proposedCorrection": "Re-point e1, e3 and e5 to the consolidated-2026-11 copy or drop them as duplicates of e2, e4 and e6.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90ee082d2bb9e46366e49dfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed6ab233811665d8f3de93d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ca86ec131eef202410f4b89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fcd60803821c02055d9771a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d840455479b30ef6a4024d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f0f1b63555f874deb6f11dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d707dbd13a7f05c28be02561",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3ea4e20b1294d8e0f15a547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2870a172cbab2cf97a27f60d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa4990fe358c97d792fb51a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated text of the Brussels LEZ decree of 25 January 2018 after 9 July 2026: the archived Justel copies do not work in the decree of 17 September 2026 or anything later; later amendments are UNKNOWN.",
+        "Annex 1 of the LEZ decree (Euro standard by first-registration date): image only in Justel; Gazette page images have a garbled text layer."
+      ],
+      "attestation": {
+        "propositionSha256": "55a811965aba8cb1a7984653ba4561f50925024bee8a48237c28c648ee4b4706",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that drives vans, lorries, mobile cranes or other site vehicles in the Brussels-Capital Region is subject to the Brussels low-emission zone rules.",
+        "blind": true
+      },
+      "notes": "Art. 5 §§ 4-5 read in full; the record correctly keeps § 4 passive and gives the § 5 correction right to the keeper through an art. 8 derogation request. Not split: § 4 expressly operates \"without prejudice to\" § 5, so the two paragraphs form one rule on how the LEZ Euro standard is established and corrected. Annex 1 is image-only and stays unread as the record says."
+    },
+    {
+      "propositionId": "lk-5c88221f-c2d8-413e-9a3f-b36ed2ee36ee",
+      "inputSha256": "216e43f4715540229ededff97632b910105fcfb836e392120492ebb3135778a0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins rules of art. 8 with different actors and triggers: Brussel Fiscaliteit must decide within 62 days from the seventh day after receipt, silence being a refusal (authority duty; the same rule in COBRACE art. 3.2.23 § 1 is lk-81aea9df-539a-4573-9f86-473fe6a61a75); a fine can be incurred until a final decision; the applicant may appeal in writing to the director-general within 30 days (applicant right; cf. COBRACE objection record lk-209aa1f8-6c41-4eeb-b995-3de354e8ee61); the derogation is valid five years while conditions are met; renewal must be requested at least three months before expiry; and the applicant must report at once when conditions are no longer met. These are independently amendable deadlines and duties (the five years was itself amended in 2020).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5", "e7", "e9"],
+          "proposedCorrection": "Keep as SPLIT history; create successors for (1) the 62-day decision term and tacit refusal, with the fine exposure until a final decision as a condition (relate to lk-81aea9df); (2) the 30-day written appeal to the director-general (relate to lk-209aa1f8); (3) five-year validity and the renewal request at least three months before expiry; (4) the duty to report without delay when the conditions are no longer met.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation still says that two archived Justel copies (brussels-lez-decree-2018 and brussels-lez-decree-2018-consolidated-2026-11) are quoted, but after the evidence repair every quotation cites only brussels-lez-decree-2018-consolidated-2026-11 (e1 and e2 are now the same quotation from the same passage). The note is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that all quotations come from brussels-lez-decree-2018-consolidated-2026-11 (text consolidated to 9 July 2026) and drop the duplicated evidence entry.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fcd60803821c02055d9771a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d840455479b30ef6a4024d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61ad6382c8ce2c216485d577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-376702a5e35ed2a1a0106489",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated text of the Brussels LEZ decree of 25 January 2018 after 9 July 2026: the archived Justel copies do not work in the decree of 17 September 2026 or anything later; later amendments are UNKNOWN.",
+        "COBRACE arts. 3.2.16 § 2 and 3.2.23 were read in the archived copy only as context; their post-28 March 2025 versions are unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "216e43f4715540229ededff97632b910105fcfb836e392120492ebb3135778a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that drives vans, lorries, mobile cranes or other site vehicles in the Brussels-Capital Region is subject to the Brussels low-emission zone rules.",
+        "blind": true
+      },
+      "notes": "All quotations match art. 8 of the 2026-11 copy (art. 14/2 eBox notification, in force 15 July 2026, noted as context for the counting of terms). Content is accurate; atomicity blocks."
+    },
+    {
+      "propositionId": "lk-6daa3bbe-c924-4b9d-a4bc-a60324da2c54",
+      "inputSha256": "d779575d67a9fe17c9bee46777694042f77b810ffb3d7db753010b3600c14963",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation still says that two archived Justel copies (brussels-lez-decree-2018 and brussels-lez-decree-2018-consolidated-2026-11) are quoted, but after the evidence repair every quotation cites only brussels-lez-decree-2018-consolidated-2026-11 (e1 and e2 are now the same quotation from the same passage). The note is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that all quotations come from brussels-lez-decree-2018-consolidated-2026-11 (text consolidated to 9 July 2026) and drop the duplicated evidence entry.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fcd60803821c02055d9771a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d840455479b30ef6a4024d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2990ba9189feb9dae10cdd1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2870a172cbab2cf97a27f60d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa4990fe358c97d792fb51a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61ad6382c8ce2c216485d577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-376702a5e35ed2a1a0106489",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated text of the Brussels LEZ decree of 25 January 2018 after 9 July 2026: the archived Justel copies do not work in the decree of 17 September 2026 or anything later; later amendments are UNKNOWN.",
+        "Royal decree of 15 March 1968, art. 1 § 1, 9 (mobile-crane definition referred to by art. 5 § 2, 12°): not read."
+      ],
+      "attestation": {
+        "propositionSha256": "d779575d67a9fe17c9bee46777694042f77b810ffb3d7db753010b3600c14963",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that drives vans, lorries, mobile cranes or other site vehicles in the Brussels-Capital Region is subject to the Brussels low-emission zone rules.",
+        "blind": true
+      },
+      "notes": "Art. 5 §§ 2-3 and art. 8, first paragraph, read in full; categories 8°, 9°, 11° and 12° and the prior electronic-form requirement (with paper fallback) are quoted correctly, and the record says the derogation must be granted, not that the vehicle is admitted. A selection of alternative categories sharing one consequence and one procedure is not a compound rule. No duplicate active Brussels record found."
+    },
+    {
+      "propositionId": "lk-766bc02f-0305-4a79-92e1-9460925d1c16",
+      "inputSha256": "a4e7d85a49de78dcbed7aed820c132560ad0d16c61ee70152e439bb6aa3e11a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "§ 3 (legal persons contesting the presumption must have their legal representatives name the driver or, failing that, the person responsible for the vehicle) is an obligation of a distinct actor and the part most relevant to a company fleet; it could stand as its own record. Kept as non-blocking because §§ 1 and 3 together allocate liability for one fine.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Optionally split § 3 into its own obligation record for legal persons and their representatives.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-711776a812fb9497d0747af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6afc8fd670db5e6fa3bd5283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1716ac5cc80dced0f6897aa3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "COBRACE consolidations after 28 March 2025: the archived Dutch copy is updated only to that date; the French text (brussels-air-climate-energy-code-2013-fr) was not compared."
+      ],
+      "attestation": {
+        "propositionSha256": "a4e7d85a49de78dcbed7aed820c132560ad0d16c61ee70152e439bb6aa3e11a9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that drives vans, lorries, mobile cranes or other site vehicles in the Brussels-Capital Region is subject to the Brussels low-emission zone rules.",
+        "blind": true
+      },
+      "notes": "Art. 3.2.18 §§ 1-3 read in full; presumption, rebuttal (any legal means except oath, plus driver identity), joint liability in the three listed cases and the legal-person duty are correctly stated. The personal-data limitation is appropriate."
+    },
+    {
+      "propositionId": "lk-79580889-f2a1-4f41-9581-ad14854a4f64",
+      "inputSha256": "d5f09e861e55d455da2d03dbbd3aad8db2a32765d0129d313b9a989a6968df37",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The first limitation (\"This is an extraction limitation, not a change to the legal wording.\") is unexplained and does not relate to any statement in the record.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Delete it or say what extraction limitation is meant.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07cadd71f198a9ebb05dc3a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f678d05191f5f7381ef98ead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebe422b496f183e3712dfc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c4495a53d3f7230d872dda9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Atlas.brussels decree of 9 July 2026 (art. 23 §§ 2-3) and any ministerial integration decision: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "d5f09e861e55d455da2d03dbbd3aad8db2a32765d0129d313b9a989a6968df37",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that drives vans, lorries, mobile cranes or other site vehicles in the Brussels-Capital Region is subject to the Brussels low-emission zone rules.",
+        "blind": true
+      },
+      "notes": "Arts. 29, 30, 48 and the Justel header of the decree of 17 September 2026 read; art. 29 replaces the words in art. 1, 2° exactly as quoted and art. 48 sets the conditional start (art. 29 is not among the excepted arts. 11, 14 and 20). The UNKNOWN application date is justified because the ministerial integration decision and the Atlas.brussels decree of 9 July 2026 are not archived."
+    },
+    {
+      "propositionId": "lk-910c345d-ab13-491f-a033-b7c545c75b20",
+      "inputSha256": "2308b08952673bd33da3daf6ac96a69c8fa976c2230936a38ef48b0140b31bc9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 1 limits the fee regulation to 1 January 2026 - 31 December 2027, but the record has no timing entry and the title names neither the article nor the period; the period appears only as \"2026-2027\" in a limitation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a timing entry for 1 January 2026 to 31 December 2027 (art. 1) and cite art. 4 and the period in the title.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 9 makes the number-plate holder, the driver and, where relevant, the applicant jointly liable for the fee; the actor \"eligible paid-admission applicant\" is narrower.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention the art. 9 jointly liable persons in the actor or a condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0cce1677d77bfe637d8cc2b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86854c5b78ba029076c088af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cc0195d918f2709bf13580e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afd5fcfe543068f7a61d82b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22d4a76358daa1a6d0cbf04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Antwerp LEZ regulation (council decision of 27 June 2016 as amended) to which art. 2 refers for definitions: not re-read for this record."
+      ],
+      "attestation": {
+        "propositionSha256": "2308b08952673bd33da3daf6ac96a69c8fa976c2230936a38ef48b0140b31bc9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company whose non-admitted vehicles (for example Euro 4 diesel vehicles specially equipped for infrastructure maintenance) need access to the Antwerp low-emission zone can owe this fee.",
+        "blind": true
+      },
+      "notes": "Whole five-page regulation read (pdftotext of the archived PDF); the class A/B/C amounts for 1 week, 1 month, 4 months and 1 year match art. 4, and art. 1 says the tariffs exclude VAT. Art. 4 eligibility, art. 5 day pass (45 euro), art. 6 late registration and arts. 7-8 refunds are in other records (lk-c28f33ef, lk-7b7799ee, lk-441c3765, lk-db8e482f); no duplicate."
+    },
+    {
+      "propositionId": "lk-96b6f07d-9c18-43cc-b5e3-5b1e6940592b",
+      "inputSha256": "c036550322d96afd60d30abe13fe6f2ff205915be851918746c90f4b95196ae7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation still says that two archived Justel copies (brussels-lez-decree-2018 and brussels-lez-decree-2018-consolidated-2026-11) are quoted, but after the evidence repair every quotation cites only brussels-lez-decree-2018-consolidated-2026-11 (e1 and e2 are now the same quotation from the same passage). The note is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that all quotations come from brussels-lez-decree-2018-consolidated-2026-11 (text consolidated to 9 July 2026) and drop the duplicated evidence entry.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The timing array also states the art. 19 tolerance period and the disputed 2025 stage (ordinance of 17 October 2024, Constitutional Court 174/2025), which are separate rules already in other records (e.g. lk-33a546b7-bec6-41cf-934f-40b783a71a78); they are accurate and useful context but are not part of the art. 20 rule in the title.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move the art. 19 and 2025-stage statements to limitations or relationships pointing to their own records.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fcd60803821c02055d9771a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d840455479b30ef6a4024d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6824bbe639d1df3c541d2474",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-550b20685396844a876f436d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-059115d72cf63d9696d7f169",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0201175b6ba69f80658a85c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1477b75a5bf145cb2606f0dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81a1b3e07d000963097c155b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d13143edbf86ea94470ccf25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-877546c31862994a74bdc3ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-499b552dfe31a0d2e8662ddf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d255a26f8fabfe444bfeeb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55525d5a8dae4508ffb033e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd1f8558cdecd411b99ba9a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-395aca3b886c5ccf844cb3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2958b4db38b046a869fd0928",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6ab5d3f1932a75eddede661",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b0173257b0f9dd44e7abae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated text of the Brussels LEZ decree of 25 January 2018 after 9 July 2026: the archived Justel copies do not work in the decree of 17 September 2026 or anything later; later amendments are UNKNOWN.",
+        "Any Brussels ordinance or decree after 11 December 2025 changing the LEZ timetable: not archived. Constitutional Court 174/2025 passage p-65a3e5b300cb4a38a3d961ec (omitted from the bundle): not read."
+      ],
+      "attestation": {
+        "propositionSha256": "c036550322d96afd60d30abe13fe6f2ff205915be851918746c90f4b95196ae7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that drives vans, lorries, mobile cranes or other site vehicles in the Brussels-Capital Region is subject to the Brussels low-emission zone rules.",
+        "blind": false
+      },
+      "notes": "Arts. 19-20 of the decree, COBRACE art. 3.4.1/1 §§ 2-3 and 3.2.16 § 6, the ordinance of 17 October 2024 and the cited passages of ruling 174/2025 read; the art. 20 statements and the interplay with art. 19 are correct. The 31 December 2026 end date of the 2024 ordinance falls within days of this review; what applies from 1 January 2027 is not established by the archive, as the record says. Blindness: attested false because the record itself describes the defect in an earlier wording of a limitation and its correction, which reveals an earlier review conclusion on this record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 6c1e6760864ce063020123bb8cdf5722454fe3a4",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 6c1e6760864ce063020123bb8cdf5722454fe3a4",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.0
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  }
+}
