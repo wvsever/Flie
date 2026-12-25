@@ -34,3 +34,9 @@ Unknown: whether an electronic signature is enough. The Dutch and French texts n
 ## Amendment: a photo of the signed copy (24 December 2026)
 
 Built as a company choice that starts off ([ADR 0189](0189-photos-of-events-and-signed-papers.md)). A covering letter and passing on the customer's instructions through crew messages are still not built.
+
+## Amendment: a covering letter (24 December 2026)
+
+The office can tick a covering letter that prints in front of the sheet, in the sheet's language. It names the works, the place and the planned day, asks the customer to fill in part 2 before the works begin, and with a fire risk to fill in and sign part 3. The customer's name and address and the company's contact are empty lines, because the work order does not hold them.
+
+The letter names the Code (arts. III.3-27 and III.3-28) only as "if you employ people there". It leaves that sentence out when the customer employs nobody there or the site is outside Belgium. With other contractors on the project it says that the site rules may apply instead. Nothing is stored or sent. Passing on the customer's instructions through crew messages is still not built.

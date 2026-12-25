@@ -134,6 +134,42 @@ describe('FirePermissionPage', () => {
     for (const text of Object.values(SHEET_TEXT)) expect(text.signFire).toHaveLength(3);
   });
 
+  it('puts a covering letter in front, which names the law only where it can apply', async () => {
+    const letter = () => root().querySelector('[data-fire-letter]')?.textContent ?? '';
+    await open(PAGE({ record: RECORD }));
+    expect(letter()).toBe('');
+    box('covering letter').click();
+    await settle(fixture);
+    expect(letter()).toContain('Replace a flue, Bakery (synthetic), Mill Lane 4, 9000 Gent');
+    expect(letter()).toContain('On 9 February 2027');
+    expect(letter()).toContain('sign part 3');
+    expect(letter()).toContain('art. III.3-28');
+    expect(letter()).not.toContain('{');
+    // Before the sheet, so it prints first.
+    expect(root().querySelector('.fire-print > :first-child')).toBe(
+      root().querySelector('[data-fire-letter]'),
+    );
+    box('can cause fire').click();
+    await settle(fixture);
+    expect(letter()).not.toContain('part 3');
+    expect(letter()).not.toContain('art. III.3-28');
+    TestBed.resetTestingModule();
+    await open(PAGE({ record: { ...RECORD, customerEmploys: 'no' } }));
+    box('covering letter').click();
+    await settle(fixture);
+    expect(letter()).not.toContain('Code of well-being');
+    TestBed.resetTestingModule();
+    await open(PAGE({ record: RECORD, otherContractors: true }));
+    box('covering letter').click();
+    await settle(fixture);
+    expect(letter()).toContain('rules for construction sites');
+    expect(letter()).not.toContain('Code of well-being');
+    for (const { letter: text } of Object.values(SHEET_TEXT)) {
+      expect(text.planned).toMatch(/\{day\}.*\{work\}.*\{place\}/);
+      expect(text.subject).toContain('{work}');
+    }
+  });
+
   it('saves from the version seen, and refers to the recorded risk assessment', async () => {
     await open(PAGE({ record: RECORD }), [
       { id: 'r2', kind: 'toolbox-talk', subject: 'Ladders', doneOn: '2027-02-02' },

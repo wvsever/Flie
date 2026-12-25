@@ -92,5 +92,19 @@ describe('CustomerHandover (BC40, BC18, ADR 0164)', () => {
     expect(links).toEqual([`/api/v1/customer/projects/p1/documents/${held}`]);
     expect(root().textContent).toContain('Product document · Insulation');
     expect(root().textContent).toContain('No longer available');
+    // One download holds what can still be opened (ADR 0195).
+    expect(root().textContent).toContain('with the documents you can open: 1.');
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:synthetic');
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+    must(root().querySelector<HTMLButtonElement>('flie-file-bundle button')).click();
+    await settle(fixture);
+    http
+      .expectOne(`/api/v1/customer/projects/p1/documents/${held}`)
+      .flush(new ArrayBuffer(1), { headers: { 'content-type': 'image/png' } });
+    await settle(fixture);
+    expect(must(root().querySelector('[data-bundle-status]')).textContent).toContain(
+      'Saved flie-handover-2-2026-12-03.zip.',
+    );
+    vi.restoreAllMocks();
   });
 });

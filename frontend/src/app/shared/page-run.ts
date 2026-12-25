@@ -17,6 +17,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'personal-data-unreadable': 'records.error.unreadable',
   'above-held': 'held.error.above',
   'below-releases': 'held.error.below',
+  'too-many-reports': 'customerDefects.tooMany',
   'too-many-photos': 'siteLog.error.photos',
   'no-permit': 'signs.error.noPermit',
   'changed-since-shown': 'extras.error.changed',

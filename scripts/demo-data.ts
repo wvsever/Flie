@@ -3087,6 +3087,7 @@ async function companyChoices(): Promise<{
     workerEnergyPhoto: true,
     // Complaints and repairs after handover; also on here only (ADR 0130).
     afterSales: true,
+    customerDefects: true,
     // The installer's monthly and quarterly notices; also on here only (ADR 0122).
     installerNotices: true,
     // On in the demo only (ADR 0127).
@@ -3132,6 +3133,10 @@ async function companyChoices(): Promise<{
     regionalFlemishWaste: true,
     regionalWalloonWaste: true,
     regionalFinds: true,
+    regionalFlemishAsbestos: true,
+    regionalFlemishDischarge: true,
+    regionalBrusselsHours: true,
+    regionalBrusselsDewatering: true,
     regionalEnergyPapers: true,
     // The size the advance on a public contract follows (BC81, ADR 0157); unknown at first.
     companySize: 'small',
@@ -4758,6 +4763,14 @@ async function afterHandover(): Promise<number> {
     finalOn: null,
     guaranteeEndsOn: addDays(today, 40),
   });
+  // The garden was accepted on its own, on paper: a drawing would need a key the demo lacks.
+  await api('admin', 'POST', `/projects/${projectIds.house}/acceptance-records`, {
+    id: randomUUID(),
+    part: text.afterHandover.phase,
+    kind: 'provisional',
+    acceptedOn: addDays(today, -300),
+    outcome: 'without',
+  });
   const heldId = randomUUID();
   await api('admin', 'POST', '/held-amounts', {
     id: heldId,
@@ -5902,6 +5915,7 @@ const NOT_IN_SNAPSHOT = new Set([
 ]);
 const DATE_COLUMNS = new Set([
   // After-sales, acceptances, guarantees and held money (BC64 to BC68), and payments (BC66).
+  'accepted_on',
   'contract_on',
   'guarantee_ends_on',
   'held_on',

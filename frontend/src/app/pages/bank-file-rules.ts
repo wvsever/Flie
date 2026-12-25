@@ -1,6 +1,6 @@
 /**
  * Reading a bank's statement file on the administrator's device (BC66, ADR 0178): the Belgian CODA
- * file, version 2, and the ISO 20022 statement camt.053. Only money that came in is kept, with the
+ * file, version 2, and the ISO 20022 statement camt.053; `bank-csv.ts` reads a CSV export. Only money that came in is kept, with the
  * payer's name and message to match it by; the account numbers in the file are not read out. The
  * file is never sent. Pure functions, apart from the digest that names a payment.
  *
@@ -43,20 +43,20 @@ export function decodeBankFile(bytes: ArrayBuffer): string {
 export function readBankFile(content: string): BankFile {
   const text = content.replace(/^\uFEFF/, '');
   const file = /^\s*</.test(text) ? readCamt(text) : readCoda(text);
-  if ('problem' in file) return file;
-  // A bank may use one reference twice; the second still needs its own name.
-  const seen = new Map<string, number>();
-  return {
-    skipped: file.skipped,
-    payments: file.payments.map((payment) => {
-      const times = (seen.get(payment.key) ?? 0) + 1;
-      seen.set(payment.key, times);
-      return times === 1 ? payment : { ...payment, key: `${payment.key}#${String(times)}` };
-    }),
-  };
+  return 'problem' in file ? file : { ...file, payments: nameTwins(file.payments) };
 }
 
-const tidy = (text: string): string => text.replace(/\s+/g, ' ').trim();
+/** A bank may use one reference twice; the second still needs its own name. */
+export function nameTwins(payments: readonly BankPayment[]): BankPayment[] {
+  const seen = new Map<string, number>();
+  return payments.map((payment) => {
+    const times = (seen.get(payment.key) ?? 0) + 1;
+    seen.set(payment.key, times);
+    return times === 1 ? payment : { ...payment, key: `${payment.key}#${String(times)}` };
+  });
+}
+
+export const tidy = (text: string): string => text.replace(/\s+/g, ' ').trim();
 /** Twelve digits as a Belgian payer knows them; anything else as it is. */
 const structured = (reference: string): string =>
   /^\d{12}$/.test(reference)
@@ -81,7 +81,7 @@ function codaDay(value: string): string | null {
   const day = `20${match[3] ?? ''}-${match[2] ?? ''}-${match[1] ?? ''}`;
   return isRealDay(day) ? day : null;
 }
-const isRealDay = (day: string): boolean =>
+export const isRealDay = (day: string): boolean =>
   /^\d{4}-\d{2}-\d{2}$/.test(day) &&
   !Number.isNaN(Date.parse(`${day}T00:00:00Z`)) &&
   shiftDays(day, 0) === day;

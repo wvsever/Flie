@@ -1121,6 +1121,18 @@ export const pagesEn = {
   'quotes.plan.coordinatorFailed':
     "The coordinator's company could not be read from the sites. Reload the page before printing.",
   'quotes.plan.print': 'Print both papers',
+  'extras.measure': 'Orders more of the prevention measure “{description}” in',
+  'measures.title': 'Prevention measures ordered later',
+  'measures.intro':
+    'When the customer orders more of a marked measure, start extra work here. It becomes a quotation of its own at the price of the line, for the customer to approve. The accepted version does not change.',
+  'measures.quoted': 'In this version: {amount} before tax',
+  'measures.quantity': 'Ordered later ({unit})',
+  'measures.start': 'Start extra work',
+  'measures.startNamed': 'Start extra work: {description}',
+  'measures.newTitle': 'Extra: {description}',
+  'measures.noQuantity': 'Type how much was ordered.',
+  'measures.noTaxCode':
+    'The tax code of this line is switched off and no other one has its rate. Add one first.',
   'contract.title': 'Private customer: contract checks',
   'contract.intro':
     'For a contract with a private customer. Advice from the law texts named below, not checked by a lawyer. Nothing here stops the quotation or an invoice.',
@@ -1439,6 +1451,20 @@ export const pagesEn = {
   'handover.gone': 'No longer in the dossier. Before: {before}',
   'handover.changed': 'Before: {before}. Now: {now}',
   'handover.none': 'Nothing recorded.',
+  'handover.bundle': 'Everything in one download',
+  'handover.bundleHint':
+    'One ZIP file with the dossier, a list of its files and what you tick here. Photos can show people, and signatures hold a name, so check them before you pass the file on.',
+  'handover.bundleWith': 'Put in the file',
+  'customerHandover.bundleHint':
+    'Or everything in one ZIP file, with the documents you can open: {count}.',
+  'bundle.download': 'Download as one file (ZIP)',
+  'bundle.working': 'Reading file {done} of {total}…',
+  'bundle.done': 'Saved {name}. Files in it, besides the lists: {count}.',
+  'bundle.missing': '{count} files are no longer in Flie. files.csv names them too:',
+  'bundle.tooLarge':
+    'The files are larger than {max} MB together, more than this device puts in one file.',
+  'bundle.offline': 'Nothing was saved: no connection. Try again when you are online.',
+  'bundle.failed': 'Nothing was saved, because a file could not be read. Try again.',
   'handover.notHeld':
     'Not held in Flie: the coordinator’s post-intervention file, plans nobody added above, and whatever has no file here. Add those yourself.',
   'handover.open': 'Open the handover dossier',
@@ -4148,6 +4174,7 @@ export const pagesEn = {
   'installed.gap.inverter': 'inverter power',
   'installed.gap.panels': 'panel power',
   'installed.gap.capacity': 'usable capacity',
+  'installed.gap.power': 'power',
   'installed.gap.customer': 'customer’s name or VAT number',
   'installed.gap.contact': 'customer’s e-mail or phone',
   'installed.error.stale': 'Someone else saved this device first. What they saved is shown now.',
@@ -4161,11 +4188,13 @@ export const pagesEn = {
   'installed.error.customerEmail': 'The customer’s e-mail address is not right.',
   'notices.title': 'Installer notices to send',
   'notices.hint':
-    'What you installed in Flanders, per month for Fluvius and per quarter for the energy agency VEKA. You send each list yourself; Flie sends nothing.',
+    'What you installed: in Flanders per month for Fluvius and per quarter for the energy agency VEKA, in Brussels per job for Sibelga. For Wallonia you see who still has to declare. You send everything yourself; Flie sends nothing.',
   'notices.elsewhere':
-    'Heat pumps, charging points, and devices in Brussels and Wallonia are on no list here. The customer’s paper on the work order says what is known. Devices are kept for {years} years.',
+    'Flemish heat pumps and charging points are not here, nor are oil boilers outside Flanders. The customer’s paper on the work order says what is known. Devices are kept for {years} years.',
   'notices.list.fluvius': 'Solar panels and batteries for Fluvius: {period}',
   'notices.list.veka': 'Oil boilers for VEKA: {period}',
+  'notices.list.sibelga': 'Brussels, to tell Sibelga: {period}',
+  'notices.list.wallonia': 'Wallonia, the customer declares: {period}',
   'notices.period.none': 'no day yet',
   'notices.period.quarter': 'quarter {quarter} of {year}',
   'notices.noDay': 'Record the day of installation to put them on a list.',
@@ -4179,6 +4208,10 @@ export const pagesEn = {
     'Compare the file with the example list in the portal first: Fluvius does not publish the exact column names, date form or separator. The national register number stays empty, because Flie never keeps it. Do not save the file in Excel: it can change the EAN codes.',
   'notices.veka':
     'VEKA asks the date, the place and the installer. Second-hand boilers and boiler bodies count too.',
+  'notices.sibelga':
+    'Sibelga asks a notice per job, not a list. The Brussels regulation names the installer together with the customer: solar panels, charging points and, to be safe, batteries before they are placed (arts. 3.25, § 7, and 3.71, § 3), and everything before it goes into service (art. 2.5). That same article also names thirty days after; which one prevails is not clear. If nothing was notified yet, do it now. Solar panels above 10.8 kW, a larger battery, and charging points above 25 kVA in total or that feed back need a work request first.',
+  'notices.wallonia':
+    'In Wallonia the technical regulation asks the customer for the notice (art. I.15, § 1), before going into service: solar panels, batteries, charging points, and heat pumps from 4 kW of heat. Above 10 kVA the network operator must first authorise the connection. We found no duty for the installer. Give the customer the work order’s paper, and record here the day the customer declared it. According to the CWaPE this text applies since 30 November 2026.',
   'notices.installer': 'Installer: {name}',
   'notices.copy': 'Copy the list',
   'notices.copied': 'Copied.',
@@ -4186,16 +4219,19 @@ export const pagesEn = {
   'notices.download': 'Download the file for Fluvius (solar panels: {count})',
   'notices.linkFluvius': 'Open Fluvius’s page (opens a new tab)',
   'notices.linkVeka': 'Open VEKA’s page (opens a new tab)',
+  'notices.linkSibelga': 'Open Sibelga’s page (opens a new tab)',
   'notices.sentOn': 'Sent on',
+  'notices.declaredOn': 'Declared by the customer on',
   'notices.reference': 'Reference (optional)',
   'notices.markSent': 'Mark as sent ({count})',
   'notices.marked': 'Marked as sent: {count}.',
   'notices.stale':
     'Someone changed a device in between, so nothing is marked. Check the list and try again.',
   'notices.none':
-    'No solar panels, batteries or oil boilers in Flanders yet. Add them on a work order, from the site’s page.',
+    'No device that belongs on a list yet. Add them on a work order, from the site’s page.',
   'notices.due.fluvius': '{period}, for Fluvius: list not marked as sent ({count})',
   'notices.due.veka': '{period}, for VEKA: list not marked as sent ({count})',
+  'notices.due.sibelga': '{period}, for Sibelga: not recorded as notified ({count})',
   'notices.openPage': 'Open the lists',
   'fire.back': 'Back to the site',
   'fire.title': 'Work in a customer’s business',
@@ -4253,6 +4289,7 @@ export const pagesEn = {
   'fire.sheet.language.nl': 'Dutch',
   'fire.sheet.language.fr': 'French',
   'fire.sheet.language.en': 'English',
+  'fire.sheet.letter': 'With a covering letter that asks the customer to fill in their part',
   'fire.sheet.print': 'Print',
   'fire.error.stale':
     'Someone else saved this first. This is what they saved; make your change again.',
@@ -4896,6 +4933,78 @@ export const pagesEn = {
     'For that classified storage: a readable sign at the entrance, a named person in charge, a work plan, and a register or the collected receipts, kept until at least three years after the site ends.',
   'siteWaste.wallonia.source':
     'Walloon decree of 9 March 2023 on waste and Walloon government decree of 27 May 2004 on storage on site (unofficial consolidated text), read in the text saved for Flie. A selection: from which amount storage is classified, and the detailed sorting rules, were not read. Not validated by a specialist.',
+  'siteRules.office': 'What the office arranges',
+  'siteAsbestosFlanders.title': 'Removing asbestos (Flanders)',
+  'siteAsbestosFlanders.release':
+    'No asbestos fibres or dust may escape while you carry, load or unload the waste. Pack or cover it.',
+  'siteAsbestosFlanders.method':
+    'Wet or fix the material first. Take the pieces away one by one, preferably by hand with hand tools, and only as a last resort with slow-turning tools. Do not throw or break them, and store them in closed packaging. Wear a P3 dust mask or an equivalent one. No minors may be present.',
+  'siteAsbestosFlanders.tools':
+    'Never use fast tools such as sanding discs, grinders or drills on asbestos, nor a high-pressure cleaner or an air compressor.',
+  'siteAsbestosFlanders.apart':
+    'Store asbestos apart, and never mix it with other demolition waste.',
+  'siteAsbestosFlanders.who':
+    'Without a specialised company you may remove only what comes away with simple actions, such as unscrewing: bonded asbestos that is undamaged or shows no loose fibres; damaged bonded asbestos in an outdoor application, with no third parties present; and cords, seals, gaskets and brake linings. Bonded asbestos may not change in state while it is removed. A specialised company does everything else.',
+  'siteAsbestosFlanders.federal':
+    'The federal rules on worker safety, such as the inventory, the notification and the training, apply as well. They can be stricter.',
+  'siteAsbestosFlanders.source':
+    'VLAREM II, art. 6.4.0.1, as read on 24 December 2026. The rules for asbestos waste and the asbestos inventory are not here. Not validated by a specialist. Flie reports nothing and stops no work.',
+  'siteDischarge.title': 'Discharging pumped groundwater (Flanders)',
+  'siteDischarge.order':
+    'Discharge only what cannot be pumped less, returned to the ground or used. Do not use water from on or near a possibly polluted plot. No sewer if surface water or a rainwater drain can be reached over public land with a pipe of at most 200 m, unless the permit says otherwise.',
+  'siteDischarge.surface':
+    'Every unclassified discharge, also to a sewer, and every classified discharge except to a sewer with a treatment plant: a pH from 6.5 to 9, or the natural pH of the groundwater, at most 60 mg/l of suspended solids and a BOD of at most 25 mg/l. Such a classified discharge also has at most 0.5 ml/l of settleable solids, 5 mg/l of oils and similar substances and 3 mg/l of detergents. The permit can set other values.',
+  'siteDischarge.sewer':
+    'Classified, to a public sewer with a treatment plant: a pH from 6 to 9.5, at most 1 g/l of suspended solids and 0.5 g/l of grease and oil, and nothing that endangers sewer staff, blocks or damages pipes, or disturbs pumps and treatment.',
+  'siteDischarge.flow':
+    'To discharge more than 10 m³ an hour into a public sewer with a treatment plant, you first need the express agreement of the plant’s operator.',
+  'siteDischarge.measure':
+    'For a classified discharge the volume and the quality of the water are measured.',
+  'siteDischarge.class':
+    'Discharging has its own class beside the pumping itself (rubric 3.8). Whether it needs a notification or a permit depends among others on hazardous substances, the volume a day and the duration.',
+  'siteDischarge.hazardous':
+    'Hazardous substances (annex 2C) may be discharged only within the limits of the permit, or below the test value in annex 2.3.1, article 3. Have the water analysed near a polluted plot.',
+  'siteDischarge.source':
+    'VLAREM II, art. 4.2.9.1 (since 8 April 2025), arts. 5.53.6.1.3 and 6.2.2.1.2, § 5, and annex 1, rubric 3.8 (version of 3 November 2026), as read on 24 December 2026. A selection. Not validated by a specialist. Flie measures and notifies nothing.',
+  'siteHours.title': 'Working hours of a site (Brussels)',
+  'siteHours.hours':
+    'Work only from Monday to Friday between 7:00 and 19:00, and not on public holidays. This also holds for deliveries and for starting up the site.',
+  'siteHours.loud':
+    'Driving piles or sheet piles, crushing rubble and using jackhammers: only between 7:00 and 16:00.',
+  'siteHours.posted': 'If other hours apply, the decision or the request hangs on the site.',
+  'siteHours.trees':
+    'Trees and hedges to be kept inside the block: store no material, do not manoeuvre and place no huts above the roots, and protect roots, trunk and crown.',
+  'siteHours.scope':
+    'These hours do not hold for private persons working on their own home with normal nuisance, for railway, metro and tram tracks, nor for works that fall under the rules for sites on the public road.',
+  'siteHours.other':
+    'Other hours are possible for a site outside inhabited areas, for work without noise, and for work that cannot be interrupted for technical, safety or traffic reasons. For a site under an environmental permit, look in that permit.',
+  'siteHours.request':
+    'The client asks the mayor for other hours by registered letter, at least ten working days before. Without a decision within seven working days, the hours asked apply only if the work really is one of those cases.',
+  'siteHours.permit':
+    'Some sites also need an environmental declaration to the municipality before the start (class 3): among others with more than 50 kW of installed power, or when more than 500 m² is converted or demolished in a building, structure or pipe permitted before 1 October 1998. See rubric 28-1 of the Brussels list.',
+  'siteHours.source':
+    'Regional Urban Planning Regulation of 21 November 2006, title III, as read on 24 December 2026. The Region is preparing a new regulation: check whether it applies already. The municipality or the permit can ask more. Not validated by a specialist. Flie sends nothing.',
+  'siteWaterBrussels.title': 'Lowering groundwater (Brussels)',
+  'siteWaterBrussels.before':
+    'Do not start a motor pump to lower the groundwater for works before the declaration or permit is in order. There is no minimum volume.',
+  'siteWaterBrussels.follow':
+    'Follow the permit: the highest volume a day, the meter readings, where the water goes, the duration and what to do at the end. Watch nearby wells, pipes and buildings.',
+  'siteWaterBrussels.meter':
+    'Pump through a meter that meets the rules, and keep its readings. A mobile meter is checked every year by a recognised body.',
+  'siteWaterBrussels.which':
+    'The file always goes to Brussels Environment, not to the municipality: a declaration (class 1C), or a permit (class 1D) in a Natura 2000 site or a nature or forest reserve. The volume makes no difference (rubric 62-1).',
+  'siteWaterBrussels.outside':
+    'Outside these rules: pumping without a motor, treating polluted groundwater, and pumps that keep the cellar dry of a building that already stood on 1 April 2019. Polluted groundwater has its own rules: a soil pollution expert must first prepare the file.',
+  'siteWaterBrussels.file':
+    'The file holds among others a plan with the exact points, the number and depth of the wells, the groundwater level measured on site, the expected lowering, the highest volume a day with its calculation, a geologist’s analysis of the subsoil, known pollution nearby, where the water goes, the measures for the surroundings and the planning.',
+  'siteWaterBrussels.consent':
+    'If the pump stands on someone else’s plot, add the owner’s written consent.',
+  'siteWaterBrussels.polluted':
+    'If the plot is in category 3 or 4 of the soil inventory, ask a soil pollution expert first.',
+  'siteWaterBrussels.driller':
+    'A recognised drilling company becomes compulsory only from a date the minister still has to set, according to the guidance that was read.',
+  'siteWaterBrussels.source':
+    'Brussels decree of 8 November 2018 on groundwater abstraction (in force since 1 April 2019, its list of classes and guidance of Brussels Environment, as read on 24 December 2026. Later changes were not checked. Not validated by a specialist. Flie records and files nothing.',
   'siteFinds.jump': 'Archaeological finds',
   'siteFinds.stop':
     'Found something in the ground that may be archaeological, such as an old wall, a grave, pottery or coins? Stop at that spot and tell your supervisor at once. This advice and these examples are Flie’s; the lines below come from the text.',
@@ -5442,6 +5551,7 @@ export const pagesEn = {
   'vehiclePapers.tooMany': 'This vehicle already has 50 papers recorded. Remove old ones first.',
   'vehiclePapers.reminder': 'Vehicle papers ending within {days} days: {count}.',
   'vehiclePapers.reminderItem': '{name} of {vehicle} ends on {date}.',
+  'vehiclePapers.derogation': 'Derogation or permit for the low-emission zone {zone}',
   'vehiclePapers.openVehicles': 'Open Vehicles',
   'vehiclePapers.notesTitle': 'Vehicles planned after their inspection certificate ended',
   'vehiclePapers.note':
@@ -6492,6 +6602,10 @@ export const pagesEn = {
   'choices.regional.flemishWaste': 'Flanders: construction waste',
   'choices.regional.walloonWaste': 'Wallonia: construction waste',
   'choices.regional.finds': 'Each region: an archaeological find during the works',
+  'choices.regional.flemishAsbestos': 'Flanders: removing asbestos yourself',
+  'choices.regional.flemishDischarge': 'Flanders: discharging pumped groundwater',
+  'choices.regional.brusselsHours': 'Brussels: working hours of a site',
+  'choices.regional.brusselsDewatering': 'Brussels: lowering groundwater',
   'choices.regional.gasProof': 'New gas installation: what the network operator asks',
   'choices.regional.energyPapers': 'Energy performance: what the contractor hands over',
   'choices.regional.asbestos': 'Belgium: asbestos before and during works',
@@ -6839,7 +6953,7 @@ export const pagesEn = {
   'privacyPapers.linkHint':
     'Drafts of your processing record and privacy notices, from your settings',
   'privacyPapers.intro':
-    'Flie drafts your processing record and two privacy notices from what this installation keeps. You complete, check and approve them, and hand them out yourself.',
+    'Flie drafts your processing record and privacy notices for workers, customers and others from what this installation keeps. You complete, check and approve them, and hand them out yourself.',
   'privacyPapers.changed': 'Settings changed since your draft',
   'privacyPapers.change': '{name}: from {before} to {after}',
   'privacyPapers.changeOther': 'Another setting',
@@ -6854,6 +6968,8 @@ export const pagesEn = {
   'privacyPapers.officer': 'Data protection officer, or that you have none',
   'privacyPapers.transfers': 'Transfers outside the European Economic Area, with the safeguards',
   'privacyPapers.duty': 'Whether workers must give their data, and what happens if they do not',
+  'privacyPapers.customerDuty':
+    'Whether customers must give their data, and what happens if they do not',
   'privacyPapers.measures': 'Your own security measures',
   'privacyPapers.bases': 'Legal basis per kind of record',
   'privacyPapers.basesHint': 'Ask your adviser. Flie suggests none.',
@@ -6864,6 +6980,7 @@ export const pagesEn = {
   'privacyPapers.paper.record': 'Processing record',
   'privacyPapers.paper.workers': 'Notice for your own workers',
   'privacyPapers.paper.others': 'Notice for people whose data came from others',
+  'privacyPapers.paper.customers': 'Notice for your customers',
   'privacyPapers.language': 'Language of the paper',
   'privacyPapers.language.nl': 'Dutch',
   'privacyPapers.language.fr': 'French',
@@ -8760,7 +8877,7 @@ export const pagesEn = {
   'maintenance.todo': 'To do',
   'maintenance.todo.none': 'Nothing to do on the appliances recorded.',
   'maintenance.task.service': 'Full service',
-  'maintenance.task.report': 'Report the visit to the Flemish energy agency',
+  'maintenance.task.report': 'Report the visit to the region',
   'maintenance.task.leak-check': 'Leak check',
   'maintenance.task.recheck': 'Check again after a leak repair',
   'maintenance.task.unknown': 'Next day not known',
@@ -8812,17 +8929,19 @@ export const pagesEn = {
   'maintenance.facts': 'The appliance',
   'maintenance.next': 'What follows from the rules',
   'maintenance.service.no-rule':
-    'Flie does not hold a rule for boilers at this site: it counts days only when the site’s region is recorded as Flanders. If the region is missing, record it with the site.',
+    'Flie does not hold a rule for boilers at this site: it counts days only when the site’s region is recorded as Flanders or Brussels. If the region is missing, record it with the site.',
   'maintenance.service.brussels':
-    'Brussels asks a periodic check at least every two years for gas boilers and gas water heaters, and every year for oil or solid fuel, whatever the power (decree of 21 June 2018, art. 2.2.1). Also a check when a gas water heater is placed or replaced and after each work on the combustion part. A gas or oil boiler that is placed or replaced also needs an EPB acceptance check within a month of first use (art. 2.1.1). The certificate goes to Brussels Environment within 30 days. Read in the version of November 2024; Flie counts no dates for Brussels, and later changes were not checked.',
+    'Brussels asks a periodic check at least every two years for gas boilers and gas water heaters, and every year for oil or solid fuel, whatever the power (decree of 21 June 2018, art. 2.2.1). Also a check when a gas water heater is placed or replaced and after each work on the combustion part. A gas or oil boiler that is placed or replaced also needs an EPB acceptance check within a month of first use (art. 2.1.1). The certificate goes to Brussels Environment within 30 days. The owner has the check done, or the tenant unless the written lease says otherwise. Flie counts a full service as the periodic check and a first inspection as the EPB acceptance: record them that way only when there is a certificate. Read in the version of November 2024; later changes were not checked.',
   'maintenance.service.unknown':
-    'The interval depends on the fuel and the power, and one of them is not recorded.',
+    'The interval depends on the fuel, and in Flanders also on the power. What decides here is not recorded.',
   'maintenance.service.no-interval':
     'The Flemish decree names no interval for gas or liquid fuel below 20 kW. The manufacturer’s instructions may.',
   'maintenance.service.no-visit':
     'A full service every {months} months. No full service or first inspection is recorded, so the next day is not known.',
   'maintenance.service.due':
     'A full service every {months} months: next on {due}, at the latest on {latest}. A later day within those three months does not move the following one.',
+  'maintenance.service.dueBrussels':
+    'A periodic check every {months} months: next by {due}. Brussels gives no extra months.',
   'maintenance.service.fromInspection':
     'Counted from the first inspection, as no full service is recorded.',
   'maintenance.service.source':
@@ -8844,6 +8963,26 @@ export const pagesEn = {
     'Wallonia may ask more than this EU regulation. Flie does not hold the Walloon rules for cooling: ask the Walloon administration.',
   'maintenance.leak.source':
     'Regulation (EU) 2024/573, art. 4 and 5. Records are kept five years at least (art. 7).',
+  'maintenance.loss.year':
+    'Relative leak loss in {year}: {percent} ({added} topped up on a charge of {charge}).',
+  'maintenance.loss.atLeast':
+    'Relative leak loss in {year}: at least {percent} ({added} topped up on a charge of {charge}). One top-up has no quantity.',
+  'maintenance.loss.noCharge':
+    'Refrigerant was topped up in {year}, but the leak loss cannot be worked out: the appliance’s charge is not recorded.',
+  'maintenance.loss.perhaps':
+    'Above 5% in {years}. Whether that limit applies here depends on the kind of refrigerant, its CO₂ equivalent or the seal, and that is not recorded or not certain.',
+  'maintenance.loss.over5':
+    'Above 5% in {years}, the highest loss allowed per calendar year. The cooling company tells the owner or manager so in writing and proposes measures.',
+  'maintenance.loss.over5Brussels':
+    'Above 5% in {years}, the highest loss allowed per calendar year.',
+  'maintenance.loss.twice':
+    'Above 10% in {years}, two calendar years in a row: the owner takes the installation out of service within 12 months of finding it, and tells the environmental enforcement division in writing within 14 days. That division can grant an exception on a reasoned request.',
+  'maintenance.loss.twiceBrussels':
+    'Above 10% in {years}, two calendar years in a row: the installation goes out of service and is dismantled within 12 months, unless Brussels Environment grants an exception. The 12 months run from the top-up that passed 10% in the second year.',
+  'maintenance.loss.over100':
+    'Above 100% loss in {years} with a charge over 30 kg: the owner reports that too, in writing within 14 days, to the environmental enforcement division.',
+  'maintenance.loss.source':
+    'All top-ups of the calendar year divided by the nominal charge (VLAREM II, art. 1.1.2; guide of Brussels Environment of 6 March 2025). Counts only what is recorded in Flie. Refrigerant taken out for a repair and put back is not a leak: leave it out. If the appliance has several circuits, work it out per circuit.',
   'maintenance.plan': 'Plan a work order',
   'maintenance.plan.title': '{task}: {name}',
   'maintenance.planned': 'Work order made for {date}.',
@@ -8879,6 +9018,8 @@ export const pagesEn = {
   'maintenance.visit.findings': 'What was checked, found or done',
   'maintenance.visit.reportBy':
     'Whoever did this visit reports it to the Flemish energy agency by {date}, in its own web application. Flie does not send it.',
+  'maintenance.visit.reportByBrussels':
+    'Send the certificate of this visit to Brussels Environment by {date}: through EPB-Desk, or by e-mail for solid fuel. Flie does not send it.',
   'maintenance.visit.markReported': 'Reported today',
   'maintenance.visit.reported': 'Noted as reported on {date}',
   'maintenance.visit.undoReported': 'Not reported after all',
@@ -8895,8 +9036,9 @@ export const pagesEn = {
   'maintenance.copy.title': 'Copy for the owner or manager of the installation',
   'maintenance.copy.company': 'Company',
   'maintenance.copy.missing': 'Not recorded: fill in by hand',
+  'maintenance.copy.loss': 'Relative leak loss this calendar year, up to this visit',
   'maintenance.copy.note':
-    'Made from what the company recorded. In Flanders the cooling company also works out the relative leak loss after each top-up (VLAREL, art. 53/7); Flie does not, so it is not stated here.',
+    'Made from what the company recorded. The relative leak loss counts only the top-ups that are in Flie, and uses the recorded charge.',
   'maintenance.error.future': 'Choose today or an earlier day.',
   'maintenance.error.kind':
     'An appliance with visits stays a boiler, or stays cooling. Remove the visits first.',
@@ -9561,7 +9703,7 @@ export const pagesEn = {
     'Open the statement file of your bank and see which invoice each payment is for.',
   'bankFile.choose': 'Statement file of your bank',
   'bankFile.chooseHint':
-    'A CODA file or a camt.053 file (XML). Your online banking can make one, or ask your bank.',
+    'A CODA file or a camt.053 file (XML). Your online banking can make one, or ask your bank. A CSV file works too, once you check its columns.',
   'bankFile.private':
     'The file stays on this device and is gone when you leave the page. Flie shows no account numbers and keeps none. Only a payment you record is stored, with its day and amount.',
   'bankFile.payments': 'Money that came in',
@@ -9586,11 +9728,32 @@ export const pagesEn = {
   'bankFile.typed': 'Somebody may have typed this payment already: see {number}.',
   'bankFile.reused': 'Somebody recorded this payment meanwhile. The list is up to date again.',
   'bankFile.problem.not-a-statement':
-    'This is not a CODA or camt.053 file. Ask your bank for one of these.',
+    'This is not a CODA, camt.053 or CSV file with column names. Ask your bank for one of these.',
   'bankFile.problem.damaged':
     'The file is not complete or its totals are wrong. Download it again from your bank.',
   'bankFile.problem.not-euro': 'The account in this file is not in euro.',
   'bankFile.problem.too-large': 'The file is larger than 10 MB. Download a shorter period.',
+  'bankCsv.title': 'Which column is what?',
+  'bankCsv.hint':
+    'Every bank makes its CSV file in its own way. Flie chose columns by their names. Check them with the payments below.',
+  'bankCsv.column.day': 'Day',
+  'bankCsv.column.amount': 'Amount that came in',
+  'bankCsv.column.payer': 'Name of the payer',
+  'bankCsv.column.text': 'Message',
+  'bankCsv.column.moreText': 'Second message',
+  'bankCsv.column.currency': 'Currency',
+  'bankCsv.column.status': 'Status',
+  'bankCsv.noColumn': 'Not in the file',
+  'bankCsv.nameless': 'Column {number}',
+  'bankCsv.preview': 'Payments that came in with these columns: {count}. The first ones:',
+  'bankCsv.unsigned':
+    'This column has no negative amounts. If it also holds money that went out, do not go on: choose the column with only money that came in, or use a CODA or camt.053 file.',
+  'bankCsv.noCurrency': 'Without a currency column, Flie reads every amount as euro.',
+  'bankCsv.confirm': 'The columns are right',
+  'bankCsv.problem.columns': 'Choose the columns with the day and the amount.',
+  'bankCsv.problem.csv-day': 'Flie cannot read “{value}” as a day. Choose another column.',
+  'bankCsv.problem.csv-amount':
+    'Flie cannot tell which amount “{value}” is. Choose another column, or use a CODA or camt.053 file.',
   'paymentFile.title': 'Payment file for the bank',
   'paymentFile.hint': 'Tick the invoices you want to pay and make one file with all the transfers.',
   'paymentFile.never':
@@ -9802,6 +9965,44 @@ export const pagesEn = {
   'acceptance.doc.repairBy': 'The contractor resolves the reservations by: {date}',
   'acceptance.doc.signClient': 'Signature of the customer',
   'acceptance.doc.signContractor': 'Signature of the contractor',
+  'acceptanceRecords.title': 'Acceptance records',
+  'acceptanceRecords.hint':
+    'For the whole works, or per phase or building. A record does not change afterwards; remove a wrong one and make another. Flie gives it no legal effect.',
+  'acceptanceRecords.none': 'No record yet.',
+  'acceptanceRecords.whole': 'The whole works',
+  'acceptanceRecords.record': 'Acceptance record as kept',
+  'acceptanceRecords.open': 'Show the record',
+  'acceptanceRecords.use': 'Use this day above',
+  'acceptanceRecords.outcome': 'Result',
+  'acceptanceRecords.outcome.without': 'Accepted',
+  'acceptanceRecords.outcome.with': 'Accepted with reservations',
+  'acceptanceRecords.outcome.refused': 'Refused',
+  'acceptanceRecords.says.without': 'The customer accepts the works without reservations.',
+  'acceptanceRecords.says.with': 'The customer accepts the works with these reservations:',
+  'acceptanceRecords.says.refused': 'The customer refuses the acceptance, because:',
+  'acceptanceRecords.paper': 'signed on paper, as the office recorded it',
+  'acceptanceRecords.screen': 'signed on the screen',
+  'acceptanceRecords.signedAt': 'Signed on {time}.',
+  'acceptanceRecords.digest': 'Check code: {digest}',
+  'acceptanceRecords.day': 'Day of the joint visit: {date}',
+  'acceptanceRecords.visit': 'Day of the joint visit',
+  'acceptanceRecords.new': 'Make a record',
+  'acceptanceRecords.part': 'Phase or building',
+  'acceptanceRecords.partHint': 'Leave it empty for the whole works.',
+  'acceptanceRecords.reason': 'Reason of the refusal',
+  'acceptanceRecords.snags': 'Open snags to name in the record',
+  'acceptanceRecords.toSign': 'Sign on this screen',
+  'acceptanceRecords.fromPaper': 'Save: signed on paper',
+  'acceptanceRecords.noKey':
+    'Signing on the screen needs the key that encrypts personal data. An administrator of the installation sets it.',
+  'acceptanceRecords.check': 'Read this together, then sign',
+  'acceptanceRecords.name': 'Name',
+  'acceptanceRecords.privacy':
+    'The company keeps both names and signatures encrypted with this project, as proof of the acceptance. An administrator can delete them.',
+  'acceptanceRecords.missing': 'Both names and both signatures are needed.',
+  'acceptanceRecords.back': 'Back to the form',
+  'acceptanceRecords.confirmRemove':
+    'Remove this record, with its signatures? This cannot be undone.',
   'afterSales.title': 'Complaints and repairs',
   'afterSales.hint': 'What customers report after handover, what happens next and by when.',
   'afterSales.off': 'The company does not keep complaints and repairs in Flie.',
@@ -10967,12 +11168,16 @@ export const pagesEn = {
     '{site}, {days}: the customer can withdraw until {until} and no written request to start is recorded.',
   'early.planLine.information':
     '{site}, {days}: the customer can withdraw until {until} or later, and no day is recorded for the withdrawal information. Without it, a customer who withdraws pays nothing for this work, even after asking to start early.',
+  'early.planLine.never-informed':
+    '{site}, {days}: no day is recorded for the withdrawal information, so the customer can withdraw until {until}. If they do, they pay nothing for this work. Give them the information now: they then have fourteen days left from that day.',
   'early.planNote':
     'You can plan and work these days. If the customer withdraws without having asked for the early start in writing, they pay nothing for that work. The page to sign is on the quotation.',
   'ready.code.early-start':
     'The customer can withdraw until {until} and has not asked in writing to start. Print the request (Economic Law Code, art. VI.65, § 2). Not checked by a specialist.',
   'ready.code.early-start-uninformed':
     'The customer can withdraw until {until} or later, and no day is recorded for the withdrawal information. Without it, a customer who withdraws pays nothing for this work (Economic Law Code, art. VI.71, § 4). Not checked by a specialist.',
+  'ready.code.early-start-never-informed':
+    'No day is recorded for the withdrawal information, so the customer can withdraw until {until} and then pays nothing for this work. Give the information now: fourteen days are left from that day (Economic Law Code, arts. VI.68 and VI.71, § 4). Not checked by a specialist.',
   'early.source':
     'Economic Law Code, arts. VI.65, § 2, and VI.68 to VI.73. There is no official model for this request, and no specialist has checked the wording.',
   'early.paper.title': 'Request to start during the withdrawal period',
@@ -11534,6 +11739,9 @@ export const pagesEn = {
   'visitsBy.dueOn': 'Last day',
   'visitsBy.doneOn': 'Done on',
   'visitsBy.place': 'Where the proof is in Flie',
+  'visitsBy.item.snags': 'Which snag',
+  'visitsBy.item.equipment': 'Which inspection',
+  'visitsBy.item.none': 'Not one in particular',
   'visitsBy.place.none': 'Nowhere',
   'visitsBy.place.dossier': 'The site’s inspection dossier',
   'visitsBy.place.equipment': 'Equipment inspections',
@@ -11939,6 +12147,12 @@ export const pagesEn = {
     '{count} hazardous products in use without a safety data sheet, or without an answer about diisocyanates',
   'officeReminder.products.one':
     '1 hazardous product in use without a safety data sheet, or without an answer about diisocyanates',
+  'officeReminder.register':
+    '{site}: {count} waste removals of an earlier month with empty columns in the Flemish register',
+  'officeReminder.register.one':
+    '{site}: 1 waste removal of an earlier month with empty columns in the Flemish register',
+  'officeReminder.registerMore':
+    'Waste removals with empty register columns, on other sites: {count}',
   'officeReminder.receipts.one': '{site}: 1 waste removal without a receipt recorded',
   'officeReminder.receiptsMore':
     'Waste removals without a receipt recorded on other sites: {count}',
@@ -12360,6 +12574,30 @@ export const pagesEn = {
     'This letter was written on another day. Reload the page and write it again, with today’s date.',
   'letterMail.error.other-provider':
     'The installation now uses another e-mail service. Write the letter again.',
+  'customerDefects.title': 'Report a defect',
+  'customerDefects.received': 'received',
+  'customerDefects.inProgress': '{company} is working on it',
+  'customerDefects.done': 'done',
+  'customerDefects.notTakenOn': 'not taken on; ask {company} why',
+  'customerDefects.where': 'Where',
+  'customerDefects.choose': 'Choose a place',
+  'customerDefects.note': 'What is wrong?',
+  'customerDefects.hint':
+    'Describe what you see and in which room. {company} reads it and contacts you. For danger, such as a gas smell, call for help at once.',
+  'customerDefects.send': 'Send to the office',
+  'customerDefects.sent': 'The office has your report.',
+  'customerDefects.tooMany':
+    'Ten of your reports are still open, or the list is full. Contact the office.',
+  'afterSales.byCustomer': 'reported by customer {name}',
+  'choices.customerDefects.title': 'Defects reported by customers',
+  'choices.customerDefects.question': 'Can customers report a defect from their own area?',
+  'choices.customerDefects.off': 'No: they call or write',
+  'choices.customerDefects.on': 'Yes: each report opens a complaint file',
+  'choices.customerDefects.what':
+    'A customer with access to a project describes what is wrong. It opens a file under Complaints and repairs, so that choice must be Yes too. The customer sees their own words and how far it is, never your notes or the reason why you refused. Flie says nothing to them about a guarantee and sends no message. Their words go with the file, or when you erase the customer; the file itself then stays, so correct it or remove it if it still names them.',
+  'choices.customerDefects.law':
+    'No law asks for this. A report here may count as a notice of a defect, so look at the list often. An AI reading; no lawyer checked it.',
+  'choices.customerDefects.link': 'Open complaints and repairs',
   'choices.letterMails.title': 'Letters by e-mail',
   'choices.letterMails.question': 'Can administrators e-mail letters from Flie?',
   'choices.letterMails.off': 'No: the office prints or copies them',

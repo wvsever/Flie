@@ -25,6 +25,8 @@ test('an administrator reads the draft, completes it and downloads it in Dutch',
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download to edit' }).click();
   expect((await download).suggestedFilename()).toBe('flie-privacy-workers-nl.html');
+  await page.getByLabel('Paper', { exact: true }).selectOption('customers');
+  await expect(paper).toContainText('Privacyverklaring voor klanten');
 });
 
 test('the log shows the last day to answer, and is off again without losing a line', async ({

@@ -52,7 +52,7 @@ describe('ProjectHandover (BC40)', () => {
       workOrders: [{ id: 'o1', title: 'Roof', plannedOn: '2026-12-01', state: 'accepted' }],
     });
     await settle(fixture);
-    http.expectOne('/api/v1/work-orders/o1/photos').flush({ photos: [{}, {}] });
+    http.expectOne('/api/v1/work-orders/o1/photos').flush({ photos: [{ id: 'f1' }, { id: 'f2' }] });
     await settle(fixture);
     http.expectOne('/api/v1/projects/p1/handover-shares').flush({ shares: [], receipts: [] });
     await settle(fixture);
@@ -156,6 +156,76 @@ describe('ProjectHandover (BC40)', () => {
     await finish(undefined, { documents: [], ready: false });
     expect(root().querySelector('#document-file')).toBeNull();
     expect(root().textContent).toContain('first set the key that encrypts files');
+  });
+
+  it('puts documents, photos and signatures in one download, as ticked (ADR 0195)', async () => {
+    let saved: Blob | undefined;
+    vi.spyOn(URL, 'createObjectURL').mockImplementation((blob) => {
+      saved = blob as Blob;
+      return 'blob:synthetic';
+    });
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+    const id = '0f0e0d0c-0b0a-4908-8706-050403020100';
+    await finish(undefined, {
+      documents: [
+        {
+          id,
+          kind: 'product',
+          title: 'Roof boards',
+          part: null,
+          contentType: 'application/pdf',
+          sizeBytes: 1,
+          addedAt: '2026-12-03T10:00:00Z',
+        },
+      ],
+      ready: true,
+    });
+    const build = async (): Promise<void> => {
+      must(root().querySelector<HTMLButtonElement>('flie-file-bundle button')).click();
+      await settle(fixture);
+    };
+    const bytes = new ArrayBuffer(1);
+    await build();
+    const signature = {
+      signerName: 'Dana (demo)',
+      strokes: '1,1 2,2',
+      signedAt: '2026-12-02T09:00:00Z',
+    };
+    http.expectOne('/api/v1/work-orders/o1/signatures').flush({
+      signatures: [
+        { ...signature, current: true },
+        { ...signature, signerName: 'Earlier (demo)', current: false },
+      ],
+    });
+    await settle(fixture);
+    for (const url of [
+      `/api/v1/project-documents/${id}/file`,
+      '/api/v1/work-orders/o1/photos/f1',
+      '/api/v1/work-orders/o1/photos/f2',
+    ])
+      http.expectOne(url).flush(bytes);
+    await settle(fixture);
+    const all = await must(saved).text();
+    for (const name of [
+      'dossier.csv',
+      'files.csv',
+      'documents/Roof boards',
+      'photos/2026-12-01 Roof/01',
+      'photos/2026-12-01 Roof/02',
+      'signatures/2026-12-01 Roof.svg',
+      'Dana (demo), 2 Dec 2026',
+    ])
+      expect(all).toContain(name);
+    expect(all).not.toContain('Earlier (demo)');
+
+    must(root().querySelector<HTMLInputElement>('#bundle-photos')).click();
+    must(root().querySelector<HTMLInputElement>('#bundle-signatures')).click();
+    await settle(fixture);
+    await build();
+    http.expectOne(`/api/v1/project-documents/${id}/file`).flush(bytes);
+    await settle(fixture);
+    expect(await must(saved).text()).not.toContain('Dana (demo)');
+    vi.restoreAllMocks();
   });
 
   it('compares an earlier file on the device', async () => {
