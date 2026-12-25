@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-90c00f98f58b1fc000169b85",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1ff93b67c13b4629059aa84c5377893bc3684525",
+  "startedAt": "2026-12-25T05:12:35Z",
+  "completedAt": "2026-12-25T05:22:48Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-climate-various-provisions-2025-12-12",
+      "sourceSha256": "6f1dedd32998682e49b4c0d5895cce7843d943bbb465ed3bd376732bb61dc01a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    }
+  ],
+  "assigned": [
+    "lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa",
+    "lk-8748ce22-93c8-4aee-b9c3-362b725f28fc"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10033 propositions, worktree at main 1ff93b67c13b with the 2 corrections and 4 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10033 records, 4351 edges, 0 errors, 0 dependency cycles, 62 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-9d82b3fe-dde6-4dc8-9cd8-b8a7c95f8cae and validate.history fr-5061ff65-4a45-46a2-ada4-36c760b692ed",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 6 records at main 1ff93b67c13b, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-90c00f98f58b1fc000169b85, fence 2720 (scope improvement:lp-b1596bb418c51c2d51979892), routed by improvement.plan fr-8a365313-495f-44fd-a8bb-9c0deb72d044. Findings handled: Opus FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b of lp-b1596bb418c51c2d51979892; all MAJOR and MINOR findings resolved, none dismissed. lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa corrected (250 MWh exemption reference years per the amending decree; in-service date). lk-8748ce22-93c8-4aee-b9c3-362b725f28fc split into lk-8a4d1789-3d32-43f0-b17a-0ff527914e45, lk-8bfdafae-308a-4750-ae2c-90497422f201, lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c and lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170 (review null, no secondOpinions). No typed edge in the corpus points to lk-8748ce22-93c8-4aee-b9c3-362b725f28fc. Twin check: lk-07983445-3234-4059-8f52-dec13f724d77 (art. 6.7.3) does not share the defect, since its Codex sixth paragraph already reads the years before first exceedance; it keeps its MINOR art. 6.7.1 remark (REMARKS route, not edited).",
+  "items": [
+    {
+      "propositionId": "lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa",
+      "inputSha256": "c5f1013c4ef0cc08adb0718e8877191a4e1c1bc06294b84d700e3f62d6ae8388",
+      "outputSha256": "bdfbf1ffaa15aa2284afdd133a1193d902bd7ca6b032108d0ad722ae6241e5aa",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f1] The exception says that for the 250 MWh cohort 'the text does not say which year' the three preceding calendar years precede. The binding amending act, BVR of 12 December 2025 on various energy and climate provisions (archived, Gazette 29 December 2025), art. 50, 2°, replaces in art. 6.7.8, § 1, sixth paragraph, the words 'voorafgaande kalenderjaren' each time ('telkens') by 'kalenderjaren voorafgaand aan het kalenderjaar waarin de drempel, vermeld in het eerste lid, voor het eerst werd overschreden'; art. 50, 2° is not among the provisions art. 95 leaves to a ministerial date. The Codex consolidation (version 1536390 and the 7 January 2027 consolidation) applied that replacement only to the 100 MWh sentence, so the quoted e4 wording is an apparent consolidation omission. The record presents an ambiguity that the binding text resolves (three years before the year of first exceedance of 250 MWh), which changes how the exemption is computed.",
+          "proposedCorrection": "Cite art. 50, 2° and 3° and art. 95 of the BVR of 12 December 2025 as evidence; state that under the amending act the 250 MWh exemption, like the 100 MWh one, looks at the three calendar years before the year in which the threshold was first exceeded; record that the Codex consolidation still shows 'drie voorafgaande kalenderjaren' in the first sentence and that the amending act, not the consolidation, governs; keep the in-force date of art. 50, 2° as stated in the archive (not expressly set) rather than inventing one.",
+          "resolutionNote": "Accepted; reviewer b's PASS (which called the reference year unclear) is not followed because the binding amending text settles it. Art. 50 of the archived BVR of 12 December 2025 amends art. 6.7.8 (p-0bafbd0b0b0c446002e9ae33), and its 2° replaces in § 1, sixth paragraph, 'voorafgaande kalenderjaren' each time ('telkens') by 'kalenderjaren voorafgaand aan het kalenderjaar waarin de drempel, vermeld in het eerste lid, voor het eerst werd overschreden'. Counting paragraphs in Codex version 1536390 (p-35c601bef69a7465d227c02c), the sixth paragraph is the one holding e4-e6, and its first sentence still reads 'drie voorafgaande kalenderjaren'; the 7 January 2027 consolidation (p-55cacae7b59adecd3f1796a1) reads the same. Quoted as e9 and e10; the exception now states the years before the year of first exceedance, records the consolidation wording and follows the amending act. Art. 95 (p-b89442a12d13b6d0558daa94) leaves only art. 50, 4° to a ministerial date; the Codex shows art. 50 with no dates, so the limitation keeps the application date of art. 50, 2° UNKNOWN, with no invented date, and keeps any later unarchived change UNKNOWN.",
+          "resolutionEvidence": [
+            "e4",
+            "e9",
+            "e10",
+            "p-0bafbd0b0b0c446002e9ae33",
+            "p-b89442a12d13b6d0558daa94",
+            "p-55cacae7b59adecd3f1796a1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f2] As for the general rule, when panels count as 'in dienst genomen' follows from art. 6.7.1, third paragraph (notification date), which the record does not mention.",
+          "proposedCorrection": "Add a limitation pointing to art. 6.7.1, third paragraph.",
+          "resolutionNote": "Accepted. Energiebesluit art. 6.7.1 (Codex version 1536382 from 8 January 2026, p-526ebff5237d81539f6cb1ae), third paragraph, defines the in-service date as the date of the admissible and declared-complete notification of the operational installation to the grid operators listed, or else the date on the admissible VREG notification. Quoted as e11 and e12 and added as a timing entry (instead of only a limitation).",
+          "resolutionEvidence": ["e11", "e12", "p-526ebff5237d81539f6cb1ae"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35c601bef69a7465d227c02c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a154499f549e6c2870b58841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bafbd0b0b0c446002e9ae33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526ebff5237d81539f6cb1ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b89442a12d13b6d0558daa94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55cacae7b59adecd3f1796a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6a2c4a6091e53abfb32bbdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a2e55cb8ab5767c3b34ff35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Energiebesluit arts. 6.7.3 and 6.7.8 in the versions in force before 16 April 2026 and any amending act after the decree of 12 December 2025: not archived.",
+        "Entry-into-force date of art. 50, 2° of the decree of 12 December 2025: not expressly stated in the archived text."
+      ],
+      "notes": "LR5 improvement 2026-12-25: 250 MWh exemption reference years stated per art. 50, 2° of the decree of 12 December 2025; art. 6.7.1, third paragraph, in-service date added as timing."
+    },
+    {
+      "propositionId": "lk-8748ce22-93c8-4aee-b9c3-362b725f28fc",
+      "inputSha256": "09e06dc7a8076cce4b431b86c86104ec74c39fb031d622063c9fbe5cb2485404",
+      "outputSha256": "36fa4dfed8cf79c7c0f0e3c29546d4a5e99498bdb40ba4275782c83267b09f33",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2", "e4", "e6"],
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins independently amendable rules of art. 13.4.7/1 with different triggers, consequences and actors: (1) § 1, first paragraph: VEKA may require a reporter who repeatedly makes errors to pass an exam within a set period, failing which the reporter is suspended until passing; (2) § 1, second paragraph, first sentence: VEKA may suspend for a period it sets or permanently withdraw the recognition of a reporter showing manifest incompetence, not meeting recognition conditions or breaching art. 11.1.6/1, § 1, second paragraph; (3) Flemish Government powers (exam before lifting a suspension; additional conditions for lifting), a different actor; (4) § 2: the reporter's appeal to the minister with a deemed-granted rule. The title and 'reference' kind do not identify any one rule.",
+          "proposedCorrection": "Split into at least: the repeated-error exam and automatic suspension (§ 1, first paragraph); the suspension/withdrawal grounds (§ 1, second paragraph, first sentence, with the art. 11.1.6/1 incompatibilities as condition); the Government's delegated powers on lifting a suspension (§ 1, second paragraph, second sentence, and fourth paragraph); and the appeal to the minister (§ 2). Carry the legal-person extension (third paragraph, with its UNKNOWN natural persons) into the two sanction records. Keep this record as SPLIT history.",
+          "resolutionNote": "Accepted (both reviewers agree; the binding text confirms four rules with different triggers, actors and consequences in art. 13.4.7/1, Codex version 1540877: § 1 first paragraph, § 1 second paragraph first sentence, § 1 second paragraph second sentence with the fourth paragraph, and § 2). Split into lk-8a4d1789-3d32-43f0-b17a-0ff527914e45 (§ 1, first paragraph, with the third-paragraph legal-person rule), lk-8bfdafae-308a-4750-ae2c-90497422f201 (§ 1, second paragraph, first sentence, with the art. 11.1.6/1, § 1, second paragraph incompatibilities as condition and the legal-person rule), lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c (Flemish Government powers on lifting a suspension) and lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170 (§ 2 appeal and deemed grant). Each successor quotes the original's evidence (two quotations shortened to one sentence of e2) and carries SPLIT_FROM; this record is SPLIT with successorIds and keeps its content and history.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e6",
+            "e7",
+            "e8",
+            "p-e3a5f79baf5c9e7e478f5bfe",
+            "p-9c18a48977803fd916414ca1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e4", "e6", "e7", "e8"],
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins at least four independently amendable rules of art. 13.4.7/1 with different triggers, actors and consequences: (1) VEKA may require a reporter who repeatedly makes errors to pass an examination, with suspension until passing (§ 1, first paragraph); (2) VEKA may suspend or permanently withdraw the recognition of a reporter for manifest incompetence, non-compliance with recognition conditions or acts contrary to art. 11.1.6/1, § 1, second paragraph (§ 1, second paragraph, first sentence); (3) the Flemish Government powers to set cases requiring an examination before a suspension is lifted and to attach further conditions to lifting it (§ 1, second paragraph, second sentence, and fourth paragraph); and (4) the appeal to the minister within thirty days with a thirty-day decision period and deemed grant (§ 2), a separate procedural rule with the minister as actor.",
+          "proposedCorrection": "Retain this record as SPLIT history and create atomic successors: the examination requirement for repeated errors (with the legal-person rule of § 1, third paragraph); the suspension/withdrawal grounds (with the art. 11.1.6/1 incompatibilities as condition and the legal-person rule); the appeal and deemed-grant rule of § 2; and the Government powers as delegated powers (or as limitations of the first two). Give each a title naming the article, paragraph and Codex version 1540877.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviewers agree; the binding text confirms four rules with different triggers, actors and consequences in art. 13.4.7/1, Codex version 1540877: § 1 first paragraph, § 1 second paragraph first sentence, § 1 second paragraph second sentence with the fourth paragraph, and § 2). Split into lk-8a4d1789-3d32-43f0-b17a-0ff527914e45 (§ 1, first paragraph, with the third-paragraph legal-person rule), lk-8bfdafae-308a-4750-ae2c-90497422f201 (§ 1, second paragraph, first sentence, with the art. 11.1.6/1, § 1, second paragraph incompatibilities as condition and the legal-person rule), lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c (Flemish Government powers on lifting a suspension) and lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170 (§ 2 appeal and deemed grant). Each successor quotes the original's evidence (two quotations shortened to one sentence of e2) and carries SPLIT_FROM; this record is SPLIT with successorIds and keeps its content and history.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e6",
+            "e7",
+            "e8",
+            "p-e3a5f79baf5c9e7e478f5bfe",
+            "p-9c18a48977803fd916414ca1"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f2] The title does not name the article, paragraph or version (art. 13.4.7/1, Codex version from 21 March 2026), unlike the other corrected records.",
+          "proposedCorrection": "Name Energy Decree art. 13.4.7/1 and the version in the successor titles.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Each successor title names Energy Decree art. 13.4.7/1, the paragraph(s) and the version from 21 March 2026 (Codex 1540877); the original keeps its title as SPLIT history.",
+          "resolutionEvidence": [
+            "e1",
+            "e6",
+            "p-e3a5f79baf5c9e7e478f5bfe",
+            "p-9c18a48977803fd916414ca1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c18a48977803fd916414ca1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab220046569b68baec21c40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce289a8c65f644aa07002043",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-794cdb4818d644fb950addef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4ac82810b81b45132459c17",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending decrees behind the Energy Decree art. 13.4.7/1 version from 21 March 2026: not archived, so transitional rules are unread.",
+        "Energy Decree art. 1.1.3, 127° in versions before 13 August 2026: not archived.",
+        "Energiebesluit provisions on reporters' recognition conditions and on any use of the Government powers of art. 13.4.7/1: not read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-8a4d1789-3d32-43f0-b17a-0ff527914e45, lk-8bfdafae-308a-4750-ae2c-90497422f201, lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c and lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170; original marked SPLIT. No record in the corpus has a typed relationship to lk-8748ce22-93c8-4aee-b9c3-362b725f28fc.",
+      "successorIds": [
+        "lk-8a4d1789-3d32-43f0-b17a-0ff527914e45",
+        "lk-8bfdafae-308a-4750-ae2c-90497422f201",
+        "lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c",
+        "lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170"
+      ]
+    }
+  ]
+}

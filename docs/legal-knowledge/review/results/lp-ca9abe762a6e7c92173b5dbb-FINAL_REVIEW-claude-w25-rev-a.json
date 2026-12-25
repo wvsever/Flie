@@ -1,0 +1,865 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ca9abe762a6e7c92173b5dbb",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+  "startedAt": "2026-12-25T01:58:24Z",
+  "completedAt": "2026-12-25T02:07:48Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    },
+    {
+      "sourceId": "flemish-energy-climate-various-provisions-2025-12-12",
+      "sourceSha256": "6f1dedd32998682e49b4c0d5895cce7843d943bbb465ed3bd376732bb61dc01a"
+    },
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    }
+  ],
+  "assigned": [
+    "lk-37e7279f-d1f8-4723-b71b-e666aec9fba3",
+    "lk-3b55890d-21e2-4d93-9178-207fb56cc615",
+    "lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8",
+    "lk-77df1db1-c8a7-47f9-9391-f72662287b27",
+    "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+    "lk-a9d363f1-98f7-4f42-b5a7-414d97c6654b",
+    "lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a",
+    "lk-b02d3e2f-6bbc-421d-bbd6-aa93226a180b",
+    "lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2",
+    "lk-c8fc7cc6-3b58-4232-8088-fde52a529511",
+    "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e",
+    "lk-ffc94f5c-fdc7-4a45-aae4-585209748dc7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-37e7279f-d1f8-4723-b71b-e666aec9fba3",
+      "inputSha256": "98d491a0362135ee44612a7869dd2de0abb03d3e8da3bdb4d0d82c174461c986",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "evidenceIds": ["e5"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "explanation": "The limitation says that no separate record states the art. 9.2.6/2 duty and that therefore no EXCEPTION_TO edge is set. That is wrong on current main: ACTIVE lk-fa710dd1-de81-4f31-94ea-a18eec06d186 states the art. 9.2.6/2 continuous-EPC duty (same passage p-5c69255d59a4c361b4c4bcc3, version 1483079) and already holds this same demolition exemption, with the same three cumulative conditions and notice content, in its exceptions (pointing to the now-SPLIT lk-c8fc7cc6). The exemption is thus stated twice without a link, and the record's statement about the graph is false. The legal content itself matches art. 9.2.6/2, third and fourth paragraphs, unchanged in the consolidation valid on 7 January 2027.",
+          "proposedCorrection": "Add EXCEPTION_TO lk-fa710dd1-de81-4f31-94ea-a18eec06d186 (current digest ca0ab2cc68ce04c0cff40273c2bacd6ea7f728d7a9464b8b7f75bf838301a174) and replace the limitation sentence 'no separate record states the art. 9.2.6/2 duty itself, so no EXCEPTION_TO edge is set'; let lk-fa710dd1 point to this record instead of lk-c8fc7cc6. If the corpus prefers the pattern used for art. 9.2.6/3 (exemption held only in the duty record lk-25e7344b), merge this record into lk-fa710dd1 instead and keep lk-fa710dd1."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-699d0fa4901312a54e95c50f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8eba2b4a4bbfa5b893cef2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a9d0797067bf081011ca16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-569dcc2389984bb5ff880e98",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial rules on the form and content of the VEKA demolition notice: none archived (not read)."
+      ],
+      "attestation": {
+        "propositionSha256": "98d491a0362135ee44612a7869dd2de0abb03d3e8da3bdb4d0d82c174461c986",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Owner-side Flemish EPC duty: binds a construction company as owner, real-right holder, erfpachter or opstalhouder of its own non-residential premises and is client information otherwise."
+      },
+      "notes": "Wording, conditions, dates and actor checked against art. 9.2.6/2 (version 1483079) and the consolidation valid on 7 January 2027 (same text). Only the graph statement is wrong."
+    },
+    {
+      "propositionId": "lk-3b55890d-21e2-4d93-9178-207fb56cc615",
+      "inputSha256": "4cecf488faad52b8da3e515e1ce91d9d593b4bd3574678d33f8f48c840277030",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b199b9e9b730f60da1ad9d9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b615a1f53346bd45a10ce8a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38995dfabb56c1b9aa0070b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7e8b69c236978988e8886e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d513a628d35a72b06873c154",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0e5b2721f2481c544cd412b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd5a135d2d3c7bd26bc6877e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French-language version of the Brussels decree of 31 March 2022 (not read); whether the RENOLUTION scheme still accepts applications (no archived source)."
+      ],
+      "attestation": {
+        "propositionSha256": "4cecf488faad52b8da3e515e1ce91d9d593b4bd3574678d33f8f48c840277030",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Brussels premium procedure of the contractor's customer; relevant to a construction company as information for clients, not as its own duty."
+      },
+      "notes": "Art. 16, §§ 1-2 match the archived Justel text and its December 2026 recopy word for word (identical text); art. 14 and art. 13, last paragraph are correctly kept separate; art. 23 sets entry into force on 31 March 2022. No other ACTIVE record states art. 16."
+    },
+    {
+      "propositionId": "lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8",
+      "inputSha256": "b90da4f63477c006f176e7c94cce4ec18c0dd9798f18e6e8bcbc919aa5d664b4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b199b9e9b730f60da1ad9d9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b615a1f53346bd45a10ce8a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38995dfabb56c1b9aa0070b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d513a628d35a72b06873c154",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0e5b2721f2481c544cd412b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd5a135d2d3c7bd26bc6877e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b90da4f63477c006f176e7c94cce4ec18c0dd9798f18e6e8bcbc919aa5d664b4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "Brussels premium procedure of the contractor's customer; relevant to a construction company as information for clients, not as its own duty."
+      },
+      "notes": "Historical SPLIT record: lifecycle SPLIT with successors lk-afcdf027 (art. 12, § 1) and lk-3b55890d (art. 16), which together cover its content; the original text is kept for history and is not a current statement. Its quotes match the archived art. 12, § 1 and art. 16. Attested non-blind: listed in knownReviewExposure."
+    },
+    {
+      "propositionId": "lk-77df1db1-c8a7-47f9-9391-f72662287b27",
+      "inputSha256": "4a1f4ba32300f4082e18c8318e86c2b7fe09919d0125d8da7997dbf78b95f0b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-26c8c70646ccbcfd45e8f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c53cbccebb173cf83853ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e956ed625d2f1066054af21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-afe34239-0d12-42db-ba41-5d4e4e117c63": "161991a382d438a971eb115a77401642a261d64e9c659e46a33bbe93ad12fbde"
+      },
+      "unreadSources": [
+        "Ministerial rules on the form and content of the VEKA demolition notice: none archived (not read)."
+      ],
+      "attestation": {
+        "propositionSha256": "4a1f4ba32300f4082e18c8318e86c2b7fe09919d0125d8da7997dbf78b95f0b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Owner-side Flemish EPC duty: binds a construction company as owner, real-right holder, erfpachter or opstalhouder of its own non-residential premises and is client information otherwise."
+      },
+      "notes": "Art. 9.2.7/3, fourth and fifth paragraphs (version 1508363) unchanged in the consolidation valid on 7 January 2027. EXCEPTION_TO lk-afe34239 read and bound; that duty record summarises the exemption and still points to the SPLIT original lk-c8fc7cc6 (an edit for that record, not this one)."
+    },
+    {
+      "propositionId": "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+      "inputSha256": "d1c67e52d436362b1a09604c337c7e6092195f31cbde469f36a682d59603dff7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN",
+          "explanation": "The record states the cavity-wall rules of the ministerial decree of 26 June 2025 as an unqualified obligation. That decree applies only to premium applications made from 1 July 2025 (art. 8 in force; art. 7 keeps the 2022 decree for earlier applications) and it is repealed by art. 7 of the ministerial decree of 25 February 2026, whose art. 8 keeps it only for applications made before 1 March 2026. The application window appears only in a limitation; title, conditions and timing give no date limit and no legalValidity, so the record reads as current law on 25 December 2026, while new applications follow the 2026 decree (stated in lk-243bac97-6d47-4970-8f25-32ddf403b652). The corpus marks such records in the title (for example lk-8751857c, 'historical, for applications before 1 July 2025').",
+          "proposedCorrection": "Mark the record as historical in the title ('for premium applications made from 1 July 2025 to 28 February 2026'), add that window as a condition or timing entry with art. 8 and art. 7 of the 2025 decree and arts. 7-8 of the 2026 decree (p-5a4c2e1b8e259c7b110d8d88, p-785b981678b3fbf508619d1c) as evidence, and refer to lk-243bac97 for later applications."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0d82d27d97c82f95c9bc70f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68bbcc3e8af818211a685ced",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-caf03d8689a4368b86adcbd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30ed0be3a58bfa7ee522a6b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f17fbb8c135a9fc34ddc1a14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bacfb937ffb253147e8ab90c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-366ffa492b817df8c66ea865",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 1 February 2018 and STS 71-1 (not archived).",
+        "Flemish Government decree of 4 February 2022 (single desk), art. 3, second paragraph, 7° (not read)."
+      ],
+      "attestation": {
+        "propositionSha256": "d1c67e52d436362b1a09604c337c7e6092195f31cbde469f36a682d59603dff7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "Technical conditions a contractor's customer must meet for a Flemish insulation premium; relevant to an insulation contractor that signs the attestation."
+      },
+      "notes": "Art. 2, 2°, a)-i) and art. 1, 2°-3° quotes are exact and complete against the archived Gazette text. Attested non-blind: listed in knownReviewExposure."
+    },
+    {
+      "propositionId": "lk-a9d363f1-98f7-4f42-b5a7-414d97c6654b",
+      "inputSha256": "f379d78f9e7e945119f75f4b14ed9798b14b1ef1c8dfa21e6119f5c7bb73f7fa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "explanation": "Art. 9.3.2 (version from 1 September 2026, unchanged on 7 January 2027) derogates from art. 9.3.1 as a whole: non-residential buildings demolished within six years after the qualifying transfer or creation of the right are exempt from the renovation obligation, and creating or transferring a building right or long lease on the roof of a non-residential building is exempt from it; the minister may exempt temporary movable constructions (stated in lk-425dea07). This record states the § 4 renewable share with only the § 5 exception and neither states nor references these exemptions, although they remove the § 4 duty. The heritage exemption of art. 9.3.2, second paragraph covers only art. 9.3.1, §§ 1 and 2, so a protected monument transferred as a whole is not exempted from the § 4 share by that paragraph; the record should say so as a non-triggering boundary. The exemptions are stated only in the § 1 record lk-0e7f7f50, which this record does not name.",
+          "proposedCorrection": "Add exceptions citing art. 9.3.2, first and third paragraphs (demolition within six years; building right or long lease on the roof) and the ministerial temporary-construction exemption (lk-425dea07), state that the heritage exemption of the second paragraph covers §§ 1 and 2 only, not § 4, and cite p-bdb3ba48f2d6c801703815bc; add the actor rule of art. 9.3.3 (each of several owners, opstalhouders or erfpachters is bound)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c699504935b8857f61e03d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ac43d1d3c75426d279a6a0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-206f4c5b61a9c6a9f64ab63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9214ca26b4ce482ab2913d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-883972d4fd90e42815fdae35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b18e493c7d0b97d9fc585d83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-132934a9e08042275bd243ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-caa2b0e201a4be07a1c90333",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f067e729275b8acb1ee8d1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ec86d1ce22602657294b27b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dc7cccf9a5018b38f8f8b09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-323ca7fb1f20f3d0d02eb894",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial method for calculating the 5% renewable share (none archived)."
+      ],
+      "attestation": {
+        "propositionSha256": "f379d78f9e7e945119f75f4b14ed9798b14b1ef1c8dfa21e6119f5c7bb73f7fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Owner-side Flemish EPC duty: binds a construction company as owner, real-right holder, erfpachter or opstalhouder of its own non-residential premises and is client information otherwise."
+      },
+      "notes": "§ 4 wording, deed date and six-year term are correct (version 1546003, same in the consolidation valid on 7 January 2027); guidance ('or label E') is kept as guidance."
+    },
+    {
+      "propositionId": "lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a",
+      "inputSha256": "9a5e87ecfcd2533260fad27bde956e60126601012718a409098691269c7960a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b199b9e9b730f60da1ad9d9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38995dfabb56c1b9aa0070b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b615a1f53346bd45a10ce8a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7e8b69c236978988e8886e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French-language version of the Brussels decree of 31 March 2022 (not read); whether the RENOLUTION scheme still accepts applications (no archived source)."
+      ],
+      "attestation": {
+        "propositionSha256": "9a5e87ecfcd2533260fad27bde956e60126601012718a409098691269c7960a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Brussels premium procedure of the contractor's customer; relevant to a construction company as information for clients, not as its own duty."
+      },
+      "notes": "Art. 12, § 1 and art. 13, last paragraph match the archived text and its December 2026 recopy. Art. 23 (entry into force 31 March 2022; applies to applications filed from then and to invoices dated 2022 or later) does not change the twelve-month rule for current invoices. No other ACTIVE record states art. 12, § 1."
+    },
+    {
+      "propositionId": "lk-b02d3e2f-6bbc-421d-bbd6-aa93226a180b",
+      "inputSha256": "3d89704555abb86627793273999070adbf406bfa21f337ac8b0e3c846b9094e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "explanation": "The deferral derogates from the PV duties stated in ACTIVE lk-07983445-3234-4059-8f52-dec13f724d77 (art. 6.7.3, § 1) and lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa (art. 6.7.8, § 1), but the record has no EXCEPTION_TO edge to either; those duty records only say that other records hold the art. 6.7.5 and 6.7.10 deferrals.",
+          "proposedCorrection": "Add EXCEPTION_TO edges to lk-07983445 (art. 6.7.5, § 1) and lk-3d38da12 (art. 6.7.10, § 1) with their current digests."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3684105e16f48011aa3ed40a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deda41d559a8b5b6a7f0934b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829ed911f692bebcb705ef0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24b2e2bc79c2d47c91312df3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94ef88f7259fac125f3fa6fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66a0edf05becc1915f8f41a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-119771e54b8b65bab1cd841a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e773deb8157133b692a88ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e19caa951e6b012c020bda2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ede52e90e3340a2fd650a4f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-853e4a6fec33740ad3118db2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f14b9d44b78a3a3a1099f55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3d89704555abb86627793273999070adbf406bfa21f337ac8b0e3c846b9094e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Owner-side Flemish EPC duty: binds a construction company as owner, real-right holder, erfpachter or opstalhouder of its own non-residential premises and is client information otherwise."
+      },
+      "notes": "Energiedecreet art. 7.7.3, § 1 (version 1540854, only archived version) and Energiebesluit arts. 6.7.5, § 1 and 6.7.10, § 1 (versions from 16 April 2026, same in the consolidation valid on 7 January 2027) read in full; quotes, terms, the appeal suspension and the unresolved interaction with the five-year cap are stated correctly. No duplicate record."
+    },
+    {
+      "propositionId": "lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2",
+      "inputSha256": "c4cf93a559ddb8de17efdc83083b2fbd1ce372ee2f95cb61d06cc2c88df40613",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4c699504935b8857f61e03d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ac43d1d3c75426d279a6a0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2163353dacfe20a89d31ad49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-206f4c5b61a9c6a9f64ab63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-883972d4fd90e42815fdae35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee957b3fdd557d6fbe00279c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-132934a9e08042275bd243ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f067e729275b8acb1ee8d1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ec86d1ce22602657294b27b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c4cf93a559ddb8de17efdc83083b2fbd1ce372ee2f95cb61d06cc2c88df40613",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Owner-side Flemish EPC duty: binds a construction company as owner, real-right holder, erfpachter or opstalhouder of its own non-residential premises and is client information otherwise."
+      },
+      "notes": "Historical SPLIT record: lifecycle SPLIT with successors lk-a9d363f1 (§ 4) and lk-ffc94f5c (§ 2, second paragraph, b)), which together cover its content; the label bands it lists (b): D 2023-2027, C 2028-2039, B 2040-2044, A from 2045) match art. 9.3.1, § 2. Not a current statement; the open exception findings are raised on the successors."
+    },
+    {
+      "propositionId": "lk-c8fc7cc6-3b58-4232-8088-fde52a529511",
+      "inputSha256": "c153b1563a1fd8c91a18c0691b25cc574a4ffed37442ff3bc018c6d1488f6b9c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c70646ccbcfd45e8f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d44efd78f554f65197013ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9214ca26b4ce482ab2913d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-206f4c5b61a9c6a9f64ab63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a9d0797067bf081011ca16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-569dcc2389984bb5ff880e98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e956ed625d2f1066054af21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dc7cccf9a5018b38f8f8b09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c153b1563a1fd8c91a18c0691b25cc574a4ffed37442ff3bc018c6d1488f6b9c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Owner-side Flemish EPC duty: binds a construction company as owner, real-right holder, erfpachter or opstalhouder of its own non-residential premises and is client information otherwise."
+      },
+      "notes": "Historical SPLIT record: lifecycle SPLIT with successors lk-37e7279f (art. 9.2.6/2) and lk-77df1db1 (art. 9.2.7/3); the art. 9.2.6/3 exemption is held in the exceptions of ACTIVE lk-25e7344b, as the lifecycle reason says. Not a current statement."
+    },
+    {
+      "propositionId": "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e",
+      "inputSha256": "f4c5e3333807e54ce79fc28dd0ce751d2e63ff7d5df88b5611dd0bb9c737ac60",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e5", "e7", "e8", "e9", "e10"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "explanation": "The record says that the earlier wording of Energiebesluit art. 9.4.1 is not archived and that the July 2026 wording must not be applied retroactively without that check. The amending acts are archived: art. 79 of the Flemish Government decree of 12 December 2025 (flemish-energy-climate-various-provisions-2025-12-12, codex start 8 January 2026) inserted chapter IV with art. 9.4.1 containing only the single-installation exemption, and art. 48 of the decree of 29 May 2026 (flemish-energy-climate-amending-decree-2026-05-29, in force on publication, Gazette of 10 July 2026, art. 69) added the second to fourth paragraphs: the summation of the nominal powers of connected generators, the ministerial calculation method, the duty-bearer (owner or real-right holder of the systems) and the presumption that the building owner owns them. So art. 9.4.1 did not exist on 31 December 2025, the exemption applies from 8 January 2026, and the actor, the summation condition and the presumption that the record states without a date apply only from 10 July 2026. Energiedecreet art. 11.1/1.2 itself names no duty-bearer.",
+          "proposedCorrection": "Replace 'earlier wording not archived' for art. 9.4.1 with its archived history (inserted from 8 January 2026 with the first paragraph only; paragraphs 2-4 from 10 July 2026), citing p-387e9b784799e5769207b266 and p-8ad35c8629c887f47aa568c6 with p-af3bdf0dcf39ffa497ece9d5; date the actor, the summation condition and the presumption from 10 July 2026; keep the versions of Energiedecreet art. 11.1/1.2 before 21 March 2026 as unknown."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-919799b66148ab8069308a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb4d0d876dfbd7e6d42cfe18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d44efd78f554f65197013ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44a619b4a2c3fb9d46eefa4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3e79ad7243c52a2bbc1ad26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c703115fa52a9af372800f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0b38dcce34c23d764697046",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-387e9b784799e5769207b266",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-902f3088e94cc27478f0cb8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ad35c8629c887f47aa568c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiedecreet art. 11.1/1.2 versions before 21 March 2026 and the act that introduced the archived version (not archived).",
+        "Ministerial calculation method for nominal power and ministerial BACS requirements (none archived)."
+      ],
+      "attestation": {
+        "propositionSha256": "f4c5e3333807e54ce79fc28dd0ce751d2e63ff7d5df88b5611dd0bb9c737ac60",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Owner-side Flemish EPC duty: binds a construction company as owner, real-right holder, erfpachter or opstalhouder of its own non-residential premises and is client information otherwise."
+      },
+      "notes": "Thresholds (290 kW, 70 kW from 31 December 2029), the four minimum capabilities and the guidance status of the Vlaanderen.be page are stated correctly."
+    },
+    {
+      "propositionId": "lk-ffc94f5c-fdc7-4a45-aae4-585209748dc7",
+      "inputSha256": "fa9b223b895da5dedc2551c2b132941d3d93e22173ef13cbf59ec849478dc7dd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "explanation": "Art. 9.3.2 (version from 1 September 2026, unchanged on 7 January 2027) exempts from art. 9.3.1, §§ 1 and 2 a non-residential building that is a protected monument, part of a protected townscape or listed in the established inventory of architectural heritage, so the § 2 label stated here does not apply to it; it also exempts from the whole renovation obligation buildings demolished within six years after the qualifying transfer and the creation or transfer of a building right or long lease on the roof, and lets the minister exempt temporary movable constructions (lk-425dea07). The record states only the § 3 option and the § 5 exception and neither states nor references these exemptions, which are held only in the § 1 record lk-0e7f7f50.",
+          "proposedCorrection": "Add exceptions citing art. 9.3.2, first to fourth paragraphs (heritage exemption from §§ 1 and 2, demolition within six years, roof building right or long lease, ministerial temporary-construction exemption in lk-425dea07) with p-bdb3ba48f2d6c801703815bc as evidence, and add the art. 9.3.3 actor rule (each of several holders is bound)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2163353dacfe20a89d31ad49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ac43d1d3c75426d279a6a0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c699504935b8857f61e03d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee957b3fdd557d6fbe00279c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b18e493c7d0b97d9fc585d83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-132934a9e08042275bd243ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-caa2b0e201a4be07a1c90333",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ec86d1ce22602657294b27b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dc7cccf9a5018b38f8f8b09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-323ca7fb1f20f3d0d02eb894",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "fa9b223b895da5dedc2551c2b132941d3d93e22173ef13cbf59ec849478dc7dd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Owner-side Flemish EPC duty: binds a construction company as owner, real-right holder, erfpachter or opstalhouder of its own non-residential premises and is client information otherwise."
+      },
+      "notes": "Label bands for point b) (D from 2023, C from 2028 and 2035, B from 2040, A from 2045) and the § 3 and § 5 rules match art. 9.3.1 (version 1546003) and the consolidation valid on 7 January 2027."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.5
+    }
+  ],
+  "notes": "Blind LR5 final review against the archived binding texts at the base commit. lk-6b2cdc8b and lk-992bb2c9 are attested non-blind (knownReviewExposure). Several records' own limitations name earlier review sessions; no review conclusion on these exact digests was read."
+}

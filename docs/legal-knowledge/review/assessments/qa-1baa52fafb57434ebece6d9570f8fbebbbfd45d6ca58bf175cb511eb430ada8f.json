@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-5572140c-b222-44ef-94a8-91695ede766a",
+  "propositionDigest": "ece29dcdeabc055a0938592645ca4929c0f849d03905e191de5ab7fddcba6f96",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-single-desk-premiums-decree-2022-02-04": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b",
+    "brussels-public-road-works-ordinance-2018-recopy-2026-12": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f",
+    "brussels-roadworks-delegation-ministerial-decree-2019-04-04": "ff0df0360598f44438dd44063f726fcf979ef7be5a88ce7fb63d9bda33d98faa",
+    "flemish-housing-code-government-decree-2021": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-25",
+  "reviewerSession": "claude-20261225-fr365p2",
+  "resultReference": "docs/legal-knowledge/review/results/lp-9eeb4aafd47fc711ecaefcde-FINAL_REVIEW-claude-20261225-fr365p2.json",
+  "resultSha256": "675f1e4c5fbdc37075c3998d90961919acf6d29cae620054d19cacc2d28b9cb3",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "INDEPENDENT_ACCEPTANCE",
+  "dimensions": {
+    "correctness": {
+      "value": "CORRECT",
+      "rationale": "Art. 46, second paragraph excludes an investment that already got an old network operator premium from the new premiums and allowances. Both lists of articles and the condition that the premium was granted match.",
+      "reviewedScope": "The whole record against the archived texts cited in it, as of 25 December 2026.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The surrounding articles, definitions and start dates were read in the archived text; no missing condition or exception was found.",
+      "reviewedScope": "The whole record against the archived texts cited in it, as of 25 December 2026.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The quotations stand in the archived text. The named source is not archived; the record says so where it matters or does not rest a claim on it.",
+      "reviewedScope": "The whole record against the archived texts cited in it, as of 25 December 2026.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": ["Wording of the premium articles before 1 July 2022, not archived"]
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "The archived text applies from 2022-07-01 and shows no end date. Later changes after the archived version were not checked.",
+      "reviewedScope": "The whole record against the archived texts cited in it, as of 25 December 2026.",
+      "evidenceRefs": ["e2", "e3", "e1"],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "VERIFIED",
+      "rationale": "The text applies to the named actor in the named facts; other facts were not assessed.",
+      "reviewedScope": "The whole record against the archived texts cited in it, as of 25 December 2026.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Applicant for a new premium or allowance",
+        "jurisdiction": "BE-VLG",
+        "facts": ["The same investment already got an old energy premium"]
+      }
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One norm with its own conditions, exceptions and timing.",
+      "reviewedScope": "The whole record against the archived texts cited in it, as of 25 December 2026.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "This record holds one rule of the split parent; the other records on these passages have another subject.",
+      "reviewedScope": "The whole record against the archived texts cited in it, as of 25 December 2026.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Conditions, alternatives and exceptions are stated as in the text, without a contradiction.",
+      "reviewedScope": "The whole record against the archived texts cited in it, as of 25 December 2026.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONDITIONAL",
+      "rationale": "Relevant when a contractor informs a customer about premiums for an investment that was already subsidised.",
+      "reviewedScope": "The whole record against the archived texts cited in it, as of 25 December 2026.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": []
+}
