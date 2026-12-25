@@ -24,6 +24,12 @@ class WorkerCheckoutTests(unittest.TestCase):
         for setting in ("timeout-minutes: 5", "GIT_HTTP_LOW_SPEED_LIMIT: '1000'", "GIT_HTTP_LOW_SPEED_TIME: '60'"):
             self.assertIn(setting, checkout)
 
+    def test_stalled_checkout_cannot_use_up_a_ci_job(self):
+        workflow = Path(__file__).resolve().parents[1] / "workflows/ci.yml"
+        shared = workflow.read_text().split("\nenv:\n", 1)[1].split("\njobs:\n", 1)[0]
+        for setting in ("GIT_HTTP_LOW_SPEED_LIMIT: '1000'", "GIT_HTTP_LOW_SPEED_TIME: '60'"):
+            self.assertIn(setting, shared)
+
 
 class ReservationTests(unittest.TestCase):
     def setUp(self):
