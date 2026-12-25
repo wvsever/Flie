@@ -1,0 +1,2342 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T00:02:07Z",
+  "executorCommit": "c2c0247fd767ac507147f992166f9aa88cdb560c",
+  "requestCommit": "9e36999c83b5b22fae96ede05a3ddb89a497e253",
+  "resourceUsage": {
+   "processCpuNanoseconds": 768784248,
+   "processPeakRssBytes": 1053335552,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 768784409,
+   "waitedChildCpuNanoseconds": 4939000,
+   "waitedChildPeakRssBytes": 1053335552
+  },
+  "runAttempt": "1",
+  "runId": "51689790148",
+  "startedAt": "2026-12-25T00:02:07Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-933812bd-fd87-472e-bdbe-7a7a63cc3fbe",
+ "requestSha256": "dd81e8ad5e05d7ac41604342510e2eafd2ef64a0d1462520b265ba60d45fcb9c",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "ac45d513737d3420542af286b139451ad9462373a50e62610cc94813db4f3410",
+   "digestVersion": "2",
+   "executorCommit": "c2c0247fd767ac507147f992166f9aa88cdb560c",
+   "mainCommit": "c2c0247fd767ac507147f992166f9aa88cdb560c",
+   "propositionDigests": {
+    "lk-0cb75c4b-bce6-4c83-a7e8-b6ad4e8118ec": "9eac768d57ea30f6ac4bb16960e1d33bfaad946768cab9e34baef0a46cee1767",
+    "lk-3542c389-c084-4df9-a32a-0d201cca37d3": "a3ebb966b203a0bd6caec6d79248f98494b1d8ffb01277313ee6887c8138a051",
+    "lk-452e9784-44b3-46c1-b228-00a94cebaa3a": "f1b0bdc7d50acf78a7dd7d477371dead77c5a4d7744f515e52c9f30c2b120072",
+    "lk-4bd1d4f4-5a25-48f2-8acf-2ad1d9020e09": "01e89b01a4b9052fdee1d1606a6667e3bb44f4ea1be7ae6485c8774e2946762c",
+    "lk-5fb60b2a-ed74-40bb-8e74-a030924d0528": "60b024f3007a91a2fe6d5bdb5389622f229cc1459a750360a39836ead62b29fc",
+    "lk-60e5067f-1cc2-4e11-873b-e9d66123b774": "3b79e56358b9f524cd39930a85216f2544d92104de5e59f033279b83a9b01278",
+    "lk-815cb006-c17d-4baf-b8bb-92787a73684e": "c37ce53205c99d9f2330ec095651127a71c54dbc24b1dae31bfd0ca5f7d8d7ee",
+    "lk-825e1ab0-a5af-4e6f-956c-5b0a9c0c0b4d": "2dd05d72003ec64bc0c7c9ebda59e89d7d865779545896f2d95ec8b9d49e714e",
+    "lk-944c00f4-88be-46b8-856d-595269f0a9cd": "d3fb63e557f7d17fc7108e3d32605ccfe1395e54d627c7e64bdb793b07a2cd48",
+    "lk-95a32afc-74fa-4947-bb5d-29ad08132e4c": "d446806960ddafd6b79f294393b297984cb7107e8ac8f1f66cbbc9a8efabdb41",
+    "lk-a12c5c98-b242-47b9-a639-ba164c465ab6": "6732e009c774b5a88a8c8b56bb7877a56e27655ffa27b31026294d5b8b73b6e9",
+    "lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2": "41936cdf5759d58f9f72bb27529b17da31d1a66ba80e0c3f9d13ad6a04d37dc7",
+    "lk-abe73fcf-c7f6-4544-bdef-a820e5bf0de0": "d745cefe2161d5c097eacc85c358973f90c17402f24dbb53098687ac98b2398d",
+    "lk-b965a777-3469-46a7-a1e6-2bf116960c10": "5d1d16cd64aefbbebde8af1a31f848cd377ab294c8bb1bfb1f58ef64cd1a8cea",
+    "lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38": "ffdd2e4cc91ee177b864deb0578ccf50d8019bc1dad5603a98e15fc5bd9f4daa",
+    "lk-cfb5da7d-439d-4166-b14e-2e74e35d5dfd": "7b2e935a9291323df4034465cec1c863eae3bd6c2c5d02a408a851e27c38650a",
+    "lk-d38e2623-953b-4500-bf39-7752ef58bf61": "0f570d761ae8b915e0fcde02c6a04257a6ddef1b35017c7c2e1de24e59ab8b52",
+    "lk-d64b050a-80c8-47d3-8c44-27be80ee3059": "129a3f5fe9cc3044c585d74aa81a2568bd70934cdd8c16cee3980710fdb63baf",
+    "lk-d88539ab-6026-4ef1-96ca-b7fb40a20bef": "fe59d444ec6bcac9e82cdbe9e027be9fe10556e9b00e304207570e5a395a1a61",
+    "lk-dc842b32-fd3e-4308-b671-1444d5b69e64": "df2bc23f8f204521754f3dbf338de6377d2a401b217236e22b4c5cb37523f8ae",
+    "lk-df45988d-de70-4dbf-a08b-545769de3fa3": "b88ec135d622657311794583e7e7750ec018fccdc8217e1b7cee9cec0bfa15c3",
+    "lk-f7911266-c211-4ef2-b246-36f2bcba1472": "b877c6813bacee0055762eb02eed7386e881fc9e6d5e38309f31b06d5078f15f",
+    "lk-f9548b46-8728-4e57-b10b-7018ad8dfc00": "adf6447f2a46f57bcc3e0537f4c8160930a3d2a14cc60674ab8343b2430e7270",
+    "lk-fce8ee9a-2183-40f1-987d-baacb275bedd": "79867a26790c60681710a8ad0206a370a0fc07faeb92fff1b0c9eb4f70de54ee",
+    "lk-fe57cf67-58e5-4e3e-a28d-ebde95517f83": "8d829475455c3e108bc197076d764a625e0790a6732556aa54f3cd59bed7379d"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "2f40f4a6bc04bde9864cfb402508fb1c12f8038ef3fca18af58f3d07bb68b574",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "8975ec3f4f78cf2520f7008b9dcd547fe4402354e70de7ab930f382891b13780",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8975ec3f4f78; this record has c37ce53205c9",
+      "propositionId": "lk-815cb006-c17d-4baf-b8bb-92787a73684e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c37ce53205c99d9f2330ec095651127a71c54dbc24b1dae31bfd0ca5f7d8d7ee",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3111f2c840b02baaa6de3ca8",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-aa31101884c11e8409b33408",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3111f2c840b02baaa6de3ca8",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3111f2c840b02baaa6de3ca8",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3111f2c840b02baaa6de3ca8",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-3111f2c840b02baaa6de3ca8",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-9542163719486bb27636377c",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-815cb006-c17d-4baf-b8bb-92787a73684e",
+    "valid": true
+   },
+   {
+    "currentDigest": "6fdaa5b5f5d8a7433696b72f426784e1daec85ad0f78758af37349620014318e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6fdaa5b5f5d8; this record has 2dd05d72003e",
+      "propositionId": "lk-825e1ab0-a5af-4e6f-956c-5b0a9c0c0b4d",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2dd05d72003ec64bc0c7c9ebda59e89d7d865779545896f2d95ec8b9d49e714e",
+    "evidence": [
+     {
+      "evidenceId": "e3",
+      "passageId": "p-681496ae9ae30fe1205de632",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-681496ae9ae30fe1205de632",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-681496ae9ae30fe1205de632",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-681496ae9ae30fe1205de632",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-890d9fb6575361f3ce9f161e",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-890d9fb6575361f3ce9f161e",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-35dd1bd722d190f22f010f56",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-8069db6b630a7dc29a48d6a6",
+      "sourceId": "flemish-vlarema-amendment-decree-2026-06-05",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-825e1ab0-a5af-4e6f-956c-5b0a9c0c0b4d",
+    "valid": true
+   },
+   {
+    "currentDigest": "8e8ebd24f12313c3ff7939eba9297c4289c6e39da07cf3948ac60d3e2c0d3ef6",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8e8ebd24f123; this record has d3fb63e557f7",
+      "propositionId": "lk-944c00f4-88be-46b8-856d-595269f0a9cd",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d3fb63e557f7d17fc7108e3d32605ccfe1395e54d627c7e64bdb793b07a2cd48",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-22969dfd71cc5b3ab9791d3f",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-22969dfd71cc5b3ab9791d3f",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-22969dfd71cc5b3ab9791d3f",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3dfc4130cb203197cba5e1a6",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3dfc4130cb203197cba5e1a6",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-944c00f4-88be-46b8-856d-595269f0a9cd",
+    "valid": true
+   },
+   {
+    "currentDigest": "aa6289d42a6b5e402e5353167cc66d0ed636c6ccc1ad04aaa4f4264de8ac3730",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest aa6289d42a6b; this record has 6732e009c774",
+      "propositionId": "lk-a12c5c98-b242-47b9-a639-ba164c465ab6",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "6732e009c774b5a88a8c8b56bb7877a56e27655ffa27b31026294d5b8b73b6e9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6f3e2a93dd504db865be6e2d",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3c9c0ada545d8e0344a64f72",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3c9c0ada545d8e0344a64f72",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3ceb006e840b8c29a7e7fe96",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-7c0339db5043f14de81a1a4f",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a12c5c98-b242-47b9-a639-ba164c465ab6",
+    "valid": true
+   },
+   {
+    "currentDigest": "ebf46159e161f7810d81cd9838d7d8294b84e5dd43ea6dba7383b216a14d3a43",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ebf46159e161; this record has 41936cdf5759",
+      "propositionId": "lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "41936cdf5759d58f9f72bb27529b17da31d1a66ba80e0c3f9d13ad6a04d37dc7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c76c5fb466405c4563607efc",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c76c5fb466405c4563607efc",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2",
+    "valid": true
+   },
+   {
+    "currentDigest": "11552ee04cb2656603aba5a7203e992d1b71b790ccc624412a551938fbedc5af",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 11552ee04cb2; this record has d745cefe2161",
+      "propositionId": "lk-abe73fcf-c7f6-4544-bdef-a820e5bf0de0",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d745cefe2161d5c097eacc85c358973f90c17402f24dbb53098687ac98b2398d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-20bf80a7d81f9007a355e5a7",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f8b55085cb1296314994b909",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-abe73fcf-c7f6-4544-bdef-a820e5bf0de0",
+    "valid": true
+   },
+   {
+    "currentDigest": "bd3e8bcfdf5560b947ed8039e6aed9034f89a5cb84127cd0219a3dbe7a395e29",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest bd3e8bcfdf55; this record has 5d1d16cd64ae",
+      "propositionId": "lk-b965a777-3469-46a7-a1e6-2bf116960c10",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "5d1d16cd64aefbbebde8af1a31f848cd377ab294c8bb1bfb1f58ef64cd1a8cea",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-dbc115d6bdc95b7aee7c4c32",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-dbc115d6bdc95b7aee7c4c32",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-dbc115d6bdc95b7aee7c4c32",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-dbc115d6bdc95b7aee7c4c32",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-dbc115d6bdc95b7aee7c4c32",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-5ec773b0b7caac6e1107dcca",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-5ec773b0b7caac6e1107dcca",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-06df79b2f6e813d17dac967f",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-06df79b2f6e813d17dac967f",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-9b9d4d2c74ca966eba96fb16",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b965a777-3469-46a7-a1e6-2bf116960c10",
+    "valid": true
+   },
+   {
+    "currentDigest": "6136d2a1a76f8b34ad709f8357ae2a7ed24e3d8d3964549c61bb16c5a7a75b69",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6136d2a1a76f; this record has ffdd2e4cc91e",
+      "propositionId": "lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "ffdd2e4cc91ee177b864deb0578ccf50d8019bc1dad5603a98e15fc5bd9f4daa",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-30676c7506b7b276b6797f7a",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2a304bfa8860d8b819899652",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2a304bfa8860d8b819899652",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2a304bfa8860d8b819899652",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-2a304bfa8860d8b819899652",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-2a304bfa8860d8b819899652",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a703fb544549d68b3ca06928",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-c6da8c91f95933fd5e8979b9",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-2a304bfa8860d8b819899652",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38",
+    "valid": true
+   },
+   {
+    "currentDigest": "3c648fb9e8cdaf4e62d88a79bd623fee7faf703643f94f2d9906906c7f16de44",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 3c648fb9e8cd; this record has 7b2e935a9291",
+      "propositionId": "lk-cfb5da7d-439d-4166-b14e-2e74e35d5dfd",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7b2e935a9291323df4034465cec1c863eae3bd6c2c5d02a408a851e27c38650a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3111f2c840b02baaa6de3ca8",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-aa31101884c11e8409b33408",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3111f2c840b02baaa6de3ca8",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3111f2c840b02baaa6de3ca8",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cfb5da7d-439d-4166-b14e-2e74e35d5dfd",
+    "valid": true
+   },
+   {
+    "currentDigest": "e852316d12c4c9b3d16bae6594419e3befa8d3a380d35cef3d2246191be9eb9f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e852316d12c4; this record has 0f570d761ae8",
+      "propositionId": "lk-d38e2623-953b-4500-bf39-7752ef58bf61",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0f570d761ae8b915e0fcde02c6a04257a6ddef1b35017c7c2e1de24e59ab8b52",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9c4125a6f86801415c79de18",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-9c4125a6f86801415c79de18",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-9c4125a6f86801415c79de18",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d38e2623-953b-4500-bf39-7752ef58bf61",
+    "valid": true
+   },
+   {
+    "currentDigest": "0a3d5fcbf26f058929ab67cf9bf2c86c6fdcdf2a0eec3375a0f4310691c10288",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0a3d5fcbf26f; this record has 129a3f5fe9cc",
+      "propositionId": "lk-d64b050a-80c8-47d3-8c44-27be80ee3059",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "129a3f5fe9cc3044c585d74aa81a2568bd70934cdd8c16cee3980710fdb63baf",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-25671b7be07839f285fc56ea",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-25671b7be07839f285fc56ea",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-25671b7be07839f285fc56ea",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-25671b7be07839f285fc56ea",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-25671b7be07839f285fc56ea",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-39017511f6cc8f214b79f0c2",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c05058fa02474c55fb9dea10",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b792fa05eecb9531c7ce0340",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b792fa05eecb9531c7ce0340",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b792fa05eecb9531c7ce0340",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d64b050a-80c8-47d3-8c44-27be80ee3059",
+    "valid": true
+   },
+   {
+    "currentDigest": "683217989d4225926b0b76f2fba3ab9f5aaebc5398197725179dd359543ca638",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 683217989d42; this record has fe59d444ec6b",
+      "propositionId": "lk-d88539ab-6026-4ef1-96ca-b7fb40a20bef",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "fe59d444ec6bcac9e82cdbe9e027be9fe10556e9b00e304207570e5a395a1a61",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-867f74acdd7bc689d2ffdc24",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d88539ab-6026-4ef1-96ca-b7fb40a20bef",
+    "valid": true
+   },
+   {
+    "currentDigest": "94f986db7d8a0790448a8c9f8c2297a393ca81c24cc339f5dd1822b77d09a8d3",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 94f986db7d8a; this record has df2bc23f8f20",
+      "propositionId": "lk-dc842b32-fd3e-4308-b671-1444d5b69e64",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "df2bc23f8f204521754f3dbf338de6377d2a401b217236e22b4c5cb37523f8ae",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-bd6903efacd8a7d94611490d",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-77b86ac4a5256143eb42db1e",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-dc842b32-fd3e-4308-b671-1444d5b69e64",
+    "valid": true
+   },
+   {
+    "currentDigest": "7c1f8f60d1e697b60f4e829ae4415b728e3529241278fd5c702d45d9d17b5dcb",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 7c1f8f60d1e6; this record has b88ec135d622",
+      "propositionId": "lk-df45988d-de70-4dbf-a08b-545769de3fa3",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b88ec135d622657311794583e7e7750ec018fccdc8217e1b7cee9cec0bfa15c3",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-5d36d7d7d0e10300824aebc2",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-5d36d7d7d0e10300824aebc2",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-5d36d7d7d0e10300824aebc2",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-df45988d-de70-4dbf-a08b-545769de3fa3",
+    "valid": true
+   },
+   {
+    "currentDigest": "015e56b554c588cd2aeb574f4fd8f36b6b16f6742acaba511612ec1db03ab155",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 015e56b554c5; this record has b877c6813bac",
+      "propositionId": "lk-f7911266-c211-4ef2-b246-36f2bcba1472",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b877c6813bacee0055762eb02eed7386e881fc9e6d5e38309f31b06d5078f15f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-926a3ee84e32955fd3f9e56c",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-926a3ee84e32955fd3f9e56c",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b64f24340b271064fe43e691",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b64f24340b271064fe43e691",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b64f24340b271064fe43e691",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b64f24340b271064fe43e691",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b64f24340b271064fe43e691",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b64f24340b271064fe43e691",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b64f24340b271064fe43e691",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-46b672e302a16e7e2c2770cb",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-7385820d021f903d5d89085b",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-c6da8c91f95933fd5e8979b9",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-c6da8c91f95933fd5e8979b9",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-c6da8c91f95933fd5e8979b9",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-2bb47cb7147d59dea3836b96",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-926a3ee84e32955fd3f9e56c",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-b64f24340b271064fe43e691",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-b64f24340b271064fe43e691",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f7911266-c211-4ef2-b246-36f2bcba1472",
+    "valid": true
+   },
+   {
+    "currentDigest": "bac94e1086dae4683ba23cecb41c413a39f457020cdf6a0e8db171b28544a62e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest bac94e1086da; this record has adf6447f2a46",
+      "propositionId": "lk-f9548b46-8728-4e57-b10b-7018ad8dfc00",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "adf6447f2a46f57bcc3e0537f4c8160930a3d2a14cc60674ab8343b2430e7270",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-cc71289d54a6887fa5d70a19",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f9548b46-8728-4e57-b10b-7018ad8dfc00",
+    "valid": true
+   },
+   {
+    "currentDigest": "f16370f615b8eeae2764df44eb7c8ea8151eb5e1c5fac3d4bcce459430133d56",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f16370f615b8; this record has 79867a26790c",
+      "propositionId": "lk-fce8ee9a-2183-40f1-987d-baacb275bedd",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "79867a26790c60681710a8ad0206a370a0fc07faeb92fff1b0c9eb4f70de54ee",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2066c36fb08e4da78d182688",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2066c36fb08e4da78d182688",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-56807515f260a3ab92c9b1ea",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-56807515f260a3ab92c9b1ea",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f74ac3fa10fe68fa7a898b7d",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f74ac3fa10fe68fa7a898b7d",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-90eeb527fd467758cc27710e",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-90eeb527fd467758cc27710e",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-90eeb527fd467758cc27710e",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-90eeb527fd467758cc27710e",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-90eeb527fd467758cc27710e",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-90eeb527fd467758cc27710e",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-90eeb527fd467758cc27710e",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-f486e231faa8f3a68ee0e09b",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-c6da8c91f95933fd5e8979b9",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-c6da8c91f95933fd5e8979b9",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-c6da8c91f95933fd5e8979b9",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-56807515f260a3ab92c9b1ea",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-56807515f260a3ab92c9b1ea",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-90eeb527fd467758cc27710e",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-90eeb527fd467758cc27710e",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fce8ee9a-2183-40f1-987d-baacb275bedd",
+    "valid": true
+   },
+   {
+    "currentDigest": "6695b9dc6f5608ab40f3ff1e4e20da0dc5b1fd35b4d4779d9f5f6b9a04c595b9",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6695b9dc6f56; this record has 8d829475455c",
+      "propositionId": "lk-fe57cf67-58e5-4e3e-a28d-ebde95517f83",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8d829475455c3e108bc197076d764a625e0790a6732556aa54f3cd59bed7379d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4ffe920c5aea79c2df0f742d",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4ffe920c5aea79c2df0f742d",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-023c899f98bd24351453ddcc",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-023c899f98bd24351453ddcc",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-129b9a761ec22e85f6c76a95",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-129b9a761ec22e85f6c76a95",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-bf2e0a67fbd5da12169a03a8",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-bf2e0a67fbd5da12169a03a8",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-4ffe920c5aea79c2df0f742d",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-023c899f98bd24351453ddcc",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-129b9a761ec22e85f6c76a95",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-bf2e0a67fbd5da12169a03a8",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-9fc46c872120638ce464ec78",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-9fc46c872120638ce464ec78",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-9a7a65a950cb59f0350a5b23",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-9a7a65a950cb59f0350a5b23",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-ac58d1ddf9d4c42c968b12ab",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-ac58d1ddf9d4c42c968b12ab",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-6f9960d26fff1046f99b9a9d",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-6f9960d26fff1046f99b9a9d",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-5ca9aa0e3f5e75480040c254",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fe57cf67-58e5-4e3e-a28d-ebde95517f83",
+    "valid": true
+   },
+   {
+    "currentDigest": "46e2a261123e19166f862d0f61848c4e1a0580f7cd1e0a099452d8f848cdbd00",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 46e2a261123e; this record has d446806960dd",
+      "propositionId": "lk-95a32afc-74fa-4947-bb5d-29ad08132e4c",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d446806960ddafd6b79f294393b297984cb7107e8ac8f1f66cbbc9a8efabdb41",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-dc8f97b9824d5261ebc0ba88",
+      "sourceId": "flemish-water-catchment-activities-decree-1985",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-cffc124eaa6637b16eef6c5a",
+      "sourceId": "flemish-water-catchment-activities-decree-1985",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-cffc124eaa6637b16eef6c5a",
+      "sourceId": "flemish-water-catchment-activities-decree-1985",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-cffc124eaa6637b16eef6c5a",
+      "sourceId": "flemish-water-catchment-activities-decree-1985",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-cffc124eaa6637b16eef6c5a",
+      "sourceId": "flemish-water-catchment-activities-decree-1985",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-cffc124eaa6637b16eef6c5a",
+      "sourceId": "flemish-water-catchment-activities-decree-1985",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-cffc124eaa6637b16eef6c5a",
+      "sourceId": "flemish-water-catchment-activities-decree-1985",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-cffc124eaa6637b16eef6c5a",
+      "sourceId": "flemish-water-catchment-activities-decree-1985",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-cffc124eaa6637b16eef6c5a",
+      "sourceId": "flemish-water-catchment-activities-decree-1985",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-91403191b54437be8b997a28",
+      "sourceId": "flemish-water-catchment-activities-decree-1985",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-91403191b54437be8b997a28",
+      "sourceId": "flemish-water-catchment-activities-decree-1985",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-d00e896e3ab464ce1ecc982d",
+      "sourceId": "flemish-water-catchment-activities-decree-1985",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-d00e896e3ab464ce1ecc982d",
+      "sourceId": "flemish-water-catchment-activities-decree-1985",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6dfefa481af95077a88b2796",
+      "sourceId": "flemish-water-catchment-activities-decree-1985",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-49095dc5291bd9b2a616870d",
+      "sourceId": "flemish-water-catchment-delineation-decree-1985",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-49095dc5291bd9b2a616870d",
+      "sourceId": "flemish-water-catchment-delineation-decree-1985",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-95a32afc-74fa-4947-bb5d-29ad08132e4c",
+    "valid": true
+   },
+   {
+    "currentDigest": "e486e06ae694a86831920bbd40c63a0488e53f6c65994759901fdb24303a7928",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e486e06ae694; this record has 9eac768d57ea",
+      "propositionId": "lk-0cb75c4b-bce6-4c83-a7e8-b6ad4e8118ec",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "9eac768d57ea30f6ac4bb16960e1d33bfaad946768cab9e34baef0a46cee1767",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c81efdf71928faffcbc33b91",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c81efdf71928faffcbc33b91",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c81efdf71928faffcbc33b91",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c81efdf71928faffcbc33b91",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-c81efdf71928faffcbc33b91",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-c81efdf71928faffcbc33b91",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-c81efdf71928faffcbc33b91",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-be33f0ce8664a4fe4ceca007",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-be33f0ce8664a4fe4ceca007",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-bea96af5bada3677ddad4c53",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-f70259084ced33af36e87607",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-63e386793d173c824a48ba9a",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-a5189d61b69a91c56a96fb0a",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-63e386793d173c824a48ba9a",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0cb75c4b-bce6-4c83-a7e8-b6ad4e8118ec",
+    "valid": true
+   },
+   {
+    "currentDigest": "87e3d8f5d9cdde296bbfbaffa3992d254b5146d7ec3d8826212acd36a75ebdd0",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 87e3d8f5d9cd; this record has a3ebb966b203",
+      "propositionId": "lk-3542c389-c084-4df9-a32a-0d201cca37d3",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a3ebb966b203a0bd6caec6d79248f98494b1d8ffb01277313ee6887c8138a051",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e7c965988ff729d493b9bad5",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2370dc931f62dac1d304ba39",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2370dc931f62dac1d304ba39",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e7c965988ff729d493b9bad5",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e7c965988ff729d493b9bad5",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e7c965988ff729d493b9bad5",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-e7c965988ff729d493b9bad5",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-e7c965988ff729d493b9bad5",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-e7c965988ff729d493b9bad5",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-e7c965988ff729d493b9bad5",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-e7c965988ff729d493b9bad5",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-e7c965988ff729d493b9bad5",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-e7c965988ff729d493b9bad5",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-29eacceba3dda7c1ce469a24",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-29eacceba3dda7c1ce469a24",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-29eacceba3dda7c1ce469a24",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-29eacceba3dda7c1ce469a24",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-29eacceba3dda7c1ce469a24",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-29eacceba3dda7c1ce469a24",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-29eacceba3dda7c1ce469a24",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-29eacceba3dda7c1ce469a24",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-29eacceba3dda7c1ce469a24",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-29eacceba3dda7c1ce469a24",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-29eacceba3dda7c1ce469a24",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-26b5d3a4b167b4d65171631b",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-26b5d3a4b167b4d65171631b",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-26b5d3a4b167b4d65171631b",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-26b5d3a4b167b4d65171631b",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-26b5d3a4b167b4d65171631b",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-26b5d3a4b167b4d65171631b",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-26b5d3a4b167b4d65171631b",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-26b5d3a4b167b4d65171631b",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-23aa6f252b711503fac6d435",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-23aa6f252b711503fac6d435",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-23aa6f252b711503fac6d435",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-23aa6f252b711503fac6d435",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-26b5d3a4b167b4d65171631b",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-bea96af5bada3677ddad4c53",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-f70259084ced33af36e87607",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-63e386793d173c824a48ba9a",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-a5189d61b69a91c56a96fb0a",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "valid": true
+     },
+     {
+      "evidenceId": "e44",
+      "passageId": "p-63e386793d173c824a48ba9a",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "valid": true
+     },
+     {
+      "evidenceId": "e45",
+      "passageId": "p-26b5d3a4b167b4d65171631b",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-3542c389-c084-4df9-a32a-0d201cca37d3",
+    "valid": true
+   },
+   {
+    "currentDigest": "e2597898e5c6a4c5361a8b7e5d2daafb2efa9b59aeb91816ad5f06f23446066b",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e2597898e5c6; this record has f1b0bdc7d50a",
+      "propositionId": "lk-452e9784-44b3-46c1-b228-00a94cebaa3a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f1b0bdc7d50acf78a7dd7d477371dead77c5a4d7744f515e52c9f30c2b120072",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6ae3b66b74e5c5141ee5f802",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6ae3b66b74e5c5141ee5f802",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6ae3b66b74e5c5141ee5f802",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6ae3b66b74e5c5141ee5f802",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6ae3b66b74e5c5141ee5f802",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-6ae3b66b74e5c5141ee5f802",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-6ae3b66b74e5c5141ee5f802",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-6ae3b66b74e5c5141ee5f802",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-6ae3b66b74e5c5141ee5f802",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-6ae3b66b74e5c5141ee5f802",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-358d5d5aeee477c8ed7d255b",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-358d5d5aeee477c8ed7d255b",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-358d5d5aeee477c8ed7d255b",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-358d5d5aeee477c8ed7d255b",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-358d5d5aeee477c8ed7d255b",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-358d5d5aeee477c8ed7d255b",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-358d5d5aeee477c8ed7d255b",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-358d5d5aeee477c8ed7d255b",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-358d5d5aeee477c8ed7d255b",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-bea96af5bada3677ddad4c53",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-f70259084ced33af36e87607",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-63e386793d173c824a48ba9a",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-a5189d61b69a91c56a96fb0a",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-63e386793d173c824a48ba9a",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-452e9784-44b3-46c1-b228-00a94cebaa3a",
+    "valid": true
+   },
+   {
+    "currentDigest": "f4c1b8568733c51d034548333b157e02572b4fdef2a9201f6d2ee30d31704175",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f4c1b8568733; this record has 01e89b01a4b9",
+      "propositionId": "lk-4bd1d4f4-5a25-48f2-8acf-2ad1d9020e09",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "01e89b01a4b9052fdee1d1606a6667e3bb44f4ea1be7ae6485c8774e2946762c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-be33f0ce8664a4fe4ceca007",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-be33f0ce8664a4fe4ceca007",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-be33f0ce8664a4fe4ceca007",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-be33f0ce8664a4fe4ceca007",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-be33f0ce8664a4fe4ceca007",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-bea96af5bada3677ddad4c53",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f70259084ced33af36e87607",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-63e386793d173c824a48ba9a",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-a5189d61b69a91c56a96fb0a",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-63e386793d173c824a48ba9a",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4bd1d4f4-5a25-48f2-8acf-2ad1d9020e09",
+    "valid": true
+   },
+   {
+    "currentDigest": "d9e831a1a3c8725526049a0e40694143830196b9c73e76db35291b2cbffd9832",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d9e831a1a3c8; this record has 60b024f3007a",
+      "propositionId": "lk-5fb60b2a-ed74-40bb-8e74-a030924d0528",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "60b024f3007a91a2fe6d5bdb5389622f229cc1459a750360a39836ead62b29fc",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-be33f0ce8664a4fe4ceca007",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-be33f0ce8664a4fe4ceca007",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-be33f0ce8664a4fe4ceca007",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-bea96af5bada3677ddad4c53",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f70259084ced33af36e87607",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-63e386793d173c824a48ba9a",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-a5189d61b69a91c56a96fb0a",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-63e386793d173c824a48ba9a",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5fb60b2a-ed74-40bb-8e74-a030924d0528",
+    "valid": true
+   },
+   {
+    "currentDigest": "e50380de4ee388f6a90bef63379167e65255f99e046466bc03b8250b615d83ee",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e50380de4ee3; this record has 3b79e56358b9",
+      "propositionId": "lk-60e5067f-1cc2-4e11-873b-e9d66123b774",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "3b79e56358b9f524cd39930a85216f2544d92104de5e59f033279b83a9b01278",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-799b0716c296a5594799a738",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2fb153a2790d0335b2c51943",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2fb153a2790d0335b2c51943",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2fb153a2790d0335b2c51943",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-2fb153a2790d0335b2c51943",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-2fb153a2790d0335b2c51943",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-2fb153a2790d0335b2c51943",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-2fb153a2790d0335b2c51943",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-fe7f43632671ad69e38165a7",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-fe7f43632671ad69e38165a7",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-fe7f43632671ad69e38165a7",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-fe7f43632671ad69e38165a7",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-fe7f43632671ad69e38165a7",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-fe7f43632671ad69e38165a7",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-7cbed7efae4cd2649f609b53",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-7cbed7efae4cd2649f609b53",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-7cbed7efae4cd2649f609b53",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-7cbed7efae4cd2649f609b53",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-7cbed7efae4cd2649f609b53",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-7cbed7efae4cd2649f609b53",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-7cbed7efae4cd2649f609b53",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-7cbed7efae4cd2649f609b53",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-7cbed7efae4cd2649f609b53",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-7cbed7efae4cd2649f609b53",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-5fb78e4aabd41adbba7c7986",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-5fb78e4aabd41adbba7c7986",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-5fb78e4aabd41adbba7c7986",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-bea96af5bada3677ddad4c53",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-f70259084ced33af36e87607",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-63e386793d173c824a48ba9a",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-a5189d61b69a91c56a96fb0a",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-63e386793d173c824a48ba9a",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-60e5067f-1cc2-4e11-873b-e9d66123b774",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 25
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 25,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 25,
+   "valid": 25
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
