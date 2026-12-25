@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-71b9bfc5-791d-4171-8dd6-1290f4adb885",
   "kind": "financial",
-  "title": "Ghent LEZ fee regulation, art. 4 § 1 b (base tariffs 2026): the reduced admission fee applies to M or N diesel vehicles of Euro 4/IV whose registration holder is entitled to increased health-insurance reimbursement, or that are specially equipped for supervision, inspection and maintenance of infrastructure and installations of general interest, or used by or for the army, police, road manager, civil protection or fire brigade for emergencies or rescue; per 1 week / 1 month / 4 months / 1 year: class A EUR 15/25/65/170, class B EUR 20/45/140/405, class C EUR 25/60/195/560",
+  "title": "Ghent LEZ fee regulation, art. 4 § 1 b: vehicles that pay the reduced admission fee (Euro 4/IV diesels whose plate holder is entitled to increased health-insurance reimbursement, specially equipped infrastructure vehicles and emergency vehicles); amounts for 2026 only (1 January to 31 December 2026), per 1 week / 1 month / 4 months / 1 year: class A EUR 15/25/65/170, class B EUR 20/45/140/405, class C EUR 25/60/195/560; from 1 January 2027 the yearly indexed amounts apply",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
   "evidence": [
@@ -45,6 +45,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "VERLAAGD TARIEF 1 week 1 maand 4 maand 1 jaar\n(basistarief 2026 in euro)\nTariefklasse A 15 25 65 170\nTariefklasse B 20 45 140 405\nTariefklasse C 25 60 195 560"
+    },
+    {
+      "id": "e5",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a",
+      "passageId": "p-277c3e4ec3dd551f8d059b58",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "[gewijzigd gemeenteraad december 2025; treedt in werking 01/01/2026]"
+    },
+    {
+      "id": "e6",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a",
+      "passageId": "p-efce293da44c093a358a71ea",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§1 De tarieven in dit reglement, met uitzondering van het tarief laattijdige registratie, worden\njaarlijks geïndexeerd aan de hand van deze formule:"
+    },
+    {
+      "id": "e7",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a",
+      "passageId": "p-efce293da44c093a358a71ea",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Nieuw tarief: het tarief voor het komende kalenderjaar\nBasistarief: het tarief in dit reglement (het tarief van 2026)"
     }
   ],
   "actor": {
@@ -52,8 +82,8 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Pays the reduced tariff for the chosen admission period and tariff class.",
-    "evidenceIds": ["e1", "e4"]
+    "text": "Pays the reduced tariff for the chosen admission period and tariff class: in 2026 the amounts of the 2026 table, in each later calendar year those amounts as indexed for that year.",
+    "evidenceIds": ["e1", "e4", "e6", "e7"]
   },
   "conditions": [
     {
@@ -70,20 +100,33 @@
     }
   ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "The amounts in this record are the tariffs of calendar year 2026. The last day on which they are the tariff to pay is 31 December 2026.",
+      "evidenceIds": ["e4", "e7"]
+    },
+    {
+      "text": "From 1 January 2027 other amounts can apply: every year the 2026 tariffs are indexed for the coming calendar year.",
+      "evidenceIds": ["e6", "e7"]
+    },
+    {
+      "text": "The list of vehicles that pay this tariff applies from 1 January 2026 and has no end date in the text.",
+      "evidenceIds": ["e5"]
+    }
+  ],
   "quantities": [
     {
-      "text": "Base tariffs 2026 in euro for 1 week / 1 month / 4 months / 1 year: class A 15 / 25 / 65 / 170; class B 20 / 45 / 140 / 405; class C 25 / 60 / 195 / 560.",
-      "evidenceIds": ["e4"]
+      "text": "Amounts in euro for 2026 (1 January up to and including 31 December 2026) for 1 week / 1 month / 4 months / 1 year: class A 15 / 25 / 65 / 170; class B 20 / 45 / 140 / 405; class C 25 / 60 / 195 / 560.",
+      "evidenceIds": ["e4", "e7"]
     }
   ],
   "limitations": [
     "Source: Ghent municipal fee regulation for the low-emission zone (Retributiereglement voor een lage-emissiezone (LEZ) in Gent), consolidated PDF as amended up to the council decision of 17 December 2025 (published 18 December 2025), archived with SHA-256 c45b921a…; PDF text extracted by Poppler, table columns not visually re-checked against the PDF.",
-    "Art. 4 is marked as amended by the council in December 2025 with effect from 1 January 2026; the amounts are 2026 base tariffs. Whether this version is still in force on 9 December 2026, and any later amendment, was not verified.",
+    "Art. 4 is marked as amended by the council in December 2025 with effect from 1 January 2026. The archived text is the version of December 2025; a later change by the council, also one for 2027, was not checked. The indexed amounts for 2027 are not in the archive: do not use the 2026 amounts for 2027.",
     "Which vehicles need a paid admission at all, and the definitions (Euro norms, emergency use, ceremonial transport, ambulant trade) follow the Ghent LEZ regulation and the Flemish LEZ decree (other sources such as ghent-lez-regulation-2026), which were not re-read here; the fee regulation does not itself grant access.",
     "The reduced-tariff table and the end of the list are in p-d86e2155567e28ac703e97e2, a context passage next to the assigned p-63f3dd8d771ec335c9babee2.",
-    "Amounts are 2026 base tariffs, indexed yearly. Entitlement to increased reimbursement is a personal social status of the plate holder; Flie should not collect or infer it for company vehicles.",
-    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "The indexing formula is in lk-d4cfe5c0-bf72-402c-90e4-facda31f0350. The text does not say which year counts for an admission that is requested or paid in one calendar year and runs into the next: UNKNOWN. Entitlement to increased reimbursement is a personal social status of the plate holder; Flie should not collect or infer it for company vehicles.",
+    "Research proposition only: not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
     {
@@ -93,14 +136,18 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
-    "propositionSha256": "66c76685c0ec260b76073146c5849652a9bcb64a24202c0643ea4bdff2102908",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read the reduced-tariff provision of the Ghent low-emission-zone fee regulation; it matches the saved text and applies to company vehicles entering the zone."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e5"],
+      "note": "Art. 4 of the fee regulation, as amended by the council in December 2025, applies from 1 January 2026. Earlier versions of art. 4 applied before that date and are not archived."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date for the list of vehicles, nor for the 2026 table as the basis for later years. As amounts to pay, the figures in this record end on 31 December 2026: from 1 January 2027 the indexed tariffs apply, which are not archived."
+    },
+    "verifiedOn": "2026-12-25"
   }
 }
