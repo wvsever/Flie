@@ -287033,8 +287033,13 @@
    "attempt": 2,
    "baseCommit": "d7ddd82d4f0fda53d2cd937134563adfe86eaa07",
    "claimedAt": "2026-12-24T22:56:01Z",
-   "completion": null,
-   "expiresAt": "2026-12-25T02:56:01Z",
+   "completion": {
+    "staleIds": [
+     "lk-c8998190-acc5-4661-b8b3-2aec8c54432b",
+     "lk-d006e1f0-21d3-4a9e-bbf7-74e72565deb3"
+    ]
+   },
+   "expiresAt": null,
    "fence": 2402,
    "heartbeatAt": "2026-12-24T22:56:01Z",
    "history": [
@@ -287047,6 +287052,36 @@
      "requestDigest": "2fd651c0a0427f11d7bb684423f9f10c0c6018673ef4a050cd2482e12f1e157e",
      "requestId": "fr-1d201ccb-3196-484c-96b6-5f201412bd16",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "claude-w25-rev-b",
+     "at": "2026-12-25T00:36:41Z",
+     "baseCommit": "d7ddd82d4f0fda53d2cd937134563adfe86eaa07",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestDigest": "870f82914784a56700e4d0379c8d17b8e53093f40516313365876e5f7012dae1",
+     "requestId": "fr-9c7c3652-1106-40c8-b421-65d473296186",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "claude-w25-rev-b",
+     "at": "2026-12-25T00:36:41Z",
+     "baseCommit": "d7ddd82d4f0fda53d2cd937134563adfe86eaa07",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestDigest": "870f82914784a56700e4d0379c8d17b8e53093f40516313365876e5f7012dae1",
+     "requestId": "fr-9c7c3652-1106-40c8-b421-65d473296186",
+     "to": "READY"
+    },
+    {
+     "actor": "claude-w25-rev-b",
+     "at": "2026-12-25T00:36:41Z",
+     "baseCommit": "d7ddd82d4f0fda53d2cd937134563adfe86eaa07",
+     "from": "READY",
+     "reason": "2 member digest(s) changed, first lk-c8998190-acc5-4661-b8b3-2aec8c54432b",
+     "requestDigest": "870f82914784a56700e4d0379c8d17b8e53093f40516313365876e5f7012dae1",
+     "requestId": "fr-9c7c3652-1106-40c8-b421-65d473296186",
+     "to": "STALE"
     }
    ],
    "members": [
@@ -287094,7 +287129,7 @@
    "packageId": "lp-c34e9a116b783daeb3368889",
    "role": "REVIEWER",
    "session": "claude-w25-rev-b",
-   "state": "CLAIMED",
+   "state": "STALE",
    "ttl": 14400
   },
   {
@@ -298717,5 +298752,5 @@
  },
  "fence": 2472,
  "ledgerVersion": "1.0.0",
- "revision": 4603
+ "revision": 4604
 }
