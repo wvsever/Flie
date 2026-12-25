@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-03e6cd1a-6b13-4fa9-a431-a41bf8714f4d",
   "kind": "obligation",
-  "title": "RSVZ guidance: check Check Inhoudingsplicht before paying an invoice for covered works",
+  "title": "RSVZ guidance: from 30 October 2026, use Check Inhoudingsplicht before paying an invoice for covered works (private clients excepted)",
   "jurisdiction": "BE",
   "regulatoryIds": [],
   "evidence": [
@@ -65,6 +65,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Je ontvangt dan ook de gestructureerde mededeling die bij deze betaling moet worden vermeld."
+    },
+    {
+      "id": "e7",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-1240245f018e3618a0ddb72c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De inhoudingsplicht in het sociaal statuut van de zelfstandigen zal van toepassing zijn vanaf 30 oktober 2026."
+    },
+    {
+      "id": "e8",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-9bddda8c5a96cc9e748a5eaf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De inhoudingsplicht geldt niet voor particulieren die werken laten uitvoeren uitsluitend voor privédoeleinden."
+    },
+    {
+      "id": "e9",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-fc4f6ce8d1e9452c02bf26cd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De invoering van de inhoudingsplicht zal gefaseerd verlopen in functie van het bedrag van de samengevoegde sociale schuld, te beginnen met de grootste samengevoegde sociale schulden."
     }
   ],
   "actor": {
@@ -85,11 +115,20 @@
       "evidenceIds": ["e4", "e6"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Not for private individuals who have works carried out exclusively for private purposes.",
+      "evidenceIds": ["e8"]
+    }
+  ],
   "timing": [
     {
       "text": "Before paying the invoice.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The self-employed withholding applies from 30 October 2026. It is introduced in phases by the size of the combined social debt, starting with the largest debts.",
+      "evidenceIds": ["e7", "e9"]
     }
   ],
   "quantities": [
@@ -101,6 +140,7 @@
   "limitations": [
     "RSVZ web guidance (instruction, not legislation) paraphrasing Programme Law of 22 December 2023 arts. 65-78 and Royal Decree No. 38; the archived page's publication date is not recorded. Verify against the authentic legal texts and implementing royal decrees, which may differ.",
     "Research proposition only; empty arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-25: the start date, the phasing and the private-client exception added; the private-client exception is also stated in lk-992775e4-4815-4629-b3a7-bc93de91c67d. The legal text that sets the start date and the phases is not archived; the page gives no dates for the later phases.",
     "Flie must not call the government service, show a status as authoritative or perform payments without an approved adapter, contract and explicit authorisation; at most it can remind an office user to check."
   ],
   "secondOpinions": [

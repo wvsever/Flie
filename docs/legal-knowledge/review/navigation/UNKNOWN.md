@@ -2,9 +2,9 @@
 
 [Back to the proposition index](../../propositions/README.md)
 
-## UNKNOWN (225)
+## UNKNOWN (227)
 
-### No register link (225)
+### No register link (227)
 
 | Proposition | Title | Status | Lifecycle |
 |---|---|---|---|
@@ -113,6 +113,8 @@
 | [lk-2c646927-3d97-4588-bb72-4c4d832e8508](../../propositions/lk-2c646927-3d97-4588-bb72-4c4d832e8508.json) | Historical (8 September 2023 to 7 September 2026, replaced from 8 September 2026)… | PROPOSED | ACTIVE |
 | [lk-d98dd94e-8c3a-4991-8b73-efc786f4b246](../../propositions/lk-d98dd94e-8c3a-4991-8b73-efc786f4b246.json) | Homework contract in writing per worker by the start of work, with mandatory particulars… | PROPOSED | ACTIVE |
 | [lk-0ab56994-b2e9-4902-aa2b-036ece46cf95](../../propositions/lk-0ab56994-b2e9-4902-aa2b-036ece46cf95.json) | Homeworkers: bad-weather and technical-cause suspension rules do not apply; wage… | PROPOSED | ACTIVE |
+| [lk-fa4ad3e9-c1e2-4958-aeae-30160b3fe60f](../../propositions/lk-fa4ad3e9-c1e2-4958-aeae-30160b3fe60f.json) | ITC 1992 art. 2755 § 1/1 (shift-work-bis, remuneration paid or granted up to 31 December… | PROPOSED | ACTIVE |
+| [lk-a8e3d569-21c2-4517-a95e-2d5b99e97cd8](../../propositions/lk-a8e3d569-21c2-4517-a95e-2d5b99e97cd8.json) | ITC 1992 art. 2759/1: employers with damage from a recognised natural disaster need not… | PROPOSED | ACTIVE |
 | [lk-957f63b6-ea62-4d72-b0a0-3fd8c836424b](../../propositions/lk-957f63b6-ea62-4d72-b0a0-3fd8c836424b.json) | ITC 1992 art. 550, fifth paragraph, a): electricity costs of a plug-in hybrid bought… | PROPOSED | ACTIVE |
 | [lk-997fd237-071c-4dd4-b27a-1b3f316551a1](../../propositions/lk-997fd237-071c-4dd4-b27a-1b3f316551a1.json) | ITC 1992 art. 550, fifth paragraph, b), only for taxable periods starting from 1 January… | PROPOSED | ACTIVE |
 | [lk-8b9d0a23-0530-4a95-8ff3-5f53b8cecf58](../../propositions/lk-8b9d0a23-0530-4a95-8ff3-5f53b8cecf58.json) | ITC 1992 art. 550, fifth paragraph, c): costs other than electricity, petrol and diesel… | PROPOSED | ACTIVE |
@@ -143,7 +145,7 @@
 | [lk-4887b147-4692-44f2-8131-fd393bd7062e](../../propositions/lk-4887b147-4692-44f2-8131-fd393bd7062e.json) | Providers of in-scope consumer services must keep them accessible, correct… | PROPOSED | ACTIVE |
 | [lk-340a9c73-0234-4280-9da1-370fc26d2464](../../propositions/lk-340a9c73-0234-4280-9da1-370fc26d2464.json) | Public contracts, conditions for award and breach of environmental, social or labour law… | PROPOSED | ACTIVE |
 | [lk-2e8ca233-8f99-496d-9ed1-d70438bc24a4](../../propositions/lk-2e8ca233-8f99-496d-9ed1-d70438bc24a4.json) | Public online database of case law on Flemish enforcement; court registries send criminal… | PROPOSED | ACTIVE |
-| [lk-61d6d575-5b25-4439-83be-042bcd66f683](../../propositions/lk-61d6d575-5b25-4439-83be-042bcd66f683.json) | RD 20 December 2024 art. 1 and report: shift-work-bis correction factor and… | PROPOSED | ACTIVE |
+| [lk-61d6d575-5b25-4439-83be-042bcd66f683](../../propositions/lk-61d6d575-5b25-4439-83be-042bcd66f683.json) | RD 20 December 2024 art. 1 and report: shift-work-bis correction factor and… | PROPOSED | SPLIT |
 | [lk-dce89627-61e6-4b75-b64c-019aafa4a6df](../../propositions/lk-dce89627-61e6-4b75-b64c-019aafa4a6df.json) | Register of restoration and security measures: who may consult it, and notaries and… | PROPOSED | ACTIVE |
 | [lk-bd3d8983-6617-4d0a-a4d8-91190be86b56](../../propositions/lk-bd3d8983-6617-4d0a-a4d8-91190be86b56.json) | Renewal or modification of a work authorisation: apply at least two months before expiry… | PROPOSED | ACTIVE |
 | [lk-ac315892-9e8e-406e-a92d-c57f3a969635](../../propositions/lk-ac315892-9e8e-406e-a92d-c57f3a969635.json) | Researchers and postdoctoral researchers: hosting agreement conditions and documents the… | PROPOSED | ACTIVE |
@@ -170,7 +172,7 @@
 | [lk-7a1cbeb9-153e-4389-983a-2eac24614b04](../../propositions/lk-7a1cbeb9-153e-4389-983a-2eac24614b04.json) | Royal decree No. 5 of 23 October 1978 and royal decree of 8 August 1980: commencement on… | PROPOSED | ACTIVE |
 | [lk-ed008875-fa7a-4d00-ab7d-b2b846128301](../../propositions/lk-ed008875-fa7a-4d00-ab7d-b2b846128301.json) | Royal decree of 20 December 2024: identity, entry into force and purpose (payroll… | PROPOSED | ACTIVE |
 | [lk-7704250b-e891-4def-9758-2084f3bc4451](../../propositions/lk-7704250b-e891-4def-9758-2084f3bc4451.json) | Royal decree of 3 May 1999: inserts art. 1bis and replaces art. 2 of the 1981 bad-weather… | PROPOSED | ACTIVE |
-| [lk-03e6cd1a-6b13-4fa9-a431-a41bf8714f4d](../../propositions/lk-03e6cd1a-6b13-4fa9-a431-a41bf8714f4d.json) | RSVZ guidance: check Check Inhoudingsplicht before paying an invoice for covered works | PROPOSED | ACTIVE |
+| [lk-03e6cd1a-6b13-4fa9-a431-a41bf8714f4d](../../propositions/lk-03e6cd1a-6b13-4fa9-a431-a41bf8714f4d.json) | RSVZ guidance: from 30 October 2026, use Check Inhoudingsplicht before paying an invoice… | PROPOSED | ACTIVE |
 | [lk-7bf6e2df-63f8-4fa5-a723-f283d2872dd5](../../propositions/lk-7bf6e2df-63f8-4fa5-a723-f283d2872dd5.json) | RSVZ guidance: self-employed withholding not applied when RSZ and tax withholding already… | PROPOSED | ACTIVE |
 | [lk-6bdb671c-69a3-4af9-8d84-ae25cf578563](../../propositions/lk-6bdb671c-69a3-4af9-8d84-ae25cf578563.json) | RSVZ guidance: validity of Check Inhoudingsplicht status decisions | PROPOSED | ACTIVE |
 | [lk-d790b1d5-8125-4719-bb4d-1cdce045d4d4](../../propositions/lk-d790b1d5-8125-4719-bb4d-1cdce045d4d4.json) | RSVZ guidance: what a contractor shown in red on Check Inhoudingsplicht should do | PROPOSED | ACTIVE |
