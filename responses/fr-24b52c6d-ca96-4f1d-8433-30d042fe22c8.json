@@ -1,0 +1,201 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T20:24:27Z",
+  "executorCommit": "5799fa08152963ca262f0f36f023683f9c7cf215",
+  "requestCommit": "4ca5d23bdb6a610eedb745c24bf204517216ab0a",
+  "resourceUsage": {
+   "processCpuNanoseconds": 7682298272,
+   "processPeakRssBytes": 967856128,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 7682298408,
+   "waitedChildCpuNanoseconds": 1224905000,
+   "waitedChildPeakRssBytes": 967856128
+  },
+  "runAttempt": "1",
+  "runId": "51842969135",
+  "startedAt": "2026-12-25T20:24:18Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-24b52c6d-ca96-4f1d-8433-30d042fe22c8",
+ "requestSha256": "97193a621e7f32c4e9d46deb312300b0e10a456127753dffb04b6ecfbff77634",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "a40f5ea94423719f8ed0e17241077062a95bd965ce812ff796a7ab9e1c7ea95f",
+   "digestVersion": "2",
+   "executorCommit": "5799fa08152963ca262f0f36f023683f9c7cf215",
+   "mainCommit": "5799fa08152963ca262f0f36f023683f9c7cf215",
+   "propositionDigests": {
+    "lk-0420d869-e064-48ca-8f09-b69e1a24e193": "71716e4d35092c8f42f134bce3d0b986b2d1c220ea5eb2d9ddfb5fe039f867f3",
+    "lk-487891ae-54af-41d5-861a-452d0d38d7d7": "bd11d279c4500012ca18a24d1569d52069754bb780e50054f2746f3d7490f9e3",
+    "lk-cdd56278-f35c-457d-8125-97b9d43531b1": "c7272f3a1ca0b6ab75346797496b447e178544a1019d3beaba4af3ff20811314"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "0e1572f78c6ad23a365628e5e718ee5648a561f95b6a266454c6443b3a047e27",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 672642ae5213; main is 5799fa081529",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "d6401cb17b11e088d65059bce91bf562fa1d69472f611043d6ab478bdfcfb380",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d6401cb17b11; this record has c7272f3a1ca0",
+      "propositionId": "lk-cdd56278-f35c-457d-8125-97b9d43531b1",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c7272f3a1ca0b6ab75346797496b447e178544a1019d3beaba4af3ff20811314",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8a8c23d6a792ded19845b76e",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8a8c23d6a792ded19845b76e",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-8a8c23d6a792ded19845b76e",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-8965177a059f3d222a656328",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-8965177a059f3d222a656328",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cdd56278-f35c-457d-8125-97b9d43531b1",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "bd11d279c4500012ca18a24d1569d52069754bb780e50054f2746f3d7490f9e3",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8a8c23d6a792ded19845b76e",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8a8c23d6a792ded19845b76e",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-8a8c23d6a792ded19845b76e",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-487891ae-54af-41d5-861a-452d0d38d7d7",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "71716e4d35092c8f42f134bce3d0b986b2d1c220ea5eb2d9ddfb5fe039f867f3",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8965177a059f3d222a656328",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8965177a059f3d222a656328",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0420d869-e064-48ca-8f09-b69e1a24e193",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 3,
+   "valid": 3
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
