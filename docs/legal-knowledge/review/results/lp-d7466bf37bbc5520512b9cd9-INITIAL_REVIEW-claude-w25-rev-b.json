@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d7466bf37bbc5520512b9cd9",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "a7fa2c33067a41a11af2931a37f8e1e34ffb01d6",
+  "startedAt": "2026-12-25T02:40:17Z",
+  "completedAt": "2026-12-25T02:44:02Z",
+  "assigned": [
+    "lk-00c8c986-1e5c-49fa-ad48-8979d4e5f6a7",
+    "lk-c3ff1747-3904-4137-9f02-09acd500b88f",
+    "lk-ffd6353d-e799-4525-a826-e03746455450"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00c8c986-1e5c-49fa-ad48-8979d4e5f6a7",
+      "inputSha256": "e94275a4e12feca65d3b9b5af14d4461d2114c334824fdd1fc90c2fdd7e08d3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The second timing entry restates the art. 7.14.1, § 4 application deadline (nine months, fifteen months for 2021 installations), while the limitations say the general application deadline is held in lk-a908c15e-76da-4c3b-82a9-1f5e07d8b632 and is not restated here. The text is correct against version 1465047 but the record contradicts its own limitation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Either drop the deadline timing entry and refer to lk-a908c15e-76da-4c3b-82a9-1f5e07d8b632, or remove 'the general application deadline ... not restated here' from the limitations.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "'De premie wordt toegekend tot en met 31 maart 2023' does not say whether files for installations commissioned by that date could still be completed and granted afterwards; the note states this as fact without textual support.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Say that whether a premium could still be granted after 31 March 2023 for an installation commissioned by then is not settled by the archived text and stays unknown.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-00c8c9861e5cd9fa2d488979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c381791c9aef7f416c1ded18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c823be2aa94c14e14611c5a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cff158f23aea70e774ff564a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cea9718b9d51d70189c5fb6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4b8ac99435bf3180f9c0d1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c21b3189328d1713448b03a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59158106302db4e3645b9a91",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit art. 7.14.1 wording before 6 February 2023 (not archived)",
+        "Energiedecreet art. 4.7.1 wording in force 2021 to March 2023 (only the version from 2026-03-21 is archived; read that version)"
+      ],
+      "attestation": {
+        "propositionSha256": "e94275a4e12feca65d3b9b5af14d4461d2114c334824fdd1fc90c2fdd7e08d3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical Flemish battery premium closed since 31 March 2023; as the record says, it gives a Belgian construction company no current entitlement.",
+        "blind": true
+      },
+      "notes": "Checked against the full art. 7.14.1 version 1465047 in flemish-energy-decree-2010.json, which is still the version shown in the Codex consolidation valid on 7 January 2027 (flemish-energy-decree-2010-codex-2027-01-07.html at the base commit), and against Energiedecreet art. 4.7.1, § 2, first paragraph, 1° (version 1540846). Quotations, actor, conditions and the unknown status of the § 1 beneficiary condition are correct. No other active record states the § 6 rule."
+    },
+    {
+      "propositionId": "lk-c3ff1747-3904-4137-9f02-09acd500b88f",
+      "inputSha256": "b564efb520ab52f546ab446c63055f84aeebf841adc9d951aa7d147a43b195e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 66 of the decree of 29 May 2026 keeps the 31 December 2026 text only for applications under art. 6.4.1/5/2, which the 24-month lookback (art. 6.4.1/6, § 5, second paragraph) never covered; art. 18 of that decree changes only § 5, first paragraph. So art. 66 is not an exception to this rule, and the second paragraph is the same in both versions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the art. 66 entry to limitations: it governs which version applies to certain 6.4.1/5/2 applications, and art. 18 changed only § 5, first paragraph, so the lookback wording is the same in both versions.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Context missing: under the archived versions the art. 6.4.1/5 and 6.4.1/5/1 premiums can be applied for only until 28 February 2026, so from 1 January 2027 the lookback matters in practice for arts. 6.4.1/1 and 6.4.1/1/1. In addition, § 4 applies the substantive premium conditions correspondingly to premiums that DSOs grant to investors on closed or private distribution networks.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation noting the 28 February 2026 application end in arts. 6.4.1/5 and 6.4.1/5/1 and the corresponding application under § 4.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4008760a7613849a8f92e98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b564efb520ab52f546ab446c63055f84aeebf841adc9d951aa7d147a43b195e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish renovation-premium rule on the invoices customers can submit, so it affects which contractor invoices of a construction company still count; it does not bind the company itself.",
+        "blind": true
+      },
+      "notes": "Versions 1527401 and 1545978 of art. 6.4.1/6 compared in full in the archived Codex JSON and the Codex consolidation valid on 7 January 2027: § 5, second paragraph, is unchanged. Art. 18 and art. 69 of the decree of 29 May 2026 (Gazette 10 July 2026, numac 2026005059) confirmed. Predecessor lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64 covers version 1527401 (to 31 December 2026), so this is a version successor, not a duplicate; lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e covers § 5, first paragraph."
+    },
+    {
+      "propositionId": "lk-ffd6353d-e799-4525-a826-e03746455450",
+      "inputSha256": "44e5e80787c6c798eddb020ffb6dbda8d5dcca843324bd2e4751d75b7e2da032",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 66 of the decree of 29 May 2026 keeps the 31 December 2026 text of art. 6.4.1/6 for certain 6.4.1/5/2 applications, but § 7 has the same wording in versions 1527401 and 1545978 (art. 18 changed only § 5, first paragraph). This is a version-selection rule with no different outcome, not an exception to the restriction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the art. 66 entry to limitations and say that § 7 has the same wording in both versions.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db54228601a030646c1d5822",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10eb82579f033fdb77ad00d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b96a4e8fc53106f21a3956f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4008760a7613849a8f92e98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Besluit Vlaamse Codex Wonen van 2021, book 5, part 5, title 3, chapter 1, as in force before 1 July 2025 (scope of the cross-referenced allowance not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "44e5e80787c6c798eddb020ffb6dbda8d5dcca843324bd2e4751d75b7e2da032",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish premium rule barring the reuse of invoices already used for an earlier premium; relevant to the invoices a construction company issues to premium applicants; it does not bind the company itself.",
+        "blind": true
+      },
+      "notes": "Quotation checked against version 1545978 and the Codex consolidation valid on 7 January 2027; § 7 has the same wording as version 1527401 (predecessor lk-2d4d15d5-8af6-4911-8a62-0c52edc64ea1, a version successor, not a duplicate). Commencement through art. 69 confirmed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a7fa2c33067a41a11af2931a37f8e1e34ffb01d6",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a7fa2c33067a41a11af2931a37f8e1e34ffb01d6",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.0
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}
