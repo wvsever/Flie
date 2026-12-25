@@ -1,0 +1,52 @@
+{
+ "errors": [
+  {
+   "code": "RESULT_EVIDENCE_BINDING_INVALID",
+   "message": "asserted result bindings are not current"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-25T11:54:13Z",
+  "executorCommit": "6fab345ea7c55a1437c4863555f31b6fd9f4bf50",
+  "requestCommit": "c2fa394cf4685a839390330a705bab8fb7c869c9",
+  "resourceUsage": {
+   "processCpuNanoseconds": 846558637,
+   "processPeakRssBytes": 951640064,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 846558121,
+   "waitedChildCpuNanoseconds": 107329000,
+   "waitedChildPeakRssBytes": 951640064
+  },
+  "runAttempt": "1",
+  "runId": "51780736946",
+  "startedAt": "2026-12-25T11:54:11Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "submit.result",
+ "requestId": "fr-5856e136-ba0c-4f6e-be96-873b5bbdd6e6",
+ "requestSha256": "2be5d6b8fc607295901b915b74e9347d55cd74b7bd98e769844a9a90dc1f6e4a",
+ "result": {
+  "blockers": [
+   {
+    "actualDigests": [],
+    "code": "SOURCE_SNAPSHOT_MISSING",
+    "expectedDigest": "313ce90afffcdff4c090fa3fd036123c5a3579b36a52a31c463db3e3954ed3c5",
+    "passageId": "p-3b34bd46300b8600df683eb1",
+    "propositionId": "lk-1c4e5013-656b-4289-8c31-f1f988ab11ad",
+    "sourceId": "flemish-energy-performance-ministerial-amendment-2022-07-18"
+   },
+   {
+    "actualDigests": [],
+    "code": "SOURCE_SNAPSHOT_MISSING",
+    "expectedDigest": "206b840a3e9624211fb76f9df315549c65ce65209f473747fc660e3ac895e165",
+    "passageId": "p-a4147fb1f09183bf1e5f87a2",
+    "propositionId": "lk-1c4e5013-656b-4289-8c31-f1f988ab11ad",
+    "sourceId": "flemish-epb-ministerial-decree-2024-10-29-gazette"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-rev-b",
+ "status": "STALE"
+}
