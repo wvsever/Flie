@@ -4847,7 +4847,10 @@ paths:
   /weather-stops:
     get:
       operationId: listWeatherStops
-      summary: Every site's weather stops in a period of at most 31 days (administrators), withdrawn ones left out.
+      summary: The weather stops in a period of at most 31 days, withdrawn ones left out.
+      description: >-
+        Administrators get every site and time at any site. A supervisor gets the sites they supervised on each stop's
+        day, with the time at that site only. Workers get 403.
       parameters:
         - name: from
           in: query

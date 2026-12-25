@@ -7777,6 +7777,8 @@ export const pagesFr: PageMessages = {
   'weatherStop.crewAbsent': 'Qui n’a pas travaillé',
   'weatherStop.recordAbsent': 'Enregistrer la journée',
   'weatherStop.absentWorked': 'du temps a été enregistré ce jour-là, à vérifier',
+  'timesheets.weatherDay':
+    'Enregistré comme non travaillé à cause des intempéries : {days}. Du temps est aussi enregistré ce jour-là. Vérifiez avant d’approuver.',
   'weatherStop.absentHint':
     'Un jour où quelqu’un a été prévenu de ne pas venir ou n’a pas pu commencer est enregistré comme journée entière, sans heures perdues. Flie ne décide pas si ce jour est payé ou relève du chômage temporaire, et n’envoie aucune communication à l’ONEM.',
   'weatherStop.error.choiceOff':

@@ -7560,6 +7560,8 @@ export const pagesEn = {
   'weatherStop.crewAbsent': 'Who did not work',
   'weatherStop.recordAbsent': 'Record the day',
   'weatherStop.absentWorked': 'time was recorded that day, check',
+  'timesheets.weatherDay':
+    'Recorded as not worked because of the weather: {days}. There is also time that day, so check it before you approve.',
   'weatherStop.absentHint':
     'A day on which someone was told not to come or could not start is recorded as a whole day, without hours lost. Flie does not decide whether that day is paid or is temporary unemployment, and sends no notice to the RVA.',
   'weatherStop.error.choiceOff':

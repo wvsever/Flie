@@ -112,6 +112,28 @@ test('the office switches on whole days not worked, and the site records one', a
   await expect(year).toContainText(/Days recorded: \d+/);
   await expectNoAxeViolations(admin);
 
+  // The supervisor reads that day beside the week to approve. The time itself is added to the
+  // server's answer here, so that no other test finds a changed week.
+  const samContext = await browser.newContext();
+  const sam = await samContext.newPage();
+  await sam.route('**/api/v1/weather-stops?*', async (route) => {
+    const response = await route.fetch();
+    const body = (await response.json()) as {
+      stops: { kind: string; workers: { recorded: unknown[] }[] }[];
+    };
+    const time = { startedAt: new Date().toISOString(), endedAt: null, here: true };
+    for (const stop of body.stops) for (const worker of stop.workers) worker.recorded = [time];
+    await route.fulfill({ response, json: body });
+  });
+  await signInAs(sam, /Sam Supervisor/);
+  await sam.goto('/timesheets');
+  const week = sam.getByRole('listitem').filter({
+    has: sam.getByRole('heading', { name: 'Robin Worker (demo)' }),
+  });
+  await expect(week).toContainText('Recorded as not worked because of the weather');
+  await expectNoAxeViolations(sam);
+  await samContext.close();
+
   // Leave the demo as it was: withdrawn, and the choice off again, which hides the day.
   await admin.goto(`/sites/${HARBOUR_SITE}/weather-stop`);
   await day.getByRole('button', { name: 'Recorded by mistake' }).click();

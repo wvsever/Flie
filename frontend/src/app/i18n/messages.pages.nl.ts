@@ -7705,6 +7705,8 @@ export const pagesNl: PageMessages = {
   'weatherStop.crewAbsent': 'Wie werkte niet',
   'weatherStop.recordAbsent': 'Dag registreren',
   'weatherStop.absentWorked': 'er is die dag tijd geregistreerd, kijk dit na',
+  'timesheets.weatherDay':
+    'Geregistreerd als niet gewerkt door het weer: {days}. Er is die dag ook tijd geregistreerd. Kijk dit na voor je goedkeurt.',
   'weatherStop.absentHint':
     'Een dag waarop iemand niet moest komen of niet kon beginnen, wordt als hele dag geregistreerd, zonder verloren uren. Flie beslist niet of die dag betaald wordt of tijdelijke werkloosheid is, en stuurt geen mededeling naar de RVA.',
   'weatherStop.error.choiceOff':
