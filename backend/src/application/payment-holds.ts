@@ -10,12 +10,13 @@ import {
   readPaymentHold,
   type PaymentHoldFields,
 } from '../domain/payment-holds';
+import type { LocalDate } from '../domain/dates';
 import { UUID } from '../domain/record-fields';
 import { currentChoices, type CompanyChoicesDeps } from './company-choices';
 import type { Actor } from './identity-ports';
 import { addRecord, administrator, updateRecord, type Recorded, type RecordStore } from './records';
 import { fail, ok, type Result } from './result';
-import { NO_RECORD_KEY } from './sealed-records';
+import { NO_RECORD_KEY, UnreadableRecord } from './sealed-records';
 import { today, type SiteDeps } from './sites';
 
 export type PaymentHold = Recorded<PaymentHoldFields>;
@@ -84,6 +85,25 @@ export async function claimedCompanies(
   return ok({
     companies: [...counts].map(([companyNumber, claims]) => ({ companyNumber, claims })),
   });
+}
+
+/**
+ * For the Overview: the days the letters came for which a declaration is still open, without
+ * whose debt or how much. The browser works out the last day. None without the right key.
+ */
+export async function undeclaredSince(
+  store: Pick<PaymentHoldStore, 'unlocked' | 'list'>,
+): Promise<LocalDate[]> {
+  if (!store.unlocked) return [];
+  try {
+    return (await store.list(true))
+      .filter(({ kind, declaredOn }) => kind !== 'other' && declaredOn === null)
+      .map(({ receivedOn }) => receivedOn)
+      .sort();
+  } catch (error: unknown) {
+    if (error instanceof UnreadableRecord) return [];
+    throw error;
+  }
 }
 
 const nothingToCheck = (): Promise<null> => Promise.resolve(null);

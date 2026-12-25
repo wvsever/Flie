@@ -292,4 +292,17 @@ describe('appliances in service', () => {
       appliances.find((one) => one['id'] === inService)?.visits.map((one) => one['doneOn']),
     ).toEqual(['2016-03-01', '2014-03-01']);
   });
+
+  it('tells the Overview how many appliances there are while the choice is on', async () => {
+    const count = async (): Promise<unknown> =>
+      (await json<Fields>(await call('/api/v1/office-reminders', { cookie: admin })))[
+        'maintainedAppliances'
+      ];
+    expect(await count()).toBe(0);
+    await choose(true);
+    await call(PATH, { method: 'POST', cookie: admin, body: boiler() });
+    expect(await count()).toBe(1);
+    await choose(false);
+    expect(await count()).toBe(0);
+  });
 });
