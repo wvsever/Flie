@@ -1,0 +1,480 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T16:00:07Z",
+  "executorCommit": "49bdceb7e7b13b8c6144261ab5cba2f419207bc5",
+  "requestCommit": "6f1c60048be79bd013de3ab1b2cdbdeb30864a57",
+  "resourceUsage": {
+   "processCpuNanoseconds": 9335850979,
+   "processPeakRssBytes": 990965760,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 9335850670,
+   "waitedChildCpuNanoseconds": 1583835000,
+   "waitedChildPeakRssBytes": 990965760
+  },
+  "runAttempt": "1",
+  "runId": "51810845232",
+  "startedAt": "2026-12-25T15:59:56Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-47263966-228b-4dfe-888e-474222ce862a",
+ "requestSha256": "6f93cbc8f3a05b6dd452a094205cfe28dd57cb22727e6145f781ace061a38a51",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "fb562281ed805c1341a66adf319c1adc46027728fb0614efdad19b1bad9325e4",
+   "digestVersion": "2",
+   "executorCommit": "49bdceb7e7b13b8c6144261ab5cba2f419207bc5",
+   "mainCommit": "49bdceb7e7b13b8c6144261ab5cba2f419207bc5",
+   "propositionDigests": {
+    "lk-2e0b9209-8202-4e4a-9c5e-2cc8cfe24b57": "4ee689d08463e67442a7576a523840b74f5b822255564fa90823b9ff515c18fc",
+    "lk-445476e6-c7e0-445a-b94c-2e77b8d51c29": "e3482273acace87f7d79e348f8b5f2bcd6c1fb1f26e1e678b3c91dd2f5e7faba",
+    "lk-4b960715-2235-4b4d-aa5d-6789a7c49b0c": "97aab86d78b846b336ea0c01e433f776dbb301068b7d9cee81bf49f545238fdf",
+    "lk-5687a211-47f8-4445-9c82-6834cb4b31f2": "53f87894f7e29a2ed7d1d39eeee92841cca011d229745cafbcf5c3147feb4238",
+    "lk-579166cc-d483-4536-92a9-cd80a4d0be3c": "9731852e1b66a48a0caa46076efe94c95bbad0a07c53162752f3bbf0148930df",
+    "lk-79d3d9b2-f5c1-45a1-8a08-88e4fa2585d4": "7470660b1512c6b4262b8d5d665520ea79eb770bfb7418b239a473c700ec2d21",
+    "lk-c9b3b267-c6fa-4b9f-8c4a-f6fb544120ff": "98e999a00a709fdb095af56cd9f0bcd5b61b8d1b673fc5a265b8af4f09d9db88",
+    "lk-cadcb50e-2cd2-43a4-baee-409c6adfcd6e": "a25b5c296ae14b43f173044ca7d0e79f8b25dd903a774c7ae97b82dbcddd5ea8",
+    "lk-e111ae95-133e-4990-b6aa-bcce9030130f": "af5ac98aa6f650c99b629556c3f751fa3f2f5612c0ba6453a968b4b509d68c0e"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "32d1ee6cbc2fa7f6f1f56502d3e578e12e9140d0eb51a1f7d05040912e95e7be",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "1debcbded12bd88696ddebd69ddd84187875b25c6481e14c454901513ecd349c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 1debcbded12b; this record has e3482273acac",
+      "propositionId": "lk-445476e6-c7e0-445a-b94c-2e77b8d51c29",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e3482273acace87f7d79e348f8b5f2bcd6c1fb1f26e1e678b3c91dd2f5e7faba",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-445476e6c7e0245af94c2e77",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-445476e6c7e0245af94c2e77",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2ac979e5ae409381a6746aa3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-445476e6-c7e0-445a-b94c-2e77b8d51c29",
+    "valid": true
+   },
+   {
+    "currentDigest": "c55691b71ea67501ccb8dc11adc301691626b6e008b25432ea2a37e53d187e91",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c55691b71ea6; this record has 97aab86d78b8",
+      "propositionId": "lk-4b960715-2235-4b4d-aa5d-6789a7c49b0c",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "97aab86d78b846b336ea0c01e433f776dbb301068b7d9cee81bf49f545238fdf",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4b96071522356b4d5a5d6789",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-68ca1dfd2e8d66f27330c037",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e4b39dd5f777c1d214d91bc8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4b960715-2235-4b4d-aa5d-6789a7c49b0c",
+    "valid": true
+   },
+   {
+    "currentDigest": "8b475b40a1e38d63c34c5868ddba9914a7beb30c1aec292002b1903b3211a34f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8b475b40a1e3; this record has 4ee689d08463",
+      "propositionId": "lk-2e0b9209-8202-4e4a-9c5e-2cc8cfe24b57",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4ee689d08463e67442a7576a523840b74f5b822255564fa90823b9ff515c18fc",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-242f7729396231c7282e26a4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-242f7729396231c7282e26a4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-cc341a0968a19f16c0cd37dd",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d5ec1036420c5933f74d0e71",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2e0b9209-8202-4e4a-9c5e-2cc8cfe24b57",
+    "valid": true
+   },
+   {
+    "currentDigest": "7950e4bdb112389f7ffe785b362004b139da102f5b2b5bdce0aa2ad41fb4a2c0",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 7950e4bdb112; this record has 53f87894f7e2",
+      "propositionId": "lk-5687a211-47f8-4445-9c82-6834cb4b31f2",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "53f87894f7e29a2ed7d1d39eeee92841cca011d229745cafbcf5c3147feb4238",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f8716e1bc5fade973442e0b4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d5ec1036420c5933f74d0e71",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-277c3e4ec3dd551f8d059b58",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5687a211-47f8-4445-9c82-6834cb4b31f2",
+    "valid": true
+   },
+   {
+    "currentDigest": "6f139fb5ad7dffea74048d54f90684e4b1baa92a544ff254762a08c2e24a879b",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6f139fb5ad7d; this record has 9731852e1b66",
+      "propositionId": "lk-579166cc-d483-4536-92a9-cd80a4d0be3c",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "9731852e1b66a48a0caa46076efe94c95bbad0a07c53162752f3bbf0148930df",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d8234eed821a693d85d069db",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d5ec1036420c5933f74d0e71",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-277c3e4ec3dd551f8d059b58",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-579166cc-d483-4536-92a9-cd80a4d0be3c",
+    "valid": true
+   },
+   {
+    "currentDigest": "33983eaed2cb7fa1bc0688f8b4e24fcc879397e84244922b58681bdefed69767",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 33983eaed2cb; this record has 7470660b1512",
+      "propositionId": "lk-79d3d9b2-f5c1-45a1-8a08-88e4fa2585d4",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7470660b1512c6b4262b8d5d665520ea79eb770bfb7418b239a473c700ec2d21",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-cc6d8401fffea3a3e8403ecf",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d5ec1036420c5933f74d0e71",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-277c3e4ec3dd551f8d059b58",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-79d3d9b2-f5c1-45a1-8a08-88e4fa2585d4",
+    "valid": true
+   },
+   {
+    "currentDigest": "95ef32eac779b678976b3f0695be201eb6e1e8321cf1cd6314b7d6da89e5b29e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 95ef32eac779; this record has 98e999a00a70",
+      "propositionId": "lk-c9b3b267-c6fa-4b9f-8c4a-f6fb544120ff",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "98e999a00a709fdb095af56cd9f0bcd5b61b8d1b673fc5a265b8af4f09d9db88",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ad8fdc20788c08cbbaef6367",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ad8fdc20788c08cbbaef6367",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c9b3b267-c6fa-4b9f-8c4a-f6fb544120ff",
+    "valid": true
+   },
+   {
+    "currentDigest": "33ad6f8d9bac9cfd87cfffba202eff9918bccf633fd14d75033649f418889aa6",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 33ad6f8d9bac; this record has a25b5c296ae1",
+      "propositionId": "lk-cadcb50e-2cd2-43a4-baee-409c6adfcd6e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a25b5c296ae14b43f173044ca7d0e79f8b25dd903a774c7ae97b82dbcddd5ea8",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-66dcca1b39b6625165058dc0",
+      "sourceId": "ghent-lez-regulation-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-66dcca1b39b6625165058dc0",
+      "sourceId": "ghent-lez-regulation-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cadcb50e-2cd2-43a4-baee-409c6adfcd6e",
+    "valid": true
+   },
+   {
+    "currentDigest": "7745acedc61fb5454f2aa0833062b3b65fbb92450930e226e5e52754c3a8cf72",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 7745acedc61f; this record has af5ac98aa6f6",
+      "propositionId": "lk-e111ae95-133e-4990-b6aa-bcce9030130f",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "af5ac98aa6f650c99b629556c3f751fa3f2f5612c0ba6453a968b4b509d68c0e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ff75d65b2c46d4343b1809e8",
+      "sourceId": "ghent-lez-regulation-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ff75d65b2c46d4343b1809e8",
+      "sourceId": "ghent-lez-regulation-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ff75d65b2c46d4343b1809e8",
+      "sourceId": "ghent-lez-regulation-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-960dfd1afa66b9dd98d32923",
+      "sourceId": "ghent-lez-regulation-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-960dfd1afa66b9dd98d32923",
+      "sourceId": "ghent-lez-regulation-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-add39ae0d4a652f71496b682",
+      "sourceId": "ghent-lez-regulation-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-38f3f0581f323f662a4330c8",
+      "sourceId": "ghent-lez-regulation-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ff75d65b2c46d4343b1809e8",
+      "sourceId": "ghent-lez-regulation-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-960dfd1afa66b9dd98d32923",
+      "sourceId": "ghent-lez-regulation-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e111ae95-133e-4990-b6aa-bcce9030130f",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 9
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 9,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 9,
+   "valid": 9
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
