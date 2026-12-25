@@ -132,6 +132,12 @@ import * as payroll from '../application/payroll';
 import type { PayrollDeps } from '../application/payroll';
 import { D1PayrollStore } from './adapters/d1-payroll-store';
 import {
+  markPayrollGiven,
+  readPayrollGiven,
+  type PayrollGivenDeps,
+} from '../application/payroll-given';
+import { D1PayrollGivenStore } from './adapters/d1-payroll-given-store';
+import {
   eraseCustomer,
   erasePerson,
   exportCustomerData,
@@ -1667,6 +1673,16 @@ const SITE_HANDLERS = {
         c.url.searchParams.get('version'),
       ),
     (week) => week,
+  ),
+  'payrollGiven.read': siteRead(
+    (c) => readPayrollGiven(payrollGivenDeps(c), c.actor, c.url.searchParams),
+    (value) => value,
+  ),
+  // Room for a year of a crew: each approval is about 140 bytes.
+  'payrollGiven.mark': siteMutation(
+    (c, body) => markPayrollGiven(payrollGivenDeps(c), c.actor, body),
+    200,
+    400_000,
   ),
   'payrollPolicy.get': siteRead(
     (c) => payroll.getPayrollPolicy(c.sites, c.actor),
@@ -4678,6 +4694,11 @@ const TEAM_WORK_HANDLERS = {
     (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
+
+/** The mark that a week was given to payroll (BC53, ADR 0199). */
+function payrollGivenDeps(c: Context): PayrollGivenDeps {
+  return { given: new D1PayrollGivenStore(c.env.DB), clock: c.sites.clock };
+}
 
 /** Part-time contracts, their published plans and recorded time (BC55, ADR 0124). */
 function partTimeDeps(c: Context): partTime.PartTimeDeps {

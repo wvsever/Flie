@@ -3037,12 +3037,14 @@ export const pagesEn = {
   'leaving.absences': 'Absences planned after the last day: {days}.',
   'leaving.weeks': 'Weeks with time that is not approved, starting on: {days}.',
   'leaving.rest': 'Catch-up rest not given yet, for work on: {days}.',
+  'leaving.notGiven': 'Approved weeks not marked as given to payroll, starting on: {days}.',
+  'leaving.givenPart': 'weeks given to payroll',
   'leaving.restPart': 'catch-up rest',
   'leaving.vehicle': 'Vehicle still assigned: {vehicle}.',
   'leaving.login': 'The worker’s sign-in is still active.',
   'leaving.unread': 'Could not be read: {parts}.',
   'leaving.openHint':
-    'Flie looks at the plan for the two months after the last day, at the last six weeks of time, and at catch-up rest for work in the last six weeks.',
+    'Flie looks at the plan for the two months after the last day, at the last six weeks of time, and at catch-up rest for work in the last six weeks. Weeks not given to payroll show only from the first week your company marked on Payroll export.',
   'leaving.printFacts': 'Print this page',
   'leaving.certificate': 'Certificate of employment',
   'leaving.certificateHint':
@@ -3441,6 +3443,48 @@ export const pagesEn = {
   'payroll.kind.rest-day': 'Rest day inside a holiday (PC 124)',
   'payroll.kind.construction-catch-up-rest': 'Construction catch-up rest (PC 124)',
   'payroll.kind.weather-stop': 'Bad-weather stop after work started (construction)',
+  'payrollGiven.title': 'Given to payroll',
+  'payrollGiven.count':
+    '{given} of the {total} approved weeks in this file are marked as given to payroll.',
+  'payrollGiven.open': 'Not marked: {names}.',
+  'payrollGiven.changed':
+    'Reopened after it was given to payroll: {names}. Payroll may still have the earlier hours; tell them what changed.',
+  'payrollGiven.mark': 'Mark this week as given to payroll',
+  'payrollGiven.markPeriod': 'Mark as given to payroll: {count} approved weeks',
+  'payrollGiven.unmark': 'Take the mark away',
+  'payrollGiven.marked': 'Marked as given to payroll.',
+  'payrollGiven.unmarked': 'The mark is taken away.',
+  'payrollGiven.weekChanged':
+    'A week was reopened or approved again in the meantime, so nothing was marked. Reload the page and download the file again.',
+  'payrollGiven.hint':
+    'Press this after you handed the file over; downloading it marks nothing. The page for a worker who leaves then lists the weeks without a mark.',
+  'payrollGiven.periodHint':
+    'Press this after you handed the file over. It marks every week that ends in this period. A week that runs on after it is marked with the next file.',
+  'payrollCheck.title': 'Try the codes with an example',
+  'payrollCheck.intro':
+    'Flie makes a file of one invented week, with three people who do not exist and every kind of hours. Have your payroll program or payroll office read it as a test, without paying anyone, before you send real hours.',
+  'payrollCheck.which': 'Which codes?',
+  'payrollCheck.form': 'The codes in the form above, not saved yet',
+  'payrollCheck.broken':
+    'Flie’s own example does not add up. Do not use this file; report the fault.',
+  'payrollCheck.shared':
+    'One code for several kinds: {codes}. Payroll cannot tell those hours apart by code.',
+  'payrollCheck.without':
+    'No code: {kinds}. These lines are in the file with an empty code. Leave it so if you never use them.',
+  'payrollCheck.download': 'Download the example file',
+  'payrollCheck.type':
+    'Then type the hours payroll read for each code, such as 36:32 or 36.53. Flie compares them and keeps nothing.',
+  'payrollCheck.row': '{code}: {hours} expected',
+  'payrollCheck.same': 'The same.',
+  'payrollCheck.different': 'Different. Check this code with your payroll office.',
+  'payrollCheck.unreadable': 'Type hours such as 36:32 or 36.53.',
+  'payrollCheck.differs': 'Codes with other hours than the example: {count}.',
+  'payrollCheck.allSame': 'Payroll read every code as in the example.',
+  'payrollCheck.progress': '{done} of {total} compared and the same.',
+  'payrollCheck.wholeDay':
+    'A whole day of leave is 24:00 in the file, with “yes” in the column whole_day. If payroll reads it as 24 hours to pay, ask your payroll office how it wants whole days.',
+  'payrollCheck.limits':
+    'The example shows whether the codes and hours arrive. It does not show whether the pay is right.',
   'payroll.mappingTitle': 'Payroll mapping',
   'payroll.mappingIntro':
     "Enter the code your payroll provider uses for each kind of hours; Flie knows no provider's codes. A saved version never changes: to change a code, save a new version from a later Monday.",
@@ -9405,8 +9449,40 @@ export const pagesEn = {
   'teamWork.proof.declared': 'Declaration of works: {reference}',
   'teamWork.proof.notRequired': 'Recorded as not required: {reason}',
   'teamWork.proof.none': 'No proof recorded. Add the declaration on the site’s page.',
+  'teamWork.statement.title': 'Statement for the temporary agency',
+  'teamWork.statement.hint':
+    'The agency asks for the exemption for its workers itself. After the work it needs a statement from you, and must have it before it uses the exemption in its return. It holds only team work you confirmed above. Untick what does not belong on it.',
+  'teamWork.statement.warning':
+    'Sign only what you can prove, such as who worked with whom on which task, and keep that proof. You also need a written agreement with the agency about the exemption. It must say who pays the damage when you stated team work and cannot prove it. Flie does not check whether that agreement exists.',
+  'teamWork.statement.line': '{date}, {name}, {site}: {hours} hours, {task}',
+  'teamWork.statement.unclear':
+    'Not ticked: without the agency’s worker, fewer than two of your own people were in this team. No text says whether that counts. Ask your payroll office or the agency before you tick it.',
+  'teamWork.statement.nothing': 'No confirmed team work of this agency’s workers in this month.',
+  'teamWork.statement.waiting': 'Hours in weeks that are not approved are not on it: {names}.',
+  'teamWork.statement.noProof':
+    'No declaration of works, or reason why none is needed, is recorded for: {sites}. The agency needs that proof per site.',
+  'teamWork.statement.none': 'no declaration of works stated',
+  'teamWork.statement.paper': 'Statement on work in a team in immovable property on location',
+  'teamWork.statement.between': 'From {company} to {agency}, for {month}.',
+  'teamWork.statement.declares':
+    '{company} has established that these temporary agency workers actually carried out the work below at our company, in a team, as work in immovable property on location in the sense of art. 275/5, § 5 of the Income Tax Code 1992. The work has been done.',
+  'teamWork.statement.date': 'Date',
+  'teamWork.statement.worker': 'Agency worker',
+  'teamWork.statement.site': 'Site',
+  'teamWork.statement.task': 'Shared task',
+  'teamWork.statement.hours': 'Hours',
+  'teamWork.statement.total':
+    '{name}: {team} hours in a team on site, of {total} hours recorded at our company this month through this agency.',
+  'teamWork.statement.totalWaiting':
+    'Some hours of this month are not approved yet and are not counted.',
+  'teamWork.statement.proof':
+    '{company} confirms that it is able to provide the proof that the conditions for working in a team in immovable property on location are met for this work.',
+  'teamWork.statement.made': 'Made on {date}.',
+  'teamWork.statement.sign': 'Name and signature for {company}:',
+  'teamWork.statement.source':
+    'Income Tax Code 1992, art. 275/5, § 5; royal decree implementing the Code, art. 95 4/2, for pay from 1 January 2025. The decree sets no form and does not name a signature; Flie adds one. The tax office’s 2021 circular counts the third of the hours per company the worker is sent to, so the total here is only for your company. An AI reading; no lawyer checked it. Flie keeps and sends no statement.',
   'teamWork.agency':
-    'For agency workers, the agency asks for the exemption. They are not in this list.',
+    'For agency workers, the agency asks for the exemption. They are not in this list; the statement the agency needs appears on this page when it has workers here in the month.',
   'teamWork.source':
     'Income Tax Code 1992, art. 275/5, § 5; royal decree implementing the Code, annex IIIter, V/3; Antwerp Court of Appeal, 6 May 2025, 2023/AR/1570. Not checked by a specialist. The minimum hourly wage of €17.64 is for 2026 and must not be used for 2027: that amount is adjusted on 1 January to the September health index and is not published yet.',
   'choices.customerPayments.title': 'Payments by customers',

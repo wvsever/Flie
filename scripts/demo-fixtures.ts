@@ -207,6 +207,7 @@ export interface DemoText {
   readonly sickPayOffice: string;
   /** What the two at the house did together (BC51). */
   readonly teamTask: string;
+  readonly agencyTeamTask: string;
   readonly publicEvents: {
     readonly pipe: string;
     readonly pipeEffect: string;
@@ -636,6 +637,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     companyAgreement: 'Eigen cao over het gereedschap van arbeiders (demo)',
     sickPayOffice: 'Vereveningsdienst Voorbeeld (demo)',
     teamTask: 'Samen de dakgoot vernieuwd',
+    agencyTeamTask: 'Samen de gipswanden geplaatst',
     publicEvents: {
       pipe: 'Onder de gevel ligt een niet getekende leiding (demo)',
       pipeEffect: 'De steiger kan drie dagen later geplaatst worden',
@@ -986,6 +988,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     companyAgreement: 'Convention d’entreprise sur l’outillage des ouvriers (démo)',
     sickPayOffice: 'Service de péréquation Exemple (démo)',
     teamTask: 'Remplacé ensemble la gouttière',
+    agencyTeamTask: 'Posé ensemble les cloisons en plâtre',
     publicEvents: {
       pipe: 'Une conduite non dessinée passe sous la façade (démo)',
       pipeEffect: 'L’échafaudage peut être monté trois jours plus tard',

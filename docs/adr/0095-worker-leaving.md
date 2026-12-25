@@ -24,3 +24,7 @@ The page repeats the limits of what it reads: rest is worked out from about six 
 
 - **Showing it inside the Workers list.** It would read the plan, hours and vehicles for every former worker.
 - **Asking the reason for the end.** See above; a dismissal reason is sensitive and Flie gives no view on it.
+
+## Amendment: weeks not given to payroll (25 December 2026)
+
+The loose ends now include approved weeks that nobody marked as given to payroll ([ADR 0199](0199-weeks-given-to-payroll.md)), from the first week the company marked for anyone.

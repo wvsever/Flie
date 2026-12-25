@@ -36,6 +36,8 @@ import {
 } from '../shared/payroll';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 import { PayRecordLinks } from './pay-record-links';
+import { PayrollGivenMark } from './payroll-given';
+import { givenOfWeek, weeksEndingIn, type GivenApproval } from './payroll-given-rules';
 import { PayrollMappingEditor } from './payroll-mapping';
 
 /**
@@ -46,7 +48,7 @@ import { PayrollMappingEditor } from './payroll-mapping';
  */
 @Component({
   selector: 'flie-payroll',
-  imports: [PayrollMappingEditor, PayRecordLinks, RouterLink],
+  imports: [PayrollGivenMark, PayrollMappingEditor, PayRecordLinks, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page page-split">
@@ -265,6 +267,14 @@ import { PayrollMappingEditor } from './payroll-mapping';
             </p>
             <p class="muted small">{{ i18n.t('payroll.downloadHint') }}</p>
             <p class="muted small">{{ i18n.t('payroll.daysOffHint') }}</p>
+            @if (downloadable()) {
+              <flie-payroll-given
+                [week]="data.week"
+                [approvals]="weekApprovals()"
+                [names]="names()"
+                [refresh]="marked()"
+              />
+            }
 
             <h3 class="small" id="payroll-month-heading">{{ i18n.t('payroll.monthTitle') }}</h3>
             <form
@@ -298,6 +308,14 @@ import { PayrollMappingEditor } from './payroll-mapping';
                 <p class="notice" [class.notice-error]="message.error" role="status">
                   {{ message.text }}
                 </p>
+              }
+              @if (monthApprovals().length > 0) {
+                <flie-payroll-given
+                  [week]="null"
+                  [approvals]="monthApprovals()"
+                  [names]="names()"
+                  (saved)="marked.set(marked() + 1)"
+                />
               }
             </form>
 
@@ -376,6 +394,14 @@ import { PayrollMappingEditor } from './payroll-mapping';
                   {{ message.text }}
                 </p>
               }
+              @if (periodApprovals().length > 0) {
+                <flie-payroll-given
+                  [week]="null"
+                  [approvals]="periodApprovals()"
+                  [names]="names()"
+                  (saved)="marked.set(marked() + 1)"
+                />
+              }
             </form>
           }
         </section>
@@ -383,7 +409,11 @@ import { PayrollMappingEditor } from './payroll-mapping';
 
       <!-- Laptops: the codes beside the file they produce. -->
       <div class="col col-side">
-        <flie-payroll-mapping [mappings]="mappings()" (changed)="reloadAll()" />
+        <flie-payroll-mapping
+          [mappings]="mappings()"
+          [agencyWorkers]="data()?.agencyWorkers ?? 'leave-out'"
+          (changed)="reloadAll()"
+        />
       </div>
     </div>
   `,
@@ -494,6 +524,15 @@ export class Payroll implements OnInit {
   });
   protected readonly periodBusy = signal(false);
   protected readonly periodMessage = signal<{ text: string; error: boolean } | null>(null);
+  /** The approvals in the file of the week shown, and of the weeks that end in a longer file. */
+  protected readonly weekApprovals = computed((): readonly GivenApproval[] => {
+    const data = this.data();
+    return data === null ? [] : givenOfWeek(data, this.file().lines);
+  });
+  protected readonly monthApprovals = signal<readonly GivenApproval[]>([]);
+  protected readonly periodApprovals = signal<readonly GivenApproval[]>([]);
+  /** Goes up when a longer file's weeks were marked, so the week shown reads its mark again. */
+  protected readonly marked = signal(0);
   protected readonly weekLabel = computed(() =>
     this.i18n.t('timesheets.weekOf', {
       from: this.i18n.formatLocalDate(this.week()),
@@ -588,6 +627,7 @@ export class Payroll implements OnInit {
       'payroll.monthEmpty',
       this.monthBusy,
       this.monthMessage,
+      this.monthApprovals,
     );
   }
 
@@ -612,6 +652,7 @@ export class Payroll implements OnInit {
       'payroll.periodEmpty',
       this.periodBusy,
       this.periodMessage,
+      this.periodApprovals,
     );
   }
 
@@ -626,9 +667,11 @@ export class Payroll implements OnInit {
     empty: MessageKey,
     busy: WritableSignal<boolean>,
     message: WritableSignal<{ text: string; error: boolean } | null>,
+    approvals: WritableSignal<readonly GivenApproval[]>,
   ): Promise<void> {
     busy.set(true);
     message.set(null);
+    approvals.set([]);
     const version = this.chosen();
     try {
       const weeks = await Promise.all(
@@ -649,6 +692,7 @@ export class Payroll implements OnInit {
       else if (result.csv === null) message.set({ text: this.i18n.t(empty), error: false });
       else {
         this.save(result.csv, name);
+        approvals.set(weeksEndingIn(period, weeks));
         const ready = this.i18n.t('payroll.monthReady', { n: result.lines });
         const withoutCode =
           result.withoutCode.length === 0

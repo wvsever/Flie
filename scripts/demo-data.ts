@@ -3220,6 +3220,47 @@ async function teamWork(): Promise<number> {
 }
 
 /**
+ * A day the agency worker worked in a team with the company's own people, so the month has a
+ * statement to print for the agency (BC51, ADR 0125 amendment). Returns the size of the team.
+ */
+async function agencyTeamWork(): Promise<number> {
+  for (const month of new Set([agencyFrom.slice(0, 7), agencyUntil.slice(0, 7)])) {
+    const { sessions } = await api<{
+      sessions: { workerId: string; date: string; worksiteId: string | null; minutes: number }[];
+    }>('admin', 'GET', `/payroll/team-work?month=${month}`);
+    const here = sessions.filter((session) => session.worksiteId === siteIds.mechelen);
+    for (const { date } of here.filter((session) => session.workerId === agencyIds.worker)) {
+      const members = new Map<string, number>();
+      for (const session of here.filter((one) => one.date === date))
+        members.set(session.workerId, (members.get(session.workerId) ?? 0) + session.minutes);
+      if (members.size < 3) continue;
+      await api('admin', 'POST', '/payroll/team-work', {
+        id: randomUUID(),
+        worksiteId: siteIds.mechelen,
+        date,
+        outcome: 'team',
+        task: text.agencyTeamTask,
+        members: [...members].map(([workerId, minutes]) => ({ workerId, minutes })),
+      });
+      return members.size;
+    }
+  }
+  return 0;
+}
+
+/** The week two weeks back is marked as given to payroll, last week is not (BC53, ADR 0199). */
+async function payrollGiven(): Promise<number> {
+  const { weeks: approved } = await api<{
+    weeks: { workerId: string; weekStart: string; approvedAt: string | null }[];
+  }>('admin', 'GET', `/payroll/given?week=${twoWeeksAgo}`);
+  const approvals = approved.flatMap(({ workerId, weekStart, approvedAt }) =>
+    approvedAt === null ? [] : [{ workerId, weekStart, approvedAt }],
+  );
+  await api('admin', 'POST', '/payroll/given', { given: true, approvals });
+  return approvals.length;
+}
+
+/**
  * What stands on a site and what happened there (ADRs 0149, 0150, 0152): who provides the toilets
  * and first aid in Mechelen, a spill there with the client told and the authority not yet, and
  * pumping in Ghent above 10 m³ an hour with this week's reading open. All invented.
@@ -6152,7 +6193,8 @@ const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
   'schedule_revisions.shifts': 'plan',
   'schedule_revision_parts.shifts': 'plan',
   'audit_events.metadata': 'audit',
-  // A week's audit events name it as `<workerId>/<week start>`; retention matches on it.
+  // A week's audit events name it as `<workerId>/<week start>`, or as the week start alone when
+  // they are about several workers (ADR 0199); retention matches on it.
   'audit_events.resource_id': 'week-suffix',
   // An invoice line billing approved hours names the week the same way (B3, ADR 0068).
   'invoice_lines.source_key': 'week-suffix',
@@ -6255,11 +6297,13 @@ async function writeSnapshot(file: string): Promise<string> {
       }
       if (json === 'audit') {
         const at = `json_extract(${c}, '$.occurredAt')`;
-        return `CASE WHEN ${at} IS NULL THEN ${c} ELSE json_set(${c}, '$.occurredAt', ${timestamp(at)}) END`;
+        // Weeks marked as given to payroll are a list of Mondays (ADR 0199).
+        const weeksMoved = `(SELECT json_group_array(date(w.value, '{{DAYS}} days')) FROM json_each(${c}, '$.weeks') AS w)`;
+        return `CASE WHEN json_type(${c}, '$.weeks') = 'array' THEN json_set(${c}, '$.weeks', json(${weeksMoved})) WHEN ${at} IS NULL THEN ${c} ELSE json_set(${c}, '$.occurredAt', ${timestamp(at)}) END`;
       }
       if (json === 'week-suffix') {
         const slash = `instr(${c}, '/')`;
-        return `CASE WHEN ${slash} = 0 THEN ${c} ELSE substr(${c}, 1, ${slash}) || date(substr(${c}, ${slash} + 1), '{{DAYS}} days') END`;
+        return `CASE WHEN ${c} GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' THEN date(${c}, '{{DAYS}} days') WHEN ${slash} = 0 THEN ${c} ELSE substr(${c}, 1, ${slash}) || date(substr(${c}, ${slash} + 1), '{{DAYS}} days') END`;
       }
       if (table === 'leave_allowances' && column === 'year') {
         // The year the demo's current week moves to (BC71).
@@ -6293,7 +6337,7 @@ async function writeSnapshot(file: string): Promise<string> {
           const at = (JSON.parse(value) as { occurredAt?: string }).occurredAt;
           if (at !== undefined) dates.add(at.slice(0, 10));
         } else if (json === 'week-suffix') {
-          if (DATE_LIKE.test(value) && !/^[^/]+\/\d{4}-\d{2}-\d{2}$/.test(value)) {
+          if (DATE_LIKE.test(value) && !/^([^/]+\/)?\d{4}-\d{2}-\d{2}$/.test(value)) {
             throw new Error(`Unexpected date in ${table}.${column}: ${value}`);
           }
         } else if (json === undefined && !DATE_COLUMNS.has(column) && DATE_LIKE.test(value)) {
@@ -6415,6 +6459,8 @@ async function main(): Promise<void> {
       await api<{ country: string }>('admin', 'GET', `/worksites/${abroad.site}`)
     ).country;
     const agency = await agencyInvoices();
+    const agencyTeam = await agencyTeamWork();
+    const givenWeeks = await payrollGiven();
     const billed = await invoices(quoted.codes);
     const money = await officeMoney();
     const safe = await safety();
@@ -6829,6 +6875,8 @@ async function main(): Promise<void> {
       ['an accident to declare and one with first aid only', accidents === 2],
       ['a part-time shift announced late', partTimeLate],
       ['one day of team work and one of separate tasks confirmed', teamDays === 2],
+      ['the agency worker in a confirmed team of three or more', agencyTeam >= 3],
+      ['the week two weeks back marked as given to payroll', givenWeeks > 1],
       [
         "the office's lists: a certificate to send, holiday days, two trainings, an apprentice",
         registers === '1,6,2,1',

@@ -3102,12 +3102,15 @@ export const pagesNl: PageMessages = {
   'leaving.absences': 'Afwezigheden gepland na de laatste dag: {days}.',
   'leaving.weeks': 'Weken met uren die niet goedgekeurd zijn, beginnend op: {days}.',
   'leaving.rest': 'Inhaalrust nog niet gegeven, voor werk op: {days}.',
+  'leaving.notGiven':
+    'Goedgekeurde weken die niet gemarkeerd zijn als gegeven aan de loonadministratie, beginnend op: {days}.',
+  'leaving.givenPart': 'weken gegeven aan de loonadministratie',
   'leaving.restPart': 'inhaalrust',
   'leaving.vehicle': 'Voertuig nog toegewezen: {vehicle}.',
   'leaving.login': 'De werknemer kan nog aanmelden.',
   'leaving.unread': 'Kon niet gelezen worden: {parts}.',
   'leaving.openHint':
-    'Flie kijkt naar de planning van de twee maanden na de laatste dag, naar de laatste zes weken met uren, en naar inhaalrust voor werk in de laatste zes weken.',
+    'Flie kijkt naar de planning van de twee maanden na de laatste dag, naar de laatste zes weken met uren, en naar inhaalrust voor werk in de laatste zes weken. Weken die niet aan de loonadministratie gegeven zijn, staan er pas vanaf de eerste week die je bedrijf bij Loonexport markeerde.',
   'leaving.printFacts': 'Deze pagina afdrukken',
   'leaving.certificate': 'Getuigschrift van tewerkstelling',
   'leaving.certificateHint':
@@ -3511,6 +3514,49 @@ export const pagesNl: PageMessages = {
   'payroll.kind.rest-day': 'Rustdag in een vakantie (PC 124)',
   'payroll.kind.construction-catch-up-rest': 'Inhaalrust bouw (PC 124)',
   'payroll.kind.weather-stop': 'Slecht weer na aanvang van het werk (bouw)',
+  'payrollGiven.title': 'Aan de loonadministratie gegeven',
+  'payrollGiven.count':
+    '{given} van de {total} goedgekeurde weken in dit bestand zijn gemarkeerd als gegeven aan de loonadministratie.',
+  'payrollGiven.open': 'Niet gemarkeerd: {names}.',
+  'payrollGiven.changed':
+    'Heropend nadat ze aan de loonadministratie gegeven was: {names}. De loonadministratie heeft misschien nog de vorige uren; laat weten wat er veranderde.',
+  'payrollGiven.mark': 'Deze week markeren als gegeven',
+  'payrollGiven.markPeriod':
+    'Markeren als gegeven aan de loonadministratie: {count} goedgekeurde weken',
+  'payrollGiven.unmark': 'Markering weghalen',
+  'payrollGiven.marked': 'Gemarkeerd als gegeven aan de loonadministratie.',
+  'payrollGiven.unmarked': 'De markering is weggehaald.',
+  'payrollGiven.weekChanged':
+    'Een week is intussen heropend of opnieuw goedgekeurd, dus er is niets gemarkeerd. Laad de pagina opnieuw en download het bestand opnieuw.',
+  'payrollGiven.hint':
+    'Druk hierop nadat je het bestand doorgegeven hebt; downloaden markeert niets. De pagina voor wie uit dienst gaat, toont dan de weken zonder markering.',
+  'payrollGiven.periodHint':
+    'Druk hierop nadat je het bestand doorgegeven hebt. Elke week die in deze periode eindigt, wordt gemarkeerd. Een week die erna doorloopt, markeer je bij het volgende bestand.',
+  'payrollCheck.title': 'De codes uitproberen met een voorbeeld',
+  'payrollCheck.intro':
+    'Flie maakt een bestand van één verzonnen week, met drie mensen die niet bestaan en elke soort uren. Laat je loonprogramma of loonbureau het als test inlezen, zonder iemand te betalen, voordat je echte uren doorstuurt.',
+  'payrollCheck.which': 'Welke codes?',
+  'payrollCheck.form': 'De codes in het formulier hierboven, nog niet bewaard',
+  'payrollCheck.broken':
+    'Het voorbeeld van Flie zelf klopt niet. Gebruik dit bestand niet en meld de fout.',
+  'payrollCheck.shared':
+    'Eén code voor meer soorten: {codes}. De loonadministratie kan die uren niet aan de code onderscheiden.',
+  'payrollCheck.without':
+    'Geen code: {kinds}. Deze lijnen staan in het bestand met een lege code. Laat dat zo als je ze nooit gebruikt.',
+  'payrollCheck.download': 'Voorbeeldbestand downloaden',
+  'payrollCheck.type':
+    'Typ daarna per code de uren die de loonadministratie inlas, zoals 36:32 of 36,53. Flie vergelijkt ze en bewaart niets.',
+  'payrollCheck.row': '{code}: {hours} verwacht',
+  'payrollCheck.same': 'Hetzelfde.',
+  'payrollCheck.different': 'Verschillend. Kijk deze code na met je loonbureau.',
+  'payrollCheck.unreadable': 'Typ uren zoals 36:32 of 36,53.',
+  'payrollCheck.differs': 'Codes met andere uren dan het voorbeeld: {count}.',
+  'payrollCheck.allSame': 'De loonadministratie las elke code zoals in het voorbeeld.',
+  'payrollCheck.progress': '{done} van {total} vergeleken en hetzelfde.',
+  'payrollCheck.wholeDay':
+    'Een hele dag verlof is 24:00 in het bestand, met “yes” in de kolom whole_day. Leest de loonadministratie dat als 24 te betalen uren, vraag dan je loonbureau hoe het hele dagen wil krijgen.',
+  'payrollCheck.limits':
+    'Het voorbeeld toont of de codes en uren aankomen. Het toont niet of het loon juist is.',
   'payroll.mappingTitle': 'Loonkoppeling',
   'payroll.mappingIntro':
     'Vul per soort uren de code in die je loonverwerker gebruikt; Flie kent de codes van geen enkele verwerker. Een bewaarde versie verandert nooit: om een code te wijzigen bewaar je een nieuwe versie vanaf een latere maandag.',
@@ -9572,8 +9618,43 @@ export const pagesNl: PageMessages = {
   'teamWork.proof.declared': 'Aangifte van werken: {reference}',
   'teamWork.proof.notRequired': 'Genoteerd als niet verplicht: {reason}',
   'teamWork.proof.none': 'Geen bewijs genoteerd. Voeg de aangifte toe op de pagina van de werf.',
+  'teamWork.statement.title': 'Verklaring voor het uitzendkantoor',
+  'teamWork.statement.hint':
+    'Het uitzendkantoor vraagt de vrijstelling voor zijn uitzendkrachten zelf. Na het werk heeft het een verklaring van u nodig, voordat het de vrijstelling in zijn aangifte toepast. Er staat alleen ploegwerk op dat u hierboven bevestigde. Vink uit wat er niet op hoort.',
+  'teamWork.statement.warning':
+    'Onderteken alleen wat u kunt bewijzen, zoals wie met wie aan welke taak werkte, en bewaar dat bewijs. U hebt ook een schriftelijke overeenkomst met het uitzendkantoor over de vrijstelling nodig. Daarin moet staan wie de schade betaalt als u ploegwerk verklaarde en het niet kunt bewijzen. Flie gaat niet na of die overeenkomst bestaat.',
+  'teamWork.statement.line': '{date}, {name}, {site}: {hours} uur, {task}',
+  'teamWork.statement.unclear':
+    'Niet aangevinkt: zonder de uitzendkracht telde deze ploeg minder dan twee eigen mensen. Geen enkele tekst zegt of dat meetelt. Vraag het uw loonadministratie of het uitzendkantoor voordat u het aanvinkt.',
+  'teamWork.statement.nothing':
+    'Geen bevestigd ploegwerk van uitzendkrachten van dit kantoor in deze maand.',
+  'teamWork.statement.waiting':
+    'Uren in weken die niet goedgekeurd zijn, staan er niet op: {names}.',
+  'teamWork.statement.noProof':
+    'Voor deze werven is geen werfmelding geregistreerd, en ook geen reden waarom ze niet nodig is: {sites}. Het uitzendkantoor heeft dat bewijs per werf nodig.',
+  'teamWork.statement.none': 'geen werfmelding vermeld',
+  'teamWork.statement.paper':
+    'Verklaring over in ploegverband verrichte werken in onroerende staat op locatie',
+  'teamWork.statement.between': 'Van {company} aan {agency}, voor {month}.',
+  'teamWork.statement.declares':
+    '{company} stelt vast dat deze uitzendkrachten de onderstaande werken daadwerkelijk bij ons in ploegverband hebben verricht, als werken in onroerende staat op locatie in de zin van art. 275/5, § 5 van het Wetboek van de inkomstenbelastingen 1992. De prestaties zijn uitgevoerd.',
+  'teamWork.statement.date': 'Datum',
+  'teamWork.statement.worker': 'Uitzendkracht',
+  'teamWork.statement.site': 'Werf',
+  'teamWork.statement.task': 'Gezamenlijke taak',
+  'teamWork.statement.hours': 'Uren',
+  'teamWork.statement.total':
+    '{name}: {team} uur in ploegverband op locatie, van {total} uur die deze maand bij ons via dit uitzendkantoor geregistreerd zijn.',
+  'teamWork.statement.totalWaiting':
+    'Een deel van de uren van deze maand is nog niet goedgekeurd en telt niet mee.',
+  'teamWork.statement.proof':
+    '{company} bevestigt dat zij in de mogelijkheid is om het bewijs te leveren dat voor deze prestaties aan de toepassingsvoorwaarden van het in ploegverband werken in onroerende staat op locatie is voldaan.',
+  'teamWork.statement.made': 'Opgemaakt op {date}.',
+  'teamWork.statement.sign': 'Naam en handtekening voor {company}:',
+  'teamWork.statement.source':
+    'WIB 92, art. 275/5, § 5; KB/WIB 92, art. 95 4/2, voor lonen vanaf 1 januari 2025. Het besluit legt geen vorm op en noemt geen handtekening; Flie voegt er een toe. De circulaire van de fiscus uit 2021 rekent het derde van de uren per bedrijf waar de uitzendkracht werkt, dus het totaal hier geldt alleen voor uw bedrijf. Gelezen door AI; geen jurist keek het na. Flie bewaart en verstuurt geen verklaring.',
   'teamWork.agency':
-    'Voor uitzendkrachten vraagt het uitzendkantoor de vrijstelling. Zij staan niet in deze lijst.',
+    'Voor uitzendkrachten vraagt het uitzendkantoor de vrijstelling. Zij staan niet in deze lijst; de verklaring die het kantoor nodig heeft, verschijnt op deze pagina zodra er in de maand uitzendkrachten zijn.',
   'teamWork.source':
     'WIB 92, art. 275/5, § 5; KB/WIB 92, bijlage IIIter, V/3; hof van beroep Antwerpen, 6 mei 2025, 2023/AR/1570. Niet nagekeken door een specialist. Het minimumuurloon van € 17,64 geldt voor 2026 en mag niet voor 2027 dienen: dat bedrag wordt op 1 januari aangepast aan de gezondheidsindex van september en is nog niet gepubliceerd.',
   'choices.customerPayments.title': 'Betalingen van klanten',

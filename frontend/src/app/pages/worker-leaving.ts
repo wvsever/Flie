@@ -26,6 +26,7 @@ import { localToday, mondayOf, shiftDays } from '../shared/today';
 import type { RestOwed } from '../shared/working-time';
 import { readCatchUp } from './catch-up-ledger';
 import type { WorkerItem } from './office-rules';
+import { notGiven, type PayrollGiven } from './payroll-given-rules';
 import { holidaysAfter, leavingDates, weeksBefore } from './worker-leaving-rules';
 
 interface PlanAnswer {
@@ -353,6 +354,15 @@ export class WorkerLeaving implements OnInit {
           ),
         );
         return line('leaving.weeks', open, '/timesheets', 'nav.timesheets');
+      }),
+      part('leaving.givenPart', async () => {
+        const last = mondayOf(lastDay < today ? lastDay : today);
+        const from = mondayOf(engagement.startsOn);
+        if (from > last) return [];
+        const { since, weeks } = await this.api.get<PayrollGiven>(
+          `/payroll/given?worker=${worker.id}&from=${from}&to=${last}`,
+        );
+        return line('leaving.notGiven', notGiven(since, weeks), '/payroll', 'payroll.title');
       }),
       part('leaving.restPart', async () => {
         const { lines } = await readCatchUp(this.api, this.i18n, today);
