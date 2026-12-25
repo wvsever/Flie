@@ -99,7 +99,12 @@ describe('Purchases (BC13)', () => {
     const invoice = orderInvoice();
     await render('admin', {
       orders: [purchaseOrder()],
-      invoices: [invoice, { ...invoice, invoiceId: 'i2', number: 'F-2', state: 'approved' }],
+      // The first covers another order too, so it comes once per order.
+      invoices: [
+        invoice,
+        { ...invoice, orderId: 'o2' },
+        { ...invoice, invoiceId: 'i2', number: 'F-2', state: 'approved' },
+      ],
     });
     const card = must(root.querySelector('[aria-labelledby="purchase-invoices-heading"]'));
     expect(card.querySelectorAll('a')).toHaveLength(1);

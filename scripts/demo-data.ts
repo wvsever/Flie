@@ -2501,11 +2501,15 @@ async function purchases(): Promise<number> {
     vatCents: 2_778,
   });
   await api('admin', 'PUT', `/supplier-invoices/${invoice}/order`, {
-    orderId: boardOrder,
     version: 0,
-    lines: [
-      { orderLine: 1, quantityThousandths: 10_000 },
-      { orderLine: 2, quantityThousandths: 2_000 },
+    orders: [
+      {
+        orderId: boardOrder,
+        lines: [
+          { orderLine: 1, quantityThousandths: 10_000 },
+          { orderLine: 2, quantityThousandths: 2_000 },
+        ],
+      },
     ],
   });
   const pipe = line(words.pipe, 12, 'metre');

@@ -6092,10 +6092,14 @@ export const pagesFr: PageMessages = {
   'invoiceOrder.openNamed': 'Lier {number} à une commande',
   'invoiceOrder.title': 'Facture et commande',
   'invoiceOrder.hint':
-    'Choisissez la commande de ce document et ce qu’il facture. Flie le compare avec ce qui est arrivé et avec les prix de la commande. Approuver ne paie et ne comptabilise rien.',
+    'Choisissez la commande de ce document et ce qu’il facture. Pour une facture mensuelle, ajoutez les autres commandes. Flie le compare avec ce qui est arrivé et avec les prix commandés. Approuver ne paie et ne comptabilise rien.',
   'invoiceOrder.back': 'Retour aux factures de fournisseurs',
   'invoiceOrder.toPurchases': 'Achats',
   'invoiceOrder.choose': 'Commande',
+  'invoiceOrder.chooseNext': 'Commande {number}',
+  'invoiceOrder.add': 'Ajouter une commande',
+  'invoiceOrder.remove': 'Retirer la commande {number}',
+  'invoiceOrder.amountMatches': 'Le montant correspond aux prix commandés.',
   'invoiceOrder.none': 'Choisissez une commande',
   'invoiceOrder.sameSupplier': 'Commandes à ce fournisseur',
   'invoiceOrder.others': 'Autres commandes',
@@ -6113,9 +6117,9 @@ export const pagesFr: PageMessages = {
   'invoiceOrder.approvedBy': 'Approuvée par {name}, {date}',
   'invoiceOrder.excess': '{item} : {invoiced} facturés au total, {received} livrés',
   'invoiceOrder.amount':
-    'Le document demande {asked} hors TVA ; ces quantités coûtent {expected} aux prix de la commande.',
+    'Le document demande {asked} hors TVA ; ces quantités coûtent {expected} aux prix commandés.',
   'invoiceOrder.noPrice':
-    'La commande n’a pas de prix pour chaque ligne ; le montant n’a donc pas été comparé.',
+    'Chaque ligne n’a pas un prix sur sa commande ; le montant n’a donc pas été comparé.',
   'invoiceOrder.matches': 'Les quantités et le montant correspondent.',
   'invoiceOrder.quantitiesMatch': 'On n’a pas facturé plus que ce qui est arrivé.',
   'invoiceOrder.otherDocuments': 'Autres documents de cette commande',
@@ -6123,7 +6127,7 @@ export const pagesFr: PageMessages = {
   'invoiceOrder.reasonNeeded': 'Il y a une différence. Dites pourquoi vous l’approuvez quand même.',
   'invoiceOrder.approve': 'Approuver',
   'invoiceOrder.reopen': 'Retirer l’approbation',
-  'invoiceOrder.clear': 'Détacher de cette commande',
+  'invoiceOrder.clear': 'Détacher des commandes',
   'invoiceOrder.saved': 'Enregistré.',
   'deliveries.title': 'Livraisons',
   'deliveries.cardHint':

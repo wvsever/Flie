@@ -238,6 +238,14 @@ export class D1PurchaseStore implements PurchaseStore {
     return row === null ? null : ((await this.withDeliveries([row]))[0] ?? null);
   }
 
+  async getOrders(ids: readonly string[]): Promise<PurchaseOrderRow[]> {
+    const rows = await this.bind(
+      `${ORDERS} WHERE x.id IN (SELECT value FROM json_each(?))`,
+      JSON.stringify(ids),
+    ).all<OrderColumns>();
+    return this.withDeliveries(rows.results);
+  }
+
   async getDelivery(id: string): Promise<DeliveryRow | null> {
     const row = await this.bind(`${DELIVERIES} WHERE x.id = ?`, id).first<DeliveryColumns>();
     return row === null ? null : toDelivery(row);

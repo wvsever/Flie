@@ -6045,10 +6045,14 @@ export const pagesNl: PageMessages = {
   'invoiceOrder.openNamed': '{number} aan een bestelling koppelen',
   'invoiceOrder.title': 'Factuur en bestelling',
   'invoiceOrder.hint':
-    'Kies bij welke bestelling dit document hoort en wat het aanrekent. Flie vergelijkt het met wat geleverd is en met de prijzen van de bestelling. Goedkeuren betaalt en boekt niets.',
+    'Kies bij welke bestelling dit document hoort en wat het aanrekent. Voeg bij een maandfactuur de andere bestellingen toe. Flie vergelijkt het met wat geleverd is en met de bestelde prijzen. Goedkeuren betaalt en boekt niets.',
   'invoiceOrder.back': 'Terug naar leveranciersfacturen',
   'invoiceOrder.toPurchases': 'Aankopen',
   'invoiceOrder.choose': 'Bestelling',
+  'invoiceOrder.chooseNext': 'Bestelling {number}',
+  'invoiceOrder.add': 'Nog een bestelling toevoegen',
+  'invoiceOrder.remove': 'Bestelling {number} weglaten',
+  'invoiceOrder.amountMatches': 'Het bedrag klopt met de bestelde prijzen.',
   'invoiceOrder.none': 'Kies een bestelling',
   'invoiceOrder.sameSupplier': 'Bestellingen bij deze leverancier',
   'invoiceOrder.others': 'Andere bestellingen',
@@ -6066,9 +6070,9 @@ export const pagesNl: PageMessages = {
   'invoiceOrder.approvedBy': 'Goedgekeurd door {name}, {date}',
   'invoiceOrder.excess': '{item}: in totaal {invoiced} gefactureerd, {received} geleverd',
   'invoiceOrder.amount':
-    'Het document vraagt {asked} zonder btw; deze hoeveelheden kosten {expected} tegen de prijzen van de bestelling.',
+    'Het document vraagt {asked} zonder btw; deze hoeveelheden kosten {expected} tegen de bestelde prijzen.',
   'invoiceOrder.noPrice':
-    'De bestelling heeft niet voor elke lijn een prijs, dus het bedrag is niet vergeleken.',
+    'Niet elke lijn heeft een prijs op haar bestelling, dus het bedrag is niet vergeleken.',
   'invoiceOrder.matches': 'De hoeveelheden en het bedrag kloppen.',
   'invoiceOrder.quantitiesMatch': 'Er is niet meer gefactureerd dan geleverd.',
   'invoiceOrder.otherDocuments': 'Andere documenten bij deze bestelling',
@@ -6076,7 +6080,7 @@ export const pagesNl: PageMessages = {
   'invoiceOrder.reasonNeeded': 'Er is een verschil. Zeg waarom je het toch goedkeurt.',
   'invoiceOrder.approve': 'Goedkeuren',
   'invoiceOrder.reopen': 'Goedkeuring intrekken',
-  'invoiceOrder.clear': 'Loskoppelen van deze bestelling',
+  'invoiceOrder.clear': 'Loskoppelen van de bestellingen',
   'invoiceOrder.saved': 'Bewaard.',
   'deliveries.title': 'Leveringen',
   'deliveries.cardHint':
