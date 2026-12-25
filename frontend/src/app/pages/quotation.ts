@@ -158,6 +158,10 @@ type Parsed = TotalsLine & {
       body.printing-quotation * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-quotation:has(.quote-copy) :not(:has(.quote-copy), .quote-copy, .quote-copy *) {
+        display: none;
+      }
       body.printing-quotation .quote-copy,
       body.printing-quotation .quote-copy * {
         visibility: visible;

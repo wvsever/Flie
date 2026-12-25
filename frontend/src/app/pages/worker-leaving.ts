@@ -58,6 +58,11 @@ const PLAN_DAYS = 62;
       body.printing-certificate * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-certificate:has(.leaving-certificate)
+        :not(:has(.leaving-certificate), .leaving-certificate, .leaving-certificate *) {
+        display: none;
+      }
       body.printing-certificate .leaving-certificate,
       body.printing-certificate .leaving-certificate * {
         visibility: visible;
