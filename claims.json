@@ -347242,8 +347242,14 @@
    "attempt": 1,
    "baseCommit": "fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
    "claimedAt": "2026-12-25T10:19:43Z",
-   "completion": null,
-   "expiresAt": "2026-12-25T14:19:43Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-88bb3188-1bd9-408e-a0b2-a1db26e75dff",
+     "lk-ae91eaad-aade-4048-8886-09a08fbbd639"
+    ]
+   },
+   "expiresAt": null,
    "fence": 2867,
    "heartbeatAt": "2026-12-25T10:19:43Z",
    "history": [
@@ -347256,6 +347262,36 @@
      "requestDigest": "8c22f2e01575da48a8fd62409da5d58269f0bd1b259604ae9563549e93408ddc",
      "requestId": "fr-f8e75afd-2c16-4a19-99cc-1b8d44b8430f",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "claude-20261224-lr7-dates-214",
+     "at": "2026-12-25T10:28:09Z",
+     "baseCommit": "fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestDigest": "3c9ff314346b489e3a70e4753fa0761e94e186798b25d64b2411b97f540fa54d",
+     "requestId": "fr-03e4c56c-17ac-468d-ab09-656f03c71926",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "claude-20261224-lr7-dates-214",
+     "at": "2026-12-25T10:28:09Z",
+     "baseCommit": "fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestDigest": "3c9ff314346b489e3a70e4753fa0761e94e186798b25d64b2411b97f540fa54d",
+     "requestId": "fr-03e4c56c-17ac-468d-ab09-656f03c71926",
+     "to": "READY"
+    },
+    {
+     "actor": "claude-20261224-lr7-dates-214",
+     "at": "2026-12-25T10:28:09Z",
+     "baseCommit": "fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+     "from": "READY",
+     "reason": "completed",
+     "requestDigest": "3c9ff314346b489e3a70e4753fa0761e94e186798b25d64b2411b97f540fa54d",
+     "requestId": "fr-03e4c56c-17ac-468d-ab09-656f03c71926",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -347271,7 +347307,7 @@
    "packageId": "lp-d38393cf1d66c61042b68bf9",
    "role": "REVIEWER",
    "session": "claude-20261224-lr7-dates-214",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 14400
   }
  ],
@@ -347284,5 +347320,5 @@
  },
  "fence": 2867,
  "ledgerVersion": "1.0.0",
- "revision": 5374
+ "revision": 5375
 }
