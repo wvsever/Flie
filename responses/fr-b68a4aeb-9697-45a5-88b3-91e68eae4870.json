@@ -1,0 +1,175 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T09:47:26Z",
+  "executorCommit": "9de208526f0dba115128471d08f089577621b602",
+  "requestCommit": "932dbf469305dcce5fc2a7f85f00c3f673b9da95",
+  "resourceUsage": {
+   "processCpuNanoseconds": 107811821,
+   "processPeakRssBytes": 92127232,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 107811539,
+   "waitedChildCpuNanoseconds": 269348000,
+   "waitedChildPeakRssBytes": 92127232
+  },
+  "runAttempt": "1",
+  "runId": "51765270026",
+  "startedAt": "2026-12-25T09:47:25Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-b68a4aeb-9697-45a5-88b3-91e68eae4870",
+ "requestSha256": "82f813d9dd9d3b1b378e5192571e72fdb383566406cab0d39c0745e6f88ae143",
+ "result": {
+  "ownClaims": [],
+  "status": {
+   "expired": [],
+   "live": [],
+   "stale": [
+    {
+     "expiresAt": null,
+     "fence": 1409,
+     "packageId": "lp-775c02213bfeaac1a8eb1c3c",
+     "role": "REVIEWER",
+     "session": "claude-w25-rev-a",
+     "state": "STALE"
+    },
+    {
+     "expiresAt": null,
+     "fence": 1554,
+     "packageId": "lp-bb7fd16ddcab513dd15482e1",
+     "role": "REVIEWER",
+     "session": "claude-w25-rev-a",
+     "state": "STALE"
+    },
+    {
+     "expiresAt": null,
+     "fence": 1607,
+     "packageId": "lp-a9b76da5f8c9c0c87ee78621",
+     "role": "REVIEWER",
+     "session": "claude-20261224-lr7-dates-61",
+     "state": "STALE"
+    },
+    {
+     "expiresAt": null,
+     "fence": 2386,
+     "packageId": "lp-6dc760ea5a47e6b81ceda036",
+     "role": "REVIEWER",
+     "session": "claude-w25-rev-a",
+     "state": "STALE"
+    },
+    {
+     "expiresAt": null,
+     "fence": 2387,
+     "packageId": "lp-a01e2be8b6c45f250d73891a",
+     "role": "REVIEWER",
+     "session": "claude-w25-rev-a",
+     "state": "STALE"
+    },
+    {
+     "expiresAt": null,
+     "fence": 2388,
+     "packageId": "lp-c34e9a116b783daeb3368889",
+     "role": "REVIEWER",
+     "session": "claude-w25-rev-a",
+     "state": "STALE"
+    },
+    {
+     "expiresAt": null,
+     "fence": 2400,
+     "packageId": "lp-6dc760ea5a47e6b81ceda036",
+     "role": "REVIEWER",
+     "session": "claude-w25-rev-b",
+     "state": "STALE"
+    },
+    {
+     "expiresAt": null,
+     "fence": 2401,
+     "packageId": "lp-a01e2be8b6c45f250d73891a",
+     "role": "REVIEWER",
+     "session": "claude-w25-rev-b",
+     "state": "STALE"
+    },
+    {
+     "expiresAt": null,
+     "fence": 2402,
+     "packageId": "lp-c34e9a116b783daeb3368889",
+     "role": "REVIEWER",
+     "session": "claude-w25-rev-b",
+     "state": "STALE"
+    },
+    {
+     "expiresAt": null,
+     "fence": 2756,
+     "packageId": "lp-a09f9dbcb780fb1c67e428b5",
+     "role": "IMPROVER",
+     "session": "claude-w25-imp",
+     "state": "STALE"
+    },
+    {
+     "expiresAt": null,
+     "fence": 2807,
+     "packageId": "lp-98cd46ac8fbe16be43bc3e16",
+     "role": "REVIEWER",
+     "session": "claude-w25-rev-a",
+     "state": "STALE"
+    },
+    {
+     "expiresAt": null,
+     "fence": 2809,
+     "packageId": "lp-98cd46ac8fbe16be43bc3e16",
+     "role": "REVIEWER",
+     "session": "claude-w25-rev-b",
+     "state": "STALE"
+    }
+   ]
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 2702,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 2,
+     "IMPROVING": 0,
+     "QUEUED": 116,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 0,
+     "COMPLETE": 2334,
+     "IMPROVING": 0,
+     "QUEUED": 355,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 12
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 2820
+   },
+   "membersBlocked": 67,
+   "membersCompleted": 29020,
+   "revision": 5305,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 0,
+    "COMPLETE": 2336,
+    "IMPROVING": 0,
+    "QUEUED": 471,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 12
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261225-fv1739",
+ "status": "OK"
+}
