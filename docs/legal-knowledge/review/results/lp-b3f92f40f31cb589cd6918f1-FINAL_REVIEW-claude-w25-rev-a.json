@@ -1,0 +1,1027 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b3f92f40f31cb589cd6918f1",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "757ddfd45bb0301e9b1e6171706bfc9edaf294bc",
+  "startedAt": "2026-12-25T18:06:07Z",
+  "completedAt": "2026-12-25T18:11:25Z",
+  "assigned": [
+    "lk-162e76b4-d7f0-4d23-87bc-17a69dafc86b",
+    "lk-7016b71a-2f4a-42a2-af92-000000000093",
+    "lk-708dcd5c-53bb-4456-a920-9ea1a7c49b1f",
+    "lk-71a5cd3c-a709-4c51-a55d-3138a7c49b26",
+    "lk-71ca146c-b2fa-4d7f-8918-9f212466083d",
+    "lk-739215dc-2830-4a00-ac77-a3a4a7c49b2a",
+    "lk-77af8bae-1566-44b4-b304-d689b8d51c01",
+    "lk-783ef937-ceb5-464d-a2b2-c54ba7c49b15",
+    "lk-78dd78e3-5866-4572-a7ff-e1e0a7c49b29",
+    "lk-b1e36ba8-b287-4a03-b3e9-3d3fab43f93b",
+    "lk-d0e95208-351f-439d-95fc-994af5bd74d0",
+    "lk-e7c36bd7-a464-4495-84d0-b7f399a96cdd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-162e76b4-d7f0-4d23-87bc-17a69dafc86b",
+      "inputSha256": "274cd5d29adf17f5be816f88447f9a5be45d1ca023fa8665741a4724a31e018a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor text and the cross-reference limitation point to lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697 for point 1 of chapter 4, but that record is now SPLIT on main; the active records for point 1 are lk-13ad73d3-237a-4805-87bd-f5a3e969304b (first sentence) and lk-17203221-bdae-40c2-9801-5a1115038f3b (second paragraph).",
+          "proposedCorrection": "Replace the reference to lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697 by its active successors lk-13ad73d3-237a-4805-87bd-f5a3e969304b and lk-17203221-bdae-40c2-9801-5a1115038f3b.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The classification question left open can be narrowed from annex 1 rubric 55.1 (archived version from 3 November 2026): geotechnical borings for ground-stability investigation up to 2.5 m below ground level are not classified, and deeper ones are not classified outside protection zone type III; only deeper borings inside protection zone type III fall under rubric 55.1 and chapter 5.55, the others under chapter 6.9 (art. 6.9.0.1, 6.9.1.1). The record's binding route statement is correct; this only refines the limitation.",
+          "proposedCorrection": "Optionally state in the limitation that, under rubric 55.1, most geotechnical borings are non-classified and reach annex 5.53.1 via art. 6.9.1.1, and only borings deeper than 2.5 m inside protection zone type III are rubric 55.1 installations under art. 5.55.1.2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.9.0.1: chapter 6.9 covers non-classified borings"
+        },
+        {
+          "passageId": "p-b006366cb1108faae43652c3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.55.1.1: chapter 5.55 covers rubric 55 installations"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ISO 22475-1:2006, ISO/TS 22475-2:2006 and SB260 chapter 22: not archived, referred to by annex 5.53.1 chapter 4 (bounded in the record).",
+        "Authentic Belgian Official Gazette text of BVR 16 May 2014 inserting annex 5.53.1 chapter 4: not compared (bounded in the record)."
+      ],
+      "attestation": {
+        "propositionSha256": "274cd5d29adf17f5be816f88447f9a5be45d1ca023fa8665741a4724a31e018a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 5.53.1 chapter 4 binds geotechnical borings through art. 5.55.1.2 (rubric 55) or art. 6.9.1.1 (non-classified borings, art. 6.9.0.1); such borings are common in construction ground investigation in Flanders.",
+        "blind": true
+      },
+      "notes": "Point 3 quoted exactly, condition (sand below groundwater level) and artesian variant correctly stated; unquantified terms bounded. Currency as for the other chapter 4 points. Atomic; no duplicate among active records."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000093",
+      "inputSha256": "a3782b09932788a4be052a36c9e81daf6d8e2e71656421c92c4e02ad4c410e3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/regulatoryIds",
+          "explanation": "The register link REG-d6256ca1 (water management and groundwater extraction) does not describe a natural-gas home-compressor installation rule; the record admits this in its limitations.",
+          "proposedCorrection": "Link a register entry for Flemish environmental conditions on gas installations when one exists; otherwise keep the limitation.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb3965d2587a8cf8956257ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d8861b4192ed970de25f680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18cca76a7c99a674a506c81a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec718c9d382f09908aa7bc09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04e964ed44b76d1633b1ccc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-929c3aa338d66ace8bd0ab40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36df91771ce7a484b7fbf967",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c22bfef0fdf44b7b2bc28810",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a42ae3e5363947e3a22ed46e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b69f0973f014722afc544290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5e59bf2a03207531bb665cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd9af1cbf3fc370db79d4971",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-901b41f6b84edeb491439480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-812219583f2428af58a8c13f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d064603e84b9553288ef3c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e467cd7d429f6aad763c78b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Section 5.16.8 (other natural-gas filling installations) not needed beyond the table of contents; Belgian Official Gazette text of BVR 19 January 1999 not archived (bounded)."
+      ],
+      "attestation": {
+        "propositionSha256": "a3782b09932788a4be052a36c9e81daf6d8e2e71656421c92c4e02ad4c410e3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.16.7.2 binds operators of subrubric 16.9, c) home compressors; a construction company is affected only when it installs or operates such a unit, which the record's scope states.",
+        "blind": true
+      },
+      "notes": "Art. 5.16.7.2 1° to 5° quoted exactly and identical in the 13 December 2026 copy; scope art. 5.16.7.1 (subrubric 16.9, c)), section heading replaced from 4 October 2014, annex 1 rubric 16.9 c) text and the art. 1.1.2 definition verified. Start date UNKNOWN correctly kept. One installation requirement with five cumulative points; atomic enough. No duplicate among active records."
+    },
+    {
+      "propositionId": "lk-708dcd5c-53bb-4456-a920-9ea1a7c49b1f",
+      "inputSha256": "4cce266d18947240946ba71f9cb188289bb6862603432530a895bf054417c9f5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e2"],
+          "explanation": "Art. 6.5.7.1 (version from 1 January 2025, same chapter 6.5) provides that tanks first filled before 1 August 1995 are existing tanks and that, without prejudice to the other provisions, the chapter's provisions on construction and installation methods ('constructie- en de installatiewijzen') do not apply to them; a replacement tank must comply. The record states art. 6.5.1.2 as applying to every chapter 6.5 installation and only says section 6.5.7 was not checked. At least the third and fourth sentences (inaccessible pipes laid in a fuel-tight sloping trough or pipe leading to a collection pit) are installation-method rules that, on this text, do not apply to existing tanks, so the record overstates the obligation for pre-1995 installations.",
+          "proposedCorrection": "Add art. 6.5.7.1 as evidence and an exception: for existing tanks (first filled before 1 August 1995) the chapter's construction and installation-method rules do not apply, which on its wording covers the trough/pipe containment of inaccessible pipes; state whether protection against damage/corrosion and leak-tightness remain applicable as operating rules or keep that point UNKNOWN; note that a replacement tank must meet the chapter except prohibition/distance rules. Consider splitting the containment requirement from the protection and leak-tightness requirements, since the exception affects them differently.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a1087e678330f8392145bde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-708dcd5c53bb0456b9209ea1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8de5ce5db15598241ea54e7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 6.5.7.1: existing tanks before 1 August 1995 exempt from construction and installation-method rules"
+        }
+      ],
+      "unreadSources": [
+        "Annex 5.17.2 and codes of good practice referred to by art. 6.5.1.1 not needed for this rule; Belgian Official Gazette text not compared (bounded)."
+      ],
+      "notes": "Art. 6.5.1.2 (from 1 March 2009) and the scope art. 6.5.1.1 (from 1 January 2025) quoted exactly; identical in the 13 December 2026 copy. No duplicate among active records found."
+    },
+    {
+      "propositionId": "lk-71a5cd3c-a709-4c51-a55d-3138a7c49b26",
+      "inputSha256": "082b0c7d6916743e05f096b89fa1c3ea0b8edca1f2d6fe1d70471c4f0b0493ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ba729b31cbce6eb359a17988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71a5cd3ca7099c51655d3138",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a672e2bbb41219d98cbca47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04e964ed44b76d1633b1ccc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-929c3aa338d66ace8bd0ab40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee3b80a37c4f180be215d694",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a87e0241849467e448025d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e0912bfc8d1741787f1c3f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-578a328530a4fb7c2e73f333",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45b46d5a85ac988b6f72dd25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c3d182c7d48797db010244a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6e75c48388c77d26a7cede4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e9d7bc21b66e92bc2bce96d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5d820cbdf247c4823fea65f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edef6a60f6b88f6b416fff8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96140621710067d00ca0a8dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-262808132d8c877f99e19a36",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "EU biocidal-product and REACH rules on creosote: not archived (bounded in the record)."
+      ],
+      "attestation": {
+        "propositionSha256": "082b0c7d6916743e05f096b89fa1c3ea0b8edca1f2d6fe1d70471c4f0b0493ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds operators of classified wood-impregnation installations treating by immersion at atmospheric pressure; it does not govern creosote use on a construction site outside such an installation, as the record's negative case states.",
+        "blind": true
+      },
+      "notes": "Art. 5.19.2.2.3 (from 7 September 2009) quoted exactly and identical in the 13 December 2026 copy; subsection scope art. 5.19.2.2.1 and Part 3 scope art. 3.1.1 § 1 verified. Single prohibition; atomic. No duplicate among active records."
+    },
+    {
+      "propositionId": "lk-71ca146c-b2fa-4d7f-8918-9f212466083d",
+      "inputSha256": "06f2cfd0f0cc3f2fbc7e734882fb7a6a6f30f37e82ff7dd37cafd9dc755877fb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "ISO 22475-1:2006, ISO/TS 22475-2:2006 and SB260 chapter 22: not archived, referred to by annex 5.53.1 chapter 4 (bounded in the record).",
+        "Authentic Belgian Official Gazette text of BVR 16 May 2014 inserting annex 5.53.1 chapter 4: not compared (bounded in the record)."
+      ],
+      "attestation": {
+        "propositionSha256": "06f2cfd0f0cc3f2fbc7e734882fb7a6a6f30f37e82ff7dd37cafd9dc755877fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 5.53.1 chapter 4 binds geotechnical borings through art. 5.55.1.2 (rubric 55) or art. 6.9.1.1 (non-classified borings, art. 6.9.0.1); such borings are common in construction ground investigation in Flanders.",
+        "blind": false
+      },
+      "notes": "Split original kept as history: its four quotations match annex 5.53.1 chapter 4 points 2, 3 and 4; the SPLIT lifecycle and the four successor IDs are correct and each successor exists on main and states one point. Blind false: listed in knownReviewExposure and the record's own text records an earlier Fable review."
+    },
+    {
+      "propositionId": "lk-739215dc-2830-4a00-ac77-a3a4a7c49b2a",
+      "inputSha256": "46b94073366686aa8e9e6575da41b23a6b02fdf2b670f84eb8aba933611a1941",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-78dd78e358667572e7ffe1e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-739215dc2830ba007c77a3a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abe1c419dcdd3e2b1f23129a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c111cac6e1e3029a928caa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-846c3900c21a9f6d733b184f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d8bb8aff95040868def4c6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e592a5d08a38b4a0855c069",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c26d8e280186c83daef79937",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345a438ed7400b87dc66780e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e9d7bc21b66e92bc2bce96d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5d820cbdf247c4823fea65f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f3d86b3f8a916990ed963d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3308133f00125722077959d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.2.8.2.2: separate rule on temporary sanitary installations, no exception to § 2"
+        }
+      ],
+      "unreadSources": [
+        "Art. 4.2.8.4.1 transitional rules shown only as '...' in the archived consolidations (bounded as unknown)."
+      ],
+      "attestation": {
+        "propositionSha256": "46b94073366686aa8e9e6575da41b23a6b02fdf2b670f84eb8aba933611a1941",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to classified rubric 3.2 household-wastewater discharges outside Part 6 (not from dwellings and above 600 m3/year), e.g. a large site office or depot; the record states this scope.",
+        "blind": true
+      },
+      "notes": "Art. 4.2.8.2.1 § 2 (from 5 March 2010) quoted exactly; preference versus municipal power correctly distinguished; chapter scope art. 4.2.1.1 (from 8 April 2025) and Part 6 carve-out verified. No duplicate among active records."
+    },
+    {
+      "propositionId": "lk-77af8bae-1566-44b4-b304-d689b8d51c01",
+      "inputSha256": "9a70daf2b2d8def71b0c9fbf341e4b3e0203ed0480358c3c3fd78357f4c4ff07",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6f11dbeca1cf713857882727",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77af8bae1566e4b42304d689",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53fc571570c220c1f8f84a0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53d61e938403160fc3bc4f73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f91c361fbce73a003fb4f2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-146b0ed64f112bf2900e4e93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b9d6126ee335ba1bc7b91de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9d4d0c0805f76d64ee9ecb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7c83a726afd55c39ffcdfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e9d7bc21b66e92bc2bce96d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5d820cbdf247c4823fea65f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edef6a60f6b88f6b416fff8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96140621710067d00ca0a8dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-262808132d8c877f99e19a36",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Chapter 4.5 (noise) not stated in this record (bounded)."],
+      "attestation": {
+        "propositionSha256": "9a70daf2b2d8def71b0c9fbf341e4b3e0203ed0480358c3c3fd78357f4c4ff07",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds operators of classified spectacle halls of section 5.32.3; construction relevance is limited to firms operating such halls, and the record says a contractor working in the hall is not the addressee.",
+        "blind": true
+      },
+      "notes": "Art. 5.32.3.9 quoted exactly; scope art. 5.32.3.1 § 1 (from 4 October 2014) verified in full, its other paragraph sets no exclusion for this article; undated version correctly not given a start date. No duplicate among active records."
+    },
+    {
+      "propositionId": "lk-783ef937-ceb5-464d-a2b2-c54ba7c49b15",
+      "inputSha256": "56874b96a812f632104df689ac57cb397816f77135b149f4c7e91713d085bcaa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c4674998e6944cee176d40a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-783ef937ceb5564dc2b2c54b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e6d832e1b3f19f7fdf3c6c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f3d86b3f8a916990ed963d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3308133f00125722077959d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e9d7bc21b66e92bc2bce96d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5d820cbdf247c4823fea65f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba284db22b1bb861fb42f38d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.7.0.1 § 1"
+        },
+        {
+          "passageId": "p-a7cb7e8966a0b862be6a544d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.7.0.1 § 2: self-removal of listed applications, no exception to § 5"
+        },
+        {
+          "passageId": "p-f53da3fd24974226d29faaa6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.7.0.1 § 3: removal measures, slow-running tools only as last resort"
+        }
+      ],
+      "unreadSources": [
+        "Federal Code on well-being at work, title VI.3 (separate regime, not read for this record; bounded in the record)."
+      ],
+      "attestation": {
+        "propositionSha256": "56874b96a812f632104df689ac57cb397816f77135b149f4c7e91713d085bcaa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds work on asbestos-containing material within classified installations or activities (Part 4); relevant to demolition and renovation at such sites, with the Part 6 parallel for non-classified installations named.",
+        "blind": true
+      },
+      "notes": "Art. 4.7.0.1 § 5 (from 1 March 2009) quoted exactly; §§ 1 to 4 and arts. 4.7.0.2 and 4.7.0.3 read: no exception to § 5 in chapter 4.7. Federal derogation correctly not treated as an exception to the regional ban. Not a duplicate of the Part 6 record lk-b41805ad (different scope)."
+    },
+    {
+      "propositionId": "lk-78dd78e3-5866-4572-a7ff-e1e0a7c49b29",
+      "inputSha256": "0eb0e5a90cf68cc7b4298767ce76b6e02b9f6632406ca3838dc2245d47f959c4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-702c0552d8fcfc3f14a01661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78dd78e358667572e7ffe1e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-739215dc2830ba007c77a3a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c111cac6e1e3029a928caa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-846c3900c21a9f6d733b184f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d8bb8aff95040868def4c6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e592a5d08a38b4a0855c069",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c26d8e280186c83daef79937",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345a438ed7400b87dc66780e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e9d7bc21b66e92bc2bce96d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5d820cbdf247c4823fea65f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f3d86b3f8a916990ed963d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3308133f00125722077959d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.2.8.2.2: separate rule, no exception to § 1"
+        }
+      ],
+      "unreadSources": [
+        "Art. 4.2.8.4.1 transitional rules shown only as '...' in the archived consolidations (bounded as unknown)."
+      ],
+      "attestation": {
+        "propositionSha256": "0eb0e5a90cf68cc7b4298767ce76b6e02b9f6632406ca3838dc2245d47f959c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to classified rubric 3.2 household-wastewater discharges left in chapter 4.2 by art. 4.2.1.1; the record states the Part 6 carve-out.",
+        "blind": true
+      },
+      "notes": "Art. 4.2.8.2.1 § 1 1° and 2° a) to c) quoted exactly, 0.5 g/l threshold (above) correct; the list is one set of cumulative composition conditions on one discharge, atomic. No duplicate among active records (lk-b90a71b4 concerns industrial wastewater, art. 4.2.2.3.1)."
+    },
+    {
+      "propositionId": "lk-b1e36ba8-b287-4a03-b3e9-3d3fab43f93b",
+      "inputSha256": "af3ea731094329e0f2d93ddf31351db97ed3494349e48dbfd64a9f0f83d43df9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor text and the cross-reference limitation point to lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697 for point 1 of chapter 4, but that record is now SPLIT on main; the active records for point 1 are lk-13ad73d3-237a-4805-87bd-f5a3e969304b (first sentence) and lk-17203221-bdae-40c2-9801-5a1115038f3b (second paragraph).",
+          "proposedCorrection": "Replace the reference to lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697 by its active successors lk-13ad73d3-237a-4805-87bd-f5a3e969304b and lk-17203221-bdae-40c2-9801-5a1115038f3b.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The classification question left open can be narrowed from annex 1 rubric 55.1 (archived version from 3 November 2026): geotechnical borings for ground-stability investigation up to 2.5 m below ground level are not classified, and deeper ones are not classified outside protection zone type III; only deeper borings inside protection zone type III fall under rubric 55.1 and chapter 5.55, the others under chapter 6.9 (art. 6.9.0.1, 6.9.1.1). The record's binding route statement is correct; this only refines the limitation.",
+          "proposedCorrection": "Optionally state in the limitation that, under rubric 55.1, most geotechnical borings are non-classified and reach annex 5.53.1 via art. 6.9.1.1, and only borings deeper than 2.5 m inside protection zone type III are rubric 55.1 installations under art. 5.55.1.2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.9.0.1: chapter 6.9 covers non-classified borings"
+        },
+        {
+          "passageId": "p-b006366cb1108faae43652c3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.55.1.1: chapter 5.55 covers rubric 55 installations"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ISO 22475-1:2006, ISO/TS 22475-2:2006 and SB260 chapter 22: not archived, referred to by annex 5.53.1 chapter 4 (bounded in the record).",
+        "Authentic Belgian Official Gazette text of BVR 16 May 2014 inserting annex 5.53.1 chapter 4: not compared (bounded in the record)."
+      ],
+      "attestation": {
+        "propositionSha256": "af3ea731094329e0f2d93ddf31351db97ed3494349e48dbfd64a9f0f83d43df9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 5.53.1 chapter 4 binds geotechnical borings through art. 5.55.1.2 (rubric 55) or art. 6.9.1.1 (non-classified borings, art. 6.9.0.1); such borings are common in construction ground investigation in Flanders.",
+        "blind": true
+      },
+      "notes": "Point 2 of annex 5.53.1 chapter 4 quoted exactly; chapter 4 inserted from 4 October 2014 (BVR 16 May 2014, art. 568) and unchanged by the 2017 and 2019 amendment notes; annex version from 1 October 2019 open-ended in the 13 December 2026 copy. Atomic; no duplicate among active records. Negative case: a boring that is not a geotechnical ground-stability boring (e.g. a groundwater well, chapter 1) is outside this point."
+    },
+    {
+      "propositionId": "lk-d0e95208-351f-439d-95fc-994af5bd74d0",
+      "inputSha256": "2e5fad6a172563d90ce6772fa352181e93e87a5b28bc5ef9b444cdb1e14847b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor text and the cross-reference limitation point to lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697 for point 1 of chapter 4, but that record is now SPLIT on main; the active records for point 1 are lk-13ad73d3-237a-4805-87bd-f5a3e969304b (first sentence) and lk-17203221-bdae-40c2-9801-5a1115038f3b (second paragraph).",
+          "proposedCorrection": "Replace the reference to lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697 by its active successors lk-13ad73d3-237a-4805-87bd-f5a3e969304b and lk-17203221-bdae-40c2-9801-5a1115038f3b.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The classification question left open can be narrowed from annex 1 rubric 55.1 (archived version from 3 November 2026): geotechnical borings for ground-stability investigation up to 2.5 m below ground level are not classified, and deeper ones are not classified outside protection zone type III; only deeper borings inside protection zone type III fall under rubric 55.1 and chapter 5.55, the others under chapter 6.9 (art. 6.9.0.1, 6.9.1.1). The record's binding route statement is correct; this only refines the limitation.",
+          "proposedCorrection": "Optionally state in the limitation that, under rubric 55.1, most geotechnical borings are non-classified and reach annex 5.53.1 via art. 6.9.1.1, and only borings deeper than 2.5 m inside protection zone type III are rubric 55.1 installations under art. 5.55.1.2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.9.0.1: chapter 6.9 covers non-classified borings"
+        },
+        {
+          "passageId": "p-b006366cb1108faae43652c3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.55.1.1: chapter 5.55 covers rubric 55 installations"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ISO 22475-1:2006, ISO/TS 22475-2:2006 and SB260 chapter 22: not archived, referred to by annex 5.53.1 chapter 4 (bounded in the record).",
+        "Authentic Belgian Official Gazette text of BVR 16 May 2014 inserting annex 5.53.1 chapter 4: not compared (bounded in the record)."
+      ],
+      "attestation": {
+        "propositionSha256": "2e5fad6a172563d90ce6772fa352181e93e87a5b28bc5ef9b444cdb1e14847b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 5.53.1 chapter 4 binds geotechnical borings through art. 5.55.1.2 (rubric 55) or art. 6.9.1.1 (non-classified borings, art. 6.9.0.1); such borings are common in construction ground investigation in Flanders.",
+        "blind": true
+      },
+      "notes": "Point 4, first two sentences quoted exactly; the contract-documents exception is correctly attached to sealing only. Atomic; no duplicate among active records."
+    },
+    {
+      "propositionId": "lk-e7c36bd7-a464-4495-84d0-b7f399a96cdd",
+      "inputSha256": "b491ffce6e6deabbd9405e016e842a9c1d6bc4dbc9a73f030a0bfe587c1b56f4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor text and the cross-reference limitation point to lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697 for point 1 of chapter 4, but that record is now SPLIT on main; the active records for point 1 are lk-13ad73d3-237a-4805-87bd-f5a3e969304b (first sentence) and lk-17203221-bdae-40c2-9801-5a1115038f3b (second paragraph).",
+          "proposedCorrection": "Replace the reference to lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697 by its active successors lk-13ad73d3-237a-4805-87bd-f5a3e969304b and lk-17203221-bdae-40c2-9801-5a1115038f3b.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The classification question left open can be narrowed from annex 1 rubric 55.1 (archived version from 3 November 2026): geotechnical borings for ground-stability investigation up to 2.5 m below ground level are not classified, and deeper ones are not classified outside protection zone type III; only deeper borings inside protection zone type III fall under rubric 55.1 and chapter 5.55, the others under chapter 6.9 (art. 6.9.0.1, 6.9.1.1). The record's binding route statement is correct; this only refines the limitation.",
+          "proposedCorrection": "Optionally state in the limitation that, under rubric 55.1, most geotechnical borings are non-classified and reach annex 5.53.1 via art. 6.9.1.1, and only borings deeper than 2.5 m inside protection zone type III are rubric 55.1 installations under art. 5.55.1.2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.9.0.1: chapter 6.9 covers non-classified borings"
+        },
+        {
+          "passageId": "p-b006366cb1108faae43652c3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.55.1.1: chapter 5.55 covers rubric 55 installations"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ISO 22475-1:2006, ISO/TS 22475-2:2006 and SB260 chapter 22: not archived, referred to by annex 5.53.1 chapter 4 (bounded in the record).",
+        "Authentic Belgian Official Gazette text of BVR 16 May 2014 inserting annex 5.53.1 chapter 4: not compared (bounded in the record)."
+      ],
+      "attestation": {
+        "propositionSha256": "b491ffce6e6deabbd9405e016e842a9c1d6bc4dbc9a73f030a0bfe587c1b56f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 5.53.1 chapter 4 binds geotechnical borings through art. 5.55.1.2 (rubric 55) or art. 6.9.1.1 (non-classified borings, art. 6.9.0.1); such borings are common in construction ground investigation in Flanders.",
+        "blind": true
+      },
+      "notes": "Point 4, third and fourth sentences quoted exactly (immediate, during withdrawal of casing, bottom-up, complete filling); limitation correctly notes that the contract-documents exception is worded for sealing. Atomic; no duplicate among active records."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 757ddfd45bb0301e9b1e6171706bfc9edaf294bc",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 757ddfd45bb0301e9b1e6171706bfc9edaf294bc",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.1
+    }
+  ]
+}

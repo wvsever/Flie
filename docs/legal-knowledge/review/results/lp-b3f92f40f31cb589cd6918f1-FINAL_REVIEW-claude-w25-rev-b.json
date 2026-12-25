@@ -1,0 +1,705 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b3f92f40f31cb589cd6918f1",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "757ddfd45bb0301e9b1e6171706bfc9edaf294bc",
+  "startedAt": "2026-12-25T18:06:07Z",
+  "completedAt": "2026-12-25T18:11:53Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    }
+  ],
+  "assigned": [
+    "lk-162e76b4-d7f0-4d23-87bc-17a69dafc86b",
+    "lk-7016b71a-2f4a-42a2-af92-000000000093",
+    "lk-708dcd5c-53bb-4456-a920-9ea1a7c49b1f",
+    "lk-71a5cd3c-a709-4c51-a55d-3138a7c49b26",
+    "lk-71ca146c-b2fa-4d7f-8918-9f212466083d",
+    "lk-739215dc-2830-4a00-ac77-a3a4a7c49b2a",
+    "lk-77af8bae-1566-44b4-b304-d689b8d51c01",
+    "lk-783ef937-ceb5-464d-a2b2-c54ba7c49b15",
+    "lk-78dd78e3-5866-4572-a7ff-e1e0a7c49b29",
+    "lk-b1e36ba8-b287-4a03-b3e9-3d3fab43f93b",
+    "lk-d0e95208-351f-439d-95fc-994af5bd74d0",
+    "lk-e7c36bd7-a464-4495-84d0-b7f399a96cdd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-162e76b4-d7f0-4d23-87bc-17a69dafc86b",
+      "inputSha256": "274cd5d29adf17f5be816f88447f9a5be45d1ca023fa8665741a4724a31e018a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor text and a limitation cite lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697 for point 1 of chapter 4, but that record is now SPLIT; point 1 is stated in its successors (lk-13ad73d3-237a-4805-87bd-f5a3e969304b for the first sentence, lk-17203221-bdae-40c2-9801-5a1115038f3b for the second paragraph).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the reference to lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697 by lk-13ad73d3-237a-4805-87bd-f5a3e969304b (and lk-17203221-bdae-40c2-9801-5a1115038f3b where the personnel requirement is meant).",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation leaves open which referring article binds a geotechnical boring. Annex 1, rubric 55.1 (archived) states that geotechnical borings for ground-stability investigation up to 2.5 m below ground level are not classified, and deeper ones are not classified when outside protection zone type III; art. 6.9.0.1 makes chapter 6.9 (and so art. 6.9.1.1) apply to non-classified borings. So in most cases art. 6.9.1.1 is the binding route and art. 5.55.1.2 applies only to a classified (deeper, zone III) geotechnical boring. Stating this helps applicability; it does not change the rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add a condition or limitation: under annex 1, rubric 55.1 a geotechnical boring is classified only when deeper than 2.5 m and within protection zone type III; otherwise it is non-classified and annex 5.53.1 binds through art. 6.9.1.1 (chapter 6.9, art. 6.9.0.1). Cross-reference lk-189406a7-bc38-4f11-a484-00abfcd5bf3d.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex 5.53.1 amendment notes and chapter 3"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex 5.53.1, chapter 4, points 5-6"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.9.0.1 scope of chapter 6.9 (non-classified borings)"
+        },
+        {
+          "passageId": "p-f522ea02bfad44a43dd99d94",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex 1, rubric 55.1: geotechnical borings not classified up to 2.5 m, and deeper ones outside protection zone type III"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic text of the VLAREM II provisions: not archived, not compared; the Codex consolidation was read.",
+        "ISO 22475-1:2006, ISO/TS 22475-2:2006 and chapter 22 of standard specification SB260 named in annex 5.53.1, chapter 4: not archived, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "274cd5d29adf17f5be816f88447f9a5be45d1ca023fa8665741a4724a31e018a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that carries out (as recognised drilling company) or commissions geotechnical borings for ground-stability investigation, through art. 6.9.1.1 or art. 5.55.1.2.",
+        "blind": true
+      },
+      "notes": "Point 3 quoted exactly from annex 5.53.1, chapter 4 (version from 1 October 2019); wording identical in the 13 December 2026 Codex copy; no later amendment found in the archived amending decrees. Atomic; no true duplicate among ACTIVE records."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000093",
+      "inputSha256": "a3782b09932788a4be052a36c9e81daf6d8e2e71656421c92c4e02ad4c410e3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The insertion annotation '(ing. B.V.R. 19 januari 1999, art. 148, I: 1 mei 1999)]' with its closing bracket stands at the end of art. 5.16.7.2 and, identically, at the end of the one-sentence art. 5.16.7.1; in the Codex convention this marks the insertion of the bracketed text, most plausibly the whole article (section 5.16.7 as first inserted), not point 5° alone. The record attributes the annotation to point 5° only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Say that the annotation follows point 5° and, as in art. 5.16.7.1, may mark the insertion of the whole article by the decree of 19 January 1999 from 1 May 1999; the start date stays UNKNOWN because the opening bracket is not shown.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d8861b4192ed970de25f680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04e964ed44b76d1633b1ccc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22bfef0fdf44b7b2bc28810",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd9af1cbf3fc370db79d4971",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d064603e84b9553288ef3c5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic text of the VLAREM II provisions: not archived, not compared; the Codex consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "a3782b09932788a4be052a36c9e81daf6d8e2e71656421c92c4e02ad4c410e3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders only to a construction company that operates or installs a non-public home compressor of subrubric 16.9, c); ordinary construction activity is not covered.",
+        "blind": true
+      },
+      "notes": "Five points quoted exactly from art. 5.16.7.2; scope (art. 5.16.7.1, subrubric 16.9 c), section heading from 4 October 2014, annex 1 version 3 November 2026) and definition (art. 1.1.2) verified; same text in the 13 December 2026 copy. One installation rule; no duplicate (lk-f3ff72f5 states arts. 5.16.7.5-5.16.7.6)."
+    },
+    {
+      "propositionId": "lk-708dcd5c-53bb-4456-a920-9ea1a7c49b1f",
+      "inputSha256": "4cce266d18947240946ba71f9cb188289bb6862603432530a895bf054417c9f5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 6.5.7.1 (section 6.5.7, conditions for existing tanks, version from 1 January 2025, archived in the same source) provides that, without prejudice to the other provisions of chapter 6.5, the provisions of the chapter on prohibition/distance rules and on construction and installation methods do not apply to existing tanks, i.e. tanks first filled before 1 August 1995, and that a replacement tank must comply except for prohibition/distance rules. At least the requirement to lay inaccessible pipes in a fuel-tight trough or pipe sloping to a collection pit is an installation-method rule, so the record states as unconditional a duty from which existing tanks are exempt; its limitation says the transitional rules were not checked although the text is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception citing art. 6.5.7.1: for existing tanks (first filled before 1 August 1995) the chapter 6.5 provisions on construction and installation methods do not apply (the trough/pipe requirement for inaccessible pipes at least, and possibly the protection requirement); the leak-tightness duty, as an operating duty, still applies; a replacement tank must comply. Mark which parts of art. 6.5.1.2 count as construction or installation methods as an interpretation, not settled by the text, and remove the not-checked statement.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-708dcd5c53bb0456b9209ea1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.5.7.1 existing-tank exception missing from the record"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic text of the VLAREM II provisions: not archived, not compared; the Codex consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "4cce266d18947240946ba71f9cb188289bb6862603432530a895bf054417c9f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that installs, alters or maintains a private heating-oil storage installation under 5,000 kg serving the heating of a mainly residential building.",
+        "blind": true
+      },
+      "notes": "Quotations and chapter 6.5 scope (art. 6.5.1.1, version from 1 January 2025) correct; the three sentences kept together is acceptable. Blocking: the existing-tank exception of art. 6.5.7.1 is omitted."
+    },
+    {
+      "propositionId": "lk-71a5cd3c-a709-4c51-a55d-3138a7c49b26",
+      "inputSha256": "082b0c7d6916743e05f096b89fa1c3ea0b8edca1f2d6fe1d70471c4f0b0493ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-71a5cd3ca7099c51655d3138",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-929c3aa338d66ace8bd0ab40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e0912bfc8d1741787f1c3f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c3d182c7d48797db010244a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96140621710067d00ca0a8dd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic text of the VLAREM II provisions: not archived, not compared; the Codex consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "082b0c7d6916743e05f096b89fa1c3ea0b8edca1f2d6fe1d70471c4f0b0493ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders only where a construction company operates a classified wood-impregnation installation of rubric 19 using immersion at atmospheric pressure; site use outside a classified installation is correctly excluded.",
+        "blind": true
+      },
+      "notes": "Art. 5.19.2.2.3 quoted exactly (version from 7 September 2009, same in the 13 December 2026 copy); scope arts. 5.19.2.2.1, 5.19.1.1 § 1 and 3.1.1 § 1 verified; related art. 5.19.2.1.2 correctly described and not stated. No duplicate."
+    },
+    {
+      "propositionId": "lk-71ca146c-b2fa-4d7f-8918-9f212466083d",
+      "inputSha256": "06f2cfd0f0cc3f2fbc7e734882fb7a6a6f30f37e82ff7dd37cafd9dc755877fb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic text of the VLAREM II provisions: not archived, not compared; the Codex consolidation was read.",
+        "ISO 22475-1:2006, ISO/TS 22475-2:2006 and chapter 22 of standard specification SB260 named in annex 5.53.1, chapter 4: not archived, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "06f2cfd0f0cc3f2fbc7e734882fb7a6a6f30f37e82ff7dd37cafd9dc755877fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical SPLIT original; its successors cover points 2, 3 and 4 of annex 5.53.1, chapter 4 for geotechnical borings that a construction company may carry out or commission.",
+        "blind": false
+      },
+      "notes": "SPLIT original kept as history: the split by point (2, 3, 4 first-second sentences, 4 third-fourth sentences) is correct and the four successors cover the original content; quotations match the archived text. Attested non-blind: listed in knownReviewExposure and its own limitation states an earlier review."
+    },
+    {
+      "propositionId": "lk-739215dc-2830-4a00-ac77-a3a4a7c49b2a",
+      "inputSha256": "46b94073366686aa8e9e6575da41b23a6b02fdf2b670f84eb8aba933611a1941",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-739215dc2830ba007c77a3a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-846c3900c21a9f6d733b184f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26d8e280186c83daef79937",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic text of the VLAREM II provisions: not archived, not compared; the Codex consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "46b94073366686aa8e9e6575da41b23a6b02fdf2b670f84eb8aba933611a1941",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company whose classified installation discharges household wastewater of rubric 3.2 not left to Part 6, in the central or collectively optimised outlying area of a municipality with a final zoning plan.",
+        "blind": true
+      },
+      "notes": "Art. 4.2.8.2.1 § 2 quoted exactly; preference versus municipal power correctly modelled; chapter 4.2 scope and Part 6 carve-out (art. 4.2.1.1, version from 8 April 2025) correct; transitional art. 4.2.8.4.1 is only '...' in both Codex copies and stays unknown. No duplicate."
+    },
+    {
+      "propositionId": "lk-77af8bae-1566-44b4-b304-d689b8d51c01",
+      "inputSha256": "9a70daf2b2d8def71b0c9fbf341e4b3e0203ed0480358c3c3fd78357f4c4ff07",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-77af8bae1566e4b42304d689",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f91c361fbce73a003fb4f2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9d4d0c0805f76d64ee9ecb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96140621710067d00ca0a8dd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic text of the VLAREM II provisions: not archived, not compared; the Codex consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "9a70daf2b2d8def71b0c9fbf341e4b3e0203ed0480358c3c3fd78357f4c4ff07",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the operator of a classified spectacle hall in Flanders; a construction company is covered only as such an operator, not as a contractor working in the hall.",
+        "blind": true
+      },
+      "notes": "Art. 5.32.3.9 quoted exactly; scope art. 5.32.3.1 § 1 (version from 4 October 2014) verified in the 13 December 2026 copy; § 1 last sentence (art. 5.32.3.10 for music activities) and § 2 do not affect this rule. No duplicate."
+    },
+    {
+      "propositionId": "lk-783ef937-ceb5-464d-a2b2-c54ba7c49b15",
+      "inputSha256": "56874b96a812f632104df689ac57cb397816f77135b149f4c7e91713d085bcaa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-783ef937ceb5564dc2b2c54b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic text of the VLAREM II provisions: not archived, not compared; the Codex consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "56874b96a812f632104df689ac57cb397816f77135b149f4c7e91713d085bcaa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to construction work on asbestos-containing material within a classified installation or activity (Part 4); the parallel Part 6 and federal rules are separate records.",
+        "blind": true
+      },
+      "notes": "Art. 4.7.0.1 § 5 quoted exactly; §§ 1-4 read, no exception to § 5 in the article; same text in the 13 December 2026 copy. Not a duplicate of lk-b41805ad (Part 6) or lk-ade7ded6 (federal workers rule)."
+    },
+    {
+      "propositionId": "lk-78dd78e3-5866-4572-a7ff-e1e0a7c49b29",
+      "inputSha256": "0eb0e5a90cf68cc7b4298767ce76b6e02b9f6632406ca3838dc2245d47f959c4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-78dd78e358667572e7ffe1e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-846c3900c21a9f6d733b184f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26d8e280186c83daef79937",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic text of the VLAREM II provisions: not archived, not compared; the Codex consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "0eb0e5a90cf68cc7b4298767ce76b6e02b9f6632406ca3838dc2245d47f959c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company whose classified installation discharges household wastewater of rubric 3.2 not left to Part 6, in the central or collectively optimised outlying area of a municipality with a final zoning plan.",
+        "blind": true
+      },
+      "notes": "Art. 4.2.8.2.1 § 1 quoted exactly, 0.5 g/l correct; one composition rule; scope verified. Not a duplicate of the Part 6 parallel (art. 6.2.2.2.1) or of art. 4.2.2.3.1 (industrial wastewater, lk-b90a71b4)."
+    },
+    {
+      "propositionId": "lk-b1e36ba8-b287-4a03-b3e9-3d3fab43f93b",
+      "inputSha256": "af3ea731094329e0f2d93ddf31351db97ed3494349e48dbfd64a9f0f83d43df9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor text and a limitation cite lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697 for point 1 of chapter 4, but that record is now SPLIT; point 1 is stated in its successors (lk-13ad73d3-237a-4805-87bd-f5a3e969304b for the first sentence, lk-17203221-bdae-40c2-9801-5a1115038f3b for the second paragraph).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the reference to lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697 by lk-13ad73d3-237a-4805-87bd-f5a3e969304b (and lk-17203221-bdae-40c2-9801-5a1115038f3b where the personnel requirement is meant).",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation leaves open which referring article binds a geotechnical boring. Annex 1, rubric 55.1 (archived) states that geotechnical borings for ground-stability investigation up to 2.5 m below ground level are not classified, and deeper ones are not classified when outside protection zone type III; art. 6.9.0.1 makes chapter 6.9 (and so art. 6.9.1.1) apply to non-classified borings. So in most cases art. 6.9.1.1 is the binding route and art. 5.55.1.2 applies only to a classified (deeper, zone III) geotechnical boring. Stating this helps applicability; it does not change the rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add a condition or limitation: under annex 1, rubric 55.1 a geotechnical boring is classified only when deeper than 2.5 m and within protection zone type III; otherwise it is non-classified and annex 5.53.1 binds through art. 6.9.1.1 (chapter 6.9, art. 6.9.0.1). Cross-reference lk-189406a7-bc38-4f11-a484-00abfcd5bf3d.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex 5.53.1 amendment notes and chapter 3"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex 5.53.1, chapter 4, points 5-6"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.9.0.1 scope of chapter 6.9 (non-classified borings)"
+        },
+        {
+          "passageId": "p-f522ea02bfad44a43dd99d94",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex 1, rubric 55.1: geotechnical borings not classified up to 2.5 m, and deeper ones outside protection zone type III"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic text of the VLAREM II provisions: not archived, not compared; the Codex consolidation was read.",
+        "ISO 22475-1:2006, ISO/TS 22475-2:2006 and chapter 22 of standard specification SB260 named in annex 5.53.1, chapter 4: not archived, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "af3ea731094329e0f2d93ddf31351db97ed3494349e48dbfd64a9f0f83d43df9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that carries out (as recognised drilling company) or commissions geotechnical borings for ground-stability investigation, through art. 6.9.1.1 or art. 5.55.1.2.",
+        "blind": true
+      },
+      "notes": "Point 2 quoted exactly; 0.5 m limit correct; identical in the 13 December 2026 copy. Atomic; no true duplicate."
+    },
+    {
+      "propositionId": "lk-d0e95208-351f-439d-95fc-994af5bd74d0",
+      "inputSha256": "2e5fad6a172563d90ce6772fa352181e93e87a5b28bc5ef9b444cdb1e14847b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor text and a limitation cite lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697 for point 1 of chapter 4, but that record is now SPLIT; point 1 is stated in its successors (lk-13ad73d3-237a-4805-87bd-f5a3e969304b for the first sentence, lk-17203221-bdae-40c2-9801-5a1115038f3b for the second paragraph).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the reference to lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697 by lk-13ad73d3-237a-4805-87bd-f5a3e969304b (and lk-17203221-bdae-40c2-9801-5a1115038f3b where the personnel requirement is meant).",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation leaves open which referring article binds a geotechnical boring. Annex 1, rubric 55.1 (archived) states that geotechnical borings for ground-stability investigation up to 2.5 m below ground level are not classified, and deeper ones are not classified when outside protection zone type III; art. 6.9.0.1 makes chapter 6.9 (and so art. 6.9.1.1) apply to non-classified borings. So in most cases art. 6.9.1.1 is the binding route and art. 5.55.1.2 applies only to a classified (deeper, zone III) geotechnical boring. Stating this helps applicability; it does not change the rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add a condition or limitation: under annex 1, rubric 55.1 a geotechnical boring is classified only when deeper than 2.5 m and within protection zone type III; otherwise it is non-classified and annex 5.53.1 binds through art. 6.9.1.1 (chapter 6.9, art. 6.9.0.1). Cross-reference lk-189406a7-bc38-4f11-a484-00abfcd5bf3d.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex 5.53.1 amendment notes and chapter 3"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex 5.53.1, chapter 4, points 5-6"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.9.0.1 scope of chapter 6.9 (non-classified borings)"
+        },
+        {
+          "passageId": "p-f522ea02bfad44a43dd99d94",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex 1, rubric 55.1: geotechnical borings not classified up to 2.5 m, and deeper ones outside protection zone type III"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic text of the VLAREM II provisions: not archived, not compared; the Codex consolidation was read.",
+        "ISO 22475-1:2006, ISO/TS 22475-2:2006 and chapter 22 of standard specification SB260 named in annex 5.53.1, chapter 4: not archived, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "2e5fad6a172563d90ce6772fa352181e93e87a5b28bc5ef9b444cdb1e14847b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that carries out (as recognised drilling company) or commissions geotechnical borings for ground-stability investigation, through art. 6.9.1.1 or art. 5.55.1.2.",
+        "blind": true
+      },
+      "notes": "Point 4, first and second sentences quoted exactly; the contract-documents exception is correctly limited to sealing. Atomic; no true duplicate (art. 6.9.1.2 top sealing records lk-a68ef47a/lk-52f0c7f1 state a different rule)."
+    },
+    {
+      "propositionId": "lk-e7c36bd7-a464-4495-84d0-b7f399a96cdd",
+      "inputSha256": "b491ffce6e6deabbd9405e016e842a9c1d6bc4dbc9a73f030a0bfe587c1b56f4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor text and a limitation cite lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697 for point 1 of chapter 4, but that record is now SPLIT; point 1 is stated in its successors (lk-13ad73d3-237a-4805-87bd-f5a3e969304b for the first sentence, lk-17203221-bdae-40c2-9801-5a1115038f3b for the second paragraph).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the reference to lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697 by lk-13ad73d3-237a-4805-87bd-f5a3e969304b (and lk-17203221-bdae-40c2-9801-5a1115038f3b where the personnel requirement is meant).",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation leaves open which referring article binds a geotechnical boring. Annex 1, rubric 55.1 (archived) states that geotechnical borings for ground-stability investigation up to 2.5 m below ground level are not classified, and deeper ones are not classified when outside protection zone type III; art. 6.9.0.1 makes chapter 6.9 (and so art. 6.9.1.1) apply to non-classified borings. So in most cases art. 6.9.1.1 is the binding route and art. 5.55.1.2 applies only to a classified (deeper, zone III) geotechnical boring. Stating this helps applicability; it does not change the rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add a condition or limitation: under annex 1, rubric 55.1 a geotechnical boring is classified only when deeper than 2.5 m and within protection zone type III; otherwise it is non-classified and annex 5.53.1 binds through art. 6.9.1.1 (chapter 6.9, art. 6.9.0.1). Cross-reference lk-189406a7-bc38-4f11-a484-00abfcd5bf3d.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex 5.53.1 amendment notes and chapter 3"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex 5.53.1, chapter 4, points 5-6"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.9.0.1 scope of chapter 6.9 (non-classified borings)"
+        },
+        {
+          "passageId": "p-f522ea02bfad44a43dd99d94",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex 1, rubric 55.1: geotechnical borings not classified up to 2.5 m, and deeper ones outside protection zone type III"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic text of the VLAREM II provisions: not archived, not compared; the Codex consolidation was read.",
+        "ISO 22475-1:2006, ISO/TS 22475-2:2006 and chapter 22 of standard specification SB260 named in annex 5.53.1, chapter 4: not archived, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "b491ffce6e6deabbd9405e016e842a9c1d6bc4dbc9a73f030a0bfe587c1b56f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that carries out (as recognised drilling company) or commissions geotechnical borings for ground-stability investigation, through art. 6.9.1.1 or art. 5.55.1.2.",
+        "blind": true
+      },
+      "notes": "Point 4, third and fourth sentences quoted exactly; timing (immediately after the test, during casing withdrawal, bottom-up) correct. Atomic; no true duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 757ddfd45bb0301e9b1e6171706bfc9edaf294bc",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 757ddfd45bb0301e9b1e6171706bfc9edaf294bc",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.5
+    }
+  ],
+  "notes": "Final review of improved and split records against the archived Codex VLAREM II (flemish-vlarem-ii-1995) and the 13 December 2026 Codex copy. Passages outside the bundle (p-ad2057b3fb29f367f1e29850, p-3891b22d79b716bd4e93370d, p-f522ea02bfad44a43dd99d94) are from flemish-vlarem-ii-1995."
+}

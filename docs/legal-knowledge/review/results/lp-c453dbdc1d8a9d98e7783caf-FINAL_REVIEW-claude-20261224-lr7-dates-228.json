@@ -1,0 +1,1707 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c453dbdc1d8a9d98e7783caf",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-228"
+  },
+  "baseCommit": "376927c8d937e166d9cd1a67866e0d504c5fc6ea",
+  "startedAt": "2026-12-25T18:03:35Z",
+  "completedAt": "2026-12-25T18:10:57Z",
+  "assigned": [
+    "lk-08fce15b-79e0-4ec4-9d27-9523aef0f3e3",
+    "lk-09caff0e-076e-4cc5-aebe-028ca7c49b07",
+    "lk-0a8296f4-2a87-4504-8d39-fce2d8dd72e2",
+    "lk-101f5dba-5413-4e65-b3c2-0ff9b8d51c1a",
+    "lk-112b7dcf-75cc-4a1b-a262-d2dfc206dcae",
+    "lk-1a6cb9a1-435e-4806-ae6c-1553a7c49b1b",
+    "lk-3b057a62-00fa-4777-a522-1529e3062cdf",
+    "lk-3badba59-a773-4b64-94e0-c53dcd0a4c98",
+    "lk-423d6b5b-467b-4378-9b87-5bdb2f73fc94",
+    "lk-4488faed-6ddf-419f-8640-2fe9a905bd79",
+    "lk-46125036-5810-48d5-8deb-1a20b7c81d0f",
+    "lk-4e5dfa1d-4c29-4abf-b4c6-3c3d384695c7",
+    "lk-63333a69-0608-496f-94d4-5ae0e00934e0",
+    "lk-7c7bdbeb-10ac-41cd-80de-25aa0446e109",
+    "lk-8c2908b5-cf76-44a0-81fc-b87386cf5494",
+    "lk-9cf7ce52-8790-449f-9351-044013058f72",
+    "lk-9dcc3186-d579-43aa-b2e5-99e8648be050",
+    "lk-a514d3fa-6242-49b9-b932-9462eef38539",
+    "lk-b975175c-0947-4605-a972-0fb8f089dc99",
+    "lk-c3e90adb-0162-4c09-b9f2-2f4b88af90bc",
+    "lk-ce6c3a68-2f1b-40ce-88b0-e5d1ac5c95e7",
+    "lk-ed07ae54-5fec-46f3-bb9c-8987a4f68d5d",
+    "lk-f03e23be-e943-42f5-9b06-5845831dcaaf"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-08fce15b-79e0-4ec4-9d27-9523aef0f3e3",
+      "inputSha256": "f809c04debee2e9bfbe7870be23242e9e212eaedf9783e74e7fc268ce293c6c2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the scope of the earlier heading is not archived. The heading change itself is archived: art. 48, 1° of the decree of 3 May 2019 deletes only the word 'bepaalde' ('certain'), so the earlier heading read 'bepaalde ongevaarlijke vaste afvalstoffen'. What 'bepaalde' covered (old art. 5.2.2.4.1) is indeed not archived. The date is not affected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Say that the decree of 3 May 2019 removed the word 'bepaalde' from the heading and that the earlier list of covered waste is not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12bff5a63d0fd68cf8154a56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06108d05439a19ec28b4557b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0526ab84272b6643dc045a96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70fa94df61a7cdb3035a659b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2ab1df428daa155fede2989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff0b4b248f93a418db81c97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c51a6fd85118adc36bc342b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5827a8f6bf7b56dbb1edacc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read art. 5.2.2.4.3 whole (three sentences, '(vanaf 2006-08-01)'), art. 5.2.1.1 §§ 1-6 ('vanaf 2014-10-04') and the subsection heading with its marker 'geschr. BVR 3 mei 2019, art. 48, I: 1 oktober 2019'. I also read the amending decree: art. 48, 1° deletes the word 'bepaalde' from the heading and art. 306 sets 1 October 2019; its transitional art. 295 concerns the classification list in pending permit procedures only. The record states its scope as all non-hazardous solid waste, which is the heading's wording only since that day, so 2019-10-01 is the latest start among the parts it uses. No end date shown. Read in the archived VLAREM II text and compared with the Codex copy of 13 December 2026: same wording and version dates.",
+      "attestation": {
+        "propositionSha256": "f809c04debee2e9bfbe7870be23242e9e212eaedf9783e74e7fc268ce293c6c2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that operates a rubric 2 storage or treatment establishment holding bonded asbestos waste is covered; keeping waste on its own site is not.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-09caff0e-076e-4cc5-aebe-028ca7c49b07",
+      "inputSha256": "c922df8bfd55918d4a293fb0aa0036c4bec1cbd00aba9266f6d7746b834edab6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6e25512e09a647ef3cbf6ef2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09caff0e076eecc56ebe028c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-789cb4cd0ac94ee33d23d38e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ae0a4f8416ac803c57031a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b3c68a06d6e9aa2c15e8245",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d46b0b6145524409905c326a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b8b63a1ba713ae89208397d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41d4218d5ec314eadfb6d70d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7aebea939af8ab36b298b64d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57c59cd129562844ae362675",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa93f01bfda57e529aa15b28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read art. 2.3.7.8.1 ('vanaf 2008-05-15') with the reporting-point duty, art. 2.3.7.1.1 §§ 1-3 ('vanaf 2019-01-01') and art. 2.3.7.2.2. Art. 13 of the decree of 26 April 2019 replaces only a cross-reference in § 1 of art. 2.3.7.1.1; art. 149 of that decree gives it effect from 1 January 2019. The date is therefore later than needed for this duty, as the note openly says, and it does not hide the rule today. Art. 2.3.7.2.2 has a version from 1 June 2023, but the record only names that procedure and states none of its content. Read in the archived VLAREM II text and compared with the Codex copy of 13 December 2026: same wording and version dates.",
+      "attestation": {
+        "propositionSha256": "c922df8bfd55918d4a293fb0aa0036c4bec1cbd00aba9266f6d7746b834edab6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty lies with the Flemish Environment Agency, not with a construction company; the record says so.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0a8296f4-2a87-4504-8d39-fce2d8dd72e2",
+      "inputSha256": "cb37989819a6e17e57af8902c2576e85d14ca8f18ec0b887c9005d2169955443",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b6a1be1822388dd69201c618",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf65fbedcc451d840b1e4ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da344e4a8db687faaa2292fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffa04b194e33f2685d9064d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels government decree of 24 October 2024 (published 13 February 2025): own commencement and transitional articles. Not archived; Justel answered with a bot check, so it was not read."
+      ],
+      "notes": "Read art. 3.6.3 §§ 1-2, marked TOEKOMSTIG_RECHT, footnote '(1) BESL 2024-10-24/16, art. 1.15, Inwerkingtreding: 13-08-2027', and art. 4.8.1 §§ 1-7 with its footnote of 1 August 2025 for the temporary use in § 5. The status rule and its loss exist only from 13 August 2027, so the later date is right. The one later amending act in the Justel list (17 September 2026) touches arts. 3.8.7 and 3.8.10 to 3.8.12, not this article. The open-ended end is fair: nothing in the text ends it.",
+      "attestation": {
+        "propositionSha256": "cb37989819a6e17e57af8902c2576e85d14ca8f18ec0b887c9005d2169955443",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors in Brussels that use recycled aggregates or soil will meet this status rule.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-101f5dba-5413-4e65-b3c2-0ff9b8d51c1a",
+      "inputSha256": "8001490fe27241417578dd1eb9d38e933113eca9997f30389a1143b86b2ce5a8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7f38329aab915112d57ae989",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-101f5dba5413be6563c20ff9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d84d8dca872a099792e8b27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a46850660d3fb5606a479aa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a141c62ce520c22f5603ea60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4bb227662c871635a9bdb4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c608d367eeaccc16ad48542e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b74376fdcf3c78108c966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb424741a9f3027c662b231",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4deecf910542c42060fc98c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read art. 5.2.5.1.2 (three cost items, 'vanaf 2009-03-01') and art. 5.2.5.1.1, both paragraphs, 'vanaf 2017-02-23'. The Flemish decree of 27 November 2015 replaces 'milieuvergunning' in art. 5.2.5.1.1 by the present permit term and art. 798 of that decree, as replaced, sets 23 February 2017. The reservation and the permit derogation quoted here have that wording only from 23 February 2017; the cost rule is older, as the note says. Section 5.2.5 was inserted by the decree of 19 September 2008; no end marker. Read in the archived VLAREM II text and compared with the Codex copy of 13 December 2026: same wording and version dates.",
+      "attestation": {
+        "propositionSha256": "8001490fe27241417578dd1eb9d38e933113eca9997f30389a1143b86b2ce5a8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to a company that operates a monolandfill for dredging spoil, for example a dredging contractor.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-112b7dcf-75cc-4a1b-a262-d2dfc206dcae",
+      "inputSha256": "fbca41231eb48692eb53ec6fba40b21b5b168ce9513aee83300ff27b8070e53c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3a3f6534a82398851bd1e4ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-551ae266cc159814a4e1040d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3184c503b3c59c8b09e0be15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44e2d38f245e10de83fc363a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-025a07be207aca5119898374",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff4ed9d8d426eae460b28d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6613df5f6094ad8e6e3b44c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91aeb26acb5764c0bdb2c0e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61f19299a479d57c05e657b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31127e0a193f59980d01f5bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3addee55da6604a26ccab62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b702147b31d2a3dcc9d95d9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aefc788aa1169633469b1af4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-138719c2af8462ff183336c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80f9a4d1c9a860251b31466c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-431c2981957dfc02b77c7e86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read art. 4 § 1, header '( 31/03/2011 - ... )', and art. 4 of the decree of 18 February 2011: point 1° replaces 'toerisme of verblijfsaccommodatie' by 'toeristische verblijfsaccommodatie', which is the group of buildings this record names; the ten-accommodation limit of § 1 was not touched. Commencement read in art. 33 of the 2011 decree: tenth day after publication (21 March 2011), so 31 March 2011; only its art. 3, 2° is deferred, to 21 September 2011. Art. 38 exempts applications filed before 1 March 2010, stated in the note. Art. 35/1 derogates from art. 5 only and does not reach tourist accommodation.",
+      "attestation": {
+        "propositionSha256": "fbca41231eb48692eb53ec6fba40b21b5b168ce9513aee83300ff27b8070e53c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors that build or renovate tourist accommodation in Flanders work under this scope rule.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1a6cb9a1-435e-4806-ae6c-1553a7c49b1b",
+      "inputSha256": "7642d4d7ca319223f42e3fa8968f71e8aac7b5c6286e8fd7bd05d6cf82567391",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The record states the permit derogation of art. 5.2.5.1.1, second paragraph, but not the reservation in its first paragraph ('Tenzij anders bepaald in de toepasselijke reglementeringen of in de omgevingsvergunning'), which also applies to the aftercare rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the reservation of the first paragraph as an exception, as record lk-101f5dba-5413-4e65-b3c2-0ff9b8d51c1a does.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e50cef0a6e66de6549382e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a6cb9a1435e28069e6c1553",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-126aea1bd03615119ea944ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff90ccffbb3ed61b1ca7c94d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e03b3f10bf498a4c9662676",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebe24379e89b2e39ee7ecaa0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a46850660d3fb5606a479aa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a141c62ce520c22f5603ea60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4bb227662c871635a9bdb4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c608d367eeaccc16ad48542e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b74376fdcf3c78108c966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb424741a9f3027c662b231",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ce73741040e98c4faec4d3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4deecf910542c42060fc98c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read art. 5.2.5.6.3 §§ 1-6 ('vanaf 2009-03-01'), art. 5.2.5.6.1 §§ 1-6 and art. 5.2.5.1.1 (both 'vanaf 2017-02-23'). Art. 24 of the decree of 10 February 2017 changed only the permit term in art. 5.2.5.6.1 §§ 2 and 4, not the quoted § 6; art. 176 sets 23 February 2017. The derogation sentence of art. 5.2.5.1.1 has its present permit term from the same day. The 30-year minimum itself dates from 1 March 2009, as the note says. The date is safe and not too early. Read in the archived VLAREM II text and compared with the Codex copy of 13 December 2026: same wording and version dates.",
+      "attestation": {
+        "propositionSha256": "7642d4d7ca319223f42e3fa8968f71e8aac7b5c6286e8fd7bd05d6cf82567391",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to a company that operates a monolandfill for dredging spoil.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3b057a62-00fa-4777-a522-1529e3062cdf",
+      "inputSha256": "f334e64047eba0ab35cdae7aa46cffc136e803bf27469d508a8f0c0a83358cb6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e9c3a053333f978c381ad1ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9479798557988f5e681afbaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96bfe3910bfccad5f3425b61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3e09bfb412663a20dd55ada",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffa04b194e33f2685d9064d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels government decree of 24 October 2024 (published 13 February 2025): own commencement and transitional articles. Not archived; Justel answered with a bot check, so it was not read."
+      ],
+      "notes": "Read art. 4.8.7 § 1 (mixing ban), marked TOEKOMSTIG_RECHT with footnote 'Ingevoegd bij BESL 2024-10-24/16, art. 2, Inwerkingtreding: 13-08-2027', and the same marker on section 4 and its subsection 1. The scope article 4.8.1 §§ 1 and 6 is footnoted 1 August 2025, so the ban sets the date. The amending decree of 17 September 2026 does not list art. 4.8.7. No end date in the text.",
+      "attestation": {
+        "propositionSha256": "f334e64047eba0ab35cdae7aa46cffc136e803bf27469d508a8f0c0a83358cb6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors in Brussels that crush or handle recycled aggregates will be covered.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3badba59-a773-4b64-94e0-c53dcd0a4c98",
+      "inputSha256": "54f139517c38f79a2f338632639fc8b535a74251cea032a085445035dd9bb667",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e9c3a053333f978c381ad1ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9479798557988f5e681afbaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96bfe3910bfccad5f3425b61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3e09bfb412663a20dd55ada",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffa04b194e33f2685d9064d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels government decree of 24 October 2024 (published 13 February 2025): own commencement and transitional articles. Not archived; Justel answered with a bot check, so it was not read.",
+        "Brudalex annex 22 (limit values): image not reproduced in the archived Justel text."
+      ],
+      "notes": "Read art. 4.8.7 §§ 2-4 with all five quality points, the groundwater derogation of § 3 and the footnote 'Inwerkingtreding: 13-08-2027'. Annexes: the closing footnote gives 1 August 2025 for art. 5 of the 2024 decree, so annex 22 is not later than this date. Art. 4.8.1 is in force from 1 August 2025. Art. 4.9.7 already points to art. 4.8.7 before 2027 and the note leaves that open, which is honest. The limits themselves bind from 13 August 2027 at the earliest.",
+      "attestation": {
+        "propositionSha256": "54f139517c38f79a2f338632639fc8b535a74251cea032a085445035dd9bb667",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Crusher operators, including contractors with a mobile crusher in Brussels, will have to meet these limits.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-423d6b5b-467b-4378-9b87-5bdb2f73fc94",
+      "inputSha256": "a9ca6f923784c69e71ca288f4583aab110c454ae4d1230a311261ca64939d8e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bec8aba7c02d88314b89a6c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-810cfa1fc32597900b8093c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f561bdab6903847be5c6061d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d67f15a0aea1c61bae839947",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3e457850a6ec730829ca7a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f4c06dbd6b839fff5adcc24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91aeb26acb5764c0bdb2c0e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61f19299a479d57c05e657b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31127e0a193f59980d01f5bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3addee55da6604a26ccab62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b702147b31d2a3dcc9d95d9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aefc788aa1169633469b1af4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-138719c2af8462ff183336c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80f9a4d1c9a860251b31466c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-431c2981957dfc02b77c7e86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read art. 28, header '( 31/03/2011 - ... )', and art. 22 of the decree of 18 February 2011, which changes 'een element' into 'alle elementen' in the second paragraph. The record states the lowered part for every such fitting, so it needs that wording; the 80, 70, 90 and 60 cm sizes stand in the same paragraph. Commencement read in art. 33 of the 2011 decree: tenth day after publication (21 March 2011), so 31 March 2011; only its art. 3, 2° is deferred, to 21 September 2011. The note names the earlier version from 1 March 2010 and the exemption of art. 38.",
+      "attestation": {
+        "propositionSha256": "a9ca6f923784c69e71ca288f4583aab110c454ae4d1230a311261ca64939d8e1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors and interior fitters installing reception counters in publicly accessible buildings in Flanders are concerned.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4488faed-6ddf-419f-8640-2fe9a905bd79",
+      "inputSha256": "08e5d7c4a412f646c41729faef3d26f45e2bb867860b44e7a3812ff63b741fab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3a3f6534a82398851bd1e4ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-551ae266cc159814a4e1040d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3184c503b3c59c8b09e0be15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44e2d38f245e10de83fc363a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e12dbf0bda2ff645617d8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-025a07be207aca5119898374",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff4ed9d8d426eae460b28d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6613df5f6094ad8e6e3b44c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91aeb26acb5764c0bdb2c0e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61f19299a479d57c05e657b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31127e0a193f59980d01f5bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3addee55da6604a26ccab62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b702147b31d2a3dcc9d95d9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aefc788aa1169633469b1af4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-138719c2af8462ff183336c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80f9a4d1c9a860251b31466c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-431c2981957dfc02b77c7e86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read art. 4 § 2, header '( 31/03/2011 - ... )'. Art. 4, 2° of the decree of 18 February 2011 replaces § 2 as a whole with the text quoted here, including the 150 m² limit, the sanitary facilities and the exception for upper floors; I compared both texts and they are the same. Commencement read in art. 33 of the 2011 decree: tenth day after publication (21 March 2011), so 31 March 2011; only its art. 3, 2° is deferred, to 21 September 2011. No part of the rule can be older in this wording, and the exemption in art. 38 is noted.",
+      "attestation": {
+        "propositionSha256": "08e5d7c4a412f646c41729faef3d26f45e2bb867860b44e7a3812ff63b741fab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors that build or renovate small tourist accommodation in Flanders with large consumption spaces are concerned.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-46125036-5810-48d5-8deb-1a20b7c81d0f",
+      "inputSha256": "c6d699c3eaddb6e56569ff7b52d06fe257e578f7a07f465c4c858cac39c59dd0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d7c4c50f28a807d814224a87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e10803913d8acf2bec4341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c654d07146d207e486a0db04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-052acea734afd33e35bb0d59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c842de92274e05ad3a6d6b1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de98cd00bb1baa7092e650e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish government decree of 12 May 2023 (Publiciteitsverordening), art. 14 and its commencement and transitional clauses: not archived, not read."
+      ],
+      "notes": "Art. 1 is printed '( 01/01/2024 - ... )'; its relations name the decrees of 18 February 2011 (art. 1) and 12 May 2023 (art. 14). For 10° (herbouwen) I compared the current text with art. 1 of the 2011 decree: same words, including 'meer dan veertig procent'. The word 'constructie' in it lost its own definition when 3° was removed in the later version, so the 2024 date is defensible for the text as it now reads, and the note says that the same words applied from 31 March 2011.",
+      "attestation": {
+        "propositionSha256": "c6d699c3eaddb6e56569ff7b52d06fe257e578f7a07f465c4c858cac39c59dd0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Decides whether a Flemish job counts as rebuilding under the accessibility regulation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4e5dfa1d-4c29-4abf-b4c6-3c3d384695c7",
+      "inputSha256": "340e6c3ef25ee142047d005f0710d8310e9f51ff4d1290a0e7571661a6526ec9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d7c4c50f28a807d814224a87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e10803913d8acf2bec4341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c654d07146d207e486a0db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da6db485e37da0a5fae38768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-052acea734afd33e35bb0d59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c842de92274e05ad3a6d6b1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de98cd00bb1baa7092e650e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9649990fafb8ffdb2657658a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish government decree of 12 May 2023 (Publiciteitsverordening), art. 14 and its commencement and transitional clauses: not archived, not read."
+      ],
+      "notes": "Art. 1 is printed '( 01/01/2024 - ... )'; its relations name the decrees of 18 February 2011 (art. 1) and 12 May 2023 (art. 14). For 15° (publiek toegankelijk) and 20° (technische ruimte) the 2011 decree, art. 1, already has identical text, including the excluded employee, technical and storage rooms and the three named examples. The date is thus later than needed, and the note says so. The change shown between both versions is the removal of 3° (constructie), a word that 20° uses.",
+      "attestation": {
+        "propositionSha256": "340e6c3ef25ee142047d005f0710d8310e9f51ff4d1290a0e7571661a6526ec9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Decides which rooms of a Flemish building project must follow the accessibility rules.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-63333a69-0608-496f-94d4-5ae0e00934e0",
+      "inputSha256": "c1220b9de5f7028673088583009456995ab401175fd1bc52188a417c317c88c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b6a1be1822388dd69201c618",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf65fbedcc451d840b1e4ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da344e4a8db687faaa2292fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels government decree of 24 October 2024 (published 13 February 2025): own commencement and transitional articles. Not archived; Justel answered with a bot check, so it was not read."
+      ],
+      "notes": "Read both printed versions of art. 3.6.2: the current one, whose § 4 has only the minister's list, and the TOEKOMSTIG_RECHT one with the added paragraph on chapter 8 and 9 streams, footnote 'BESL 2024-10-24/16, art. 1.16, Inwerkingtreding: 13-08-2027'. The exemption from the rubric 178 authorisation therefore does not exist before that day, and an earlier date would wrongly free users from the authorisation. The decree of 17 September 2026 does not amend art. 3.6.2.",
+      "attestation": {
+        "propositionSha256": "c1220b9de5f7028673088583009456995ab401175fd1bc52188a417c317c88c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors that use recycled aggregates or soil in Brussels need or are freed from this authorisation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7c7bdbeb-10ac-41cd-80de-25aa0446e109",
+      "inputSha256": "cf4adbcf3c5226c58f98d349bb8670eabf8f9566540972e6243ec4595f5b016c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d7c4c50f28a807d814224a87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e10803913d8acf2bec4341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c654d07146d207e486a0db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da6db485e37da0a5fae38768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c842de92274e05ad3a6d6b1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de98cd00bb1baa7092e650e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9649990fafb8ffdb2657658a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish government decree of 12 May 2023 (Publiciteitsverordening), art. 14 and its commencement and transitional clauses: not archived, not read."
+      ],
+      "notes": "Art. 1 is printed '( 01/01/2024 - ... )'; its relations name the decrees of 18 February 2011 (art. 1) and 12 May 2023 (art. 14). For 25° (verbouwen) the text in art. 1 of the 2011 decree is identical, with 'ten minste zestig procent' of the outer walls kept. It relies on 'constructie', whose definition in 3° is gone from the current version. The date matches the version quoted; the note tells the reader that the wording itself goes back to 31 March 2011.",
+      "attestation": {
+        "propositionSha256": "cf4adbcf3c5226c58f98d349bb8670eabf8f9566540972e6243ec4595f5b016c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Decides whether a Flemish job counts as renovation under the accessibility regulation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8c2908b5-cf76-44a0-81fc-b87386cf5494",
+      "inputSha256": "a3236c1fee52912c32655a1a87c71896d523d3f70d9a6ff5ed448e63b14ebc43",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d7c4c50f28a807d814224a87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e10803913d8acf2bec4341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c654d07146d207e486a0db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da6db485e37da0a5fae38768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-052acea734afd33e35bb0d59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c842de92274e05ad3a6d6b1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de98cd00bb1baa7092e650e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish government decree of 12 May 2023 (Publiciteitsverordening), art. 14 and its commencement and transitional clauses: not archived, not read."
+      ],
+      "notes": "Art. 1 is printed '( 01/01/2024 - ... )'; its relations name the decrees of 18 February 2011 (art. 1) and 12 May 2023 (art. 14). For 13° (meergezinswoningen) both the 2011 and the current text read 'constructies of delen van constructies met meer dan twee wooneenheden'. As the definition is built on 'constructies' and 3° was dropped in the later version, dating it with the current version is acceptable; the note discloses the earlier start of the same words.",
+      "attestation": {
+        "propositionSha256": "a3236c1fee52912c32655a1a87c71896d523d3f70d9a6ff5ed448e63b14ebc43",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Decides whether a Flemish housing project is a multi-family dwelling for the accessibility rules.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9cf7ce52-8790-449f-9351-044013058f72",
+      "inputSha256": "bb64b968cefde11f58854042d21242c9a938f92118d179a77b333817d4247038",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bfb4534860a7539f4c902a30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07fe64a6637a6adf5c32b65a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed61e8530f5bd640a702a7b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91aeb26acb5764c0bdb2c0e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61f19299a479d57c05e657b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31127e0a193f59980d01f5bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3addee55da6604a26ccab62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b702147b31d2a3dcc9d95d9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aefc788aa1169633469b1af4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-138719c2af8462ff183336c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80f9a4d1c9a860251b31466c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-431c2981957dfc02b77c7e86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932e41df9e6488cd285feb01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd455e29691dbea919391283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec41f6331671e215053075f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read art. 32, header '( 31/03/2011 - ... )'. Art. 27 of the decree of 18 February 2011 replaces it with exactly this text, including the parking space at the holiday home. Of the articles it leans on, arts. 4, 27, 31 and 31/1 have versions from the same day and art. 30 from 1 March 2010, so none starts later. Commencement read in art. 33 of the 2011 decree: tenth day after publication (21 March 2011), so 31 March 2011; only its art. 3, 2° is deferred, to 21 September 2011. The record it depends on (art. 4 § 3) carries the same date.",
+      "attestation": {
+        "propositionSha256": "bb64b968cefde11f58854042d21242c9a938f92118d179a77b333817d4247038",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors that build adapted holiday accommodation in Flanders are concerned.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-a514d3fa-6242-49b9-b932-9462eef38539": "b60b045726363afcdc7d722f2ec28ca20837ff28df0ca2d0fe1b5089730e10b2"
+      }
+    },
+    {
+      "propositionId": "lk-9dcc3186-d579-43aa-b2e5-99e8648be050",
+      "inputSha256": "f1d810c58091f0050957e780abd3d3ef8f39eba43ab588ac8d0bda772640508e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-810cfa1fc32597900b8093c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f561bdab6903847be5c6061d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f06e1162a7e6fdb8df7d8e04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3e457850a6ec730829ca7a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f4c06dbd6b839fff5adcc24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e80ad55e8e5882f8b41f70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91aeb26acb5764c0bdb2c0e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61f19299a479d57c05e657b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31127e0a193f59980d01f5bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3addee55da6604a26ccab62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b702147b31d2a3dcc9d95d9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aefc788aa1169633469b1af4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-138719c2af8462ff183336c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80f9a4d1c9a860251b31466c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-431c2981957dfc02b77c7e86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read art. 29, header '( 31/03/2011 - ... )', and art. 23 of the decree of 18 February 2011, which replaces the whole article. The two spaces below fifty seats, the 90 by 140 cm size, the extra space per fifty and the limit for small works are all in that replacement text. Commencement read in art. 33 of the 2011 decree: tenth day after publication (21 March 2011), so 31 March 2011; only its art. 3, 2° is deferred, to 21 September 2011. Art. 27-29 of the current text show no later version. Art. 38 is mentioned in the note.",
+      "attestation": {
+        "propositionSha256": "f1d810c58091f0050957e780abd3d3ef8f39eba43ab588ac8d0bda772640508e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors that install fixed spectator seating in publicly accessible buildings in Flanders are concerned.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a514d3fa-6242-49b9-b932-9462eef38539",
+      "inputSha256": "b60b045726363afcdc7d722f2ec28ca20837ff28df0ca2d0fe1b5089730e10b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3a3f6534a82398851bd1e4ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-551ae266cc159814a4e1040d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3184c503b3c59c8b09e0be15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44e2d38f245e10de83fc363a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e12dbf0bda2ff645617d8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca9febd024cd0b9146580a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-025a07be207aca5119898374",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff4ed9d8d426eae460b28d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6613df5f6094ad8e6e3b44c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91aeb26acb5764c0bdb2c0e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61f19299a479d57c05e657b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31127e0a193f59980d01f5bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3addee55da6604a26ccab62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b702147b31d2a3dcc9d95d9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aefc788aa1169633469b1af4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-138719c2af8462ff183336c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80f9a4d1c9a860251b31466c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-431c2981957dfc02b77c7e86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read art. 4 § 3, both paragraphs, header '( 31/03/2011 - ... )'. Art. 4, 1° and 3° of the decree of 18 February 2011 narrow it to tourist accommodation and rewrite the list to 'artikelen 22 tot en met 26 en van artikel 30 tot en met 32', which brings in the new art. 31/1. I checked the headers of arts. 22 to 26 and 30 to 32: none starts after 31 March 2011. Commencement read in art. 33 of the 2011 decree: tenth day after publication (21 March 2011), so 31 March 2011; only its art. 3, 2° is deferred, to 21 September 2011. The 4% and the minimum of one were not changed by that decree.",
+      "attestation": {
+        "propositionSha256": "b60b045726363afcdc7d722f2ec28ca20837ff28df0ca2d0fe1b5089730e10b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors that build or renovate larger tourist accommodation in Flanders must meet the quota.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b975175c-0947-4605-a972-0fb8f089dc99",
+      "inputSha256": "c40279a3e6497dcfc148f65a4354a64df1547161928f3e1a363ae61bf971bded",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The exception refers to arts. 33 and 34 § 1. Art. 39 of the regulation makes art. 34 start only on the first day of the third month after the advisory bodies are recognised, and the archive does not show that day. The note does not mention it. Art. 34 § 1 only adds an advice requirement for government buildings; the power to deviate is in art. 33, so the date of this record stays correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add that art. 34 has its own start under art. 39, whose date is not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2444e9624e1a0c87e4110dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3fdeaa6fc535c96101b8f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90f8705c877880c34acf2e13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91f67b2d9e94366d8661bad2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e123ec65e3df0d5c3aa7a6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ca6f487bffb101492a60dd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91aeb26acb5764c0bdb2c0e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61f19299a479d57c05e657b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31127e0a193f59980d01f5bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3addee55da6604a26ccab62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b702147b31d2a3dcc9d95d9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aefc788aa1169633469b1af4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-138719c2af8462ff183336c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80f9a4d1c9a860251b31466c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-431c2981957dfc02b77c7e86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b34f09dc182689f4435c2bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86f1ea86b01b2451b022e817",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ddbd4a04389aa4f9f7d576c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Recognition of the advisory bodies that triggers the start of art. 34 under art. 39 of the accessibility regulation: date not archived."
+      ],
+      "notes": "Read art. 9, header '( 31/03/2011 - ... )', and art. 8 of the decree of 18 February 2011, which replaces it with this text, the facade and public-domain examples included. Arts. 12, 22 to 25 and 33 have versions from the same day. Art. 35/1 §§ 1-2 (applications before 1 January 2013) is correctly reported. Commencement read in art. 33 of the 2011 decree: tenth day after publication (21 March 2011), so 31 March 2011; only its art. 3, 2° is deferred, to 21 September 2011. Art. 39 has a separate start for art. 34, see the finding; the deviation itself rests on art. 33, so the date of the duty and its exception stands.",
+      "attestation": {
+        "propositionSha256": "c40279a3e6497dcfc148f65a4354a64df1547161928f3e1a363ae61bf971bded",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors extending or renovating publicly accessible buildings in Flanders are concerned.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c3e90adb-0162-4c09-b9f2-2f4b88af90bc",
+      "inputSha256": "943de2c551c0050d0d566e5a3c60c1082687363497d6fe357050bb7e18ea8191",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d7c4c50f28a807d814224a87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e10803913d8acf2bec4341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c654d07146d207e486a0db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da6db485e37da0a5fae38768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c842de92274e05ad3a6d6b1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de98cd00bb1baa7092e650e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9649990fafb8ffdb2657658a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish government decree of 12 May 2023 (Publiciteitsverordening), art. 14 and its commencement and transitional clauses: not archived, not read."
+      ],
+      "notes": "Art. 1 is printed '( 01/01/2024 - ... )'; its relations name the decrees of 18 February 2011 (art. 1) and 12 May 2023 (art. 14). For 27° (vrije en vlakke draairuimte) the 2011 decree already gives the same sentence: 150 cm after finishing, measured outside the door swing. This definition does not use the dropped term 'constructie', so 1 January 2024 is simply later than needed. The note says so and names 31 March 2011, and the later date does not hide the rule today.",
+      "attestation": {
+        "propositionSha256": "943de2c551c0050d0d566e5a3c60c1082687363497d6fe357050bb7e18ea8191",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Sets the size of the turning space that contractors must leave in Flemish jobs under the regulation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ce6c3a68-2f1b-40ce-88b0-e5d1ac5c95e7",
+      "inputSha256": "f62dcbaca770ca6fc1bea12ee52d416814ef22fc52e087d727235097f639a68d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4e6a34cf6ec23c2011c86144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f7a1f926ff3dc7c40f21ce6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ef0e44ff55c68c369ffa050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d217b58a290960f84f697ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ff963a30fc70ab59fab7c1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff4ed9d8d426eae460b28d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6613df5f6094ad8e6e3b44c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fa02857e1c67dc59951e200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91aeb26acb5764c0bdb2c0e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61f19299a479d57c05e657b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31127e0a193f59980d01f5bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3addee55da6604a26ccab62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b702147b31d2a3dcc9d95d9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aefc788aa1169633469b1af4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-138719c2af8462ff183336c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80f9a4d1c9a860251b31466c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-431c2981957dfc02b77c7e86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b34f09dc182689f4435c2bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86f1ea86b01b2451b022e817",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ddbd4a04389aa4f9f7d576c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read art. 22 §§ 1-2, header '( 31/03/2011 - ... )'. Art. 17 of the decree of 18 February 2011 replaces only § 1 (height of 2.09 m), so the 105/90 cm width is probably older, as the note says. The 100/85 cm exception points to art. 5, first to third paragraphs, and art. 5 of that decree replaced those paragraphs, which justifies the date. Commencement read in art. 33 of the 2011 decree: tenth day after publication (21 March 2011), so 31 March 2011; only its art. 3, 2° is deferred, to 21 September 2011. The notes on art. 35/1 (before 1 January 2013) and on access to buildings under 150 m² (art. 3, third paragraph, 21 September 2011) match the text.",
+      "attestation": {
+        "propositionSha256": "f62dcbaca770ca6fc1bea12ee52d416814ef22fc52e087d727235097f639a68d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors and door installers in Flanders must keep these shell and finished widths.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ed07ae54-5fec-46f3-bb9c-8987a4f68d5d",
+      "inputSha256": "ac4de006401f6233713327362ffdced8950351324309cb1466d3258dbc4e5063",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-641c0b256ecdd9d03acdab91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-984a8ea5d8c4c9b46133884a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b09ec17a05dacada80469ba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91c8bfc5127ad0734c6b1e24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c80f7293c32cac4ca86e5134",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b966857a560e7c6807187f90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a6d41f43628ca1f7ebce54c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f7c3c0f6cd4cf1c1043fac6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b325da54cf5b29399eb0f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18a7fac83783015e8050afec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e230f7c7fa07d865dd073e3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b10f6680b331fa6ea4ad361",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3688f1408c29b7fd82ba8d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d136b0b9ac76a72317a40337",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0df3d7900a5b86d2279d7853",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80ac819dd79e2985fc3d1a7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71f295c02bdfd03acc21c734",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39d3675dfb606ce6eb9d117b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read art. 7 §§ 1-7 and arts. 4, 8 § 2, 12, 21 and 22 of the 2023 regulation; every article header shows '( 02/10/2023 - ... )' and the archived text lists no amending decree. Art. 22, first paragraph, sets 2 October 2023; art. 21 excludes earlier applications, notifications and exempt works; art. 22, second paragraph, defers public domain to applications from 7 January 2025, except in subdivision permits. The note gives all three. The tank volumes and the green-roof and roof-area rules start on the same day.",
+      "attestation": {
+        "propositionSha256": "ac4de006401f6233713327362ffdced8950351324309cb1466d3258dbc4e5063",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors that build or renovate single-dwelling buildings in Flanders install these tanks.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-278071f6-16fb-4e55-9016-5439013ddf0f": "28ec97d907998fc81752012f9c7d6e319d9ab18d01573c85818e0a0aa1498f51",
+        "lk-af24bb53-dc42-4d59-bed9-dac3b857de36": "c5d9f7e8c962fd8170e41a0d054f583923cef1f6deaf07ae46ce6d61f7d07fe5"
+      }
+    },
+    {
+      "propositionId": "lk-f03e23be-e943-42f5-9b06-5845831dcaaf",
+      "inputSha256": "1cd107694771faaacf2e8b8f447efeb488b83b80665f520723f68be3dd4c744c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d7c4c50f28a807d814224a87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e10803913d8acf2bec4341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c654d07146d207e486a0db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da6db485e37da0a5fae38768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c842de92274e05ad3a6d6b1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de98cd00bb1baa7092e650e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9649990fafb8ffdb2657658a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish government decree of 12 May 2023 (Publiciteitsverordening), art. 14 and its commencement and transitional clauses: not archived, not read."
+      ],
+      "notes": "Art. 1 is printed '( 01/01/2024 - ... )'; its relations name the decrees of 18 February 2011 (art. 1) and 12 May 2023 (art. 14). For 22° (totale publiek toegankelijke oppervlakte) the 2011 text is word for word the same: measured between the inner faces of the outer walls, inner walls and annexes included, after the works. It refers to 'de hele constructie', and 3° (constructie) was dropped later, so the current version date is acceptable. The note mentions 31 March 2011 for the same words.",
+      "attestation": {
+        "propositionSha256": "1cd107694771faaacf2e8b8f447efeb488b83b80665f520723f68be3dd4c744c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The area decides which accessibility rules apply to a Flemish building project.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.7,
+      "detail": "run by the remote factory executor at 376927c8d937e166d9cd1a67866e0d504c5fc6ea"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.0,
+      "detail": "run by the remote factory executor at 376927c8d937e166d9cd1a67866e0d504c5fc6ea"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-brudalex-2016",
+      "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463"
+    },
+    {
+      "sourceId": "flemish-accessibility-amendment-decree-2011-02-18",
+      "sourceSha256": "981651254847c41624c8da23eff8538ff4f796c44881c35304e654aa5cbaaac0"
+    },
+    {
+      "sourceId": "flemish-accessibility-decree-2009",
+      "sourceSha256": "6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060"
+    },
+    {
+      "sourceId": "flemish-environment-agriculture-amendment-decree-2019-05-03-codex",
+      "sourceSha256": "425af9587b8fc3499aee70c087ae161f3c58496163ea4e04e4e429baad387d77"
+    },
+    {
+      "sourceId": "flemish-environmental-permit-entry-into-force-amendment-decree-2017-02-10",
+      "sourceSha256": "1ff823fa7a48ecc117c8eafdad146499006c02a0c300e9413792e70cb0be5164"
+    },
+    {
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+    },
+    {
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-water-codification-implementing-amendment-decree-2019-04-26",
+      "sourceSha256": "3546332a48108a1db58d3012e66c0ca7b5c12a8861fd23b33c442817dac90158"
+    }
+  ]
+}
