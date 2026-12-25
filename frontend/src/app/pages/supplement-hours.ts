@@ -15,12 +15,15 @@ import { I18n } from '../i18n/i18n.service';
 import { hoursLabel } from '../shared/absences';
 import { holdFocus } from '../shared/focus';
 import {
+  approvedNote,
   combineNotes,
   parseTime,
   supplementArticle,
   supplementCsv,
   supplementOf,
   supplementPercent,
+  type ApprovedDay,
+  type ApprovedNote,
   type CombineNote,
   type SupplementHours,
 } from '../shared/pay-records';
@@ -33,12 +36,14 @@ interface Month {
   readonly specialWork: boolean;
   readonly shiftHours: boolean;
   readonly hours: readonly SupplementHours[];
+  /** Absent in an answer from before it. */
+  readonly approved?: readonly ApprovedDay[];
 }
 
 interface DayRow {
   readonly date: string;
   readonly hours: readonly SupplementHours[];
-  readonly notes: readonly CombineNote[];
+  readonly notes: readonly (CombineNote | ApprovedNote)[];
 }
 
 interface WorkerRow {
@@ -327,8 +332,9 @@ export class SupplementHoursPage implements OnInit {
     () => new Map(this.workers().map((worker) => [worker.id, worker.displayName])),
   );
   protected readonly rows = computed((): WorkerRow[] | null => {
-    const all = this.stored()?.hours ?? null;
-    if (all === null) return null;
+    const stored = this.stored();
+    if (stored === null) return null;
+    const { hours: all, approved } = stored;
     return [...new Set(all.map((one) => one.workerId))]
       .map((id) => {
         const own = all.filter((one) => one.workerId === id);
@@ -337,7 +343,8 @@ export class SupplementHoursPage implements OnInit {
           name: this.nameOf(id),
           days: [...new Set(own.map((one) => one.date))].sort().map((date) => {
             const hours = own.filter((one) => one.date === date);
-            return { date, hours, notes: combineNotes(hours) };
+            const time = approvedNote(hours, approved);
+            return { date, hours, notes: [...combineNotes(hours), ...(time ? [time] : [])] };
           }),
         };
       })
@@ -364,7 +371,7 @@ export class SupplementHoursPage implements OnInit {
     this.caseNo.set(0);
   }
 
-  protected noteKey(note: CombineNote): MessageKey {
+  protected noteKey(note: CombineNote | ApprovedNote): MessageKey {
     return `payRecords.note.${note}`;
   }
 

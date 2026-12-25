@@ -1667,6 +1667,7 @@ export const pagesFr: PageMessages = {
   'claimStatement.document': 'Déclaration de créance avec état détaillé',
   'claimStatement.saveFirst': 'Enregistrez vos modifications pour imprimer l’état.',
   'claimStatement.print': 'Imprimer',
+  'claimStatement.download': 'Télécharger en CSV',
   'claimStatement.to': 'À : {authority}',
   'claimStatement.reference': 'Référence du marché : {reference}',
   'claimStatement.column.listed': 'Prévu',
@@ -7169,6 +7170,10 @@ export const pagesFr: PageMessages = {
     'Deux types de travail du même article. Pour le même temps, un seul supplément compte (art. 4).',
   'payRecords.note.over-half':
     'Plus de 50 % ensemble. Pour le même temps, les suppléments pour travaux spéciaux s’arrêtent à 50 % du salaire normal (art. 4).',
+  'payRecords.note.longer-than-approved':
+    'Plus long que le temps approuvé commencé ce jour-là. Vérifiez les deux.',
+  'payRecords.note.none-approved':
+    'Aucun temps approuvé n’a commencé ce jour-là. Approuvez d’abord la semaine, ou vérifiez le jour.',
   'payRecords.hoursSource':
     'CCT du 12 juin 2014 (n° 123049/CO/124), lue le 23 décembre 2026. Flie ne calcule pas de salaire et ne compare pas ces heures avec le temps approuvé. Non validé par un spécialiste : demandez à votre secrétariat social.',
   'payRecords.toolsTitle': 'Outils personnels',
@@ -12564,6 +12569,9 @@ export const pagesFr: PageMessages = {
     '{count} contrats avec des clients particuliers ont un dernier jour à respecter',
   'officeReminder.contract.one':
     '1 contrat avec un client particulier a un dernier jour à respecter',
+  'officeReminder.review': '{site} : {count} analyses des risques à revoir',
+  'officeReminder.review.one': '{site} : 1 analyse des risques à revoir',
+  'officeReminder.reviewMore': '{count} autres chantiers avec une analyse des risques à revoir',
   'officeReminder.receipts': '{site} : {count} évacuations de déchets sans reçu enregistré',
   'officeReminder.pollution':
     '{site} : pollution causée par nous le {day}, sans signalement noté à l’autorité ou au client. Signalez-la tout de suite ; cette page dit à qui.',

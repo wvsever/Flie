@@ -6,6 +6,7 @@ import {
   lineCents,
   quantitiesOf,
   statementCents,
+  statementCsv,
   type ClaimLine,
 } from './claim-statement-rules';
 import type { PublicClaim } from './public-contract-rules';
@@ -84,5 +85,33 @@ describe('claim statement rules (BC25)', () => {
     expect(statementCents([line(), line({ quantityThousandths: -500 })])).toBe(255_000);
     expect(aboveListed(121_000, 120_000)).toBe(1_000);
     expect(aboveListed(120_000, 120_000)).toBe(0);
+  });
+});
+
+describe('statementCsv', () => {
+  it('lists items first with their quantities to date, and guards against formulas', () => {
+    const line = (over: Partial<ClaimLine>): ClaimLine => ({
+      kind: 'item',
+      itemKey: 'gutter',
+      description: 'Zinc gutter',
+      unit: 'metre',
+      unitPriceCents: 4_250,
+      listedThousandths: 120_000,
+      quantityThousandths: 30_500,
+      ...over,
+    });
+    const extra = line({
+      kind: 'order',
+      itemKey: null,
+      listedThousandths: null,
+      description: '=1+1',
+      quantityThousandths: 2_000,
+    });
+    const rows = statementCsv([extra, line({})], new Map([['gutter', 100_000]])).split('\r\n');
+    expect(rows[1]).toBe(
+      '"item","Zinc gutter","metre","42.5","120","100","30.5","130.5","10.5","1296.25"',
+    );
+    expect(rows[2]).toBe('"order","\'=1+1","metre","42.5","","","2","","","85"');
+    expect(rows).toHaveLength(4);
   });
 });

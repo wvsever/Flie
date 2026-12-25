@@ -35,3 +35,7 @@ The Dutch and French texts need a native speaker's review.
 ## Amendment, 24 December 2026: a proposal from recorded material
 
 Accepted by the agent within the ticket. An item can show the material crews recorded on the project's work orders in the same unit, up to the day the authority received the claim. A material with the item's own name is chosen at first; otherwise the office chooses. Flie shows the total to date and what the earlier claims do not hold yet, and one button takes that quantity over. The objection above still stands, so nothing is filled in by itself, the page says that material used is not always work carried out, and the choice is not stored. A booking that was taken back does not count, and with 500 bookings or more the page says that older ones are missing. Approved hours stay out, because they hold no quantity.
+
+## Amendment, 25 December 2026: the statement as a file
+
+Beside **Print**, the saved statement downloads as a CSV file, made on the device: per line the kind, description, unit, unit price, the listed, earlier, current and cumulative quantity, what passes the list, and the amount. Extra work has no listed or earlier quantity, so those columns stay empty. It holds what the printed document holds; an authority can still ask for its own form.

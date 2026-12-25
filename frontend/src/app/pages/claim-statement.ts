@@ -14,6 +14,7 @@ import type { BillableSources } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
+import { downloadText } from '../shared/download';
 import { afterPaint, holdFocus } from '../shared/focus';
 import { QUOTATION_UNITS } from '../shared/quotations';
 import { ClaimRecorded } from './claim-recorded';
@@ -28,6 +29,7 @@ import {
   quantitiesOf,
   recordedMaterials,
   statementCents,
+  statementCsv,
   type ClaimLine,
   type ClaimLineKind,
   type RecordedMaterial,
@@ -270,9 +272,12 @@ const parseQuantity = (text: string): number | null => parseDecimal(text, 3, tru
             @if (dirty()) {
               <p class="muted">{{ i18n.t('claimStatement.saveFirst') }}</p>
             } @else {
-              <p>
+              <p class="row-actions">
                 <button type="button" class="btn btn-secondary" (click)="print()">
                   {{ i18n.t('claimStatement.print') }}
+                </button>
+                <button type="button" class="btn btn-secondary" (click)="download(claim.label)">
+                  {{ i18n.t('claimStatement.download') }}
                 </button>
               </p>
               <flie-claim-statement-print
@@ -488,6 +493,16 @@ export class ClaimStatementPage implements OnInit {
     } finally {
       document.body.classList.remove('printing-claim');
     }
+  }
+
+  protected download(label: string): void {
+    // The label is typed: keep the file name to letters, digits and dashes.
+    const name = label.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+    downloadText(
+      `flie-claim-${name === '' ? 'statement' : name}.csv`,
+      'text/csv',
+      statementCsv(this.stored(), this.earlier()),
+    );
   }
 
   /** What is typed as lines, with the first line that cannot be read. An empty item is left out. */

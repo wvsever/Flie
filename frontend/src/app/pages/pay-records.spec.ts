@@ -92,6 +92,34 @@ describe('pay records (BC35)', () => {
     expect(root.querySelector(`[data-worker="${ANN}"]`)?.textContent).toContain('Ann (demo)');
   });
 
+  it('compares each line of a day with the approved time', async () => {
+    const one = (id: string, day: string, minutes: number) => ({
+      id,
+      workerId: ANN,
+      date: `2026-06-${day}`,
+      supplement: 'torch',
+      caseNo: 0,
+      minutes,
+    });
+    open(SupplementHoursPage);
+    http.expectOne(`${HOURS}?month=${month}`).flush({
+      month,
+      specialWork: true,
+      shiftHours: false,
+      hours: [one('a', '01', 300), one('b', '02', 300), one('c', '03', 60)],
+      approved: [
+        { workerId: ANN, date: '2026-06-01', minutes: 299 },
+        { workerId: ANN, date: '2026-06-02', minutes: 300 },
+      ],
+    });
+    workers();
+    await settle(fixture);
+    const notes = [...root.querySelectorAll('[data-note]')].map((note) =>
+      note.getAttribute('data-note'),
+    );
+    expect(notes).toEqual(['longer-than-approved', 'none-approved']);
+  });
+
   it('records whose tools are complete, and says when the company keeps none of it', async () => {
     open(OwnToolsPage);
     http.expectOne(TOOLS).flush({ enabled: true, tools: [] });

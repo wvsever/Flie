@@ -22,7 +22,8 @@ import { PRIVACY_HOLDS, readHolds } from './d1-privacy-papers-store';
  * only. A training ends as the dossier says (`safetyValidity`), unless the worker has a later one.
  * A contract's days are those of the browser's `contractNotes`: a guarantee without its proof, a
  * release for fifteen days after it was asked, and a repayment for fourteen after a withdrawal.
- * ?1 is today.
+ * An assessment is no longer due once a later one of the same subject is recorded on its site, as on
+ * the site's page. ?1 is today.
  */
 const OPEN = `SELECT
   (SELECT json_group_array(json_object('worksiteId', id, 'worksiteLabel', label, 'count', n)) FROM (
@@ -95,6 +96,15 @@ const OPEN = `SELECT
      AND (f.state = 'unconfirmed' OR (f.state = 'refused' AND NOT EXISTS (
        SELECT 1 FROM invoice_sends o WHERE o.invoice_id = f.invoice_id AND o.state <> 'refused')))
   ) AS invoicesNotSent,
+  (SELECT json_group_array(json_object('worksiteId', id, 'worksiteLabel', label, 'count', n)) FROM (
+     SELECT s.id, s.label, COUNT(*) AS n FROM site_safety_records r
+     JOIN worksites s ON s.id = r.worksite_id
+     WHERE r.kind = 'risk-assessment' AND r.review_on <= ?1 AND s.state = 'active'
+       AND NOT EXISTS (SELECT 1 FROM site_safety_records l
+         WHERE l.worksite_id = r.worksite_id AND l.kind = r.kind AND l.done_on > r.done_on
+           AND lower(trim(l.subject)) = lower(trim(r.subject)))
+     GROUP BY s.id ORDER BY n DESC, s.label COLLATE NOCASE, s.id)
+  ) AS assessmentsToReview,
   (SELECT json_group_array(json_object('workOrderId', id, 'title', title, 'plannedOn', planned_on,
      'moved', moved)) FROM (
      SELECT o.id, o.title, o.planned_on, r.notice_sent_on IS NOT NULL AS moved
@@ -142,6 +152,7 @@ export function readPaperwork(
     certificatesEnding: Number(row['certificatesEnding'] ?? 0),
     pollution: parse('pollution') as OpenPollution[],
     invoicesNotSent: Number(row['invoicesNotSent'] ?? 0),
+    assessmentsToReview: parse('assessmentsToReview') as SiteRemovals[],
     asbestosNotices: (
       parse('asbestosNotices') as (Omit<OpenNotice, 'moved'> & { moved: number })[]
     ).map((order) => ({ ...order, moved: order.moved === 1 })),

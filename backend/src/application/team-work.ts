@@ -89,8 +89,8 @@ const minutesOf = (session: Pick<WorkerSession, 'workedMs'>): number =>
   Math.floor(session.workedMs / 60_000);
 
 /** The sessions that started in the range, split by whether their week is approved now. */
-async function approvedSessions(
-  deps: TeamWorkDeps,
+export async function approvedSessions(
+  deps: Pick<TeamWorkDeps, 'time' | 'clock' | 'companyTimeZone' | 'timesheets'>,
   from: LocalDate,
   to: LocalDate,
 ): Promise<{ approved: TeamSession[]; waiting: ReadonlyMap<string, number> }> {

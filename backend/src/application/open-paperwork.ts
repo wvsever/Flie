@@ -5,7 +5,8 @@
  * that changed since the draft privacy papers (BC63), terms given to another party that passed
  * (BC86), last days in a private customer's contract (BC24), hazardous products and diisocyanate trainings to look at (BC49), and the
  * notices and trainings for own asbestos removal (BC48), pollution we caused without a report
- * noted (BC84), and invoices a Peppol provider did not take (BC38). What belongs to a company choice that is off is left out. The callers check who asks.
+ * noted (BC84), invoices a Peppol provider did not take (BC38), and
+ * risk assessments whose review day has come (BC37). What belongs to a company choice that is off is left out. The callers check who asks.
  */
 import type { CompanyChoiceValues } from '../domain/company-choices';
 import type { LocalDate } from '../domain/dates';
@@ -31,7 +32,7 @@ export const SEND_UNTIL_DAYS = 30;
 /** Own asbestos removal is named from four weeks ahead: two before the notice's last day. */
 export const NOTICE_AHEAD_DAYS = 29;
 
-/** Waste removals of one site. */
+/** Waste removals, or risk assessments, of one site. */
 export interface SiteRemovals {
   readonly worksiteId: string;
   readonly worksiteLabel: string;
@@ -86,6 +87,8 @@ export interface PaperworkFound {
   readonly pollution: readonly OpenPollution[];
   /** Invoices whose last sending was refused or has no answer yet (BC38). */
   readonly invoicesNotSent: number;
+  /** Active sites with risk assessments whose review day has come (BC37, ADR 0089). */
+  readonly assessmentsToReview: readonly SiteRemovals[];
   /** Own asbestos removal planned soon without a notice, or moved since it, soonest first (BC48). */
   readonly asbestosNotices: readonly OpenNotice[];
   /** Active workers whose last asbestos training or refresher ends within 30 days or has ended. */
@@ -126,6 +129,7 @@ export async function openPaperwork(
     certificatesEnding: open.certificatesEnding,
     pollution: choices.pollutionLog ? open.pollution : [],
     invoicesNotSent: open.invoicesNotSent,
+    assessmentsToReview: open.assessmentsToReview,
     asbestosNotices: removes ? open.asbestosNotices : [],
     asbestosTrainings: removes ? open.asbestosTrainings : 0,
     privacySettingsChanged:

@@ -80,3 +80,7 @@ Accepted by the agent, for the reminders that [ADR 0150](0150-pollution-log.md) 
 - **Invoices over Peppol** ([BC38](../belgian-construction/bc38.md)): how many had their last sending refused, or have no answer from the provider, in the last 30 days. After that the office has dealt with them another way. An installation without a provider has none.
 - **Where:** the Overview, for administrators, and a number in the weekly e-mail. The e-mail never names a site.
 - **No extra database call:** both join the statement that already reads the open paperwork.
+
+## Amendment, 25 December 2026: risk assessments to look at again
+
+The review day the company itself set for a site's risk assessment ([ADR 0089](0089-site-safety-records.md)) joins the Overview and the weekly e-mail, for active sites only. It joins the statement that already reads the open paperwork, so there is no extra database call.
