@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-d4cec883-2b76-44c4-96ff-937adca08ba1",
   "kind": "obligation",
   "title": "Brussels RENOLUTION premium decree of 31 March 2022, art. 19: during the examination of the file the applicant must allow a visit by a delegate of the administration, who may check the state of the works and establish on site whether the conditions are met; refusing the visit leads to refusal of the premium",
@@ -25,6 +25,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Indien de aanvrager het bezoek aan de woning of aan het voor huisvesting bestemde gebouw niet toestaat, wordt de premieaanvraag geweigerd."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+      "passageId": "p-100cea3e098f58bbbd34c650",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit besluit treedt in werking op 31 maart 2022."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+      "passageId": "p-100cea3e098f58bbbd34c650",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit besluit is van toepassing op de aanvragen, ingediend vanaf zijn inwerkingtreding en op de facturen gedateerd van 2022 of later."
     }
   ],
   "actor": {
@@ -70,14 +90,18 @@
       "report": "docs/legal-knowledge/research-results/p1-101-105-followup.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
-    "propositionSha256": "4327705451bd7462d9eb408e0d53d00afd0b0a163caf83fcb160f8d18c80d2df",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): main's fuller source limitation only narrows what was verified; art. 19 with arts. 20 to 22 still supports the visit duty of the applicant. Limitation wording now names Opus."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2022-03-31",
+      "evidenceIds": ["e3", "e4"],
+      "note": "Art. 23 of the Brussels Government decree of 31 March 2022: in force on 31 March 2022, although it was published on 4 May 2022. It applies to applications filed from that day and to invoices dated 2022 or later; applications filed before 1 January 2022 stay under the older rules. Art. 19 on the visit shows no later amendment."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text, which shows no amendment. Whether the scheme still takes applications was not checked."
+    },
+    "verifiedOn": "2026-12-25"
   }
 }
