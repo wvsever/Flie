@@ -1,0 +1,619 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-64560434-15b2-4a02-9acd-319a80ab5f13",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2400,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-6dc760ea5a47e6b81ceda036",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "ea13c6262a7943e897a756a37853b492066cda4e",
+      "startedAt": "2026-12-24T23:57:36Z",
+      "completedAt": "2026-12-25T00:31:40Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-energy-premiums-amendment-ministerial-decree-2022-06-29",
+          "sourceSha256": "1ac80faf9713e797fb43f16fee02733aaacd5a2723763735aae372204724bbb5"
+        },
+        {
+          "sourceId": "flemish-energy-premiums-amendment-ministerial-decree-2024-04-15",
+          "sourceSha256": "57af1f125b288b23c0c5944376955cdc947b1e62b702bfd1745d2494e429a754"
+        },
+        {
+          "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20-last-version",
+          "sourceSha256": "ebda88fcfd0615e448b80530b068bf641b902379490c0b601969a694655f3fcd"
+        },
+        {
+          "sourceId": "flemish-housing-code-government-decree-2021",
+          "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+        },
+        {
+          "sourceId": "mvp-technical-ministerial-decree-2026",
+          "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436"
+        },
+        {
+          "sourceId": "flemish-housing-code-decree-amendment-2026-09-04",
+          "sourceSha256": "a08a8b8b7695785308da6ed9f17518aa5dae19dcb518f4c6387ff3d1180fc90e"
+        },
+        {
+          "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+          "sourceSha256": "bcfc65fa37d117d21593f603b3159cabfbecec6cd7a11779864adfff3e11a521"
+        }
+      ],
+      "assigned": [
+        "lk-54232385-de2f-4b86-9b89-5f2b0db4fa3c",
+        "lk-584104d7-bb6b-473a-92f4-d55c04729799",
+        "lk-5a02a70c-66ab-46ec-bed4-3c1cbe1c79b0",
+        "lk-8751857c-1324-44b2-ab4f-0d3d19aea378",
+        "lk-a7914ac8-3cf0-4fcf-afe2-5bfbb02f835c",
+        "lk-b9b3730c-564c-44cb-9e4b-50804032b2ec",
+        "lk-da520783-986a-4c9d-a01f-651c527ac2cd",
+        "lk-f6614c23-766b-4afd-8833-aba406a52c4d",
+        "lk-f7d95e47-5737-4ba9-84c0-aff9529283ad",
+        "lk-f856a210-f75c-48d5-909f-4ce7b12d538d"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-54232385-de2f-4b86-9b89-5f2b0db4fa3c",
+          "inputSha256": "e6fde5c71c29fc71a03186095e8c82f26fee51343dee58e97e1f630761dac700",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "Art. 5.135/1 \u00a7 1, 4\u00b0 defines 'non-energy-efficient': a single-family house with label E or F or a flat with label D, E or F in the Flemish Region, shown by an EPC not older than 2019. The record uses the term without this definition.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the \u00a7 1, 4\u00b0 definition (house E/F, flat D/E/F, EPC from 2019 onwards) to the first condition, quoting \u00a7 1."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-336cf8f431dbee8313cf83ad",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-210e18fce3106f990e9e4b33",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3936393b4dec9452a70c30a2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-337ca84f75aa468b8a3d124f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1128f5caa89dc491b9e83c8f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d075629dcac31b8d93356341",
+              "outcome": "NO_RELEVANT_CLAIM"
+            }
+          ],
+          "unreadSources": [
+            "Arts. 5.117, 5.127 and 5.130 of the same decree were not read in full; Energiebesluit art. 9.2.1 (EPC) not read."
+          ],
+          "attestation": {
+            "propositionSha256": "e6fde5c71c29fc71a03186095e8c82f26fee51343dee58e97e1f630761dac700",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish social-loan financing rule that a construction company meets only as context for a customer's renovation financing; it imposes nothing on the contractor.",
+            "blind": true
+          },
+          "notes": "Read art. 5.135/1 in full in the only archived version (1458432, from 3 December 2022, no end date, no future version in the Codex file). Quotes, ceilings, labels, recovery percentages, death/force majeure carve-out and 300-month term match. No other record states this rule."
+        },
+        {
+          "propositionId": "lk-5a02a70c-66ab-46ec-bed4-3c1cbe1c79b0",
+          "inputSha256": "b2201591bd15f2b1f9aff869d644ad6854701454f5d22d6046272495dcbc4fdc",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-eaa14a3f4a6c7ac98fb2a050",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-8766af3aa769387cdb5a193f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4059d463074fcf7abe516f16",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be05a0ba324973c518970bd0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-21d00fb02717166c79faaa29",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5222f89cc173a4b940c73992",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5bcf9fe1b16efe9d9485009b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-725a7450bb705e8d4032ede0",
+              "outcome": "NO_RELEVANT_CLAIM"
+            }
+          ],
+          "unreadSources": [
+            "Ministerial list of eligible works (adaptation-premium-ministerial-decree-2019) not read for this item."
+          ],
+          "attestation": {
+            "propositionSha256": "b2201591bd15f2b1f9aff869d644ad6854701454f5d22d6046272495dcbc4fdc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The premium is calculated on invoices that a contractor issues in the applicant's name under VAT royal decree no. 1, so it bears on how a construction company invoices adaptation works.",
+            "blind": true
+          },
+          "notes": "Read arts. 5.194 to 5.207 of the chapter (versions from 2021, 2022 and 2025, no end dates, no future versions). Art. 5.203 matches exactly; the cumulation rules of arts. 5.204-5.205 and the procedure of art. 5.201 are covered by other records. Art. 5.194 (from 1 July 2025) still refers to this chapter as chapter 2, consistent with it remaining in force."
+        },
+        {
+          "propositionId": "lk-8751857c-1324-44b2-ab4f-0d3d19aea378",
+          "inputSha256": "60b314655ee56df97493a35df6df6ab41086fcda7de399ab68d77f10d78b1f34",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record combines five separate technical rule sets of art. 2 (1\u00b0 roof/attic floor, 2\u00b0 cavity wall, 3\u00b0 outside wall, 4\u00b0 inside wall, 5\u00b0 floor/basement ceiling), the agency guideline power of art. 4 and the entry into force of art. 5, and states most of the content only by reference to the 2025 decree (\"the same technical rules\"). Each insulation type has its own conditions, exclusions and attestation list; the 2025 counterparts are separate records per item. The conditions given are a partial selection (e.g. no vapour barrier, unheated-attic, roof-or-attic, uninsulated-cavity or heated-space rules), so the record is neither atomic nor complete.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8"
+              ],
+              "rootCause": "COMPOUND",
+              "proposedCorrection": "Split into one historical record per art. 2 item (1\u00b0 to 5\u00b0) for applications filed before 1 July 2025, each quoting its own conditions and attestation contents from the 2022 text; keep art. 4 and art. 5 out of these rule records (art. 5 belongs with the transitional record)."
+            },
+            {
+              "id": "f2",
+              "code": "MODALITY",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "Art. 4 (agency may issue guidelines) is an empowerment of the agency, not a condition on the applicant or contractor; guidelines are not law.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e7"
+              ],
+              "proposedCorrection": "Remove from conditions or state as a limitation."
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The amending decrees of 29 June 2022 and 15 April 2024 and the consolidated last version are archived. Read here: neither changes art. 2, 1\u00b0 to 5\u00b0 (2022-06-29 replaces art. 3, 2\u00b0 and annexes; 2024-04-15 repeals only art. 2, 7\u00b0, c), 7)), so the quoted text was the applicable text; the limitation should say this instead of \"not reflected\".",
+              "resolution": "OPEN",
+              "proposedCorrection": "State that the 2022 and 2024 amendments do not touch art. 2, 1\u00b0 to 5\u00b0, citing the archived consolidated version."
+            },
+            {
+              "id": "f4",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "Besluit Vlaamse Codex Wonen art. 5.52, second paragraph, 1\u00b0 to 5\u00b0 (version from 10 October 2026) still requires, for the VMSW premium for non-permit works, that insulation meets at least the criteria of art. 2, 1\u00b0 to 5\u00b0 of the ministerial decree of 20 May 2022, so these criteria are not only historical.",
+              "resolution": "OPEN",
+              "proposedCorrection": "In the split records, note the continuing reference in art. 5.52 (see lk-4eee22a4)."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e184a5b1c8e5234db390731e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7cdb8370cb6fee163447277f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b05cc8705d70beacb6c51f8f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3aa2cbd231975e303c7fdc98",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7b0c95757707b118b55623ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-691ce4e670ac16b0c322dd9a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cd29037bd9872a7456e34f8e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-85aa32abeb9eed0bf289e596",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1b6870d6ae7d8452326ccb70",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b670569378bf5169617d2c78",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e1c7c5b5ac0ea440af1c2759",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-471adff1ea78faf71a4aa35d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "consolidated 2022 decree art. 2 (last version) compared word by word with the original"
+            },
+            {
+              "passageId": "p-1c26dd172318ef4b6f7f4e07",
+              "outcome": "CONTEXT_ONLY",
+              "note": "2024 amendment art. 3 repeals only art. 2, 7\u00b0, c), 7)"
+            },
+            {
+              "passageId": "p-8d1089a366c1b0afc842a037",
+              "outcome": "CONTEXT_ONLY",
+              "note": "2022-06-29 amendment art. 3 replaces art. 3, 2\u00b0 only"
+            },
+            {
+              "passageId": "p-0f3a6052d2fa7de8b3f4ac99",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex Wonen art. 5.52"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "60b314655ee56df97493a35df6df6ab41086fcda7de399ab68d77f10d78b1f34",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Insulation contractors fill in and sign the attestation that these technical rules require, for premium files filed before 1 July 2025.",
+            "blind": true
+          },
+          "notes": "Quotes are accurate and the 2022 art. 2, 1\u00b0 to 5\u00b0 text is substantively identical to the 2025 art. 2, 1\u00b0 to 5\u00b0 (only Energiebesluit references differ); 2025 decree arts. 6-7 confirm the repeal and the saving for applications before 1 July 2025. Blocking issue is atomicity."
+        },
+        {
+          "propositionId": "lk-a7914ac8-3cf0-4fcf-afe2-5bfbb02f835c",
+          "inputSha256": "0636d63b42be0ff29d35f5055e0387d1a9b7868ee368fc956eab465fcebf8057",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The 2025 decree is repealed from 1 March 2026 by art. 7 of the ministerial decree of 25 February 2026 and kept by its art. 8 only for premium applications made before 1 March 2026 (verified in the archived Codex text). The record says this only in a limitation; its title and empty timing read as current law.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Mark the title as historical (applications made from 1 July 2025 to 28 February 2026) and add a timing entry citing 2025 art. 8 and 2026 arts. 7-8."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-68bbcc3e8af818211a685ced",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f17fbb8c135a9fc34ddc1a14",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-37878ed823efdd760310a14c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0cbd2f9ada39bae404b3a39",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+              "outcome": "CONTEXT_ONLY",
+              "note": "2026 decree art. 7 repeal"
+            },
+            {
+              "passageId": "p-785b981678b3fbf508619d1c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "2026 decree art. 8 saving clause"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "0636d63b42be0ff29d35f5055e0387d1a9b7868ee368fc956eab465fcebf8057",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Floor and basement-ceiling insulation contractors sign the attestation whose minimum contents this rule sets, for applications made 1 July 2025 to 28 February 2026.",
+            "blind": false
+          },
+          "notes": "Read the whole 2025 decree. Art. 2, 5\u00b0 a) to e) and attestation items 1) to 10) match the quotes. Not blind: the record is listed in knownReviewExposure and its limitations contain second-opinion text."
+        },
+        {
+          "propositionId": "lk-da520783-986a-4c9d-a01f-651c527ac2cd",
+          "inputSha256": "c0b3809f1973d5eaf5f71e2810e14b40eba66bdb9039f8efb21fd2646899c2ff",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The 2025 decree is repealed from 1 March 2026 by art. 7 of the ministerial decree of 25 February 2026 and kept by its art. 8 only for premium applications made before 1 March 2026 (verified in the archived Codex text). The record says this only in a limitation; its title and empty timing read as current law.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Mark the title as historical (applications made from 1 July 2025 to 28 February 2026) and add a timing entry citing 2025 art. 8 and 2026 arts. 7-8."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-caf03d8689a4368b86adcbd1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-30ed0be3a58bfa7ee522a6b0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0d82d27d97c82f95c9bc70f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-68bbcc3e8af818211a685ced",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+              "outcome": "CONTEXT_ONLY",
+              "note": "2026 decree art. 7 repeal"
+            },
+            {
+              "passageId": "p-785b981678b3fbf508619d1c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "2026 decree art. 8 saving clause"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "c0b3809f1973d5eaf5f71e2810e14b40eba66bdb9039f8efb21fd2646899c2ff",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Roof and attic-floor insulation contractors sign the attestation whose minimum contents this rule sets, for applications made 1 July 2025 to 28 February 2026.",
+            "blind": false
+          },
+          "notes": "Art. 2, 1\u00b0 a) to h) and items 1) to 13) match. Not blind: listed in knownReviewExposure; limitations contain second-opinion text."
+        },
+        {
+          "propositionId": "lk-f6614c23-766b-4afd-8833-aba406a52c4d",
+          "inputSha256": "98e8e93ee70d295e007e7a58edb7a9c753c955f53be95defb3005c6d2a943f96",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-efa8fc3f740963e37855b6c7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ddc9049ae83ece9391952850",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9026892c7ab7b863b08ff1df",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cc2326afa63b911a5eee9200",
+              "outcome": "CONTEXT_ONLY",
+              "note": "consolidated 2022 decree art. 3, 1\u00b0 unchanged by the 2022 and 2024 amendments"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "98e8e93ee70d295e007e7a58edb7a9c753c955f53be95defb3005c6d2a943f96",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Solar-thermal installers sign the attestation and validation this rule requires, for premium files filed before 1 July 2025.",
+            "blind": true
+          },
+          "notes": "Art. 3, 1\u00b0 a) to g) matches; the 2022-06-29 and 2024-04-15 amendments do not change art. 3, 1\u00b0 (checked in the consolidated last version). Historical scope and repeal by the 2025 decree arts. 6-7 are stated correctly."
+        },
+        {
+          "propositionId": "lk-f7d95e47-5737-4ba9-84c0-aff9529283ad",
+          "inputSha256": "874b94dd626368a38d54e914cebee505e052e39b42a0006ca3b013c248612ac3",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "Art. 5 (agency may issue interpretation guidelines) is an empowerment, not a condition, and is unrelated to the temporal regime that is the subject of the record; the 2026 repeal and saving clause are also stated in lk-a8e1f0cf-754f-4a0c-947f-44834ae814a9 (2026 decree arts. 7-9), a partial overlap rather than a duplicate.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e4"
+              ],
+              "proposedCorrection": "Move art. 5 to a limitation or its own record; keep the 2026 repeal as a cross-reference to lk-a8e1f0cf."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-56b1af6a0d609d6b5c4022f2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-366ffa492b817df8c66ea865",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-46afd83410b5a3d2fc87313c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d69db01ba6b96239a6a25c2f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ac4ba102efbf7ce21290d173",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ace72fba864192dc52b19ca2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-513ce14a605cc44ec0284e2d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-785b981678b3fbf508619d1c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2c44e5eada698716c7a4b1b3",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "874b94dd626368a38d54e914cebee505e052e39b42a0006ca3b013c248612ac3",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Determines which technical attestation regime a contractor's premium documents follow, by application date.",
+            "blind": true
+          },
+          "notes": "Verified 2025 arts. 6-8 and 2026 arts. 7-9 in the archived texts: repeal of the 2022 decree, saving for applications before 1 July 2025, entry into force 1 July 2025, repeal of the 2025 decree from 1 March 2026 with saving for applications before 1 March 2026."
+        },
+        {
+          "propositionId": "lk-f856a210-f75c-48d5-909f-4ce7b12d538d",
+          "inputSha256": "b81f89b80848ba9f1865617e374d6627013226f0cf83f4437a98221d9cbe82be",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The 2025 decree is repealed from 1 March 2026 by art. 7 of the ministerial decree of 25 February 2026 and kept by its art. 8 only for premium applications made before 1 March 2026 (verified in the archived Codex text). The record says this only in a limitation; its title and empty timing read as current law.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Mark the title as historical (applications made from 1 July 2025 to 28 February 2026) and add a timing entry citing 2025 art. 8 and 2026 arts. 7-8."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-33fd99c215c92a09ee43d368",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d745bfdae347ea85bedc3c90",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4a8be6dfb13e8b591321e4e4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7adb0045d6fd0fea99bb4fd1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+              "outcome": "CONTEXT_ONLY",
+              "note": "2026 decree art. 7 repeal"
+            },
+            {
+              "passageId": "p-785b981678b3fbf508619d1c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "2026 decree art. 8 saving clause"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "b81f89b80848ba9f1865617e374d6627013226f0cf83f4437a98221d9cbe82be",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Heat-pump installers sign the attestation and the certified validator validates the installation, for applications made 1 July 2025 to 28 February 2026.",
+            "blind": false
+          },
+          "notes": "Art. 3, 1\u00b0 a) to i) matches, including the cooling exception (only central heating, final invoice from 1 July 2022, no PV condition) and annex 1/2 references. Not blind: listed in knownReviewExposure; limitations contain second-opinion text."
+        }
+      ],
+      "blocked": [
+        {
+          "propositionId": "lk-584104d7-bb6b-473a-92f4-d55c04729799",
+          "inputSha256": "33bd38782eb3717acabf25ffd97cfe68c1392f25a49235ec56fc1f868f5cc7e7",
+          "reason": "CHANGED_AFTER_CLAIM: the record was edited on main after this claim was prepared (claimed digest 27953a21a8660f6c934fbad3f8ad893ff93158483d9d0340011a78b264ac3fd2, current 33bd3878...); the Factory accepts items only at the claimed digest. The current revision needs a new package. Reviewer note, not a verdict: the current text, read against arts. 5.48-5.52 and art. 20 of the amending decree of 4 September 2026, showed no blocking issue; minor point that the title restates the linked condition records."
+        },
+        {
+          "propositionId": "lk-b9b3730c-564c-44cb-9e4b-50804032b2ec",
+          "inputSha256": "7a5c02793b4b36e8df38ba631991ed733f60d715c63dba562c4fe67e4394fc56",
+          "reason": "CHANGED_AFTER_CLAIM: the record was edited on main after this claim was prepared (claimed digest 06cc63b980d48569535bb900561faf050e7df9943732c70958d7a5921251faba, current 7a5c0279...); the Factory accepts items only at the claimed digest. At the claimed digest it stated the original art. 3, 2\u00b0 text of 20 May 2022, replaced on 1 July 2022 by the archived decree of 29 June 2022 (MAJOR, STALE_VERSION). The current revision follows the amendments; minor point that Codex Wonen art. 5.52, second paragraph, 7\u00b0 still refers to these criteria. Needs a new package."
+        }
+      ],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 12.3
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 6.1
+        }
+      ],
+      "notes": "Blind for 5 reviewed items; not blind for the 3 members in knownReviewExposure. lk-584104d7 and lk-b9b3730c changed on main after the claim and are reported in blocked. Sources read locally from legal-sources/ and, for the amending decree of 4 September 2026, from origin/main."
+    }
+  },
+  "baseCommit": "95f9fd0e251a6ca70af5ba2b0905d70e855790f2",
+  "createdAt": "2026-12-25T00:31:50Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
