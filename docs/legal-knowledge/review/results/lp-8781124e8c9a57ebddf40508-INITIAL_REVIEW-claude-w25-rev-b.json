@@ -1,0 +1,591 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8781124e8c9a57ebddf40508",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+  "startedAt": "2026-12-25T14:30:59Z",
+  "completedAt": "2026-12-25T14:35:22Z",
+  "assigned": [
+    "lk-441cd0bf-1c71-48e3-a915-7777a7c49b01",
+    "lk-445476e6-c7e0-445a-b94c-2e77b8d51c29",
+    "lk-44ed7feb-9d40-4cf0-a1e5-3770b168e89f",
+    "lk-467244ff-e31f-4389-aa22-bbeda7c49b02",
+    "lk-47810989-ee41-4c76-829d-309d24507c3e",
+    "lk-48bcf631-5399-4706-a791-82abc9e62d12",
+    "lk-4ade900f-b6d8-4044-ba93-9c75b8d51c12",
+    "lk-4b960715-2235-4b4d-aa5d-6789a7c49b0c",
+    "lk-5330707d-f3f9-4867-adaf-19901f1f3faf",
+    "lk-5a5fff11-acd7-456a-a4a3-deae62d18378"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-441cd0bf-1c71-48e3-a915-7777a7c49b01",
+      "inputSha256": "24fc86b208c94c5f6706b60703e4a3df4d19d8908125839c533824b6beb6ff3d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.4.3.2.4 sits in subafdeling 5.4.3.2 'Overspuiten van voertuigen'; art. 5.4.3.2.1 limits that subsection to installations of subrubric 59.3, 2° and to subrubric 4.3 installations where vehicles are coated as part of repair, protection or decoration outside the factory, and excludes spraying directly linked to new-vehicle production in the same installation. The record states the rule as applying to all spray work and never names this vehicle-refinishing scope or its exclusion, so it overgeneralises the obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State that the rule applies only to installations within art. 5.4.3.2.1 (vehicle refinishing: subrubric 59.3, 2°, and subrubric 4.3 vehicle coating outside the factory), with the exclusion for spraying linked to new-vehicle production in the same installation, and cite art. 5.4.3.2.4 in the title.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The record combines the 65% application-efficiency rule, the 70 kPa air-cap pressure limit and the duty to have a pressure meter; acceptable as one paragraph but the alternative-equipment clause applies only to the efficiency rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Make clear that the alternative-equipment proof concerns the 65% efficiency only."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-441cd0bf1c71e8e3f9157777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93babcbeab799e994ba730f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-467244ffe31f33893a22bbed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "24fc86b208c94c5f6706b60703e4a3df4d19d8908125839c533824b6beb6ff3d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Vehicle-refinishing installations only (art. 5.4.3.2.1); a construction company is covered only if it operates such a classified installation.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 5.4.3.2.4 § 1 (vanaf 2006-08-01) in flemish-vlarem-ii-1995; scope read in art. 5.4.3.2.1 (vanaf 2009-09-07). Compared with the archived Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (SHA-256 7745d8da…), whose table of contents lists the article version as open-ended."
+    },
+    {
+      "propositionId": "lk-445476e6-c7e0-445a-b94c-2e77b8d51c29",
+      "inputSha256": "1debcbded12bd88696ddebd69ddd84187875b25c6481e14c454901513ecd349c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title does not cite the article; the passage is VLAREM II art. 2.14.3.2 (afdeling 2.14.3 Beleidstaken), a policy task of the administration.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite art. 2.14.3.2 in the title."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-445476e6c7e0245af94c2e77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5b2d4253c9ab4500d4cfbaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62d7df37108a776b1e2d7b38",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Art. 6.10.2.1 (technical dossier content) was not reread; not needed for this administrative register duty."
+      ],
+      "attestation": {
+        "propositionSha256": "1debcbded12bd88696ddebd69ddd84187875b25c6481e14c454901513ecd349c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty rests on the Flemish administration (afdeling bevoegd voor milieuhinder van elektromagnetische golven), not on a construction company.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 2.14.3.2 (vanaf 2011-01-23), afdeling 2.14.3 Beleidstaken; actor, content and the exclusion of temporarily installed antennas are correct. Compared with the archived Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (SHA-256 7745d8da…), whose table of contents lists the article version as open-ended."
+    },
+    {
+      "propositionId": "lk-44ed7feb-9d40-4cf0-a1e5-3770b168e89f",
+      "inputSha256": "fdadbf81d4824c87b5d6bf453a411e382bd541bb144986d113faa7b72131f9f6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 6.9.1.1 contains three separate rules with different actors and dates: (1) construction and operation under the annex 5.53.1 code of good practice; (2) from 1 January 2015 only a VLAREL-recognised drilling company may drill, build or change the well/borehole construction or take it out of service; (3) the supervisor is notified at least two days before drilling, applicable to hand-pump extractions only from 1 July 2025. One record of kind 'deadline' cannot carry these as one rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Split into three records: code of good practice; recognised-driller requirement (with the VLAREL art. 6, 7°, a) exclusion); two-day prior notification (with the 1 July 2025 start for hand-pump extractions).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says it is unverified whether the 6 October 2024 version is still in force; the archived Codex consolidation of 13 December 2026 shows art. 6.9.1.1 (06/10/2024 - ...) with identical text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Update the limitation to record that the 13 December 2026 Codex consolidation shows the same open-ended version."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fdadbf81d4824c87b5d6bf453a411e382bd541bb144986d113faa7b72131f9f6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter 6.9 (art. 6.9.0.1) covers non-classified groundwater extractions and borings, which construction companies may install or have drilled.",
+        "blind": false
+      },
+      "notes": "Quotes match art. 6.9.1.1 (vanaf 2024-10-06); scope art. 6.9.0.1. The reading of 'tweede lid' as the notification paragraph is correct. Compared with the archived Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (SHA-256 7745d8da…), whose table of contents lists the article version as open-ended. Attested blind false: the Factory lists this member in knownReviewExposure and the record's own limitations state an earlier review conclusion ('Research proposition reviewed by Fable against the saved texts'); the law was still verified independently."
+    },
+    {
+      "propositionId": "lk-467244ff-e31f-4389-aa22-bbeda7c49b02",
+      "inputSha256": "48c82eb73d0c4048be90b1f97f219ef69dd48867034f3bed03f9a8209eff20c0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.4.3.2.4 § 2 sits in subafdeling 5.4.3.2 'Overspuiten van voertuigen'; art. 5.4.3.2.1 limits that subsection to installations of subrubric 59.3, 2° and to subrubric 4.3 installations where vehicles are coated as part of repair, protection or decoration outside the factory, and excludes spraying directly linked to new-vehicle production in the same installation. The record states the rule as applying to every operator cleaning spray guns or installations and never names this vehicle-refinishing scope or its exclusion, so it overgeneralises the obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the rule applies only to installations within art. 5.4.3.2.1 (vehicle refinishing: subrubric 59.3, 2°, and subrubric 4.3 vehicle coating outside the factory), with the exclusion for spraying linked to new-vehicle production in the same installation, and cite art. 5.4.3.2.4 in the title.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-467244ffe31f33893a22bbed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-441cd0bf1c71e8e3f9157777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8fd0bb3bf80e4140e548aa2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "48c82eb73d0c4048be90b1f97f219ef69dd48867034f3bed03f9a8209eff20c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Vehicle-refinishing installations only (art. 5.4.3.2.1); a construction company is covered only if it operates such a classified installation.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 5.4.3.2.4 § 2 (vanaf 2006-08-01); scope art. 5.4.3.2.1. Compared with the archived Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (SHA-256 7745d8da…), whose table of contents lists the article version as open-ended."
+    },
+    {
+      "propositionId": "lk-47810989-ee41-4c76-829d-309d24507c3e",
+      "inputSha256": "7789b85c54441d495050e16ecadc79b39c0eddd02edbc83848ca802f78c8cd5b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins four distinct rules of annex 5.53.1 chapter 5 (points 1, 2, 5 and 6): soil sample every four metres and at each formation change; swelling-clay seal between aquifers; removal of flush-drilling sludge to a recognised soil storage site; the operator keeping the drilling report. They have different actors (executing driller vs operator) and different triggers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into separate records per point, each naming its actor; add that the drilling report is also delivered digitally in the DOV format (point 6, second paragraph) or record its omission as a limitation.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Annex 5.53.1 is a code of good practice made binding through articles referring to it (e.g. arts. 5.53.1.2, 6.9.1.1); the record does not say which article makes chapter 5 binding for these borings.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the referring article(s) that make annex 5.53.1 chapter 5 binding."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-650ac53b0a3540498512d5d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREBO rules on 'erkende opslagplaats voor gronden' not read (outside this review)."
+      ],
+      "attestation": {
+        "propositionSha256": "7789b85c54441d495050e16ecadc79b39c0eddd02edbc83848ca802f78c8cd5b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Drilling contractors in construction may carry out cathodic-protection anode borings for gas pipelines.",
+        "blind": false
+      },
+      "notes": "Quotes match annex 5.53.1 chapter 5 (added from 4 October 2014 by BVR 16 May 2014, art. 568) in flemish-vlarem-ii-1995; the same text appears in the 13 December 2026 Codex consolidation, and the 2024 water amendment decree states it does not amend annex 5.53.1. Attested blind false: the Factory lists this member in knownReviewExposure and the record's own limitations state an earlier review conclusion ('Research proposition reviewed by Fable against the saved texts'); the law was still verified independently."
+    },
+    {
+      "propositionId": "lk-48bcf631-5399-4706-a791-82abc9e62d12",
+      "inputSha256": "1c130955e281291e3c4a4dbff9e462dbec3a7566d33767f633ed1724c5b1aec8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.41.1.5 is in hoofdstuk 5.41 TEXTIEL; art. 5.41.1.1 limits the chapter to installations of rubric 41 of the classification list. The record's title and action present a general duty to minimise environmentally hazardous substances without naming the textile scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State that the rule applies only to textile installations of rubric 41 (art. 5.41.1.1) and cite art. 5.41.1.5 § 1 in the title.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The same paragraph defines 'totaal biodegradeerbaar' and 'bioëlimineerbaar' by OECD test thresholds; the record uses these terms without the definitions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the definitions or a limitation pointing to them."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48bcf63153999706b79182ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2a5e9be407513beec617d45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df5211b697bf0147f795cc1b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1c130955e281291e3c4a4dbff9e462dbec3a7566d33767f633ed1724c5b1aec8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Textile installations of rubric 41 only; not a construction activity.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 5.41.1.5 § 1 (vanaf 2009-03-01); scope art. 5.41.1.1. Compared with the archived Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (SHA-256 7745d8da…), whose table of contents lists the article version as open-ended."
+    },
+    {
+      "propositionId": "lk-4ade900f-b6d8-4044-ba93-9c75b8d51c12",
+      "inputSha256": "77aeaebb8bfa6b0733cc7e1310ed94db9485bd8b346ea3f7babf2a2b8f62417b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 4.2.2.3.3 refers to 'deze subafdeling', i.e. subafdeling 4.2.2.3 on discharge of industrial waste water (bedrijfsafvalwater) without hazardous substances, in a municipality with a definitively adopted municipal zoning plan (arts. 4.2.2.3.1-4.2.2.3.2). The record speaks of any 'existing permitted or notified discharges' and 'the subdepartment' without identifying this scope, so the transition cannot be applied correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name subafdeling 4.2.2.3 and its scope (bedrijfsafvalwater without hazardous substances, zoning-plan areas of arts. 4.2.2.3.1-4.2.2.3.2) and cite art. 4.2.2.3.3.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The rule is keyed to the date a municipal zoning plan is definitively adopted; it is still in force (4.2.2.3.3 (01/08/2008 - ...)), so calling it only historical is not supported by the text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Describe it as a transition running from each plan's definitive adoption rather than as a purely historical date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ade900fb6d850442a939c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-878ac20ba193d46bbf327089",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df66a17f420f743e8c0479df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "77aeaebb8bfa6b0733cc7e1310ed94db9485bd8b346ea3f7babf2a2b8f62417b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Not checked whether construction companies hold existing permitted or notified discharges within subafdeling 4.2.2.3.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 4.2.2.3.3 (vanaf 2008-08-01); context arts. 4.2.2.3.1-4.2.2.3.2. Compared with the archived Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (SHA-256 7745d8da…), whose table of contents lists the article version as open-ended."
+    },
+    {
+      "propositionId": "lk-4b960715-2235-4b4d-aa5d-6789a7c49b0c",
+      "inputSha256": "c55691b71ea67501ccb8dc11adc301691626b6e008b25432ea2a37e53d187e91",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title does not cite VLAREM II art. 5.2.4.6.1 § 4 (subafdeling 5.2.4.6, landfills in the operation and after-care phase).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite art. 5.2.4.6.1 § 4."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b96071522356b4d5a5d6789",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03b634d01b0d16ad2f819b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d6b83ab9b1648295339d474",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c55691b71ea67501ccb8dc11adc301691626b6e008b25432ea2a37e53d187e91",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to landfill operators (afdeling 5.2.4), not to ordinary construction activity.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 5.2.4.6.1 § 4 (vanaf 2008-05-21), subafdeling 5.2.4.6 Controle- en toezichtsprocedures; actor (landfill operator) correct. Compared with the archived Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (SHA-256 7745d8da…), whose table of contents lists the article version as open-ended."
+    },
+    {
+      "propositionId": "lk-5330707d-f3f9-4867-adaf-19901f1f3faf",
+      "inputSha256": "69c48e0a9176bf8ce3310cc119434e58209054d99b10a2d50f39993d4fc3d077",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The record joins two rules from different articles: the permitted meter types (art. 5.53.3.2 § 1) and the measuring, totalising, readability and sealability requirements for every meter (art. 5.53.3.3 § 2). The permit exception ('tenzij anders vermeld in de omgevingsvergunning') belongs only to art. 5.53.3.2 § 1, but the combined record lets it read as covering art. 5.53.3.3 § 2 too.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Split into a record on meter types (with the permit exception) and a record on meter function under art. 5.53.3.3 § 2 (no permit exception).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The sealing sentence is a power of the supervising officials, not a condition of the operator's duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to a separate note or action of the supervising officials."
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 5.53.3.2 § 2 is shown only as '...' in both archived consolidations, and art. 5.53.3.1 exempts extractions operated only by hand, foot or nose pump from the meter duty; neither is recorded.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Record the elided § 2 as unknown and mention the art. 5.53.3.1 hand-pump exemption."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e134a9e5c214bd1d237095e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ee5286c659bd263c4a4e843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5829ddef002ea86939b960f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-380d3c87ca72fe574fc7b03a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b0742966925110d35627a22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0d19b57d60b06f9c4398ba1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b2349def96e30da584c932b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15e1b946640b58900f7538e3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II art. 5.53.3.2 § 2: text elided ('...') in both archived consolidations; content unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "69c48e0a9176bf8ce3310cc119434e58209054d99b10a2d50f39993d4fc3d077",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter 5.53 (art. 5.53.1.1) covers rubric 53 groundwater extractions, including construction dewatering (53.2).",
+        "blind": false
+      },
+      "notes": "Quotes match arts. 5.53.3.2 § 1 and 5.53.3.3 § 2 (vanaf 2024-10-06); scope arts. 5.53.1.1 and 5.53.3.1. Compared with the archived Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (SHA-256 7745d8da…), whose table of contents lists the article version as open-ended. Attested blind false: the Factory lists this member in knownReviewExposure and the record's own limitations state an earlier review conclusion ('Research proposition reviewed by Fable against the saved texts'); the law was still verified independently."
+    },
+    {
+      "propositionId": "lk-5a5fff11-acd7-456a-a4a3-deae62d18378",
+      "inputSha256": "718058353b925aacf02d23b33aae574791ce3479b55ba9fc5d0f05845fadf839",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record joins several distinct obligations of annex 5.53.1 chapter 4 points 5 and 6, each with its own trigger and deadline: sketch and photo immediately after the tests; field boring log shown at the site visit or sent within a week; campaign report in duplicate within fifteen working days; boring data in the DOV format. One record cannot carry these as one rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Split into separate records (sketch/photo and technical fiche; field boring log; campaign report with minimum content; DOV data delivery).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Annex 5.53.1 is binding only through referring articles (e.g. arts. 5.53.1.2, 6.9.1.1, chapter 5.55); the record does not say which article makes chapter 4 binding for geotechnical borings.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the referring article(s)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["DOV XML guidelines (dov.vlaanderen.be) not archived; not law."],
+      "attestation": {
+        "propositionSha256": "718058353b925aacf02d23b33aae574791ce3479b55ba9fc5d0f05845fadf839",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Geotechnical borings for soil-stability investigation are routine on construction projects.",
+        "blind": false
+      },
+      "notes": "Quotes match annex 5.53.1 chapter 4 points 5-6 (added from 4 October 2014) in flemish-vlarem-ii-1995; same text in the 13 December 2026 Codex consolidation. Attested blind false: the Factory lists this member in knownReviewExposure and the record's own limitations state an earlier review conclusion ('Research proposition reviewed by Fable against the saved texts'); the law was still verified independently."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 10.3
+    }
+  ],
+  "notes": "Blind LR5 initial review against archived VLAREM II (flemish-vlarem-ii-1995) and the Codex consolidation of 13 December 2026. No duplicate active records found for these rules."
+}
