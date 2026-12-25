@@ -1,0 +1,2026 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f3c2763c208c4c1a641a3713",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-142"
+  },
+  "baseCommit": "e8b29d153c8d24b7bc494eaf4ca3ffea30432a88",
+  "startedAt": "2026-12-24T21:45:10Z",
+  "completedAt": "2026-12-24T22:04:54Z",
+  "assigned": [
+    "lk-2034f2c9-017d-4615-91ae-efea66aac9a8",
+    "lk-3e12e1d5-c317-4b7a-947e-4b0028a466cf",
+    "lk-4498f97d-836d-4a61-a001-8927131cf47c",
+    "lk-51f48941-bf63-43de-b69d-6f9334ab2109",
+    "lk-56a3a561-77c3-4583-8142-9fce101c9ece",
+    "lk-5dd3dd5d-e394-43bc-8d68-1b5a85ba19c1",
+    "lk-5fc145fc-68ec-4a5f-b3f9-d481af35f95f",
+    "lk-7c3e5aa5-6b47-4b1a-b935-c0213e30a0ad",
+    "lk-7d1bc145-bbaf-46e6-b04c-1f9c52ba88ef",
+    "lk-8c37a201-5531-4c46-99d3-0c6b9bcab3e8",
+    "lk-99b692b6-083c-4646-b092-4616c441d3f7",
+    "lk-9de2157a-52df-444b-a77d-a51e7a482bf3",
+    "lk-a322e43e-741e-4047-87ae-9f13d4d84f86",
+    "lk-b2ac3a58-c9d8-4c3a-aaf0-902e63d1e932",
+    "lk-ba0a34bc-97a1-48f7-ad5d-bd4229fdf3dc",
+    "lk-c2c33183-2a12-491e-8159-27e42899f26f",
+    "lk-e21c86f2-b8c5-437b-a5fe-6b02e6695d0e",
+    "lk-e550afa5-7e37-4ec5-af33-cbb38dd7b43a",
+    "lk-f66d9fd2-8a51-405e-afbc-b6a55a031ff9",
+    "lk-fda0a9ac-fc50-4710-bcd8-fb5612f637be"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2034f2c9-017d-4615-91ae-efea66aac9a8",
+      "inputSha256": "b13075533fae968e64456314750d939188aee3bfb537dbb58330f2e0619bd33a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date is later than necessary: art. 52 and the 21%, 6% and 12% rates start with the Programme Act (general entry into force 7 January 2007); only the added 0% rate for table C, stated as a timing remark, starts on 1 April 2019. The note discloses this and the rule today is not hidden.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally use 7 January 2007 for art. 52 and keep 1 April 2019 for point c) in the note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a70331b81a5b42cc4c48f1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b614de046625d0b072833fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52798aee038caddda7d29100",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73553fbc96b8253da6ef50e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4b315befbfbf3ab1d7d950a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3956ef9a6ee3c373def1179f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4bd8f84065a13f5216c0a2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3948dc55d5b40e7c952b5cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f976c11a07282e62a04bf282",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 13 April 2019 itself (only the coordinated text was read)"
+      ],
+      "notes": "Start date 2019-04-01 checked against art. 52 of the Programme Act and the coordinated art. 1 of royal decree No 20 with its start of 1 April 2019 for point c). The date is not earlier than the wording the record states. Archived texts only; no official website was consulted. Not fully blind: the record's own text mentions earlier reviews or their conclusions on earlier revisions; no review file was opened.",
+      "attestation": {
+        "propositionSha256": "b13075533fae968e64456314750d939188aee3bfb537dbb58330f2e0619bd33a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General VAT rates; apply to construction companies when they invoice.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-3e12e1d5-c317-4b7a-947e-4b0028a466cf",
+      "inputSha256": "514499bd5e73915bd7d78b2d8dc39cdfd941d78c0a11119839f36d602ad1c6f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-595fd861f69752e3d9d379a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c85f2ca518b5a09cc1c9bde1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-819d1f9927a5340aa9690d55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c37cdd54468b1e4582cfce44",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending royal decree of 12 August 2024 itself, including any rule on contracts already launched (only the Justel marker was read)"
+      ],
+      "notes": "Start date 2025-01-01 checked against art. 9 of the royal decree of 14 January 2013 with marker (5) (royal decree of 12 August 2024, art. 3, in force 1 January 2025) and arts. 5 to 7. The date is not earlier than the wording the record states. Archived texts only; no official website was consulted. Not fully blind: the record's own text mentions earlier reviews or their conclusions on earlier revisions; no review file was opened.",
+      "attestation": {
+        "propositionSha256": "514499bd5e73915bd7d78b2d8dc39cdfd941d78c0a11119839f36d602ad1c6f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies that perform public contracts within the scope of the decree.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-4498f97d-836d-4a61-a001-8927131cf47c",
+      "inputSha256": "f33725083d9e8597bb7d36b41399cb2c2338a0df4203b7b8aa5d32ba8ee6729b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-603efce9e299c0f04265285e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73580544296c7dd00f07dcc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8af5fcf072f205e6471c4881",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-badb9f7c819a6271f9a94245",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f2240b8152a5e63d28971b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e74b385b64091551650f5c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5d98621ecd749c2b646b1b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08d774e8e8b3e5707d4eff58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45546c2627a74f9236685a40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2ef6d307d1a8e4e246cb8ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b8065743395230c54491edd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e45a3f582a2fc1f704de13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3881941a63e92065c607bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b904f9a5f8332dbb9aac4477",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f73dce51b5e949546d38e9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21289a5bc73c89b6f3c174b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bb77713923fcf94ea31bbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e71b83ac3b3fe58a5c94ef2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2018-09-05 checked against the cited Privacy Act articles (no amendment markers) and art. 281 on entry into force. The date is not earlier than the wording the record states. Archived texts only; no official website was consulted. The record's text says that it was split from another record after reviews of that record; it gives no conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "f33725083d9e8597bb7d36b41399cb2c2338a0df4203b7b8aa5d32ba8ee6729b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General data-protection law; applies to a construction company that processes personal data in Belgium.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-51f48941-bf63-43de-b69d-6f9334ab2109",
+      "inputSha256": "e906f6d42c24b0752086388bef7deea52ce6342ae5cd8e0a835baaa2b67fbc91",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dd8e00660d3be5c3fae0beae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2447abbd8214799f21cc9463",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc2163bc961b200e72a322c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2580b30d47aef9daa76dee34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffd948d6158d0332701825ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94bf4ad3df8fccfbc363b83f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-594726961c785fbd621c63cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f270eaaad1fea31639de6219",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-472a2ccd2024f1135fcdf2ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2eb9273cb1e0f77eceb10bce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34ba5f9348e25dfce5f5cbd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8954a23cc0a1ee68446066d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bac065fbe729e301c8e44de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-388c5aaf4a48d1356a23f2d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a4d3825a15536d288a25d00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfe67c539d9f183c87f254e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2dbcb058f53c9fc2bac54e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-107c6ef775e8b22128f44cc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65abb1275e684a1b8fd347c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-caa341a217bbd77353f137e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4d10f29ac3302e06ae61b5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e64b9a7ea280b2fc2c05d056",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-372108f96545e2a6aa90df35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af2bc776ecde7af0812ef8dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f12e5ea84ae8ee23aaef5bda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-185ba680613de663cbdf2262",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84dc1cf6774fc94efa56cc26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2002e37510ea41d615262ed3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c89fd18dcaef7123967f7e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0da2f6f67fb7892c56a8fec4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a55103f0725ac439226b10b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d33d5be9c1e4193480c6f80d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72e370cd319394e575dc218a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-935522626776296f8dbdb1ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ad89dea984236ab168b6bbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46fbb268d75e1061241e4ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3576f68cf1d051ff1f44c828",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5eb7adaff869176daa3635",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7799fb00585e1f50f43c0fec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b28dc6df286a6ef844dc4b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-caec3aed608f1bd84f8b41f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8036b3d5de5251e38c25d724",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-619a6f9554ede8d2bad4aeb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cc4aa68fa56ead541dafdd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d0a0a73c3bd1decebe3b923",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfc02f48cf3bcca175db3c92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81afdc9f0fc83d6b6fadb971",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c9f8e34d452e9040d8fe563",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e96ac2ff7e611dac40160f52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68dd9c27de4bef45ee72ceaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c1a42c2bdbbf1bfed7caf39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa8af1e6c989865d38304370",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae2767822700b647e2719ef3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dd4bbc5a51931458d87d04f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99b110bec8d7c1674099f2f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b37a19ec5316b4816b86e4f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e68c8141a79e39d63ed8434",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea592b9d514c4d12326f7f94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c02ddbc4ac395659dd465de0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ee6d05e88ee4137e0b069e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89253eb9b608b809d754831f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdf22525f564b1ff1b4f9cd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb0c3a6c1ff0aae8c980371",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending Acts of 25 May 2017 and 5 May 2019 themselves (only the Justel markers were read)"
+      ],
+      "notes": "Start date 2020-01-01 checked against arts. 116, 125 and 133 of the Programme Act with all markers and the royal decree of 11 May 2007; the current art. 116 starts on 1 January 2020. The date is not earlier than the wording the record states. Archived texts only; no official website was consulted. The record's text says that it was split from another record after reviews of that record; it gives no conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "e906f6d42c24b0752086388bef7deea52ce6342ae5cd8e0a835baaa2b67fbc91",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns asbestos victims compensated by the Asbestos Fund and employers as liable third parties, including construction employers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-56a3a561-77c3-4583-8142-9fce101c9ece",
+      "inputSha256": "0649eb2a5cd0a87e0f039d7bc5fe8e49a9b0dee80c1230175fa8c5192180f0a8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-597272f5274d4fceb529737b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-810a48d443817788bdf19ef1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-809b7e24d1a3a92695dfe2f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2c972e0482301244bdbdc26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-119221a0f12afff665899838",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efb5e7fc6e2442d4d3738393",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26c77fde279d2bb96bd05669",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ade23382b809d9b262fbb35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-264ffe75aaa351d621def37b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e45a3f582a2fc1f704de13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3881941a63e92065c607bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b904f9a5f8332dbb9aac4477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73dce51b5e949546d38e9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21289a5bc73c89b6f3c174b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bb77713923fcf94ea31bbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2018-09-05 checked against the cited Privacy Act articles (no amendment markers) and art. 281 on entry into force. The date is not earlier than the wording the record states. Archived texts only; no official website was consulted. The record's text says that it was split from another record after reviews of that record; it gives no conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "0649eb2a5cd0a87e0f039d7bc5fe8e49a9b0dee80c1230175fa8c5192180f0a8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General data-protection law; applies to a construction company that processes personal data in Belgium.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5dd3dd5d-e394-43bc-8d68-1b5a85ba19c1",
+      "inputSha256": "5f8670ddc16385e7726a957a74b4e451e6215bd69e74013a0d93c6286cc91fbd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1f804ff9a5094b13174e48b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d623cdda17108103f282c994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f42e4f4d9f717333bb3a32a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3500358fca9fbd291c14c3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9803644a99f0b72d98f36d15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e1f62fc8750c3d2fabfd001",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ab07592bd1dfb3e06c54ed5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2070678e1514a4aed5aef86c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b162989cfa9a7cfda08c0d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-648ac594234e59763a56a371",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbcef822b7fc835adab00540",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70c67909d3109b9e0494f637",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2014-05-01 checked against art. 8 of the royal decree of 25 July 2008 with its marker and art. 4 of the amending royal decree of 15 December 2013 (publication 4 February 2014, hence 1 May 2014). The date is not earlier than the wording the record states. Archived texts only; no official website was consulted. The record's text says that it was split from another record after reviews of that record; it gives no conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "5f8670ddc16385e7726a957a74b4e451e6215bd69e74013a0d93c6286cc91fbd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to permit applications for new large construction and infrastructure works; the duty is on the permitting authority.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5fc145fc-68ec-4a5f-b3f9-d481af35f95f",
+      "inputSha256": "73aa7685437db558e425f7e016ab58e4b004e0bb4586da69c6769a6f5784bf88",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The derogation condition leaves out art. 9, § 4, third paragraph: for contracts that cover financing, design and execution of works together, the necessity and justification rules do not apply and only the list of derogations is required. The successor record lk-c2c33183 states this. The liability or acceptance rule itself and the start date are not affected.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the exception of art. 9, § 4, third paragraph.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e6464ec498059f16dc1e739",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53eb6b234052217936e49e2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34e0145a00c17725cb55a2f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff7b03ef762392d0bfadf8bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf355b96ce2626d94c21c835",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d82c9f6a3a69ce72bbd158e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0aa97535dcff3ab9446455a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d281bc665e87b0d940f4d2a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c26db7cc75caf9bf69ed9e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1477e804e70ba716e80208d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e0b07968594dcc79e269c00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b6ea5b8f1133c3afcd8e3f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d7861071eca0259415835fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70a9addc495eb6389eccae37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-231f8eb57d4d9d76bf27b425",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending royal decree of 15 April 2018 itself (only the Justel marker was read)"
+      ],
+      "notes": "Start date 2018-04-28 checked against arts. 5, 6, 9 and 84 of the royal decree of 14 January 2013 with their markers; the change of art. 9, § 4, on 28 April 2018 is the latest among the stated parts. The date is not earlier than the wording the record states. Archived texts only; no official website was consulted. The record's text says that it was split from another record after reviews of that record; it gives no conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "73aa7685437db558e425f7e016ab58e4b004e0bb4586da69c6769a6f5784bf88",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies that perform public contracts within the scope of the decree.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7c3e5aa5-6b47-4b1a-b935-c0213e30a0ad",
+      "inputSha256": "e6f684912cfd1cc1dd7deb73f75085f3af5c3d4a8af3589c8dafdac40ce79d09",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1ade23382b809d9b262fbb35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-264ffe75aaa351d621def37b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c476ae8a8995b15d860c98e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dc638bf19173ffe0ea61d07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-418f012b73025b0112a69a73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-247c4ba1cbed0f826fd3b9ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e45a3f582a2fc1f704de13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3881941a63e92065c607bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b904f9a5f8332dbb9aac4477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73dce51b5e949546d38e9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21289a5bc73c89b6f3c174b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bb77713923fcf94ea31bbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2018-09-05 checked against the cited Privacy Act articles (no amendment markers) and art. 281 on entry into force. The date is not earlier than the wording the record states. Archived texts only; no official website was consulted. Not fully blind: the record's own text mentions earlier reviews or their conclusions on earlier revisions; no review file was opened.",
+      "attestation": {
+        "propositionSha256": "e6f684912cfd1cc1dd7deb73f75085f3af5c3d4a8af3589c8dafdac40ce79d09",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General data-protection law; applies to a construction company that processes personal data in Belgium.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-7d1bc145-bbaf-46e6-b04c-1f9c52ba88ef",
+      "inputSha256": "4b279aa53bd23552030c2b8fde51e6e43f1778dc1cd19d3d3545836d84747378",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-603efce9e299c0f04265285e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73580544296c7dd00f07dcc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8af5fcf072f205e6471c4881",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5d98621ecd749c2b646b1b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08d774e8e8b3e5707d4eff58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45546c2627a74f9236685a40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2ef6d307d1a8e4e246cb8ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b8065743395230c54491edd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e45a3f582a2fc1f704de13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3881941a63e92065c607bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b904f9a5f8332dbb9aac4477",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f73dce51b5e949546d38e9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21289a5bc73c89b6f3c174b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bb77713923fcf94ea31bbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e71b83ac3b3fe58a5c94ef2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2018-09-05 checked against the cited Privacy Act articles (no amendment markers) and art. 281 on entry into force. The date is not earlier than the wording the record states. Archived texts only; no official website was consulted. The record's text says that it was split from another record after reviews of that record; it gives no conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "4b279aa53bd23552030c2b8fde51e6e43f1778dc1cd19d3d3545836d84747378",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General data-protection law; applies to a construction company that processes personal data in Belgium.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8c37a201-5531-4c46-99d3-0c6b9bcab3e8",
+      "inputSha256": "da333f1a365f6d128ff9c49dcf7b7d37d50aa3a8c776ce1d14406e580210baa6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dd8e00660d3be5c3fae0beae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2447abbd8214799f21cc9463",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc2163bc961b200e72a322c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2580b30d47aef9daa76dee34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffd948d6158d0332701825ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94bf4ad3df8fccfbc363b83f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 23 November 2017 itself (only the Justel marker was read)"
+      ],
+      "notes": "Start date 2017-01-01 checked against art. 125, § 4, with marker (2) (1 January 2017) and art. 133 of the Programme Act. The date is not earlier than the wording the record states. Archived texts only; no official website was consulted. The record's text says that it was split from another record after reviews of that record; it gives no conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "da333f1a365f6d128ff9c49dcf7b7d37d50aa3a8c776ce1d14406e580210baa6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns asbestos victims compensated by the Asbestos Fund and employers as liable third parties, including construction employers.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-221ed8f8-4180-402c-9afc-dbee2253f082": "5f4f22f1a7c527928a61fdbdee5b67556dd85de9a49b89361331443b58844447"
+      }
+    },
+    {
+      "propositionId": "lk-99b692b6-083c-4646-b092-4616c441d3f7",
+      "inputSha256": "1d0499c2940ca23c299fc83bcb09e9c41bdc0c667f80c639a3546686e28178d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8f5495ae667b7cc804271f04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1779c44e5c9d337d63b85dd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2c972e0482301244bdbdc26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-119221a0f12afff665899838",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efb5e7fc6e2442d4d3738393",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26c77fde279d2bb96bd05669",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ade23382b809d9b262fbb35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-264ffe75aaa351d621def37b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c476ae8a8995b15d860c98e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e45a3f582a2fc1f704de13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3881941a63e92065c607bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b904f9a5f8332dbb9aac4477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73dce51b5e949546d38e9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21289a5bc73c89b6f3c174b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bb77713923fcf94ea31bbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2018-09-05 checked against the cited Privacy Act articles (no amendment markers) and art. 281 on entry into force. The date is not earlier than the wording the record states. Archived texts only; no official website was consulted. The record's text says that it was split from another record after reviews of that record; it gives no conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "1d0499c2940ca23c299fc83bcb09e9c41bdc0c667f80c639a3546686e28178d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General data-protection law; applies to a construction company that processes personal data in Belgium.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9de2157a-52df-444b-a77d-a51e7a482bf3",
+      "inputSha256": "d8024804f0f3b027c4f4d77f27c8d6dc32670c70de8bde5281f09a28f2a24081",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The derogation condition leaves out art. 9, § 4, third paragraph: for contracts that cover financing, design and execution of works together, the necessity and justification rules do not apply and only the list of derogations is required. The successor record lk-c2c33183 states this. The liability or acceptance rule itself and the start date are not affected.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the exception of art. 9, § 4, third paragraph.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d82ab7cbfa11005bb35240ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f67bacb655ca4b49d982906a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70783c406067329513b0c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0aa97535dcff3ab9446455a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d281bc665e87b0d940f4d2a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c26db7cc75caf9bf69ed9e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1477e804e70ba716e80208d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e0b07968594dcc79e269c00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b6ea5b8f1133c3afcd8e3f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d7861071eca0259415835fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70a9addc495eb6389eccae37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-231f8eb57d4d9d76bf27b425",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending royal decree of 22 June 2017 itself (only the Justel markers were read)"
+      ],
+      "notes": "Start date 2017-06-30 checked against the cited articles of the royal decree of 14 January 2013 with their markers; 30 June 2017 is the latest among the stated parts. The date is not earlier than the wording the record states. Archived texts only; no official website was consulted. The record's text says that it was split from another record after reviews of that record; it gives no conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "d8024804f0f3b027c4f4d77f27c8d6dc32670c70de8bde5281f09a28f2a24081",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies that perform public contracts within the scope of the decree.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a322e43e-741e-4047-87ae-9f13d4d84f86",
+      "inputSha256": "bdc1ef7231321ae631e9a26c8061f64043d5693ecebce27e6c5720c346253497",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fbb20b225562a202705bfb59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aeeef0ced697c0a0d1007aa8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-551e07b5f5dfff13ca796013",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53f4d577d01610752fb647a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae098b2f87ecc456bec4bbb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebf4260176f58a6228b75671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2451785af2eaf4b45001c283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577b34ffebd96c6c280f17ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fb2897352be7e2694df91f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4495f87122afadeb081cf88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023be845464bc5a72615278a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ce913fdb589965d704d949f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7eba38c3e8d5524148ea23f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db3443ed1bdfcc1fd2c2304",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b43b63788e420f6c6a4a32e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37df9272ebb51d2fc1e540d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33a20ccffeca2ab946a4ff73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f67faf5d2ec97be97c762f2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b70c63f626fb5743a6c2a04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c78c15240845e3e908efda69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending royal decrees of 30 July 2022 and 2 October 2022 themselves (only the Justel markers and list were read)"
+      ],
+      "notes": "Start date 2022-02-02 checked against arts. 137 to 140 of the Programme Act and arts. 1, 6 and 10 of the royal decree of 20 March 2007 with their markers; art. 1, 1° has effect from 2 February 2022. The date is not earlier than the wording the record states. Archived texts only; no official website was consulted. Not fully blind: the record's own text mentions earlier reviews or their conclusions on earlier revisions; no review file was opened.",
+      "attestation": {
+        "propositionSha256": "bdc1ef7231321ae631e9a26c8061f64043d5693ecebce27e6c5720c346253497",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to foreign employers that post workers to Belgium, including to construction sites.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b2ac3a58-c9d8-4c3a-aaf0-902e63d1e932",
+      "inputSha256": "cc578506081fe3ac8e210d8270c16f683637828a1310e37353780f4fdeed2773",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5c476ae8a8995b15d860c98e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d69a791731925672e87d4297",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d4a5fd7dc7660ab9e300765",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99be18d55ebe3c9311fea0df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fc9fa9acc19e1dffb531618",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66411b876060585554dcd5f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6f9b2ea986e72f02e72fb08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c60c872ad9fd22aac21df56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b58c1292cb5446b400f99af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bef1c374937c6809beb111c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87a02af45e3e60eec1d24311",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cf40e9a7992a83b34cbc211",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aacf61062e4819fb2ca9069c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfc34090c97f54c48e6d52ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c9922a455045150e2f31e77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09eba1770ed4e4740768fcb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ea4c9161d0067fdb1c1ef8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5cdd8b34dc2904f7a1e8667",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09892c27c0214f81e12315f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-528951bb091f0dbc9c5cedba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-257c8a997bf1e58b58c4c415",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91ad39c1d294233194014d48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d746fe6e43b8df523924aa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc91535363a859ccc5657335",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12fe0c0cad775cd933962218",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf1ed301404a73ca32a7f939",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c33957463b21d68817f9934",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38c8001bb3cd3598110bed43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2ef6d307d1a8e4e246cb8ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b8065743395230c54491edd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5d98621ecd749c2b646b1b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75e7efc2c2d3fd690d8bd905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fd19d3cf5c7873aa86d6461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fb3d87f69d620fae1f34fde",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2026-09-01 checked against the amended Privacy Act article with its marker and the Act of 30 March 2026, its commencement and the introductory acts of the new Criminal Code. The date is not earlier than the wording the record states. Archived texts only; no official website was consulted. The record's text says that it was split from another record after reviews of that record; it gives no conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "cc578506081fe3ac8e210d8270c16f683637828a1310e37353780f4fdeed2773",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General data-protection law; applies to a construction company that processes personal data in Belgium.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ba0a34bc-97a1-48f7-ad5d-bd4229fdf3dc",
+      "inputSha256": "f4670558da588abbed72bb1c424fbc01f38a72298592ed073afbb0b21e6f0582",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d2c972e0482301244bdbdc26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-119221a0f12afff665899838",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efb5e7fc6e2442d4d3738393",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26c77fde279d2bb96bd05669",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ade23382b809d9b262fbb35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-264ffe75aaa351d621def37b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e45a3f582a2fc1f704de13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3881941a63e92065c607bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b904f9a5f8332dbb9aac4477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73dce51b5e949546d38e9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21289a5bc73c89b6f3c174b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bb77713923fcf94ea31bbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2018-09-05 checked against the cited Privacy Act articles (no amendment markers) and art. 281 on entry into force. The date is not earlier than the wording the record states. Archived texts only; no official website was consulted. The record's text says that it was split from another record after reviews of that record; it gives no conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "f4670558da588abbed72bb1c424fbc01f38a72298592ed073afbb0b21e6f0582",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General data-protection law; applies to a construction company that processes personal data in Belgium.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c2c33183-2a12-491e-8159-27e42899f26f",
+      "inputSha256": "5503471b31280cb3d4f05b47cb962aa4163141e29ce31fef558d51c46b12f9fb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5e6464ec498059f16dc1e739",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53eb6b234052217936e49e2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34e0145a00c17725cb55a2f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending royal decree of 15 April 2018 itself (only the Justel marker was read)"
+      ],
+      "notes": "Start date 2018-04-28 checked against arts. 5, 6, 9 and 84 of the royal decree of 14 January 2013 with their markers; the change of art. 9, § 4, on 28 April 2018 is the latest among the stated parts. The date is not earlier than the wording the record states. Archived texts only; no official website was consulted.",
+      "attestation": {
+        "propositionSha256": "5503471b31280cb3d4f05b47cb962aa4163141e29ce31fef558d51c46b12f9fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies that perform public contracts within the scope of the decree.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e21c86f2-b8c5-437b-a5fe-6b02e6695d0e",
+      "inputSha256": "b0ad23ed62122d340ccc6e5c4b96f4068f29cfadfa0269969ddab74377dfbd41",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-054f1f2822c6c3e3c25aaf26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-253c21c86a32dee3d737559c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a67d679f6949cce4d76cffbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49911e86042b0a86f266739b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9728f7c33e98572df6beb095",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending royal decree of 22 June 2017 itself (only the Justel markers were read)"
+      ],
+      "notes": "Start date 2017-06-30 checked against the cited articles of the royal decree of 14 January 2013 with their markers; 30 June 2017 is the latest among the stated parts. The date is not earlier than the wording the record states. Archived texts only; no official website was consulted. Not fully blind: the record's own text mentions earlier reviews or their conclusions on earlier revisions; no review file was opened.",
+      "attestation": {
+        "propositionSha256": "b0ad23ed62122d340ccc6e5c4b96f4068f29cfadfa0269969ddab74377dfbd41",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies that perform public contracts within the scope of the decree.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-e550afa5-7e37-4ec5-af33-cbb38dd7b43a",
+      "inputSha256": "32dca51a366787e042e03f89d3a844e322b71b28606fce6ada9de8a8b297f2e4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-119221a0f12afff665899838",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efb5e7fc6e2442d4d3738393",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-946d5579f143bca8c09c0b9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e45a3f582a2fc1f704de13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3881941a63e92065c607bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b904f9a5f8332dbb9aac4477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73dce51b5e949546d38e9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21289a5bc73c89b6f3c174b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bb77713923fcf94ea31bbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2018-09-05 checked against the cited Privacy Act articles (no amendment markers) and art. 281 on entry into force. The date is not earlier than the wording the record states. Archived texts only; no official website was consulted. The record's text says that it was split from another record after reviews of that record; it gives no conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "32dca51a366787e042e03f89d3a844e322b71b28606fce6ada9de8a8b297f2e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General data-protection law; applies to a construction company that processes personal data in Belgium.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f66d9fd2-8a51-405e-afbc-b6a55a031ff9",
+      "inputSha256": "b1c60721e54255e11587b37024f60556478f01f0c5ca27362e039dcb6e23b584",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ac4c231445f15ebd50f2bbd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-456c2508f3baa14cee73b860",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75e7efc2c2d3fd690d8bd905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09eba1770ed4e4740768fcb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ea4c9161d0067fdb1c1ef8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5cdd8b34dc2904f7a1e8667",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09892c27c0214f81e12315f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-528951bb091f0dbc9c5cedba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-257c8a997bf1e58b58c4c415",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91ad39c1d294233194014d48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d746fe6e43b8df523924aa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bffcaf36198fe7c221bda10d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67905d0da3e2bca2d1084cc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccc9f967423799130eb7a666",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc91535363a859ccc5657335",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12fe0c0cad775cd933962218",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf1ed301404a73ca32a7f939",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2026-09-01 checked against the amended Privacy Act article with its marker and the Act of 30 March 2026, its commencement and the introductory acts of the new Criminal Code. The date is not earlier than the wording the record states. Archived texts only; no official website was consulted. Not fully blind: the record's own text mentions earlier reviews or their conclusions on earlier revisions; no review file was opened.",
+      "attestation": {
+        "propositionSha256": "b1c60721e54255e11587b37024f60556478f01f0c5ca27362e039dcb6e23b584",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General data-protection law; applies to a construction company that processes personal data in Belgium.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-fda0a9ac-fc50-4710-bcd8-fb5612f637be",
+      "inputSha256": "46c31a08f14d77169cede6229fcfedca4c8e6b15d93cbee1b3a77cff713387c1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-810a48d443817788bdf19ef1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-809b7e24d1a3a92695dfe2f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c77fde279d2bb96bd05669",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b92227810ee17702c9d9d9c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974ddbe718a738e1aba65024",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-831e9a3e36574444e45b880f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e45a3f582a2fc1f704de13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3881941a63e92065c607bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b904f9a5f8332dbb9aac4477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73dce51b5e949546d38e9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21289a5bc73c89b6f3c174b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bb77713923fcf94ea31bbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2018-09-05 checked against the cited Privacy Act articles (no amendment markers) and art. 281 on entry into force. The date is not earlier than the wording the record states. Archived texts only; no official website was consulted. Not fully blind: the record's own text mentions earlier reviews or their conclusions on earlier revisions; no review file was opened.",
+      "attestation": {
+        "propositionSha256": "46c31a08f14d77169cede6229fcfedca4c8e6b15d93cbee1b3a77cff713387c1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General data-protection law; applies to a construction company that processes personal data in Belgium.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "run by the remote factory executor at e8b29d153c8d24b7bc494eaf4ca3ffea30432a88"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "run by the remote factory executor at e8b29d153c8d24b7bc494eaf4ca3ffea30432a88"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "asbestos-fund-royal-decree-2007-05-11",
+      "sourceSha256": "10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256"
+    },
+    {
+      "sourceId": "astrid-act-1998",
+      "sourceSha256": "d129bd3a6c5a4818db58f65804fbd5c362cc81ec294723dbae908b22682175bd"
+    },
+    {
+      "sourceId": "astrid-coverage-criteria-royal-decree-2013-12-15",
+      "sourceSha256": "8b9bb8ecdf396268dd99ace792c140156a362252451fca132efb807e74abd3d4"
+    },
+    {
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "sourceSha256": "2ac5ede218af6922871d030054ccd3699e3df8e3542e220ebf32528856357474"
+    },
+    {
+      "sourceId": "chamber-doc-51-2773-001",
+      "sourceSha256": "16aa706634f6a8344c24d099581b0908c8aefe6b034f065985921319c9098092"
+    },
+    {
+      "sourceId": "chamber-doc-51-2773-031",
+      "sourceSha256": "b5ce7321405745087bbe2a5427652cab19b0c347890ff7df1b6e8b6c76ba5a7f"
+    },
+    {
+      "sourceId": "chamber-doc-54-2369-001",
+      "sourceSha256": "de4c08a82fc0f71f4e569d91c35c14695a48ba6f1e7ae5aea61aedb7b99bb39d"
+    },
+    {
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "sourceSha256": "b83ae143da2d0987adeee2d0c5f6e75a2ee9fe176be07cf384863f0e9c0a7cfe"
+    },
+    {
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66"
+    },
+    {
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29"
+    },
+    {
+      "sourceId": "criminal-code-book-2-introduction-act-2024-02-29",
+      "sourceSha256": "996f8ffcbbbb2e6903995110156dfc1d0b365a990cb624fff8e3c175273814bc"
+    },
+    {
+      "sourceId": "criminal-code-harmonisation-act-ii-2026-03-30",
+      "sourceSha256": "909496c93337aae110aba5424aaeb94ac41edfb21f47fff825954dae7ca00873"
+    },
+    {
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "sourceSha256": "00b046d361889269e48e7089b6c2d0f25717029a7bb9e4b82a7c174ddddf9b70"
+    },
+    {
+      "sourceId": "gdpr-2016-679",
+      "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f"
+    },
+    {
+      "sourceId": "limosa-royal-decree-2007-03-20",
+      "sourceSha256": "583ce7a2125a0384511ed572bd613f0f961b693b842edb75f3df394b619c9caa"
+    },
+    {
+      "sourceId": "privacy-act-2018",
+      "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322"
+    },
+    {
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd"
+    },
+    {
+      "sourceId": "programme-act-2006-12-27",
+      "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5"
+    },
+    {
+      "sourceId": "programme-act-2006-12-27-fr",
+      "sourceSha256": "4050e307e6ebfc96ad712caef5ef8ea208aec95a873ac4701c7b9310e06b1569"
+    },
+    {
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "sourceSha256": "b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2"
+    },
+    {
+      "sourceId": "programme-act-2006-12-27-gazette-fr",
+      "sourceSha256": "ffbc1a55f4fdd987d93fc7f228cbb3bb7fa9d3cd01b7acaaeef3f2c16a546efb"
+    },
+    {
+      "sourceId": "public-procurement-act-2016",
+      "sourceSha256": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48"
+    },
+    {
+      "sourceId": "vat-rates-royal-decree-20-coordinated",
+      "sourceSha256": "dba90345cee8e62a2883293b7b60717e2350df0f223450f5fd1d6badb201fbbc"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-2797f5b3ab6172192533b32a3ecada1204a69d6e4acd6e9e55480983087d7e63",
+        "assessmentSha256": "2797f5b3ab6172192533b32a3ecada1204a69d6e4acd6e9e55480983087d7e63",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      },
+      {
+        "assessmentId": "qa-97e02887913b0306809ec47b38a41e5b768be554c80a12e66ba24641d05c8f89",
+        "assessmentSha256": "97e02887913b0306809ec47b38a41e5b768be554c80a12e66ba24641d05c8f89",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-b47d1e32d0538a205b78517a-INITIAL_REVIEW-claude-20261224-rv365a.json"
+      },
+      {
+        "assessmentId": "qa-e984277f57a3faa4e5a853555c678b9affd5b7bd81974b2e95aad928d1827c10",
+        "assessmentSha256": "e984277f57a3faa4e5a853555c678b9affd5b7bd81974b2e95aad928d1827c10",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "ec24e2750bc4c4e27301e36213591906e4e23b53ebec2defca4d4af5eb407997",
+    "propositionId": "lk-3f3c1f25-1957-4e27-acfc-185fdd62bf69",
+    "results": [
+      {
+        "completedAt": "2026-12-15T09:43:49.363Z",
+        "disposition": "REJECT",
+        "itemSha256": "29d3799bcda01c49a6a717827fe8e08ee1768254604a9cfc3b75ba157b255883",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "c15776556a44cd196f9a111fe03c47a213cbe249f035822a26dfcb4d723af85f",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      },
+      {
+        "completedAt": "2026-12-17T20:10:33Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "04fcb6748fed6871398bd8d07cc6073e6e0cc88e5c19fc084a82b8459edc0d6c",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "21e5cd5ca60365d5ea77c9eab7b3860738f4aecaf1f1cf4213c078e00b3b45fe",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      },
+      {
+        "completedAt": "2026-12-24T21:31:21Z",
+        "disposition": "PASS",
+        "itemSha256": "d00f74ae9266dac738a769d17de66c5e48dd4719268f9441127c67081cdade22",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-b47d1e32d0538a205b78517a-INITIAL_REVIEW-claude-20261224-rv365a.json",
+        "resultSha256": "48477ae94522695a2aeb92eaeccb954bc839012b846489a9c4e79364d9e469aa",
+        "reviewerSession": "claude-20261224-rv365a"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-2304ee4cfe7c8bcd10164c03",
+  "fence": 2492,
+  "reviewerSession": "claude-20261224-rc365a",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "VERIFIED_RECONCILIATION",
+  "differenceDimensions": ["SCOPE", "EVIDENCE_AVAILABILITY", "MATERIALITY"],
+  "scope": "Flemish Energy Decree (flemish-energy-decree-2009), articles 4.1.22/4, 4.1.22/6 and 4.1.22/7 (Codex versions from 21 June 2019) and 4.1.22/5 (from 1 January 2025). The GDPR and other laws that may limit the control were not examined. Not assessed: authentic publication, the amending acts and legal force on any date; the version dates are Codex metadata.",
+  "conclusion": "The three reviews agree on the meaning. Article 4.1.22/4 says in one sentence that data subjects keep control over their personal data from digital, electronic and analogue meters, in line with the rights and duties set by the legislator, except in the cases and under the conditions and safeguards set by or under law or decree. The record repeats this, including the exception, and adds that it is not absolute ownership and that consent is not the only legal basis. The oldest review asks for precisely that narrow reading, so its objection is a request for links to article 4.1.22/5 and not a finding of error. That article does list who gets access and limits it to strictly necessary data. The second review asks for proof of current force; the third has no findings. The labels REJECT, INCOMPLETE and PASS thus stand for different tests of the same, supported sentence. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "It says that the control is qualified by statute and that article 4.1.22/5 lists authorised parties, a consent route and an anonymised route. All of this is confirmed. The record already states the qualification, so only the link is missing. Its finding is minor, and REJECT mainly keeps the earlier rejection.",
+    "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "It reads the sentence the same way and points to neighbouring articles on controllers, which support the view that control is not ownership. Its only finding is unproven current force. INCOMPLETE is an evidence label.",
+    "docs/legal-knowledge/review/results/lp-b47d1e32d0538a205b78517a-INITIAL_REVIEW-claude-20261224-rv365a.json": "It passed the record without findings because the sentence and its exception are rendered fully. The text supports that. It did not ask for a link to article 4.1.22/5, which the first review regarded as useful context."
+  },
+  "evidence": [
+    {
+      "passageId": "p-4401169bac2bcbdf9ef1d677",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1375229",
+      "provision": "Article 4.1.22/4: control over meter data",
+      "passageSha256": "dd36e19bfc76ba208fbfc9337b9bff8ae80cc999ed139053904fd141c6b0b487"
+    },
+    {
+      "passageId": "p-e96015cebe287db853db2588",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1507360",
+      "provision": "Article 4.1.22/5: parties with access and strict necessity",
+      "passageSha256": "51f6d5a6ec3ee89b608866a410bfa85d64565637ba022227bf2deb0377cc4eaa"
+    },
+    {
+      "passageId": "p-0685277ae76d36fe52e451f7",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1375231",
+      "provision": "Article 4.1.22/6: network operator as controller",
+      "passageSha256": "f7578d08a9878a3f0b4292470929102470a049bbeb58bc31aa533b81eb988637"
+    }
+  ],
+  "blockers": []
+}

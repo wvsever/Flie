@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-052f86b894d83cd85983634f81b43757ed1040eefe12c994a627e6d48d6c3bbe",
+        "assessmentSha256": "052f86b894d83cd85983634f81b43757ed1040eefe12c994a627e6d48d6c3bbe",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-ddc25cb9e18412016ddcad73-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json"
+      },
+      {
+        "assessmentId": "qa-cc10b3e8e51780dd984796b09365355430903a4aa06fe3a740663fd3fe0b1173",
+        "assessmentSha256": "cc10b3e8e51780dd984796b09365355430903a4aa06fe3a740663fd3fe0b1173",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-4dd8d44b5839accf8cdbcace-INITIAL_REVIEW-claude-20261224-rv832b.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "adc32ddbb09ffc313fcf6929dc06018bcdba27fad84d3e67b2b601c28ff72279",
+    "propositionId": "lk-34697d72-1185-4770-b41e-efe8c92e208a",
+    "results": [
+      {
+        "completedAt": "2026-12-24T21:36:28Z",
+        "disposition": "PASS",
+        "itemSha256": "62317fd3ea584f6513a4a8581c3417792f4d10765cb2850a5a70ae12652bfe22",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-4dd8d44b5839accf8cdbcace-INITIAL_REVIEW-claude-20261224-rv832b.json",
+        "resultSha256": "7a5bf13e1e469d52729b4a471134dc0f98cd203e7371552247d2636dd7e06c74",
+        "reviewerSession": "claude-20261224-rv832b"
+      },
+      {
+        "completedAt": "2026-12-17T16:33:25Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "5cfb87666d19bcd8810f47844340a946a89dfdaf48a07f981bb188563a9e95af",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-ddc25cb9e18412016ddcad73-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json",
+        "resultSha256": "206935a97c6d3374a0dfdc534e30cf69d0d07bb10a7395e6506ecd0981214b4e",
+        "reviewerSession": "gpt-lr7-energy-13-20261217"
+      }
+    ],
+    "sourceDigests": {
+      "adaptation-premium-ministerial-decree-2019": "d12c08219b56046011ac75a4283de5df75ace73db321dfa0dadb09081a531bec"
+    }
+  },
+  "packageId": "lp-c77729b1cabbd1b7a75d1109",
+  "fence": 2496,
+  "reviewerSession": "claude-20261224-rc832d",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["LEGAL_INTERPRETATION", "EVIDENCE_AVAILABILITY", "MATERIALITY"],
+  "scope": "Compared articles 5, 6 and 8 of the Flemish ministerial decree of 26 February 2019 on the adaptation premium (archived Codex text, VERIFIED) with articles 5.189, 5.200 and 5.203 of the Flemish Housing Code decision of 2021. Not assessed: the authentic Gazette text, a possible correction of the self-reference, and whether the premium can still be claimed today.",
+  "conclusion": "Both reviews read article 6 in the same way. It speaks of the works \"mentioned in article 6 of this decree\", so it refers to itself, and it applies whether the works concern the main unit, the subordinate unit or both. The record quotes this and says that article 5 is presumably meant. The first review objects that article 5 may not simply be put in its place. The second accepts the presumption because it is marked as one. The text supports parts of both. No archived source corrects the reference. But article 5 is the only article of the decree that lists eligible works, and article 5.203 of the Housing Code decision calculates the premium on the works accepted under article 5.200, which the Minister specifies. The presumption is therefore reasonable but not officially confirmed. The labels differ in the weight given to an ambiguity that both reviews recognise. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-ddc25cb9e18412016ddcad73-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json": "It confirmed the wording and called the self-reference a major problem, because the works that count are not fixed by article 6 itself. That is right as a reading of the words. The record does not silently substitute article 5, however: it says \"presumably\" and explains why in a limitation. INCOMPLETE reflects a strict view of that open point.",
+    "docs/legal-knowledge/review/results/lp-4dd8d44b5839accf8cdbcace-INITIAL_REVIEW-claude-20261224-rv832b.json": "It read article 5 and the Housing Code articles and found the presumption sensible and clearly marked. The structure of the texts supports that. It too called the logic ambiguous, but chose PASS. It rightly noted that the adaptation premium still stands in articles 5.196 to 5.207, so the note about its merger into another premium is not confirmed by the archive."
+  },
+  "evidence": [
+    {
+      "passageId": "p-d254c4433ceb01432c4aa148",
+      "sourceId": "adaptation-premium-ministerial-decree-2019",
+      "sourceSha256": "d12c08219b56046011ac75a4283de5df75ace73db321dfa0dadb09081a531bec",
+      "versionId": "1367041",
+      "provision": "Article 6 of the ministerial decree of 26 February 2019: care dwelling",
+      "passageSha256": "1ce475a77509ab57af380621ac1462679317491bf7b32ad366c6c74f1f222474"
+    },
+    {
+      "passageId": "p-fa01aa29f3df68c358ce4c47",
+      "sourceId": "adaptation-premium-ministerial-decree-2019",
+      "sourceSha256": "d12c08219b56046011ac75a4283de5df75ace73db321dfa0dadb09081a531bec",
+      "versionId": "1451690",
+      "provision": "Article 5 of the same decree: eligible works",
+      "passageSha256": "226e1ea46a4abc4294a7ac71f863c794a0b639c1cce9d7400a256ecd10febb80"
+    },
+    {
+      "passageId": "p-21d00fb02717166c79faaa29",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "versionId": "1412795",
+      "provision": "Article 5.200 of the Flemish Housing Code decision of 2021: categories of works",
+      "passageSha256": "eb53f16ecaa766b59a9fa3e4b1161d273e72340a40c062d1375de15e2d115b0c"
+    },
+    {
+      "passageId": "p-5bcf9fe1b16efe9d9485009b",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "versionId": "1412798",
+      "provision": "Article 5.203 of the same decision: calculation of the premium",
+      "passageSha256": "c6a7916cfd36168ea0916edfb5d0e40a06c321c4b7ce4249efc1f4b73266cd47"
+    }
+  ],
+  "blockers": []
+}
