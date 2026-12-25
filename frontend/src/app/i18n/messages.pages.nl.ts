@@ -8480,6 +8480,8 @@ export const pagesNl: PageMessages = {
   'invoices.quotedOtherUnit':
     'Een vroegere versie van deze lijn werd in een andere eenheid aangerekend. Die hoeveelheid telt hier niet mee.',
   'invoices.quotedQuantityHint': 'Leeg rekent de hoeveelheid aan die nog niet werd aangerekend.',
+  'invoices.billedBothWays':
+    'Dit project rekent zowel een deel van de contractwaarde als regels van een offerte aan. Kijk na of hetzelfde werk niet twee keer aangerekend wordt.',
   'invoices.overQuoted':
     'Dit is {over} meer dan geoffreerd. Je kan het toch aanrekenen; kijk na wat je met de klant afsprak.',
   'invoices.quotedAllBilled':

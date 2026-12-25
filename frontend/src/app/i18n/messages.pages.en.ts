@@ -8325,6 +8325,8 @@ export const pagesEn = {
   'invoices.quotedOtherUnit':
     'An earlier version of this line was billed in another unit. That quantity is not counted here.',
   'invoices.quotedQuantityHint': 'Empty bills the quantity not billed yet.',
+  'invoices.billedBothWays':
+    'This project bills both a part of the contract value and lines of a quotation. Check that the same work isn’t billed twice.',
   'invoices.overQuoted':
     'This is {over} more than was quoted. You can still bill it; check what you agreed with the customer.',
   'invoices.quotedAllBilled': 'The quoted quantity is billed. Type a quantity to bill more.',

@@ -8553,6 +8553,8 @@ export const pagesFr: PageMessages = {
   'invoices.quotedOtherUnit':
     'Une version antérieure de cette ligne a été facturée dans une autre unité. Cette quantité n’est pas comptée ici.',
   'invoices.quotedQuantityHint': 'Vide, la quantité non encore facturée est reprise.',
+  'invoices.billedBothWays':
+    'Ce projet facture à la fois une partie du montant du contrat et des lignes d’un devis. Vérifiez que le même travail n’est pas facturé deux fois.',
   'invoices.overQuoted':
     'C’est {over} de plus que le devis. Vous pouvez quand même le facturer ; vérifiez ce que vous avez convenu avec le client.',
   'invoices.quotedAllBilled':
