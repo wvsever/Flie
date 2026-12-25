@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-643557f0-8266-45f2-9aa4-aea1a8cd4aa6",
   "kind": "obligation",
-  "title": "High-risk AI decisions: notification to affected persons",
+  "title": "AI Act Article 26(11), future rule (applies from 2 December 2027): deployers of Annex III high-risk AI systems that make or help make decisions about natural persons must inform those persons that the system is applied to them",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
   "evidence": [
@@ -35,6 +35,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "2 december 2027 voor wat betreft AI-systemen die op grond van artikel 6, lid 2, en bijlage III als AI-systemen met een hoog risico zijn aangemerkt, en"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Onverminderd de toepassing van artikel 5 als bedoeld in artikel 113, derde alinea, punt a), is deze verordening alleen van toepassing op operatoren van AI-systemen met een hoog risico, met uitzondering van de in lid 1 van dit artikel bedoelde systemen, die vóór de in artikel 113 vermelde toepassingsdatum voor hoofdstuk III in de handel zijn gebracht of in gebruik zijn gesteld, indien die systemen vanaf die datum aanzienlijke wijzigingen in hun ontwerp ondergaan."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In ieder geval ondernemen de aanbieders en gebruiksverantwoordelijken van AI-systemen met een hoog risico die bedoeld zijn om door overheidsinstanties te worden gebruikt, de nodige stappen om uiterlijk op 2 augustus 2030 aan de eisen en verplichtingen van deze verordening te voldoen."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "worden AI-systemen die componenten zijn van de bij de in bijlage X vermelde rechtshandelingen opgezette grootschalige IT-systemen die vóór 2 augustus 2027 in de handel zijn gebracht of in gebruik zijn gesteld, uiterlijk op 31 december 2030 in overeenstemming met deze verordening gebracht."
     }
   ],
   "actor": {
@@ -55,13 +85,27 @@
     {
       "text": "For high-risk AI used for law enforcement, Directive 2016/680 article 13 applies.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Existing systems (Article 111(2)): where a high-risk system was placed on the market or put into service before the application date for Chapter III given in Article 113, the Regulation applies to its operators only if the design of the system is significantly changed from that date. Providers and deployers of high-risk systems intended for use by public authorities must in any case take the necessary steps to comply by 2 August 2030.",
+      "evidenceIds": ["e4", "e5"]
+    },
+    {
+      "text": "Article 111(2) does not cover the systems of Article 111(1): AI components of the large-scale IT systems set up under the acts in Annex X, placed on the market or put into service before 2 August 2027. These must be brought into line with the Regulation by 31 December 2030.",
+      "evidenceIds": ["e4", "e6"]
     }
   ],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Not yet applicable. Chapter III, Sections 1 to 3 (which include Article 26) apply from 2 December 2027 to systems that are high-risk under Article 6(2) and Annex III.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Archived consolidated text of 27 July 2026; verify authentic acts, commencement dates, roles, system classification and linked provisions before applying.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; no executable compliance rule. Empty arrays do not establish absence of other conditions or exceptions."
+    "UNKNOWN: Article 111(2) refers to one application date for Chapter III, but Article 113 gives that chapter more than one. The archived text does not say in words which date counts for which system.",
+    "Research proposition, not validated; no executable compliance rule. Empty arrays do not establish absence of other conditions or exceptions."
   ],
   "review": null,
   "legalValidity": {

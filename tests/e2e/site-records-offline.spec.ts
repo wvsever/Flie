@@ -127,7 +127,8 @@ test('somebody else wrote the day meanwhile: the supervisor chooses which text s
   await refused.getByRole('button', { name: 'Put my text in the form' }).click();
   await expect(day).toHaveValue('Written on site (synthetic)');
   await page.getByRole('button', { name: 'Save' }).click();
-  await expect(page.getByText('Saved.')).toBeVisible();
+  // Exact: the refusal still on the page says "Your note was not saved."
+  await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
   await page.reload();
   await expect(day).toHaveValue('Written on site (synthetic)');
 });

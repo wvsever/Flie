@@ -1,0 +1,331 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e126b465d1d6e9bc822d93a6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-im365s"
+  },
+  "baseCommit": "27e8723a93b5b89f03bee97183f2be023825ce92",
+  "startedAt": "2026-12-25T08:27:00Z",
+  "completedAt": "2026-12-25T09:34:43Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8"
+    }
+  ],
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000111",
+    "lk-7016b71a-2f4a-42a2-af92-000000000112"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000111",
+      "inputSha256": "c378af00f92e7c6ef848c687c2fbbb2c443e263632b811fb9d20d4c81ba196e2",
+      "outputSha256": "c789c4bc5ad483962d760e5b6639df2c9e1d5664a4d5b15de5b519100cb8627b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/3",
+          "explanation": "The record says who arranges the investigation at a transfer and warns that exemptions in the Soil Decree are not restated. An important exemption is in VLAREBO itself: art. 64, § 1 (p-7070783f5b21753df632941f) requires no new investigation when no risk installation has been on the land since the latest report, or when that report was signed less than a year before the transfer, unless one of its four listed situations applies. The limitation does not point to it. The rubric, the category and the periodic duty are not affected.",
+          "proposedCorrection": "Name VLAREBO art. 64, § 1 in the limitation on exemptions, or link lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad, which states them.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation on what is not restated now names art. 64, § 1, of VLAREBO.",
+          "resolutionEvidence": [
+            "p-b980c61055345a82d1d2f1a3",
+            "p-a039d9ba1058e8421fee64fa",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-cb728d0ab4e198c709a5925f",
+            "p-403138232dbe0e5bd7f90790",
+            "p-30d19601cf2c99135f1bf068",
+            "p-7c728a530bf1d49eef8e78a9",
+            "p-1a4a912de91de26c4547b4e0",
+            "p-d02055c93e3680c213b808b5",
+            "p-e033ae280449003aa490cc21",
+            "p-409966f54ae2115b642d6c8b",
+            "p-4c0298685057ec030ad75702"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The note says the archived text shows no end date. For Soil Decree art. 122 the Codex gives an end on a date still to be set by the Flemish Government, with a pending later version. Paragraphs 1 and 2, which the record uses, read the same in that later version, so nothing in the record changes.",
+          "proposedCorrection": "Optional: mention the pending version of art. 122 in the note.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The note on the end date now mentions the later version of art. 122 of the Soil Decree, whose §§ 1 and 2 have the same words.",
+          "resolutionEvidence": [
+            "p-b980c61055345a82d1d2f1a3",
+            "p-a039d9ba1058e8421fee64fa",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-cb728d0ab4e198c709a5925f",
+            "p-403138232dbe0e5bd7f90790",
+            "p-30d19601cf2c99135f1bf068",
+            "p-7c728a530bf1d49eef8e78a9",
+            "p-1a4a912de91de26c4547b4e0",
+            "p-d02055c93e3680c213b808b5",
+            "p-e033ae280449003aa490cc21",
+            "p-409966f54ae2115b642d6c8b",
+            "p-4c0298685057ec030ad75702"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/",
+          "explanation": "The record restates duties that separate records also hold, among them lk-7f3e39cc-e918-4491-a7e2-f38299378b16 (art. 62) and lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a (art. 61) and lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad (transfer exemptions), without a relationship to them. The record carries its own quotations, so this is no gap in evidence.",
+          "proposedCorrection": "Optional: add relationships to these records.",
+          "resolution": "DISMISSED",
+          "resolutionNote": "Optional remark; no change. The record names arts. 61, 62 and 64 in its own text and quotes arts. 61 and 62, so a reader finds the rules without a link.",
+          "resolutionEvidence": [
+            "p-b980c61055345a82d1d2f1a3",
+            "p-a039d9ba1058e8421fee64fa",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-cb728d0ab4e198c709a5925f",
+            "p-403138232dbe0e5bd7f90790",
+            "p-30d19601cf2c99135f1bf068",
+            "p-7c728a530bf1d49eef8e78a9",
+            "p-1a4a912de91de26c4547b4e0",
+            "p-d02055c93e3680c213b808b5",
+            "p-e033ae280449003aa490cc21",
+            "p-409966f54ae2115b642d6c8b",
+            "p-4c0298685057ec030ad75702"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a039d9ba1058e8421fee64fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a4a912de91de26c4547b4e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d02055c93e3680c213b808b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e033ae280449003aa490cc21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-409966f54ae2115b642d6c8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c0298685057ec030ad75702",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official text of rubric 20.3.2 of VLAREM I, annex 1, as in force on 31 May 2015: only an unofficial consolidation was read."
+      ],
+      "notes": "Rubric 20.3.2 was read in source ovam-vlarem-i-annex1-2015-05-31, an unofficial consolidation. Source gap closed as far as that source allows: \"VLAREM I, annex 1 (classification list) as in force on 31 May 2015, rubric 20.3.2 with its explanations, remarks and exceptions: not archived. Footnote 4 of VLAREBO Annex I makes them apply; their content stays UNKNOWN.\""
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000112",
+      "inputSha256": "b0fd0c45a1ad85378b4bbc6ac66975e2aaec7323a52530698f9f80413de58f50",
+      "outputSha256": "afa6f86c097dfb4771edc1763858378370c09125dfff2552be39806c09620cd0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "The record says who arranges the investigation at a transfer and warns that exemptions in the Soil Decree are not restated. An important exemption is in VLAREBO itself: art. 64, § 1 (p-7070783f5b21753df632941f) requires no new investigation when no risk installation has been on the land since the latest report, or when that report was signed less than a year before the transfer, unless one of its four listed situations applies. The limitation does not point to it. The rubric, the category and the periodic duty are not affected.",
+          "proposedCorrection": "Name VLAREBO art. 64, § 1 in the limitation on exemptions, or link lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad, which states them.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation on what is not restated now names art. 64, § 1, of VLAREBO.",
+          "resolutionEvidence": [
+            "p-b980c61055345a82d1d2f1a3",
+            "p-a039d9ba1058e8421fee64fa",
+            "p-f7173ed1d6489edd21ff4997",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-cb728d0ab4e198c709a5925f",
+            "p-403138232dbe0e5bd7f90790",
+            "p-30d19601cf2c99135f1bf068",
+            "p-1a4a912de91de26c4547b4e0",
+            "p-d02055c93e3680c213b808b5",
+            "p-e033ae280449003aa490cc21",
+            "p-409966f54ae2115b642d6c8b",
+            "p-4c0298685057ec030ad75702"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The note says the archived text shows no end date. For Soil Decree art. 122 the Codex gives an end on a date still to be set by the Flemish Government, with a pending later version. Paragraphs 1 and 2, which the record uses, read the same in that later version, so nothing in the record changes.",
+          "proposedCorrection": "Optional: mention the pending version of art. 122 in the note.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The note on the end date now mentions the later version of art. 122 of the Soil Decree, whose §§ 1 and 2 have the same words.",
+          "resolutionEvidence": [
+            "p-b980c61055345a82d1d2f1a3",
+            "p-a039d9ba1058e8421fee64fa",
+            "p-f7173ed1d6489edd21ff4997",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-cb728d0ab4e198c709a5925f",
+            "p-403138232dbe0e5bd7f90790",
+            "p-30d19601cf2c99135f1bf068",
+            "p-1a4a912de91de26c4547b4e0",
+            "p-d02055c93e3680c213b808b5",
+            "p-e033ae280449003aa490cc21",
+            "p-409966f54ae2115b642d6c8b",
+            "p-4c0298685057ec030ad75702"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/",
+          "explanation": "The record restates duties that separate records also hold, among them lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a (art. 61) and lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad (transfer exemptions), without a relationship to them. The record carries its own quotations, so this is no gap in evidence.",
+          "proposedCorrection": "Optional: add relationships to these records.",
+          "resolution": "DISMISSED",
+          "resolutionNote": "Optional remark; no change. The record names arts. 61, 62 and 64 in its own text and quotes arts. 61 and 62, so a reader finds the rules without a link.",
+          "resolutionEvidence": [
+            "p-b980c61055345a82d1d2f1a3",
+            "p-a039d9ba1058e8421fee64fa",
+            "p-f7173ed1d6489edd21ff4997",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-cb728d0ab4e198c709a5925f",
+            "p-403138232dbe0e5bd7f90790",
+            "p-30d19601cf2c99135f1bf068",
+            "p-1a4a912de91de26c4547b4e0",
+            "p-d02055c93e3680c213b808b5",
+            "p-e033ae280449003aa490cc21",
+            "p-409966f54ae2115b642d6c8b",
+            "p-4c0298685057ec030ad75702"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a039d9ba1058e8421fee64fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7173ed1d6489edd21ff4997",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a4a912de91de26c4547b4e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d02055c93e3680c213b808b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e033ae280449003aa490cc21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-409966f54ae2115b642d6c8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c0298685057ec030ad75702",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official text of rubric 20.3.2 of VLAREM I, annex 1, as in force on 31 May 2015: only an unofficial consolidation was read."
+      ],
+      "notes": "Rubric 20.3.2 was read in source ovam-vlarem-i-annex1-2015-05-31, an unofficial consolidation. Source gap closed as far as that source allows: \"VLAREM I, annex 1 (classification list) as in force on 31 May 2015, rubric 20.3.2 with its explanations, remarks and exceptions: not archived. Footnote 4 of VLAREBO Annex I makes them apply; their content stays UNKNOWN.\""
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "Factory validate.proposition (schema, evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "fr-c65e16c9-bce9-4ba5-bfe3-79af06a3dfdc; all records valid"
+    },
+    {
+      "command": "Factory validate.proposition (graph)",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "fr-c65e16c9-bce9-4ba5-bfe3-79af06a3dfdc; all records valid"
+    },
+    {
+      "command": "Factory validate.history",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-401d94f9-f771-4c1b-9795-604e6f266a83; all records valid"
+    }
+  ],
+  "notes": "Corrections by a session that wrote these revisions and may not review them."
+}
