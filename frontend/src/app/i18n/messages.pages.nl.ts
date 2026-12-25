@@ -9867,6 +9867,9 @@ export const pagesNl: PageMessages = {
   'followUps.validUntil': 'De prijs geldt tot en met',
   'followUps.askAgainOn': 'Opnieuw navragen op',
   'followUps.askIn': 'Over {days} dagen',
+  'followUps.holdsFor': 'Prijs geldt tot {days} dagen na verzending',
+  'followUps.lostHint':
+    'Bedragen zijn inclusief btw en tellen de nieuwste versie van elke offerte.',
   'followUps.reason': 'Waarom ging ze verloren?',
   'followUps.reason.none': 'Geen reden opgegeven',
   'followUps.reason.price': 'Prijs',

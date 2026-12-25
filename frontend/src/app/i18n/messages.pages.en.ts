@@ -9692,6 +9692,8 @@ export const pagesEn = {
   'followUps.validUntil': 'The price holds until',
   'followUps.askAgainOn': 'Ask again on',
   'followUps.askIn': 'In {days} days',
+  'followUps.holdsFor': 'Price holds {days} days after sending',
+  'followUps.lostHint': 'Amounts include VAT and count each quotation’s newest version.',
   'followUps.reason': 'Why was it lost?',
   'followUps.reason.none': 'No reason given',
   'followUps.reason.price': 'Price',

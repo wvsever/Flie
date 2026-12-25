@@ -9957,6 +9957,9 @@ export const pagesFr: PageMessages = {
   'followUps.validUntil': 'Le prix vaut jusqu’au',
   'followUps.askAgainOn': 'Relancer le',
   'followUps.askIn': 'Dans {days} jours',
+  'followUps.holdsFor': 'Prix valable {days} jours après l’envoi',
+  'followUps.lostHint':
+    'Les montants sont TVA comprise et comptent la dernière version de chaque devis.',
   'followUps.reason': 'Pourquoi a-t-il été perdu ?',
   'followUps.reason.none': 'Aucune raison indiquée',
   'followUps.reason.price': 'Prix',

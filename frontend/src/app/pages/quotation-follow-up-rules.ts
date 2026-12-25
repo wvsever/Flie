@@ -38,16 +38,20 @@ export function groupOf(followUp: FollowUp, today: string): Group {
   return 'waiting';
 }
 
-/** How often each reason was given, most frequent first; without a reason counts as null. */
+/** How often each reason was given and for how much, including VAT, most frequent first. */
 export function reasonCounts(
   followUps: readonly FollowUp[],
-): { readonly reason: LostReason | null; readonly count: number }[] {
+): { readonly reason: LostReason | null; readonly count: number; readonly grossCents: number }[] {
   const lost = followUps.filter(({ state }) => state === 'rejected');
   return [...LOST_REASONS, null]
-    .map((reason) => ({
-      reason,
-      count: lost.filter(({ lostReason }) => lostReason === reason).length,
-    }))
+    .map((reason) => {
+      const given = lost.filter(({ lostReason }) => lostReason === reason);
+      return {
+        reason,
+        count: given.length,
+        grossCents: given.reduce((sum, { grossCents }) => sum + grossCents, 0),
+      };
+    })
     .filter(({ count }) => count > 0)
     .sort((a, b) => b.count - a.count);
 }
