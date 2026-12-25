@@ -1,0 +1,309 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T22:24:14Z",
+  "executorCommit": "babb8865b7ee8ef523173c5a4aa3a9db8e6d5be2",
+  "requestCommit": "ef4552b8e708f2e76f79fde88ba9bafd53783341",
+  "resourceUsage": {
+   "processCpuNanoseconds": 760670520,
+   "processPeakRssBytes": 1016860672,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 760670500,
+   "waitedChildCpuNanoseconds": 4551000,
+   "waitedChildPeakRssBytes": 1016860672
+  },
+  "runAttempt": "1",
+  "runId": "51856828097",
+  "startedAt": "2026-12-25T22:24:13Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-998c4634-5ae9-4dd3-a860-645033e37625",
+ "requestSha256": "ee0b3b98093749c94eafe171840f2491d7316b8870ebe4eb24f4effe3658d785",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "1edfb80f639cb1a74688c26e090c2107541695dc7945cc6741605e71e13125d8",
+   "digestVersion": "2",
+   "executorCommit": "babb8865b7ee8ef523173c5a4aa3a9db8e6d5be2",
+   "mainCommit": "babb8865b7ee8ef523173c5a4aa3a9db8e6d5be2",
+   "propositionDigests": {
+    "lk-278071f6-16fb-4e55-9016-5439013ddf0f": "24ce1962dc11de1f2f2bcba114180034fdcd40f72f832edbbad09867b55f59fe",
+    "lk-40b5938b-1243-48cf-b897-09b963cab401": "9f5a5899d7d7c63133995589c81df49516a277c8878fdb929213ad8a0074e633",
+    "lk-67c68819-9177-47c4-a7f1-f42e255d3157": "bbd6f644b8c44d09b4cc7bf60e5b9f62f2f4ba6d04bb470c96b046486ddcedfa"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "144c91792040893a4f7e1d82acaf4ded3bbf567316ea4a60983444f6bbeb61e5",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 0e399c6dbbf4; main is babb8865b7ee",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "28ec97d907998fc81752012f9c7d6e319d9ab18d01573c85818e0a0aa1498f51",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 28ec97d90799; this record has 24ce1962dc11",
+      "propositionId": "lk-278071f6-16fb-4e55-9016-5439013ddf0f",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "24ce1962dc11de1f2f2bcba114180034fdcd40f72f832edbbad09867b55f59fe",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-79831a29e6baba146fb84b03",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-4d314f3b8558fb42708b064a",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e3514f916d29cfbe447b172e",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-da557c0e46e3344e6ad37b43",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-79831a29e6baba146fb84b03",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-278071f6-16fb-4e55-9016-5439013ddf0f",
+    "valid": true
+   },
+   {
+    "currentDigest": "60b7304d8223e66f8d443622638fb787c6b74d832458e6e50d270e88eecd9841",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 60b7304d8223; this record has 9f5a5899d7d7",
+      "propositionId": "lk-40b5938b-1243-48cf-b897-09b963cab401",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "9f5a5899d7d7c63133995589c81df49516a277c8878fdb929213ad8a0074e633",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c00a75c77bfe7fca58bfa324",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c00a75c77bfe7fca58bfa324",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c00a75c77bfe7fca58bfa324",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-09787f3f20b4f9d28d51b5c5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e230f7c7fa07d865dd073e3a",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-18a7fac83783015e8050afec",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-18a7fac83783015e8050afec",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-79831a29e6baba146fb84b03",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-79831a29e6baba146fb84b03",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-4d314f3b8558fb42708b064a",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-40b5938b-1243-48cf-b897-09b963cab401",
+    "valid": true
+   },
+   {
+    "currentDigest": "9fffafa3dc5095bf45766dd49c1053db1df6b6acadf7937596147ac7f965ef94",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9fffafa3dc50; this record has bbd6f644b8c4",
+      "propositionId": "lk-67c68819-9177-47c4-a7f1-f42e255d3157",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "bbd6f644b8c44d09b4cc7bf60e5b9f62f2f4ba6d04bb470c96b046486ddcedfa",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d4734a86157a8be54a1371b6",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1d9be1dc2daecbd80806940c",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1d9be1dc2daecbd80806940c",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1d9be1dc2daecbd80806940c",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-1d9be1dc2daecbd80806940c",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-71f295c02bdfd03acc21c734",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-79831a29e6baba146fb84b03",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-79831a29e6baba146fb84b03",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-4d314f3b8558fb42708b064a",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-67c68819-9177-47c4-a7f1-f42e255d3157",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 3
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 4,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 3,
+   "valid": 3
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
