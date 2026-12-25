@@ -1,0 +1,995 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-a909efda-cc82-49fa-a0d4-f0d8c3270653",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2720,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-90c00f98f58b1fc000169b85",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "1ff93b67c13b4629059aa84c5377893bc3684525",
+      "startedAt": "2026-12-25T05:12:35Z",
+      "completedAt": "2026-12-25T05:22:48Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-energy-climate-various-provisions-2025-12-12",
+          "sourceSha256": "6f1dedd32998682e49b4c0d5895cce7843d943bbb465ed3bd376732bb61dc01a"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2009",
+          "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+          "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+        }
+      ],
+      "assigned": [
+        "lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa",
+        "lk-8748ce22-93c8-4aee-b9c3-362b725f28fc"
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 10033 propositions, worktree at main 1ff93b67c13b with the 2 corrections and 4 new successor records"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "10033 records, 4351 edges, 0 errors, 0 dependency cycles, 62 warnings (none on the changed or new records)"
+        },
+        {
+          "command": "Factory validate.proposition fr-9d82b3fe-dde6-4dc8-9cd8-b8a7c95f8cae and validate.history fr-5061ff65-4a45-46a2-ada4-36c760b692ed",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 6 records at main 1ff93b67c13b, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-90c00f98f58b1fc000169b85, fence 2720 (scope improvement:lp-b1596bb418c51c2d51979892), routed by improvement.plan fr-8a365313-495f-44fd-a8bb-9c0deb72d044. Findings handled: Opus FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b of lp-b1596bb418c51c2d51979892; all MAJOR and MINOR findings resolved, none dismissed. lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa corrected (250 MWh exemption reference years per the amending decree; in-service date). lk-8748ce22-93c8-4aee-b9c3-362b725f28fc split into lk-8a4d1789-3d32-43f0-b17a-0ff527914e45, lk-8bfdafae-308a-4750-ae2c-90497422f201, lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c and lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170 (review null, no secondOpinions). No typed edge in the corpus points to lk-8748ce22-93c8-4aee-b9c3-362b725f28fc. Twin check: lk-07983445-3234-4059-8f52-dec13f724d77 (art. 6.7.3) does not share the defect, since its Codex sixth paragraph already reads the years before first exceedance; it keeps its MINOR art. 6.7.1 remark (REMARKS route, not edited).",
+      "items": [
+        {
+          "propositionId": "lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa",
+          "inputSha256": "c5f1013c4ef0cc08adb0718e8877191a4e1c1bc06294b84d700e3f62d6ae8388",
+          "outputSha256": "bdfbf1ffaa15aa2284afdd133a1193d902bd7ca6b032108d0ad722ae6241e5aa",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e4"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "explanation": "[Opus claude-w25-rev-a f1] The exception says that for the 250 MWh cohort 'the text does not say which year' the three preceding calendar years precede. The binding amending act, BVR of 12 December 2025 on various energy and climate provisions (archived, Gazette 29 December 2025), art. 50, 2\u00b0, replaces in art. 6.7.8, \u00a7 1, sixth paragraph, the words 'voorafgaande kalenderjaren' each time ('telkens') by 'kalenderjaren voorafgaand aan het kalenderjaar waarin de drempel, vermeld in het eerste lid, voor het eerst werd overschreden'; art. 50, 2\u00b0 is not among the provisions art. 95 leaves to a ministerial date. The Codex consolidation (version 1536390 and the 7 January 2027 consolidation) applied that replacement only to the 100 MWh sentence, so the quoted e4 wording is an apparent consolidation omission. The record presents an ambiguity that the binding text resolves (three years before the year of first exceedance of 250 MWh), which changes how the exemption is computed.",
+              "proposedCorrection": "Cite art. 50, 2\u00b0 and 3\u00b0 and art. 95 of the BVR of 12 December 2025 as evidence; state that under the amending act the 250 MWh exemption, like the 100 MWh one, looks at the three calendar years before the year in which the threshold was first exceeded; record that the Codex consolidation still shows 'drie voorafgaande kalenderjaren' in the first sentence and that the amending act, not the consolidation, governs; keep the in-force date of art. 50, 2\u00b0 as stated in the archive (not expressly set) rather than inventing one.",
+              "resolutionNote": "Accepted; reviewer b's PASS (which called the reference year unclear) is not followed because the binding amending text settles it. Art. 50 of the archived BVR of 12 December 2025 amends art. 6.7.8 (p-0bafbd0b0b0c446002e9ae33), and its 2\u00b0 replaces in \u00a7 1, sixth paragraph, 'voorafgaande kalenderjaren' each time ('telkens') by 'kalenderjaren voorafgaand aan het kalenderjaar waarin de drempel, vermeld in het eerste lid, voor het eerst werd overschreden'. Counting paragraphs in Codex version 1536390 (p-35c601bef69a7465d227c02c), the sixth paragraph is the one holding e4-e6, and its first sentence still reads 'drie voorafgaande kalenderjaren'; the 7 January 2027 consolidation (p-55cacae7b59adecd3f1796a1) reads the same. Quoted as e9 and e10; the exception now states the years before the year of first exceedance, records the consolidation wording and follows the amending act. Art. 95 (p-b89442a12d13b6d0558daa94) leaves only art. 50, 4\u00b0 to a ministerial date; the Codex shows art. 50 with no dates, so the limitation keeps the application date of art. 50, 2\u00b0 UNKNOWN, with no invented date, and keeps any later unarchived change UNKNOWN.",
+              "resolutionEvidence": [
+                "e4",
+                "e9",
+                "e10",
+                "p-0bafbd0b0b0c446002e9ae33",
+                "p-b89442a12d13b6d0558daa94",
+                "p-55cacae7b59adecd3f1796a1"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing/0",
+              "resolution": "RESOLVED",
+              "explanation": "[Opus claude-w25-rev-a f2] As for the general rule, when panels count as 'in dienst genomen' follows from art. 6.7.1, third paragraph (notification date), which the record does not mention.",
+              "proposedCorrection": "Add a limitation pointing to art. 6.7.1, third paragraph.",
+              "resolutionNote": "Accepted. Energiebesluit art. 6.7.1 (Codex version 1536382 from 8 January 2026, p-526ebff5237d81539f6cb1ae), third paragraph, defines the in-service date as the date of the admissible and declared-complete notification of the operational installation to the grid operators listed, or else the date on the admissible VREG notification. Quoted as e11 and e12 and added as a timing entry (instead of only a limitation).",
+              "resolutionEvidence": [
+                "e11",
+                "e12",
+                "p-526ebff5237d81539f6cb1ae"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-35c601bef69a7465d227c02c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a154499f549e6c2870b58841",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0bafbd0b0b0c446002e9ae33",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-526ebff5237d81539f6cb1ae",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b89442a12d13b6d0558daa94",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-55cacae7b59adecd3f1796a1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f6a2c4a6091e53abfb32bbdf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3a2e55cb8ab5767c3b34ff35",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Energiebesluit arts. 6.7.3 and 6.7.8 in the versions in force before 16 April 2026 and any amending act after the decree of 12 December 2025: not archived.",
+            "Entry-into-force date of art. 50, 2\u00b0 of the decree of 12 December 2025: not expressly stated in the archived text."
+          ],
+          "notes": "LR5 improvement 2026-12-25: 250 MWh exemption reference years stated per art. 50, 2\u00b0 of the decree of 12 December 2025; art. 6.7.1, third paragraph, in-service date added as timing."
+        },
+        {
+          "propositionId": "lk-8748ce22-93c8-4aee-b9c3-362b725f28fc",
+          "inputSha256": "09e06dc7a8076cce4b431b86c86104ec74c39fb031d622063c9fbe5cb2485404",
+          "outputSha256": "36fa4dfed8cf79c7c0f0e3c29546d4a5e99498bdb40ba4275782c83267b09f33",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "resolution": "RESOLVED",
+              "rootCause": "COMPOUND",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e4",
+                "e6"
+              ],
+              "explanation": "[Opus claude-w25-rev-a f1] The record joins independently amendable rules of art. 13.4.7/1 with different triggers, consequences and actors: (1) \u00a7 1, first paragraph: VEKA may require a reporter who repeatedly makes errors to pass an exam within a set period, failing which the reporter is suspended until passing; (2) \u00a7 1, second paragraph, first sentence: VEKA may suspend for a period it sets or permanently withdraw the recognition of a reporter showing manifest incompetence, not meeting recognition conditions or breaching art. 11.1.6/1, \u00a7 1, second paragraph; (3) Flemish Government powers (exam before lifting a suspension; additional conditions for lifting), a different actor; (4) \u00a7 2: the reporter's appeal to the minister with a deemed-granted rule. The title and 'reference' kind do not identify any one rule.",
+              "proposedCorrection": "Split into at least: the repeated-error exam and automatic suspension (\u00a7 1, first paragraph); the suspension/withdrawal grounds (\u00a7 1, second paragraph, first sentence, with the art. 11.1.6/1 incompatibilities as condition); the Government's delegated powers on lifting a suspension (\u00a7 1, second paragraph, second sentence, and fourth paragraph); and the appeal to the minister (\u00a7 2). Carry the legal-person extension (third paragraph, with its UNKNOWN natural persons) into the two sanction records. Keep this record as SPLIT history.",
+              "resolutionNote": "Accepted (both reviewers agree; the binding text confirms four rules with different triggers, actors and consequences in art. 13.4.7/1, Codex version 1540877: \u00a7 1 first paragraph, \u00a7 1 second paragraph first sentence, \u00a7 1 second paragraph second sentence with the fourth paragraph, and \u00a7 2). Split into lk-8a4d1789-3d32-43f0-b17a-0ff527914e45 (\u00a7 1, first paragraph, with the third-paragraph legal-person rule), lk-8bfdafae-308a-4750-ae2c-90497422f201 (\u00a7 1, second paragraph, first sentence, with the art. 11.1.6/1, \u00a7 1, second paragraph incompatibilities as condition and the legal-person rule), lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c (Flemish Government powers on lifting a suspension) and lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170 (\u00a7 2 appeal and deemed grant). Each successor quotes the original's evidence (two quotations shortened to one sentence of e2) and carries SPLIT_FROM; this record is SPLIT with successorIds and keeps its content and history.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e6",
+                "e7",
+                "e8",
+                "p-e3a5f79baf5c9e7e478f5bfe",
+                "p-9c18a48977803fd916414ca1"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e4",
+                "e6",
+                "e7",
+                "e8"
+              ],
+              "explanation": "[Opus claude-w25-rev-b f1] The record joins at least four independently amendable rules of art. 13.4.7/1 with different triggers, actors and consequences: (1) VEKA may require a reporter who repeatedly makes errors to pass an examination, with suspension until passing (\u00a7 1, first paragraph); (2) VEKA may suspend or permanently withdraw the recognition of a reporter for manifest incompetence, non-compliance with recognition conditions or acts contrary to art. 11.1.6/1, \u00a7 1, second paragraph (\u00a7 1, second paragraph, first sentence); (3) the Flemish Government powers to set cases requiring an examination before a suspension is lifted and to attach further conditions to lifting it (\u00a7 1, second paragraph, second sentence, and fourth paragraph); and (4) the appeal to the minister within thirty days with a thirty-day decision period and deemed grant (\u00a7 2), a separate procedural rule with the minister as actor.",
+              "proposedCorrection": "Retain this record as SPLIT history and create atomic successors: the examination requirement for repeated errors (with the legal-person rule of \u00a7 1, third paragraph); the suspension/withdrawal grounds (with the art. 11.1.6/1 incompatibilities as condition and the legal-person rule); the appeal and deemed-grant rule of \u00a7 2; and the Government powers as delegated powers (or as limitations of the first two). Give each a title naming the article, paragraph and Codex version 1540877.",
+              "rootCause": "COMPOUND",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted (both reviewers agree; the binding text confirms four rules with different triggers, actors and consequences in art. 13.4.7/1, Codex version 1540877: \u00a7 1 first paragraph, \u00a7 1 second paragraph first sentence, \u00a7 1 second paragraph second sentence with the fourth paragraph, and \u00a7 2). Split into lk-8a4d1789-3d32-43f0-b17a-0ff527914e45 (\u00a7 1, first paragraph, with the third-paragraph legal-person rule), lk-8bfdafae-308a-4750-ae2c-90497422f201 (\u00a7 1, second paragraph, first sentence, with the art. 11.1.6/1, \u00a7 1, second paragraph incompatibilities as condition and the legal-person rule), lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c (Flemish Government powers on lifting a suspension) and lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170 (\u00a7 2 appeal and deemed grant). Each successor quotes the original's evidence (two quotations shortened to one sentence of e2) and carries SPLIT_FROM; this record is SPLIT with successorIds and keeps its content and history.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e6",
+                "e7",
+                "e8",
+                "p-e3a5f79baf5c9e7e478f5bfe",
+                "p-9c18a48977803fd916414ca1"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "[Opus claude-w25-rev-b f2] The title does not name the article, paragraph or version (art. 13.4.7/1, Codex version from 21 March 2026), unlike the other corrected records.",
+              "proposedCorrection": "Name Energy Decree art. 13.4.7/1 and the version in the successor titles.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Each successor title names Energy Decree art. 13.4.7/1, the paragraph(s) and the version from 21 March 2026 (Codex 1540877); the original keeps its title as SPLIT history.",
+              "resolutionEvidence": [
+                "e1",
+                "e6",
+                "p-e3a5f79baf5c9e7e478f5bfe",
+                "p-9c18a48977803fd916414ca1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9c18a48977803fd916414ca1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5ab220046569b68baec21c40",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce289a8c65f644aa07002043",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-794cdb4818d644fb950addef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e4ac82810b81b45132459c17",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Amending decrees behind the Energy Decree art. 13.4.7/1 version from 21 March 2026: not archived, so transitional rules are unread.",
+            "Energy Decree art. 1.1.3, 127\u00b0 in versions before 13 August 2026: not archived.",
+            "Energiebesluit provisions on reporters' recognition conditions and on any use of the Government powers of art. 13.4.7/1: not read."
+          ],
+          "notes": "LR5 improvement 2026-12-25: split into lk-8a4d1789-3d32-43f0-b17a-0ff527914e45, lk-8bfdafae-308a-4750-ae2c-90497422f201, lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c and lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170; original marked SPLIT. No record in the corpus has a typed relationship to lk-8748ce22-93c8-4aee-b9c3-362b725f28fc.",
+          "successorIds": [
+            "lk-8a4d1789-3d32-43f0-b17a-0ff527914e45",
+            "lk-8bfdafae-308a-4750-ae2c-90497422f201",
+            "lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c",
+            "lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170"
+          ]
+        }
+      ]
+    },
+    "propositions": {
+      "lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa",
+        "kind": "deadline",
+        "title": "Energiebesluit art. 6.7.8, \u00a7 1, first, sixth and seventh paragraphs (version from 16 April 2026): for a public organisation that is the sole owner, emphyteutic lessee or holder of a building right, solar panels must be in service by 1 April 2026 on buildings connected to an offtake point with a gross electricity offtake of more than 250 MWh in calendar year 2021 or 2022, by 1 January of the fourth calendar year after a first exceedance of 250 MWh from 2023, and by 1 January of the fourth calendar year after an exceedance of 100 MWh from 2026, subject to 10% average-consumption exemptions; several such public organisations are bound jointly and severally",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-35c601bef69a7465d227c02c",
+            "versionId": "1536390",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Uiterlijk op 1 april 2026 worden fotovolta\u00efsche zonnepanelen in dienst genomen op de gebouwen die aangesloten zijn op een afnamepunt met een afgenomen brutohoeveelheid elektriciteit van meer dan 250 MWh tijdens het kalenderjaar 2021 of het kalenderjaar 2022."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-35c601bef69a7465d227c02c",
+            "versionId": "1536390",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Als op een afnamepunt de brutohoeveelheid elektriciteit pas vanaf het kalenderjaar 2023 meer dan 250 MWh bedraagt, worden uiterlijk op 1 januari van het vierde kalenderjaar dat volgt op het kalenderjaar waarin de afgenomen bruto hoeveelheid elektriciteit op een afnamepunt 250 MWh overschrijdt, fotovolta\u00efsche zonnepanelen in dienst genomen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-35c601bef69a7465d227c02c",
+            "versionId": "1536390",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Als op een afnamepunt de afgenomen brutohoeveelheid elektriciteit vanaf het kalenderjaar 2026 meer dan 100 MWh bedraagt, worden uiterlijk op 1 januari van het vierde kalenderjaar dat volgt op het kalenderjaar waarin de afgenomen brutohoeveelheid elektriciteit op een afnamepunt 100 MWh overschrijdt, fotovolta\u00efsche zonnepanelen in dienst genomen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-35c601bef69a7465d227c02c",
+            "versionId": "1536390",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "De verplichting, vermeld in het eerste en tweede lid, is niet van toepassing als het gemiddelde elektriciteitsverbruik van de drie voorafgaande kalenderjaren op het afnamepunt meer dan 10% lager is dan 250 MWh."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-35c601bef69a7465d227c02c",
+            "versionId": "1536390",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Als op een afnamepunt de afgenomen brutohoeveelheid elektriciteit vanaf het kalenderjaar 2026 meer dan 100 MWh bedraagt, is de verplichting om uiterlijk op 1 januari van het vierde kalenderjaar dat volgt op het kalenderjaar waarin het elektriciteitsverbruik op een afnamepunt 100 MWh overschrijdt, fotovolta\u00efsche zonnepanelen in dienst te nemen, niet van toepassing als het gemiddelde elektriciteitsverbruik van de drie kalenderjaren voorafgaand aan het kalenderjaar waarin de drempel, vermeld in het eerste lid, voor het eerst werd overschreden, op het afnamepunt meer dan 10% lager is dan 100 MWh."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-35c601bef69a7465d227c02c",
+            "versionId": "1536390",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "In afwijking van dit lid blijft de verplichting vermeld, in het eerste lid en tweede lid, van toepassing als er in minstens \u00e9\u00e9n van de drie kalenderjaren voorafgaand aan het kalenderjaar waarin de drempel, vermeld in het eerste lid, voor het eerst werd overschreden, op het afnamepunt geen elektriciteitsverbruik is."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-35c601bef69a7465d227c02c",
+            "versionId": "1536390",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "De verplichting, vermeld in het eerste en tweede lid, wordt opgelegd aan de publieke organisatie die respectievelijk de enige eigenaar, erfpachter of opstalhouder van de gebouwen is. Als meerdere publieke organisaties enige eigenaars, erfpachters of opstalhouders zijn van de gebouwen zijn ze in solidum ertoe gehouden om aan de verplichting te voldoen."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-a154499f549e6c2870b58841",
+            "versionId": "1471367",
+            "versionStart": "2023-06-24",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 6.7.2 tot en met 6.7.5 gelden de bepalingen in deze afdeling voor publieke organisaties als vermeld in artikel 7.7.3, \u00a71, derde lid, van het Energiedecreet van 8 mei 2009, die de enige eigenaars, erfpachters of opstalhouders zijn van de gebouwen achter het afnamepunt, vermeld in artikel 6.7.7, eerste lid."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-climate-various-provisions-2025-12-12",
+            "sourceSha256": "6f1dedd32998682e49b4c0d5895cce7843d943bbb465ed3bd376732bb61dc01a",
+            "passageId": "p-0bafbd0b0b0c446002e9ae33",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In artikel 6.7.8 van hetzelfde besluit, ingevoegd bij het besluit van de Vlaamse Regering van 17 februari 2023 en gewijzigd bij de besluiten van de Vlaamse Regering van 16 juni 2023, 3 mei 2024 en 2 mei 2025, worden de volgende wijzigingen aangebracht:"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-climate-various-provisions-2025-12-12",
+            "sourceSha256": "6f1dedd32998682e49b4c0d5895cce7843d943bbb465ed3bd376732bb61dc01a",
+            "passageId": "p-0bafbd0b0b0c446002e9ae33",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2\u00b0 in paragraaf 1, zesde lid worden de woorden \u201cvoorafgaande kalenderjaren\u201d telkens vervangen door de zinsnede \u201ckalenderjaren voorafgaand aan het kalenderjaar waarin de drempel, vermeld in het eerste lid, voor het eerst werd overschreden,\u201d;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-526ebff5237d81539f6cb1ae",
+            "versionId": "1536382",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "Voor de toepassing van dit hoofdstuk wordt als datum van indienstname van de installatie de datum bedoeld van de ontvankelijke en volledig verklaarde aanmelding van de operationele installatie aan de elektriciteitsnetbeheerder, aan de beheerder van het plaatselijk vervoersnet van elektriciteit, aan de elektriciteitstransmissienetbeheerder, aan de beheerder van gesloten distributienetten en aan de beheerders van de netten, vermeld in artikel 2, 41\u00b0 en 42\u00b0, van de federale Elektriciteitswet."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-526ebff5237d81539f6cb1ae",
+            "versionId": "1536382",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "Als de aanmelding zoals vermeld in dit lid, niet vereist is, geldt de datum van indienstname vermeld op de ontvankelijke melding aan de VREG als de datum van de indienstname van de installatie."
+          }
+        ],
+        "actor": {
+          "text": "A public organisation under Energy Decree art. 7.7.3, \u00a7 1, third paragraph, that is the sole owner, sole emphyteutic lessee (erfpachter) or sole holder of a building right (opstalhouder) of the buildings behind the offtake point; several public organisations that together are the sole holders are bound jointly and severally (in solidum).",
+          "evidenceIds": [
+            "e7",
+            "e8"
+          ]
+        },
+        "action": {
+          "text": "Have photovoltaic solar panels in service on the buildings connected to an offtake point (afnamepunt) whose gross electricity offtake exceeds the applicable threshold.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Thresholds per offtake point, each a strict exceedance: more than 250 MWh in calendar year 2021 or 2022; first more than 250 MWh from calendar year 2023; more than 100 MWh from calendar year 2026.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "250 MWh cohorts: the obligation does not apply if the average electricity consumption at the offtake point over the three calendar years before the calendar year in which the threshold of the first paragraph was first exceeded is more than 10% below 250 MWh. The Codex consolidation still reads 'the three preceding calendar years' in this sentence (e4), but art. 50, 2\u00b0 of the Flemish Government decree of 12 December 2025 replaces the words 'voorafgaande kalenderjaren' in art. 6.7.8, \u00a7 1, sixth paragraph, each time ('telkens') by 'kalenderjaren voorafgaand aan het kalenderjaar waarin de drempel, vermeld in het eerste lid, voor het eerst werd overschreden'; this record follows the amending act. 100 MWh cohort from 2026: the obligation does not apply if the average consumption of the three calendar years before the year in which the threshold was first exceeded is more than 10% below 100 MWh. In both cases it still applies if in at least one of the three calendar years before the year of first exceedance there was no electricity consumption at the offtake point.",
+            "evidenceIds": [
+              "e4",
+              "e5",
+              "e6",
+              "e9",
+              "e10"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "More than 250 MWh in 2021 or 2022: in service by 1 April 2026. First more than 250 MWh from 2023: by 1 January of the fourth calendar year after the year of exceedance. More than 100 MWh from 2026: by 1 January of the fourth calendar year after the year in which 100 MWh is exceeded. How the 100 MWh cohort relates to an offtake point that already exceeded 250 MWh (for example whether a deadline already running changes) is not stated in the text and is UNKNOWN.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "When panels count as in service (Energiebesluit art. 6.7.1, third paragraph, version from 8 January 2026): the date of the admissible and declared-complete notification of the operational installation to the electricity distribution system operator or the other network operators listed; where that notification is not required, the date of entry into service stated on the admissible notification to the VREG.",
+            "evidenceIds": [
+              "e11",
+              "e12"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "LR5 improvement 2026-12-24: split from lk-9d3139a2-6af2-41df-b9e0-57b037c4f972, which the Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-ade25fb89094ce3583c34134) found joined the Energy Decree art. 7.7.3, \u00a7 1 enabling power with the separate Energiebesluit deadlines of art. 6.7.3, \u00a7 1 and art. 6.7.8, \u00a7 1; the GPT-6.2 review chatgpt-p1-011-20261214-review (package lp-8c2642b5dfbeffa2bbfd0cad) asked for the version question and the full public right-holder scope. Quotations re-checked against the archived text. This record states art. 6.7.8, \u00a7 1, first, sixth and seventh paragraphs; the statutory thresholds are lk-10885ed8-e295-4d8f-9338-c00a6656ca4d and the general deadlines are lk-07983445-3234-4059-8f52-dec13f724d77.",
+          "LR5 improvement 2026-12-25: after the Opus final review claude-w25-rev-a (package lp-b1596bb418c51c2d51979892), the 250 MWh exemption no longer says the text leaves the reference years open: art. 50, 2\u00b0 of the archived Flemish Government decree of 12 December 2025 replaces 'voorafgaande kalenderjaren' each time in art. 6.7.8, \u00a7 1, sixth paragraph, while the Codex consolidations (version 1536390 and the consolidation valid on 7 January 2027) show that replacement only in the later sentences of that paragraph; the amending act is followed. Art. 95 of that decree leaves only art. 50, 4\u00b0 to a ministerial date and states no separate date for art. 50, 2\u00b0; the archived Codex rendering of art. 50 shows no dates, so the exact date from which the replacement applies is not stated in the archived text (UNKNOWN). Whether a later, unarchived amendment changed this sentence again is UNKNOWN. The art. 6.7.1, third paragraph, in-service date is added as timing. Quotations re-checked against the archived text.",
+          "Energiebesluit arts. 6.7.3 and 6.7.8 are archived only in the versions in force from 16 April 2026 (Codex 1536384 and 1536390); no future version is archived. The version in force on 1 April 2026, the first deadline, is not archived, so whether it set the same deadline and thresholds is UNKNOWN; do not use this record to judge compliance on dates before 16 April 2026.",
+          "Scope: art. 6.7.6 (lk-9934b851-0df1-4f09-87f4-30d6aff14bdf) applies this section, instead of arts. 6.7.2 to 6.7.5, only to public organisations that are the sole owners, emphyteutic lessees or holders of a building right; where a public organisation shares the buildings with a non-public holder, the general rule (lk-07983445-3234-4059-8f52-dec13f724d77) is the one to check.",
+          "Not stated here: the second paragraph (new deadline when the roof area at the offtake point grows or changes; threshold lowered to 100 MWh from 2026), the third to fifth paragraphs (ways and locations), the eighth paragraph (insolvency and the art. 6.7.10, \u00a7 2/2 deferral), \u00a7 2 (peak power) and the exceptions and deferrals of arts. 6.7.10 and 6.7.10/1. Art. 6.7.10/1 \u00a7 1 has materially different public-sector eligibility and start-percentage formulations; that interpretation stays UNKNOWN pending authoritative clarification.",
+          "Research proposition, not validated. Empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-9d3139a2-6af2-41df-b9e0-57b037c4f972",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: Energiebesluit art. 6.7.8, \u00a7 1 (public organisations as sole right holders, 250 MWh and 100 MWh cohorts)."
+          }
+        ]
+      },
+      "lk-8748ce22-93c8-4aee-b9c3-362b725f28fc": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-8748ce22-93c8-4aee-b9c3-362b725f28fc",
+        "kind": "reference",
+        "title": "EPB reporter examination and recognition sanctions",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+            "versionId": "1540877",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "\u00a7 1. Onverminderd artikel 13.4.7 kan het VEKA verslaggevers die herhaaldelijk fouten maken, verplichten om binnen een door het agentschap vastgestelde termijn te slagen voor een door of namens het agentschap georganiseerd examen. Verslaggevers die binnen deze termijn niet slagen voor dit examen, worden in hun activiteiten geschorst totdat zij alsnog slagen voor het examen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+            "versionId": "1540877",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Het VEKA kan tevens verslaggevers die blijk geven van kennelijke onbekwaamheid, die de erkenningsvoorwaarden niet naleven of die activiteiten uitvoeren die in strijd zijn met de bepalingen van artikel 11.1.6/1, \u00a7 1, tweede lid, schorsen in hun activiteiten, vermeld in dit decreet, voor een termijn die het VEKA zelf bepaalt, of de erkenning als verslaggever definitief intrekken. De Vlaamse Regering kan de gevallen bepalen waarbij vooraleer de schorsing van een verslaggever wordt opgeheven, hij dient te slagen voor een door of namens het VEKA georganiseerd examen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+            "versionId": "1540877",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Wanneer de verslaggever een rechtspersoon is, kan het VEKA de sanctie, vermeld in het eerste en tweede lid, opleggen aan \u00e9\u00e9n of meer van de natuurlijke personen, vermeld in artikel 1.1.3, 127\u00b0."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+            "versionId": "1540877",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering kan bijkomende voorwaarden koppelen aan de opheffing van een schorsing."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-5ab220046569b68baec21c40",
+            "versionId": "1312298",
+            "versionStart": "2017-03-30",
+            "versionEnd": "",
+            "quote": "Die verslaggever vervult zijn opdracht onafhankelijk, objectief en neutraal ten aanzien van de aangifteplichtige. Tijdens het contact met de aangifteplichtige onthoudt hij zich ervan commerci\u00eble voorstellen te doen met betrekking tot energieleveringen aan het gebouw of met betrekking tot de te realiseren maatregelen om te voldoen aan de EPB-eisen. De functie van verslaggever is onverenigbaar met het beroep van aannemer. Ieder mandaat, iedere functie of activiteit, al dan niet bezoldigd, in dienst van een aannemingsbedrijf is dan ook verboden. De verslaggever mag de als onverenigbaar aangemerkte handelingen niet rechtstreeks en evenmin onrechtstreeks of met een tussenpersoon verrichten."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-9c18a48977803fd916414ca1",
+            "versionId": "1540877",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "\u00a7 2. Binnen een termijn van dertig dagen na de betekening van de beslissing van het VEKA, kan de betrokken verslaggever bij wege van aangetekend schrijven met ontvangstbewijs beroep aantekenen bij de minister. De verslaggever kan vragen om gehoord te worden."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-9c18a48977803fd916414ca1",
+            "versionId": "1540877",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "De minister of zijn gemachtigde neemt een beslissing binnen een termijn van dertig dagen, die ingaat op de dag waarop het beroep is ontvangen."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-9c18a48977803fd916414ca1",
+            "versionId": "1540877",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Als de minister of zijn gemachtigde zijn beslissing niet heeft betekend binnen de in het vorige lid bepaalde termijn, wordt ervan uitgegaan dat het beroep werd ingewilligd."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-ce289a8c65f644aa07002043",
+            "versionId": "1547365",
+            "versionStart": "2026-08-13",
+            "versionEnd": "",
+            "quote": "127\u00b0 verslaggever: de natuurlijke persoon of de rechtspersoon die in het kader van de energieprestatieregelgeving energieadvies aan de aangifteplichtige verstrekt en die instaat voor de decretaal verplichte rapporteringen, vermeld in titel XI, hoofdstuk I;"
+          }
+        ],
+        "actor": {
+          "text": "EPB reporters (verslaggevers). Where the reporter is a legal person, VEKA may impose the sanction on one or more of 'de natuurlijke personen, vermeld in artikel 1.1.3, 127\u00b0'; the archived definition in art. 1.1.3, 127\u00b0 (version from 13 August 2026, the only archived version) defines the reporter as a natural or legal person and lists no natural persons, so who those natural persons are is UNKNOWN.",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e9"
+          ]
+        },
+        "action": {
+          "text": "Article 13.4.7/1, \u00a7 1 lets VEKA, without prejudice to art. 13.4.7, require reporters who repeatedly make errors to pass an examination organised by or for VEKA within a period VEKA sets; a reporter who does not pass within that period is suspended until passing. VEKA may also suspend, for a period it sets, or permanently withdraw the recognition of reporters who show manifest incompetence, do not comply with the recognition conditions, or carry out activities contrary to art. 11.1.6/1, \u00a7 1, second paragraph. The Flemish Government may set cases in which a suspended reporter must pass an examination before the suspension is lifted, and may attach additional conditions to lifting a suspension.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e4",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Art. 11.1.6/1, \u00a7 1, second paragraph, which the withdrawal ground refers to: the reporter performs the assignment independently, objectively and neutrally towards the declarant; makes no commercial proposals on energy supply to the building or on the measures to meet the EPB requirements; the function is incompatible with the profession of contractor, so any mandate, function or activity, paid or unpaid, in the service of a contracting firm is prohibited; and the reporter may not carry out the incompatible acts directly, indirectly or through an intermediary.",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Appeal (art. 13.4.7/1, \u00a7 2): within thirty days after service (betekening) of VEKA's decision, the reporter may appeal to the minister by registered letter with acknowledgement of receipt and may ask to be heard. The minister or delegate decides within thirty days from the day the appeal is received; if no decision is served within that period, the appeal is deemed granted.",
+            "evidenceIds": [
+              "e6",
+              "e7",
+              "e8"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "P1-011 package rq-fa5b756d52c7318f0a36359912d42929. Archived Codex versions beginning 21 March 2026; verify authentic current text and commencement.",
+          "LR5 improvement 2026-12-24: after the GPT-6.2 review chatgpt-p1-011-20261214-review (package lp-65da40f019b03f4cffed1424) and the Opus reviews claude-w25-rev-a and claude-w25-rev-b (package lp-ade25fb89094ce3583c34134), the actor now says that the natural persons named through art. 1.1.3, 127\u00b0 cannot be identified from the archived definition (UNKNOWN), the art. 11.1.6/1, \u00a7 1, second paragraph incompatibilities are stated as a condition, and the \u00a7 2 appeal is added as timing. Quotations re-checked against the archived text.",
+          "Art. 1.1.3 is archived only in the version from 13 August 2026; earlier wordings of 127\u00b0 and the amendment history of the cross-reference are not archived (UNKNOWN). Energiebesluit art. 11.2.8 (version from 20 July 2026) adds that a suspended reporter loses access to the energy-performance database except read access to their own start declarations and EPB declarations; it is not stated as a claim here. Recognition conditions in the Energiebesluit were not read for this record.",
+          "The addressee is the recognised reporter, not the contractor: art. 11.1.6/1, \u00a7 1 makes the reporter function incompatible with the profession of contractor. Do not apply this record to ordinary construction contractors.",
+          "Independent review required. No executable rule; empty collections do not imply absence.",
+          "LR5 improvement 2026-12-25: split into lk-8a4d1789-3d32-43f0-b17a-0ff527914e45 (\u00a7 1, first paragraph: examination after repeated errors, with the legal-person rule), lk-8bfdafae-308a-4750-ae2c-90497422f201 (\u00a7 1, second paragraph, first sentence: suspension or withdrawal with the art. 11.1.6/1 incompatibilities, with the legal-person rule), lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c (\u00a7 1, second paragraph, second sentence, and fourth paragraph: Flemish Government powers on lifting a suspension) and lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170 (\u00a7 2: appeal to the minister and deemed grant), each titled with article, paragraph and version. This record keeps its original meaning and history and is no longer the record to cite."
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining independently amendable rules of Energy Decree art. 13.4.7/1 with different triggers, actors and consequences (examination after repeated errors; suspension or withdrawal; Flemish Government powers on lifting a suspension; appeal to the minister); both Opus final reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b1596bb418c51c2d51979892) asked for a split. Original meaning and history are kept.",
+          "successorIds": [
+            "lk-8a4d1789-3d32-43f0-b17a-0ff527914e45",
+            "lk-8bfdafae-308a-4750-ae2c-90497422f201",
+            "lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c",
+            "lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170"
+          ]
+        }
+      },
+      "lk-8a4d1789-3d32-43f0-b17a-0ff527914e45": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-8a4d1789-3d32-43f0-b17a-0ff527914e45",
+        "kind": "reference",
+        "title": "Energy Decree art. 13.4.7/1, \u00a7 1, first and third paragraphs (version from 21 March 2026): VEKA may require an EPB reporter who repeatedly makes errors to pass an examination organised by or for VEKA within a period VEKA sets; a reporter who does not pass within that period is suspended until passing; for a legal-person reporter the sanction may be imposed on natural persons referred to in art. 1.1.3, 127\u00b0",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+            "versionId": "1540877",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "\u00a7 1. Onverminderd artikel 13.4.7 kan het VEKA verslaggevers die herhaaldelijk fouten maken, verplichten om binnen een door het agentschap vastgestelde termijn te slagen voor een door of namens het agentschap georganiseerd examen. Verslaggevers die binnen deze termijn niet slagen voor dit examen, worden in hun activiteiten geschorst totdat zij alsnog slagen voor het examen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+            "versionId": "1540877",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Wanneer de verslaggever een rechtspersoon is, kan het VEKA de sanctie, vermeld in het eerste en tweede lid, opleggen aan \u00e9\u00e9n of meer van de natuurlijke personen, vermeld in artikel 1.1.3, 127\u00b0."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-ce289a8c65f644aa07002043",
+            "versionId": "1547365",
+            "versionStart": "2026-08-13",
+            "versionEnd": "",
+            "quote": "127\u00b0 verslaggever: de natuurlijke persoon of de rechtspersoon die in het kader van de energieprestatieregelgeving energieadvies aan de aangifteplichtige verstrekt en die instaat voor de decretaal verplichte rapporteringen, vermeld in titel XI, hoofdstuk I;"
+          }
+        ],
+        "actor": {
+          "text": "VEKA, as to EPB reporters (verslaggevers) who repeatedly make errors. Where the reporter is a legal person, VEKA may impose the sanction on one or more of 'de natuurlijke personen, vermeld in artikel 1.1.3, 127\u00b0' (art. 13.4.7/1, \u00a7 1, third paragraph); the archived definition in art. 1.1.3, 127\u00b0 (version from 13 August 2026, the only archived version) defines the reporter as a natural or legal person and lists no natural persons, so who those natural persons are is UNKNOWN.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Without prejudice to art. 13.4.7, VEKA may require a reporter who repeatedly makes errors to pass, within a period set by VEKA, an examination organised by or on behalf of VEKA. A reporter who does not pass the examination within that period is suspended in their activities until they pass it.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The period for passing the examination is the one VEKA sets; the suspension lasts until the reporter passes the examination. The text sets no length for either.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "LR5 improvement 2026-12-25: split from lk-8748ce22-93c8-4aee-b9c3-362b725f28fc, which the Opus final reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b1596bb418c51c2d51979892) found joined independently amendable rules of Energy Decree art. 13.4.7/1. Successors: lk-8a4d1789-3d32-43f0-b17a-0ff527914e45 (\u00a7 1, first paragraph: examination after repeated errors), lk-8bfdafae-308a-4750-ae2c-90497422f201 (\u00a7 1, second paragraph, first sentence: suspension or withdrawal), lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c (\u00a7 1, second paragraph, second sentence, and fourth paragraph: Flemish Government powers on lifting a suspension) and lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170 (\u00a7 2: appeal to the minister). Quotations copied from the original and re-checked against the archived text.",
+          "Not stated here: the suspension and withdrawal grounds of the second paragraph (lk-8bfdafae-308a-4750-ae2c-90497422f201), the Flemish Government powers on lifting a suspension (lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c) and the appeal of \u00a7 2 (lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170). What counts as 'herhaaldelijk fouten maken' is not defined in the passages read (UNKNOWN).",
+          "Art. 1.1.3 is archived only in the version from 13 August 2026; earlier wordings of 127\u00b0 are not archived (UNKNOWN). The amending decrees behind the art. 13.4.7/1 version from 21 March 2026 are not archived, so their transitional rules were not read. Recognition conditions in the Energiebesluit were not read for this record.",
+          "The addressee is the recognised reporter, not the contractor: art. 11.1.6/1, \u00a7 1 makes the reporter function incompatible with the profession of contractor. Do not apply this record to ordinary construction contractors.",
+          "Independent review required. No executable rule; empty collections do not imply absence."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-8748ce22-93c8-4aee-b9c3-362b725f28fc",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: Energy Decree art. 13.4.7/1, \u00a7 1, first paragraph (examination after repeated errors), with the third-paragraph legal-person rule."
+          }
+        ]
+      },
+      "lk-8bfdafae-308a-4750-ae2c-90497422f201": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-8bfdafae-308a-4750-ae2c-90497422f201",
+        "kind": "reference",
+        "title": "Energy Decree art. 13.4.7/1, \u00a7 1, second paragraph, first sentence, and third paragraph (version from 21 March 2026): VEKA may suspend, for a period it sets, or permanently withdraw the recognition of an EPB reporter who shows manifest incompetence, does not comply with the recognition conditions or acts contrary to art. 11.1.6/1, \u00a7 1, second paragraph; for a legal-person reporter the sanction may be imposed on natural persons referred to in art. 1.1.3, 127\u00b0",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+            "versionId": "1540877",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Het VEKA kan tevens verslaggevers die blijk geven van kennelijke onbekwaamheid, die de erkenningsvoorwaarden niet naleven of die activiteiten uitvoeren die in strijd zijn met de bepalingen van artikel 11.1.6/1, \u00a7 1, tweede lid, schorsen in hun activiteiten, vermeld in dit decreet, voor een termijn die het VEKA zelf bepaalt, of de erkenning als verslaggever definitief intrekken."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+            "versionId": "1540877",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Wanneer de verslaggever een rechtspersoon is, kan het VEKA de sanctie, vermeld in het eerste en tweede lid, opleggen aan \u00e9\u00e9n of meer van de natuurlijke personen, vermeld in artikel 1.1.3, 127\u00b0."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-5ab220046569b68baec21c40",
+            "versionId": "1312298",
+            "versionStart": "2017-03-30",
+            "versionEnd": "",
+            "quote": "Die verslaggever vervult zijn opdracht onafhankelijk, objectief en neutraal ten aanzien van de aangifteplichtige. Tijdens het contact met de aangifteplichtige onthoudt hij zich ervan commerci\u00eble voorstellen te doen met betrekking tot energieleveringen aan het gebouw of met betrekking tot de te realiseren maatregelen om te voldoen aan de EPB-eisen. De functie van verslaggever is onverenigbaar met het beroep van aannemer. Ieder mandaat, iedere functie of activiteit, al dan niet bezoldigd, in dienst van een aannemingsbedrijf is dan ook verboden. De verslaggever mag de als onverenigbaar aangemerkte handelingen niet rechtstreeks en evenmin onrechtstreeks of met een tussenpersoon verrichten."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-ce289a8c65f644aa07002043",
+            "versionId": "1547365",
+            "versionStart": "2026-08-13",
+            "versionEnd": "",
+            "quote": "127\u00b0 verslaggever: de natuurlijke persoon of de rechtspersoon die in het kader van de energieprestatieregelgeving energieadvies aan de aangifteplichtige verstrekt en die instaat voor de decretaal verplichte rapporteringen, vermeld in titel XI, hoofdstuk I;"
+          }
+        ],
+        "actor": {
+          "text": "VEKA, as to EPB reporters (verslaggevers). Where the reporter is a legal person, VEKA may impose the sanction on one or more of 'de natuurlijke personen, vermeld in artikel 1.1.3, 127\u00b0' (art. 13.4.7/1, \u00a7 1, third paragraph); the archived definition in art. 1.1.3, 127\u00b0 (version from 13 August 2026, the only archived version) defines the reporter as a natural or legal person and lists no natural persons, so who those natural persons are is UNKNOWN.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "VEKA may also suspend in their activities under the decree, for a period VEKA itself sets, or permanently withdraw the recognition of, reporters who show manifest incompetence, who do not comply with the recognition conditions, or who carry out activities contrary to art. 11.1.6/1, \u00a7 1, second paragraph.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Art. 11.1.6/1, \u00a7 1, second paragraph, which the third ground refers to: the reporter performs the assignment independently, objectively and neutrally towards the declarant; makes no commercial proposals on energy supply to the building or on the measures to meet the EPB requirements; the function is incompatible with the profession of contractor, so any mandate, function or activity, paid or unpaid, in the service of a contracting firm is prohibited; and the reporter may not carry out the incompatible acts directly, indirectly or through an intermediary.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The length of a suspension is the period VEKA itself sets; a withdrawal is permanent ('definitief').",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "LR5 improvement 2026-12-25: split from lk-8748ce22-93c8-4aee-b9c3-362b725f28fc, which the Opus final reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b1596bb418c51c2d51979892) found joined independently amendable rules of Energy Decree art. 13.4.7/1. Successors: lk-8a4d1789-3d32-43f0-b17a-0ff527914e45 (\u00a7 1, first paragraph: examination after repeated errors), lk-8bfdafae-308a-4750-ae2c-90497422f201 (\u00a7 1, second paragraph, first sentence: suspension or withdrawal), lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c (\u00a7 1, second paragraph, second sentence, and fourth paragraph: Flemish Government powers on lifting a suspension) and lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170 (\u00a7 2: appeal to the minister). Quotations copied from the original and re-checked against the archived text.",
+          "Not stated here: the examination after repeated errors (lk-8a4d1789-3d32-43f0-b17a-0ff527914e45), the Flemish Government powers to require an examination or set further conditions before a suspension is lifted (lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c) and the appeal of \u00a7 2 (lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170).",
+          "Art. 1.1.3 is archived only in the version from 13 August 2026; earlier wordings of 127\u00b0 are not archived (UNKNOWN). The amending decrees behind the art. 13.4.7/1 version from 21 March 2026 are not archived, so their transitional rules were not read. Recognition conditions in the Energiebesluit were not read for this record.",
+          "The addressee is the recognised reporter, not the contractor: art. 11.1.6/1, \u00a7 1 makes the reporter function incompatible with the profession of contractor. Do not apply this record to ordinary construction contractors.",
+          "Independent review required. No executable rule; empty collections do not imply absence."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-8748ce22-93c8-4aee-b9c3-362b725f28fc",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: Energy Decree art. 13.4.7/1, \u00a7 1, second paragraph, first sentence (suspension or withdrawal), with the third-paragraph legal-person rule."
+          }
+        ]
+      },
+      "lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c",
+        "kind": "reference",
+        "title": "Energy Decree art. 13.4.7/1, \u00a7 1, second paragraph, second sentence, and fourth paragraph (version from 21 March 2026): the Flemish Government may set the cases in which a suspended EPB reporter must pass an examination organised by or for VEKA before the suspension is lifted, and may attach additional conditions to lifting a suspension",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+            "versionId": "1540877",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering kan de gevallen bepalen waarbij vooraleer de schorsing van een verslaggever wordt opgeheven, hij dient te slagen voor een door of namens het VEKA georganiseerd examen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+            "versionId": "1540877",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering kan bijkomende voorwaarden koppelen aan de opheffing van een schorsing."
+          }
+        ],
+        "actor": {
+          "text": "The Flemish Government (delegated power), as to suspended EPB reporters (verslaggevers).",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "The Flemish Government may determine the cases in which, before the suspension of a reporter is lifted, the reporter must pass an examination organised by or on behalf of VEKA, and may attach additional conditions to the lifting of a suspension.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "LR5 improvement 2026-12-25: split from lk-8748ce22-93c8-4aee-b9c3-362b725f28fc, which the Opus final reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b1596bb418c51c2d51979892) found joined independently amendable rules of Energy Decree art. 13.4.7/1. Successors: lk-8a4d1789-3d32-43f0-b17a-0ff527914e45 (\u00a7 1, first paragraph: examination after repeated errors), lk-8bfdafae-308a-4750-ae2c-90497422f201 (\u00a7 1, second paragraph, first sentence: suspension or withdrawal), lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c (\u00a7 1, second paragraph, second sentence, and fourth paragraph: Flemish Government powers on lifting a suspension) and lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170 (\u00a7 2: appeal to the minister). Quotations copied from the original and re-checked against the archived text.",
+          "This is an enabling power; whether and how the Flemish Government has used it was not read (the Energiebesluit provisions on reporters were not read for this record), so the cases and conditions are UNKNOWN. The text speaks of 'de schorsing van een verslaggever' without naming which suspensions; the suspensions provided in \u00a7 1 are those of lk-8a4d1789-3d32-43f0-b17a-0ff527914e45 and lk-8bfdafae-308a-4750-ae2c-90497422f201. The appeal is lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170.",
+          "The amending decrees behind the art. 13.4.7/1 version from 21 March 2026 are not archived, so their transitional rules were not read.",
+          "The addressee is the recognised reporter, not the contractor: art. 11.1.6/1, \u00a7 1 makes the reporter function incompatible with the profession of contractor. Do not apply this record to ordinary construction contractors.",
+          "Independent review required. No executable rule; empty collections do not imply absence."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-8748ce22-93c8-4aee-b9c3-362b725f28fc",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: Energy Decree art. 13.4.7/1, \u00a7 1, second paragraph, second sentence, and fourth paragraph (Flemish Government powers on lifting a suspension)."
+          }
+        ]
+      },
+      "lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170",
+        "kind": "deadline",
+        "title": "Energy Decree art. 13.4.7/1, \u00a7 2 (version from 21 March 2026): within thirty days after service of the VEKA decision, the EPB reporter concerned may appeal to the minister by registered letter with acknowledgement of receipt and may ask to be heard; the minister or delegate decides within thirty days from receipt of the appeal, failing which the appeal is deemed granted",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-9c18a48977803fd916414ca1",
+            "versionId": "1540877",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "\u00a7 2. Binnen een termijn van dertig dagen na de betekening van de beslissing van het VEKA, kan de betrokken verslaggever bij wege van aangetekend schrijven met ontvangstbewijs beroep aantekenen bij de minister. De verslaggever kan vragen om gehoord te worden."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-9c18a48977803fd916414ca1",
+            "versionId": "1540877",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "De minister of zijn gemachtigde neemt een beslissing binnen een termijn van dertig dagen, die ingaat op de dag waarop het beroep is ontvangen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-9c18a48977803fd916414ca1",
+            "versionId": "1540877",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Als de minister of zijn gemachtigde zijn beslissing niet heeft betekend binnen de in het vorige lid bepaalde termijn, wordt ervan uitgegaan dat het beroep werd ingewilligd."
+          }
+        ],
+        "actor": {
+          "text": "The EPB reporter (verslaggever) concerned by a VEKA decision, as appellant; the minister or the minister's delegate, as the authority deciding the appeal.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "The reporter concerned may appeal against the VEKA decision to the minister by registered letter with acknowledgement of receipt, and may ask to be heard. The minister or delegate decides on the appeal.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Appeal within thirty days after service (betekening) of the VEKA decision. The minister or delegate decides within thirty days, starting on the day the appeal is received; if no decision is served within that period, the appeal is deemed granted.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "LR5 improvement 2026-12-25: split from lk-8748ce22-93c8-4aee-b9c3-362b725f28fc, which the Opus final reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b1596bb418c51c2d51979892) found joined independently amendable rules of Energy Decree art. 13.4.7/1. Successors: lk-8a4d1789-3d32-43f0-b17a-0ff527914e45 (\u00a7 1, first paragraph: examination after repeated errors), lk-8bfdafae-308a-4750-ae2c-90497422f201 (\u00a7 1, second paragraph, first sentence: suspension or withdrawal), lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c (\u00a7 1, second paragraph, second sentence, and fourth paragraph: Flemish Government powers on lifting a suspension) and lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170 (\u00a7 2: appeal to the minister). Quotations copied from the original and re-checked against the archived text.",
+          "\u00a7 2 speaks of 'de beslissing van het VEKA' without naming the decisions; the decisions VEKA takes under \u00a7 1 of the same article are those of lk-8a4d1789-3d32-43f0-b17a-0ff527914e45 and lk-8bfdafae-308a-4750-ae2c-90497422f201, and whether \u00a7 2 also covers other VEKA decisions is not stated (UNKNOWN). Whether an appeal suspends the decision is not stated in the text (UNKNOWN).",
+          "The amending decrees behind the art. 13.4.7/1 version from 21 March 2026 are not archived, so their transitional rules were not read.",
+          "The addressee is the recognised reporter, not the contractor. Do not apply this record to ordinary construction contractors.",
+          "Independent review required. No executable rule; empty collections do not imply absence."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-8748ce22-93c8-4aee-b9c3-362b725f28fc",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: Energy Decree art. 13.4.7/1, \u00a7 2 (appeal to the minister, deemed grant)."
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "3e3301e8bc976b9852b3a0fb1ae41d395d1d1e05",
+  "createdAt": "2026-12-25T05:23:00Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
