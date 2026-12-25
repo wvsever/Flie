@@ -39,6 +39,22 @@ test('the office records a day of travel, downloads the month and corrects it', 
     .click();
   await expect(page.getByRole('status')).toContainText('Removed for Robin Worker (demo)');
   await expect(page.getByText('No travel recorded for this month.')).toBeVisible();
+
+  // The same trip for a second person of the crew, in one go.
+  await form.getByText('Same for others of the crew (0 chosen)').click();
+  const other = form.getByRole('checkbox').first();
+  await other.check();
+  await expect(form.getByText('Same for others of the crew (1 chosen)')).toBeVisible();
+  await expectNoAxeViolations(page);
+  await form.getByRole('button', { name: 'Record' }).click();
+  await expect(page.getByRole('status')).toContainText(/Recorded for Robin Worker \(demo\) and /);
+  const remove = page.getByRole('button', { name: /^Remove for / });
+  await expect(remove).toHaveCount(2);
+  await page.screenshot({ path: 'test-results/travel-crew.png', fullPage: true });
+  await remove.first().click();
+  await expect(remove).toHaveCount(1);
+  await remove.first().click();
+  await expect(page.getByText('No travel recorded for this month.')).toBeVisible();
 });
 
 // The choice is one row for the whole company, which other tests save at the same time, so the

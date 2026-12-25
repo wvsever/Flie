@@ -6219,6 +6219,7 @@ export const pagesEn = {
   'travelDays.on': '{value}, on {date}',
   'travelDays.empty': 'No travel recorded for this month.',
   'travelDays.download': 'Download this month (CSV)',
+  'travelDays.crewHint': 'Tick only who travelled the same way and the same distance.',
   'travelDays.roleTaken':
     'This worker already has kilometres for that day and way of travelling. Remove them first to correct them.',
   'travelDays.future': 'Choose today or an earlier day: only kilometres really travelled count.',
@@ -7025,6 +7026,9 @@ export const pagesEn = {
   'payRecords.timeHint': 'In hours, such as 1:30 or 1.5. Only the time that work really took.',
   'payRecords.badTime': 'Enter the time in hours, such as 1:30 or 1.5, at most 24.',
   'payRecords.future': 'Choose today or an earlier day: only time really worked counts.',
+  'payRecords.crew': 'Same for others of the crew ({count} chosen)',
+  'payRecords.crewHint': 'Tick only who did the same work for the same time.',
+  'payRecords.crewTaken': 'Not recorded for {names}: they already have an entry for that day.',
   'payRecords.kindTaken':
     'This worker already has a time for that work on that day. Remove it first to correct it.',
   'payRecords.value': '{time} hours, {percent}: {work}',

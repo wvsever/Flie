@@ -6337,6 +6337,7 @@ export const pagesNl: PageMessages = {
   'travelDays.on': '{value}, op {date}',
   'travelDays.empty': 'Geen verplaatsingen vastgelegd voor deze maand.',
   'travelDays.download': 'Deze maand downloaden (CSV)',
+  'travelDays.crewHint': 'Vink alleen aan wie zich op dezelfde manier en even ver verplaatste.',
   'travelDays.roleTaken':
     'Deze werknemer heeft al kilometers voor die dag en vervoerswijze. Verwijder die eerst om ze te verbeteren.',
   'travelDays.future':
@@ -7162,6 +7163,9 @@ export const pagesNl: PageMessages = {
   'payRecords.timeHint': 'In uren, zoals 1:30 of 1,5. Alleen de tijd die dat werk echt duurde.',
   'payRecords.badTime': 'Geef de tijd in uren, zoals 1:30 of 1,5, hoogstens 24.',
   'payRecords.future': 'Kies vandaag of een eerdere dag: alleen echt gewerkte tijd telt.',
+  'payRecords.crew': 'Hetzelfde voor anderen van de ploeg ({count} gekozen)',
+  'payRecords.crewHint': 'Vink alleen aan wie hetzelfde werk even lang deed.',
+  'payRecords.crewTaken': 'Niet vastgelegd voor {names}: voor die dag staat er al iets.',
   'payRecords.kindTaken':
     'Deze arbeider heeft die dag al een tijd voor dat werk. Verwijder die eerst om te verbeteren.',
   'payRecords.value': '{time} uur, {percent}: {work}',
