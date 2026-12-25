@@ -1,0 +1,2493 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-357a7951-87e9-49a4-9e09-ef73ae12112d",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2671,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-852e22a30b892bdcbc8c53d0",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp"
+      },
+      "baseCommit": "a96b335ee1285e5d052a61a11f638d280db6aaae",
+      "startedAt": "2026-12-25T04:16:55Z",
+      "completedAt": "2026-12-25T04:34:27Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-space-heater-energy-labelling-regulation-811-2013",
+          "sourceSha256": "bdf48f3ac81f3ac1756006f8a36cbaa13f4a6ea65ed7b72f57fc0e06c9a24ede"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        },
+        {
+          "sourceId": "flemish-heritage-decree-2013",
+          "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+        },
+        {
+          "sourceId": "flemish-heritage-government-decree-2014",
+          "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+        },
+        {
+          "sourceId": "mvp-contractor-information-sheet",
+          "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0"
+        },
+        {
+          "sourceId": "mvp-guidance-heat-pump",
+          "sourceSha256": "840fbfe8fcc41bf6598ee81beb3733b38d4657c00146e65073452fb38ede7f26"
+        },
+        {
+          "sourceId": "mvp-technical-ministerial-decree-2026",
+          "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436"
+        }
+      ],
+      "assigned": [
+        "lk-0390e07c-5232-4cca-9e3f-e27be4a882da",
+        "lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2",
+        "lk-48fa3b47-2d7b-48cf-835a-8be8b71e26a4",
+        "lk-496e5b3c-98a7-422e-bb49-086c469c521a",
+        "lk-4baedb0c-4cdc-44a7-a8c0-112f40c34b72",
+        "lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1",
+        "lk-c9cb0632-ec43-47af-bb9a-64318653bf61"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-0390e07c-5232-4cca-9e3f-e27be4a882da",
+          "inputSha256": "319a1a68c16060afb1b407bc9ac3c7dd002c06a8dd98881520bdd20eb39c4af0",
+          "outputSha256": "a897c2739008a793a859a5b050e7e118d31f9b73f573496b7fab4c8f1f35132d",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "[Opus claude-w25-rev-a f1] Art. 5.4.7 sits in Onderafdeling 3 'Verplichtingen aangestelde erkende archeoloog - Archeologisch vooronderzoek met ingreep in de bodem' of Afdeling 4 (permit-related investigation before the permit application); the duty-holder is the recognised archaeologist appointed by the initiator, not any person carrying out the investigation. The parallel rule for the deferred route is art. 5.4.15 (execution per the archeologienota of which akte was taken).",
+              "proposedCorrection": "Name the recognised archaeologist appointed by the initiator (scope Afdeling 4, Onderafdeling 3, pre-permit route with a toelating under art. 5.4.6) and note that art. 5.4.15 governs the deferred route.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified: art. 5.4.7 sits in chapter 5, section 4, subsection 3 'Verplichtingen aangestelde erkende archeoloog - Archeologisch vooronderzoek met ingreep in de bodem' (Codex table of contents of the archived consolidation), and art. 5.4.6, \u00a7 1 reads 'De door de initiatiefnemer aangestelde erkende archeoloog vraagt ... een toelating om een archeologisch vooronderzoek met ingreep in de bodem uit te voeren' (e2). The actor is now that archaeologist; the deferred route of art. 5.4.15 ('overeenkomstig de uitvoeringswijze in de archeologienota waarvan akte is genomen', e4) is stated as an exception pointing to lk-519ad82b-347a-4eb1-9c5e-e2c31aa89fa0.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e4",
+                "p-ef9588df22ca4bfffe325d9b",
+                "p-5851df158ca50db84d3e2603"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "[GPT-6.2 chatgpt-p1-015-20261213-1823 f1] Art. 5.4.7 is in the ordinary authorization route under subsection 3; Art. 5.4.5 directs impossible or legally/economically/socially undesirable pre-application intrusive investigations to subsection 7, where Art. 5.4.15 governs the method in the acknowledged archaeological note. Unqualified actor/action can wrongly require the application method for deferred investigations.",
+              "proposedCorrection": "Limit to the Art. 5.4.6\u20137 ordinary route in permit-related archaeological investigation and explicitly cross-reference Art. 5.4.5/12\u201315 for the deferred route; do not extend to scientific investigations.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified: art. 5.4.5 reads 'Als het onmogelijk of juridisch, economisch of maatschappelijk onwenselijk is om voorafgaand aan het aanvragen van de omgevingsvergunning ... een archeologisch vooronderzoek met ingreep in de bodem uit te voeren, meldt de erkende archeoloog ... een archeologienota overeenkomstig onderafdeling 7 en volgt verder de procedure omschreven in die onderafdeling' (e3), and art. 5.4.15 sets the deferred execution rule (e4). A condition now limits the record to the art. 5.4.6 authorisation route before the permit application (e2, e3) and an exception sends the subsection 7 route to art. 5.4.15 (lk-519ad82b); a limitation excludes investigations with a view to scientific questions (art. 5.5.3, own authorisation).",
+              "resolutionEvidence": [
+                "e2",
+                "e3",
+                "e4",
+                "p-78768a8689465dd99a200a69",
+                "p-5851df158ca50db84d3e2603",
+                "p-636a94780f1e57aa28ec3c07"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-fa4777b5085532e6885425d3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ef9588df22ca4bfffe325d9b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-78768a8689465dd99a200a69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5851df158ca50db84d3e2603",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-01b6023c81f23857cc107057",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 5.4.6, \u00a7 2"
+            },
+            {
+              "passageId": "p-b00934c8434ed57c31128115",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 5.4.12"
+            },
+            {
+              "passageId": "p-636a94780f1e57aa28ec3c07",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 5.5.3, \u00a7 1"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of the Onroerenderfgoeddecreet, the Government decree of 16 May 2014 and their amending acts: not archived; only the Codex Vlaanderen consolidations were read.",
+            "Code of good practice (code van goede praktijk) under art. 5.3.1: not archived, not read."
+          ],
+          "notes": "Actor and scope corrected to the art. 5.4.6 authorisation route; the deferred route (arts. 5.4.5, 5.4.15) is an exception pointing to lk-519ad82b. Twin with the same actor wording ('Party carrying out ...'): lk-519ad82b-347a-4eb1-9c5e-e2c31aa89fa0 (unassigned, not edited).",
+          "changeKind": "SUBSTANTIVE"
+        },
+        {
+          "propositionId": "lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2",
+          "inputSha256": "6d43f545b157e70347a6012e0e9914bb2fe360715d4659eab5a57a88ab3f4c6f",
+          "outputSha256": "39fcf7ade2fa075d8803a4640e3ca8bd79f996a085622a64f2ff946fb55442ba",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e3"
+              ],
+              "explanation": "[Opus claude-w25-rev-a f1] The same sheet section (passage p-80f5a5893488f50f5bd450a2) states 'U bent als aannemer verplicht het aannemersattest te ondertekenen of af te stempelen, anders is het niet geldig', and the binding ministerial decree of 25 February 2026 (art. 2, 1\u00b0, i); art. 3, 1\u00b0, h) etc.) requires the file to contain 'het door de aannemer ingevulde en ondertekende attest'. The record tells the contractor only to fill in and hand over the certificate, omitting the signature or stamp on which its validity depends.",
+              "proposedCorrection": "Add to the action or a condition: the contractor must sign or stamp the certificate, otherwise it is not valid (sheet, guidance); the binding decree requires a certificate filled in and signed by the contractor. Cite passage p-80f5a5893488f50f5bd450a2 and, for the binding rule, art. 2-3 of the ministerial decree of 25 February 2026.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified in the sheet (p-80f5a5893488f50f5bd450a2): 'U bent als aannemer verplicht het aannemersattest te ondertekenen of af te stempelen, anders is het niet geldig.' (e10, now in the action, as guidance). Binding cross-reference added as a condition from the ministerial decree of 25 February 2026, version from 1 March 2026: art. 2, 1\u00b0, i) 'het door de aannemer ingevulde en ondertekende attest' (e11, heat pumps) and 2\u00b0, c) (e12, heat pump boilers). Art. 3 and the other categories of works were not read, which the condition says.",
+              "resolutionEvidence": [
+                "e10",
+                "e11",
+                "e12",
+                "p-80f5a5893488f50f5bd450a2",
+                "p-0606e474f00fe97d63a01b4a",
+                "p-64acc00a6cb6cabdeb957933"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "evidenceIds": [
+                "e2"
+              ],
+              "explanation": "[Opus claude-w25-rev-a f2] Quote e2 stops at 'maar'; the clause supporting 'the contractor may support the customer' ('waarbij u uw klant kunt ondersteunen') is not quoted.",
+              "proposedCorrection": "Extend e2 to include 'waarbij u uw klant kunt ondersteunen'.",
+              "rootCause": "EXTRACTION",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Quotation e2 now runs to 'maar\\nwaarbij u uw klant kunt ondersteunen.' (lines 37-38 of PDF page 2), supporting the condition that the contractor may support the customer.",
+              "resolutionEvidence": [
+                "e2",
+                "p-6d43f853bcb9d9c7fe0c44c9"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-b f1] The same sheet (p-80f5a5893488f50f5bd450a2) states that the contractor must sign or stamp the certificate or it is not valid, and the binding ministerial decree of 25 February 2026, art. 2, 1\u00b0, i) (p-0606e474f00fe97d63a01b4a) refers to the certificate 'door de aannemer ingevulde en ondertekende'; the record omits the signature.",
+              "proposedCorrection": "Add that the contractor signs or stamps the certificate (sheet), with the binding cross-reference to the decree's signed contractor certificate for heat pumps.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Same correction as f1: the signature or stamp (sheet, e10) is in the action, and the decree's 'door de aannemer ingevulde en ondertekende' certificate (art. 2, 1\u00b0, i) and 2\u00b0, c), e11, e12) is a binding cross-reference.",
+              "resolutionEvidence": [
+                "e10",
+                "e11",
+                "e12"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-80f5a5893488f50f5bd450a2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5ab7db4e0789ee47e0ddde69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9cfea8d849d31da31e8a450b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-617bd647639864e56b3e205a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0606e474f00fe97d63a01b4a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-64acc00a6cb6cabdeb957933",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Ministerial decree of 25 February 2026, art. 3 and the provisions for categories of works other than heat pumps and heat pump boilers: not read for this item.",
+            "The certificate forms linked by URL in the sheet were not compared with the sheet for this item; whether the sheet published 1 June 2026 is still current was not verified."
+          ],
+          "notes": "Signature or stamp requirement added (guidance) with the binding cross-reference to the signed contractor certificate for heat pumps and heat pump boilers; quotation e2 completed.",
+          "changeKind": "SUBSTANTIVE"
+        },
+        {
+          "propositionId": "lk-48fa3b47-2d7b-48cf-835a-8be8b71e26a4",
+          "inputSha256": "e93805a854cdffe7af36efde92e1af51fc382fa367275feb1ac1cb75f270aa7b",
+          "outputSha256": "f9cbcc986988983cf170040c46dc86a5d1f3c4203b3ef53335d181b5ece0ee0a",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "[Opus claude-w25-rev-a f1] The decree provides routes by which the toelating arises without a separate decision: art. 5.4.6, \u00a7 2 (deemed approved after 15 days), art. 5.4.13, last paragraph (akte of the archeologienota counts as toelating for the intrusive investigation) and art. 5.4.17, fourth paragraph (akte of the nota counts as toelating for the excavation to the extent the permitted works match).",
+              "proposedCorrection": "Add a condition listing these deemed-toelating routes, citing arts. 5.4.6 \u00a7 2, 5.4.13 and 5.4.17.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified: art. 5.4.6, \u00a7 2 'Als die termijn wordt overschreden, wordt de toelating geacht goedgekeurd te zijn.' (e2); art. 5.4.13, fourth paragraph 'In voorkomend geval geldt de aktename als toelating voor het archeologisch vooronderzoek met ingreep in de bodem.' (e6); art. 5.4.17, fourth paragraph (e4). Added as conditions describing forms of the authorisation.",
+              "resolutionEvidence": [
+                "e2",
+                "e4",
+                "e6",
+                "p-01b6023c81f23857cc107057",
+                "p-4abf168ae89e753d7fb1aae8",
+                "p-900af9c7c772191bdd534479"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "[Opus claude-w25-rev-b f1] The decree provides other forms of the authorisation: the acknowledgement (aktename) of an archaeology note counts as authorisation for the excavation it describes (art. 5.4.9, fourth paragraph), the acknowledgement under art. 5.4.13 counts as authorisation for the intrusive preliminary investigation, and an art. 5.4.6 request not decided within 15 days is deemed approved. The record does not mention these routes.",
+              "proposedCorrection": "Add a limitation or condition stating that the authorisation can also follow from an acknowledged archaeology note (arts. 5.4.9 and 5.4.13) or from deemed approval (art. 5.4.6, par. 2).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified: art. 5.4.9, fourth paragraph 'In voorkomend geval geldt de aktename als toelating voor de in de archeologienota omschreven archeologische opgraving in de mate dat de vergunde werken ... overeenstemmen' (e3), art. 5.4.13 (e6) and art. 5.4.6, \u00a7 2 (e2); all added as conditions.",
+              "resolutionEvidence": [
+                "e2",
+                "e3",
+                "e6",
+                "p-7eabe0505115ef06a717755c"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "[GPT-6.2 chatgpt-p1-015-20261213-1823 f1] Authorization remains mandatory, but acknowledgement under Arts. 5.4.9 and 5.4.17 counts as excavation authorization to the extent permitted works correspond; Art. 5.4.13 acknowledgement authorizes deferred intrusive investigation. Implementing decree Art. 5.4.11 excludes authorization via acknowledgment where the permitted ground intervention differs and routes to Arts. 5.4.16\u201321 as appropriate. Art. 5.5.4 of implementing decree grants immediate authorization for agency investigations/excavations following a chance find.",
+              "proposedCorrection": "Add legally distinct authorization mechanisms and conditions, including immediate agency authorization after a chance find. Do not frame them as exemptions from the authorization requirement itself; retain the archaeology-purpose limitation.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified and added as conditions framed as forms of the authorisation, not exemptions (the prohibition and its archaeological-purpose condition are unchanged): arts. 5.4.9 and 5.4.17 acknowledgement as excavation authorisation to the extent the permitted works match (e3, e4); art. 5.4.13 for the intrusive investigation (e6); implementing Government decree of 16 May 2014 art. 5.4.11 'geldt de aktename niet als toelating ... In voorkomend geval geldt de procedure overeenkomstig artikel 5.4.16 tot en met artikel 5.4.21' (e5); and art. 5.5.4 'geldt voor archeologische vooronderzoeken met ingreep in de bodem en archeologische opgravingen die volgen op een toevalsvondst en uitgevoerd worden door het agentschap, een onmiddellijke toelating' (e7). The condition sits in /conditions rather than /exceptions for that reason.",
+              "resolutionEvidence": [
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "p-294c085880bad5279c401a83",
+                "p-f129009bba294cd143262132"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-969d98eb88b14458c4603427",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-01b6023c81f23857cc107057",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7eabe0505115ef06a717755c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-900af9c7c772191bdd534479",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4abf168ae89e753d7fb1aae8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-294c085880bad5279c401a83",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f129009bba294cd143262132",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-636a94780f1e57aa28ec3c07",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 5.5.3, scientific investigations"
+            },
+            {
+              "passageId": "p-aa34c82f470db31d95918690",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 5.1.4 chance finds"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of the Onroerenderfgoeddecreet, the Government decree of 16 May 2014 and their amending acts: not archived; only the Codex Vlaanderen consolidations were read.",
+            "Code of good practice (code van goede praktijk) under art. 5.3.1: not archived, not read.",
+            "Penalty provisions for a breach of art. 5.1.3: not read; the record states no sanction."
+          ],
+          "notes": "Authorisation forms added as conditions (deemed approval, acknowledgement routes with the art. 5.4.11 limit, immediate authorisation after a chance find); prohibition unchanged.",
+          "changeKind": "SUBSTANTIVE"
+        },
+        {
+          "propositionId": "lk-496e5b3c-98a7-422e-bb49-086c469c521a",
+          "inputSha256": "7b6af4a47f36e98002a3a12b348c5b864243a2825531cdbb93711406f5501b23",
+          "outputSha256": "d588645a780eac34b70d2c22885584221050231e63f08eb9d12e5fd6b81f26b2",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e3",
+                "e4"
+              ],
+              "explanation": "[Opus claude-w25-rev-a f1] The record combines the validator certificate requirement (art. 2, 1\u00b0, g-h) with the file-content list (i) and cuts the list at item 9 of 16; this is disclosed ('partial checklist') and items 10-16 are cross-referenced, so it is a justified non-split, but a consumer may still read 1-9 as complete.",
+              "proposedCorrection": "Consider separating g-h (validator competence) from i) and holding items 1-16 together, or keep the explicit partial-list warning in the title.",
+              "rootCause": "COMPOUND",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The validator rule of g) and h) was removed (see f2); the record now holds only i), items 1) to 9), its title says the list is partial, and a limitation names the records holding items 10) to 16) (passage p-64acc00a6cb6cabdeb957933 read): 10), 11) lk-6f2f05d8; 12) lk-71271c4c; 13) to 16) lk-5d754906.",
+              "resolutionEvidence": [
+                "e3",
+                "e4",
+                "e13",
+                "p-0606e474f00fe97d63a01b4a",
+                "p-64acc00a6cb6cabdeb957933"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "[Opus claude-w25-rev-b f1] The record joins two independently amendable requirements of art. 2, 1\u00b0 of the ministerial decree of 25 February 2026 that have different actors. Points g) and h) require the person who validates the installation quality to hold a certificate of competence under Energiebesluit art. 8.5.1, \u00a7 1, 6\u00b0 or 7\u00b0; point i) sets the minimum data that the application form, the contractor's certificate, the invoices and other evidence together contain. The g)/h) validator rule is also stated as law in active record lk-5d754906 (conditions), so it is now held twice.",
+              "proposedCorrection": "Split into (1) the g)/h) validator-certificate requirement, stated once and referenced from lk-5d754906 and lk-c9cb0632, and (2) the i) 1)\u20139) file-data requirement, which cross-references items 10)\u201316) held elsewhere. Keep this record as SPLIT with successor edges.",
+              "rootCause": "COMPOUND",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified that g) and h) ('de persoon die de kwaliteitsvolle uitvoering ... valideert moet beschikken over een certificaat van bekwaamheid, vermeld in artikel 8.5.1, \u00a71, 6\u00b0' / '6\u00b0 of 7\u00b0') are separate points from i) ('bevatten samen minstens:'), and that the ACTIVE unassigned record lk-5d754906-0da6-49f9-aeff-02812bbf8afc already states g) and h) as law in its conditions ('Law (2026 decree, art. 2, 1\u00b0, g) and h)): the person who validates ... holds a certificate of competence under Energiebesluit art. 8.5.1, \u00a7 1, 6\u00b0 ...; for a geothermal heat pump 6\u00b0 or 7\u00b0'). A g)/h) successor would hold that rule a second time, so instead of a split the record was narrowed to i): the g)/h) condition and its quotations were removed and replaced by a cross-reference through item 9), quoted in full ('zoals vermeld in 1\u00b0, g) en h)', e13). The record is atomic now, so it stays ACTIVE (disposition CORRECT, no successors).",
+              "resolutionEvidence": [
+                "e13",
+                "p-0606e474f00fe97d63a01b4a"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "explanation": "[Opus claude-w25-rev-b f2] Energiebesluit art. 8.5.1, \u00a7 2, second paragraph (p-51982e1c55cac822aa1c2207, read) makes certificates issued under Directive (EU) 2018/2001 criteria by a body authorised in another region or Member State equivalent. The \u00a7 1, 7\u00b0 quote also omits the condition that drilling is done by a recognised drilling company.",
+              "proposedCorrection": "Add the \u00a7 2 equivalence to the validator condition and complete the 7\u00b0 wording.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified in Energiebesluit art. 8.5.1 (version from 8 January 2026): \u00a7 2, second paragraph 'De certificaten die overeenkomstig de criteria van de richtlijn (EU) 2018/2001 werden uitgevaardigd door een door een ander gewest of een andere Europese lidstaat daarvoor gemachtigde instantie, zijn gelijkwaardig ...' (e18, added), and \u00a7 1, 7\u00b0 continues 'op voorwaarde dat boringen zoals vermeld in artikel 6, 7\u00b0, van het VLAREL worden uitgevoerd door een erkend boorbedrijf' (e16, quoted in full). Both are in the certificate condition.",
+              "resolutionEvidence": [
+                "e16",
+                "e18",
+                "p-5deac2a72663e3285c32b6ec",
+                "p-51982e1c55cac822aa1c2207"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0606e474f00fe97d63a01b4a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5deac2a72663e3285c32b6ec",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-51982e1c55cac822aa1c2207",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-64acc00a6cb6cabdeb957933",
+              "outcome": "CONTEXT_ONLY",
+              "note": "items 10) to 16) and 2\u00b0"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of the ministerial decree of 25 February 2026 and any later amendment: not archived; only the Codex Vlaanderen consolidation was read.",
+            "Besluit Vlaamse Codex Wonen van 2021 art. 5.189 and the single-desk decree of 4 February 2022 art. 3: not read for this item."
+          ],
+          "notes": "Narrowed to art. 2, 1\u00b0, i), items 1) to 9); g)/h) is held in lk-5d754906 and cross-referenced. Follow-up (unassigned, not edited): lk-5d754906-0da6-49f9-aeff-02812bbf8afc states g)/h) without the Energiebesluit art. 8.5.1, \u00a7 2 equivalence and keeps an IMPLEMENTS edge to this record, which stays ACTIVE.",
+          "changeKind": "SUBSTANTIVE"
+        },
+        {
+          "propositionId": "lk-4baedb0c-4cdc-44a7-a8c0-112f40c34b72",
+          "inputSha256": "5d4ad55aa8a1b8bd11246ae2091cb4ba05776552e6b000287e9087eaadeea500",
+          "outputSha256": "1218296ed8043dbc64e301ce7e86c6c584a3e896dd93ae3d2a5180976fef5484",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "[Opus claude-w25-rev-a f1] Art. 5.4.16 also sets the minimum content of the nota (1\u00b0-5\u00b0) and what it may provide (phasing, exempted parcel parts), and implementing decree art. 5.4.9 adds further items; the record does not say these are out of scope. The follow-up (art. 5.4.17 akte within 15 days, deemed akte) is also not mentioned.",
+              "proposedCorrection": "Add a limitation that the nota content (art. 5.4.16, second and third paragraphs; Onroerenderfgoedbesluit art. 5.4.9) and the akte procedure of art. 5.4.17 are outside this record.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified art. 5.4.16, second and third paragraphs ('Die nota bevat minstens ...', 'De nota kan: ...'), implementing decree art. 5.4.9 ('De nota, opgemaakt overeenkomstig artikel 5.4.16 ... bevat ... de volgende bijkomende gegevens') and art. 5.4.17 (acknowledgement within fifteen days, deemed acknowledgement, acknowledgement as excavation authorisation). A limitation now states these are outside this record.",
+              "resolutionEvidence": [
+                "e1",
+                "p-5f334df279dbd3f3f7469f33",
+                "p-25031aee02581756effd238e",
+                "p-900af9c7c772191bdd534479"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "[GPT-6.2 chatgpt-p1-015-20261213-1823 f1] Despite the deferred title, the structured action and conditions can apply to all intrusive preliminary investigations. Art. 5.4.16 concerns the subsection 7 procedure; ordinary preliminary investigation ends with an archeologienota under Art. 5.4.8, not the later nota.",
+              "proposedCorrection": "Add the Art. 5.4.5/12\u201316 deferred-route trigger and cross-reference the ordinary route. Preserve multi-municipality referral. Distinguish note content from notification and acknowledgement obligations; ensure separate coverage or explicit scope.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified: art. 5.4.16 is in subsection 7 'Procedure bij de onmogelijkheid of de onwenselijkheid om voorafgaand aan het aanvragen van de vergunning een archeologisch vooronderzoek met ingreep in de bodem uit te voeren' (Codex table of contents); art. 5.4.5 (e3) and art. 5.4.12 ('In het geval dat er alleen een archeologisch vooronderzoek zonder ingreep in de bodem plaatsvond omdat ...', e4) set the trigger, and art. 5.4.15 (e5) the execution per the acknowledged note. A condition limits the record to that route and points the ordinary route to the art. 5.4.8 note (lk-e0c76551); the multi-municipality rule is kept.",
+              "resolutionEvidence": [
+                "e3",
+                "e4",
+                "e5",
+                "p-78768a8689465dd99a200a69",
+                "p-b00934c8434ed57c31128115",
+                "p-5851df158ca50db84d3e2603",
+                "p-1ec706e0c4d6ad30dbc56401"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-5f334df279dbd3f3f7469f33",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-78768a8689465dd99a200a69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b00934c8434ed57c31128115",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5851df158ca50db84d3e2603",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1ec706e0c4d6ad30dbc56401",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 5.4.8, ordinary route"
+            },
+            {
+              "passageId": "p-900af9c7c772191bdd534479",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 5.4.17"
+            },
+            {
+              "passageId": "p-25031aee02581756effd238e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "implementing decree art. 5.4.9"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of the Onroerenderfgoeddecreet, the Government decree of 16 May 2014 and their amending acts: not archived; only the Codex Vlaanderen consolidations were read.",
+            "Code of good practice (code van goede praktijk) under art. 5.3.1: not archived, not read."
+          ],
+          "notes": "Scope limited to the subsection 7 route; note content and acknowledgement stated as outside the record.",
+          "changeKind": "SUBSTANTIVE"
+        },
+        {
+          "propositionId": "lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1",
+          "inputSha256": "a4b3ff5ff2c858829969fb639e7f8e004ba3842985cf1ea239a66a2c62d098bd",
+          "outputSha256": "6b4ee0a9719fd27ba7875e1db7370e949ae8c1c6889ba53c225d134075c238a7",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e2"
+              ],
+              "explanation": "[Opus claude-w25-rev-a f1] Art. 2, 1\u00b0, b) requires the common control to select the generator or generators with the best efficiency ('die de opwekker of opwekkers met het beste rendement selecteert'); quote e2 and the action stop at 'gemeenschappelijke regeling'.",
+              "proposedCorrection": "Extend e2 and the hybrid condition with the best-efficiency selection requirement.",
+              "rootCause": "EXTRACTION",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified art. 2, 1\u00b0, b): '... die beiden worden aangestuurd met een gemeenschappelijke regeling die de opwekker of opwekkers met het beste rendement selecteert;'. Quoted in full in successor lk-698ea4c1-5b9d-4485-ae72-2f5e977082fd (its e3, action); the original keeps its text as history.",
+              "resolutionEvidence": [
+                "e2",
+                "p-0606e474f00fe97d63a01b4a"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "QUANTITY",
+              "severity": "MINOR",
+              "path": "/quantities/0",
+              "evidenceIds": [
+                "e10",
+                "e12"
+              ],
+              "explanation": "[Opus claude-w25-rev-a f2] For air-to-air units above 12 kW the annex defines Ns by footnote ** as COP/2.5 (COP at 6 \u00b0C wet bulb outside, 20 \u00b0C inside, EN 14511), and the 160 % minimum uses Ns per Regulation (EU) 206/2012; the record presents both as seasonal efficiency \u03b7s without these definitions.",
+              "proposedCorrection": "State the footnote ** definition (Ns = COP/2.5 per EN 14511) and that the 160 % minimum uses Regulation (EU) 206/2012; footnote * uses Regulation 813/2013.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified annex 1 (p-d2ce736bf1a1c320abb08c75): footnote * 'bepaald wordt volgens Verordening 813/2013', footnote ** 'Ns = COP/2,5 waarbij COP ... gemeten wordt bij 6\u00b0 C natte bol buitentemperatuur en 20\u00b0 C binnentemperatuur, volgens EN 14511', and the 160 % derogation 'volgens Verordening (EU) 206/2012'. These bases are held as law in the ACTIVE record lk-2012e33e-179e-4109-979d-ad65cd9fa16c (its e8, e9, e10), to which the split original's dated limitation now points for e); no successor restates annex 1.",
+              "resolutionEvidence": [
+                "e10",
+                "e12",
+                "p-d2ce736bf1a1c320abb08c75"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-a f3] Art. 2, 1\u00b0, a)-f) are bundled; they share one actor, trigger (premium application) and consequence (technical eligibility), so this is a justified non-split, and atomic records for c)-d) and e) exist (lk-6f2f05d8, lk-2012e33e) that depend on this record.",
+              "proposedCorrection": "No split required; keep the relationship to the atomic records consistent if this record changes.",
+              "rootCause": "COMPOUND",
+              "resolution": "DISMISSED",
+              "resolutionNote": "Reviewers disagree (rev-b f1 MAJOR: split). The binding text supports a split: art. 2, 1\u00b0 lists a) to f) as separately lettered requirements with different subjects ('a) de lucht-waterwarmtepomp ... is de enige centrale verwarming', 'b) de hybride lucht-waterwarmtepomp is de combinatie ...', 'c) de lucht-luchtwarmtepomp kan niet worden gebruikt voor actieve koeling', 'e) de warmtepomp voldoet aan ... bijlage 1', 'f) de warmteafgifte moet gebeuren via een systeem met een maximale afgiftetemperatuur van 55\u00b0 C'), and c)/d) and e) were already held as law in lk-6f2f05d8 and lk-2012e33e, so keeping the bundle kept the same rules twice. The protocol splits independently amendable requirements; the non-split justification is not followed.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e7",
+                "e8",
+                "p-0606e474f00fe97d63a01b4a"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-b f1] The record joins six independently amendable technical requirements of art. 2, 1\u00b0, a)\u2013f) of the ministerial decree of 25 February 2026: sole central heating for an air-water heat pump, the hybrid definition, the air-air active-cooling ban with its derogation, the annex 1 efficiency minima, and the 55 \u00b0C maximum emission temperature. Two of them are also stated as law in other active records: the cooling ban and derogation (c, d) in lk-6f2f05d8, and the annex 1 minima (e) in lk-2012e33e, which also carries the COP/2.5 rule this record lacks. The same rules are therefore held more than once.",
+              "proposedCorrection": "Split per requirement, or at least into (a) sole heating with (b) the hybrid definition, (c)/(d) cooling, (e) annex 1, and (f) 55 \u00b0C. For c)/d) and e), keep the existing atomic decree-level statement once: either make lk-6f2f05d8 and lk-2012e33e reference the successors, or reference them from here instead of restating. Keep this record as SPLIT with successor edges.",
+              "rootCause": "COMPOUND",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Split: b) (hybrid definition, with the best-efficiency control) into lk-698ea4c1-5b9d-4485-ae72-2f5e977082fd and f) (55 \u00b0C, with the file declaration i), 12) 'een verklaring dat de warmteafgifte gebeurt via een systeem met een maximale afgiftetemperatuur van 55\u00b0 C') into lk-71271c4c-5c54-46c2-99d6-86015e774db1, each with SPLIT_FROM. The other parts are not restated in a successor because ACTIVE records already hold them as law: a) in lk-5d754906 (conditions 'Law (2026 decree, art. 2, 1\u00b0, a) and i), 7))'), c)/d) in lk-6f2f05d8 and e) with annex 1 in lk-2012e33e; the original's dated limitation and lifecycle reason say so. The original keeps its text as SPLIT history (schemaVersion 1.2.0 for the lifecycle).",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e5",
+                "e7",
+                "e8",
+                "p-0606e474f00fe97d63a01b4a",
+                "p-64acc00a6cb6cabdeb957933"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "QUANTITY",
+              "severity": "MINOR",
+              "path": "/quantities/0",
+              "explanation": "[Opus claude-w25-rev-b f2] Annex 1, footnote ** (p-d2ce736bf1a1c320abb08c75): for air-air heat pumps above 12 kW, the 137 % is Ns = COP/2.5 (COP at 6 \u00b0C wet bulb outdoor and 20 \u00b0C indoor, EN 14511). Footnote * determines the 150 %/123 % values under Regulation 813/2013, not 811/2013. The record gives these as \u03b7s without that basis, and its second quantity presents the 811/2013 class limits as 'the values the > 70 kW column uses'.",
+              "proposedCorrection": "State the footnote bases (813/2013 for * and COP/2.5 for **, Regulation 206/2012 for the 160 %); describe the 811/2013 class limits as context only.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Same as f2: the footnote bases (813/2013 for *, COP/2.5 per EN 14511 for **, 206/2012 for the 160 %) are held in lk-2012e33e, which also gives Regulation 811/2013 only as scope context; the split original is history and no successor restates annex 1.",
+              "resolutionEvidence": [
+                "e10",
+                "e12",
+                "p-d2ce736bf1a1c320abb08c75"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0606e474f00fe97d63a01b4a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-64acc00a6cb6cabdeb957933",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2c44e5eada698716c7a4b1b3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-785b981678b3fbf508619d1c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d2ce736bf1a1c320abb08c75",
+              "outcome": "CONTEXT_ONLY",
+              "note": "annex 1 footnotes, held in lk-2012e33e"
+            },
+            {
+              "passageId": "p-ecff76706f78f9991acda914",
+              "outcome": "CONTEXT_ONLY",
+              "note": "annex 1 header"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of the ministerial decree of 25 February 2026 and any later amendment: not archived; only the Codex Vlaanderen consolidation was read.",
+            "Besluit Vlaamse Codex Wonen van 2021 art. 5.189 and the single-desk decree of 4 February 2022 art. 3: not read for this item.",
+            "Regulations (EU) 813/2013, 206/2012 and 626/2011 named in annex 1: not archived."
+          ],
+          "notes": "Split into lk-698ea4c1-5b9d-4485-ae72-2f5e977082fd (art. 2, 1\u00b0, b)) and lk-71271c4c-5c54-46c2-99d6-86015e774db1 (art. 2, 1\u00b0, f) and i), 12)); a), c)/d) and e) are held in ACTIVE records. Records with typed edges to this split original (unassigned, not edited; graph warning DEPENDENCY_ON_INACTIVE): lk-2012e33e-179e-4109-979d-ad65cd9fa16c (DEPENDS_ON), lk-6f2f05d8-a0e9-4d11-9334-10a67374926d (DEPENDS_ON), lk-5d754906-0da6-49f9-aeff-02812bbf8afc (IMPLEMENTS). Twin with the same compound defect: lk-f856a210-f75c-48d5-909f-4ce7b12d538d (decree of 26 June 2025, art. 3, 1\u00b0).",
+          "changeKind": "SUBSTANTIVE",
+          "successorIds": [
+            "lk-698ea4c1-5b9d-4485-ae72-2f5e977082fd",
+            "lk-71271c4c-5c54-46c2-99d6-86015e774db1"
+          ]
+        },
+        {
+          "propositionId": "lk-c9cb0632-ec43-47af-bb9a-64318653bf61",
+          "inputSha256": "0f248730115290d10a97dacc8a4959346b85fdb6ee013d63336386415a2a37d6",
+          "outputSha256": "eb309635f92361454b8f550212bc1d6b39afccffd77fa94bd257fd8ef7a18b91",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "evidenceIds": [
+                "e12"
+              ],
+              "explanation": "[Opus claude-w25-rev-a f1] The heat pump guidance page lists, for geothermal heat pumps, 'lijst van gecertificeerde installateurs voor ondiepe geothermische systemen of lijst van gecertificeerde installateurs (RESCert) voor warmtepompen'; quote e12 stops before the alternative, which matches decree art. 2, 1\u00b0, h) (6\u00b0 or 7\u00b0).",
+              "proposedCorrection": "Extend e12 with the alternative heat-pump RESCert list for geothermal heat pumps.",
+              "rootCause": "EXTRACTION",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified on the heat pump page (p-b03c2375566a5d3c82f5fb81, block 69): 'voor de geothermische warmtepomp: lijst van gecertificeerde installateurs voor ondiepe geothermische systemen of lijst van gecertificeerde installateurs (RESCert) voor warmtepompen'. Quotation e12 now includes the alternative.",
+              "resolutionEvidence": [
+                "e12",
+                "p-b03c2375566a5d3c82f5fb81"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "QUANTITY",
+              "severity": "MINOR",
+              "path": "/quantities/0",
+              "evidenceIds": [
+                "e23"
+              ],
+              "explanation": "[Opus claude-w25-rev-a f2] The 160 % minimum is a derogation from the A+ label requirement of annex row 3 for air-to-air units without a label for the indoor/outdoor combination; the wording 'above 12 kW ... 137%, and 160% where no combined label exists' can read as applying above 12 kW.",
+              "proposedCorrection": "Say that 160 % \u2264 Ns replaces the A+ label (\u2264 12 kW) where no combination label exists.",
+              "rootCause": "OTHER",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The quantity restating annex 1 was removed (see f3). The sheet's labels are now described as annex 1 labels only up to 70 kW (12 kW for air-to-air units), and the binding minima, including the 160 % derogation from the A+ label for air-to-air units without a combination label, are held in lk-2012e33e-179e-4109-979d-ad65cd9fa16c ('by derogation from the A+ label, an air-air heat pump with no European product label for its outdoor and indoor combination needs 160% \u2264 Ns').",
+              "resolutionEvidence": [
+                "e3",
+                "e4",
+                "e5",
+                "p-d2ce736bf1a1c320abb08c75"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "[Opus claude-w25-rev-b f1] The record joins independent items: the sheet's instruction on RESCERT installation or validation, the sheet's product-label proof, and restatements of the binding decree rules on air-air cooling (art. 2, 1\u00b0, c)/d)) and the annex 1 label and efficiency classes. Those binding rules are already stated as law in active records lk-5f137c2a, lk-6f2f05d8 and lk-2012e33e, and the validator rule in lk-496e5b3c and lk-5d754906. This record therefore restates rules held elsewhere, beyond the guidance it is about.",
+              "proposedCorrection": "Keep only the guidance content: the sheet's RESCERT installation or validation instruction, and the sheet's product or package-label proof list with the deactivation and sole-heating evidence. Replace the restated cooling and annex 1 law with references to the decree-level records. Keep this record as SPLIT with successor edges.",
+              "rootCause": "COMPOUND",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified that the restated binding content (art. 2, 1\u00b0, c)/d) and annex 1) is held as law in ACTIVE records lk-6f2f05d8 and lk-2012e33e, and the validator rule in lk-5d754906. The record was narrowed to the guidance content (the sheet's RESCERT installation or validation instruction 'Beschikt u zelf niet over de juiste certificatie, moet u de installatie laten valideren door een RESCERT-installateur', its qualifying list, and its proof list, now with the deactivation-option proof 'productfiche en eventueel aankoopfactuur van de uitschakelingsoptie' and the customer's sole-heating proof), with cross-references to those records; annex 1 and the c)-detail quotations were dropped. Because the removed content is already held elsewhere, there is nothing for a successor to carry and the record stays ACTIVE (disposition CORRECT, no SPLIT lifecycle).",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e8",
+                "e9",
+                "e28",
+                "e29",
+                "p-17a9caa4c2727b2d91e48879",
+                "p-5ab7db4e0789ee47e0ddde69"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-b f2] The sheet and the guidance page name RESCERT. The binding rule is a certificate of competence under Energiebesluit art. 8.5.1, \u00a7 1, 6\u00b0/7\u00b0, and \u00a7 2, second paragraph, makes certificates from bodies authorised in another region or Member State under Directive (EU) 2018/2001 equivalent. The sheet also says a heat pump may actively cool except units meant only or mainly for air conditioning; the record does not reconcile this with art. 2, 1\u00b0, c)/d).",
+              "proposedCorrection": "Add the \u00a7 2 equivalence as a limitation on the RESCERT wording, and record the sheet's cooling sentence as guidance that the decree overrides where they differ.",
+              "rootCause": "GUIDANCE_AS_LAW",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Added the Energiebesluit art. 8.5.1, \u00a7 2, second paragraph equivalence of certificates issued under Directive (EU) 2018/2001 by a body authorised by another region or Member State (e30) to the RESCERT condition, and recorded the sheet's line '- warmtepomp mag actief koelen, behalve toestellen enkel of hoofdzakelijk bestemd voor airco' (e27) as guidance that art. 2, 1\u00b0, c) and d) of the decree (e16, e18; held in lk-6f2f05d8) overrides where they differ.",
+              "resolutionEvidence": [
+                "e16",
+                "e18",
+                "e27",
+                "e30",
+                "p-51982e1c55cac822aa1c2207",
+                "p-17a9caa4c2727b2d91e48879"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-17a9caa4c2727b2d91e48879",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5ab7db4e0789ee47e0ddde69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b03c2375566a5d3c82f5fb81",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5deac2a72663e3285c32b6ec",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-51982e1c55cac822aa1c2207",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0606e474f00fe97d63a01b4a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d2ce736bf1a1c320abb08c75",
+              "outcome": "CONTEXT_ONLY",
+              "note": "annex 1, held in lk-2012e33e"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of the ministerial decree of 25 February 2026 and any later amendment: not archived; only the Codex Vlaanderen consolidation was read.",
+            "Besluit Vlaamse Codex Wonen van 2021 art. 5.189 and the single-desk decree of 4 February 2022 art. 3: not read for this item.",
+            "The RESCERT certification scheme and installer lists: not archived.",
+            "Whether the sheet and the guidance page are still the current versions was not verified."
+          ],
+          "notes": "Narrowed to the guidance content with cross-references to the decree-level records; no successor needed.",
+          "changeKind": "SUBSTANTIVE"
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 96,
+          "detail": "exit 0; 10031 propositions (worktree at main a96b335ee128 with the corrections); no warning names a changed or new record"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "10031 records, 4349 edges: 0 error(s), 65 warning(s), 0 dependency cycle(s); register 0 errors; the only warnings naming a changed record are DEPENDENCY_ON_INACTIVE on the unassigned records lk-2012e33e, lk-6f2f05d8 (DEPENDS_ON) and lk-5d754906 (IMPLEMENTS) that point at the split original lk-5f137c2a"
+        },
+        {
+          "command": "validate.proposition fr-f1647cf9-66b4-498f-a06f-06ef2a88c1ad and validate.history fr-1114fc1e-8d30-4ea2-a6f6-903502564533",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 9 records at main 4127be30033a (expectedDigests matched; 0 errors; only INFO DIFFERS_FROM_MAIN, NEW_RECORD and WARNING IMPROVEMENT_CHAIN_REQUIRED from the seven starting digests); 2 new successor records"
+        }
+      ],
+      "notes": "lk-5f137c2a split into lk-698ea4c1-5b9d-4485-ae72-2f5e977082fd (hybrid definition) and lk-71271c4c-5c54-46c2-99d6-86015e774db1 (55 \u00b0C), its other parts being held in ACTIVE records; lk-496e5b3c and lk-c9cb0632 narrowed to what other ACTIVE records do not hold; four further records corrected for scope, actor, authorisation forms and the signed certificate. Records with typed edges to the split original (unassigned, not edited): lk-2012e33e-179e-4109-979d-ad65cd9fa16c, lk-6f2f05d8-a0e9-4d11-9334-10a67374926d, lk-5d754906-0da6-49f9-aeff-02812bbf8afc. Twins: lk-519ad82b-347a-4eb1-9c5e-e2c31aa89fa0 (actor wording of art. 5.4.15), lk-f856a210-f75c-48d5-909f-4ce7b12d538d (compound 2025 heat pump rules). Follow-up: lk-5d754906 lacks the Energiebesluit art. 8.5.1, \u00a7 2 equivalence; lk-2012e33e still says f) is held in lk-5f137c2a."
+    },
+    "propositions": {
+      "lk-0390e07c-5232-4cca-9e3f-e27be4a882da": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-0390e07c-5232-4cca-9e3f-e27be4a882da",
+        "kind": "obligation",
+        "title": "Intrusive archaeological preliminary investigation in the authorisation route of art. 5.4.6 (before the permit application): the recognised archaeologist appointed by the initiator carries it out per the execution method proposed in the authorisation request, any conditions and the code of good practice",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-decree-2013",
+            "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+            "passageId": "p-fa4777b5085532e6885425d3",
+            "versionId": "1349472",
+            "versionStart": "2019-04-01",
+            "versionEnd": "",
+            "quote": "Het archeologisch vooronderzoek met ingreep in de bodem moet worden uitgevoerd overeenkomstig de voorgestelde uitvoeringswijze in de aanvraag tot toelating, de eventuele voorwaarden van het agentschap of de erkende onroerenderfgoedgemeente en de code van goede praktijk."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-decree-2013",
+            "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+            "passageId": "p-ef9588df22ca4bfffe325d9b",
+            "versionId": "1455667",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "De door de initiatiefnemer aangestelde erkende archeoloog vraagt via het digitale platform dat het agentschap daarvoor beschikbaar stelt, aan het agentschap of in voorkomend geval aan de erkende onroerenderfgoedgemeente een toelating om een archeologisch vooronderzoek met ingreep in de bodem uit te voeren."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-heritage-decree-2013",
+            "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+            "passageId": "p-78768a8689465dd99a200a69",
+            "versionId": "1349470",
+            "versionStart": "2019-04-01",
+            "versionEnd": "",
+            "quote": "Als het onmogelijk of juridisch, economisch of maatschappelijk onwenselijk is om voorafgaand aan het aanvragen van de omgevingsvergunning voor stedenbouwkundige handelingen of voor het verkavelen van gronden een archeologisch vooronderzoek met ingreep in de bodem uit te voeren, meldt de erkende archeoloog de resultaten van het archeologisch vooronderzoek zonder ingreep in de bodem bij het agentschap of in voorkomend geval bij de erkende onroerenderfgoedgemeente in de vorm van een archeologienota overeenkomstig onderafdeling 7 en volgt verder de procedure omschreven in die onderafdeling."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-heritage-decree-2013",
+            "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+            "passageId": "p-5851df158ca50db84d3e2603",
+            "versionId": "1349479",
+            "versionStart": "2019-04-01",
+            "versionEnd": "",
+            "quote": "Het archeologisch vooronderzoek met ingreep in de bodem moet worden uitgevoerd overeenkomstig de uitvoeringswijze in de archeologienota waarvan akte is genomen, de eventuele voorwaarden van het agentschap of de erkende onroerenderfgoedgemeente in de aktename en de code van goede praktijk."
+          }
+        ],
+        "actor": {
+          "text": "The recognised archaeologist appointed by the initiator who requested the authorisation (toelating) for the intrusive archaeological preliminary investigation under art. 5.4.6, \u00a7 1.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Carries out the intrusive archaeological preliminary investigation in accordance with the execution method proposed in the authorisation request, any conditions of the agency or the recognised heritage municipality and the code of good practice.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Applies to the route of chapter 5, section 4, subsection 3 of the decree (arts. 5.4.5 to 5.4.7, 'Verplichtingen aangestelde erkende archeoloog - Archeologisch vooronderzoek met ingreep in de bodem'): the intrusive investigation precedes the application for the environmental permit for urban-development acts or for parcelling land and is carried out under an authorisation requested under art. 5.4.6, \u00a7 1.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Where an intrusive investigation before the permit application is impossible or legally, economically or socially undesirable, the recognised archaeologist reports the results of the non-intrusive investigation as an archaeology note under subsection 7 and follows that procedure (art. 5.4.5); the intrusive investigation is then carried out in accordance with the execution method in the acknowledged archaeology note, the conditions in the acknowledgement and the code of good practice (art. 5.4.15, held in lk-519ad82b-347a-4eb1-9c5e-e2c31aa89fa0), not with an authorisation request.",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from archived Art. 5.4.7; version 1349472 (2019-04-01T00:00:00 to ?); batch P1-015 package rq-b805ead88cd2b27fb6742c4abec1cea5. Verify the complete article, exceptions, applicable date, authentic publication, amendments, transitional measures and referenced provisions before use.",
+          "The recorded publisher version is not a verified effective period. Empty claim arrays are not proof of absence. No executable rule or entitlement determination.",
+          "Section headings are read from the Codex table of contents of the archived consolidation (not a quotable passage). Investigations with a view to scientific questions (chapter 5, section 5; own authorisation under art. 5.5.3) are outside this record. The code of good practice (art. 5.3.1) is not archived.",
+          "LR5 improvement 2026-12-25: actor narrowed to the recognised archaeologist appointed by the initiator (art. 5.4.6, \u00a7 1) and scope limited to the art. 5.4.6 authorisation route before the permit application, with the deferred subsection 7 route (arts. 5.4.5 and 5.4.15) stated as outside it, after two LR5 initial reviews (one MAJOR scope finding)."
+        ],
+        "review": null
+      },
+      "lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2",
+        "kind": "obligation",
+        "title": "Mijn VerbouwPremie contractor information sheet (published 1 June 2026): for most categories of works the contractor fills in a contractor certificate after the works, signs or stamps it (otherwise it is not valid) and hands it to the customer; the certificate is filled in by the contractor who carries out the works, which may be a subcontractor; other proof such as product labels or reports is the customer's responsibility, with which the contractor may help, and the certificates are required only for a premium application, not for a renovation loan application",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor de meeste categorie\u00ebn van werken moet u na de werken een aannemersattest invullen en aan uw klant afgeven."
+          },
+          {
+            "id": "e2",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Soms zijn ook andere bewijsstukken (bv. labels, rapporten) nodig, die de verantwoordelijkheid zijn van uw klant, maar\nwaarbij u uw klant kunt ondersteunen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-5ab7db4e0789ee47e0ddde69",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De aannemer die de werken uitvoert, vult het aannemersattest in. Het kan dus ook de onderaannemer zijn."
+          },
+          {
+            "id": "e4",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Enkel vereist bij een aanvraag MVP, niet bij een aanvraag MVL."
+          },
+          {
+            "id": "e5",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-9cfea8d849d31da31e8a450b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Naast facturen (en eventueel offertes), moet uw klant ook attesten en (soms) andere technische bewijsstukken aan zijn"
+          },
+          {
+            "id": "e6",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-617bd647639864e56b3e205a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "aannemersattest i.v.m. plaatsing nieuwe ramen en deuren 3:"
+          },
+          {
+            "id": "e7",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-617bd647639864e56b3e205a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "aannemersattest i.v.m. plaatsing nieuwe buitenmuurisolatie3:"
+          },
+          {
+            "id": "e8",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-617bd647639864e56b3e205a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "aannemersattest i.v.m. plaatsing nieuwe isolatie3:"
+          },
+          {
+            "id": "e9",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "aannemersattest i.v.m. plaatsing nieuwe dak- of zoldervloerisolat ie3:"
+          },
+          {
+            "id": "e10",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-80f5a5893488f50f5bd450a2",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "U bent als aannemer verplicht het aannemersattest te ondertekenen of af te stempelen, anders is het niet geldig."
+          },
+          {
+            "id": "e11",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "i) het aanvraagformulier, het door de aannemer ingevulde en ondertekende attest, de facturen en andere bewijsstukken"
+          },
+          {
+            "id": "e12",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-64acc00a6cb6cabdeb957933",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "c) het aanvraagformulier, het door de aannemer ingevulde en ondertekende attest, de facturen en andere bewijsstukken"
+          }
+        ],
+        "actor": {
+          "text": "The contractor who carries out the works, which may be a subcontractor.",
+          "evidenceIds": [
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "After the works, fills in the contractor certificate for the category of works, signs or stamps it (the sheet says it is otherwise not valid) and gives it to the customer, who adds it to the premium application.",
+          "evidenceIds": [
+            "e1",
+            "e5",
+            "e10"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Certificate forms are listed per category, among others roof or attic floor insulation, outer wall insulation, basement or floor insulation and new windows and doors.",
+            "evidenceIds": [
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ]
+          },
+          {
+            "text": "Other proof (labels, reports) is the customer's responsibility; the contractor may support the customer.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Law, for heat pumps and heat pump boilers only: the ministerial decree of 25 February 2026, art. 2, 1\u00b0, i) and 2\u00b0, c), lists the certificate 'door de aannemer ingevulde en ondertekende' (filled in and signed by the contractor) among the documents of the premium file. The binding requirements for the other categories of works were not read for this record.",
+            "evidenceIds": [
+              "e11",
+              "e12"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The certificates marked with footnote 3 are required only for a Mijn VerbouwPremie application, not for a Mijn VerbouwLening application.",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: Flemish 'Informatieblad aannemers' for Mijn VerbouwPremie (MVP) and Mijn VerbouwLening (MVL), quotes, invoices and certificates, marked 'gepubliceerd op 1-jun-26', as archived (SHA-256 96b5ee5d\u2026ed9b0). It is agency guidance (INSTRUCTION), not law; the binding conditions are in the Energiebesluit of 19 November 2010 (archived as flemish-energy-decree-2010), the Besluit Vlaamse Codex Wonen van 2021 and the ministerial decrees, and the guidance itself points to the agency web pages for the most recent information. Whether the sheet is still current on 9 December 2026 was not verified.",
+          "The sheet links to separate certificate forms by URL. Follow-up 10 December 2026: the forms for roof, floor and outer-wall insulation, heat pumps (residential and non-residential), heat pump boilers, asbestos roof removal, windows and doors and solar water heaters are archived (mvp-contractor-certificate-*, separate propositions); they were not compared with the sheet's links.",
+          "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions.",
+          "LR5 improvement 2026-12-25: added the sheet's statement that the contractor must sign or stamp the certificate or it is not valid (guidance), with the binding cross-reference to the signed contractor certificate of the ministerial decree of 25 February 2026, art. 2, 1\u00b0, i) and 2\u00b0, c) (heat pumps and heat pump boilers, version from 1 March 2026), and completed quotation e2, after two LR5 initial reviews (one MAJOR finding)."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/p1-125-review.md"
+          }
+        ],
+        "review": null
+      },
+      "lk-48fa3b47-2d7b-48cf-835a-8be8b71e26a4": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-48fa3b47-2d7b-48cf-835a-8be8b71e26a4",
+        "kind": "prohibition",
+        "title": "Archaeological investigation or artefact recovery authorisation",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-decree-2013",
+            "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+            "passageId": "p-969d98eb88b14458c4603427",
+            "versionId": "1349464",
+            "versionStart": "2019-04-01",
+            "versionEnd": "",
+            "quote": "Het is verboden zonder toelating van het agentschap of in voorkomend geval van de erkende onroerenderfgoedgemeente een archeologisch vooronderzoek met ingreep in de bodem, een archeologische opgraving of graafwerken uit te voeren met de bedoeling archeologische sites op te sporen en vrij te leggen of archeologische artefacten uit hun originele context te verwijderen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-decree-2013",
+            "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+            "passageId": "p-01b6023c81f23857cc107057",
+            "versionId": "1455667",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "Als die termijn wordt overschreden, wordt de toelating geacht goedgekeurd te zijn."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-heritage-decree-2013",
+            "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+            "passageId": "p-7eabe0505115ef06a717755c",
+            "versionId": "1455668",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "In voorkomend geval geldt de aktename als toelating voor de in de archeologienota omschreven archeologische opgraving in de mate dat de vergunde werken, vermeld in artikel 5.4.1 en 5.4.2, overeenstemmen met de werken zoals omschreven in de archeologienota waarvan akte is genomen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-heritage-decree-2013",
+            "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+            "passageId": "p-900af9c7c772191bdd534479",
+            "versionId": "1455670",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "In voorkomend geval geldt de aktename als toelating voor de in de nota omschreven archeologische opgraving in de mate dat de vergunde werken, vermeld in artikel 5.4.3, overeenstemmen met de werken zoals omschreven in de nota waarvan akte is genomen."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-294c085880bad5279c401a83",
+            "versionId": "1361326",
+            "versionStart": "2019-04-01",
+            "versionEnd": "",
+            "quote": "Als de ingreep in de bodem van de vergunde werken afwijkt van de ingreep in de bodem van de werken, omschreven in de archeologienota waarvan akte is genomen, geldt de aktename niet als toelating voor de maatregelen die erin omschreven zijn. In voorkomend geval geldt de procedure overeenkomstig artikel 5.4.16 tot en met artikel 5.4.21 van het Onroerenderfgoeddecreet van 12 juli 2013."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-heritage-decree-2013",
+            "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+            "passageId": "p-4abf168ae89e753d7fb1aae8",
+            "versionId": "1455669",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "In voorkomend geval geldt de aktename als toelating voor het archeologisch vooronderzoek met ingreep in de bodem."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-f129009bba294cd143262132",
+            "versionId": "1278820",
+            "versionStart": "2016-04-01",
+            "versionEnd": "",
+            "quote": "Met toepassing van artikel 5.1.4 van het Onroerenderfgoeddecreet van 12 juli 2013 en in afwijking van artikel 5.5.1 tot en met artikel 5.5.3, van dit besluit geldt voor archeologische vooronderzoeken met ingreep in de bodem en archeologische opgravingen die volgen op een toevalsvondst en uitgevoerd worden door het agentschap, een onmiddellijke toelating."
+          }
+        ],
+        "actor": {
+          "text": "Person carrying out intrusive archaeological investigation, excavation or specified digging",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Obtain authorisation from the agency or recognised heritage municipality as applicable.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Archaeological purpose described in the provision; not a blanket rule for all construction digging.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Form of the authorisation (the prohibition itself is unchanged): an authorisation request for an intrusive preliminary investigation under art. 5.4.6 on which the agency or recognised heritage municipality does not decide within fifteen days is deemed approved (art. 5.4.6, \u00a7 2).",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Form of the authorisation: where applicable, the acknowledgement (aktename) of an archaeology note counts as authorisation for the excavation described in it to the extent the permitted works match the works described in the acknowledged note (art. 5.4.9, fourth paragraph; for the note of the subsection 7 route, art. 5.4.17, fourth paragraph). Under the implementing Government decree of 16 May 2014 (art. 5.4.11) the acknowledgement does not count as authorisation where the ground intervention of the permitted works differs from that described in the acknowledged note; the procedure of decree arts. 5.4.16 to 5.4.21 then applies where relevant.",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "Form of the authorisation: in the subsection 7 route, where applicable, the acknowledgement of the archaeology note counts as authorisation for the intrusive preliminary investigation (art. 5.4.13, fourth paragraph).",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "Form of the authorisation: intrusive preliminary investigations and excavations that follow a chance find and are carried out by the agency have an immediate authorisation (implementing Government decree of 16 May 2014, art. 5.5.4, applying decree art. 5.1.4).",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from archived Art. 5.1.3; version 1349464 (2019-04-01T00:00:00 to ?); batch P1-015 package rq-b805ead88cd2b27fb6742c4abec1cea5. Verify the complete article, exceptions, applicable date, authentic publication, amendments, transitional measures and referenced provisions before use.",
+          "The recorded publisher version is not a verified effective period. Empty claim arrays are not proof of absence. No executable rule or entitlement determination.",
+          "Investigations and excavations with a view to scientific questions need their own authorisation request under art. 5.5.3 (chapter 5, section 5); that procedure is not restated here. Penalty provisions for a breach of art. 5.1.3 were not read for this record.",
+          "LR5 improvement 2026-12-25: added, as forms of the authorisation and not as exemptions from the prohibition, the deemed approval of art. 5.4.6, \u00a7 2, the acknowledgement routes of arts. 5.4.9, 5.4.13 and 5.4.17 with the limit of implementing decree art. 5.4.11, and the immediate authorisation of implementing decree art. 5.5.4 after a chance find, after three LR5 initial reviews (one MAJOR finding)."
+        ],
+        "review": null
+      },
+      "lk-496e5b3c-98a7-422e-bb49-086c469c521a": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-496e5b3c-98a7-422e-bb49-086c469c521a",
+        "kind": "obligation",
+        "title": "Ministerial decree of 25 February 2026 (Mijn VerbouwPremie), art. 2, 1\u00b0, i), items 1\u20139 (from 1 March 2026): the application form, the contractor's filled-in and signed certificate, the invoices and other proof of a heat-pump energy premium under Energiebesluit art. 6.4.1/1/1 together contain at least the installation date, costs, kind/brand/type, thermal power, electric compressor or gas input power, the sole-central-heating declaration for air-to-water units, the label or efficiency proof and the validator's certification number (partial list; items 10\u201316 are held in other records)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"
+        ],
+        "evidence": [
+          {
+            "id": "e3",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "i) het aanvraagformulier, het door de aannemer ingevulde en ondertekende attest, de facturen en andere bewijsstukken"
+          },
+          {
+            "id": "e4",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "bevatten samen minstens:"
+          },
+          {
+            "id": "e5",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "1) de datum waarop de warmtepomp werd geplaatst;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "2) de kostprijs van het materiaal en de plaatsing van de warmtepomp;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "3) de soort, het merk en het type van de geplaatste warmtepomp;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "4) het thermisch vermogen van de geplaatste warmtepomp;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "5) in geval van elektrische warmtepompen: het elektrisch compressorvermogen;"
+          },
+          {
+            "id": "e10",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "6) in geval van gaswarmtepompen: het ge\u00efnstalleerd gasvermogen;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "7) voor lucht-waterwarmtepompen: een verklaring dat de warmtepomp de enige centrale verwarming is voor het gebouw;"
+          },
+          {
+            "id": "e12",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "het Europees productlabel, Europese productfiche of het Europees pakketlabel met de minimale seizoensgebonden energie-effici\u00ebntie of een bewijs van de minimale energie-effici\u00ebntie"
+          },
+          {
+            "id": "e13",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "9) het certificeringsnummer van de persoon die de kwaliteitsvolle uitvoering van de installatie valideert, vermeld op het certificaat van bekwaamheid, vermeld in artikel 8.5.1, \u00a7 1, 6\u00b0 of 7\u00b0, van het Energiebesluit van 19 november 2010, zoals vermeld in 1\u00b0, g) en h);"
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-5deac2a72663e3285c32b6ec",
+            "versionId": "1536406",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "Om de kwaliteit van aannemers en installateurs te garanderen wordt er op vrijwillige basis respectievelijk een certificaat van bekwaamheid ingevoerd voor de volgende categorie\u00ebn van werken:"
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-5deac2a72663e3285c32b6ec",
+            "versionId": "1536406",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "6\u00b0 de installatie van warmtepompen, met uitzondering van ondiepe geothermische systemen, als vermeld in 7\u00b0;"
+          },
+          {
+            "id": "e16",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-5deac2a72663e3285c32b6ec",
+            "versionId": "1536406",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "7\u00b0 de installatie van systemen voor de warmteterugwinning door ondiepe geothermische systemen op voorwaarde dat boringen zoals vermeld in artikel 6, 7\u00b0, van het VLAREL worden uitgevoerd door een erkend boorbedrijf;"
+          },
+          {
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "De technische eisen en nadere regels, vermeld in artikel 6.4.1/1/1, achtste en negende lid van het Energiebesluit van 19 november 2010, zijn de volgende:",
+            "id": "e17"
+          },
+          {
+            "id": "e18",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-51982e1c55cac822aa1c2207",
+            "versionId": "1536406",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "De certificaten die overeenkomstig de criteria van de richtlijn (EU) 2018/2001 werden uitgevaardigd door een door een ander gewest of een andere Europese lidstaat daarvoor gemachtigde instantie, zijn gelijkwaardig aan een certificaat van bekwaamheid dat werd afgeleverd door de instantie, vermeld in het eerste lid."
+          }
+        ],
+        "actor": {
+          "text": "The contractor who fills in and signs the certificate, together with the applicant (application form, invoices and other proof).",
+          "evidenceIds": [
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "For the specified premium route, the application form, contractor's signed certificate, invoices and other proof together contain items 1\u20139: installation date, costs, kind/brand/type, thermal power, applicable electric compressor or gas input power, sole-central-heating declaration for air-to-water, applicable label or efficiency proof, and validator certification number. This is a partial checklist, not all dossier requirements.",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Item 9) is the certification number on the validator's certificate of competence under art. 8.5.1, \u00a7 1, 6\u00b0 or 7\u00b0 of the Energiebesluit, as referred to in art. 2, 1\u00b0, g) and h). The validator requirement of g) and h) itself is held in lk-5d754906-0da6-49f9-aeff-02812bbf8afc (conditions) and is not restated here.",
+            "evidenceIds": [
+              "e13"
+            ]
+          },
+          {
+            "text": "The certificates of competence of art. 8.5.1, \u00a7 1 of the Energiebesluit are voluntary; 6\u00b0 covers installing heat pumps other than shallow geothermal systems and 7\u00b0 heat recovery by shallow geothermal systems, on condition that the drillings referred to in art. 6, 7\u00b0 of VLAREL are carried out by a recognised drilling company. Under \u00a7 2, second paragraph, certificates issued under the criteria of Directive (EU) 2018/2001 by a body authorised for that purpose by another region or another EU Member State are equivalent to a certificate of competence issued by the authorised Flemish body.",
+            "evidenceIds": [
+              "e14",
+              "e15",
+              "e16",
+              "e18"
+            ]
+          },
+          {
+            "text": "Applies to the specific energy-premium route under art. 6.4.1/1/1 and the heat pumps covered by art. 2, 1\u00b0; not a universal obligation for every installation, housing scheme or customer. Applicant eligibility and date must be determined separately.",
+            "evidenceIds": [
+              "e17",
+              "e3",
+              "e14"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: Flemish ministerial decree of 25 February 2026 on the rules and technical requirements under the Energiebesluit of 19 November 2010 and art. 5.189 of the Besluit Vlaamse Codex Wonen van 2021 (Mijn VerbouwPremie), Codex Vlaanderen open data, as archived (SHA-256 905c71fa\u20260e0436); Codex dates the cited article versions from 1 March 2026 with no end date. The authentic Belgian Official Gazette text and any later amendment were not verified.",
+          "Items 10) to 16) of the list are in the following passage p-64acc00a6cb6cabdeb957933 and are held in other records: 10) and 11) (air-to-air cooling sheet and declaration) in lk-6f2f05d8-a0e9-4d11-9334-10a67374926d, 12) (55 \u00b0C declaration) in lk-71271c4c-5c54-46c2-99d6-86015e774db1, and 13) to 16) (replacement of electric resistance heating, areas without a gas network, validator certificate declaration, refrigerant) in lk-5d754906-0da6-49f9-aeff-02812bbf8afc. Follow-up 10 December 2026: art. 8.5.1, \u00a7 1 of the Energiebesluit (flemish-energy-decree-2010, version from 8 January 2026) is quoted for what 6\u00b0 and 7\u00b0 cover; how the certificates are issued (\u00a7\u00a7 2 to 7, seven-year validity) was read but not turned into claims, except the equivalence of \u00a7 2, second paragraph.",
+          "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions.",
+          "Items 7) and 9) are elaborated in lk-5d754906-0da6-49f9-aeff-02812bbf8afc and item 8) (label or efficiency proof under annex 1) in lk-2012e33e-179e-4109-979d-ad65cd9fa16c; check those and the records named for items 10) to 16) before representing a complete checklist. The housing-premium route requires separate review; no general certification mandate.",
+          "LR5 improvement 2026-12-25: narrowed to the file-data requirement of art. 2, 1\u00b0, i): the validator-certificate requirement of g) and h), which is also held as law in lk-5d754906-0da6-49f9-aeff-02812bbf8afc, was removed and is cross-referenced (quotations of g) and h) dropped), item 9) and the 7\u00b0 wording were quoted in full, and the equivalence of Energiebesluit art. 8.5.1, \u00a7 2, second paragraph, was added, after two LR5 initial reviews (one MAJOR atomicity finding)."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/p1-125-review.md"
+          }
+        ],
+        "review": null
+      },
+      "lk-4baedb0c-4cdc-44a7-a8c0-112f40c34b72": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-4baedb0c-4cdc-44a7-a8c0-112f40c34b72",
+        "kind": "obligation",
+        "title": "Subsection 7 (deferred) archaeology route: after the intrusive preliminary investigation carried out under an acknowledged archaeology note, the recognised archaeologist notifies a note to the agency or recognised heritage municipality",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-decree-2013",
+            "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+            "passageId": "p-5f334df279dbd3f3f7469f33",
+            "versionId": "1349480",
+            "versionStart": "2019-04-01",
+            "versionEnd": "",
+            "quote": "Na het be\u00ebindigen van het archeologisch vooronderzoek met ingreep in de bodem meldt de erkende archeoloog een nota aan het agentschap of in voorkomend geval aan de erkende onroerenderfgoedgemeente."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-decree-2013",
+            "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+            "passageId": "p-5f334df279dbd3f3f7469f33",
+            "versionId": "1349480",
+            "versionStart": "2019-04-01",
+            "versionEnd": "",
+            "quote": "Als de nota betrekking heeft op percelen die op het grondgebied van meerdere gemeenten liggen, meldt de erkende archeoloog de nota aan het agentschap."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-heritage-decree-2013",
+            "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+            "passageId": "p-78768a8689465dd99a200a69",
+            "versionId": "1349470",
+            "versionStart": "2019-04-01",
+            "versionEnd": "",
+            "quote": "Als het onmogelijk of juridisch, economisch of maatschappelijk onwenselijk is om voorafgaand aan het aanvragen van de omgevingsvergunning voor stedenbouwkundige handelingen of voor het verkavelen van gronden een archeologisch vooronderzoek met ingreep in de bodem uit te voeren, meldt de erkende archeoloog de resultaten van het archeologisch vooronderzoek zonder ingreep in de bodem bij het agentschap of in voorkomend geval bij de erkende onroerenderfgoedgemeente in de vorm van een archeologienota overeenkomstig onderafdeling 7 en volgt verder de procedure omschreven in die onderafdeling."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-heritage-decree-2013",
+            "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+            "passageId": "p-b00934c8434ed57c31128115",
+            "versionId": "1349476",
+            "versionStart": "2019-04-01",
+            "versionEnd": "",
+            "quote": "In het geval dat er alleen een archeologisch vooronderzoek zonder ingreep in de bodem plaatsvond omdat een archeologisch vooronderzoek met ingreep in de bodem onmogelijk of juridisch, economisch of maatschappelijk onwenselijk was voorafgaand aan het aanvragen van de omgevingsvergunning voor stedenbouwkundige handelingen of voor het verkavelen van gronden"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-heritage-decree-2013",
+            "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+            "passageId": "p-5851df158ca50db84d3e2603",
+            "versionId": "1349479",
+            "versionStart": "2019-04-01",
+            "versionEnd": "",
+            "quote": "Het archeologisch vooronderzoek met ingreep in de bodem moet worden uitgevoerd overeenkomstig de uitvoeringswijze in de archeologienota waarvan akte is genomen, de eventuele voorwaarden van het agentschap of de erkende onroerenderfgoedgemeente in de aktename en de code van goede praktijk."
+          }
+        ],
+        "actor": {
+          "text": "Recognised archaeologist",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Notify agency or recognised heritage municipality of the note after completion of intrusive preliminary investigation.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Applies only in the procedure of chapter 5, section 4, subsection 7 of the decree: an intrusive preliminary investigation before the permit application was impossible or legally, economically or socially undesirable, only a non-intrusive investigation took place and the recognised archaeologist reported an archaeology note under art. 5.4.12 (art. 5.4.5); the intrusive investigation was then carried out in accordance with the acknowledged archaeology note (art. 5.4.15). In the ordinary route the preliminary investigation ends instead with an archaeology note under art. 5.4.8 (held in lk-e0c76551-7c7b-4dd1-9c14-01a05f4fc731).",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "For parcels in multiple municipalities notify agency.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "After completion.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from archived Art. 5.4.16; version 1349480 (2019-04-01T00:00:00 to ?); batch P1-015 package rq-662d19409f7ba5adf5b9fa4c7367f369. Verify the complete article, exceptions, applicable date, authentic publication, amendments, transitional measures and referenced provisions before use.",
+          "The recorded publisher version is not a verified effective period. Empty claim arrays are not proof of absence. No executable rule or entitlement determination.",
+          "Outside this record: the minimum content of the note and what it may provide (art. 5.4.16, second and third paragraphs, and the additional items of the implementing Government decree of 16 May 2014, art. 5.4.9), and the acknowledgement of the note by the agency or municipality within fifteen days, with deemed acknowledgement and the acknowledgement counting as authorisation for the excavation (art. 5.4.17).",
+          "LR5 improvement 2026-12-25: the record is limited to the subsection 7 route (arts. 5.4.5, 5.4.12 and 5.4.15) and distinguished from the ordinary art. 5.4.8 note, and the note content and acknowledgement are stated as outside it, after three LR5 initial reviews (one MAJOR scope finding)."
+        ],
+        "review": null
+      },
+      "lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1",
+        "kind": "threshold",
+        "title": "Ministerial decree of 25 February 2026 (Mijn VerbouwPremie), art. 2, 1\u00b0, a)-f) and annex 1 (from 1 March 2026): for the energy premium an air-to-water heat pump is the only central heating of the dwelling or building; a hybrid air-to-water heat pump combines a new electric air-to-water heat pump with a new or existing gas condensing boiler on the same emitters and a common control; an air-to-air heat pump may not be used for active cooling (a cooling function must be irreversibly disabled; software limits do not count) unless it is the only central heating and the building is fully fossil-free on the application date; heat pumps meet the annex 1 minimum per output class (ground-source label A++ up to 70 kW and 150 % \u2264 \u03b7s above; air-to-water label A+ up to 70 kW and 123 % \u2264 \u03b7s above; air-to-air label A+ up to 12 kW and 137 % \u2264 \u03b7s above, or 160 % without a combined label; hybrid package 110 % \u2264 \u03b7s) and heat is emitted at no more than 55 \u00b0C",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "a) de lucht-waterwarmtepomp inclusief eventuele ge\u00efntegreerde weerstandsverwarming voor legionellabescherming is de enige centrale verwarming voor de premiewoning"
+          },
+          {
+            "id": "e2",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "b) de hybride lucht-waterwarmtepomp is de combinatie van een nieuwe elektrische lucht-waterwarmtepomp die minstens gebruikt wordt voor ruimteverwarming, met een nieuwe of bestaande gascondensatieketel, aangesloten op hetzelfde afgiftesysteem, die beiden worden aangestuurd met een gemeenschappelijke regeling"
+          },
+          {
+            "id": "e3",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "c) de lucht-luchtwarmtepomp kan niet worden gebruikt voor actieve koeling. Als de lucht-luchtwarmtepomp over een actieve koelfunctie beschikt, moet de actieve koelfunctie onomkeerbaar uitgeschakeld zijn."
+          },
+          {
+            "id": "e4",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "Als zijnde onomkeerbaar wordt niet beschouwd een softwarematige of andere tijdelijke manier van begrenzing;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "d) in afwijking van 1\u00b0, c), mag de lucht-luchtwarmtepomp enkel gebruikt worden voor actieve koeling als deze lucht-luchtwarmtepomp de enige centrale verwarming is"
+          },
+          {
+            "id": "e6",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "volledig fossielvrij is op de datum van de premieaanvraag;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "e) de warmtepomp voldoet aan de minimale energie-effici\u00ebntie eisen, zoals bepaald in bijlage 1 bij dit besluit;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "f) de warmteafgifte moet gebeuren via een systeem met een maximale afgiftetemperatuur van 55\u00b0 C;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-d2ce736bf1a1c320abb08c75",
+            "versionId": "1539784",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "2. Lucht/water A+ A+ 123% <= Ns*"
+          },
+          {
+            "id": "e10",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-d2ce736bf1a1c320abb08c75",
+            "versionId": "1539784",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "3. Lucht/lucht A+ 137% <= Ns**"
+          },
+          {
+            "id": "e11",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-d2ce736bf1a1c320abb08c75",
+            "versionId": "1539784",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "4. Hybride lucht/water 110% <= Ns*** 110% <= Ns*** 110% <= Ns***"
+          },
+          {
+            "id": "e12",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-d2ce736bf1a1c320abb08c75",
+            "versionId": "1539784",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "waarvoor geen Europees productlabel voor de combinatie van buiten- en binnenunits beschikbaar is de minimumeis voor verwarming 160% <= Ns"
+          },
+          {
+            "id": "e13",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-d2ce736bf1a1c320abb08c75",
+            "versionId": "1539784",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "Een eventueel zonthermisch systeem wordt niet beschouwd voor het behalen van deze minimale seizoensgebonden energie-effici\u00ebntie."
+          },
+          {
+            "id": "e14",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "De technische eisen en nadere regels, vermeld in artikel 6.4.1/1/1, achtste en negende lid van het Energiebesluit van 19 november 2010, zijn de volgende:"
+          },
+          {
+            "id": "e15",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-ecff76706f78f9991acda914",
+            "versionId": "1539784",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "Minimaal Europees productlabel voor"
+          },
+          {
+            "id": "e16",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-ecff76706f78f9991acda914",
+            "versionId": "1539784",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "Type warmtepomp <= 12 kW > 12kW & <= 70 kW > 70 kW"
+          },
+          {
+            "id": "e17",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-ecff76706f78f9991acda914",
+            "versionId": "1539784",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "1.Geothermisch A++ A++ 150% <= Ns*"
+          },
+          {
+            "id": "e18",
+            "sourceId": "eu-space-heater-energy-labelling-regulation-811-2013",
+            "sourceSha256": "bdf48f3ac81f3ac1756006f8a36cbaa13f4a6ea65ed7b72f57fc0e06c9a24ede",
+            "passageId": "p-4ae78f30e0408e3636616760",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "ruimteverwarmingstoestellen en combinatieverwarmingstoestellen met een nominale warmteafgifte van \u2264 70 kW, pakketten van ruimteverwarmingstoestellen \u2264 70 kW"
+          },
+          {
+            "id": "e19",
+            "sourceId": "eu-space-heater-energy-labelling-regulation-811-2013",
+            "sourceSha256": "bdf48f3ac81f3ac1756006f8a36cbaa13f4a6ea65ed7b72f57fc0e06c9a24ede",
+            "passageId": "p-7797db7034d65a09fb7ba485",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Seizoensgebonden energie-effici\u00ebntieklasse voor ruimteverwarming van lagetemperatuur-warmtepompen en ruimteverwarmingstoestellen met warmtepomp voor lagetemperatuur-toepassingen"
+          },
+          {
+            "id": "e20",
+            "sourceId": "eu-space-heater-energy-labelling-regulation-811-2013",
+            "sourceSha256": "bdf48f3ac81f3ac1756006f8a36cbaa13f4a6ea65ed7b72f57fc0e06c9a24ede",
+            "passageId": "p-7797db7034d65a09fb7ba485",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "A++ | 150 \u2264 \u03b7s < 175"
+          },
+          {
+            "id": "e21",
+            "sourceId": "eu-space-heater-energy-labelling-regulation-811-2013",
+            "sourceSha256": "bdf48f3ac81f3ac1756006f8a36cbaa13f4a6ea65ed7b72f57fc0e06c9a24ede",
+            "passageId": "p-7797db7034d65a09fb7ba485",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "A+ | 123 \u2264 \u03b7s < 150"
+          }
+        ],
+        "actor": {
+          "text": "The heat pump for which a Mijn VerbouwPremie energy premium under art. 6.4.1/1/1 of the Energiebesluit is requested (in practice its installer and the applicant).",
+          "evidenceIds": [
+            "e14"
+          ]
+        },
+        "action": {
+          "text": "Meets the technical requirements of art. 2, 1\u00b0: sole central heating (air-to-water), the hybrid configuration, no active cooling for air-to-air units except as sole central heating in a fossil-free building, annex 1 minimum efficiency and a maximum emission temperature of 55 \u00b0C.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e5",
+            "e7",
+            "e8"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Irreversible disabling of cooling can only be shown by 'reversible' not being a product option or the unit being non-reversible as standard; software or other temporary limits do not count.",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "text": "The exception for active cooling requires the air-to-air heat pump to be the sole central heating and the building to be fully fossil-free on the premium application date.",
+            "evidenceIds": [
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Annex 1 minimum European label or seasonal space-heating efficiency, by heat pump output (columns \u2264 12 kW, > 12 kW and \u2264 70 kW, > 70 kW): ground-source A++, A++, 150 % \u2264 \u03b7s; air-to-water A+, A+, 123 % \u2264 \u03b7s; air-to-air A+ up to 12 kW and 137 % \u2264 \u03b7s above (the row shows one label and two efficiency cells), or 160 % \u2264 \u03b7s where no EU label for the outdoor/indoor combination exists; hybrid air-to-water package 110 % \u2264 \u03b7s in every column, solar thermal not counted. Maximum emission temperature 55 \u00b0C.",
+            "evidenceIds": [
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e15",
+              "e16",
+              "e17"
+            ]
+          },
+          {
+            "text": "Context from Regulation (EU) No 811/2013 as published: its labels cover space heaters and packages up to 70 kW, and for low-temperature heat pumps class A+ starts at \u03b7s 123 % and A++ at 150 %, the values the > 70 kW column uses for air-to-water and ground-source heat pumps.",
+            "evidenceIds": [
+              "e18",
+              "e19",
+              "e20",
+              "e21"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: Flemish ministerial decree of 25 February 2026 on the rules and technical requirements under the Energiebesluit of 19 November 2010 and art. 5.189 of the Besluit Vlaamse Codex Wonen van 2021 (Mijn VerbouwPremie), Codex Vlaanderen open data, as archived (SHA-256 905c71fa\u20260e0436); Codex dates the cited article versions from 1 March 2026 with no end date. The authentic Belgian Official Gazette text and any later amendment were not verified.",
+          "Follow-up 10 December 2026: the table header and row 1 (passage p-ecff76706f78f9991acda914) were read. The columns are heat pump output classes (\u2264 12 kW, > 12 kW and \u2264 70 kW, > 70 kW), not building types; the earlier reading of 123 % and 137 % as general minima was corrected to label requirements up to 70 kW (12 kW for air-to-air units) and efficiency requirements above. The air-to-air row is read from the extraction's cell order. Regulation 811/2013 (eu-space-heater-energy-labelling-regulation-811-2013) is archived as published; its amendments and the label rules for air-to-air units (Regulation 626/2011, not archived) were not checked.",
+          "The premium amounts and the categories of applicants are in art. 6.4.1/1/1 of the Energiebesluit (flemish-energy-decree-2010); they are not part of this proposition.",
+          "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions.",
+          "LR5 improvement 2026-12-25: split. The hybrid definition of art. 2, 1\u00b0, b) (with the best-efficiency control selection) is now held in lk-698ea4c1-5b9d-4485-ae72-2f5e977082fd and the 55 \u00b0C emission requirement of f) with its declaration i), 12) in lk-71271c4c-5c54-46c2-99d6-86015e774db1. The other parts are already held as law in ACTIVE records and are not restated in a successor: a) (sole central heating of an air-to-water heat pump) in lk-5d754906-0da6-49f9-aeff-02812bbf8afc, c) and d) (air-to-air active cooling) in lk-6f2f05d8-a0e9-4d11-9334-10a67374926d, and e) with annex 1 (including the footnote bases 813/2013, COP/2.5 and 206/2012) in lk-2012e33e-179e-4109-979d-ad65cd9fa16c. This record keeps its earlier text unchanged as history."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/p1-125-review.md"
+          }
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record bundling the independently amendable technical requirements of art. 2, 1\u00b0, a) to f) of the ministerial decree of 25 February 2026, with different subjects; parts c)/d) and e) were also held in other ACTIVE records. LR5 initial review. Original meaning kept unchanged.",
+          "successorIds": [
+            "lk-698ea4c1-5b9d-4485-ae72-2f5e977082fd",
+            "lk-71271c4c-5c54-46c2-99d6-86015e774db1"
+          ]
+        }
+      },
+      "lk-c9cb0632-ec43-47af-bb9a-64318653bf61": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-c9cb0632-ec43-47af-bb9a-64318653bf61",
+        "kind": "obligation",
+        "title": "Mijn VerbouwPremie contractor information sheet of 1 June 2026 (agency guidance, not law), heat pumps: the heat pump must be installed by a RESCERT installer or, if the contractor lacks the right certification, the installation must be validated by one; the sheet lists the heat pumps that qualify and the proof to supply (product label, package label for a hybrid, deactivation proof, sole-heating proof); the binding decree rules are held in decree-level records",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-17a9caa4c2727b2d91e48879",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de warmtepomp moet ge\u00efnstalleerd worden/zijn door een RESCERT-installateur. Beschikt u zelf niet over de juiste"
+          },
+          {
+            "id": "e2",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-17a9caa4c2727b2d91e48879",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "certificatie, moet u de installatie laten valideren door een RESCERT-installateur."
+          },
+          {
+            "id": "e3",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-17a9caa4c2727b2d91e48879",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "geothermische warmtepompen met een Europees productlabel A++ of beter"
+          },
+          {
+            "id": "e4",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-17a9caa4c2727b2d91e48879",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "lucht-waterwarmtepompen met een Europees productlabel van A+ of beter"
+          },
+          {
+            "id": "e5",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-17a9caa4c2727b2d91e48879",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "nieuwe lucht-waterwarmtepomp en nieuwe regeling) met een pakketlabel 110% \u2264 Ns"
+          },
+          {
+            "id": "e6",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-17a9caa4c2727b2d91e48879",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "lucht-luchtwarmtepompen zonder actieve koeling (aircofunctie) of waarvan de actieve koelfunctie"
+          },
+          {
+            "id": "e7",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-17a9caa4c2727b2d91e48879",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "enige centrale verwarming voor het hele woongebouw en het woongebouw is fossielvrij"
+          },
+          {
+            "id": "e8",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-5ab7db4e0789ee47e0ddde69",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Europees productlabel van het toestel (tenzij hybride lucht-waterwarmtepomp)"
+          },
+          {
+            "id": "e9",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-5ab7db4e0789ee47e0ddde69",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "in geval van hybride lucht-waterwarmtepomp: Europees pakketlabel van het toestel. Bestaat er geen"
+          },
+          {
+            "id": "e10",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-5ab7db4e0789ee47e0ddde69",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De aannemer die de werken uitvoert, vult het aannemersattest in. Het kan dus ook de onderaannemer zijn."
+          },
+          {
+            "id": "e11",
+            "sourceId": "mvp-guidance-heat-pump",
+            "sourceSha256": "840fbfe8fcc41bf6598ee81beb3733b38d4657c00146e65073452fb38ede7f26",
+            "passageId": "p-b03c2375566a5d3c82f5fb81",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "voor de lucht-waterwarmtepomp, de hybride lucht-waterwarmtepomp of de lucht-luchtwarmtepomp: lijst van gecertificeerde installateurs (RESCert) voor warmtepompen"
+          },
+          {
+            "id": "e12",
+            "sourceId": "mvp-guidance-heat-pump",
+            "sourceSha256": "840fbfe8fcc41bf6598ee81beb3733b38d4657c00146e65073452fb38ede7f26",
+            "passageId": "p-b03c2375566a5d3c82f5fb81",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "voor de geothermische warmtepomp: lijst van gecertificeerde installateurs voor ondiepe geothermische systemen of lijst van gecertificeerde installateurs (RESCert) voor warmtepompen"
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-5deac2a72663e3285c32b6ec",
+            "versionId": "1536406",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "Om de kwaliteit van aannemers en installateurs te garanderen wordt er op vrijwillige basis respectievelijk een certificaat van bekwaamheid ingevoerd voor de volgende categorie\u00ebn van werken:"
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-5deac2a72663e3285c32b6ec",
+            "versionId": "1536406",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "6\u00b0 de installatie van warmtepompen, met uitzondering van ondiepe geothermische systemen, als vermeld in 7\u00b0;"
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-5deac2a72663e3285c32b6ec",
+            "versionId": "1536406",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "7\u00b0 de installatie van systemen voor de warmteterugwinning door ondiepe geothermische systemen"
+          },
+          {
+            "id": "e16",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "c) de lucht-luchtwarmtepomp kan niet worden gebruikt voor actieve koeling. Als de lucht-luchtwarmtepomp over een actieve koelfunctie beschikt, moet de actieve koelfunctie onomkeerbaar uitgeschakeld zijn."
+          },
+          {
+            "id": "e18",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "d) in afwijking van 1\u00b0, c), mag de lucht-luchtwarmtepomp enkel gebruikt worden voor actieve koeling als deze lucht-luchtwarmtepomp de enige centrale verwarming is"
+          },
+          {
+            "id": "e26",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "De technische eisen en nadere regels, vermeld in artikel 6.4.1/1/1, achtste en negende lid van het Energiebesluit van 19 november 2010, zijn de volgende:"
+          },
+          {
+            "id": "e27",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-17a9caa4c2727b2d91e48879",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "- warmtepomp mag actief koelen, behalve toestellen enkel of hoofdzakelijk bestemd voor airco"
+          },
+          {
+            "id": "e28",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-5ab7db4e0789ee47e0ddde69",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "indien van toepassing: productfiche en eventueel aankoopfactuur van de uitschakelingsoptie, als bewijs dat de"
+          },
+          {
+            "id": "e29",
+            "sourceId": "mvp-contractor-information-sheet",
+            "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+            "passageId": "p-5ab7db4e0789ee47e0ddde69",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "indien van toepassing -en de verantwoordelijkheid van uw klant: bewijs dat de warmtepomp de enige centrale"
+          },
+          {
+            "id": "e30",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-51982e1c55cac822aa1c2207",
+            "versionId": "1536406",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "De certificaten die overeenkomstig de criteria van de richtlijn (EU) 2018/2001 werden uitgevaardigd door een door een ander gewest of een andere Europese lidstaat daarvoor gemachtigde instantie, zijn gelijkwaardig aan een certificaat van bekwaamheid dat werd afgeleverd door de instantie, vermeld in het eerste lid."
+          }
+        ],
+        "actor": {
+          "text": "The contractor installing a heat pump for which the customer applies for Mijn VerbouwPremie (the contractor who carries out the works fills in the contractor certificate, which may be a subcontractor).",
+          "evidenceIds": [
+            "e1",
+            "e10"
+          ]
+        },
+        "action": {
+          "text": "Per the sheet (guidance): has the heat pump installed by a RESCERT installer or, lacking the right certification, has the installation validated by one; and supplies the European product label of the appliance (for a hybrid air-to-water heat pump the European package label) and, where applicable, the product fiche and any purchase invoice of the deactivation option as proof that the heat pump cannot (any longer) actively cool. Proof that the heat pump is the sole central heating, where that is the ground on which it may actively cool, is stated to be the customer's responsibility.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e10",
+            "e8",
+            "e9",
+            "e28",
+            "e29",
+            "e26"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The agency's heat pump page (guidance) names the RESCert list of certified installers for heat pumps for air-to-water, hybrid air-to-water and air-to-air heat pumps and, for geothermal heat pumps, the list of certified installers for shallow geothermal systems or the RESCert list for heat pumps. No archived legal text names RESCERT: the Energiebesluit sets voluntary certificates of competence for installing heat pumps (art. 8.5.1, \u00a7 1, 6\u00b0) and shallow geothermal heat recovery systems (7\u00b0), and under \u00a7 2, second paragraph, certificates issued under the criteria of Directive (EU) 2018/2001 by a body authorised by another region or another EU Member State are equivalent. The binding validator rule (ministerial decree of 25 February 2026, art. 2, 1\u00b0, g) and h)) is held in lk-5d754906-0da6-49f9-aeff-02812bbf8afc.",
+            "evidenceIds": [
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "e15",
+              "e30"
+            ]
+          },
+          {
+            "text": "The sheet (guidance) lists as qualifying: air-to-air heat pumps without active cooling or with the active cooling function irreversibly disabled; air-to-air heat pumps with active cooling only if they are the sole central heating of the whole residential building and the building is fossil-free; geothermal heat pumps with a European product label A++ or better; air-to-water heat pumps with A+ or better; hybrid air-to-water heat pumps with a package label of at least 110 %. These labels are those of annex 1 of the 2026 decree only up to 70 kW (up to 12 kW for air-to-air units); the binding efficiency minima are held in lk-2012e33e-179e-4109-979d-ad65cd9fa16c.",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ]
+          },
+          {
+            "text": "The sheet's general line that a heat pump may actively cool except units meant only or mainly for air conditioning is guidance. For air-to-air heat pumps the ministerial decree of 25 February 2026, art. 2, 1\u00b0, c) and d) (held in lk-6f2f05d8-a0e9-4d11-9334-10a67374926d) bars active cooling unless the unit is the sole central heating and the dwelling or building is fully fossil-free on the premium application date; where the sheet differs, the decree is the default.",
+            "evidenceIds": [
+              "e27",
+              "e16",
+              "e18"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: Flemish 'Informatieblad aannemers' for Mijn VerbouwPremie (MVP) and Mijn VerbouwLening (MVL), quotes, invoices and certificates, marked 'gepubliceerd op 1-jun-26', as archived (SHA-256 96b5ee5d\u2026ed9b0). It is agency guidance (INSTRUCTION), not law; the binding conditions are in the Energiebesluit of 19 November 2010 (archived as flemish-energy-decree-2010), the Besluit Vlaamse Codex Wonen van 2021 and the ministerial decrees, and the guidance itself points to the agency web pages for the most recent information. Whether the sheet is still current on 9 December 2026 was not verified.",
+          "The binding requirements are in art. 2 of the ministerial decree of 25 February 2026 and its annex 1, held in decree-level records: the validator certificate (g), h)) in lk-5d754906-0da6-49f9-aeff-02812bbf8afc, air-to-air cooling (c), d)) in lk-6f2f05d8-a0e9-4d11-9334-10a67374926d, the annex 1 minima (e)) in lk-2012e33e-179e-4109-979d-ad65cd9fa16c and the file data (i)) in lk-496e5b3c-98a7-422e-bb49-086c469c521a. Follow-up 10 December 2026: the heat pump guidance page (mvp-guidance-heat-pump) links RESCert to the two certificate categories, but no archived legal text names RESCert. The sheet's labels are those of annex 1 for heat pumps up to 70 kW (up to 12 kW for air-to-air units); above those outputs the decree sets a minimum seasonal efficiency instead.",
+          "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions.",
+          "Binding art. 2 and annex 1 constrain this guidance and are not restated here; the art. 2, 1\u00b0 chapeau (e26) is quoted only for the premium route the sheet's instruction serves. This is not a general statutory installer certification duty or an eligibility decision.",
+          "LR5 improvement 2026-12-25: narrowed to the sheet's and the heat pump page's guidance (RESCERT installation or validation, the qualifying list and the proof list, now including the deactivation and sole-heating proof); the restated binding cooling rule and annex 1 output classes were replaced by cross-references to the decree-level records (quotations of annex 1 and of the c) and d) detail dropped), the sheet's broader cooling line is recorded as guidance the decree overrides, quotation e12 was completed and the Energiebesluit art. 8.5.1, \u00a7 2 equivalence was added, after two LR5 initial reviews (one MAJOR atomicity finding)."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/p1-125-review.md"
+          }
+        ],
+        "review": null
+      },
+      "lk-698ea4c1-5b9d-4485-ae72-2f5e977082fd": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-698ea4c1-5b9d-4485-ae72-2f5e977082fd",
+        "kind": "definition",
+        "title": "Ministerial decree of 25 February 2026 (Mijn VerbouwPremie), art. 2, 1\u00b0, b) (from 1 March 2026): for the energy premium a hybrid air-to-water heat pump is the combination of a new electric air-to-water heat pump used at least for space heating with a new or existing gas condensing boiler, connected to the same emission system, both driven by a common control that selects the generator or generators with the best efficiency",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "De technische eisen en nadere regels, vermeld in artikel 6.4.1/1/1, achtste en negende lid van het Energiebesluit van 19 november 2010, zijn de volgende:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "1\u00b0 wat betreft de warmtepompen, vermeld in artikel 6.4.1/1/1, eerste lid, 2\u00b0 tot en met 4\u00b0, van het Energiebesluit van 19 november 2010:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "b) de hybride lucht-waterwarmtepomp is de combinatie van een nieuwe elektrische lucht-waterwarmtepomp die minstens gebruikt wordt voor ruimteverwarming, met een nieuwe of bestaande gascondensatieketel, aangesloten op hetzelfde afgiftesysteem, die beiden worden aangestuurd met een gemeenschappelijke regeling die de opwekker of opwekkers met het beste rendement selecteert;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-2c44e5eada698716c7a4b1b3",
+            "versionId": "1539783",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op 1 maart 2026."
+          },
+          {
+            "id": "e10",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-785b981678b3fbf508619d1c",
+            "versionId": "1539782",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "blijven van toepassing op de premie-aanvragen die zijn aangevraagd voor 1 maart 2026."
+          }
+        ],
+        "actor": {
+          "text": "The hybrid air-to-water heat pump for which a Mijn VerbouwPremie energy premium under art. 6.4.1/1/1 of the Energiebesluit is requested (in practice its installer and the applicant).",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Qualifies as a hybrid air-to-water heat pump only as the combination of a new electric air-to-water heat pump used at least for space heating with a new or existing gas condensing boiler, connected to the same emission system, both driven by a common control that selects the generator or generators with the best efficiency.",
+          "evidenceIds": [
+            "e3"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The ministerial decree of 25 February 2026 is in force on 1 March 2026 (art. 9); the provisions of the ministerial decree of 26 June 2025 remain applicable to premium applications made before 1 March 2026 (art. 8), which are not read for this proposition.",
+            "evidenceIds": [
+              "e9",
+              "e10"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: Flemish ministerial decree of 25 February 2026 on the rules and technical requirements under the Energiebesluit of 19 November 2010 and art. 5.189 of the Besluit Vlaamse Codex Wonen van 2021 (Mijn VerbouwPremie), Codex Vlaanderen open data, as archived (SHA-256 905c71fa\u20260e0436); Codex dates the cited article versions from 1 March 2026 with no end date. The authentic Belgian Official Gazette text and any later amendment were not verified.",
+          "Art. 2, 1\u00b0 of the 2026 decree sets the rules for the heat pumps of Energiebesluit art. 6.4.1/1/1, first paragraph, 2\u00b0 to 4\u00b0; which premium route a given application falls under depends on the applicant and the application date and was not established here. The premium amounts and categories of applicants are in art. 6.4.1/1/1 of the Energiebesluit and are not part of this proposition.",
+          "The minimum package efficiency of a hybrid air-to-water heat pump (annex 1: European package label with at least 110 %, solar thermal not counted) is held in lk-2012e33e-179e-4109-979d-ad65cd9fa16c, not here.",
+          "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions.",
+          "LR5 improvement 2026-12-25: split from lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1 (art. 2, 1\u00b0, a) to f)), whose independently amendable requirements with different subjects were bundled (LR5 initial review, MAJOR atomicity finding); this record holds point b), quoted in full including the best-efficiency selection by the common control."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1",
+            "evidenceIds": [
+              "e3"
+            ],
+            "note": "Atomic successor for the hybrid air-to-water heat pump definition of art. 2, 1\u00b0, b)."
+          }
+        ],
+        "review": null
+      },
+      "lk-71271c4c-5c54-46c2-99d6-86015e774db1": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-71271c4c-5c54-46c2-99d6-86015e774db1",
+        "kind": "threshold",
+        "title": "Ministerial decree of 25 February 2026 (Mijn VerbouwPremie), art. 2, 1\u00b0, f) and i), 12) (from 1 March 2026): for the heat-pump energy premium the heat is emitted via a system with a maximum emission temperature of 55 \u00b0C, and the application file contains a declaration that it is",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "De technische eisen en nadere regels, vermeld in artikel 6.4.1/1/1, achtste en negende lid van het Energiebesluit van 19 november 2010, zijn de volgende:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "1\u00b0 wat betreft de warmtepompen, vermeld in artikel 6.4.1/1/1, eerste lid, 2\u00b0 tot en met 4\u00b0, van het Energiebesluit van 19 november 2010:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "f) de warmteafgifte moet gebeuren via een systeem met een maximale afgiftetemperatuur van 55\u00b0 C;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "i) het aanvraagformulier, het door de aannemer ingevulde en ondertekende attest, de facturen en andere bewijsstukken"
+          },
+          {
+            "id": "e5",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-0606e474f00fe97d63a01b4a",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "bevatten samen minstens:"
+          },
+          {
+            "id": "e6",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-64acc00a6cb6cabdeb957933",
+            "versionId": "1539776",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "12) een verklaring dat de warmteafgifte gebeurt via een systeem met een maximale afgiftetemperatuur van 55\u00b0 C;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-2c44e5eada698716c7a4b1b3",
+            "versionId": "1539783",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op 1 maart 2026."
+          },
+          {
+            "id": "e10",
+            "sourceId": "mvp-technical-ministerial-decree-2026",
+            "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+            "passageId": "p-785b981678b3fbf508619d1c",
+            "versionId": "1539782",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "blijven van toepassing op de premie-aanvragen die zijn aangevraagd voor 1 maart 2026."
+          }
+        ],
+        "actor": {
+          "text": "The heat pump for which a Mijn VerbouwPremie energy premium under art. 6.4.1/1/1 of the Energiebesluit is requested (in practice its installer and the applicant, who files the application form, the contractor's certificate, the invoices and other proof).",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Emits heat via a system with a maximum emission temperature of 55 \u00b0C; the application form, the contractor's filled-in and signed certificate, the invoices and other proof together contain a declaration that the heat is emitted via such a system.",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The ministerial decree of 25 February 2026 is in force on 1 March 2026 (art. 9); the provisions of the ministerial decree of 26 June 2025 remain applicable to premium applications made before 1 March 2026 (art. 8), which are not read for this proposition.",
+            "evidenceIds": [
+              "e9",
+              "e10"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Maximum emission temperature of the heat emission system: 55 \u00b0C.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "limitations": [
+          "Source: Flemish ministerial decree of 25 February 2026 on the rules and technical requirements under the Energiebesluit of 19 November 2010 and art. 5.189 of the Besluit Vlaamse Codex Wonen van 2021 (Mijn VerbouwPremie), Codex Vlaanderen open data, as archived (SHA-256 905c71fa\u20260e0436); Codex dates the cited article versions from 1 March 2026 with no end date. The authentic Belgian Official Gazette text and any later amendment were not verified.",
+          "Art. 2, 1\u00b0 of the 2026 decree sets the rules for the heat pumps of Energiebesluit art. 6.4.1/1/1, first paragraph, 2\u00b0 to 4\u00b0; which premium route a given application falls under depends on the applicant and the application date and was not established here. The premium amounts and categories of applicants are in art. 6.4.1/1/1 of the Energiebesluit and are not part of this proposition.",
+          "The decree does not define here how the maximum emission temperature is determined or shown beyond the declaration of i), 12); guidance pages are not used for this record.",
+          "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions.",
+          "LR5 improvement 2026-12-25: split from lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1 (art. 2, 1\u00b0, a) to f)), whose independently amendable requirements with different subjects were bundled (LR5 initial review, MAJOR atomicity finding); this record holds point f) with the matching file declaration of i), 12)."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1",
+            "evidenceIds": [
+              "e3"
+            ],
+            "note": "Atomic successor for the 55 \u00b0C maximum emission temperature of art. 2, 1\u00b0, f)."
+          }
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "4127be30033aeedfc55090e0999d8b948c425fcb",
+  "createdAt": "2026-12-25T04:34:43Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
