@@ -1,0 +1,856 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T06:08:49Z",
+  "executorCommit": "842c39d2db5ecdb7000e0c2e2a65e5a24ec8f7dc",
+  "requestCommit": "da424546967c92228234872d5af889c8c05ffbdd",
+  "resourceUsage": {
+   "processCpuNanoseconds": 82651046380,
+   "processPeakRssBytes": 1766522880,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 82651045810,
+   "waitedChildCpuNanoseconds": 41009817000,
+   "waitedChildPeakRssBytes": 1766522880
+  },
+  "runAttempt": "1",
+  "runId": "51736580597",
+  "startedAt": "2026-12-25T06:05:46Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.claim",
+ "requestId": "fr-efcd54e8-9966-44f2-ad6a-e817ec6ad955",
+ "requestSha256": "1905075df0faaf62c5e2d2d2424bb5add9f1ac59702fb823929b62092bb17fb6",
+ "result": {
+  "claim": {
+   "attempt": 1,
+   "expiresAt": "2026-12-25T08:08:22Z",
+   "fence": 2733,
+   "findingTargets": [
+    {
+     "assessmentIds": [
+      "qa-bcf24b113cbc215b462c2ec6f72f53fc8738cb1383198243b9d6b9232f8e1aa8"
+     ],
+     "finding": {
+      "code": "COVERAGE",
+      "explanation": "The record gives category A or B without what the letter means. The legend of the same Annex I version defines it: A is an exploratory soil investigation at transfer, closure and bankruptcy and every twenty years; B is the same and every ten years. Arts. 61 (B) and 62 (A) put the periodic investigation on the operator at its own cost. Without this the legal consequence is missing.",
+      "id": "f2",
+      "path": "/action/text",
+      "proposedCorrection": "State the consequence from the legend and quote it, and point to arts. 61 and 62 for the periodic schedule.",
+      "resolution": "OPEN",
+      "rootCause": "MISSING_CONTEXT",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "4dfa343304272900d9886b050d4e6df763bd75971d00ea440218889827c34362",
+     "observationId": "lf-b395c94e983381aa999016798f954439481ddb1a88b770152bdaf8851d090eeb",
+     "openSourceGaps": [
+      "Act that set the annex version from 1 February 2016, not identified in the record",
+      "Advisory duplicate search skipped one bucket; exhaustive semantic uniqueness not established.",
+      "Authentic annex, historical rubric 30.6 and footnotes; incorporated VLAREM I as at 31 May 2015; applicable soil investigation and asbestos restriction legislation.",
+      "Authentic enactment and transition chain for VLAREBO annex 1 and historical rubric 20.3.2(a), applicable rubric 30.6, soil investigation triggers and asbestos restrictions; full continuity and exceptions not established.",
+      "Authentic historical annex and operative date chain, Article 21 and Bodemdecreet, historical 31 May 2015 rubric 30.6 and exceptions",
+      "Authentic table header and historical rubric 30.6 cross-reference, current Bodemdecreet/annex, current asbestos restrictions and transition rules.",
+      "Complete semantic comparison of matching historical VLAREBO propositions",
+      "Corpus-wide semantic comparison",
+      "Full corpus semantic comparison",
+      "Site history and installed total drive power; current asbestos prohibitions and lawful remediation rules",
+      "VLAREM I Annex 1 as in force on 31 May 2015, including applicable rubric footnotes and exceptions; Bodemdecreet investigation triggers and applicable temporal chain; rubric 30.6 as historically applicable; separate asbestos restrictions",
+      "VLAREM I annex 1 as in force on 31 May 2015 (its explanations and exceptions apply to the rubric under Annex I footnote 4): not archived"
+     ],
+     "originFindingId": "f2",
+     "originFindingSha256": "2d9efc93259f85e3c537a699e7e0a171cc3ddc568f320dd4e409ba37caec9f66",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-9b0235315953234b79933a2a-INITIAL_REVIEW-claude-20261225-rv875v.json",
+     "originResultSha256": "f40d8ee9431fe862fddb1c69d71d632a36962ee006c9a9426a6e32d1f166095f",
+     "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000111",
+     "subcodes": [
+      "MISSING_DEFINITION"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-bcf24b113cbc215b462c2ec6f72f53fc8738cb1383198243b9d6b9232f8e1aa8"
+     ],
+     "finding": {
+      "code": "CONDITIONS",
+      "explanation": "The record states no condition for the rubric to apply. VLAREBO art. 21, first paragraph, 1° uses the Annex I list only for risk installations whose operation began before 1 June 2015; for operation begun after 31 May 2015 point 2° uses column 8 of the DABM classification list. The second paragraph also takes certain installations out of the risk list, for example those closed before 11 February 1946. As written, the category would be read as applying to every such installation.",
+      "id": "f1",
+      "path": "/conditions",
+      "proposedCorrection": "Add the start-of-operation condition (before 1 June 2015) and the art. 21, second paragraph exclusions, with quotations from art. 21.",
+      "resolution": "OPEN",
+      "rootCause": "MISSING_CONTEXT",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "4dfa343304272900d9886b050d4e6df763bd75971d00ea440218889827c34362",
+     "observationId": "lf-f9e2f4a8908a1deebc240b346bfea1be4eb23610fb6152394b3f90f03bb776d2",
+     "openSourceGaps": [
+      "Act that set the annex version from 1 February 2016, not identified in the record",
+      "Advisory duplicate search skipped one bucket; exhaustive semantic uniqueness not established.",
+      "Authentic annex, historical rubric 30.6 and footnotes; incorporated VLAREM I as at 31 May 2015; applicable soil investigation and asbestos restriction legislation.",
+      "Authentic enactment and transition chain for VLAREBO annex 1 and historical rubric 20.3.2(a), applicable rubric 30.6, soil investigation triggers and asbestos restrictions; full continuity and exceptions not established.",
+      "Authentic historical annex and operative date chain, Article 21 and Bodemdecreet, historical 31 May 2015 rubric 30.6 and exceptions",
+      "Authentic table header and historical rubric 30.6 cross-reference, current Bodemdecreet/annex, current asbestos restrictions and transition rules.",
+      "Complete semantic comparison of matching historical VLAREBO propositions",
+      "Corpus-wide semantic comparison",
+      "Full corpus semantic comparison",
+      "Site history and installed total drive power; current asbestos prohibitions and lawful remediation rules",
+      "VLAREM I Annex 1 as in force on 31 May 2015, including applicable rubric footnotes and exceptions; Bodemdecreet investigation triggers and applicable temporal chain; rubric 30.6 as historically applicable; separate asbestos restrictions",
+      "VLAREM I annex 1 as in force on 31 May 2015 (its explanations and exceptions apply to the rubric under Annex I footnote 4): not archived"
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "4a30d25f3327fbae8e454f4ad2ce84dea5c4e2e164a43139f618154be782f49b",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-9b0235315953234b79933a2a-INITIAL_REVIEW-claude-20261225-rv875v.json",
+     "originResultSha256": "f40d8ee9431fe862fddb1c69d71d632a36962ee006c9a9426a6e32d1f166095f",
+     "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000111",
+     "subcodes": [
+      "MISSING_CONDITION"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-794d0352a171144bece258969e9e3627417ed9851c0d88238c9446455146677d"
+     ],
+     "finding": {
+      "code": "CONDITIONS",
+      "explanation": "The record states no condition for the rubric to apply. VLAREBO art. 21, first paragraph, 1° uses the Annex I list only for risk installations whose operation began before 1 June 2015; for operation begun after 31 May 2015 point 2° uses column 8 of the DABM classification list. The second paragraph also takes certain installations out of the risk list, for example those closed before 11 February 1946. As written, the category would be read as applying to every such installation.",
+      "id": "f1",
+      "path": "/conditions",
+      "proposedCorrection": "Add the start-of-operation condition (before 1 June 2015) and the art. 21, second paragraph exclusions, with quotations from art. 21.",
+      "resolution": "OPEN",
+      "rootCause": "MISSING_CONTEXT",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "0acff7d9390d3123ec3f5246c2530f3d5a7c4fcdad47134748d182f15a046d31",
+     "observationId": "lf-4123fc6d18921e6a5a22fb10eb0070817dc548516d7f3d8705eda1abc5660466",
+     "openSourceGaps": [
+      "Act that set the annex version from 1 February 2016, not identified in the record",
+      "Advisory duplicate search skipped one bucket; exhaustive semantic uniqueness not established.",
+      "Authentic annex and incorporated historical classification footnotes; current asbestos restrictions and applicable Bodemdecreet investigation rules.",
+      "Authentic historical annex, applicable dates, Bodemdecreet and Article 21; current prohibition and remediation law; referenced 31 May 2015 VLAREM I rubric 30.6",
+      "Authentic historical classification and transition chain, cross-referenced rubric 30.6, soil investigation triggers, and applicable separate asbestos restrictions; exhaustive historical applicability not established.",
+      "Authentic table heading, frozen historical VLAREM I rubric 30.6 and notes, current asbestos restrictions and soil decree transitional regime.",
+      "Complete semantic comparison of matching historical VLAREBO propositions",
+      "Corpus-wide semantic comparison",
+      "Full corpus semantic comparison",
+      "Site production history and subrubric applicability",
+      "VLAREM I Annex 1 as in force on 31 May 2015, including applicable rubric footnotes and exceptions; Bodemdecreet investigation triggers and applicable temporal chain; rubric 30.6 and separate asbestos restrictions",
+      "VLAREM I annex 1 as in force on 31 May 2015 (its explanations and exceptions apply to the rubric under Annex I footnote 4): not archived"
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "4a30d25f3327fbae8e454f4ad2ce84dea5c4e2e164a43139f618154be782f49b",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-9b0235315953234b79933a2a-INITIAL_REVIEW-claude-20261225-rv875v.json",
+     "originResultSha256": "f40d8ee9431fe862fddb1c69d71d632a36962ee006c9a9426a6e32d1f166095f",
+     "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000112",
+     "subcodes": [
+      "MISSING_CONDITION"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-794d0352a171144bece258969e9e3627417ed9851c0d88238c9446455146677d"
+     ],
+     "finding": {
+      "code": "COVERAGE",
+      "explanation": "The record gives category B without what the letter means. The legend of the same Annex I version defines it: A is an exploratory soil investigation at transfer, closure and bankruptcy and every twenty years; B is the same and every ten years. Arts. 61 (B) and 62 (A) put the periodic investigation on the operator at its own cost. Without this the legal consequence is missing.",
+      "id": "f2",
+      "path": "/action/text",
+      "proposedCorrection": "State the consequence from the legend and quote it, and point to arts. 61 and 62 for the periodic schedule.",
+      "resolution": "OPEN",
+      "rootCause": "MISSING_CONTEXT",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "0acff7d9390d3123ec3f5246c2530f3d5a7c4fcdad47134748d182f15a046d31",
+     "observationId": "lf-bace004105ad1c06b879437672ae1c60c1165317e828a52c050ea0416499defa",
+     "openSourceGaps": [
+      "Act that set the annex version from 1 February 2016, not identified in the record",
+      "Advisory duplicate search skipped one bucket; exhaustive semantic uniqueness not established.",
+      "Authentic annex and incorporated historical classification footnotes; current asbestos restrictions and applicable Bodemdecreet investigation rules.",
+      "Authentic historical annex, applicable dates, Bodemdecreet and Article 21; current prohibition and remediation law; referenced 31 May 2015 VLAREM I rubric 30.6",
+      "Authentic historical classification and transition chain, cross-referenced rubric 30.6, soil investigation triggers, and applicable separate asbestos restrictions; exhaustive historical applicability not established.",
+      "Authentic table heading, frozen historical VLAREM I rubric 30.6 and notes, current asbestos restrictions and soil decree transitional regime.",
+      "Complete semantic comparison of matching historical VLAREBO propositions",
+      "Corpus-wide semantic comparison",
+      "Full corpus semantic comparison",
+      "Site production history and subrubric applicability",
+      "VLAREM I Annex 1 as in force on 31 May 2015, including applicable rubric footnotes and exceptions; Bodemdecreet investigation triggers and applicable temporal chain; rubric 30.6 and separate asbestos restrictions",
+      "VLAREM I annex 1 as in force on 31 May 2015 (its explanations and exceptions apply to the rubric under Annex I footnote 4): not archived"
+     ],
+     "originFindingId": "f2",
+     "originFindingSha256": "156d1be98ded2d289631eea0acf24a49053ff619027c4511d87892709d82de5a",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-9b0235315953234b79933a2a-INITIAL_REVIEW-claude-20261225-rv875v.json",
+     "originResultSha256": "f40d8ee9431fe862fddb1c69d71d632a36962ee006c9a9426a6e32d1f166095f",
+     "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000112",
+     "subcodes": [
+      "MISSING_DEFINITION"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-16ba3e092d9e99d9fd117bcc94cb26115a3911ffabed5e8a36a24f3fa926d723"
+     ],
+     "finding": {
+      "code": "ATOMICITY",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e7",
+       "e8"
+      ],
+      "explanation": "The five-yearly programme submission and annual application have different conditions, timing and legal effects. The start subsidy is another distinct option rather than part of either obligation.",
+      "id": "f1",
+      "path": "/action",
+      "proposedCorrection": "Split programme proposal and annual application into linked records, retain historical successor relationships and separate start subsidy/offset rule.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "3516b416ebcec4eecfec68c555052a6e6a6155112b59f17352b85ebed6b161a5",
+     "observationId": "lf-7a1362fd71417cc518170075219e9f42fe93327632a267c99a54cc2b67143d14",
+     "openSourceGaps": [
+      "Actual actor, site and activity facts.",
+      "Authentic Gazette image and subsequent amendment verification, current Article 98 eligibility and actual approved programme facts.",
+      "Authentic amending decree including commencement, Soil Decree Art 98, VLAREBO Arts 134,136–139.",
+      "Authoritative current enactment/amendment and application history; corpus-wide semantic uniqueness not established.",
+      "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+      "Complete Article 136 and 137 procedure and actual recognised-organisation eligibility for a concrete application.",
+      "Complete authentic publication and later amendment/corrigendum verification, full Bodemdecreet articles 95-98 recognition and agreement scope, and any transitional rules; publication link is not itself the authentic page image.",
+      "Complete semantic corpus comparison",
+      "Corpus-wide semantic duplicate and overlap verification.",
+      "Corpus-wide semantic duplicate search",
+      "Current provision-level amendment and commencement verification.",
+      "Full corpus semantic comparison",
+      "Independent semantic duplicate inventory",
+      "Original Gazette visual verification and comprehensive current amendment-chain reconciliation; no temporal attestation created.",
+      "Post-archive amendment check and individual approved programme, subsidy decision and digital submission arrangements.",
+      "Related proposition comparison.",
+      "Remaining material context excerpts, complete amendment chain and actual current application have not been independently reviewed."
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "13bfe05ad35b548900c4b0c9dc823d45779d594c9e3d5b2cb6d88353414f0ee9",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-d5b4e8094e69a87cda3cc4da-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+     "originResultSha256": "5c44e0fed104e137d08daa466b22ca11ac37bb2503fc04e81f0ce5d4a0830b7e",
+     "propositionId": "lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b",
+     "subcodes": [
+      "NON_ATOMIC"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-792861b66888f4820449a673490067d27aab152996de8bf5c4608cd80289c374"
+     ],
+     "finding": {
+      "code": "ATOMICITY",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e7",
+       "e8"
+      ],
+      "explanation": "The record joins two filings with different triggers and rhythms: the subsidy programme proposal at least every five years (art. 135, first paragraph) and the yearly application after approval by the Flemish Government (second paragraph). Art. 23 of the decree of 16 October 2026 also amends them in separate points 1° and 2°, so each can change on its own.",
+      "id": "f1",
+      "path": "/action/text",
+      "proposedCorrection": "Split into one record per paragraph, both with the 6 December 2026 start date and its evidence.",
+      "resolution": "OPEN",
+      "rootCause": "COMPOUND",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "3516b416ebcec4eecfec68c555052a6e6a6155112b59f17352b85ebed6b161a5",
+     "observationId": "lf-93f148d2f062c0cc255511ff94239dfe06d7ea217dc7d66984b3ca18d7ad294c",
+     "openSourceGaps": [
+      "Actual actor, site and activity facts.",
+      "Authentic Gazette image and subsequent amendment verification, current Article 98 eligibility and actual approved programme facts.",
+      "Authentic amending decree including commencement, Soil Decree Art 98, VLAREBO Arts 134,136–139.",
+      "Authoritative current enactment/amendment and application history; corpus-wide semantic uniqueness not established.",
+      "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+      "Complete Article 136 and 137 procedure and actual recognised-organisation eligibility for a concrete application.",
+      "Complete authentic publication and later amendment/corrigendum verification, full Bodemdecreet articles 95-98 recognition and agreement scope, and any transitional rules; publication link is not itself the authentic page image.",
+      "Complete semantic corpus comparison",
+      "Corpus-wide semantic duplicate and overlap verification.",
+      "Corpus-wide semantic duplicate search",
+      "Current provision-level amendment and commencement verification.",
+      "Full corpus semantic comparison",
+      "Independent semantic duplicate inventory",
+      "Original Gazette visual verification and comprehensive current amendment-chain reconciliation; no temporal attestation created.",
+      "Post-archive amendment check and individual approved programme, subsidy decision and digital submission arrangements.",
+      "Related proposition comparison.",
+      "Remaining material context excerpts, complete amendment chain and actual current application have not been independently reviewed."
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "208650f6ae727287f4d49f52ea48768353d4d6aa1a696ab1ffadc873d367f30f",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-9b0235315953234b79933a2a-INITIAL_REVIEW-claude-20261225-rv875v.json",
+     "originResultSha256": "f40d8ee9431fe862fddb1c69d71d632a36962ee006c9a9426a6e32d1f166095f",
+     "propositionId": "lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b",
+     "subcodes": [
+      "NON_ATOMIC"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-5dafeb8f5c89f1d633f01e15607f4ebfd3b4824bca19ce62248418d8853a6646"
+     ],
+     "finding": {
+      "code": "ATOMICITY",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3"
+      ],
+      "explanation": "The five-year proposal and the annual application have different conditions and timing; the third paragraph concerns a distinct optional start subsidy.",
+      "id": "f1",
+      "path": "/action/text",
+      "proposedCorrection": "Split the recurring proposal, approved-programme annual application and optional start subsidy, retaining cross-links and the amendment date.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "3516b416ebcec4eecfec68c555052a6e6a6155112b59f17352b85ebed6b161a5",
+     "observationId": "lf-b06636f6e192d3f481454cf0011d880904fd61d679011fca4c5f30994bb0ecf8",
+     "openSourceGaps": [
+      "Actual actor, site and activity facts.",
+      "Authentic Gazette image and subsequent amendment verification, current Article 98 eligibility and actual approved programme facts.",
+      "Authentic amending decree including commencement, Soil Decree Art 98, VLAREBO Arts 134,136–139.",
+      "Authoritative current enactment/amendment and application history; corpus-wide semantic uniqueness not established.",
+      "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+      "Complete Article 136 and 137 procedure and actual recognised-organisation eligibility for a concrete application.",
+      "Complete authentic publication and later amendment/corrigendum verification, full Bodemdecreet articles 95-98 recognition and agreement scope, and any transitional rules; publication link is not itself the authentic page image.",
+      "Complete semantic corpus comparison",
+      "Corpus-wide semantic duplicate and overlap verification.",
+      "Corpus-wide semantic duplicate search",
+      "Current provision-level amendment and commencement verification.",
+      "Full corpus semantic comparison",
+      "Independent semantic duplicate inventory",
+      "Original Gazette visual verification and comprehensive current amendment-chain reconciliation; no temporal attestation created.",
+      "Post-archive amendment check and individual approved programme, subsidy decision and digital submission arrangements.",
+      "Related proposition comparison.",
+      "Remaining material context excerpts, complete amendment chain and actual current application have not been independently reviewed."
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "253f46d76322453c9c19343f4e8dcd07bc39130983ba3efdfad68e56edcf9627",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-ddf942292bd19794647e6d50-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+     "originResultSha256": "e428b54ad7d31294c44813e052573768d6753c339210b4e4510cab8e9f5b510e",
+     "propositionId": "lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b",
+     "subcodes": [
+      "NON_ATOMIC"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-792861b66888f4820449a673490067d27aab152996de8bf5c4608cd80289c374"
+     ],
+     "finding": {
+      "code": "EXCEPTIONS",
+      "evidenceIds": [
+       "e3"
+      ],
+      "explanation": "The start subsidy is quoted (e3) but not stated in any field. In the year in which it applies for recognition the organisation may apply for start subsidy, which may exceed its contributions, by way of derogation from art. 134, first paragraph; the difference is deducted over the next three years. Art. 139, second paragraph lets that application be filed at the earliest with the recognition application. The record makes every subsidy application follow programme approval.",
+      "id": "f2",
+      "path": "/exceptions",
+      "proposedCorrection": "Put the start subsidy in its own record (permission, derogation and three-year deduction) and refer to it here.",
+      "resolution": "OPEN",
+      "rootCause": "EXTRACTION",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "3516b416ebcec4eecfec68c555052a6e6a6155112b59f17352b85ebed6b161a5",
+     "observationId": "lf-b6ef0db01cddf748444847d348894512ec334855077e9855240b230fe960f886",
+     "openSourceGaps": [
+      "Actual actor, site and activity facts.",
+      "Authentic Gazette image and subsequent amendment verification, current Article 98 eligibility and actual approved programme facts.",
+      "Authentic amending decree including commencement, Soil Decree Art 98, VLAREBO Arts 134,136–139.",
+      "Authoritative current enactment/amendment and application history; corpus-wide semantic uniqueness not established.",
+      "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+      "Complete Article 136 and 137 procedure and actual recognised-organisation eligibility for a concrete application.",
+      "Complete authentic publication and later amendment/corrigendum verification, full Bodemdecreet articles 95-98 recognition and agreement scope, and any transitional rules; publication link is not itself the authentic page image.",
+      "Complete semantic corpus comparison",
+      "Corpus-wide semantic duplicate and overlap verification.",
+      "Corpus-wide semantic duplicate search",
+      "Current provision-level amendment and commencement verification.",
+      "Full corpus semantic comparison",
+      "Independent semantic duplicate inventory",
+      "Original Gazette visual verification and comprehensive current amendment-chain reconciliation; no temporal attestation created.",
+      "Post-archive amendment check and individual approved programme, subsidy decision and digital submission arrangements.",
+      "Related proposition comparison.",
+      "Remaining material context excerpts, complete amendment chain and actual current application have not been independently reviewed."
+     ],
+     "originFindingId": "f2",
+     "originFindingSha256": "aeb42c3108a912cb07355331ca21aebe353e5cc14b74986b04a0333e391f768c",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-9b0235315953234b79933a2a-INITIAL_REVIEW-claude-20261225-rv875v.json",
+     "originResultSha256": "f40d8ee9431fe862fddb1c69d71d632a36962ee006c9a9426a6e32d1f166095f",
+     "propositionId": "lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b",
+     "subcodes": [
+      "MISSING_EXCEPTION"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-a54cf933b7f40697273e91e8e9f2ad3377b893d7f83a2c498c9d52c450c13733"
+     ],
+     "finding": {
+      "code": "COVERAGE",
+      "evidenceIds": [
+       "e1"
+      ],
+      "explanation": "Article 157 requires OVAM to notify the commissioning party of decisions under articles 155 and 156; article 125 Bodemdecreet is the actual statutory trigger, not article 125 of VLAREBO (the context bundle retrieves the latter).",
+      "id": "f2",
+      "path": "/action",
+      "proposedCorrection": "Bind actual Bodemdecreet article 125 including the applicable amended version; cross-reference notification under article 157.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "ed615b9c6fbf2a52e1e5d9110908f1200f70907dc2c3dc570b89c1b4205a6c5f",
+     "observationId": "lf-120d3cd7ecf56181dee47dc76f002ae21a68a29c8b52dec1680f70c231654f86",
+     "openSourceGaps": [
+      "Actual applicable Bodemdecreet art. 125; Gazette and amendment chain for waterbed provisions, including the 2026 amendment and its commencement.",
+      "Applicable standard procedure or code of good practice, project-specific commissioner and authority decision, complete current amendment history.",
+      "Applicable waterbed investigation standard procedure and responsibility facts, full amendment chain.",
+      "Complete authentic commencement and amendment/repeal chain for Article 156, Bodemdecreet Article 125 and 126, applicable implementing measures and exact site/actor facts.",
+      "Complete semantic corpus comparison",
+      "Corpus-wide semantic duplicate verification",
+      "Current Bodemdecreet art. 125 and VLAREBO arts. 155–157, including amendments to waterbed procedure and authentic commencement.",
+      "Current corpus semantic overlap comparison",
+      "Full corpus semantic comparison",
+      "Independent complete authentic publication and amendment-chain verification; applicable implementing decisions and exhaustive semantic uniqueness not established.",
+      "Remaining material prepared context and current legal-force/commencement/transition chain not fully verified."
+     ],
+     "originFindingId": "f2",
+     "originFindingSha256": "2da0e0c2d3583b6e708cb1c7b2299d1d3f4eb9aed1cc9cb168f4d1fed4d4aa5d",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+     "originResultSha256": "9cd3dfd947b43515f1760a16272c6e694f48ab43035f7d70689abd71654ecc9b",
+     "propositionId": "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+     "subcodes": [
+      "MISSING_CONTEXT"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-4f3f03e938d35b51aa3c637d0ce58ce76b231be11627b67ae3454f1ec1f6d360"
+     ],
+     "finding": {
+      "code": "ATOMICITY",
+      "evidenceIds": [
+       "e1"
+      ],
+      "explanation": "Article 156 makes OVAM impose supplementary investigation and set the deadline when it finds nonconformity with Soil Decree 125. The minister's discretionary order for ex officio investigation after inadequate performance is a separate actor, trigger and modality, not an exception to the first duty. Article 157 provides notification to the commissioning party.",
+      "id": "f1",
+      "path": "/exceptions/0",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "ed615b9c6fbf2a52e1e5d9110908f1200f70907dc2c3dc570b89c1b4205a6c5f",
+     "observationId": "lf-18825527765cfe07f3ceb838b3f7ff2a5718a034132d3b9e631fe465b48be3c2",
+     "openSourceGaps": [
+      "Actual applicable Bodemdecreet art. 125; Gazette and amendment chain for waterbed provisions, including the 2026 amendment and its commencement.",
+      "Applicable standard procedure or code of good practice, project-specific commissioner and authority decision, complete current amendment history.",
+      "Applicable waterbed investigation standard procedure and responsibility facts, full amendment chain.",
+      "Complete authentic commencement and amendment/repeal chain for Article 156, Bodemdecreet Article 125 and 126, applicable implementing measures and exact site/actor facts.",
+      "Complete semantic corpus comparison",
+      "Corpus-wide semantic duplicate verification",
+      "Current Bodemdecreet art. 125 and VLAREBO arts. 155–157, including amendments to waterbed procedure and authentic commencement.",
+      "Current corpus semantic overlap comparison",
+      "Full corpus semantic comparison",
+      "Independent complete authentic publication and amendment-chain verification; applicable implementing decisions and exhaustive semantic uniqueness not established.",
+      "Remaining material prepared context and current legal-force/commencement/transition chain not fully verified."
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "f102c409019581e538dd3f80217afd8ee42afc08de6a3cb82ff4e6b8ad578266",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-fefb8a29397431a5173ed3aa-INITIAL_REVIEW-chatgpt-lr7c-environment-20261217-2319.json",
+     "originResultSha256": "70363bb6794bee8e447ac58ec15b6e4d316f0961b08a44ada0ddef2954087f42",
+     "propositionId": "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+     "subcodes": [
+      "NON_ATOMIC"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-0e49d653a9a4f15e50042e0f94fda94252f8bead4c5c618a012f47474dc8f43d"
+     ],
+     "finding": {
+      "code": "ATOMICITY",
+      "evidenceIds": [
+       "e1"
+      ],
+      "explanation": "OVAM imposes supplementary investigation and sets deadlines following nonconformity with Bodemdecreet Article 125, not VLAREBO Article 125. Where measures are absent or insufficient, the minister may instruct OVAM to act ex officio; this is a distinct actor and discretionary mechanism, not an exemption from the initial obligation. Article 157 requires notice to the commissioning party.",
+      "id": "f1",
+      "missingSource": "Complete authentic commencement and amendment/repeal chain for Article 156, Bodemdecreet Article 125 and 126, applicable implementing measures and exact site/actor facts.",
+      "path": "/exceptions/0",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "ed615b9c6fbf2a52e1e5d9110908f1200f70907dc2c3dc570b89c1b4205a6c5f",
+     "observationId": "lf-689badad3ee1e00b0a9b75d0a21cfd32efbf2c5c42f3f4acd9b3b3a96d18302f",
+     "openSourceGaps": [
+      "Actual applicable Bodemdecreet art. 125; Gazette and amendment chain for waterbed provisions, including the 2026 amendment and its commencement.",
+      "Applicable standard procedure or code of good practice, project-specific commissioner and authority decision, complete current amendment history.",
+      "Applicable waterbed investigation standard procedure and responsibility facts, full amendment chain.",
+      "Complete authentic commencement and amendment/repeal chain for Article 156, Bodemdecreet Article 125 and 126, applicable implementing measures and exact site/actor facts.",
+      "Complete semantic corpus comparison",
+      "Corpus-wide semantic duplicate verification",
+      "Current Bodemdecreet art. 125 and VLAREBO arts. 155–157, including amendments to waterbed procedure and authentic commencement.",
+      "Current corpus semantic overlap comparison",
+      "Full corpus semantic comparison",
+      "Independent complete authentic publication and amendment-chain verification; applicable implementing decisions and exhaustive semantic uniqueness not established.",
+      "Remaining material prepared context and current legal-force/commencement/transition chain not fully verified."
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "f849f786671c4ecc111290783e342cdef860393e80c2dae11ed85d5504ce3636",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-3e7e3df4701dca5fbb4d4a59-INITIAL_REVIEW-gpt-temporal-p2-20261219-b.json",
+     "originResultSha256": "270b148a59043e10efc23103b01563f33301d4e954764c14c3240470cb32581a",
+     "propositionId": "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+     "subcodes": [
+      "NON_ATOMIC"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-65094afd61e61cb49e7f12f52af48ceda6997b7ee20c82967f9961ecd704fd0b"
+     ],
+     "finding": {
+      "code": "ATOMICITY",
+      "evidenceIds": [
+       "e1"
+      ],
+      "explanation": "Two rules with different actors are joined. OVAM must impose supplementary investigation and set the term. The minister may instruct OVAM to carry it out ex officio when it was not or insufficiently done. The second is a separate power with its own trigger, and it is filed as an exception although it does not derogate from OVAM's duty.",
+      "id": "f1",
+      "path": "/exceptions/0/text",
+      "proposedCorrection": "Make a separate record for the minister's power and remove it from the exceptions of the OVAM duty.",
+      "resolution": "OPEN",
+      "rootCause": "COMPOUND",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "ed615b9c6fbf2a52e1e5d9110908f1200f70907dc2c3dc570b89c1b4205a6c5f",
+     "observationId": "lf-732752a3ccf416cfa63141ceee6b56ac296782cce49b8d42b3d10760322750a1",
+     "openSourceGaps": [
+      "Actual applicable Bodemdecreet art. 125; Gazette and amendment chain for waterbed provisions, including the 2026 amendment and its commencement.",
+      "Applicable standard procedure or code of good practice, project-specific commissioner and authority decision, complete current amendment history.",
+      "Applicable waterbed investigation standard procedure and responsibility facts, full amendment chain.",
+      "Complete authentic commencement and amendment/repeal chain for Article 156, Bodemdecreet Article 125 and 126, applicable implementing measures and exact site/actor facts.",
+      "Complete semantic corpus comparison",
+      "Corpus-wide semantic duplicate verification",
+      "Current Bodemdecreet art. 125 and VLAREBO arts. 155–157, including amendments to waterbed procedure and authentic commencement.",
+      "Current corpus semantic overlap comparison",
+      "Full corpus semantic comparison",
+      "Independent complete authentic publication and amendment-chain verification; applicable implementing decisions and exhaustive semantic uniqueness not established.",
+      "Remaining material prepared context and current legal-force/commencement/transition chain not fully verified."
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "90b427eed2cc4bc6043cf9ae7f1ad974ac3ae5be87cac534caf172a5fe85f9b7",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-9b0235315953234b79933a2a-INITIAL_REVIEW-claude-20261225-rv875v.json",
+     "originResultSha256": "f40d8ee9431fe862fddb1c69d71d632a36962ee006c9a9426a6e32d1f166095f",
+     "propositionId": "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+     "subcodes": [
+      "NON_ATOMIC"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-abc27e117a2e1f8a3aa74c35af79784ecdda3433d240bc95870c4ee312b84b9f"
+     ],
+     "finding": {
+      "code": "ATOMICITY",
+      "evidenceIds": [
+       "e1"
+      ],
+      "explanation": "The minister's discretionary power after insufficient supplementary investigation is a separate actor, trigger and remedy, not an exception to the initial OVAM conformity decision.",
+      "id": "f1",
+      "path": "/exceptions/0",
+      "proposedCorrection": "Separate OVAM's conformity-triggered instruction/deadline from the minister's conditional ex officio power; do not make either a generic contractor duty.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "ed615b9c6fbf2a52e1e5d9110908f1200f70907dc2c3dc570b89c1b4205a6c5f",
+     "observationId": "lf-af7d8446a821964cf9b4510ae0835ee18d793985c0b5da359103e2f6cacf7a66",
+     "openSourceGaps": [
+      "Actual applicable Bodemdecreet art. 125; Gazette and amendment chain for waterbed provisions, including the 2026 amendment and its commencement.",
+      "Applicable standard procedure or code of good practice, project-specific commissioner and authority decision, complete current amendment history.",
+      "Applicable waterbed investigation standard procedure and responsibility facts, full amendment chain.",
+      "Complete authentic commencement and amendment/repeal chain for Article 156, Bodemdecreet Article 125 and 126, applicable implementing measures and exact site/actor facts.",
+      "Complete semantic corpus comparison",
+      "Corpus-wide semantic duplicate verification",
+      "Current Bodemdecreet art. 125 and VLAREBO arts. 155–157, including amendments to waterbed procedure and authentic commencement.",
+      "Current corpus semantic overlap comparison",
+      "Full corpus semantic comparison",
+      "Independent complete authentic publication and amendment-chain verification; applicable implementing decisions and exhaustive semantic uniqueness not established.",
+      "Remaining material prepared context and current legal-force/commencement/transition chain not fully verified."
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "4b1cab03da7d51e6d1ad9df8fcbab7cca9d2b0370474986f9a207c0e5d66abf0",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-ddf942292bd19794647e6d50-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+     "originResultSha256": "e428b54ad7d31294c44813e052573768d6753c339210b4e4510cab8e9f5b510e",
+     "propositionId": "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+     "subcodes": [
+      "NON_ATOMIC"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-a54cf933b7f40697273e91e8e9f2ad3377b893d7f83a2c498c9d52c450c13733"
+     ],
+     "finding": {
+      "code": "ACTOR",
+      "evidenceIds": [
+       "e1"
+      ],
+      "explanation": "The minister's discretionary instruction to OVAM when supplemental investigations are insufficient is a separate actor/action, not an exception extinguishing OVAM's duty to impose additional investigation.",
+      "id": "f1",
+      "path": "/exceptions",
+      "proposedCorrection": "Separate the ministerial enforcement power from OVAM's mandatory determination of supplemental investigation and deadline.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "ed615b9c6fbf2a52e1e5d9110908f1200f70907dc2c3dc570b89c1b4205a6c5f",
+     "observationId": "lf-dc02435adf1a68ed1f4c8623dfeb3930ed9184d290f3b86895fc2a7de6bee3d9",
+     "openSourceGaps": [
+      "Actual applicable Bodemdecreet art. 125; Gazette and amendment chain for waterbed provisions, including the 2026 amendment and its commencement.",
+      "Applicable standard procedure or code of good practice, project-specific commissioner and authority decision, complete current amendment history.",
+      "Applicable waterbed investigation standard procedure and responsibility facts, full amendment chain.",
+      "Complete authentic commencement and amendment/repeal chain for Article 156, Bodemdecreet Article 125 and 126, applicable implementing measures and exact site/actor facts.",
+      "Complete semantic corpus comparison",
+      "Corpus-wide semantic duplicate verification",
+      "Current Bodemdecreet art. 125 and VLAREBO arts. 155–157, including amendments to waterbed procedure and authentic commencement.",
+      "Current corpus semantic overlap comparison",
+      "Full corpus semantic comparison",
+      "Independent complete authentic publication and amendment-chain verification; applicable implementing decisions and exhaustive semantic uniqueness not established.",
+      "Remaining material prepared context and current legal-force/commencement/transition chain not fully verified."
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "6d558033a8e939da92ff875bc833005a443d3dbbb3c0f226a71bc4fff44c1bec",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+     "originResultSha256": "9cd3dfd947b43515f1760a16272c6e694f48ab43035f7d70689abd71654ecc9b",
+     "propositionId": "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+     "subcodes": [
+      "INCORRECT_ACTOR"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-abc27e117a2e1f8a3aa74c35af79784ecdda3433d240bc95870c4ee312b84b9f"
+     ],
+     "finding": {
+      "code": "COVERAGE",
+      "evidenceIds": [
+       "e1"
+      ],
+      "explanation": "The action omits the linked 90-day conformity decision in Bodemdecreet art. 126 and the notification of the commissioner under VLAREBO art. 157.",
+      "id": "f2",
+      "path": "/conditions",
+      "proposedCorrection": "Link these provisions and distinguish authority decision time from the individually determined supplementary deadline.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "ed615b9c6fbf2a52e1e5d9110908f1200f70907dc2c3dc570b89c1b4205a6c5f",
+     "observationId": "lf-e0cf75ab9c3e8b669e06f3426c83970eaff7086b732230bae9fa44a7f5114f08",
+     "openSourceGaps": [
+      "Actual applicable Bodemdecreet art. 125; Gazette and amendment chain for waterbed provisions, including the 2026 amendment and its commencement.",
+      "Applicable standard procedure or code of good practice, project-specific commissioner and authority decision, complete current amendment history.",
+      "Applicable waterbed investigation standard procedure and responsibility facts, full amendment chain.",
+      "Complete authentic commencement and amendment/repeal chain for Article 156, Bodemdecreet Article 125 and 126, applicable implementing measures and exact site/actor facts.",
+      "Complete semantic corpus comparison",
+      "Corpus-wide semantic duplicate verification",
+      "Current Bodemdecreet art. 125 and VLAREBO arts. 155–157, including amendments to waterbed procedure and authentic commencement.",
+      "Current corpus semantic overlap comparison",
+      "Full corpus semantic comparison",
+      "Independent complete authentic publication and amendment-chain verification; applicable implementing decisions and exhaustive semantic uniqueness not established.",
+      "Remaining material prepared context and current legal-force/commencement/transition chain not fully verified."
+     ],
+     "originFindingId": "f2",
+     "originFindingSha256": "0d269eaabb117e748136bea73553ef69f15fad88822617dbbd9a9fb2d8c2e4ca",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-ddf942292bd19794647e6d50-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+     "originResultSha256": "e428b54ad7d31294c44813e052573768d6753c339210b4e4510cab8e9f5b510e",
+     "propositionId": "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+     "subcodes": [
+      "MISSING_CONTEXT"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-42896928ab602b850e3b12756ac059d9825c45d8cd8cde7d67e94b56b8668fe6"
+     ],
+     "finding": {
+      "code": "COVERAGE",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "e11",
+       "e12",
+       "e13",
+       "e14",
+       "e15",
+       "e16",
+       "e17",
+       "e18",
+       "e19",
+       "e20"
+      ],
+      "explanation": "Art 202 includes all fourteen conditions, not just form, representation and purpose. Omitted staff qualifications/experience, quality assurance, sampling/site checks, six registers and relevant five-year retention, tracing through unrecognised intermediaries, closed volume balance, insurance, directors' eligibility and OVAM data provision plus proof of qualifications. This is a different legal actor from a bodemsaneringsorganisatie; current Codex Art 202 is version 23 Jan 2025. Public consolidated text checked 15 Dec 2026: https://codex.vlaanderen.be/portals/codex/documenten/1016744.html ; related decree https://codex.vlaanderen.be/portals/codex/documenten/1015384.html . External current comparison not represented as a new archived source.",
+      "id": "f1",
+      "path": "/action/text",
+      "proposedCorrection": "Represent full recognition criteria in structured subrules and separate actor from contractor; distinguish relevant five-year records from registers without that period; verify status before any counterparty workflow.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "aaf14060267dbaca8420f9421efe8c12b85b92ca1f6ad23eafe529e670d3a655",
+     "observationId": "lf-33eecbc4678d59e2cf9769c77baad7605d75c61226b67da0f974859543f4aea4",
+     "openSourceGaps": [
+      "Authentic current Gazette version and complete recognition framework including linked Bodemdecreet and organisational requirements.",
+      "Authentic publication and amendment/version chain; complete linked context not established.",
+      "Authentic version of Article 202, current recognition procedures Arts 204–208 and applicable role/registry evidence.",
+      "Complete authentic amendment and commencement chain for Article 202, underlying Bodemdecreet recognition provisions and applicable implementing rules; exhaustive sector and factual scope not established.",
+      "Complete current arts. 202–207 and applicable quality/traceability instruments and amendments, including proof requirements.",
+      "Complete recognition and traceability implementing rules, applicable amendments, and actual organisation role.",
+      "Corpus-wide semantic comparison.",
+      "Current corpus semantic overlap comparison",
+      "Flemish Government decree of 6 December 2024 amending VLAREBO (not archived)",
+      "Flemish Government decree of 6 December 2024 amending VLAREBO: not archived",
+      "Full authentic publication/amendment chain and omitted linked context; mechanical context index may conflate same article numbers in different instruments.",
+      "Full corpus semantic comparison",
+      "Remaining material prepared context and current legal-force/commencement/transition chain not fully verified."
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "43d00029dda7f29f6e64f9c3dba8d781eb9fc496e8d6fb5fddfdf0ff4c014211",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+     "originResultSha256": "ad3f60ce603d0e0e4176354c0a67a09a1c62ffbceb17f5014ce87236d4a0852b",
+     "propositionId": "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3",
+     "subcodes": [
+      "MISSING_CONTEXT"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-cf994bf8593fbf8b49e7b5b1c6079b3fe5972e4d024fe57aab509d89b94962ce"
+     ],
+     "finding": {
+      "code": "COVERAGE",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e10",
+       "e17"
+      ],
+      "explanation": "Article 202 contains fourteen cumulative recognition conditions and proof requirements; the action only summarizes conditions 1-3. Item 14, readable digital data, diplomas, CV and interview requirements are absent from operative fields.",
+      "id": "f1",
+      "path": "/action",
+      "proposedCorrection": "Separate a clearly bounded overview from individually verifiable recognition conditions, including item 14 and proof rules.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "aaf14060267dbaca8420f9421efe8c12b85b92ca1f6ad23eafe529e670d3a655",
+     "observationId": "lf-394d6f78fc3f2464df7707ffa37e89dc677995820c30fa482eea60f29c81342f",
+     "openSourceGaps": [
+      "Authentic current Gazette version and complete recognition framework including linked Bodemdecreet and organisational requirements.",
+      "Authentic publication and amendment/version chain; complete linked context not established.",
+      "Authentic version of Article 202, current recognition procedures Arts 204–208 and applicable role/registry evidence.",
+      "Complete authentic amendment and commencement chain for Article 202, underlying Bodemdecreet recognition provisions and applicable implementing rules; exhaustive sector and factual scope not established.",
+      "Complete current arts. 202–207 and applicable quality/traceability instruments and amendments, including proof requirements.",
+      "Complete recognition and traceability implementing rules, applicable amendments, and actual organisation role.",
+      "Corpus-wide semantic comparison.",
+      "Current corpus semantic overlap comparison",
+      "Flemish Government decree of 6 December 2024 amending VLAREBO (not archived)",
+      "Flemish Government decree of 6 December 2024 amending VLAREBO: not archived",
+      "Full authentic publication/amendment chain and omitted linked context; mechanical context index may conflate same article numbers in different instruments.",
+      "Full corpus semantic comparison",
+      "Remaining material prepared context and current legal-force/commencement/transition chain not fully verified."
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "333253a2b070a47a288ddbc8879bd4a1eb962a8f0bac17714f18f749f04acf80",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+     "originResultSha256": "9cd3dfd947b43515f1760a16272c6e694f48ab43035f7d70689abd71654ecc9b",
+     "propositionId": "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3",
+     "subcodes": [
+      "MISSING_CONTEXT"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-cf994bf8593fbf8b49e7b5b1c6079b3fe5972e4d024fe57aab509d89b94962ce"
+     ],
+     "finding": {
+      "code": "ATOMICITY",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e10",
+       "e17"
+      ],
+      "explanation": "Legal form, staffing, record retention, traceability, insurance and OVAM reporting are independently testable conditions.",
+      "id": "f2",
+      "path": "/action",
+      "proposedCorrection": "Split material recognition duties by condition; preserve the cumulative prerequisite relationship.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "aaf14060267dbaca8420f9421efe8c12b85b92ca1f6ad23eafe529e670d3a655",
+     "observationId": "lf-948ad2ea20b74aa6b954a46780ae9887a07965e1c1826ebc74285d1f94d9ee2b",
+     "openSourceGaps": [
+      "Authentic current Gazette version and complete recognition framework including linked Bodemdecreet and organisational requirements.",
+      "Authentic publication and amendment/version chain; complete linked context not established.",
+      "Authentic version of Article 202, current recognition procedures Arts 204–208 and applicable role/registry evidence.",
+      "Complete authentic amendment and commencement chain for Article 202, underlying Bodemdecreet recognition provisions and applicable implementing rules; exhaustive sector and factual scope not established.",
+      "Complete current arts. 202–207 and applicable quality/traceability instruments and amendments, including proof requirements.",
+      "Complete recognition and traceability implementing rules, applicable amendments, and actual organisation role.",
+      "Corpus-wide semantic comparison.",
+      "Current corpus semantic overlap comparison",
+      "Flemish Government decree of 6 December 2024 amending VLAREBO (not archived)",
+      "Flemish Government decree of 6 December 2024 amending VLAREBO: not archived",
+      "Full authentic publication/amendment chain and omitted linked context; mechanical context index may conflate same article numbers in different instruments.",
+      "Full corpus semantic comparison",
+      "Remaining material prepared context and current legal-force/commencement/transition chain not fully verified."
+     ],
+     "originFindingId": "f2",
+     "originFindingSha256": "5310f583c1749909627a9c3609f478e7262345909ecbe84976b08ea1a584c196",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+     "originResultSha256": "9cd3dfd947b43515f1760a16272c6e694f48ab43035f7d70689abd71654ecc9b",
+     "propositionId": "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3",
+     "subcodes": [
+      "NON_ATOMIC"
+     ]
+    }
+   ],
+   "findingTargetsSha256": "01d652b027a3ac6045afbbc97f82ab05eca5174319f3db1d17ea71f07b719768",
+   "members": [
+    {
+     "digest": "4dfa343304272900d9886b050d4e6df763bd75971d00ea440218889827c34362",
+     "id": "lk-7016b71a-2f4a-42a2-af92-000000000111"
+    },
+    {
+     "digest": "0acff7d9390d3123ec3f5246c2530f3d5a7c4fcdad47134748d182f15a046d31",
+     "id": "lk-7016b71a-2f4a-42a2-af92-000000000112"
+    },
+    {
+     "digest": "3516b416ebcec4eecfec68c555052a6e6a6155112b59f17352b85ebed6b161a5",
+     "id": "lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b"
+    },
+    {
+     "digest": "ed615b9c6fbf2a52e1e5d9110908f1200f70907dc2c3dc570b89c1b4205a6c5f",
+     "id": "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3"
+    },
+    {
+     "digest": "aaf14060267dbaca8420f9421efe8c12b85b92ca1f6ad23eafe529e670d3a655",
+     "id": "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3"
+    }
+   ],
+   "packageId": "lp-b775de5f3440e3d831fd56e0",
+   "role": "IMPROVER",
+   "session": "claude-20261225-im875v",
+   "state": "CLAIMED"
+  },
+  "evidenceBindingBlockers": [],
+  "fence": 2733,
+  "leaseUsable": true,
+  "replayed": false,
+  "revision": 5129,
+  "waitingReviews": {}
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261225-im875v",
+ "status": "OK"
+}
