@@ -1,0 +1,320 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-d6aa1b38-f63a-4b35-a0b6-a8ff5251521a",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3117,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-c23ac62cfd4dbe873eb594be",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "4a307a8d53511cb19265449725d05e976f7f1abd",
+      "startedAt": "2026-12-25T23:05:56Z",
+      "completedAt": "2026-12-25T23:09:58Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-vlarem-ii-1995",
+          "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+          "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        },
+        {
+          "sourceId": "flemish-environment-agriculture-amendment-decree-2019-05-03",
+          "sourceSha256": "bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf"
+        },
+        {
+          "sourceId": "flemish-environment-agriculture-amendment-decree-2019-05-03-codex",
+          "sourceSha256": "425af9587b8fc3499aee70c087ae161f3c58496163ea4e04e4e429baad387d77"
+        }
+      ],
+      "assigned": [
+        "lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee",
+        "lk-290a6499-51fa-4200-9775-9b45211ccaf0"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee",
+          "inputSha256": "d8a8bde9b47e8c0257008af88fec5bd9b18884d66237fabba04682065a4f509c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The limitation says only consolidations were compared and the Belgian Official Gazette texts were not read. The archived Justel text of the amending decree of 3 May 2019 (flemish-environment-agriculture-amendment-decree-2019-05-03, art. 166, p-6b3ef73fa1f85d57d4b891d5) enacts art. 5.32.8.2.2.1 in the same wording, 'De bodem van een zwembad dat vergund of geakteerd is na 1 oktober 2019, is slipwerend.', directly under 'Onderafdeling 5.32.8.2.2. Hot whirlpools / Architectonische normen'. This also appears in the codex copy of that decree (flemish-environment-agriculture-amendment-decree-2019-05-03-codex). So the 'zwembad' wording comes from the enacted amending text and is not a consolidation artefact. This strengthens the record without changing its rule or the open question.",
+              "proposedCorrection": "Add to the force limitation that the enacted text of the decree of 3 May 2019, art. 166 (Justel copy), has the same wording and placement of art. 5.32.8.2.2.1, so the ambiguity comes from the enacted text.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d6462a4e2b1c2cccaa5a5bd2",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 5.32.8.2.2.1 wording matches e1/e2"
+            },
+            {
+              "passageId": "p-324cd789d45b6f698ef64d1a",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "scope art. 5.32.8.1.1 and hotel/apartment exclusion"
+            },
+            {
+              "passageId": "p-9825f35ee96adeca1327b5db",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ab93d0fba0dbc9eab3c3fa41",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "definitions zwembaden / hot whirlpools"
+            },
+            {
+              "passageId": "p-c61c841647ac93461b6b400e",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "entry into force 1 October 2019"
+            },
+            {
+              "passageId": "p-e314e1aae33aa11d42d45f08",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 5.32.8.2.2.2 uses zwembad for another bath"
+            },
+            {
+              "passageId": "p-bb138f7a60e14352994b5db3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fa22482c4c311e61d6dd5bb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3bb42b0e213471dd661c5486",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 5.32.8.2.1.2 \u00a7 2 shallow-part rule for swimming pools"
+            },
+            {
+              "passageId": "p-917f0bf88871c6f74453c16e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 5.32.8.3.1 immersion baths, separate record"
+            },
+            {
+              "passageId": "p-6b3ef73fa1f85d57d4b891d5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "enacted text art. 166 under hot whirlpool heading"
+            },
+            {
+              "passageId": "p-f31e80b87638e65549cb8d17",
+              "outcome": "CONTEXT_ONLY",
+              "note": "report to the Government, explanatory only"
+            },
+            {
+              "passageId": "p-78cb4f9a8cb1a88e68c8660a",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-b1247c6feb969ab80e2f4e4b",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-a524a4fb5ada49b4727ecf03",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-3ba592917dcd3eb053426351",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-e39b26cf2f02b4a79eb32008",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-25d46c1aa5c1bdd5a1479d0e",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-f51e28b1c59c89e6b9f01a10",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0e91d2cbf37216562c5d112d",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-e0192d1e9090e499022cbdb4",
+              "outcome": "NO_RELEVANT_CLAIM"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette PDF of 26 September 2019 (decree of 3 May 2019) not archived; Justel and Codex copies read instead",
+            "Any corrigendum, court decision or authoritative interpretation of art. 5.32.8.2.2.1: none archived"
+          ],
+          "attestation": {
+            "propositionSha256": "d8a8bde9b47e8c0257008af88fec5bd9b18884d66237fabba04682065a4f509c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds operators of classified rubric 32.8 baths in Flanders; a construction company that builds or renovates such pools is concerned through the operator's order, as the record states.",
+            "blind": false
+          },
+          "notes": "Verified against the VLAREM II consolidation (TOC and text), the 13 December 2026 Codex copy and the enacted decree of 3 May 2019 (art. 2 definitions, art. 166, art. 306). The record correctly states the article, scope, definitions and dates, and keeps the placement-versus-defined-term ambiguity open for a human decision without stating explanatory material as law. One rule, atomic. Duplicate search: lk-95cded9e (art. 5.32.8.3.1) and lk-19189dfb (art. 5.32.8.2.1.2 \u00a7 2) state other rules; lk-e84218fd is SPLIT. Not blind: while searching for duplicates I printed the lifecycle reason of the SPLIT predecessor lk-e84218fd, which summarises earlier review requests about this article. That was not a conclusion on this digest, but I attest blind false."
+        },
+        {
+          "propositionId": "lk-290a6499-51fa-4200-9775-9b45211ccaf0",
+          "inputSha256": "3b923f73dbcde8e45edfcf4aaf370f7f6f376907affa8b141db7583e84e18514",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom/note",
+              "explanation": "The note says 'An earlier version may have applied before this date', and a limitation says an earlier version before 1 October 2019 was not checked. The archived text of the decree of 3 May 2019 settles this: art. 185, 2\u00b0 inserted art. 6.9.1.1ter into section 6.9.1 ('er worden een artikel 6.9.1.1bis en 6.9.1.1ter ingevoegd', flemish-environment-agriculture-amendment-decree-2019-05-03-codex, p-69f678219a406c97bfa38f42 and p-b2687aed74f7cc338704a98b), in force on 1 October 2019 under art. 306. So there was no earlier version. The VLAREM II consolidation and the 13 December 2026 Codex copy list only the version from 1 October 2019.",
+              "proposedCorrection": "State that art. 6.9.1.1ter was inserted by art. 185, 2\u00b0 of the Flemish government decree of 3 May 2019, in force on 1 October 2019 (art. 306), and drop 'an earlier version may have applied'.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e4"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c67e0db8ea46bb7d9310854e",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "prohibition, piezometer exception, 2.5 m, zone type I/II"
+            },
+            {
+              "passageId": "p-3891b22d79b716bd4e93370d",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "chapter scope art. 6.9.0.1"
+            },
+            {
+              "passageId": "p-b91530af477835aa355d543a",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Part 6 heading"
+            },
+            {
+              "passageId": "p-fe63b1fb2b5080806ac03053",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Codex 13 Dec 2026 lists only 01/10/2019 version"
+            },
+            {
+              "passageId": "p-c7c14940e11209a1d52d2c93",
+              "outcome": "CONTEXT_ONLY",
+              "note": "classified rubric 53 rule, pointer only"
+            },
+            {
+              "passageId": "p-b006366cb1108faae43652c3",
+              "outcome": "CONTEXT_ONLY",
+              "note": "classified rubric 55 rule, pointer only"
+            },
+            {
+              "passageId": "p-9976044fa3d49ebaa757daec",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 6.1.0.1: Part 6 conditions apply generally unless otherwise provided"
+            },
+            {
+              "passageId": "p-7031adb5640329e6c78901f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06e50ffb12389ad913b211ba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a4f719620cb1b8ebb3676a11",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b98214dd7a96cf00315ddee4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-69f678219a406c97bfa38f42",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 185 of the decree of 3 May 2019 inserts art. 6.9.1.1ter"
+            },
+            {
+              "passageId": "p-b2687aed74f7cc338704a98b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "inserted wording identical to the consolidation"
+            },
+            {
+              "passageId": "p-a9c123f096449e8f9ccf302e",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-e3b915f8b49a954309af79ea",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-09551c0421e96ed133027ca0",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-f4a738f4a0c32c6646e41b2e",
+              "outcome": "NO_RELEVANT_CLAIM"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-3891b22d-79b7-46bd-be93-370db8d51c25": "57f128f1ea6b38b22c9e80566f395b71e237a3fa976d3e58c9462a95f2f9d039"
+          },
+          "unreadSources": [
+            "Flemish Government decree of 27 March 1985 on delimitation of water-catchment areas and protection zones and the delimitation decisions/maps: not read for this item; whether a site lies in a type I or II zone remains unknown",
+            "Belgian Official Gazette PDF of the decree of 3 May 2019 not archived; Justel/Codex copies read"
+          ],
+          "attestation": {
+            "propositionSha256": "3b923f73dbcde8e45edfcf4aaf370f7f6f376907affa8b141db7583e84e18514",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies make non-classified borings and groundwater extractions (for example small dewatering or foundation borings) and fall under this Part 6 prohibition when the work is deeper than 2.5 m in a type I or II zone.",
+            "blind": true
+          },
+          "notes": "Verified against VLAREM II chapter 6.9 in full (arts. 6.9.0.1 to 6.9.2.2), art. 6.1.0.1, the 13 December 2026 Codex copy and the inserting art. 185 of the decree of 3 May 2019. Actor, prohibition, piezometer exception, depth threshold, zone condition and Part 6 scope are correct. The separation from the classified rules (arts. 5.53.1.4 and 5.55.1.1) is properly bounded. One rule. The dependency digest of lk-3891b22d was recomputed on main 4a307a8d with the review module and matches. Duplicate search over the propositions on main found no other active record stating art. 6.9.1.1ter. The art. 6.9.1.2 records state different rules."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 4a307a8d53511cb19265449725d05e976f7f1abd",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 13.6
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 4a307a8d53511cb19265449725d05e976f7f1abd",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 8.3
+        }
+      ],
+      "effort": {
+        "toolCalls": 45
+      }
+    }
+  },
+  "baseCommit": "4a307a8d53511cb19265449725d05e976f7f1abd",
+  "createdAt": "2026-12-25T23:10:16Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
