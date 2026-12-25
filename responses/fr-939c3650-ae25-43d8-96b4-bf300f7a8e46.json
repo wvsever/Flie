@@ -1,0 +1,256 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T16:45:31Z",
+  "executorCommit": "63ad476181068da9dcf3aa9ad21b80de0c6aab3d",
+  "requestCommit": "5b6a7a56d48f61cbdfc63b58f931e015bdd9c30d",
+  "resourceUsage": {
+   "processCpuNanoseconds": 207153279,
+   "processPeakRssBytes": 994963456,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 207152838,
+   "waitedChildCpuNanoseconds": 4662000,
+   "waitedChildPeakRssBytes": 994963456
+  },
+  "runAttempt": "1",
+  "runId": "51816475111",
+  "startedAt": "2026-12-25T16:45:31Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-939c3650-ae25-43d8-96b4-bf300f7a8e46",
+ "requestSha256": "591f79476d5bbcd6070a7031a78aa25c90c56f06cd92653be7a2dd7a7e5496d6",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "1c8b9df6c51f6b37bd06eff29ece29a0d1c24c9b799146b32070887efea0e964",
+   "digestVersion": "2",
+   "executorCommit": "63ad476181068da9dcf3aa9ad21b80de0c6aab3d",
+   "mainCommit": "63ad476181068da9dcf3aa9ad21b80de0c6aab3d",
+   "propositionDigests": {
+    "lk-c28f33ef-a8e3-40c3-839f-f2b9c196a810": "4f4a3d9fc739c0b2501a6dd189dcebf22a593a707ed9c934c6f023805642c446",
+    "lk-cbce2db6-cbc0-43f5-b9d8-20838ff28ac6": "f1fe9b6b4bf7f141a355a125d83e2794a4c0a5ab9905605ac343d8afe1fb4796"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "627ae86a5ce07665409d21016cc676e1bb2788b61746a277b242e7ab8133a1ba",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "4ba587274f5b8a3144a703f9c9b55694d6d7c6ffd9afd1bd8e32bf6a87ed0b60",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 4ba587274f5b; this record has 4f4a3d9fc739",
+      "propositionId": "lk-c28f33ef-a8e3-40c3-839f-f2b9c196a810",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4f4a3d9fc739c0b2501a6dd189dcebf22a593a707ed9c934c6f023805642c446",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0cce1677d77bfe637d8cc2b1",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0cce1677d77bfe637d8cc2b1",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0cce1677d77bfe637d8cc2b1",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-86854c5b78ba029076c088af",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-48b447cdbbf192925474d73d",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-0cce1677d77bfe637d8cc2b1",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-86854c5b78ba029076c088af",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-72bb52474262069199763a8c",
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-2aaf63df5e5d14801892458d",
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-8bac1e2c7da0d0152cb8be41",
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-a6c922ed41020a8c584fa75d",
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c28f33ef-a8e3-40c3-839f-f2b9c196a810",
+    "valid": true
+   },
+   {
+    "currentDigest": "552ffda6e752dce4f15c6834d6f65c9ced1cd78e5595a06c4a58a96ce5bae08a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 552ffda6e752; this record has f1fe9b6b4bf7",
+      "propositionId": "lk-cbce2db6-cbc0-43f5-b9d8-20838ff28ac6",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f1fe9b6b4bf7f141a355a125d83e2794a4c0a5ab9905605ac343d8afe1fb4796",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-352af652db8dc45425ac221d",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6154b78493be8af4fc34c5d9",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-48b447cdbbf192925474d73d",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-72bb52474262069199763a8c",
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ac3123306a4e33e25b073f9e",
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-0fa8b0a513bf78ba52e6b3cf",
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b582b21e4753162338ff70e6",
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b582b21e4753162338ff70e6",
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-76bc73b03b2b4788fb1ecec5",
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-128276644a968606f0ba0504",
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-59e7dd92ff01d412d73abfa8",
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-966277e218c3c7383724f229",
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-d3d8f424702879365ff7bbf4",
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-4ca4c649b13ea736c84b7dfb",
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cbce2db6-cbc0-43f5-b9d8-20838ff28ac6",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 2,
+   "valid": 2
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
