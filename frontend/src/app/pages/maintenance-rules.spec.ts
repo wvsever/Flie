@@ -28,6 +28,7 @@ const visit = (kind: ApplianceVisit['kind'], doneOn: string, over = {}): Applian
   gasOrigin: null,
   gasSource: null,
   findings: null,
+  parts: null,
   reportedOn: null,
   recordedAt: '2026-01-01T00:00:00Z',
   ...over,

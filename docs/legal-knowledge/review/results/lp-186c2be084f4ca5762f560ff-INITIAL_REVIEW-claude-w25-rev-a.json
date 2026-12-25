@@ -1,0 +1,499 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-186c2be084f4ca5762f560ff",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "a96b335ee1285e5d052a61a11f638d280db6aaae",
+  "startedAt": "2026-12-25T04:45:47Z",
+  "completedAt": "2026-12-25T04:51:36Z",
+  "assigned": [
+    "lk-3d025e88-6a6d-4030-a982-7ca43277b72e",
+    "lk-4b7061ce-1e20-47db-91bf-c7077c9bbc57",
+    "lk-4ee68fb6-1d3a-42f8-b9e6-77b90ec31a60",
+    "lk-55a1460e-fd70-432a-a166-5d2dae8525c0",
+    "lk-807c8edb-c78c-4986-8277-95ddc27f9184",
+    "lk-81c25356-4c21-4aab-9a77-9875111d1d4f",
+    "lk-a648c473-f87d-4f95-9904-21f54f3528fe",
+    "lk-ab2f2a28-9f87-4ce9-a5fd-0a579f92b710",
+    "lk-b6b84d1f-40b7-40e0-b1e0-d8501684c712",
+    "lk-db025104-4dc2-417c-93c0-69111e7fc95d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3d025e88-6a6d-4030-a982-7ca43277b72e",
+      "inputSha256": "50094ce0c2550ac30a3e7f8495cd609197f0576b285d95d594369d1f2130aa35",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-09a3ae04210ae970cfde3361",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85d41d0c735a9dffb9b88126",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88d1ea528aeab3aa6e4a394b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1c40e98803deaf7add4df47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92786868a0052424e84000c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a35cbd4771ae8af9758125d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decision fixing the unit prices per criterion (art. 10.1.24, last paragraph): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "50094ce0c2550ac30a3e7f8495cd609197f0576b285d95d594369d1f2130aa35",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The actor is a recognised heritage depot (Flemish Region); a construction company is not the addressee, so the rule does not apply to it as such.",
+        "blind": true
+      },
+      "notes": "Verified against archived Codex art. 10.1.24 (version 1455993, the only archived version; text unchanged by the 2022-09-02 decree beyond its first paragraph, and not touched by the 2026-04-03 or 2025-12-12 amending decrees, both read). Also read arts. 10.1.15-10.1.23, 10.1.25-10.1.28 and 10.1.43. Base, three criteria, reference date and ministerial unit prices quoted correctly; increase and indexation correctly bounded as UNKNOWN or linked. No other active record states the same rule."
+    },
+    {
+      "propositionId": "lk-4b7061ce-1e20-47db-91bf-c7077c9bbc57",
+      "inputSha256": "e87f5995e854bafff59ab59d08126d8020c993b501727abf268574bcfa0f6c0b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 10.1.17, second paragraph, also removes the yearly subsidy (no right to the subsidy for the year of withdrawal, immediate repayment of that year's payments) when the depot's recognition is withdrawn during the agreement; art. 10.1.27, last paragraph, allows early termination after serious shortcomings at the interim evaluation. Neither is named.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation naming art. 10.1.17, second paragraph (withdrawal of recognition) and art. 10.1.27, last paragraph (early termination), as other events that stop the yearly payments.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d1c40e98803deaf7add4df47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75b805081738a7dd016d9f15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09a3ae04210ae970cfde3361",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c48b2235859a31d683b88d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e87f5995e854bafff59ab59d08126d8020c993b501727abf268574bcfa0f6c0b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The actor is a recognised heritage depot (Flemish Region); a construction company is not the addressee, so the rule does not apply to it as such.",
+        "blind": true
+      },
+      "notes": "Verified against archived art. 10.1.25 (version 1455994; 70% replaced by 80% by art. 60 of the 2 September 2022 decree, read) and art. 10.1.26, last paragraph. Read arts. 10.1.15-10.1.28. Records lk-4d016b45 and lk-68c2172c state the parallel rule for other actors (intermunicipal services, heritage municipalities) under other articles: not duplicates."
+    },
+    {
+      "propositionId": "lk-4ee68fb6-1d3a-42f8-b9e6-77b90ec31a60",
+      "inputSha256": "5262246e266aaa4ab174041a29e1f24a6241c658a3adcef297b9ebe4b10e408f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 11.2.14, third paragraph, is passive ('zal de aanvaarde kostenraming ... verlaagd worden'): the accepted estimate is reduced by the deciding authority, not by the applicant. The action text, whose actor is the applicant, reads as if the applicant reduces it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Rephrase: 'if the combined accepted estimates exceed EUR 500,000, the accepted cost estimate of the last standard-procedure application is reduced (the article does not name who reduces it).'",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27be64831982b30a913b27e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ceb0692427a7f212f24e3c8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3666e905fdaa5f47c6426334",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5262246e266aaa4ab174041a29e1f24a6241c658a3adcef297b9ebe4b10e408f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region only; it concerns a construction company only when it is itself the premium beneficiary (client or right holder bearing the costs), not when it merely executes the works as contractor.",
+        "blind": true
+      },
+      "notes": "Verified against archived art. 11.2.14 (version 1413721, subsection 6 'Aantal aanvragen ... per kalenderjaar'); the derogation of the second paragraph is correctly limited to protected cultural-historical landscapes and heritage landscapes. Read arts. 11.2.1-11.2.15 and 11.2.17-11.2.22; the separate EUR 250,000 per-application cap of arts. 11.2.5 and 11.2.7 is a different rule. Not amended by the 2026-04-03 decree. No duplicate active record found."
+    },
+    {
+      "propositionId": "lk-55a1460e-fd70-432a-a166-5d2dae8525c0",
+      "inputSha256": "ad15ce4ddb677cbdf36a6e4c5b3d94e2615d34e70b339c63122d6825b3c868bb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9050505082f6f37c7ae63d9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbb746f23df7306ca7cdea96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec6d03273a888d12ed1e738c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ad15ce4ddb677cbdf36a6e4c5b3d94e2615d34e70b339c63122d6825b3c868bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region, excavations in projects under Heritage Decree art. 5.4.1; it concerns a construction company only when it is the premium beneficiary (initiator bearing the excavation costs), not as executing contractor.",
+        "blind": true
+      },
+      "notes": "Verified against archived art. 11.7.8 (version 1278867, unchanged since 2016). Read all of section 7 (arts. 11.7.1-11.7.10) and art. 86 of the 2 September 2022 decree (applications on archaeology reports delivered before 1 January 2023 follow the earlier rules; art. 11.7.8 itself was not changed). The text gives no consequence for a late application and does not say calendar or working days; the record claims neither."
+    },
+    {
+      "propositionId": "lk-807c8edb-c78c-4986-8277-95ddc27f9184",
+      "inputSha256": "4861911516b78d94dcb8a258ff8ffc9e60d260b18a18c90343df38a0765a9b36",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 11.2.36 continues, in the same paragraph as the quoted sentences: 'Die aanvraag bevat, als dat van toepassing is: 1° de bestelling van de werken of diensten; 2° een afschrift van het aanvangsbevel; 3° het borgstellingbewijs; 4° het rekeningnummer waarop de premie moet worden gestort; 5° de data van de werfvergaderingen.' The record omits these required contents of the advance request, so an application built on it would present an incomplete request as sufficient.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Quote and add as conditions the five elements the advance request contains where applicable (order of the works or services, copy of the start order, proof of the surety, bank account number, dates of site meetings).",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "'kan ... vragen' is an entitlement of the beneficiary; the imperative action text 'Request an advance' reads as an obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "'May request an advance of 50% of the awarded premium at the start of the works or services, by a written or digital-platform application to the agency.'",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0271f1cea554d337fc53ddc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88dd710a28962393d0a5e720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdf9a33f4a7128579a1a079a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "4861911516b78d94dcb8a258ff8ffc9e60d260b18a18c90343df38a0765a9b36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region only; it concerns a construction company only when it is itself the premium beneficiary (client or right holder bearing the costs), not when it merely executes the works as contractor.",
+        "blind": true
+      },
+      "notes": "Read archived art. 11.2.36 (version 1413748, subsection 11, payment of the premium via call) in full, and arts. 11.2.27-11.2.41. The 50% advance at the start is correct and correctly scoped to the call procedure; the request contents are missing."
+    },
+    {
+      "propositionId": "lk-81c25356-4c21-4aab-9a77-9875111d1d4f",
+      "inputSha256": "85613aad9c80750c81df6634b1c211f5930bafd812e8eca284da30010c125199",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4cc720d16bdf288ec3e83d65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9a2cba640566331b10c008a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60af0d4f696b2d05997e535a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af2591d9175b9e3374a1020",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7eceecaddcf1ae61c5292ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce46be4facd1c609f4b68412",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d3fc0bc3a7ad6aa5254d4c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decision fixing the variables for the human inhumation remains premium (art. 11.11.3, second paragraph): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "85613aad9c80750c81df6634b1c211f5930bafd812e8eca284da30010c125199",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region, excavations in projects under Heritage Decree art. 5.4.1; it concerns a construction company only when it is the premium beneficiary (initiator bearing the excavation costs), not as executing contractor.",
+        "blind": true
+      },
+      "notes": "Verified against archived arts. 11.11.1-11.11.9 (versions from 2023-01-01) and arts. 86-92 of the 2 September 2022 decree. The 60% rate, variables in force at the start of the excavation, EUR 500,000 maximum, the three cumulative conditions of art. 11.11.2 and the art. 88 start rule (fieldwork starting after 1 January 2023) are quoted correctly. The 11.11.2, 3° cross-reference to 11.11.4 is openly flagged as an interpretation. Combining the eligibility conditions with the calculation is a justified non-split: they are the prerequisites of the same premium amount, and no other active record states them."
+    },
+    {
+      "propositionId": "lk-a648c473-f87d-4f95-9904-21f54f3528fe",
+      "inputSha256": "bc5a981a3e3278abc3d07411ba1459651053070cfad95313ae17283c2a1023a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor is called 'Applicant for compulsory archaeological excavation premium'; the premium is the premium for excessive excavation costs ('premie voor buitensporige opgravingskosten'), and it is the excavation that is compulsory, not the premium.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "'Applicant for a premium for excessive excavation costs, for a compulsory archaeological excavation'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-efe9cf2492bb78ddb18ec208",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-820345ccf8b2d808f58f2cd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbb746f23df7306ca7cdea96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "bc5a981a3e3278abc3d07411ba1459651053070cfad95313ae17283c2a1023a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region, excavations in projects under Heritage Decree art. 5.4.1; it concerns a construction company only when it is the premium beneficiary (initiator bearing the excavation costs), not as executing contractor.",
+        "blind": true
+      },
+      "notes": "Verified against archived art. 11.7.6 (version 1278865, unchanged since 2016) with arts. 11.7.1-11.7.10. The parallel limit for human inhumation remains (art. 11.11.5) is a separate record (lk-21b7f3cc), not a duplicate."
+    },
+    {
+      "propositionId": "lk-ab2f2a28-9f87-4ce9-a5fd-0a579f92b710",
+      "inputSha256": "7ac38c7ab59f749358f7a6a82aed5f2a9ab1b6ba3d0443651f40525963426a34",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation places the standard procedure in Articles 11.2.18 to 11.2.21; the archived table of contents puts subsection 8 ('Aanvragen van een erfgoedpremie volgens de standaardprocedure') at Articles 11.2.17 to 11.2.22.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Change the range to Articles 11.2.17 to 11.2.22.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fcd64420a76bc80ae93d2bda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfd527d85eb22ef07f06cfcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6e80181ad0c2f1d712c3fef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-605529a659812006b0cb54e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc6ebc0dd3e5545dd9f1eda1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd556e00dc9b31e175109d85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1b1e708a57b1e7d67d86582",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7ac38c7ab59f749358f7a6a82aed5f2a9ab1b6ba3d0443651f40525963426a34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region only; it concerns a construction company only when it is itself the premium beneficiary (client or right holder bearing the costs), not when it merely executes the works as contractor.",
+        "blind": true
+      },
+      "notes": "Verified against archived art. 11.2.21, second paragraph (version 1413727), with arts. 11.2.17-11.2.26 and 11.2.33. The fifteen-day notice of the start and of the fixed execution term, the standard-procedure scope and the narrower call rule of art. 11.2.33 are correct. The similar multi-year rule (art. 11.4.10) is outside this record's scope. The start-within-one-year rule is in lk-21e5db3d (different rule, not a duplicate)."
+    },
+    {
+      "propositionId": "lk-b6b84d1f-40b7-40e0-b1e0-d8501684c712",
+      "inputSha256": "a2de8783dc0957b65339fab158e0a8ef9b3ad09656e445d0d702a4376f26c585",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-da82019de8efe7b13f5c36e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ff0c2fda25ee176a8890ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d30d097e1e11ce7d3a2d0d07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a2de8783dc0957b65339fab158e0a8ef9b3ad09656e445d0d702a4376f26c585",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region only; it concerns a construction company only when it is itself the premium beneficiary (client or right holder bearing the costs), not when it merely executes the works as contractor.",
+        "blind": true
+      },
+      "notes": "Verified against archived art. 11.2.16 (version 1255613, unchanged since 2015). It sits in subsection 7, which is common to both heritage-premium procedures, so the unrestricted title is accurate. The two sentences (carry out fully as approved, get prior approval for changes) are one linked duty of one actor: a justified non-split. Payment counts only works carried out under the decision (arts. 11.2.25 and 11.2.39), read as context. The research-premium counterpart lk-e081d3b5 rests on another article: not a duplicate."
+    },
+    {
+      "propositionId": "lk-db025104-4dc2-417c-93c0-69111e7fc95d",
+      "inputSha256": "40cee511aecd6eddc83f74dc78877df0c48f9cdb8b20dad4b128c9b2ee2d9841",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e852d30840138a812c833e22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7325e8e5d016e5634481ffb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01d03c028596980b0e05e7b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24554707c56825446098b599",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d77919e2dd92b0c4e63bd22f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8860d0190905c1e2f89a303",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-642c44062755c9113d630f8b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decree behind the 2025-01-01 version of art. 11.2.18 and any ministerial rules on the dossier contents: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "40cee511aecd6eddc83f74dc78877df0c48f9cdb8b20dad4b128c9b2ee2d9841",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region only; it concerns a construction company only when it is itself the premium beneficiary (client or right holder bearing the costs), not when it merely executes the works as contractor.",
+        "blind": true
+      },
+      "notes": "Verified against archived art. 11.2.18 (version 1497984 from 2025-01-01) points 1 to 8 and last paragraph, and art. 11.2.12, sections 1 and 2. The call list of art. 11.2.28 (version of 2026-12-03) is correctly kept apart. The 2026-04-03 decree does not amend art. 11.2.18. The ministerial further rules and the flat-rate list are correctly bounded as UNKNOWN."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a96b335ee1285e5d052a61a11f638d280db6aaae",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a96b335ee1285e5d052a61a11f638d280db6aaae",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.9
+    }
+  ],
+  "notes": "Blind initial review from the prepared bundle fr-06d930d5-3c1d-42d3-bd26-e86b80f77757. The law was read in the archived Codex JSON of the 2014 government decree (the only archived consolidated version, retrieved in December 2026), the 2 September 2022, 12 December 2025 and 3 April 2026 amending decrees. Duplicate search over active propositions on main found no true duplicates."
+}

@@ -1,0 +1,612 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9b0235315953234b79933a2a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-rv875v"
+  },
+  "baseCommit": "684b9cb4c91efdb5796a8a50e1e8b9128d15709d",
+  "startedAt": "2026-12-25T02:54:00Z",
+  "completedAt": "2026-12-25T02:57:49Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-environment-technical-amending-decree-2026-10-16",
+      "sourceSha256": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "sourceSha256": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+    }
+  ],
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000111",
+    "lk-7016b71a-2f4a-42a2-af92-000000000112",
+    "lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b",
+    "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+    "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000111",
+      "inputSha256": "4dfa343304272900d9886b050d4e6df763bd75971d00ea440218889827c34362",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states no condition for the rubric to apply. VLAREBO art. 21, first paragraph, 1° uses the Annex I list only for risk installations whose operation began before 1 June 2015; for operation begun after 31 May 2015 point 2° uses column 8 of the DABM classification list. The second paragraph also takes certain installations out of the risk list, for example those closed before 11 February 1946. As written, the category would be read as applying to every such installation.",
+          "proposedCorrection": "Add the start-of-operation condition (before 1 June 2015) and the art. 21, second paragraph exclusions, with quotations from art. 21.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record gives category A or B without what the letter means. The legend of the same Annex I version defines it: A is an exploratory soil investigation at transfer, closure and bankruptcy and every twenty years; B is the same and every ten years. Arts. 61 (B) and 62 (A) put the periodic investigation on the operator at its own cost. Without this the legal consequence is missing.",
+          "proposedCorrection": "State the consequence from the legend and quote it, and point to arts. 61 and 62 for the periodic schedule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "'Classification labels are historical' can mislead. The numbering follows the VLAREM I list of 31 May 2015, but art. 21, 1° (Codex version from 12 February 2024) still designates this list for installations started before 1 June 2015.",
+          "proposedCorrection": "Say that the rubric numbers are historical while the category still counts for installations started before 1 June 2015.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor is an activity, not a person. The periodic duty lies on the operator (arts. 61 and 62); at transfer, closure and bankruptcy other persons can be involved under the Soil Decree.",
+          "proposedCorrection": "Name the operator of the risk installation and describe the activity as the scope.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f5",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The 200 kW limit and its inclusive boundary are right, but the source measures the 'geïnstalleerde totale drijfkracht' (total installed motive power). 'Installed power' is less exact.",
+          "proposedCorrection": "Write 'total installed motive power'.",
+          "rootCause": "TRANSLATION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-375d342eac61bc2b67b183df",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Legend of the letters O, A and B in the same annex version."
+        },
+        {
+          "passageId": "p-c3c879e7379c29d925ec6f5b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Footnotes 1 to 4 of the annex."
+        },
+        {
+          "passageId": "p-53228315dbd0623d232b9063",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Rest of rubric 20.3.2, sub e)."
+        },
+        {
+          "passageId": "p-a693cadb98dce66e578bebec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Preceding rubrics 20.2."
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Which list applies, by start of operation; exclusions."
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Periodic investigation for category B."
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Periodic investigation for category A, version from 6 December 2026."
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 as in force on 31 May 2015 (its explanations and exceptions apply to the rubric under Annex I footnote 4): not archived"
+      ],
+      "notes": "The quotation matches the archived annex and the category letters and the 200 kW boundary are right. The record lacks its scope condition and legal consequence.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000112",
+      "inputSha256": "0acff7d9390d3123ec3f5246c2530f3d5a7c4fcdad47134748d182f15a046d31",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states no condition for the rubric to apply. VLAREBO art. 21, first paragraph, 1° uses the Annex I list only for risk installations whose operation began before 1 June 2015; for operation begun after 31 May 2015 point 2° uses column 8 of the DABM classification list. The second paragraph also takes certain installations out of the risk list, for example those closed before 11 February 1946. As written, the category would be read as applying to every such installation.",
+          "proposedCorrection": "Add the start-of-operation condition (before 1 June 2015) and the art. 21, second paragraph exclusions, with quotations from art. 21.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record gives category B without what the letter means. The legend of the same Annex I version defines it: A is an exploratory soil investigation at transfer, closure and bankruptcy and every twenty years; B is the same and every ten years. Arts. 61 (B) and 62 (A) put the periodic investigation on the operator at its own cost. Without this the legal consequence is missing.",
+          "proposedCorrection": "State the consequence from the legend and quote it, and point to arts. 61 and 62 for the periodic schedule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "'Classification labels are historical' can mislead. The numbering follows the VLAREM I list of 31 May 2015, but art. 21, 1° (Codex version from 12 February 2024) still designates this list for installations started before 1 June 2015.",
+          "proposedCorrection": "Say that the rubric numbers are historical while the category still counts for installations started before 1 June 2015.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor is an activity, not a person. The periodic duty lies on the operator (arts. 61 and 62); at transfer, closure and bankruptcy other persons can be involved under the Soil Decree.",
+          "proposedCorrection": "Name the operator of the risk installation and describe the activity as the scope.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f5",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Sub b) and c) cover asbestos cement, paper and cardboard only as far as sub d) does not cover them ('niet begrepen in sub d)'). The record drops this exclusion. The category is B either way.",
+          "proposedCorrection": "Keep the words 'not covered by sub d)'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Sub e) of the same rubric (installations treating and processing asbestos and asbestos-containing products, categories O and A by yearly production or use) is not in this record or in lk-7016b71a-2f4a-42a2-af92-000000000111. This does not make the record wrong.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-375d342eac61bc2b67b183df",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Legend of the letters O, A and B in the same annex version."
+        },
+        {
+          "passageId": "p-c3c879e7379c29d925ec6f5b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Footnotes 1 to 4 of the annex."
+        },
+        {
+          "passageId": "p-53228315dbd0623d232b9063",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Rest of rubric 20.3.2, sub e)."
+        },
+        {
+          "passageId": "p-a693cadb98dce66e578bebec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Preceding rubrics 20.2."
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Which list applies, by start of operation; exclusions."
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Periodic investigation for category B."
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Periodic investigation for category A, version from 6 December 2026."
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 as in force on 31 May 2015 (its explanations and exceptions apply to the rubric under Annex I footnote 4): not archived"
+      ],
+      "notes": "The quotation matches the archived annex and the category letters are right. The record lacks its scope condition and legal consequence.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b",
+      "inputSha256": "3516b416ebcec4eecfec68c555052a6e6a6155112b59f17352b85ebed6b161a5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e7", "e8"],
+          "explanation": "The record joins two filings with different triggers and rhythms: the subsidy programme proposal at least every five years (art. 135, first paragraph) and the yearly application after approval by the Flemish Government (second paragraph). Art. 23 of the decree of 16 October 2026 also amends them in separate points 1° and 2°, so each can change on its own.",
+          "proposedCorrection": "Split into one record per paragraph, both with the 6 December 2026 start date and its evidence.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e3"],
+          "explanation": "The start subsidy is quoted (e3) but not stated in any field. In the year in which it applies for recognition the organisation may apply for start subsidy, which may exceed its contributions, by way of derogation from art. 134, first paragraph; the difference is deducted over the next three years. Art. 139, second paragraph lets that application be filed at the earliest with the recognition application. The record makes every subsidy application follow programme approval.",
+          "proposedCorrection": "Put the start subsidy in its own record (permission, derogation and three-year deduction) and refer to it here.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/evidenceIds",
+          "evidenceIds": ["e3"],
+          "explanation": "e3 is cited for the action, actor and timing, but the start-subsidy paragraph sets no digital form, no five-year period and no yearly application.",
+          "proposedCorrection": "Remove e3 from the claims it does not support.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "explanation": "This limitation calls the version date unverified publisher metadata, while the timing field derives the same date from the Gazette publication of 26 November 2026 and art. 84, 2° of the special act. The derivation is right: the tenth day after 26 November is 6 December 2026, and arts. 68 and 69 set no other date for art. 23.",
+          "proposedCorrection": "Limit this note to what is still unverified.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f5",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation repeats an earlier review decision. That is process history, not a limit of the legal rule, and every later reviewer reads it in the blind bundle.",
+          "proposedCorrection": "Remove it, or replace it with a neutral statement of who the rule binds.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f6",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The filing deadlines and content are in other records without a link: lk-442e2fa4-dccb-4440-ac27-6629fd89429c (art. 136), lk-cee09ec8-61e1-4e14-8fd8-7fd7776e1080 (art. 138) and lk-e6d5c068-3106-4719-9568-c5644b2c97ae (art. 139).",
+          "proposedCorrection": "Add links when the record is split.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4f8dde7c5de25cdcafcbd45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c39761fa44d1b10bf4d56bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa46494327cc1183e91413e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e41b3aeca2665c86f0063618",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 137 as from 6 December 2026: handling of the proposal."
+        },
+        {
+          "passageId": "p-e63850c47b43d5e85b149356",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 136: earliest and latest filing of proposals."
+        },
+        {
+          "passageId": "p-6f5f2f80d05cd0e2005b106f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 138: content of the yearly application."
+        },
+        {
+          "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 139: 31 March deadline and start-subsidy application."
+        },
+        {
+          "passageId": "p-d3cd5f72d03d7763127461e4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 135, wording until 5 December 2026."
+        },
+        {
+          "passageId": "p-450400ae5c06d5e58fef07d4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 68, commencement."
+        },
+        {
+          "passageId": "p-c1ecddcbc5cb8c30c05a264d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 69, commencement of art. 37 only."
+        },
+        {
+          "passageId": "p-430f97f28b94b954065538c2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree art. 98, basis of the subsidy."
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Both quoted duties and the start date of 6 December 2026 are right. This assessment was not blind: limitation 4 of the record itself states an earlier review decision. No review file was opened.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+      "inputSha256": "ed615b9c6fbf2a52e1e5d9110908f1200f70907dc2c3dc570b89c1b4205a6c5f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Two rules with different actors are joined. OVAM must impose supplementary investigation and set the term. The minister may instruct OVAM to carry it out ex officio when it was not or insufficiently done. The second is a separate power with its own trigger, and it is filed as an exception although it does not derogate from OVAM's duty.",
+          "proposedCorrection": "Make a separate record for the minister's power and remove it from the exceptions of the OVAM duty.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The trigger is OVAM's own assessment ('Als de OVAM van oordeel is dat'), not non-compliance as an objective fact.",
+          "proposedCorrection": "Write 'if OVAM finds that the investigation does not meet art. 125 of the Soil Decree'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record leaves out OVAM's own term. Soil Decree art. 126 and VLAREBO art. 154 give OVAM ninety days from receipt of the report to decide on conformity, and art. 126 names imposing supplementary investigation as one of the two outcomes.",
+          "proposedCorrection": "Add the ninety-day term with a quotation, or link to a record that states it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The start date can be stated: VLAREBO art. 236 puts the decree into force on 1 June 2008, and the Codex shows no later version of art. 156. 'Article 125' should also name the Soil Decree.",
+          "proposedCorrection": "Record 1 June 2008 with art. 236 as evidence, and write 'art. 125 of the Soil Decree'.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Related rules that are not mentioned: OVAM informs the client of the investigation (VLAREBO art. 157), and interested parties can appeal to the Flemish Government under Soil Decree art. 128, which stays in force until a date the Government sets.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0375420be48b0da3a0b4acb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be4ac5a4ce957d8c4afbff6b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 155: conformity certificate."
+        },
+        {
+          "passageId": "p-84f8ee8d30090de187bffe15",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 157: notice to the client."
+        },
+        {
+          "passageId": "p-101096c59b3923db0f05d1e8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 153: filing of the report."
+        },
+        {
+          "passageId": "p-dd6ce39a0164560391ab8aec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 154: ninety-day term."
+        },
+        {
+          "passageId": "p-b2fec9a6ae9ef50980dfefdd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 236: entry into force on 1 June 2008."
+        },
+        {
+          "passageId": "p-e1596746b4161642e8d251c2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree art. 125."
+        },
+        {
+          "passageId": "p-f9df840ba966de46fe96af0c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree art. 125."
+        },
+        {
+          "passageId": "p-472561104d8a5a07286a7248",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree art. 126: ninety days and the two outcomes."
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree art. 128: appeal."
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The duty of OVAM and the term it sets are correctly read from art. 156.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3",
+      "inputSha256": "aaf14060267dbaca8420f9421efe8c12b85b92ca1f6ad23eafe529e670d3a655",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "Art. 202 sets fourteen cumulative conditions ('al de volgende voorwaarden'). The record states three of them in short form and leaves the conditions field empty; the others are only in the quotations. Condition 14° (giving OVAM data on request on contaminated land, soil quality and use, and use as an alternative to primary minerals) and the rules on proof of knowledge and experience are not quoted at all. The limitation admits the gap, but a user of the record cannot see what is required.",
+          "proposedCorrection": "List all fourteen conditions as cumulative conditions, each with its evidence, and add condition 14° and the proof rules.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e5", "e9", "e19"],
+          "explanation": "Art. 205 changes when two conditions must be met. The applicant undertakes to take out the liability insurance (12°) within thirty days after recognition and to employ the persons of 4° to 8° within three months after recognition. 'To obtain recognition satisfy article 202' does not show this.",
+          "proposedCorrection": "Add the art. 205, 6° and 8° undertakings as a qualification of 'obtain'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e3"],
+          "explanation": "'Sector representation' leaves out the test in 2°: two or more professional organisations that are sufficiently representative of the sectors involved in the use of excavated soil hold a seat on the board.",
+          "proposedCorrection": "State the board test.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "missingSource": "Flemish Government decree of 6 December 2024 amending VLAREBO (not archived)",
+          "explanation": "The act behind the version from 23 January 2025 is not named. Art. 23 of the archived decree of 16 October 2026 names a decree of 6 December 2024 as an amendment of art. 135, whose Codex version starts on the same day. That it also amended art. 202 is likely but not verified, because it is not archived.",
+          "proposedCorrection": "Archive the decree of 6 December 2024 and check its commencement; until then keep the date as UNKNOWN.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-063c3a200428a00c97dc32d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e4d207450cb8abac0a457b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Rest of art. 202: condition 14° and the proof rules."
+        },
+        {
+          "passageId": "p-6cdc4d9b8c3dd0ff4abba97f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 204: application to the minister."
+        },
+        {
+          "passageId": "p-3bb82f807dc8a41ac4a0ea77",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 205: content of the application and undertakings."
+        },
+        {
+          "passageId": "p-ec5dc509f4553c6da88cc8ec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 207: suspension when conditions are no longer met."
+        },
+        {
+          "passageId": "p-25f01f101b82cc522e5f68f3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 200: contractor reports transport to the organisation."
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 6 December 2024 amending VLAREBO: not archived"
+      ],
+      "notes": "The quotations match art. 202 and the general statement is right. The conditions form one cumulative test for one recognition, so a split per condition is not needed.",
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.3,
+      "detail": "run by the remote factory executor at 684b9cb4c91efdb5796a8a50e1e8b9128d15709d"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.4,
+      "detail": "run by the remote factory executor at 684b9cb4c91efdb5796a8a50e1e8b9128d15709d"
+    }
+  ]
+}

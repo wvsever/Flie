@@ -1,0 +1,1243 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5296566bac6d6f9d88c2a2ca",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-203"
+  },
+  "baseCommit": "369f21c876acc140621c8d8d92d6afaa9d5ba692",
+  "startedAt": "2026-12-25T08:27:23Z",
+  "completedAt": "2026-12-25T08:34:34Z",
+  "assigned": [
+    "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f",
+    "lk-1e0a77f8-2b09-4a89-9c29-13ef04dbfcbd",
+    "lk-251e81ce-8b55-458e-bb92-00471f68b53e",
+    "lk-4833cb9e-c86b-4e86-b635-ad0bf33e50f5",
+    "lk-640a0db1-87e2-4e0e-9acc-d52f1c5a9b73",
+    "lk-9d60611f-e0dc-492d-9e4f-2109e5797208",
+    "lk-f386f890-6de1-4aec-931c-1f300c10c705"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f",
+      "inputSha256": "92bc251eebce26c0d289e36692361038a9ae57554cbbc402420854f19ee0405a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1/text",
+          "explanation": "The record gives 1 June 2026 as the entry into force of art. 24 of the Act of 18 May 2026 (par. 1/1), following the Justel marker. Art. 27 of that Act puts only sections 1, 2 and 4 of the chapter in force on 1 June 2026; art. 24 is in section 5, and the Justel heading of the Act gives 11 June 2026 as general date. The effect for contracts is not changed, because par. 1/1 itself covers contracts whose performance starts from 1 June 2026, and the start date of the record (1 August 2026) is later.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Say that the Justel marker gives 1 June 2026, that art. 27 of the Act does not list section 5 (general date in the Justel heading: 11 June 2026), and that par. 1/1 itself applies to contracts starting from 1 June 2026.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8f90bb5e16cc97e4971b681",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c31e1b75796fc2a909e390ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-338c65a89b82c464c2010fef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f301fb5cb41c4ecdc16a91e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b57cc5ba3d42dee95cfef2d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5924b8ff13a9595089b4c1ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1c66ca599918dddd4a37320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f6ddfbd2569525680e0a833",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3c8f9a36e52ed883cc9a477",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ed6a3e11f7bc9913bb85ce6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e2f9c5b1f177cf11446d2bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecd43189223350b647dbfd44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-230115811614637416317aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1da7cae447e3176d6d4514e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cee909f21de8182fbac08cee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-127dbfd51e6ad65aef7922ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-143605cc87fbda2795384171",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edf99391c00c44c565054b5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c4a9b47f4d1d138bbea1eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47141779587a13949be5ac3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-259cbe16b268befac66c9bd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-121cac168b882ef0e255ed53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-685c522352731d4143c80b7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d493570f69d3307b88bc988",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-550aad9ed9b25c6984267dea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05a8188a9f5958e25e091162",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32fa47e567caad6a41a17bc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bee939b0777ada28605c66b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a3a8d9bc83da0e0a96e7d51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb95eb4300233878edb21057",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c1dd34612dd5edbcf79a246",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b5533515547a569f75a1064",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e0a478e383b35ce0a15cdba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39beb5ef41a41f434b5ce2b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e61844f8077ddb2905fab5e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08d8ea4057b8711c0d292ae6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b491d1a09e7b1a08d4fc1536",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8dc2df2af5f63adea9f49d6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-856f01a076de808c8f0e307c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48db36317e5d7756c02bcdec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f219dc6de6b8fd8e22efb4ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17175eab05756527b42e3ac6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7caadc6745767241fb03ec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de9dc74577365114457ab1a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c275dc6a28bdc368696469ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c86ff20ac22c38d41a6b4147",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07d92cd5d30ad2ceba99e8f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f9d561492d4dde211c469bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f77167a08001748b66b18ced",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b909ef42984111f801179c22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e2e9df92a433190e7978c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7f0f1e0981122290032a7cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13374d765bda058856fcebb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0935fc0b74e442f23361c29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6b33f8f336cd7bb5baa80f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees under art. 37/11 and parliamentary documents of the Act of 3 June 2026",
+        "Amendments published after the archived text"
+      ],
+      "notes": "Date 2026-08-01 confirmed: Act of 3 June 2026, art. 6 (first day of the second month after publication on 15 June 2026) and art. 5 (rows below six months only for contracts whose performance starts from that day); markers 4, 5 and 6 of art. 37/2 agree. Compared both scales row by row with the archived arts. 37/2 of 2013, 2018 and 2026. The note states the older starts correctly. One MINOR finding on the entry into force of par. 1/1, which does not move the start date.",
+      "attestation": {
+        "propositionSha256": "92bc251eebce26c0d289e36692361038a9ae57554cbbc402420854f19ee0405a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 37/2 to 37/9 of the Act of 3 July 1978 bind every employer with employment contracts, so also a Belgian construction company; student, pre-2014 and replacement contracts are carved out in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1e0a77f8-2b09-4a89-9c29-13ef04dbfcbd",
+      "inputSha256": "680ebac211155cef96dba0706259eaebda11378a1c78b635c5e7e2ab6171be5b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0c102377645fc933f9e8f671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-986609faabbe7913c762783c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-971950b6d9bd33b7075df9f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe1d1ca5e81626ec3fc990c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66615fc5718399624c7d620f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-975d7e2cb4a7c33ccbc7c28b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e2672651bd0c1030ac0dcd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3bbac31fd30bbde2ace9ece",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85e756603e1922d816b60b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-478bf5d4b733f9310fa538a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1716dd217ba265e7c67b0859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8b8c21d2b3ecefc6036adf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-133366f3c17fbe7a268d210a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fbc7e78e4b43d985f8c49e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee2ac9d30f1dd5f007cf45eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0babd7ba82737b2e2054fbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76ba830dd18525c1bbaad57c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Social Penal Code (level of sanction)",
+        "Wording of art. 4, 1 degree and art. 4bis before 1 June 2026"
+      ],
+      "notes": "Date 2026-06-01 confirmed: arts. 19 and 20 of the Act of 18 May 2026 are in section 4 (night work, arts. 11 to 23), which art. 27 puts in force on 1 June 2026; the marker under art. 4 agrees. The date fits the wording without 1 degree; the note says clearly that the weekend and holiday ban is older and unchanged, so the later date does not mislead. Arts. 5 and 6 and the Justel amendment list were read; no later change listed.",
+      "attestation": {
+        "propositionSha256": "680ebac211155cef96dba0706259eaebda11378a1c78b635c5e7e2ab6171be5b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act covers listed construction works (art. 1), so a construction company carrying them out is within the ban, subject to art. 3 and the derogations of art. 5.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-251e81ce-8b55-458e-bb92-00471f68b53e",
+      "inputSha256": "36ef86aab2146d7671e6081d66c2fbad96f7259c4effff6ae90b06645700d7f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record covers agencies and records to be kept, but the duty of a recognised agency to keep the written agreement and the user's declarations available to the administration (annex IIIter, point V/3, last paragraph, added by art. 3, d) of the royal decree of 16 September 2024, for remuneration from 1 January 2025) stands only in the limitations, not in a condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e19"],
+          "proposedCorrection": "Add a condition for agencies, for remuneration from 1 January 2025, or refer to a separate record that states it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d30da88df3cd0277dbb441b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b48bf6f85b557ca01570ac17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32b36fa593396f42b8bf341e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0fe7b2ba960b90ab893cc41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46a8eda6f295537358608914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a304bfcedca2274bf8d636c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b11550d7a851c63c68f4d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c758c1a81aa0c8237f5b51fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9ddc3f78ce1c643153cad80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55f322ab5f93bc0494595b75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e5ecad694676ac0b849ae3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4500cac5b5f4a47e21e163d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e67ee0e9ea68f8ac2f18d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3128b5bbbadbb8420ed5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a5a30e9cecc3477a0f0e8d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccf12a835df92647c7290ca6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a42c9244ff3dead8efe5a3c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba4816977349efc010a2c153",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a973d72eaf3434e15de1e4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b1bbb5e4f86596d5f98baaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-479d72bc07c2501585e9d58e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2b08c8dcff17159cff4cab5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c52de86e4e48fa72e60af32b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-572a05b3e164d7fb6793e897",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3058c4c742a1c9db7fdc8eda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d888860d67a6632312d46d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette texts of the consolidated tax provisions (FisconetPlus publications read)",
+        "Changes published after the archived versions"
+      ],
+      "notes": "Date 2023-01-01 confirmed: art. 30, 4 degrees of the Act of 21 December 2022 added the words on the manner set by the King, for remuneration from the first day of the month after publication (29 December 2022); the FisconetPlus history of art. 275/5 gives the same date for par. 5 and lists no later change to par. 5 up to the income 2026 version. Point V/3 of annex IIIter was compared with art. 3 of the royal decree of 19 May 2022 (from 1 April 2022). Later agency formalities from 1 January 2025 are explained in the note. The agency paragraph of par. 5 reads the same in the income 2026 and 2027 versions.",
+      "attestation": {
+        "propositionSha256": "36ef86aab2146d7671e6081d66c2fbad96f7259c4effff6ae90b06645700d7f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 275/5, par. 5 and annex IIIter, point V/3 concern employers doing team work in immovable property on location, which is typical construction work; it applies only to a company that claims the exemption.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4833cb9e-c86b-4e86-b635-ad0bf33e50f5",
+      "inputSha256": "72ebe686dc2b72573ade90b7f392e058531c4897eedca1e0d52690d6dcc2e2d9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-eddb7dfe007bab49258fe4d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8253394cb8ee94ef9ec5fbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-502fe3da9537254ce449a857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17925d98682f03f4cfb403c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a90ef5b76a9d191c6b8ce31d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19d98034bd3bfb7678527945",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ba7748618e8ec327cf0b572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a8e7dc3ebd6aace781b787",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250f2dee20ae3823a1c11069",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f42e6502d22a659f9a8bdda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df21f1cf70ab7f9226add393",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-099f8d255a46c42b477cfa7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15bd395b4ba12898092f47ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fda164f08f57466303ad630",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c198da84ead0a28a907b5eee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05327ad65df6b7beca0dec82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d469053bd19b9c942a87a5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f22077f6985fe543f1326528",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-885245650cdeb31b65484f99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df0003c42b20e391a06576f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-258fb3e61696574336d6bee5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f893a01906e298c9311c594",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8948372cbdd1714f4734e43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f31fbdc11c6f97d4e641d8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31d75e5b863cdd6875d7c201",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bb63667885595a02d36714a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f47bc3fc09a20bb78d27ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c4d9f2f7bbaeb911a91c4a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2eddfc6f108e84c0434cd3f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-301c604c0e1bde1c7dae28e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb644c969871ccb5b7e2fd5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4b85b766fbb5c57039ba74c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34a8871027cb8423c8de31ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ae28d2b76f9698c8c773bc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1059d437b5c7e0becb7bbe53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d95737bb46d6bb5a767da25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5017784164864b3b219f11c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00bca84a22204d18aa770113",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-678d0f38b769f0c626480bac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5954f81477001ba9dd045d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef84c562e88cba7c27aa44d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dc95ee99b1598d91ac941d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63336353d48f250131c92cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8c3897d91738003654b3b5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a3fe81f43e9b68c13499ae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c46e56f355fb9393d9ec7d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9d68836c526187c0ac97194",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-724010f7078cfeb44b4529a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca8de52067cd476553ffed1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees making agreements no. 108 and 108/2 generally binding",
+        "Text on agency workers and asbestos before the 2017 Code",
+        "Later amendment or termination of the PC 124 agreement"
+      ],
+      "notes": "Date 2017-06-12 confirmed as latest start among the parts: art. X.2-16 of the Code has no amendment marker and the Code entered into force on 12 June 2017. The PC 124 agreement starts on 1 October 2014 (art. 17); generally binding from 24 November 2014 at the earliest (Gazette 24 November 2015, art. 32 of the Act of 1968). In the coordinated text of agreement no. 108 the footnotes of no. 108/2 concern the part on successive daily contracts and an insertion in the closing part, not arts. 7, 11, 19, 26, 27 and 43. The note explains that the limit itself is older. Arts. 1 to 17 of the agreement were read against the conditions and exceptions.",
+      "attestation": {
+        "propositionSha256": "72ebe686dc2b72573ade90b7f392e058531c4897eedca1e0d52690d6dcc2e2d9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the PC 124 agreement covers employers under the joint committee for construction and their manual workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-640a0db1-87e2-4e0e-9acc-d52f1c5a9b73",
+      "inputSha256": "0d0b6fec687a278a050624cf7732bca7e74a9a3af9d3d1c173270d84112cf861",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-676237caa4f6d0aa10833fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65c89598b89d2464a4f3e90a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee80bd5b667f5d08508ac73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf998ca07adf6d29e91b4d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-429078831b051d27fa3e9ae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69dabf6c1f15420fa59e66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a521767c701965a47644925",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c102377645fc933f9e8f671",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-986609faabbe7913c762783c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d45b8b46753ec4f7c5cbf22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f5d2994b4b36454c4b1b754",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c57da9b23a6f8e43487692d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb4b4c46563c6a6714f0b259",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-422ee9d26bcc1840ff472cb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06ed8069a4edb1584a2a76c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-868272a1a94786a0025dc430",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-310acc48706a5ead2e510cd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4716fd14f33749f2f7b9f19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-146228e2e93f307060340114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27844b92e1ec7025e027307e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a07fc673846f06971e52fbb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Text of arts. 19 to 27 of Royal Decree no. 5 (Justel shows only 'wijzigingsbepaling')",
+        "Royal decrees under art. 2 changing the list, if any"
+      ],
+      "notes": "Date 1978-12-12 confirmed: art. 29 of Royal Decree no. 5 puts sections I and III of chapter V in force on the tenth day after publication (2 December 1978); section 3 of chapter V holds arts. 19 to 27 on the Act of 6 April 1960, so arts. 20 and 21 that added point 25 degrees and the words on third parties. The date of 1 January 1981 in the heading does not apply to them. The Justel amendment lists show no later change to arts. 1 to 3 of the Act or art. 1 of the royal decree of 30 May 1960 (in force 3 June 1960).",
+      "attestation": {
+        "propositionSha256": "0d0b6fec687a278a050624cf7732bca7e74a9a3af9d3d1c173270d84112cf861",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 lists the works of a construction company; the record defines when the Act applies and which works are outside it.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9d60611f-e0dc-492d-9e4f-2109e5797208",
+      "inputSha256": "eb2e3d341187ad11cc17041a87ae214b7b0c1ba0d460823fa907f98d533aa2c6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f22077f6985fe543f1326528",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8948372cbdd1714f4734e43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f31fbdc11c6f97d4e641d8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df21f1cf70ab7f9226add393",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eddb7dfe007bab49258fe4d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8253394cb8ee94ef9ec5fbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-502fe3da9537254ce449a857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17925d98682f03f4cfb403c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31d75e5b863cdd6875d7c201",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2eddfc6f108e84c0434cd3f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-678d0f38b769f0c626480bac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9f1432145494899631dbfce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9d68836c526187c0ac97194",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-724010f7078cfeb44b4529a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc3071e3eb4d9977404cc140",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e0009738bd8d8dac917098e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dc80dff8e3affc0c1865c8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5954f81477001ba9dd045d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef84c562e88cba7c27aa44d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dc95ee99b1598d91ac941d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63336353d48f250131c92cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "National agreement no. 53 of 23 February 1993 (only its entry in the Council's table was read)",
+        "Later amendment or termination of the PC 124 agreement"
+      ],
+      "notes": "Date 2014-11-24 confirmed: art. 17 of the agreement gives 1 October 2014, but the royal decree was published on 24 November 2015 and art. 32 of the Act of 5 December 1968 limits retroactive effect to one year before publication. Arts. 1, 3, 12 and 15 come from the same agreement. Art. 1, par. 2, 1 degree of the Act of 24 July 1987 carries no amendment marker. Indefinite duration, so open-ended is fair. The unknown on the causes of temporary unemployment is stated openly.",
+      "attestation": {
+        "propositionSha256": "eb2e3d341187ad11cc17041a87ae214b7b0c1ba0d460823fa907f98d533aa2c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the agreement covers PC 124 employers and their manual workers, so construction companies that use agency workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f386f890-6de1-4aec-931c-1f300c10c705",
+      "inputSha256": "b56cb90c1fe989399ac4794f0d30484961c7bb7e3036a2ee3096a5b6b0f75044",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dd17952e04340ed04357a556",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2721b2268f7c34ea0c131f7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e68d695bc29f708a419597f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aba640a41a729a653285cbbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7e6698841eecec6d50484ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c308957dbae2eae3979e2ff3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a623cfed67fe2aa4855f623c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba20600c9b24bbc92ae04aa0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0b391030540aa808bfc3c8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b04323817756abfdd55d3f4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c99ccdd889dd94338146e3a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7a296d10f012ecd0391c386",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba0f2772ec9c9232b3a3ee76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eba4fa6ee3364e37106d347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-509c0bca5ea367f578f531a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ce63d34d81bea3502263cf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0c47c85993cca91ca12cc36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6e2909bca0ed78178c0a625",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad10e2da447e9a470afa0fd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5232fa07f53f1dc6816cb10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf6c430627d3fa7a070ac6dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51f4c5cacf85efa13a070620",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8962ebd4a678fda9be6a8c55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a21c27dd65474446768b1376",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 19 June 2022 (road transport; only the Justel markers were read)",
+        "Royal decree setting the exemption period of art. 6quater"
+      ],
+      "notes": "Date 2022-11-10 confirmed as latest start among the parts: art. 11 of the Act of 7 October 2022 (chapter 2) added the trial period to art. 4, par. 1 of the Act of 24 July 1987; Justel gives 10 November 2022 and art. 47 limits chapter 2 to relationships entered into from that day. The trial-period content stands only in the record's limitations; the duty to keep the contract dates from 1 January 2007, which title, timing and note all say, so the later date does not mislead. Arts. 6bis, 6quater, 6septies and 6octies were read with their markers (road transport from 11 July 2022).",
+      "attestation": {
+        "propositionSha256": "b56cb90c1fe989399ac4794f0d30484961c7bb7e3036a2ee3096a5b6b0f75044",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to an employer that concludes a written contract for temporary work; a construction company can be that employer, but a user of agency workers is not the actor.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.4,
+      "detail": "run by the remote factory executor at 369f21c876acc140621c8d8d92d6afaa9d5ba692"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 8.3,
+      "detail": "run by the remote factory executor at 369f21c876acc140621c8d8d92d6afaa9d5ba692"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "agency-agreement-team-work-royal-decree-2024-09-16",
+      "sourceSha256": "ab2d13c303cd238a3efe5bd0a0f1b465db4c7c50a08ec6f8db54e1daaee28624"
+    },
+    {
+      "sourceId": "circular-2020-c-38-withholding-exemption-construction-teams",
+      "sourceSha256": "c31805797d80c51f4a5f47f9521115918c250b72b12ef33908011d86d6f7d7ab"
+    },
+    {
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    },
+    {
+      "sourceId": "construction-works-act-1960",
+      "sourceSha256": "a2fb4343167ad3b74122f9e34bbc248e4fc626c6095a9f99a35766678b89e41b"
+    },
+    {
+      "sourceId": "construction-works-royal-decree-1960-05-30",
+      "sourceSha256": "7108fd94784d4cd08839826327aea660304539cf1677856a06ecb64874281eb8"
+    },
+    {
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "sourceSha256": "edbd6fb55bc6c3128d8fe88e855a64d31372bc965cb89a9ddca6fc74b7a253c5"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4"
+    },
+    {
+      "sourceId": "income-tax-code-art-275-5-historical",
+      "sourceSha256": "1f536598d8a65463c74eec5ceb7d900b06039a506b991976a26140f13e93328b"
+    },
+    {
+      "sourceId": "income-tax-code-art-275-5-income-2026",
+      "sourceSha256": "f624083b76544ea44bf935d7e4ac6dfbd75a6f07adc0aa20de56f726791cbea5"
+    },
+    {
+      "sourceId": "income-tax-code-art-275-5-income-2027",
+      "sourceSha256": "ae8b0fa909ae54773ed894170ba56cdf3fcf03d2b8112c594a27290c6e6f0455"
+    },
+    {
+      "sourceId": "itc-royal-decree-annex-iiiter-income-2026",
+      "sourceSha256": "d82877eb788148e956689127cfe3b368b3ff4c13ab59ed1eddaf75a304b92d86"
+    },
+    {
+      "sourceId": "kb-wib-92-amendment-royal-decree-2022-05-19-art-95-2",
+      "sourceSha256": "cfcc04646bc79ca548fd70567e65cbfefff22db7ac25e9aaecee40370c35887a"
+    },
+    {
+      "sourceId": "labour-act-2026-05-18",
+      "sourceSha256": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303"
+    },
+    {
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "sourceSha256": "ab047b14f30a5e71c36a22e4a1a6708b6b77651a19ebdcf6b597e6410a6fae77"
+    },
+    {
+      "sourceId": "nar-cao-table-2026-04",
+      "sourceSha256": "f3131bbdf718f19d6974b7ca6871dd26682ae31fd259d288182ca4fa3fd7199b"
+    },
+    {
+      "sourceId": "notice-periods-act-2026-06-03",
+      "sourceSha256": "172b4fa955c375a9c027d02ea5f676d4a66b30c72182448897e69f606478d1da"
+    },
+    {
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "sourceSha256": "3489cac67ed7e17fd3bbfd997a5a94ed6d71d92159806ccf90c5fbc0829d025a"
+    },
+    {
+      "sourceId": "programme-act-2006-12-27",
+      "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5"
+    },
+    {
+      "sourceId": "social-documents-royal-decree-5-1978",
+      "sourceSha256": "ebc64b7c59328c07396a5207ec404f6debdcf4ad3834e2e458e458036e421496"
+    },
+    {
+      "sourceId": "social-documents-royal-decree-5-1978-justel-2026-12-09",
+      "sourceSha256": "ebc64b7c59328c07396a5207ec404f6debdcf4ad3834e2e458e458036e421496"
+    },
+    {
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "sourceSha256": "8775b53bc31cbf315cebf626a54907b56c1e0fdb762360ed701593c7cef72f61"
+    },
+    {
+      "sourceId": "unified-status-act-2013-12-26",
+      "sourceSha256": "2e923110eda67bc9637b6dac5f0629e0af78e3882ac058acc4527d7f71d26678"
+    },
+    {
+      "sourceId": "various-fiscal-provisions-act-2022-12-21",
+      "sourceSha256": "86b3733accffb37da4a7748a075bc7b3636e17d6725c9d5f99a9bb04485cb32a"
+    },
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    },
+    {
+      "sourceId": "work-transparency-directive-transposition-act-2022-10-07",
+      "sourceSha256": "70eeb4d322b9251f22b4cfbfc5ee4664edd33475ab1392cd57ad1418ada4c588"
+    }
+  ]
+}
