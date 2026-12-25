@@ -7,7 +7,7 @@ Build a usable, free/open-source workforce management application for Belgian co
 ## Non-negotiable constraints
 
 - Keep the public project company-neutral and Apache-2.0 licensed. Use only synthetic fixtures and example.invalid domains; no real customer, deployment or employee data, secrets, certificates, credentials or proprietary code. Check dependency licences.
-- Intensive pre-release only: no production, real data or paid services without explicit human authorization. No AI provider keys or model calls; [company agents use scoped MCP/REST](docs/agent-guidance.md#company-owned-ai-and-intensive-development).
+- Intensive pre-release only: no production, real data, real government requests or paid services without explicit human authorization. Use mocks by default. No AI provider keys or model calls; [company agents use scoped MCP/REST](docs/agent-guidance.md#company-owned-ai-and-intensive-development).
 - Application code is strict TypeScript (Angular, domain logic, Worker API); use camelCase in TypeScript/JSON, snake_case in SQL, explicit serialization, Cloudflare D1/R2 and native browser APIs where appropriate.
 - One company per installation; no multi-tenancy. Derive access from authenticated roles and assignments; server-side authorization for every resource and mutation. Use provider-neutral OIDC and audited libraries, not custom authentication cryptography.
 - Frontend first except for security, authorization, authoritative integrity, storage, audit, retention/erasure, scheduled work and secrets. Client-side checks never replace server integrity checks. No continuous employee location tracking.
