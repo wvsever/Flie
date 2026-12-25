@@ -1,0 +1,504 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-63e9c514-862d-4a36-a1a9-8efa138fb3ac",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2807,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-98cd46ac8fbe16be43bc3e16",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "6c1e6760864ce063020123bb8cdf5722454fe3a4",
+      "startedAt": "2026-12-25T09:22:30Z",
+      "completedAt": "2026-12-25T09:26:58Z",
+      "assigned": [
+        "lk-29ff227e-c759-4435-8bee-9bc7834be3a9",
+        "lk-7016b71a-2f4a-42a2-af92-000000000155",
+        "lk-889cc951-4068-4c77-9e38-0c8090998d9d",
+        "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+        "lk-d3df466e-e3fd-41a2-8536-1e756708fdf2",
+        "lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-29ff227e-c759-4435-8bee-9bc7834be3a9",
+          "inputSha256": "15ec95add4b6b6cd5421746c71fe10ad25e331311c4e5803dca9fbf3d982a19e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-340f1787b5a6bce02506ad24",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cb907779d5159db7e3920032",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-548792c22869b91fb5037903",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e750025e269678049f07e8e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-46045bb50572ae134e67d5df",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-737d3511083b71c08399e922",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7369de9097f82bead196f68d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cefacaada930cd3bad7bd654",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1ba85ef08a11d2f6708239f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2a1acc49ff737f3dd350cc60",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "15ec95add4b6b6cd5421746c71fe10ad25e331311c4e5803dca9fbf3d982a19e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "The rule binds premium applicants (investors, owners, associations of co-owners), not the contractor; a Belgian construction company is affected only indirectly as issuer of the invoices.",
+            "blind": false
+          },
+          "notes": "Verified against Energiebesluit art. 6.4.1/6, \u00a7 5 version 1545978 (from 2027-01-01, last archived version, no end date) and decree of 29 May 2026 arts. 17, 18, 66, 69 (art. 18 only changes \u00a7 5, first paragraph; art. 66 concerns art. 6.4.1/5/2 applications). Not a duplicate of lk-d3df466e once that record is bounded to 31 December 2026 (see its finding). Blind false: the record's own limitations report earlier LR5 review conclusions (ATOMICITY MAJOR on the original, review B CURRENCY MINOR)."
+        },
+        {
+          "propositionId": "lk-d3df466e-e3fd-41a2-8536-1e756708fdf2",
+          "inputSha256": "796e64610d0f1f8dd8259f21d048ac2b4baeb04d23fdd5893ad21e235334157a",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/legalValidity/applicationUntil",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "applicationUntil is OPEN_ENDED although the quoted version 1527401 of art. 6.4.1/6 ends on 31 December 2026 (archived EindDatum) and version 1545978 from 1 January 2027 is stated by lk-29ff227e-c759-4435-8bee-9bc7834be3a9 with the same sentence. From 1 January 2027 both active records state the same EUR 1,000-per-category minimum for the same premiums: a time-overlapping duplicate.",
+              "proposedCorrection": "Bound the record: applicationUntil KNOWN 2027-01-01 (exclusive), with added evidence from version 1545978 (p-340f1787b5a6bce02506ad24) and art. 69 of the decree of 29 May 2026 (p-af3bdf0dcf39ffa497ece9d5, arts. 17, 18 and 26 in force 1 January 2027); note that the rule continues unchanged in lk-29ff227e-c759-4435-8bee-9bc7834be3a9. (Alternative: MERGE the two version records into one, keeping lk-d3df466e-e3fd-41a2-8536-1e756708fdf2; the corpus practice for art. 6.4.1/6 is per-version bounding, which is preferred.)",
+              "rootCause": "STALE_VERSION",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The same sentence was inserted in \u00a7 5 by art. 23 of the single-desk decree of 4 February 2022, in force 1 July 2022 (art. 50, 2\u00b0); no active record covers 1 July 2022 to 30 June 2025. The note already says an earlier version may have applied.",
+              "proposedCorrection": "Optionally add the 2022 origin (p-4acd3ff82dcc79a686f5f91f, p-e8e046a2d64c8cee7989f67d) to the note.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2a1acc49ff737f3dd350cc60",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e330c2f301946885529868c7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-340f1787b5a6bce02506ad24",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4acd3ff82dcc79a686f5f91f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e8e046a2d64c8cee7989f67d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "796e64610d0f1f8dd8259f21d048ac2b4baeb04d23fdd5893ad21e235334157a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "The rule binds premium applicants (investors, owners, associations of co-owners), not the contractor; a Belgian construction company is affected only indirectly as issuer of the invoices.",
+            "blind": false
+          },
+          "notes": "Quotation and claims correct for version 1527401 (2025-07-01 to 2026-12-31). Blind false: the record's own limitations report an earlier LR5 review conclusion (ATOMICITY, MAJOR) on its original."
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000155",
+          "inputSha256": "579c24c77e09b194e0b6c42b65a7117023328661afa7dc7fff93467067b75aa9",
+          "digestVersion": "2",
+          "disposition": "MERGE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/evidence/0",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "True duplicate of lk-889cc951-4068-4c77-9e38-0c8090998d9d: both state that VLAREBO Annex I rubric 20.3.8 (drying or calcining gypsum or making plasterboard and other gypsum products with combustion units of total nominal thermal input above 20 MW) is category A, with the identical row text. The archived VLAREBO JSON holds this row both in a 2016-02-01 table fragment (ArtikelVersie 1540441, quoted here) and in the complete Annex I version 1356683 (from 2019-04-01, quoted by lk-889cc951), both without end date; this is one rule with overlapping periods, not two.",
+              "proposedCorrection": "Merge into lk-889cc951-4068-4c77-9e38-0c8090998d9d (keep it: it quotes the complete Annex I version, its pre-1 June 2015 table header and the category A legend). Carry over this record's art. 21 applicability guard (Annex I only for operation begun before 1 June 2015; temporary and mobile activities excluded) and a legalValidity block to the kept record, then retire this record with a MERGED lifecycle pointing to it.",
+              "rootCause": "OTHER",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "LOGIC",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "'Category A above stated thermal input' does not say what category A means; the legend (ori\u00ebnterend bodemonderzoek on transfer, closure, bankruptcy and every twenty years) is missing from this record.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Resolved by the merge."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9307f8c796479e4404f603f6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-53228315dbd0623d232b9063",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c3c879e7379c29d925ec6f5b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-49187057208961b4566085e9",
+              "outcome": "DUPLICATE"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "579c24c77e09b194e0b6c42b65a7117023328661afa7dc7fff93467067b75aa9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "Gypsum drying, calcining and plasterboard production with combustion units above 20 MW is industrial manufacturing, not an activity of a Belgian construction company on its sites.",
+            "blind": true
+          },
+          "notes": "Row text and category A verified in both archived VLAREBO Annex I items; VLAREBO art. 21 (version from 2024-02-12) read in the archived JSON for the pre-1 June 2015 scope and exclusions."
+        },
+        {
+          "propositionId": "lk-889cc951-4068-4c77-9e38-0c8090998d9d",
+          "inputSha256": "bd33e03d3eeceb96340c6d77748ce83c4ce5df763bfeced002ad67eac9ecd5b6",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "explanation": "No legalValidity block; the quoted Annex I version 1356683 starts 2019-04-01 and has no archived end date.",
+              "proposedCorrection": "When merging lk-7016b71a-2f4a-42a2-af92-000000000155 into this record, add legalValidity (applicationFrom from the quoted version, applicationUntil OPEN_ENDED) and its art. 21 applicability guard.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-49187057208961b4566085e9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cb728d0ab4e198c709a5925f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2427ff72d41cb373a2815a98",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8d5f231af0e1173990f091ea",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d23f48e03108987045f06718",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9307f8c796479e4404f603f6",
+              "outcome": "DUPLICATE"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "bd33e03d3eeceb96340c6d77748ce83c4ce5df763bfeced002ad67eac9ecd5b6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "Gypsum drying, calcining and plasterboard production with combustion units above 20 MW is industrial manufacturing, not an activity of a Belgian construction company on its sites.",
+            "blind": true
+          },
+          "notes": "Record to keep for the 20.3.8 duplicate pair. Rubric text, category A, table header (art. 21, first paragraph, 1\u00b0, operation begun before 1 June 2015) and legend verified; VLAREBO art. 21 (2024-02-12 version) confirms the pre-1 June 2015 scope and exclusions, which the record's conditions point to."
+        },
+        {
+          "propositionId": "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+          "inputSha256": "4c303cb03442d52c2589d00b26dc9acfa550e5a2386809db33ddb7c1cbe43236",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e7e35217be8bdd125da67a49",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-893a202e173824c08b9cbd68",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a6a4f4d9a382749bbaf7847",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ca73309b2420e30882c78401",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3f251584f34cf0615c8f2f3f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6c7b806b5c9da7a25684c2b7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6dcf9f3166849e51f554d76b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-215ae05d9965497802c88c0a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-648b5d0470274538d4c83dad",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4577b1a19432b7e0c57f1fbb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-88d80fe10190fb0e8ebef65d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-062ea6898ae290ef6a331717",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-548792c22869b91fb5037903",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-46045bb50572ae134e67d5df",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-737d3511083b71c08399e922",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1ba85ef08a11d2f6708239f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb907779d5159db7e3920032",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4acd3ff82dcc79a686f5f91f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Network-operator practice and single-desk procedure for co-owner applications after 1 March 2026 (not legislation; the record keeps the question UNKNOWN)."
+          ],
+          "attestation": {
+            "propositionSha256": "4c303cb03442d52c2589d00b26dc9acfa550e5a2386809db33ddb7c1cbe43236",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "The rule binds premium applicants (investors, owners, associations of co-owners), not the contractor; a Belgian construction company is affected only indirectly as issuer of the invoices.",
+            "blind": false
+          },
+          "notes": "Five-year bar, version 1527401 (2025-07-01 to 2026-12-31), bounded against lk-8048817a-c9b4-48ef-9994-c50111bec685 from 2027-01-01; art. 6.4.1/5 deadline, art. 6.4.1/1 amount periods and art. 6.4.1/2, \u00a7 2, third paragraph, 1\u00b0 verified. Its remaining overlap with lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 is assigned to that record (unbounded 2022 wording). Blind false: the record's own limitations name this session (claude-w25-rev-a) and others as earlier reviewers and state their conclusions (MERGE, MAJOR GRAPH; MAJOR CURRENCY)."
+        },
+        {
+          "propositionId": "lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250",
+          "inputSha256": "ff1a047d18376e26d94e3b1f9a64fbf4dd0ccc19bbe8fee631659d6efee917c8",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "explanation": "The record joins three independently amendable rules of art. 6.4.1/6, \u00a7 3 (2022 wording): the grouping of the art. 6.4.1/1 and 6.4.1/5 works 2\u00b0-4\u00b0 into one category and one application (paragraphs 1-2), the five-year bar (paragraph 3) and the ten-year bar for arts. 6.4.1/1/1 and 6.4.1/5/1 (paragraph 4).",
+              "proposedCorrection": "Split: keep the grouping rule (only stated here) as an atomic record; the five-year and ten-year bars are already stated atomically for the archived versions (five-year: lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 to 2026-12-31, lk-8048817a-c9b4-48ef-9994-c50111bec685 from 2027-01-01; ten-year: lk-8dd7889d-af6a-4fb1-a544-18723cc51335 from 2025-07-01, lk-bff6e9cc-5066-4ff8-b42b-7573220947cd from 2027-01-01), so successors for them should cover only the 2022 wording before 1 July 2025, or be dropped and referenced.",
+              "rootCause": "COMPOUND",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/legalValidity/applicationUntil",
+              "evidenceIds": [
+                "e3",
+                "e4"
+              ],
+              "explanation": "applicationUntil is UNKNOWN while the record's own limitation says the same words continue in the Energiebesluit versions of 1 July 2025 and 1 January 2027; the five-year bar therefore overlaps lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 (2025-07-01 to 2026-12-31) and lk-8048817a-c9b4-48ef-9994-c50111bec685 (from 2027-01-01), and the ten-year bar overlaps lk-8dd7889d-af6a-4fb1-a544-18723cc51335 and lk-bff6e9cc-5066-4ff8-b42b-7573220947cd: the same rule is stated by several active records for the same period.",
+              "proposedCorrection": "Bound every waiting-period successor of this record to applicationUntil KNOWN 2025-07-01 (exclusive), the start of archived consolidated version 1527401 of art. 6.4.1/6, noting that intermediate versions 2022-2025 are not archived and that the rule continues in the version records; or MERGE the five-year bar into lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 by moving its applicationFrom to 2022-07-01 with art. 23 and art. 50, 2\u00b0 of the decree of 4 February 2022 as evidence (keep lk-9f291f8a). The grouping successor needs the same bounding or must itself carry the archived 2025 and 2027 versions (p-e7e35217be8bdd125da67a49, p-ca73309b2420e30882c78401) without overlapping another record.",
+              "rootCause": "STALE_VERSION",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4acd3ff82dcc79a686f5f91f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e8e046a2d64c8cee7989f67d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-edceb24f1bbd94dae9296874",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6478303d359629789875e008",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5dee4fb58c51edc71683b352",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fc021088388a47010cf84a45",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e7e35217be8bdd125da67a49",
+              "outcome": "DUPLICATE"
+            },
+            {
+              "passageId": "p-ca73309b2420e30882c78401",
+              "outcome": "DUPLICATE"
+            }
+          ],
+          "unreadSources": [
+            "Energiebesluit art. 6.4.1/6 consolidated versions between 1 July 2022 and 30 June 2025 (not archived)."
+          ],
+          "attestation": {
+            "propositionSha256": "ff1a047d18376e26d94e3b1f9a64fbf4dd0ccc19bbe8fee631659d6efee917c8",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "The rule binds premium applicants (investors, owners, associations of co-owners), not the contractor; a Belgian construction company is affected only indirectly as issuer of the invoices.",
+            "blind": false
+          },
+          "notes": "Quotations correct against art. 23 of the decree of 4 February 2022 and in force 1 July 2022 under art. 50, 2\u00b0. Blind false: another record in this bundle (lk-9f291f8a) states an improver's conclusion that this record overlaps it."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 6c1e6760864ce063020123bb8cdf5722454fe3a4",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 14.6
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 6c1e6760864ce063020123bb8cdf5722454fe3a4",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 7.0
+        }
+      ],
+      "effort": {
+        "toolCalls": 40
+      }
+    }
+  },
+  "baseCommit": "e52387fa01e17a128ec450176d629bf0f83edfe6",
+  "createdAt": "2026-12-25T09:27:24Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
