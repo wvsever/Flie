@@ -231,3 +231,7 @@ Accepted by the agent on 24 December 2026 with [ADR 0193](0193-defects-reported-
 ## Amendment: own asbestos removal (24 December 2026)
 
 Accepted by the agent on 24 December 2026 with [ADR 0198](0198-own-asbestos-removal-and-coordinator-file.md). One more card, off by default: whether the company records asbestos it removes itself (`asbestosRemoval`, a row of `company_choice_values`). It needs `asbestosCheck` too. A body without the field keeps its stored value.
+
+## Amendment: notes about apprentices for supervisors (25 December 2026)
+
+Chosen by the project owner on 25 December 2026, with the [amendment of ADR 0144](0144-apprentices.md#amendment-notes-for-supervisors-25-december-2026). One more card, off by default: whether supervisors see the day's notes about apprentices at their own sites (`apprenticeSiteNotes`, a row of `company_choice_values`). A body without the field keeps its stored value.

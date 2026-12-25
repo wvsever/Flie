@@ -1354,6 +1354,11 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     fr: 'Apprentis et jeunes travailleurs',
     en: 'Apprentices and young workers',
   },
+  'choice.apprenticeSiteNotes': {
+    nl: 'Meldingen over leerlingen voor werfleiders',
+    fr: 'Remarques sur les apprentis pour les chefs de chantier',
+    en: 'Notes about apprentices for supervisors',
+  },
   'choice.flexiJobs': {
     nl: 'Flexi-jobbers',
     fr: 'Travailleurs en flexi-job',

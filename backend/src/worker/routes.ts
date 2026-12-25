@@ -223,6 +223,10 @@ export type RouteId =
   | 'companyPapers.add'
   | 'companyPaper.update'
   | 'companyPaper.remove'
+  | 'paperCopies.list'
+  | 'paperCopies.add'
+  | 'paperCopy.update'
+  | 'paperCopy.remove'
   | 'officeTasks.list'
   | 'officeTasks.add'
   | 'officeTask.update'
@@ -1111,6 +1115,11 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/company-papers/:id',
     methods: { PUT: 'companyPaper.update', DELETE: 'companyPaper.remove' },
+  },
+  { path: '/company-paper-copies', methods: { GET: 'paperCopies.list', POST: 'paperCopies.add' } },
+  {
+    path: '/company-paper-copies/:id',
+    methods: { PUT: 'paperCopy.update', DELETE: 'paperCopy.remove' },
   },
   { path: '/office-tasks', methods: { GET: 'officeTasks.list', POST: 'officeTasks.add' } },
   { path: '/office-tasks/:id', methods: { PUT: 'officeTask.update', DELETE: 'officeTask.remove' } },

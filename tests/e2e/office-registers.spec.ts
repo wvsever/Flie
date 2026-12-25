@@ -26,6 +26,12 @@ test('company papers, the office year and the reminder on the Overview', async (
   await expect(list).toContainText('Notice day soon');
   await expectNoAxeViolations(page);
 
+  await page.getByRole('button', { name: 'Note a copy: Yard lease (demo)' }).click();
+  await list.getByLabel('Copy sent to').fill('Example Bank (demo)');
+  await expectNoAxeViolations(page);
+  await list.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(list).toContainText('Copy sent to Example Bank (demo) on');
+
   await page.goto('/');
   await expect(page.locator('[data-office-due]')).toContainText(
     'Company papers that end or need notice: 1',
@@ -36,6 +42,9 @@ test('company papers, the office year and the reminder on the Overview', async (
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(list.getByRole('listitem')).toHaveCount(1);
   await expect(list).not.toContainText('Notice day soon');
+  await page.getByRole('button', { name: 'Copy sent today to Example Bank (demo)' }).click();
+  await expect(list).toContainText('Copy sent to Example Bank (demo) on');
+  await expect(list).not.toContainText('Had the paper before this one');
 
   await page.getByRole('link', { name: 'The office year' }).click();
   await page.getByRole('button', { name: 'Tick Prevention action plan for next year' }).click();

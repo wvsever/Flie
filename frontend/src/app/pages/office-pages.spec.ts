@@ -72,8 +72,6 @@ const PAPER = {
   endsOn: shiftDays(TODAY, 90),
   noticeBy: shiftDays(TODAY, 10),
   keptAt: 'Green binder',
-  sentTo: null,
-  sentOn: null,
   closedOn: null,
   replacesId: null,
 };
@@ -155,6 +153,38 @@ describe('office pages', () => {
     await page.answer();
     expect(page.root.querySelector<HTMLInputElement>('#paper-name')?.value).toBe('Theirs');
     expect(page.root.querySelector('[role="alert"]')?.textContent).toContain('Someone else');
+  });
+
+  it('names who had the renewed paper, and notes their copy of the new one', async () => {
+    const answers: Record<string, unknown> = {
+      '/company-papers': list(PAPER, { ...PAPER, id: 'p2', replacesId: 'p1' }),
+      '/company-paper-copies': list(
+        { id: 'c1', version: 1, paperId: 'p1', sentTo: 'Architect (demo)', sentOn: TODAY },
+        { id: 'c2', version: 1, paperId: 'p1', sentTo: 'Client (demo)', sentOn: null },
+        { id: 'c3', version: 1, paperId: 'p2', sentTo: 'client (demo) ', sentOn: null },
+      ),
+    };
+    const page = await render(CompanyPapers, answers);
+    expect(page.root.textContent).toContain('Had the paper before this one: Architect (demo).');
+    expect(page.root.textContent).not.toContain('before this one: Client');
+    await page.press('Copy sent today to Architect (demo)');
+    const sent = page.http.expectOne({ method: 'POST', url: '/api/v1/company-paper-copies' });
+    expect(sent.request.body).toMatchObject({
+      paperId: 'p2',
+      sentTo: 'Architect (demo)',
+      sentOn: TODAY,
+    });
+    sent.flush({});
+    await page.answer();
+    expect(page.root.querySelector('[role="status"]')?.textContent).toContain('Saved.');
+    // Another copy is typed under its paper.
+    await page.press('Note a copy: Yard lease (demo)');
+    page.type('copy-sentTo', 'Bank (demo)');
+    page.fixture.detectChanges();
+    page.root.querySelector('#copy-sentTo')?.closest('form')?.dispatchEvent(new Event('submit'));
+    expect(
+      page.http.expectOne({ method: 'POST', url: '/api/v1/company-paper-copies' }).request.body,
+    ).toMatchObject({ paperId: 'p2', sentTo: 'Bank (demo)', sentOn: TODAY });
   });
 
   it('ticks a line of the office year, and marks an own line that is due', async () => {

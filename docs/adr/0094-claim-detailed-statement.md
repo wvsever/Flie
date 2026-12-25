@@ -22,7 +22,7 @@ Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a
 
 The lines go with their claim, also in the retention run. The audit names the claim and the number of lines, not amounts or text.
 
-Not built: approved hours or work-order quantities as a source for the statement, price revision, the authority's corrections line by line, a CSV of the statement, and a warning when a progress invoice and a claim bill the same work. The contract documents can ask for another form, and whether an authority wants more references on the e-invoice was not read.
+Not built: approved hours or work-order quantities as a source for the statement, the authority's corrections line by line, and a warning when a progress invoice and a claim bill the same work. Price revision and a CSV of the statement came later, see the amendments. The contract documents can ask for another form, and whether an authority wants more references on the e-invoice was not read.
 
 The Dutch and French texts need a native speaker's review.
 
@@ -39,3 +39,9 @@ Accepted by the agent within the ticket. An item can show the material crews rec
 ## Amendment, 25 December 2026: the statement as a file
 
 Beside **Print**, the saved statement downloads as a CSV file, made on the device: per line the kind, description, unit, unit price, the listed, earlier, current and cumulative quantity, what passes the list, and the amount. Extra work has no listed or earlier quantity, so those columns stay empty. It holds what the printed document holds; an authority can still ask for its own form.
+
+## Amendment, 25 December 2026: the price revision
+
+Accepted by the agent. When the contract has a revision clause (royal decree of 14 January 2013, art. 38/7), the claim asks for the revised price, so its statement needs that line. The office types the **coefficient p** its contract's formula gives, with at most five decimals, and may type the amount it applies to; without one it applies to all lines of the statement. Flie works out the difference, rounded once to the cent, and keeps it as **one line of its own kind** beside the coefficient and that amount (migration 0269). It can be negative. The document and the file show it as an amount without a quantity.
+
+Flie holds no index values and does not say whether a revision is due or which works it covers: the contract documents decide that. The page links to the calculator of [ADR 0068](0068-invoices.md). A coefficient above ten is refused, because a percentage was probably typed.
