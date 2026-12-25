@@ -1564,6 +1564,7 @@ paths:
                         provisionalOn,
                         finalOn,
                         verificationDays,
+                        buyer,
                         decree,
                       ]
                     properties:
@@ -1575,6 +1576,7 @@ paths:
                       provisionalOn: { type: [string, 'null'], format: date }
                       finalOn: { type: [string, 'null'], format: date }
                       verificationDays: { type: [integer, 'null'] }
+                      buyer: { $ref: '#/components/schemas/PublicBuyer' }
                       decree:
                         type: string
                         enum: ['yes', 'no', unknown]
@@ -24986,6 +24988,15 @@ components:
           maximum: 30
           description: >-
             A separate checking period before the 60 days of payment, only with processingDays 60 (health care).
+        buyer: { $ref: '#/components/schemas/PublicBuyer' }
+    PublicBuyer:
+      type: string
+      enum: [unknown, authority, undertaking, exempt]
+      default: unknown
+      description: >-
+        Who buys the works (royal decree of 14 January 2013, art. 6). undertaking is a public
+        undertaking in the special sectors, without the rules on claims, payment and interest;
+        exempt is a buyer to which nearly the whole decree does not apply.
     PublicContract:
       allOf:
         - $ref: '#/components/schemas/PublicContractFields'
@@ -24999,6 +25010,7 @@ components:
               completedOn,
               provisionalOn,
               finalOn,
+              buyer,
             ]
           properties:
             projectId: { type: string, format: uuid }

@@ -14,11 +14,25 @@ const MAX_CENTS = 100_000_000_000;
 const DECREE_FROM_CENTS = 3_000_000;
 
 /**
+ * Who buys the works, as the contract documents say (art. 6, §§ 1, 7° and 4): a contracting
+ * authority, a public undertaking in the special sectors, or a buyer nearly outside the decree.
+ */
+export const BUYERS = ['unknown', 'authority', 'undertaking', 'exempt'] as const;
+export type Buyer = (typeof BUYERS)[number];
+const isBuyer = (raw: unknown): raw is Buyer => BUYERS.some((one) => one === raw);
+
+/**
  * Whether that decree applies by itself. The browser works this out for the office; a supervisor
  * may not receive the estimate, so the server answers for the site page.
  */
-export const decreeByItself = (estimatedValueCents: number | null): 'yes' | 'no' | 'unknown' =>
-  estimatedValueCents === null ? 'unknown' : estimatedValueCents < DECREE_FROM_CENTS ? 'no' : 'yes';
+export function decreeByItself({
+  estimatedValueCents,
+  buyer,
+}: Pick<PublicContractFields, 'estimatedValueCents' | 'buyer'>): 'yes' | 'no' | 'unknown' {
+  if (buyer === 'exempt') return 'no';
+  if (estimatedValueCents === null) return 'unknown';
+  return estimatedValueCents < DECREE_FROM_CENTS ? 'no' : 'yes';
+}
 
 export interface PublicContractFields {
   readonly authority: string;
@@ -42,6 +56,7 @@ export interface PublicContractFields {
   readonly verificationDays: number | null;
   /** The recognition category or subcategory the contract documents name (BC31). */
   readonly category: string | null;
+  readonly buyer: Buyer;
 }
 export interface PublicContract extends PublicContractFields {
   readonly projectId: string;
@@ -115,6 +130,8 @@ export function readPublicContract(body: Body): Read<PublicContractFields> {
     return bad('estimatedValueCents', 'range');
   const category = body['category'] ?? null;
   if (category !== null && !isRecognitionCategory(category)) return bad('category', 'unknown');
+  const buyer = body['buyer'] ?? 'unknown';
+  if (!isBuyer(buyer)) return bad('buyer', 'unknown');
   const verificationDays = body['verificationDays'] ?? null;
   if (verificationDays !== null && !whole(verificationDays, 1, 30))
     return bad('verificationDays', 'range');
@@ -142,6 +159,7 @@ export function readPublicContract(body: Body): Read<PublicContractFields> {
       processingDays,
       estimatedValueCents,
       category,
+      buyer,
       verificationDays,
       ...read.days,
     },
