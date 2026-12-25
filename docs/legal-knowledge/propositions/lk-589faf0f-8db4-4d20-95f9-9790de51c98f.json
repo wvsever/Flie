@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-589faf0f-8db4-4d20-95f9-9790de51c98f",
+  "kind": "prohibition",
+  "title": "Flemish Energy Decree, art. 4.6.4, second paragraph: the operator of a closed distribution network may not own, develop, manage or operate electricity storage facilities, unless the regulator has exempted it (art. 4.6.1 §4, 6°)",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-83e0d08655584ec53710c2f2",
+      "versionId": "1424828",
+      "versionStart": "2021-06-07",
+      "versionEnd": "",
+      "quote": "Gesloten distributienetbeheerders mogen geen elektriciteitsopslagfaciliteiten bezitten, ontwikkelen, beheren of exploiteren."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-44849e3efcb7c61a2f614a21",
+      "versionId": "1507377",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "§4. De Vlaamse Nutsregulator kan de beheerders van een gesloten distributienet van elektriciteit ontheffen van de plicht om de volgende taken en verplichtingen te vervullen. Dergelijke ontheffing wordt toegekend indien het gesloten distributienet van elektriciteit is gemeld conform paragraaf 1 of is toegelaten conform paragraaf 2:"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-44849e3efcb7c61a2f614a21",
+      "versionId": "1507377",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "6° de vereiste om geen elektriciteitsopslagfaciliteiten te bezitten, te ontwikkelen, te beheren of te exploiteren, vermeld in artikel 4.6.4, tweede lid."
+    }
+  ],
+  "actor": {
+    "text": "Operator of a closed distribution network",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Must not own, develop, manage or operate electricity storage facilities.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "The Flemish Utilities Regulator may exempt the operator of a closed distribution network for electricity from this prohibition. The exemption is granted if the network was notified under article 4.6.1 §1 (network on the operator's own site) or authorised under §2 (network beyond the own site).",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "The rule addresses the operator of a closed distribution network. A company that only builds or maintains such a network, or that only takes energy from it, is not addressed by it. Article 1.1.3, 56°/2 of the Energy Decree defines the network: it distributes electricity or natural gas within a geographically defined industrial or commercial location, or a location with shared services, serves no household customers except incidentally, and meets one of two further requirements (integrated operation or production process of the users, or mainly supplying the owner or operator of the network and its linked companies).",
+    "The text says that the regulator may exempt, and then that the exemption is granted if the network was notified or authorised. It does not say that the exemption applies automatically. The regulator's procedure and decisions are not archived, so whether a given operator is exempted is UNKNOWN.",
+    "The exemption of article 4.6.1 §4 is for electricity networks. Article 4.6.1 §5, on natural gas networks, does not list this prohibition.",
+    "The exception for private charging points for own use (article 4.6.4, third paragraph) does not cover storage.",
+    "The start date is the version date of the archived Codex Vlaanderen text. The act that set this version was not checked.",
+    "Split on 24 December 2026 from lk-16eeb4c2-5960-4b2e-8e38-369fc52947a4; this record states only the ban on electricity storage facilities for the operator of a closed distribution network.",
+    "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+  ],
+  "authorityType": "LEGISLATION",
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-01-01",
+      "evidenceIds": ["e2", "e3"],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 4.6.1, the latest version start among the quoted passages. An earlier version may have applied before this date. The archived version of article 4.6.4, which holds the prohibition, starts on 7 June 2021."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived text shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  },
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-16eeb4c2-5960-4b2e-8e38-369fc52947a4",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: the ban on electricity storage facilities for the operator of a closed distribution network."
+    }
+  ],
+  "review": null
+}
