@@ -24,8 +24,12 @@ The sector agreement of joint committee 124 sets numbers of toilets, urinals, ta
 
 ## Consequences
 
-Not built: a reminder when a later plan passes a step, supervisors reading the card, and facilities near a site. For a specialist: which level of first-aid training counts, whether a customer's own toilet is enough, and the reading of the two sector agreements, which have no reviewed proposition. The Dutch and French texts need a native speaker's review.
+Not built: supervisors reading the card, and facilities near a site. For a specialist: which level of first-aid training counts, whether a customer's own toilet is enough, and the reading of the two sector agreements, which have no reviewed proposition. The Dutch and French texts need a native speaker's review.
 
 ## Amendment, 24 December 2026
 
 Changing rooms are a seventh item on the card (migration 0216; sector agreement of 10 March 2016, arts. 2, 14 and 15; [second check](../legal-review-2026-12-24/04-second-check.md), F11): who provides them, from which day and where the agreement is kept. The printed agreement takes them from the card. Flie counts no number for them, and the page says that they must be separate for men and women, with lockers.
+
+## Amendment, 25 December 2026: a later plan that passes a step
+
+For an active Belgian site with a card, the Overview names the first day in the coming 14 days on which the draft plans more people together than on its first planned day, when the sector agreement then asks for more toilets or urinals. Taps, showers and the canteen change with every few people and are left to the page. The server returns people per day and never a name; the browser counts, as on the page. A company recorded under another committee gets no line. The fourteen days are a choice of this agent. The line goes when that day has come: Flie doesn't know what was really placed.

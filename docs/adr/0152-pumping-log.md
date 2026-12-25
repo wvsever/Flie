@@ -27,4 +27,8 @@ Jobs and readings go with their site. A member's records stay under the "Former 
 
 ## Consequences
 
-Not built: reading a meter from a photo, a reminder by e-mail, and Brussels and Walloon rules. For a specialist: who is the operator and who files. The levy passages have no proposition yet. The Dutch and French texts need a native speaker's review.
+Not built: reading a meter from a photo, and Brussels and Walloon rules. For a specialist: who is the operator and who files. The levy passages have no proposition yet. The Dutch and French texts need a native speaker's review.
+
+## Amendment, 25 December 2026: the weekly office e-mail
+
+The weekly e-mail ([ADR 0137](0137-office-registers.md)) counts the same jobs of last year as the Overview, from 1 January until 14 March and only while the log is kept.

@@ -8480,6 +8480,8 @@ export const pagesNl: PageMessages = {
   'invoices.quotedOtherUnit':
     'Een vroegere versie van deze lijn werd in een andere eenheid aangerekend. Die hoeveelheid telt hier niet mee.',
   'invoices.quotedQuantityHint': 'Leeg rekent de hoeveelheid aan die nog niet werd aangerekend.',
+  'invoices.billedBothWays':
+    'Dit project rekent zowel een deel van de contractwaarde als regels van een offerte aan. Kijk na of hetzelfde werk niet twee keer aangerekend wordt.',
   'invoices.overQuoted':
     'Dit is {over} meer dan geoffreerd. Je kan het toch aanrekenen; kijk na wat je met de klant afsprak.',
   'invoices.quotedAllBilled':
@@ -12130,6 +12132,12 @@ export const pagesNl: PageMessages = {
   'visitsBy.finishNamed': 'Gedaan: {text}',
   'visitsBy.addPhotoNamed': 'Foto toevoegen: {text}',
   'records.error.notLifted': 'Noteer eerst wanneer de stopzetting is opgeheven.',
+  'officeReminder.declaration':
+    'Beslag bij jou als derde: de laatste dag voor je verklaring is {day}',
+  'officeReminder.declarationPassed':
+    'Beslag bij jou als derde: de laatste dag voor je verklaring was {day}',
+  'officeReminder.maintenance': 'Onderhoud: {count} taken te doen, de eerste tegen {day}',
+  'officeReminder.maintenance.one': 'Onderhoud: 1 taak te doen tegen {day}',
   'officeReminder.inspection': 'Inspectie: iets moet klaar zijn tegen {day}',
   'officeReminder.inspectionPassed': 'Inspectie: iets moest klaar zijn tegen {day}',
   'visitsBy.confirmOpen':
@@ -12451,6 +12459,8 @@ export const pagesNl: PageMessages = {
   'officeReminder.term.one': '1 termijn die je een onderaannemer of leverancier gaf, is verstreken',
   'officeReminder.contract': '{count} contracten met particuliere klanten hebben een uiterste dag',
   'officeReminder.contract.one': '1 contract met een particuliere klant heeft een uiterste dag',
+  'officeReminder.toilets':
+    '{site}: {people} mensen samen gepland op {day}. De sector-cao vraagt dan meer: toiletten {toilets}, urinoirs {urinals}',
   'officeReminder.review': '{site}: {count} risicoanalyses om opnieuw te bekijken',
   'officeReminder.review.one': '{site}: 1 risicoanalyse om opnieuw te bekijken',
   'officeReminder.reviewMore': 'Nog {count} werven met een risicoanalyse om opnieuw te bekijken',
