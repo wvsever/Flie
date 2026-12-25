@@ -1,0 +1,828 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T04:30:56Z",
+  "executorCommit": "4127be30033aeedfc55090e0999d8b948c425fcb",
+  "requestCommit": "86e541656cd0a6e61a26d43ea2df54851e0d2274",
+  "resourceUsage": {
+   "processCpuNanoseconds": 7558920063,
+   "processPeakRssBytes": 925184000,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 7558920466,
+   "waitedChildCpuNanoseconds": 1235423000,
+   "waitedChildPeakRssBytes": 925184000
+  },
+  "runAttempt": "1",
+  "runId": "51724723401",
+  "startedAt": "2026-12-25T04:30:44Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-f1647cf9-66b4-498f-a06f-06ef2a88c1ad",
+ "requestSha256": "f97e7d6137f53a1e9ecfc43ca420f79447c9b7dc0ed59bf22b7bba4bbda3c63e",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "acb215e55277414edb0dfc63f62d66d97ba6a329de7ba9b4c27357db9cb6c476",
+   "digestVersion": "2",
+   "executorCommit": "4127be30033aeedfc55090e0999d8b948c425fcb",
+   "mainCommit": "4127be30033aeedfc55090e0999d8b948c425fcb",
+   "propositionDigests": {
+    "lk-0390e07c-5232-4cca-9e3f-e27be4a882da": "a897c2739008a793a859a5b050e7e118d31f9b73f573496b7fab4c8f1f35132d",
+    "lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2": "39fcf7ade2fa075d8803a4640e3ca8bd79f996a085622a64f2ff946fb55442ba",
+    "lk-48fa3b47-2d7b-48cf-835a-8be8b71e26a4": "f9cbcc986988983cf170040c46dc86a5d1f3c4203b3ef53335d181b5ece0ee0a",
+    "lk-496e5b3c-98a7-422e-bb49-086c469c521a": "d588645a780eac34b70d2c22885584221050231e63f08eb9d12e5fd6b81f26b2",
+    "lk-4baedb0c-4cdc-44a7-a8c0-112f40c34b72": "1218296ed8043dbc64e301ce7e86c6c584a3e896dd93ae3d2a5180976fef5484",
+    "lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1": "6b4ee0a9719fd27ba7875e1db7370e949ae8c1c6889ba53c225d134075c238a7",
+    "lk-698ea4c1-5b9d-4485-ae72-2f5e977082fd": "6428fa6186f36a34e574a98cc5521afa32615a58886077aa90e849ccbc6d2c7d",
+    "lk-71271c4c-5c54-46c2-99d6-86015e774db1": "00414f23006ea8bbd63343a369a9de5aeb849b57abc2d9d6615082805b96b073",
+    "lk-c9cb0632-ec43-47af-bb9a-64318653bf61": "eb309635f92361454b8f550212bc1d6b39afccffd77fa94bd257fd8ef7a18b91"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "fc0614405705596ba34516784fc8a652ce0a5912904dd61e4313b32e838d327f",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "319a1a68c16060afb1b407bc9ac3c7dd002c06a8dd98881520bdd20eb39c4af0",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 319a1a68c160; this record has a897c2739008",
+      "propositionId": "lk-0390e07c-5232-4cca-9e3f-e27be4a882da",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a897c2739008a793a859a5b050e7e118d31f9b73f573496b7fab4c8f1f35132d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-fa4777b5085532e6885425d3",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ef9588df22ca4bfffe325d9b",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-78768a8689465dd99a200a69",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-5851df158ca50db84d3e2603",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0390e07c-5232-4cca-9e3f-e27be4a882da",
+    "valid": true
+   },
+   {
+    "currentDigest": "6d43f545b157e70347a6012e0e9914bb2fe360715d4659eab5a57a88ab3f4c6f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6d43f545b157; this record has 39fcf7ade2fa",
+      "propositionId": "lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "39fcf7ade2fa075d8803a4640e3ca8bd79f996a085622a64f2ff946fb55442ba",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-5ab7db4e0789ee47e0ddde69",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-9cfea8d849d31da31e8a450b",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-617bd647639864e56b3e205a",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-617bd647639864e56b3e205a",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-617bd647639864e56b3e205a",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-80f5a5893488f50f5bd450a2",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-64acc00a6cb6cabdeb957933",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2",
+    "valid": true
+   },
+   {
+    "currentDigest": "e93805a854cdffe7af36efde92e1af51fc382fa367275feb1ac1cb75f270aa7b",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e93805a854cd; this record has f9cbcc986988",
+      "propositionId": "lk-48fa3b47-2d7b-48cf-835a-8be8b71e26a4",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f9cbcc986988983cf170040c46dc86a5d1f3c4203b3ef53335d181b5ece0ee0a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-969d98eb88b14458c4603427",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-01b6023c81f23857cc107057",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-7eabe0505115ef06a717755c",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-900af9c7c772191bdd534479",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-294c085880bad5279c401a83",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-4abf168ae89e753d7fb1aae8",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f129009bba294cd143262132",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-48fa3b47-2d7b-48cf-835a-8be8b71e26a4",
+    "valid": true
+   },
+   {
+    "currentDigest": "7b6af4a47f36e98002a3a12b348c5b864243a2825531cdbb93711406f5501b23",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 7b6af4a47f36; this record has d588645a780e",
+      "propositionId": "lk-496e5b3c-98a7-422e-bb49-086c469c521a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d588645a780eac34b70d2c22885584221050231e63f08eb9d12e5fd6b81f26b2",
+    "evidence": [
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-5deac2a72663e3285c32b6ec",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-5deac2a72663e3285c32b6ec",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-5deac2a72663e3285c32b6ec",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-51982e1c55cac822aa1c2207",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-496e5b3c-98a7-422e-bb49-086c469c521a",
+    "valid": true
+   },
+   {
+    "currentDigest": "5d4ad55aa8a1b8bd11246ae2091cb4ba05776552e6b000287e9087eaadeea500",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 5d4ad55aa8a1; this record has 1218296ed804",
+      "propositionId": "lk-4baedb0c-4cdc-44a7-a8c0-112f40c34b72",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1218296ed8043dbc64e301ce7e86c6c584a3e896dd93ae3d2a5180976fef5484",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-5f334df279dbd3f3f7469f33",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-5f334df279dbd3f3f7469f33",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-78768a8689465dd99a200a69",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b00934c8434ed57c31128115",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-5851df158ca50db84d3e2603",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4baedb0c-4cdc-44a7-a8c0-112f40c34b72",
+    "valid": true
+   },
+   {
+    "currentDigest": "a4b3ff5ff2c858829969fb639e7f8e004ba3842985cf1ea239a66a2c62d098bd",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a4b3ff5ff2c8; this record has 6b4ee0a9719f",
+      "propositionId": "lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "6b4ee0a9719fd27ba7875e1db7370e949ae8c1c6889ba53c225d134075c238a7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d2ce736bf1a1c320abb08c75",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d2ce736bf1a1c320abb08c75",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d2ce736bf1a1c320abb08c75",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-d2ce736bf1a1c320abb08c75",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-d2ce736bf1a1c320abb08c75",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-ecff76706f78f9991acda914",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-ecff76706f78f9991acda914",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-ecff76706f78f9991acda914",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-4ae78f30e0408e3636616760",
+      "sourceId": "eu-space-heater-energy-labelling-regulation-811-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-7797db7034d65a09fb7ba485",
+      "sourceId": "eu-space-heater-energy-labelling-regulation-811-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-7797db7034d65a09fb7ba485",
+      "sourceId": "eu-space-heater-energy-labelling-regulation-811-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-7797db7034d65a09fb7ba485",
+      "sourceId": "eu-space-heater-energy-labelling-regulation-811-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1",
+    "valid": true
+   },
+   {
+    "currentDigest": "0f248730115290d10a97dacc8a4959346b85fdb6ee013d63336386415a2a37d6",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0f2487301152; this record has eb309635f923",
+      "propositionId": "lk-c9cb0632-ec43-47af-bb9a-64318653bf61",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "eb309635f92361454b8f550212bc1d6b39afccffd77fa94bd257fd8ef7a18b91",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-17a9caa4c2727b2d91e48879",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-17a9caa4c2727b2d91e48879",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-17a9caa4c2727b2d91e48879",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-17a9caa4c2727b2d91e48879",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-17a9caa4c2727b2d91e48879",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-17a9caa4c2727b2d91e48879",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-17a9caa4c2727b2d91e48879",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-5ab7db4e0789ee47e0ddde69",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-5ab7db4e0789ee47e0ddde69",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-5ab7db4e0789ee47e0ddde69",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b03c2375566a5d3c82f5fb81",
+      "sourceId": "mvp-guidance-heat-pump",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-b03c2375566a5d3c82f5fb81",
+      "sourceId": "mvp-guidance-heat-pump",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-5deac2a72663e3285c32b6ec",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-5deac2a72663e3285c32b6ec",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-5deac2a72663e3285c32b6ec",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-17a9caa4c2727b2d91e48879",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-5ab7db4e0789ee47e0ddde69",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-5ab7db4e0789ee47e0ddde69",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-51982e1c55cac822aa1c2207",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c9cb0632-ec43-47af-bb9a-64318653bf61",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "6428fa6186f36a34e574a98cc5521afa32615a58886077aa90e849ccbc6d2c7d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-2c44e5eada698716c7a4b1b3",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-785b981678b3fbf508619d1c",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-698ea4c1-5b9d-4485-ae72-2f5e977082fd",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "00414f23006ea8bbd63343a369a9de5aeb849b57abc2d9d6615082805b96b073",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-64acc00a6cb6cabdeb957933",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-2c44e5eada698716c7a4b1b3",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-785b981678b3fbf508619d1c",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-71271c4c-5c54-46c2-99d6-86015e774db1",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 7
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 7,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 9,
+   "valid": 9
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
