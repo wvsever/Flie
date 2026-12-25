@@ -472,6 +472,7 @@ export class ApplianceDetail implements OnInit {
       this.quantity(visit),
       visit.reason,
       visit.findings,
+      visit.parts,
       visit.reference === null
         ? null
         : this.i18n.t('safetyRecords.referenceShown', { reference: visit.reference }),

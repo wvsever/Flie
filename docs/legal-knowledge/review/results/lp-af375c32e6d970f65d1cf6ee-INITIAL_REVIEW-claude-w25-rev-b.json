@@ -1,0 +1,914 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-af375c32e6d970f65d1cf6ee",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a7fa2c33067a41a11af2931a37f8e1e34ffb01d6",
+  "startedAt": "2026-12-25T02:40:16Z",
+  "completedAt": "2026-12-25T02:45:34Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-0b0de976-a97c-404c-9778-39bce6ef86a8",
+    "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+    "lk-12462556-0a51-4887-b581-7eab1a0afa72",
+    "lk-1516d83e-492d-4910-a844-fc92dc83624e",
+    "lk-167a27b0-ee65-499e-b636-75a109b403d8",
+    "lk-1d9c0ff7-a72b-4932-bec8-180533e1f376",
+    "lk-1efc675e-3ee1-4f54-b293-d9c977cdf946",
+    "lk-22b74778-e2a3-425f-87ce-714a2eecdfad",
+    "lk-93375dd9-98cd-4a92-bb03-07c9949b12ba",
+    "lk-c23504bf-1170-45d4-bfeb-f0763415208c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b0de976-a97c-404c-9778-39bce6ef86a8",
+      "inputSha256": "7fcfc697e09aad3f9ccaf349ade516d4151633bd1cd1908ed59e35d9f5b5175c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation points to VLAREBO arts. 61-62 for the operative schedule, but those articles cover only categories B and A. For category O, Soil Decree art. 31 (version 1329949, from 2018-02-12) requires an exploratory soil investigation on risk land where an O installation begun before 29 October 1995 is operated (by the operator) and, for Annex I installations begun before that date, by the owner, in both O cases before 31 January 2027, subject to the art. 31 section 3 owner exemption.",
+          "proposedCorrection": "Replace 'Articles 61-62 as applicable' with a pointer to Soil Decree art. 31 for category O (deadline before 31 January 2027 for installations begun before 29 October 1995, owner exemption in section 3), without stating it as part of this row.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b564fa0820959decd886341",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6a6b51961651870335f8bc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b294012d1bf4cfa391bfff1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 61 (B schedule, every ten years), read in the archived JSON"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version to 2026-12-05 (A schedule, every twenty years)"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version from 2026-12-06, now in force; still every twenty years"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 64 section 1 transfer exemptions"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree art. 31 section 1 (version 1329949)"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree art. 31 section 2 deadlines"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I footnotes 1-4): not archived, so rubric notes and exceptions remain unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "7fcfc697e09aad3f9ccaf349ade516d4151633bd1cd1908ed59e35d9f5b5175c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish-region rule; it reaches a construction company only where the company operated, or owns land with, the described installation begun before 1 June 2015 and not excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Row text and category checked in the archived Annex I table (Codex item version 1356683, from 2019-04-01, no end date) and in the per-rubric Codex version; both give the same wording and letter. Legend letters match VLAREBO arts. 61 and 62 (art. 62 version from 2026-12-06 keeps the twenty-year cycle). Art. 21 (version from 2024-02-12) scope and five exclusions are stated correctly; its new third category (PFAS fire-fighting exercises) does not affect this row."
+    },
+    {
+      "propositionId": "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+      "inputSha256": "31e739fd23d4cdec067a89e1c4b2e9ddf033e62e66191ba0c0568f78d7768c67",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Lifecycle-ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000125 states the same rule: VLAREBO Annex I rubric 15.5 STANDAARDGARAGES EN -CAROSSERIEBEDRIJVEN, category A (quoted from per-rubric Codex version 1540305, wording and letter identical to version 1356683 row 15.5). Two active records for one rule would be counted twice. This record is the more complete one (art. 21 scope, exclusions and legend).",
+          "proposedCorrection": "Keep lk-1241ac74-12bd-45b8-9241-925e1d39cefe. Mark lk-7016b71a-2f4a-42a2-af92-000000000125 MERGED with this record as successor and add a MERGED_FROM relationship on this record to lk-7016b71a-2f4a-42a2-af92-000000000125.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5f83ff6dde1a5a1aef8be61f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667a627ee408a6e85ee980a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 61 (B schedule, every ten years), read in the archived JSON"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version to 2026-12-05 (A schedule, every twenty years)"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version from 2026-12-06, now in force; still every twenty years"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 64 section 1 transfer exemptions"
+        },
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "DUPLICATE",
+          "note": "Per-rubric Codex version 1540305 of rubric 15; same row 15.5 / A; cited by the duplicate record"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I footnotes 1-4): not archived, so rubric notes and exceptions remain unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "31e739fd23d4cdec067a89e1c4b2e9ddf033e62e66191ba0c0568f78d7768c67",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish-region rule; it reaches a construction company only where the company operated, or owns land with, the described installation begun before 1 June 2015 and not excluded by VLAREBO art. 21.",
+        "blind": false
+      },
+      "notes": "Row text and category checked in the archived Annex I table (Codex item version 1356683, from 2019-04-01, no end date) and in the per-rubric Codex version; both give the same wording and letter. Legend letters match VLAREBO arts. 61 and 62 (art. 62 version from 2026-12-06 keeps the twenty-year cycle). Art. 21 (version from 2024-02-12) scope and five exclusions are stated correctly; its new third category (PFAS fire-fighting exercises) does not affect this row. Attested non-blind: while searching for duplicates I read the limitations of lk-7016b71a-2f4a-42a2-af92-000000000125, which report earlier review findings about this record."
+    },
+    {
+      "propositionId": "lk-12462556-0a51-4887-b581-7eab1a0afa72",
+      "inputSha256": "6b454d3f80eb566669d60bc30249d52fbe8e6b9fff0814a37b0384bef21b6d23",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aef641f254c64256eea8db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c46ec4e4f05399fc1732b2a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 61 (B schedule, every ten years), read in the archived JSON"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version to 2026-12-05 (A schedule, every twenty years)"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version from 2026-12-06, now in force; still every twenty years"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 64 section 1 transfer exemptions"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I footnotes 1-4): not archived, so rubric notes and exceptions remain unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "6b454d3f80eb566669d60bc30249d52fbe8e6b9fff0814a37b0384bef21b6d23",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish-region rule; it reaches a construction company only where the company operated, or owns land with, the described installation begun before 1 June 2015 and not excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Row text and category checked in the archived Annex I table (Codex item version 1356683, from 2019-04-01, no end date) and in the per-rubric Codex version; both give the same wording and letter. Legend letters match VLAREBO arts. 61 and 62 (art. 62 version from 2026-12-06 keeps the twenty-year cycle). Art. 21 (version from 2024-02-12) scope and five exclusions are stated correctly; its new third category (PFAS fire-fighting exercises) does not affect this row. Row 2.2.1 a) has no capacity threshold, under parent 2.2 / 2.2.1 'Opslag en sortering van:'; no other active record states this row (2.2.1 c), 2.2.1 e) and 2.2.2 a) are different rows)."
+    },
+    {
+      "propositionId": "lk-1516d83e-492d-4910-a844-fc92dc83624e",
+      "inputSha256": "e37bae278b13f6c174a998e5842c51f7f52700a26181c6bd1652d57d2de5c2e5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e4eade3c2e83b957d11b808d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b564fa0820959decd886341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6a6b51961651870335f8bc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 61 (B schedule, every ten years), read in the archived JSON"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version to 2026-12-05 (A schedule, every twenty years)"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version from 2026-12-06, now in force; still every twenty years"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 64 section 1 transfer exemptions"
+        },
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "DUPLICATE",
+          "note": "Per-rubric Codex version 1540326 row 30.4 / A; cited only by lk-7016b71a-2f4a-42a2-af92-000000000099, which is already lifecycle MERGED into this record"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I footnotes 1-4): not archived, so rubric notes and exceptions remain unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "e37bae278b13f6c174a998e5842c51f7f52700a26181c6bd1652d57d2de5c2e5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish-region rule; it reaches a construction company only where the company operated, or owns land with, the described installation begun before 1 June 2015 and not excluded by VLAREBO art. 21.",
+        "blind": false
+      },
+      "notes": "Row text and category checked in the archived Annex I table (Codex item version 1356683, from 2019-04-01, no end date) and in the per-rubric Codex version; both give the same wording and letter. Legend letters match VLAREBO arts. 61 and 62 (art. 62 version from 2026-12-06 keeps the twenty-year cycle). Art. 21 (version from 2024-02-12) scope and five exclusions are stated correctly; its new third category (PFAS fire-fighting exercises) does not affect this row. Attested non-blind: the lifecycle reason of the merged record lk-7016b71a-2f4a-42a2-af92-000000000099, read during the duplicate search, reports earlier review conclusions about this record."
+    },
+    {
+      "propositionId": "lk-167a27b0-ee65-499e-b636-75a109b403d8",
+      "inputSha256": "1b65cf1efc238ba841fbc948e054a206f0f942fbe1c75270d74babd2d5b9fcf0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-667a627ee408a6e85ee980a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b077a657b0a9a711f186c18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 61 (B schedule, every ten years), read in the archived JSON"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version to 2026-12-05 (A schedule, every twenty years)"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version from 2026-12-06, now in force; still every twenty years"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 64 section 1 transfer exemptions"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I footnotes 1-4): not archived, so rubric notes and exceptions remain unknown",
+        "VLAREM title I Annex 6, parts 1 and 2, column 3 as in force on 31 May 2015 (quantities for rubric 17.2.2): not archived; the row itself is elided '[...]' in the Codex text"
+      ],
+      "attestation": {
+        "propositionSha256": "1b65cf1efc238ba841fbc948e054a206f0f942fbe1c75270d74babd2d5b9fcf0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish-region rule; it reaches a construction company only where the company operated, or owns land with, the described installation begun before 1 June 2015 and not excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Row text and category checked in the archived Annex I table (Codex item version 1356683, from 2019-04-01, no end date) and in the per-rubric Codex version; both give the same wording and letter. Legend letters match VLAREBO arts. 61 and 62 (art. 62 version from 2026-12-06 keeps the twenty-year cycle). Art. 21 (version from 2024-02-12) scope and five exclusions are stated correctly; its new third category (PFAS fire-fighting exercises) does not affect this row. The '[...]' in the row is in the archived Codex text itself."
+    },
+    {
+      "propositionId": "lk-1d9c0ff7-a72b-4932-bec8-180533e1f376",
+      "inputSha256": "b30de1e6c3859745d58032e19759d62e90142c3fcb693358f2226fd1bf454c72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5eaf416b0fed71fcbb419473",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9992bdfa06642fcc00ad636e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8cbfae79298f1016565cdb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 61 (B schedule, every ten years), read in the archived JSON"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version to 2026-12-05 (A schedule, every twenty years)"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version from 2026-12-06, now in force; still every twenty years"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 64 section 1 transfer exemptions"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I footnotes 1-4): not archived, so rubric notes and exceptions remain unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "b30de1e6c3859745d58032e19759d62e90142c3fcb693358f2226fd1bf454c72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish-region rule; it reaches a construction company only where the company operated, or owns land with, the described installation begun before 1 June 2015 and not excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Row text and category checked in the archived Annex I table (Codex item version 1356683, from 2019-04-01, no end date) and in the per-rubric Codex version; both give the same wording and letter. Legend letters match VLAREBO arts. 61 and 62 (art. 62 version from 2026-12-06 keeps the twenty-year cycle). Art. 21 (version from 2024-02-12) scope and five exclusions are stated correctly; its new third category (PFAS fire-fighting exercises) does not affect this row."
+    },
+    {
+      "propositionId": "lk-1efc675e-3ee1-4f54-b293-d9c977cdf946",
+      "inputSha256": "22ebb882c5cab83ba7770982ecb01e3e09726cd542b1ffb84301799eb8f4a413",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-65bea184d5d14c0141525a99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-068d7820ee369a04e469000a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 61 (B schedule, every ten years), read in the archived JSON"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version to 2026-12-05 (A schedule, every twenty years)"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version from 2026-12-06, now in force; still every twenty years"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 64 section 1 transfer exemptions"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I footnotes 1-4): not archived, so rubric notes and exceptions remain unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "22ebb882c5cab83ba7770982ecb01e3e09726cd542b1ffb84301799eb8f4a413",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish-region rule; it reaches a construction company only where the company operated, or owns land with, the described installation begun before 1 June 2015 and not excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Row text and category checked in the archived Annex I table (Codex item version 1356683, from 2019-04-01, no end date) and in the per-rubric Codex version; both give the same wording and letter. Legend letters match VLAREBO arts. 61 and 62 (art. 62 version from 2026-12-06 keeps the twenty-year cycle). Art. 21 (version from 2024-02-12) scope and five exclusions are stated correctly; its new third category (PFAS fire-fighting exercises) does not affect this row."
+    },
+    {
+      "propositionId": "lk-22b74778-e2a3-425f-87ce-714a2eecdfad",
+      "inputSha256": "f67fbfe8879bb78d76b5a631029aaf867a8897c41d8485b6526ac16ac3af3c10",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Lifecycle-ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000151 states the same rule: VLAREBO Annex I rubric 4.5 (storage of more than 10 tonnes of coating products, except those under rubrics 17 and 48), category A, quoted from per-rubric Codex version 1540435 with wording and letter identical to version 1356683 row 4.5. Two active records for one rule would be counted twice. This record is the more complete one (art. 21 scope, exclusions and legend).",
+          "proposedCorrection": "Keep lk-22b74778-e2a3-425f-87ce-714a2eecdfad. Mark lk-7016b71a-2f4a-42a2-af92-000000000151 MERGED with this record as successor and add a MERGED_FROM relationship on this record to lk-7016b71a-2f4a-42a2-af92-000000000151.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bebc3d888a9c61ad817d7a90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe1280d007e83e5ce2779b9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf622d7d058916cb5ee273a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 61 (B schedule, every ten years), read in the archived JSON"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version to 2026-12-05 (A schedule, every twenty years)"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version from 2026-12-06, now in force; still every twenty years"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 64 section 1 transfer exemptions"
+        },
+        {
+          "passageId": "p-a5a6deb19383915e82380568",
+          "outcome": "DUPLICATE",
+          "note": "Per-rubric Codex version 1540435 row 4.5 / A; cited by the duplicate record"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I footnotes 1-4): not archived, so rubric notes and exceptions remain unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "f67fbfe8879bb78d76b5a631029aaf867a8897c41d8485b6526ac16ac3af3c10",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish-region rule; it reaches a construction company only where the company operated, or owns land with, the described installation begun before 1 June 2015 and not excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Row text and category checked in the archived Annex I table (Codex item version 1356683, from 2019-04-01, no end date) and in the per-rubric Codex version; both give the same wording and letter. Legend letters match VLAREBO arts. 61 and 62 (art. 62 version from 2026-12-06 keeps the twenty-year cycle). Art. 21 (version from 2024-02-12) scope and five exclusions are stated correctly; its new third category (PFAS fire-fighting exercises) does not affect this row."
+    },
+    {
+      "propositionId": "lk-93375dd9-98cd-4a92-bb03-07c9949b12ba",
+      "inputSha256": "8745845393579c6a3f8616db3c0c2423490f5ccb90c805468e231e23534123e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7c94da8cc001eb7a90ac2eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b82063272e8429464dca946",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cc6f670adecf049a59f2ce5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree of 12 December 2008 that inserted art. 30bis and its commencement: not archived; only the Codex version from 2022-07-18 is archived, so the start of the duty stays UNKNOWN as the record says"
+      ],
+      "attestation": {
+        "propositionSha256": "8745845393579c6a3f8616db3c0c2423490f5ccb90c805468e231e23534123e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish-region duty of an association of co-owners (or co-owners) of a forced co-ownership; it reaches a construction company only as such a co-owner, and its deadline passed on 31 December 2014.",
+        "blind": true
+      },
+      "notes": "Checked against archived Soil Decree art. 30bis (version 1451111, from 2022-07-18, no end and no future version), art. 30 (private-unit transfer rule, a separate record) and art. 2 definitions (risk land, risk installations, user includes the association of co-owners). Actor, both cases, the cost rule and the deadline are stated correctly; UNKNOWN on start and on whether an overdue investigation is still owed is justified. No other active record states this rule."
+    },
+    {
+      "propositionId": "lk-c23504bf-1170-45d4-bfeb-f0763415208c",
+      "inputSha256": "c70eaecdc3d2fddf9cf7cb00c68ab87976d5177dd5be5288b45c52beee7fac4a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3d7408b9940fbf65162fbb66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfe0f5404a9f5aea595be73e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d552ec4666873af1e35b3a36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-275a7ab8bc2dc879000dafe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2fec9a6ae9ef50980dfefdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-274654b9aaab19d3017fdebb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c70eaecdc3d2fddf9cf7cb00c68ab87976d5177dd5be5288b45c52beee7fac4a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Flemish interpretation rule for legislative references to the repealed 1995 soil remediation decree; it applies to anyone, including a construction company, reading such a reference.",
+        "blind": true
+      },
+      "notes": "Checked against archived Soil Decree art. 176 sections 1-3 (version 1083156, no version dates, no future version) and VLAREBO art. 236 (commencement of the decree except art. 176 section 2 on 1 June 2008). The record states section 3 alone and correctly. The only other active record quoting the 1995 decree (VLAREBO art. 227 transitional exemption) is a different rule."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a7fa2c33067a41a11af2931a37f8e1e34ffb01d6",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a7fa2c33067a41a11af2931a37f8e1e34ffb01d6",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.0
+    }
+  ],
+  "notes": "Blind initial review from the prepared bundle and the archived Codex JSON of both sources. Two members attested non-blind because the duplicate search exposed earlier review conclusions in other records."
+}

@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-d4b2a9d3-7ab1-47fa-b89a-aa141d232b29",
   "kind": "threshold",
-  "title": "Circular 2026/C/40 (guidance, overtime performed until 31 December 2025): 280-hour road/rail overtime ceiling — 'mainly', subcontractors, actual road/rail hours, agency workers and the yearly choice",
+  "title": "Circular 2026/C/40 (guidance, only for overtime performed from 1 June 2024 to 31 December 2025): 280-hour road/rail overtime ceiling — 'mainly', subcontractors, actual road/rail hours, agency workers and the yearly choice",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
@@ -345,7 +345,7 @@
     "evidenceIds": ["e2", "e3", "e10"]
   },
   "action": {
-    "text": "Guidance on how the administration reads the 280-hour overtime ceiling of arts. 154bis (employee tax reduction) and 2751 (employer withholding exemption) WIB 92 as worded by the Act of 12 May 2024.",
+    "text": "For overtime performed from 1 June 2024 to 31 December 2025 only: guidance on how the administration reads the 280-hour overtime ceiling of arts. 154bis (employee tax reduction) and 2751 (employer withholding exemption) WIB 92 as worded by the Act of 12 May 2024.",
     "evidenceIds": ["e1", "e13"]
   },
   "conditions": [
@@ -401,6 +401,7 @@
   ],
   "limitations": [
     "Guidance only: circular 2026/C/40 of 16 March 2026 (circular-2026-c-40-overtime-road-rail-works, INSTRUCTION), not law. It states that it does not take into account changes to arts. 154bis and 2751 after the Programme Act of 18 July 2025, so it does not cover the Act of 15 July 2026 (overtime from 1 January 2026). Verified 2026-12-08 from programme-act-2025-07-18 (legislation): that Programme Act changes only the temporary all-sector paragraphs (arts. 65 and 66, see lk-dce3d43b-2196-4423-9978-b7db8309f0fb), so it did not change the 280-hour wording the circular comments on. The 2026 statute keeps the 280-hour rule with the registration condition and now says 'rechtstreeks of onrechtstreeks' (directly or indirectly) imposed, which is consistent with the circular's subcontractor reading; whether the administration applies the rest of the circular unchanged to 2026 is not stated. Verified on the employee side 2026-12-08 from art. 154bis (income-tax-code-art-154bis-income-2026, legislation): the 2026 text writes the circular's subcontractor reading ('rechtstreeks of onrechtstreeks') and agency workers ('uitzendkrachten ... ter beschikking gesteld') into the statute, and itself attaches the conditions of mainly ('hoofdzakelijk') carrying out road or rail works, the imposed schedule and the registration system to the employer with whom the agency worker is placed (p-4d5df833993fc858c5ad4607). It does not say how 'mainly' is measured or how workshop hours are treated; on those points there is only the circular's guidance, for overtime performed until 31 December 2025. See the art. 154bis proposition (lk-afe1853b-9049-4d80-aa73-173dbe78ea04).",
+    "Next version, for overtime performed from 1 January 2026: art. 154bis (employee) in lk-afe1853b-9049-4d80-aa73-173dbe78ea04 and art. 275/1 (employer) in lk-d90aedcc-e5a2-4a6d-afa3-801a2fda39e7. The statutory text for the period of this circular is, on the employer side, in lk-c6fc3274-ffe6-4173-bf07-f28faa5a9f3e.",
     "Notable for Flie: the conditions turn on which site and which works each overtime hour was worked on (imposed-schedule road/rail works vs other immovable works vs workshop), per worker and per year. Flie's time records per site could help payroll document this, but Flie must not decide eligibility, 'mainly', or the 180/280 choice, and is not the statutory presence registration system. Withholding-tax declarations and fiches 281.10 are made by the employer or social secretariat, not by Flie. Research proposition based on the saved texts, not validated, not legal advice; empty claim arrays do not establish absence of conditions or exceptions. No executable rule.",
     "Follow-up 2026-12-10: read the pre-2026 employer-side text in FisconetPlus's historical art. 2751 (income-tax-code-art-275-1-historical, LEGISLATION): the version applicable from 1 July 2025 has the 280-hour dash with 'voor wie de overheid oplegt' (no 'rechtstreeks of onrechtstreeks'), the 'all overtime hours' condition and a power for the King to set details, which confirms that the subcontractor and agency-worker points of circular 2026/C/40 were guidance before the 2026 statute adopted them. No royal decree under that power was found among the archived texts.",
     "LR5 improvement 2026-12-10: added the statutory condition that the employer (for agency workers, the user per the circular) uses an electronic presence registration system within the Welfare Act, chapter V, section 4, as a condition with legislative evidence, and cited the employer-side income 2026 text of art. 275/1 for the claim that the subcontractor and agency readings were written into the 2026 statute (employer side, in addition to the employee side). Other claims unchanged."
@@ -413,5 +414,20 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-subcontracting-act-2024-and-the-overtime-exemption"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-06-01",
+      "evidenceIds": ["e13", "e30"],
+      "note": "Point 57 of the circular: the changes apply to overtime performed from 1 June 2024. The condition on the presence registration system is quoted from the version of art. 275/1 applicable from 1 July 2025; the 280-hour paragraph itself dates from 1 June 2024."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e1", "e16"],
+      "note": "Exclusive. The circular covers overtime performed until 31 December 2025; another wording of the law applies to overtime performed from 1 January 2026. The date of the overtime decides, so the circular still matters for tax returns and checks on that overtime."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

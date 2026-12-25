@@ -25,5 +25,9 @@ A mark on the supplier or the invoice, which would leave a readable trace of som
 
 - Without the installation's secret nothing is stored or read. After losing it the letters cannot be read again; the page then has no list to remove from, but the delete request itself still works.
 - Because no worker or customer is linked, erasing a person does not reach these letters. An administrator removes a sole trader's letter here. The invoice follows its own period.
-- Not built: the later slice for a worker's wage, a line on the Overview, sending the declaration.
+- Not built: the later slice for a worker's wage, sending the declaration.
 - For a specialist: which day starts the fifteen days for a registered letter (Flie uses the day received and says so), the order between claimants, the split with the withholding for the RSZ and the tax office, and how many years to keep a letter. The Dutch and French texts need a native speaker's review.
+
+## Amendment, 25 December 2026: a line on the Overview
+
+While `paymentHolds` is on, the Overview names the first last day for a declaration, passed or not, for letters that are open, not declared and not of the kind "other". The server opens the encrypted letters and returns only the days they came, never whose debt, whose claim or how much; the browser works out the last day as the page itself does. Without the right key the line is left out. The reading is not logged, like the inspection line (ADR 0159), because nothing of a letter but its day leaves the server. The weekly e-mail doesn't count them: fifteen days can pass between two of them.
