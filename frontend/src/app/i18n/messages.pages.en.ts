@@ -12353,6 +12353,10 @@ export const pagesEn = {
     '{count} pumping jobs of last year: check who files the return before 15 March',
   'officeReminder.pumping.one':
     '1 pumping job of last year: check who files the return before 15 March',
+  'officeReminder.publicAdvances':
+    '{count} advances on public contracts were asked for 30 days ago or more and are not received',
+  'officeReminder.publicAdvances.one':
+    '1 advance on a public contract was asked for 30 days ago or more and is not received',
   'officeReminder.publicLetters':
     '{count} letters on public works contracts must go out soon, or are late',
   'officeReminder.publicLetters.one':

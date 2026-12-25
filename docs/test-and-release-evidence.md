@@ -164,5 +164,6 @@
 | [EV-aa84ce7c-48cf-494f-9634-c42cb0b4b35a](evidence/ev-aa84ce7c-48cf-494f-9634-c42cb0b4b35a.md#ev-aa84ce7c-48cf-494f-9634-c42cb0b4b35a) | A price revision as a line of a draft invoice (BC10) |
 | [EV-9012193e-9fe5-44f2-9c22-c5fbfd47b7a8](evidence/ev-9012193e-9fe5-44f2-9c22-c5fbfd47b7a8.md#ev-9012193e-9fe5-44f2-9c22-c5fbfd47b7a8) | A list of tools per place (BC72) |
 | [EV-2ba3a6f9-11c6-4a18-8c9c-de95e7064277](evidence/ev-2ba3a6f9-11c6-4a18-8c9c-de95e7064277.md#ev-2ba3a6f9-11c6-4a18-8c9c-de95e7064277) | How long a quotation's price holds, and amounts lost (BC69) |
+| [EV-91e2b1b7-ef51-4877-91a1-c81dc97acee5](evidence/ev-91e2b1b7-ef51-4877-91a1-c81dc97acee5.md#ev-91e2b1b7-ef51-4877-91a1-c81dc97acee5) | A reminder for an advance that does not come (BC81) |
 | [EV-0d93e712-048e-46d4-90e7-ddcb7e76814e](evidence/ev-0d93e712-048e-46d4-90e7-ddcb7e76814e.md#ev-0d93e712-048e-46d4-90e7-ddcb7e76814e) | The last day to answer a creditor's claim, maintenance and more toilets on the Overview, returns for pumped water in the weekly e-mail, and a note on a project billed both ways (BC82, BC57, BC80, BC88, BC10) |
 | [EV-f17ee84d-f03f-49f4-b4c6-8d1fae3d821e](evidence/ev-f17ee84d-f03f-49f4-b4c6-8d1fae3d821e.md#ev-f17ee84d-f03f-49f4-b4c6-8d1fae3d821e) | Notes about apprentices for supervisors (BC75) |

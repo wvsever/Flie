@@ -14819,6 +14819,7 @@ paths:
                     inspectionDay,
                     pumpingReturns,
                     publicLetters,
+                    publicAdvances,
                     wasteReceipts,
                     wasteRegister,
                     privacyRequests,
@@ -14878,6 +14879,10 @@ paths:
                     type: integer
                     minimum: 0
                     description: Letters still to send on public works, near or past their last day (ADR 0097).
+                  publicAdvances:
+                    type: integer
+                    minimum: 0
+                    description: Advances on public contracts asked for at least 30 days ago and not received (ADR 0157).
                   wasteReceipts:
                     type: array
                     description: >-

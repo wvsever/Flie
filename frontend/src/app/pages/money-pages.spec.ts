@@ -556,6 +556,7 @@ describe('OfficeReminder', () => {
         inspectionDay: null,
         pumpingReturns: 1,
         publicLetters: 2,
+        publicAdvances: 1,
       },
     ]);
     expect(page.root.querySelector('a[href="/pumping-years"]')).not.toBeNull();
@@ -563,6 +564,8 @@ describe('OfficeReminder', () => {
     expect(page.text()).toContain('before 15 March');
     // Letters on public works (BC43).
     expect(page.text()).toContain('2 letters on public works contracts must go out soon');
+    // An advance that did not come (BC81).
+    expect(page.text()).toContain('1 advance on a public contract was asked for');
   });
 
   it('lists the paperwork that is still open, with the first day to answer (ADR 0171)', async () => {
