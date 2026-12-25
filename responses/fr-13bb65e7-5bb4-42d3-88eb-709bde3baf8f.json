@@ -1,0 +1,2166 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T00:56:51Z",
+  "executorCommit": "9fb5a5a20b8794c0c86b4e8a00c5c667ed39aa54",
+  "requestCommit": "be74f1f265307228fbe1d80778618a9590e7a126",
+  "resourceUsage": {
+   "processCpuNanoseconds": 608074747,
+   "processPeakRssBytes": 966344704,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 608074827,
+   "waitedChildCpuNanoseconds": 9355000,
+   "waitedChildPeakRssBytes": 966344704
+  },
+  "runAttempt": "1",
+  "runId": "51697506816",
+  "startedAt": "2026-12-25T00:56:50Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-13bb65e7-5bb4-42d3-88eb-709bde3baf8f",
+ "requestSha256": "0cc4ea7823ed4b560a3ceeeca30d8e0ae8449b6f85db4e64a710b582dd88ac33",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "2ac4a617e02c2b06ee152765b5cb934b00426b64829d8f26e36e3bc267617220",
+   "digestVersion": "2",
+   "executorCommit": "9fb5a5a20b8794c0c86b4e8a00c5c667ed39aa54",
+   "mainCommit": "9fb5a5a20b8794c0c86b4e8a00c5c667ed39aa54",
+   "propositionDigests": {
+    "lk-26f40e4d-1acb-4558-9a79-1f05f7e8d13a": "0d484744d594e836f8915ab2a4602a5636abfcef079683341527e41bbd78d060",
+    "lk-7cf34716-000a-41f7-89d3-638e066372a6": "743dfcdd9263ac706dc3833b91c7fd4d42611fd2a81c2f9ccf4087aad921dbef",
+    "lk-851e9ada-270b-439c-be92-ee9afbffd5ba": "00c826e68fc3c2531c50383d7eba8b2706bfbb1e64fa7b27d5db0d12e2b58648",
+    "lk-9f7197ed-fe8d-4e56-b2e9-2f9a03128d50": "4433e5f0565e3760c53b61d5626735b7fa2391ba8fdeab97b48486c71a72657e",
+    "lk-a78f2e6e-096e-4f33-a2d5-97ba32b57932": "48236a5e700f41677757950b04d4a8b80bf269762e73cfd227140bbbb3f39ecf",
+    "lk-c1b77fef-a360-4e2d-8f71-e555e5558a05": "0f3171c3745ee0be715cc06a218d7733a33b69e4ce53f0539d909445acbdaa17",
+    "lk-c22859ae-a81d-499a-98d7-278a0f046960": "d647d6275fdb8bb9a2692829bba4cd25b597f223f12eee145a5377a5e5757806",
+    "lk-c48bbb15-d70e-41e8-9c09-71df020b3b32": "9f3b0464b0387bddbbe5917afa46b8cb699f629bd979dc11ca5bef805120f296",
+    "lk-c8aef8b9-2806-47b0-b57d-6d5b0b8ea6a0": "59a0699cde0b07e5764e92b48ccab7ce02cf81cab3f78e671f54d7033360db52",
+    "lk-c9d1660e-b82c-4df5-8607-a93484c6fab9": "46253114e344a868f8e6d916aac9882264c1c29ed300a510a3445993659b3eb7",
+    "lk-cc8ee435-4894-407d-942e-a2125643734b": "54f7a7db5400170fb71e70b294ff330723c88129ffdfa68bbf968e32f4853a72",
+    "lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb": "96f4d3b5b15f93f2d3be05e7b82ed6f70bdb2e713ec386565aeec21c04e8a9ee"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "19edb2a30355353107dd4115e8b75fe68a82d55d8a0584ebeefe387bd2b0f972",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "661451060c0d689d04fc3cb9739c31b49455debf16d10388e773e36042bcdb67",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 661451060c0d; this record has 48236a5e700f",
+      "propositionId": "lk-a78f2e6e-096e-4f33-a2d5-97ba32b57932",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "48236a5e700f41677757950b04d4a8b80bf269762e73cfd227140bbbb3f39ecf",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ebf497603a6cd8f44afff39e",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ede3dbbbe203290b12f48f77",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ede3dbbbe203290b12f48f77",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ede3dbbbe203290b12f48f77",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ede3dbbbe203290b12f48f77",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-ede3dbbbe203290b12f48f77",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ede3dbbbe203290b12f48f77",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ede3dbbbe203290b12f48f77",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-ede3dbbbe203290b12f48f77",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-ede3dbbbe203290b12f48f77",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-ede3dbbbe203290b12f48f77",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-a5dbcd0c8a5d9c5ce7dc15e8",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-a5dbcd0c8a5d9c5ce7dc15e8",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-a5dbcd0c8a5d9c5ce7dc15e8",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-c857e2895f30e7eb51a8ef94",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-7b56c866e068f62df50747eb",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-9a6e1377e8647755f16c613a",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-2c025f9cf55afa75c207eb8e",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-2c025f9cf55afa75c207eb8e",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-2c025f9cf55afa75c207eb8e",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-2c025f9cf55afa75c207eb8e",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-f0803676ea34e8a468ce19c1",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-ffcd467d4bd7204ab2e43494",
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-ffcd467d4bd7204ab2e43494",
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-ffcd467d4bd7204ab2e43494",
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a78f2e6e-096e-4f33-a2d5-97ba32b57932",
+    "valid": true
+   },
+   {
+    "currentDigest": "f8d75c9b4aa33e55f2fb6fcba8a6decd207d4918424dadb8551c339c39972e00",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f8d75c9b4aa3; this record has 9f3b0464b038",
+      "propositionId": "lk-c48bbb15-d70e-41e8-9c09-71df020b3b32",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "9f3b0464b0387bddbbe5917afa46b8cb699f629bd979dc11ca5bef805120f296",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ebf497603a6cd8f44afff39e",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ebf497603a6cd8f44afff39e",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ebf497603a6cd8f44afff39e",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ebf497603a6cd8f44afff39e",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ebf497603a6cd8f44afff39e",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-ebf497603a6cd8f44afff39e",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ede3dbbbe203290b12f48f77",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ede3dbbbe203290b12f48f77",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-ede3dbbbe203290b12f48f77",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-a5dbcd0c8a5d9c5ce7dc15e8",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-a5dbcd0c8a5d9c5ce7dc15e8",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-c857e2895f30e7eb51a8ef94",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-7b56c866e068f62df50747eb",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-9a6e1377e8647755f16c613a",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-2c025f9cf55afa75c207eb8e",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-2c025f9cf55afa75c207eb8e",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-2c025f9cf55afa75c207eb8e",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-2c025f9cf55afa75c207eb8e",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-f0803676ea34e8a468ce19c1",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-ffcd467d4bd7204ab2e43494",
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-ffcd467d4bd7204ab2e43494",
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-ffcd467d4bd7204ab2e43494",
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-a5dbcd0c8a5d9c5ce7dc15e8",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c48bbb15-d70e-41e8-9c09-71df020b3b32",
+    "valid": true
+   },
+   {
+    "currentDigest": "6a2b245b4521b646091be98e6a315f5f7b3953a79fbefc6f04a657d24da713e4",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6a2b245b4521; this record has 46253114e344",
+      "propositionId": "lk-c9d1660e-b82c-4df5-8607-a93484c6fab9",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "46253114e344a868f8e6d916aac9882264c1c29ed300a510a3445993659b3eb7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2ac97c80e3da8df41e7829e8",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2ac97c80e3da8df41e7829e8",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2ac97c80e3da8df41e7829e8",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2ac97c80e3da8df41e7829e8",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b0ec70c77ebd700de12cfd8d",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b0ec70c77ebd700de12cfd8d",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b0ec70c77ebd700de12cfd8d",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b0ec70c77ebd700de12cfd8d",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-c607e6fe65e626959511db39",
+      "sourceId": "flemish-social-supervision-amendment-decree-2023-10-27",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c9d1660e-b82c-4df5-8607-a93484c6fab9",
+    "valid": true
+   },
+   {
+    "currentDigest": "8e99a8b89ce90c30ab61d0a4126f9b79e09bc7ed66d6a5d5f0828181482b59d2",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8e99a8b89ce9; this record has 96f4d3b5b15f",
+      "propositionId": "lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "96f4d3b5b15f93f2d3be05e7b82ed6f70bdb2e713ec386565aeec21c04e8a9ee",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1764289d15457280d71c2d61",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1764289d15457280d71c2d61",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b73cf61f936f7c85e56da364",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b73cf61f936f7c85e56da364",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b73cf61f936f7c85e56da364",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-3a08cf6df33510f06aa11d66",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-3a08cf6df33510f06aa11d66",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b73cf61f936f7c85e56da364",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb",
+    "valid": true
+   },
+   {
+    "currentDigest": "04ea226390fb03cb0d2cf4d0ab450aa8b8b1c4b5640fa94df96760c65108dedd",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 04ea226390fb; this record has 0d484744d594",
+      "propositionId": "lk-26f40e4d-1acb-4558-9a79-1f05f7e8d13a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0d484744d594e836f8915ab2a4602a5636abfcef079683341527e41bbd78d060",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e88ae434c4427dac8975636b",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e88ae434c4427dac8975636b",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e88ae434c4427dac8975636b",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e88ae434c4427dac8975636b",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e88ae434c4427dac8975636b",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e88ae434c4427dac8975636b",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-e88ae434c4427dac8975636b",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ff956e1f5040ea3564f20762",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-7718f8c9c18de88e0b38507e",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-7718f8c9c18de88e0b38507e",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-439bc5a4d1330db3b847801d",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-d65a1f4731be8238e6669c1e",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-5ed616d21d3cf9c0e780426d",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-ffcd467d4bd7204ab2e43494",
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-c5d5cfd0758a573963a998bf",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-739c3b86722262f5c7dc1e2f",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-e009e042cd21ea934f66fddb",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-e009e042cd21ea934f66fddb",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-e009e042cd21ea934f66fddb",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-e009e042cd21ea934f66fddb",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-9a6e1377e8647755f16c613a",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-f0803676ea34e8a468ce19c1",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-fec251b6d4ba6ab18f130cd2",
+      "sourceId": "criminal-code-harmonisation-act-ii-2026-03-30",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-dfc34090c97f54c48e6d52ac",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-dfc34090c97f54c48e6d52ac",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-bb94911432f8080c435524d0",
+      "sourceId": "social-penal-code-aggravation-act-2025-12-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-896b7e4c44bf199b92deda4b",
+      "sourceId": "social-penal-code-aggravation-act-2025-12-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-12fe0c0cad775cd933962218",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-12fe0c0cad775cd933962218",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-cea0d2f18e3456d586e6a3f6",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-cea0d2f18e3456d586e6a3f6",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-236dd8ad99820ff0e4142145",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-236dd8ad99820ff0e4142145",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-2234b6e075b7b51a1fe55cc3",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-4e777d6e08874120257c81d8",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-137607982e6acc6e6ac2bd77",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-1c1034a374b5e7dd7bf7ee48",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-d65a1f4731be8238e6669c1e",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-26f40e4d-1acb-4558-9a79-1f05f7e8d13a",
+    "valid": true
+   },
+   {
+    "currentDigest": "7ba95521e4abc1afcc178e9a8a99b5e804e470c5720691c2a2e3c1cb9cb07e35",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 7ba95521e4ab; this record has 743dfcdd9263",
+      "propositionId": "lk-7cf34716-000a-41f7-89d3-638e066372a6",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "743dfcdd9263ac706dc3833b91c7fd4d42611fd2a81c2f9ccf4087aad921dbef",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9456c4936951d8bfa76902fd",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-9456c4936951d8bfa76902fd",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-9456c4936951d8bfa76902fd",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-9456c4936951d8bfa76902fd",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-9456c4936951d8bfa76902fd",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-9456c4936951d8bfa76902fd",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-9456c4936951d8bfa76902fd",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-4c3bdc6889985bcf36129f53",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-4c3bdc6889985bcf36129f53",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-e88ae434c4427dac8975636b",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-7718f8c9c18de88e0b38507e",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-439bc5a4d1330db3b847801d",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-d65a1f4731be8238e6669c1e",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-d65a1f4731be8238e6669c1e",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-5ed616d21d3cf9c0e780426d",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-ffcd467d4bd7204ab2e43494",
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-c5d5cfd0758a573963a998bf",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-739c3b86722262f5c7dc1e2f",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-e009e042cd21ea934f66fddb",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-e009e042cd21ea934f66fddb",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-e009e042cd21ea934f66fddb",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-e009e042cd21ea934f66fddb",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-9a6e1377e8647755f16c613a",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-f0803676ea34e8a468ce19c1",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-fec251b6d4ba6ab18f130cd2",
+      "sourceId": "criminal-code-harmonisation-act-ii-2026-03-30",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-dfc34090c97f54c48e6d52ac",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-dfc34090c97f54c48e6d52ac",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-bb94911432f8080c435524d0",
+      "sourceId": "social-penal-code-aggravation-act-2025-12-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-896b7e4c44bf199b92deda4b",
+      "sourceId": "social-penal-code-aggravation-act-2025-12-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-12fe0c0cad775cd933962218",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-12fe0c0cad775cd933962218",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-cea0d2f18e3456d586e6a3f6",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-cea0d2f18e3456d586e6a3f6",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-236dd8ad99820ff0e4142145",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-236dd8ad99820ff0e4142145",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-2234b6e075b7b51a1fe55cc3",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-4e777d6e08874120257c81d8",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-137607982e6acc6e6ac2bd77",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-e883483edb6eb643587bd161",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-e883483edb6eb643587bd161",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-e883483edb6eb643587bd161",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e44",
+      "passageId": "p-e883483edb6eb643587bd161",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e45",
+      "passageId": "p-90ffbba0fe38bf8907e94c54",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e46",
+      "passageId": "p-90ffbba0fe38bf8907e94c54",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e47",
+      "passageId": "p-90ffbba0fe38bf8907e94c54",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e48",
+      "passageId": "p-90ffbba0fe38bf8907e94c54",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e49",
+      "passageId": "p-e883483edb6eb643587bd161",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e50",
+      "passageId": "p-90ffbba0fe38bf8907e94c54",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e51",
+      "passageId": "p-e88ae434c4427dac8975636b",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e52",
+      "passageId": "p-e88ae434c4427dac8975636b",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e53",
+      "passageId": "p-6542167a0c20fcb63ebddfd8",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e54",
+      "passageId": "p-1ae8874e7bd71226e0701f79",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e55",
+      "passageId": "p-1c1034a374b5e7dd7bf7ee48",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e56",
+      "passageId": "p-6542167a0c20fcb63ebddfd8",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7cf34716-000a-41f7-89d3-638e066372a6",
+    "valid": true
+   },
+   {
+    "currentDigest": "fda2c1757e3fb67a69e4ec6d0015d6b0241240fcd5f0330fa0578321028c5dd0",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest fda2c1757e3f; this record has 00c826e68fc3",
+      "propositionId": "lk-851e9ada-270b-439c-be92-ee9afbffd5ba",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "00c826e68fc3c2531c50383d7eba8b2706bfbb1e64fa7b27d5db0d12e2b58648",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2898e3d7faa38ec84176ed98",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2898e3d7faa38ec84176ed98",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2898e3d7faa38ec84176ed98",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2898e3d7faa38ec84176ed98",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-2898e3d7faa38ec84176ed98",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-4c3bdc6889985bcf36129f53",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-0e276246fe7c45c8c4a29448",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-7dc71b1cc1831547e73bfbe0",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-439bc5a4d1330db3b847801d",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-d65a1f4731be8238e6669c1e",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-d65a1f4731be8238e6669c1e",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-5ed616d21d3cf9c0e780426d",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-ffcd467d4bd7204ab2e43494",
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-c5d5cfd0758a573963a998bf",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-739c3b86722262f5c7dc1e2f",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-e009e042cd21ea934f66fddb",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-e009e042cd21ea934f66fddb",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-e009e042cd21ea934f66fddb",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-e009e042cd21ea934f66fddb",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-9a6e1377e8647755f16c613a",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-f0803676ea34e8a468ce19c1",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-fec251b6d4ba6ab18f130cd2",
+      "sourceId": "criminal-code-harmonisation-act-ii-2026-03-30",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-dfc34090c97f54c48e6d52ac",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-dfc34090c97f54c48e6d52ac",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-bb94911432f8080c435524d0",
+      "sourceId": "social-penal-code-aggravation-act-2025-12-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-896b7e4c44bf199b92deda4b",
+      "sourceId": "social-penal-code-aggravation-act-2025-12-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-12fe0c0cad775cd933962218",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-12fe0c0cad775cd933962218",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-cea0d2f18e3456d586e6a3f6",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-cea0d2f18e3456d586e6a3f6",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-236dd8ad99820ff0e4142145",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-236dd8ad99820ff0e4142145",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-49bb14ca968181cc21ae7d51",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-63c2af98375ccb0579620aed",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-137607982e6acc6e6ac2bd77",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-e883483edb6eb643587bd161",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-e883483edb6eb643587bd161",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-e883483edb6eb643587bd161",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-e883483edb6eb643587bd161",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-90ffbba0fe38bf8907e94c54",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e44",
+      "passageId": "p-90ffbba0fe38bf8907e94c54",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e45",
+      "passageId": "p-90ffbba0fe38bf8907e94c54",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e46",
+      "passageId": "p-90ffbba0fe38bf8907e94c54",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e47",
+      "passageId": "p-e883483edb6eb643587bd161",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e48",
+      "passageId": "p-90ffbba0fe38bf8907e94c54",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-851e9ada-270b-439c-be92-ee9afbffd5ba",
+    "valid": true
+   },
+   {
+    "currentDigest": "7d10e589f97f7851c28e3713fe9285706ba20887c90d8306012b1f848f17510e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 7d10e589f97f; this record has 4433e5f0565e",
+      "propositionId": "lk-9f7197ed-fe8d-4e56-b2e9-2f9a03128d50",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4433e5f0565e3760c53b61d5626735b7fa2391ba8fdeab97b48486c71a72657e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0e276246fe7c45c8c4a29448",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0e276246fe7c45c8c4a29448",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0e276246fe7c45c8c4a29448",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ff956e1f5040ea3564f20762",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-7dc71b1cc1831547e73bfbe0",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-7dc71b1cc1831547e73bfbe0",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-439bc5a4d1330db3b847801d",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d65a1f4731be8238e6669c1e",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-5ed616d21d3cf9c0e780426d",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-ffcd467d4bd7204ab2e43494",
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-c5d5cfd0758a573963a998bf",
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-739c3b86722262f5c7dc1e2f",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-e009e042cd21ea934f66fddb",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-e009e042cd21ea934f66fddb",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-e009e042cd21ea934f66fddb",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-e009e042cd21ea934f66fddb",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-9a6e1377e8647755f16c613a",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-f0803676ea34e8a468ce19c1",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-fec251b6d4ba6ab18f130cd2",
+      "sourceId": "criminal-code-harmonisation-act-ii-2026-03-30",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-dfc34090c97f54c48e6d52ac",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-dfc34090c97f54c48e6d52ac",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-bb94911432f8080c435524d0",
+      "sourceId": "social-penal-code-aggravation-act-2025-12-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-896b7e4c44bf199b92deda4b",
+      "sourceId": "social-penal-code-aggravation-act-2025-12-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-12fe0c0cad775cd933962218",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-12fe0c0cad775cd933962218",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-cea0d2f18e3456d586e6a3f6",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-cea0d2f18e3456d586e6a3f6",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-236dd8ad99820ff0e4142145",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-236dd8ad99820ff0e4142145",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-49bb14ca968181cc21ae7d51",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-63c2af98375ccb0579620aed",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-137607982e6acc6e6ac2bd77",
+      "sourceId": "chamber-doc-56-1373-001-social-penal-code-bill",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9f7197ed-fe8d-4e56-b2e9-2f9a03128d50",
+    "valid": true
+   },
+   {
+    "currentDigest": "64b2ebe626329b51ebd335658854a14652ac49991e375067471b9b4da82ac434",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 64b2ebe62632; this record has d647d6275fdb",
+      "propositionId": "lk-c22859ae-a81d-499a-98d7-278a0f046960",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d647d6275fdb8bb9a2692829bba4cd25b597f223f12eee145a5377a5e5757806",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-e6700de650fb39b7273ac7e5",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d13d23dfb8956ebdd57e2157",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-89d8ac88c232e05d48a5d32e",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-118839aca43a2b1cecc96324",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-118839aca43a2b1cecc96324",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-9ed12691025f1ef4842e925e",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-10523f7b748b47e05a62ce8e",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-e6700de650fb39b7273ac7e5",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-3c0b92def43f006596ace872",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-0cec444a09157796a2c4b234",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-0cec444a09157796a2c4b234",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-b601f9541df3cbfb722e0b31",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-3c0b92def43f006596ace872",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-3c0b92def43f006596ace872",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-89d8ac88c232e05d48a5d32e",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-4c67212e28dac5cbc92fcfdb",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c22859ae-a81d-499a-98d7-278a0f046960",
+    "valid": true
+   },
+   {
+    "currentDigest": "2a7e97ff604f1ba562cd12759d3ced3e68b7497fd033326aa2fc0dc29bd93072",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2a7e97ff604f; this record has 59a0699cde0b",
+      "propositionId": "lk-c8aef8b9-2806-47b0-b57d-6d5b0b8ea6a0",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "59a0699cde0b07e5764e92b48ccab7ce02cf81cab3f78e671f54d7033360db52",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1035a3c8d3a022af52494d40",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1035a3c8d3a022af52494d40",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1035a3c8d3a022af52494d40",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1035a3c8d3a022af52494d40",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-07e06e180e74d67176f1586a",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-07e06e180e74d67176f1586a",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-07e06e180e74d67176f1586a",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-07e06e180e74d67176f1586a",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-963d2a1eedd8c5199dbdfcf7",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b925974fee29a22ec4043a19",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-963d2a1eedd8c5199dbdfcf7",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-d34b96d371323ae958f715d4",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-b925974fee29a22ec4043a19",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-d34b96d371323ae958f715d4",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-07e06e180e74d67176f1586a",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-118839aca43a2b1cecc96324",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-9ed12691025f1ef4842e925e",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-10523f7b748b47e05a62ce8e",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-34046fd5a0905744b0857258",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c8aef8b9-2806-47b0-b57d-6d5b0b8ea6a0",
+    "valid": true
+   },
+   {
+    "currentDigest": "1765ebd429d0efb5ee6817c032b28b2bf64b45ef0a3d3a9df174a8c5c5848500",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 1765ebd429d0; this record has 54f7a7db5400",
+      "propositionId": "lk-cc8ee435-4894-407d-942e-a2125643734b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "54f7a7db5400170fb71e70b294ff330723c88129ffdfa68bbf968e32f4853a72",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-bd23f0e5275d4015ed91024a",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-bd23f0e5275d4015ed91024a",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bd23f0e5275d4015ed91024a",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bd23f0e5275d4015ed91024a",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-bd23f0e5275d4015ed91024a",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-bd23f0e5275d4015ed91024a",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-bd23f0e5275d4015ed91024a",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-bda56b4668a578b4f09f46c6",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-f160718850a5fbc60d2b2d9e",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-bda56b4668a578b4f09f46c6",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-bd23f0e5275d4015ed91024a",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-bda56b4668a578b4f09f46c6",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-8349ff01b7b8f63703482921",
+      "sourceId": "programme-act-2025-07-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-04b99fcf9255da731af3644c",
+      "sourceId": "programme-act-2025-07-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-bd23f0e5275d4015ed91024a",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-bd23f0e5275d4015ed91024a",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-bd23f0e5275d4015ed91024a",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-3c5cee74ff3fcd54e58f86b9",
+      "sourceId": "programme-act-2025-07-18",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cc8ee435-4894-407d-942e-a2125643734b",
+    "valid": true
+   },
+   {
+    "currentDigest": "c951b85075f0263f69ee3058cbfa291e4295d6474d49a4946ae20802a739135f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c951b85075f0; this record has 0f3171c3745e",
+      "propositionId": "lk-c1b77fef-a360-4e2d-8f71-e555e5558a05",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0f3171c3745ee0be715cc06a218d7733a33b69e4ce53f0539d909445acbdaa17",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-af5a13140ca2359189496037",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-af5a13140ca2359189496037",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ad42a56c0659fab59dd9e1fd",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6cd70462400670c5012fb18f",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f443b0cd4173d649f7cbee85",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f4a1d964c898aff9ed9a0a95",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-5cb545f752aeec27fe2d2753",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-5cb545f752aeec27fe2d2753",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c1b77fef-a360-4e2d-8f71-e555e5558a05",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 12
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 12,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 12,
+   "valid": 12
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
