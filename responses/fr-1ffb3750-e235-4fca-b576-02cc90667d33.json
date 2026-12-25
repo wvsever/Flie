@@ -1,0 +1,61 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T19:20:37Z",
+  "executorCommit": "4de66f52032e8efbb6de0d4f684f5171cbd37c49",
+  "requestCommit": "e4e4a21132c2bd6913d68b618284d71d2e926240",
+  "resourceUsage": {
+   "processCpuNanoseconds": 9514691986,
+   "processPeakRssBytes": 1279528960,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 9514691395,
+   "waitedChildCpuNanoseconds": 6152358000,
+   "waitedChildPeakRssBytes": 1279528960
+  },
+  "runAttempt": "1",
+  "runId": "51835215443",
+  "startedAt": "2026-12-25T19:20:09Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 39,
+   "path": "staged-names/lp-d2e2487655861d9f59322859-IMPROVEMENT-claude-20261223-lr7g-imp.json",
+   "sha256": "1aab8d5ffb532b55aa4b38909fc78631fad8cabe902c49c62b16f9d3bc7adf18"
+  },
+  {
+   "bytes": 3326,
+   "path": "submissions/fr-1ffb3750-e235-4fca-b576-02cc90667d33/propositions/lk-82289a70-5bd6-40c2-a446-d272a7c49b16.json",
+   "sha256": "ba4d57032a082788f50c20742946a8499e8e92d4eddbfe2c94a4a7200f494e4c"
+  },
+  {
+   "bytes": 2273,
+   "path": "submissions/fr-1ffb3750-e235-4fca-b576-02cc90667d33/result.json",
+   "sha256": "9fc364715a37190ffa9a738ce7ecaa42e1d2d7f1b98a6482ab3542a1c88fec35"
+  }
+ ],
+ "operation": "submit.result",
+ "requestId": "fr-1ffb3750-e235-4fca-b576-02cc90667d33",
+ "requestSha256": "4c47b476837c1964f0e250ad190a9b1a34fe254c8e84d5b2780ecf1aed5b2f62",
+ "result": {
+  "assessments": [],
+  "corrections": [
+   "lk-82289a70-5bd6-40c2-a446-d272a7c49b16"
+  ],
+  "fence": 3044,
+  "next": "publish.prepare with submissionRequestIds to open a pull request branch",
+  "packageId": "lp-d2e2487655861d9f59322859",
+  "phase": "IMPROVEMENT",
+  "publicationMode": "EXPLICIT",
+  "resultFile": "lp-d2e2487655861d9f59322859-IMPROVEMENT-claude-20261223-lr7g-imp.json",
+  "reviewerSession": null,
+  "staged": [
+   "staged-names/lp-d2e2487655861d9f59322859-IMPROVEMENT-claude-20261223-lr7g-imp.json",
+   "submissions/fr-1ffb3750-e235-4fca-b576-02cc90667d33/propositions/lk-82289a70-5bd6-40c2-a446-d272a7c49b16.json",
+   "submissions/fr-1ffb3750-e235-4fca-b576-02cc90667d33/result.json"
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
