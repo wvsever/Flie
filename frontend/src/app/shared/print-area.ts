@@ -21,6 +21,10 @@ export const PRINT_AREA_STYLES = `
     body.printing-area * {
       visibility: hidden;
     }
+    /* What only hides keeps its space, and prints as blank pages. */
+    body.printing-area:has(.print-area.printing) :not(:has(.print-area.printing), .print-area.printing, .print-area.printing *) {
+      display: none;
+    }
     body.printing-area .print-area.printing,
     body.printing-area .print-area.printing * {
       visibility: visible;

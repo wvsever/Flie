@@ -27,9 +27,13 @@ A contractor that prices public works must report errors, answer a price questio
 
 ## Not in this slice
 
-Special sectors and defence; a claim for annulment or damages; the ground for an extension of the submission date; an own debt check of the company. The weekly office e-mail counts the dates since [ADR 0171](0171-open-paperwork-reminders.md#amendment-24-december-2026-safety-tenders-vehicle-fines-and-inspections). No specialist validated the readings, and the Dutch and French texts need a native speaker's review.
+Special sectors and defence; a claim for annulment or damages; the ground for an extension of the submission date. The weekly office e-mail counts the dates since [ADR 0171](0171-open-paperwork-reminders.md#amendment-24-december-2026-safety-tenders-vehicle-fines-and-inspections). No specialist validated the readings, and the Dutch and French texts need a native speaker's review.
 
 ## Alternatives considered
 
 - **A date for every tender.** Rejected: several dates do not exist for every procedure or value, and a wrong one is worse than none.
 - **Keeping the text of the letters.** Rejected: the signed letter is the record, and Flie would hold a second one that can differ.
+
+## Amendment: the company's own debts (25 December 2026)
+
+Accepted by the agent. **Before you submit** also reminds the company to look at its own social and tax debts. A bidder is kept out above €3,000 of either, unless payment was deferred and is kept up, and may put it right once within five working days after the authority's notice (Act of 17 June 2016, art. 68, § 1; royal decree of 18 April 2017, arts. 62 and 63). It is a reminder only: Flie looks nothing up and records no debt of the company. The exception for claims the company itself has on an authority is not named. An AI reading; no lawyer checked it.

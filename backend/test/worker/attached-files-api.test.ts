@@ -356,6 +356,8 @@ describe('documents of a project', () => {
       { part: 'roof' },
     ])
       await send('POST', list, announce(over), 422);
+    // The coordinator's post-intervention file is one of the kinds (BC40, ADR 0198).
+    await send('POST', list, announce({ kind: 'post-intervention', part: null }), 201);
     const body = announce({ kind: 'as-built', part: null });
     await send('POST', list, body, 201);
     for (const bytes of [new Uint8Array(), new TextEncoder().encode('<html>')])
@@ -370,7 +372,7 @@ describe('documents of a project', () => {
     expect((await raw('PUT', file(crypto.randomUUID()), pdf)).status).toBe(404);
     expect(await keys()).toEqual([]);
     await env.DB.prepare(
-      `WITH RECURSIVE n (i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 99)
+      `WITH RECURSIVE n (i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 98)
        INSERT INTO attached_files (id, project_id, document_kind, title, object_key, state, created_at)
        SELECT 'f' || i, ?, 'other', 'x', 'k' || i, 'reserved', ? FROM n`,
     )

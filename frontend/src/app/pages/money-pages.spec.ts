@@ -506,6 +506,18 @@ describe('OfficeReminder', () => {
         contractDates: 1,
         productsToComplete: 2,
         trainingsEnding: 1,
+        asbestosNotices: [
+          { workOrderId: 'w1', title: 'Boiler', plannedOn: '2026-01-31', moved: false },
+          { workOrderId: 'w2', title: 'Roof', plannedOn: '2099-01-31', moved: false },
+          { workOrderId: 'w3', title: 'Shed', plannedOn: '2099-02-01', moved: true },
+          ...['w4', 'w5', 'w6'].map((workOrderId) => ({
+            workOrderId,
+            title: workOrderId,
+            plannedOn: '2099-02-02',
+            moved: false,
+          })),
+        ],
+        asbestosTrainings: 2,
       },
     ]);
     expect([...page.root.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
@@ -514,6 +526,9 @@ describe('OfficeReminder', () => {
       '/settings/privacy-papers',
       '/shortcomings',
       '/quotations',
+      ...['w1', 'w2', 'w3', 'w4', 'w5'].map((id) => `/work-orders/${id}/asbestos`),
+      '/sites',
+      '/dossier',
       '/dossier',
       '/hazardous-products',
       ...[0, 1, 2, 3, 4].map((index) => `/sites/s${String(index)}`),
@@ -526,6 +541,13 @@ describe('OfficeReminder', () => {
     expect(text).toContain('the last day to answer was');
     expect(text).toContain('Feb');
     expect(text).toContain('1 term you gave');
+    expect(text).toContain(
+      '“Boiler” on 31 Jan 2026: no notice recorded, and its last day was 16 Jan',
+    );
+    expect(text).toContain('“Roof” on 31 Jan 2099: tell the labour inspectorate by 16 Jan 2099');
+    expect(text).toContain('“Shed” is now on 1 Feb 2099');
+    expect(text).toContain('1 more asbestos removals with an open notice');
+    expect(text).toContain('2 workers whose asbestos training ends soon');
     expect(text).toContain('1 worker whose diisocyanate training ends soon');
     expect(text).toContain('2 hazardous products in use without a safety data sheet');
     expect(text).toContain('Site 0: 2 waste removals without a receipt');

@@ -3,13 +3,15 @@
  * removals without a receipt, or with an empty column of the Flemish register once their month is
  * over (BC52), privacy requests and data incidents to answer and settings
  * that changed since the draft privacy papers (BC63), terms given to another party that passed
- * (BC86), last days in a private customer's contract (BC24), and hazardous products and diisocyanate trainings to look at (BC49). What belongs to a company choice that is off is left out. The callers check who asks.
+ * (BC86), last days in a private customer's contract (BC24), hazardous products and diisocyanate trainings to look at (BC49), and the
+ * notices and trainings for own asbestos removal (BC48). What belongs to a company choice that is off is left out. The callers check who asks.
  */
 import type { CompanyChoiceValues } from '../domain/company-choices';
 import type { LocalDate } from '../domain/dates';
 import type { PhotoPolicy } from '../domain/photos';
 import { settingsChanged, type PrivacySettings } from '../domain/privacy-papers';
 
+import { removalChosen } from './asbestos-check';
 import { privacySettings } from './privacy-papers';
 import type { RetentionPolicy } from './retention-ports';
 
@@ -18,11 +20,22 @@ export const RECEIPT_AFTER_DAYS = 7;
 /** A receipt that never came is on the site's own list only after this. */
 export const RECEIPT_UNTIL_DAYS = 365;
 
+/** Own asbestos removal is named from four weeks ahead: two before the notice's last day. */
+export const NOTICE_AHEAD_DAYS = 29;
+
 /** Waste removals of one site. */
 export interface SiteRemovals {
   readonly worksiteId: string;
   readonly worksiteLabel: string;
   readonly count: number;
+}
+/** Own asbestos removal ahead whose notice is open (ADR 0198). */
+export interface OpenNotice {
+  readonly workOrderId: string;
+  readonly title: string;
+  readonly plannedOn: LocalDate;
+  /** The start changed after the notice was sent. */
+  readonly moved: boolean;
 }
 export interface OpenRequest {
   readonly receivedOn: LocalDate;
@@ -50,6 +63,10 @@ export interface PaperworkFound {
   readonly productsToComplete: number;
   /** Active workers whose last diisocyanate training ends within 30 days or has ended. */
   readonly trainingsEnding: number;
+  /** Own asbestos removal planned soon without a notice, or moved since it, soonest first (BC48). */
+  readonly asbestosNotices: readonly OpenNotice[];
+  /** Active workers whose last asbestos training or refresher ends within 30 days or has ended. */
+  readonly asbestosTrainings: number;
   /** The settings of the last draft of the privacy papers, and which kinds of records exist now. */
   readonly draft: PrivacySettings | null;
   readonly holds: Readonly<Record<string, boolean>>;
@@ -73,6 +90,7 @@ export async function openPaperwork(
   sources: PaperworkSources,
 ): Promise<OpenPaperwork> {
   const { draft, holds, ...open } = found;
+  const removes = removalChosen(choices);
   return {
     wasteReceipts: choices.wasteRegister ? open.wasteReceipts : [],
     wasteRegister: choices.wasteRegister ? open.wasteRegister : [],
@@ -82,6 +100,8 @@ export async function openPaperwork(
     contractDates: open.contractDates,
     productsToComplete: open.productsToComplete,
     trainingsEnding: open.trainingsEnding,
+    asbestosNotices: removes ? open.asbestosNotices : [],
+    asbestosTrainings: removes ? open.asbestosTrainings : 0,
     privacySettingsChanged:
       draft !== null &&
       settingsChanged(

@@ -14,7 +14,7 @@ import { I18n } from '../i18n/i18n.service';
 import { HandoverText } from '../shared/handover-text';
 import { PageRun, RunMessage } from '../shared/page-run';
 import { localToday } from '../shared/today';
-import { isDocumentId } from './project-document-rules';
+import { isDocumentId, RECEIVED_KIND } from './project-document-rules';
 import { SECTIONS, type DossierLine, type Section } from './handover-rules';
 
 /**
@@ -54,7 +54,11 @@ import { SECTIONS, type DossierLine, type Section } from './handover-rules';
                       [checked]="!left().has(line.key)"
                       (change)="leave(line.key)"
                     />
-                    {{ line.name }}
+                    {{
+                      line.state === 'present'
+                        ? line.name
+                        : text.name(line) + ' (' + text.status(line) + ')'
+                    }}
                   </label>
                 }
               </div>
@@ -118,10 +122,16 @@ export class HandoverSharing implements OnInit {
     new Set(SECTIONS.filter((section) => section !== 'snags' && section !== 'documents')),
   );
   protected readonly documents = computed(() =>
-    this.lines().filter((line) => line.section === 'documents' && isDocumentId(line.key)),
+    this.lines().filter(
+      (line) =>
+        line.section === 'documents' && (isDocumentId(line.key) || line.key === RECEIVED_KIND),
+    ),
   );
-  /** Documents that stay out although their part goes along. */
-  protected readonly left = signal<ReadonlySet<string>>(new Set());
+  /**
+   * Documents that stay out although their part goes along. "Not received" about the coordinator's
+   * file does until the office ticks it: a job without a coordinator may have no such file.
+   */
+  protected readonly left = signal<ReadonlySet<string>>(new Set([RECEIVED_KIND]));
   protected readonly stored = signal<HandoverShares>({ shares: [], receipts: [] });
   protected readonly run = new PageRun(this.i18n, async () => {
     this.stored.set(await this.api.get<HandoverShares>(this.path()));

@@ -17,6 +17,12 @@ import type {
   SiteTemporaryMobile,
   Worksite,
 } from '../api/models';
+import {
+  noticeIssues,
+  removalTraining,
+  type NoticeIssue,
+  type PlannedRemoval,
+} from './asbestos-removal-rules';
 import { installationWide } from './compliance-summary';
 import { earlyStarts, type EarlyStart, type OpenWithdrawal } from './early-start-rules';
 import { adviserQuestions, currentEngagement, validity } from './dossier-rules';
@@ -100,6 +106,13 @@ export type ReadyCode =
   // BC48, ADR 0096: a work order with no answer on asbestos, or in doubt; a company choice.
   | 'asbestos-open'
   | 'asbestos-doubt'
+  // BC48, ADR 0198: own asbestos removal without a notice, with one sent late or for another day,
+  // and a planned worker without the training or whose yearly refresher was missed.
+  | 'asbestos-notice'
+  | 'asbestos-notice-short'
+  | 'asbestos-notice-moved'
+  | 'asbestos-training'
+  | 'asbestos-refresher'
   // The site's recorded facts say a prior notice or a coordinator appears to be needed and none
   // is recorded (BC23, ADR 0046 amendment of 7 December 2026).
   | 'prior-notice-missing'
@@ -392,6 +405,8 @@ export interface ReadyCheckAnswer {
   /** Direct subcontractors in Flanders; absent for a supervisor or while switched off (BC36). */
   readonly chainChecks?: readonly ReadyChainCheck[];
   readonly asbestos?: readonly ReadyAsbestos[];
+  /** The day's own removal work, while the company records it (ADR 0198). */
+  readonly removals?: readonly PlannedRemoval[];
   /** Administrators only, while the company keeps its installer's notices (BC56). */
   readonly untoldDevices?: readonly UntoldDevices[];
   /** Administrators only, while the company keeps flexi-jobs (BC89, ADR 0154). */
@@ -486,6 +501,7 @@ export interface ReadyInputs {
   /** Direct subcontractors in Flanders; absent for a supervisor or while switched off (BC36). */
   readonly chainChecks?: readonly ReadyChainCheck[];
   readonly asbestos?: readonly ReadyAsbestos[];
+  readonly removals?: readonly PlannedRemoval[];
   readonly untoldDevices?: readonly UntoldDevices[];
   /** The planned sites' coordination facts (BC23); a site without any gives no item. */
   readonly coordination?: readonly ReadyCoordination[];
@@ -836,6 +852,64 @@ function trainingItems(
   });
 }
 
+/**
+ * BC48, ADR 0198: a planned worker on a site where the company removes asbestos itself that day,
+ * without the training for it, or whose refresher was missed (Code, arts. VI.3-67 and VI.3-68). The
+ * plan does not say who does the removal, so it is an open note per worker and site, never a gap.
+ */
+function removalTrainingItems(
+  workerId: string,
+  name: string,
+  shifts: readonly PlannedShift[],
+  inputs: ReadyInputs,
+): ReadyItem[] {
+  if (inputs.safety === undefined) return [];
+  const records = inputs.safety.qualifications.filter((record) => record.workerId === workerId);
+  const sites = new Map(
+    shifts
+      .filter((shift) => shift.workerId === workerId)
+      .map((shift) => [shift.worksiteId, shift.worksiteLabel]),
+  );
+  return [...sites].flatMap(([worksiteId, site]): ReadyItem[] => {
+    const removals = (inputs.removals ?? []).filter((order) => order.worksiteId === worksiteId);
+    if (removals.length === 0) return [];
+    // The strictest work of the day decides: the short training is for simple operations only.
+    const method = removals.some((order) => order.method === 'other') ? 'other' : 'simple';
+    const state = removalTraining(records, method, inputs.date);
+    return state === 'held'
+      ? []
+      : [
+          {
+            subject: 'worker',
+            id: workerId,
+            name,
+            kind: 'unknown',
+            code: state === 'none' ? 'asbestos-training' : 'asbestos-refresher',
+            site,
+          },
+        ];
+  });
+}
+
+const NOTICE_CODES: Readonly<Record<NoticeIssue, ReadyCode>> = {
+  missing: 'asbestos-notice',
+  short: 'asbestos-notice-short',
+  moved: 'asbestos-notice-moved',
+};
+
+/** What is open about the notice for the day's own removal work (Code, art. VI.3-27, § 2). */
+const removalItems = (inputs: ReadyInputs): ReadyItem[] =>
+  (inputs.removals ?? []).flatMap((order) =>
+    noticeIssues(order, inputs.date).map((issue): ReadyItem => ({
+      subject: 'order',
+      id: order.workOrderId,
+      name: order.title,
+      site: order.worksiteLabel,
+      kind: 'unknown',
+      code: NOTICE_CODES[issue],
+    })),
+  );
+
 const productNames = (
   inputs: ReadyInputs,
   worksiteId: string,
@@ -1067,6 +1141,7 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
       ...workerItems(id, name, shifts, inputs),
       ...safetyItems(id, name, shifts, inputs),
       ...trainingItems(id, name, shifts, inputs),
+      ...removalTrainingItems(id, name, shifts, inputs),
       ...abroadItems(id, name, shifts, inputs),
       ...welcomeItems(id, name, inputs),
     ];
@@ -1086,6 +1161,7 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
     kind: 'unknown',
     code: order.doubt ? 'asbestos-doubt' : 'asbestos-open',
   }));
+  const removals = removalItems(inputs);
   const early = earlyStarts(inputs.withdrawals ?? [], shifts).map((start): ReadyItem => ({
     subject: 'site',
     id: start.worksiteId,
@@ -1099,6 +1175,9 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   const orderSites = new Set([
     ...(inputs.asbestos ?? []).map((order) => order.worksiteId),
     ...(inputs.untoldDevices ?? []).map((order) => order.worksiteId),
+    ...(inputs.removals ?? [])
+      .filter((order) => removals.some((item) => item.id === order.workOrderId))
+      .map((order) => order.worksiteId),
     ...(inputs.groundWorks ?? [])
       .filter((order) => ground.some((item) => item.id === order.workOrderId))
       .map((order) => order.worksiteId),
@@ -1124,7 +1203,7 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
     if (found.length === 0 && !orderSites.has(id)) readySites.push(name);
     items.push(...found);
   }
-  items.push(...ground, ...pipelines, ...asbestos, ...fire, ...operatorItems(inputs));
+  items.push(...ground, ...pipelines, ...asbestos, ...removals, ...fire, ...operatorItems(inputs));
   // Gaps before unknowns, each in planning order.
   items.sort((a, b) => Number(a.kind === 'unknown') - Number(b.kind === 'unknown'));
   const abroadSites = [...sites]

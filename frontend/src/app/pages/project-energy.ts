@@ -78,6 +78,11 @@ const EMPTY: EnergyFile = { askedOn: null, givenOn: null, parts: [], version: 0 
       body.printing-energy * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-energy:has(.energy-sheet)
+        :not(:has(.energy-sheet), .energy-sheet, .energy-sheet *) {
+        display: none;
+      }
       body.printing-energy .energy-sheet,
       body.printing-energy .energy-sheet * {
         visibility: visible;

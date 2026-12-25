@@ -1466,7 +1466,7 @@ export const pagesEn = {
   'bundle.offline': 'Nothing was saved: no connection. Try again when you are online.',
   'bundle.failed': 'Nothing was saved, because a file could not be read. Try again.',
   'handover.notHeld':
-    'Not held in Flie: the coordinator’s post-intervention file, plans nobody added above, and whatever has no file here. Add those yourself.',
+    'Not held in Flie: plans nobody added above, and whatever has no file here. Add those yourself.',
   'handover.open': 'Open the handover dossier',
   'handover.photos': 'Photos: {count}',
   'handover.proofs': 'Deliveries, material and photos linked: {count}',
@@ -1709,6 +1709,8 @@ export const pagesEn = {
   'tender.before.noRecognition': 'none recorded for that day',
   'tender.before.debts': 'Subcontractors you name: look at their last debt check.',
   'tender.before.debtsLink': 'Open the debt checks',
+  'tender.before.ownDebts':
+    'Your own company: check that no debt above €3,000 is open for social security, nor for taxes, unless it is deferred and you pay on time. The authority looks this up itself; after its notice you have five working days, once, to put it right (Act of 17 June 2016, art. 68; royal decree of 18 April 2017, arts. 62 and 63).',
   'tender.before.safety':
     'Safety and health plan: check whether the documents ask for papers with your price.',
   'tender.counting':
@@ -3035,12 +3037,14 @@ export const pagesEn = {
   'leaving.absences': 'Absences planned after the last day: {days}.',
   'leaving.weeks': 'Weeks with time that is not approved, starting on: {days}.',
   'leaving.rest': 'Catch-up rest not given yet, for work on: {days}.',
+  'leaving.notGiven': 'Approved weeks not marked as given to payroll, starting on: {days}.',
+  'leaving.givenPart': 'weeks given to payroll',
   'leaving.restPart': 'catch-up rest',
   'leaving.vehicle': 'Vehicle still assigned: {vehicle}.',
   'leaving.login': 'The worker’s sign-in is still active.',
   'leaving.unread': 'Could not be read: {parts}.',
   'leaving.openHint':
-    'Flie looks at the plan for the two months after the last day, at the last six weeks of time, and at catch-up rest for work in the last six weeks.',
+    'Flie looks at the plan for the two months after the last day, at the last six weeks of time, and at catch-up rest for work in the last six weeks. Weeks not given to payroll show only from the first week your company marked on Payroll export.',
   'leaving.printFacts': 'Print this page',
   'leaving.certificate': 'Certificate of employment',
   'leaving.certificateHint':
@@ -3439,6 +3443,48 @@ export const pagesEn = {
   'payroll.kind.rest-day': 'Rest day inside a holiday (PC 124)',
   'payroll.kind.construction-catch-up-rest': 'Construction catch-up rest (PC 124)',
   'payroll.kind.weather-stop': 'Bad-weather stop after work started (construction)',
+  'payrollGiven.title': 'Given to payroll',
+  'payrollGiven.count':
+    '{given} of the {total} approved weeks in this file are marked as given to payroll.',
+  'payrollGiven.open': 'Not marked: {names}.',
+  'payrollGiven.changed':
+    'Reopened after it was given to payroll: {names}. Payroll may still have the earlier hours; tell them what changed.',
+  'payrollGiven.mark': 'Mark this week as given to payroll',
+  'payrollGiven.markPeriod': 'Mark as given to payroll: {count} approved weeks',
+  'payrollGiven.unmark': 'Take the mark away',
+  'payrollGiven.marked': 'Marked as given to payroll.',
+  'payrollGiven.unmarked': 'The mark is taken away.',
+  'payrollGiven.weekChanged':
+    'A week was reopened or approved again in the meantime, so nothing was marked. Reload the page and download the file again.',
+  'payrollGiven.hint':
+    'Press this after you handed the file over; downloading it marks nothing. The page for a worker who leaves then lists the weeks without a mark.',
+  'payrollGiven.periodHint':
+    'Press this after you handed the file over. It marks every week that ends in this period. A week that runs on after it is marked with the next file.',
+  'payrollCheck.title': 'Try the codes with an example',
+  'payrollCheck.intro':
+    'Flie makes a file of one invented week, with three people who do not exist and every kind of hours. Have your payroll program or payroll office read it as a test, without paying anyone, before you send real hours.',
+  'payrollCheck.which': 'Which codes?',
+  'payrollCheck.form': 'The codes in the form above, not saved yet',
+  'payrollCheck.broken':
+    'Flie’s own example does not add up. Do not use this file; report the fault.',
+  'payrollCheck.shared':
+    'One code for several kinds: {codes}. Payroll cannot tell those hours apart by code.',
+  'payrollCheck.without':
+    'No code: {kinds}. These lines are in the file with an empty code. Leave it so if you never use them.',
+  'payrollCheck.download': 'Download the example file',
+  'payrollCheck.type':
+    'Then type the hours payroll read for each code, such as 36:32 or 36.53. Flie compares them and keeps nothing.',
+  'payrollCheck.row': '{code}: {hours} expected',
+  'payrollCheck.same': 'The same.',
+  'payrollCheck.different': 'Different. Check this code with your payroll office.',
+  'payrollCheck.unreadable': 'Type hours such as 36:32 or 36.53.',
+  'payrollCheck.differs': 'Codes with other hours than the example: {count}.',
+  'payrollCheck.allSame': 'Payroll read every code as in the example.',
+  'payrollCheck.progress': '{done} of {total} compared and the same.',
+  'payrollCheck.wholeDay':
+    'A whole day of leave is 24:00 in the file, with “yes” in the column whole_day. If payroll reads it as 24 hours to pay, ask your payroll office how it wants whole days.',
+  'payrollCheck.limits':
+    'The example shows whether the codes and hours arrive. It does not show whether the pay is right.',
   'payroll.mappingTitle': 'Payroll mapping',
   'payroll.mappingIntro':
     "Enter the code your payroll provider uses for each kind of hours; Flie knows no provider's codes. A saved version never changes: to change a code, save a new version from a later Monday.",
@@ -7983,6 +8029,8 @@ export const pagesEn = {
   'invoices.statement.copy':
     'Copy the text to the note on the invoice. When in doubt, ask your accountant.',
   'invoiceVat.title': 'VAT treatment per line',
+  'invoiceVat.before':
+    'What invoice {number} of {date} to this customer shows is filled in already. Check that it still holds.',
   'invoiceVat.intro':
     'Answer the questions about the customer, the building and the work. Flie suggests a treatment for each line; you confirm it or choose another.',
   'invoiceVat.choose': 'Choose',
@@ -9401,8 +9449,40 @@ export const pagesEn = {
   'teamWork.proof.declared': 'Declaration of works: {reference}',
   'teamWork.proof.notRequired': 'Recorded as not required: {reason}',
   'teamWork.proof.none': 'No proof recorded. Add the declaration on the site’s page.',
+  'teamWork.statement.title': 'Statement for the temporary agency',
+  'teamWork.statement.hint':
+    'The agency asks for the exemption for its workers itself. After the work it needs a statement from you, and must have it before it uses the exemption in its return. It holds only team work you confirmed above. Untick what does not belong on it.',
+  'teamWork.statement.warning':
+    'Sign only what you can prove, such as who worked with whom on which task, and keep that proof. You also need a written agreement with the agency about the exemption. It must say who pays the damage when you stated team work and cannot prove it. Flie does not check whether that agreement exists.',
+  'teamWork.statement.line': '{date}, {name}, {site}: {hours} hours, {task}',
+  'teamWork.statement.unclear':
+    'Not ticked: without the agency’s worker, fewer than two of your own people were in this team. No text says whether that counts. Ask your payroll office or the agency before you tick it.',
+  'teamWork.statement.nothing': 'No confirmed team work of this agency’s workers in this month.',
+  'teamWork.statement.waiting': 'Hours in weeks that are not approved are not on it: {names}.',
+  'teamWork.statement.noProof':
+    'No declaration of works, or reason why none is needed, is recorded for: {sites}. The agency needs that proof per site.',
+  'teamWork.statement.none': 'no declaration of works stated',
+  'teamWork.statement.paper': 'Statement on work in a team in immovable property on location',
+  'teamWork.statement.between': 'From {company} to {agency}, for {month}.',
+  'teamWork.statement.declares':
+    '{company} has established that these temporary agency workers actually carried out the work below at our company, in a team, as work in immovable property on location in the sense of art. 275/5, § 5 of the Income Tax Code 1992. The work has been done.',
+  'teamWork.statement.date': 'Date',
+  'teamWork.statement.worker': 'Agency worker',
+  'teamWork.statement.site': 'Site',
+  'teamWork.statement.task': 'Shared task',
+  'teamWork.statement.hours': 'Hours',
+  'teamWork.statement.total':
+    '{name}: {team} hours in a team on site, of {total} hours recorded at our company this month through this agency.',
+  'teamWork.statement.totalWaiting':
+    'Some hours of this month are not approved yet and are not counted.',
+  'teamWork.statement.proof':
+    '{company} confirms that it is able to provide the proof that the conditions for working in a team in immovable property on location are met for this work.',
+  'teamWork.statement.made': 'Made on {date}.',
+  'teamWork.statement.sign': 'Name and signature for {company}:',
+  'teamWork.statement.source':
+    'Income Tax Code 1992, art. 275/5, § 5; royal decree implementing the Code, art. 95 4/2, for pay from 1 January 2025. The decree sets no form and does not name a signature; Flie adds one. The tax office’s 2021 circular counts the third of the hours per company the worker is sent to, so the total here is only for your company. An AI reading; no lawyer checked it. Flie keeps and sends no statement.',
   'teamWork.agency':
-    'For agency workers, the agency asks for the exemption. They are not in this list.',
+    'For agency workers, the agency asks for the exemption. They are not in this list; the statement the agency needs appears on this page when it has workers here in the month.',
   'teamWork.source':
     'Income Tax Code 1992, art. 275/5, § 5; royal decree implementing the Code, annex IIIter, V/3; Antwerp Court of Appeal, 6 May 2025, 2023/AR/1570. Not checked by a specialist. The minimum hourly wage of €17.64 is for 2026 and must not be used for 2027: that amount is adjusted on 1 January to the September health index and is not published yet.',
   'choices.customerPayments.title': 'Payments by customers',
@@ -12340,7 +12420,7 @@ export const pagesEn = {
     'Your administrator must first set the key that encrypts files. Until then nothing can be added here.',
   'documents.none': 'No documents yet.',
   'documents.hint':
-    'Data sheets of products, plans as built and maintenance manuals. Only administrators see them, and a customer only the ones you share.',
+    'Data sheets of products, plans as built, maintenance manuals and the safety coordinator’s post-intervention file. Only administrators see them, and a customer only the ones you share.',
   'documents.kind': 'What it is',
   'documents.kind.product': 'Product document',
   'documents.kind.as-built': 'As-built document',
@@ -12351,7 +12431,8 @@ export const pagesEn = {
   'documents.name': 'Name of the document',
   'documents.nameHint': 'For example the product, or what the plan shows.',
   'documents.file': 'File',
-  'documents.fileHint': 'A PDF or a photo, at most 5 MB. It is stored encrypted.',
+  'documents.fileHint':
+    'A PDF or a photo, at most 5 MB. It is stored encrypted. Add a larger file in parts.',
   'documents.photo': 'Photo',
   'documents.add': 'Add document',
   'documents.added': 'Document added.',
@@ -12378,6 +12459,74 @@ export const pagesEn = {
     'The photos, with the name and signature on the paper. They are stored encrypted, and deleted with your old records or after five years. If you switch this off, nobody can open them any more and they go only after that time. Remove them first if they must go sooner.',
   'choices.signedPaperPhotos.law':
     'The Code on well-being at work asks for a written fire permission, not for a photo of it. Keep the paper as well. An AI reading; no lawyer checked it.',
+  'handover.state.not-received': 'Not received',
+  'documents.kind.post-intervention': 'Post-intervention file of the safety coordinator',
+  'safety.kind.asbestos-training': 'Asbestos removal, basic training (32 hours)',
+  'safety.kind.asbestos-simple-training': 'Asbestos, simple operations only (8 hours)',
+  'safety.kind.asbestos-refresher': 'Asbestos, yearly refresher (8 hours)',
+  'safety.asbestosYear':
+    'The refresher is yearly, so Flie fills in one year; change it if the certificate says otherwise. Whoever misses a refresher follows the basic training again (Code of well-being at work, arts. VI.3-67 and VI.3-68). The organiser must be on the list of the FPS Employment. An AI reading; no lawyer checked it.',
+  'ready.code.asbestos-notice':
+    'Your own asbestos removal at {site} has no notice to the labour inspectorate recorded. It goes at the latest 15 calendar days before the start (Code of well-being at work, art. VI.3-27, § 2). An AI reading; no lawyer checked it.',
+  'ready.code.asbestos-notice-short':
+    'The notice for your own asbestos removal at {site} went less than 15 calendar days before the start it states, and no written agreement of the inspectorate is recorded (Code of well-being at work, art. VI.3-27, § 2). An AI reading; no lawyer checked it.',
+  'ready.code.asbestos-notice-moved':
+    'The notice for your own asbestos removal at {site} states another start than the planned day. The inspectorate must hear of a change, with the reason, as soon as possible (Code of well-being at work, art. VI.3-27, § 2). An AI reading; no lawyer checked it.',
+  'ready.code.asbestos-training':
+    'Your company removes asbestos at {site} and no training for that work is recorded. Whoever does it needs the training first: check it, or give the task to someone trained (Code of well-being at work, art. VI.3-67). An AI reading; no lawyer checked it.',
+  'ready.code.asbestos-refresher':
+    'Your company removes asbestos at {site} and the recorded asbestos training has ended. Whoever misses the yearly refresher follows the basic training again before doing this work (Code of well-being at work, art. VI.3-68). An AI reading; no lawyer checked it.',
+  'officeReminder.asbestosNotice':
+    'Asbestos removal “{title}” on {start}: tell the labour inspectorate by {last}',
+  'officeReminder.asbestosNoticeLate':
+    'Asbestos removal “{title}” on {start}: no notice recorded, and its last day was {last}',
+  'officeReminder.asbestosNoticeMoved':
+    'Asbestos removal “{title}” is now on {start}: tell the labour inspectorate about the change',
+  'officeReminder.asbestosNoticesMore': '{count} more asbestos removals with an open notice',
+  'officeReminder.asbestosTraining':
+    '{count} workers whose asbestos training ends soon or has ended',
+  'officeReminder.asbestosTraining.one': '1 worker whose asbestos training ends soon or has ended',
+  'choices.asbestosRemoval.title': 'Asbestos you remove yourself',
+  'choices.asbestosRemoval.question': 'Does your company remove asbestos itself?',
+  'choices.asbestosRemoval.on':
+    'Yes: follow the notice and the trainings. This also needs “Asbestos: ask before each job”.',
+  'choices.asbestosRemoval.what':
+    'On the asbestos page of a work order: whether it is your own removal, the last day for the notice to the labour inspectorate and the notice you sent. The Ready to start check and the Overview show an open notice and people without a valid training. Switching this off deletes nothing.',
+  'choices.asbestosRemoval.law':
+    'Code of well-being at work, arts. VI.3-27, VI.3-28, VI.3-67 and VI.3-68. Flie sends no notice, checks no approval and stops no work. An AI reading; no lawyer checked it.',
+  'asbestosRemoval.title': 'Your own asbestos removal',
+  'asbestosRemoval.off':
+    'Your company does not record its own asbestos removal. An administrator can switch it on under Company choices.',
+  'asbestosRemoval.method': 'Do you remove asbestos yourself on this job?',
+  'asbestosRemoval.methodHint':
+    'Simple operations are the ones listed in the Code of well-being at work, annex VI.3-2, A.',
+  'asbestosRemoval.method.none': 'No, or not known',
+  'asbestosRemoval.method.simple': 'Yes, simple operations only',
+  'asbestosRemoval.method.other': 'Yes, with another technique',
+  'asbestosRemoval.lastDay':
+    'Planned for {start}: the notice to the labour inspectorate goes at the latest on {last}.',
+  'asbestosRemoval.sentOn': 'Notice sent on',
+  'asbestosRemoval.startOn': 'Start stated in the notice',
+  'asbestosRemoval.startHint': 'If the work moves, tell the inspectorate, then change this day.',
+  'asbestosRemoval.reference': 'Reference of the notice (optional)',
+  'asbestosRemoval.agreedOn': 'Written agreement for urgent work on (optional)',
+  'asbestosRemoval.agreedHint':
+    'Urgent work may start sooner only with the inspectorate’s written agreement.',
+  'asbestosRemoval.sent': 'Notice sent on {date}.',
+  'asbestosRemoval.notSent': 'No notice recorded.',
+  'asbestosRemoval.issue.missing': 'No notice is recorded yet.',
+  'asbestosRemoval.issue.late':
+    'No notice is recorded and its last day has passed. Move the work, or ask the inspectorate for a written agreement if it is urgent.',
+  'asbestosRemoval.issue.short':
+    'The notice went less than 15 calendar days before the start it states, and no written agreement is recorded.',
+  'asbestosRemoval.issue.moved':
+    'The notice states {start}, not the planned day. Tell the inspectorate of the change, with the reason, as soon as possible.',
+  'asbestosRemoval.before':
+    'Consult the committee, or else the workers, before the notice goes. Give a copy to the employer at the place, and tell your prevention advisers.',
+  'asbestosRemoval.training':
+    'Whoever does the work has followed the basic training, and the refresher every year. Record both in the Dossier.',
+  'asbestosRemoval.source':
+    'Code of well-being at work, arts. VI.3-27, VI.3-28, VI.3-67 and VI.3-68. Flie sends nothing and does not say that the work may start. An AI reading; no lawyer checked it.',
   'choices.publicSiteEvents.title': 'Events on public works, recorded on site',
   'choices.publicSiteEvents.question':
     'May supervisors record on site what may cost time or money on public works?',
@@ -12566,6 +12715,8 @@ export const pagesEn = {
   'letterMail.error.mail-not-configured': 'This installation has no e-mail service.',
   'letterMail.error.site-archived': 'This site is archived.',
   'letterMail.error.not-waiting': 'This version of the quotation no longer waits for an answer.',
+  'letterMail.error.not-renewing':
+    'This contract no longer renews by itself, or the last day to object has passed.',
   'letterMail.error.disputed': 'The customer disputes this invoice, so no reminder goes out.',
   'letterMail.error.nothing-open': 'Nothing is open on this invoice.',
   'letterMail.error.too-many-records': 'This invoice has no room for another entry.',
@@ -12603,7 +12754,7 @@ export const pagesEn = {
   'choices.letterMails.off': 'No: the office prints or copies them',
   'choices.letterMails.on': 'Yes: an administrator checks each letter and presses send',
   'choices.letterMails.what':
-    'The invitation to look at the street, the papers about a complaint, the reminder of an invoice and the question about a quotation. Per letter Flie keeps the address, the text, the day and whether it was sent. Only administrators see it. It goes with the record it is about, and reminders and invitations also after the years chosen for payments and for photos of the street. Nothing goes out by itself, and only when this installation can send e-mail. If you choose No later, the letters are hidden, not deleted.',
+    'The invitation to look at the street, the papers about a complaint, the reminder of an invoice, the question about a quotation and the reminder that a maintenance contract renews. Per letter Flie keeps the address, the text, the day and whether it was sent. Only administrators see it. It goes with the record it is about, and reminders and invitations also after the years chosen for payments and for photos of the street. Nothing goes out by itself, and only when this installation can send e-mail. If you choose No later, the letters are hidden, not deleted.',
   'choices.letterMails.law':
     'No law asks for this. A consumer’s first reminder may go by e-mail: the fourteen days then start the day after it was sent (art. XIX.2, Economic Law Code). An AI reading; no lawyer checked it.',
   'choices.letterMails.link': 'Open quotations without an answer',

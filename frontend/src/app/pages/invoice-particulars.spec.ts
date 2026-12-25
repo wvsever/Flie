@@ -79,6 +79,7 @@ function draft(
     credited: null,
     creditNotes: [],
     earlierDocuments: [],
+    vatBefore: null,
     ...over,
   };
 }

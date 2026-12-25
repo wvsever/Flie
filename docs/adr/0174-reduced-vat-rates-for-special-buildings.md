@@ -45,7 +45,7 @@ Two AI reviews compared the rules and the words with the texts: [first](../legal
 
 ## Not in this slice
 
-One price for a hybrid heating system; answers remembered across a project's invoices; the invoice statement for an owner who lets a building to an institution for people with a disability.
+One price for a hybrid heating system; the invoice statement for an owner who lets a building to an institution for people with a disability.
 
 For an accountant: fossil heating at 12% in a public home or care building of ten years; demolition alone of a school or social home; whether a lease that ends on 31 December itself is long enough.
 

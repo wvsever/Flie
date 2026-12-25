@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-ecb35597-ff31-4b7a-83db-3ec386e5ba04",
+  "kind": "financial",
+  "title": "Flemish Energy Decision, art. 7.1.1 §2, fifth paragraph: for building improvement the support ceiling can be 20 percentage points higher for small enterprises and 10 percentage points higher for medium-sized enterprises",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-0adcc1c07d759bae56b9c51c",
+      "versionId": "1508312",
+      "versionStart": "2024-07-05",
+      "versionEnd": "",
+      "quote": "§2. In afwijking van artikel 8.7.2, § 2, eerste en tweede lid van het Energiedecreet van 8 mei 2009, kunnen de tegemoetkomingen voor de verbetering van de energie- en milieuprestaties van gebouwen die ter uitvoering van titel VIII van het voormelde decreet worden toegekend maximaal 30% van de in aanmerking komende kosten bedragen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-0adcc1c07d759bae56b9c51c",
+      "versionId": "1508312",
+      "versionStart": "2024-07-05",
+      "versionEnd": "",
+      "quote": "De steunintensiteit kan voor de verbetering van de energie- en milieuprestaties van gebouwen met 20 procentpunten worden verhoogd voor steun aan kleine ondernemingen of met 10 procentpunten voor steun aan middelgrote ondernemingen."
+    }
+  ],
+  "actor": {
+    "text": "Authority that grants support to an enterprise under title VIII of the Energy Decree",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "May raise the support percentage by 20 percentage points for a small enterprise or by 10 percentage points for a medium-sized enterprise.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "The support is granted under title VIII of the Energy Decree for improving the energy and environmental performance of buildings.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The enterprise that receives the support is small or medium-sized.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "20 percentage points more for small enterprises.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "10 percentage points more for medium-sized enterprises.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "The text says \"can\": the increase is a possibility for the authority, not a right of the enterprise. The text gives no such increase for large enterprises.",
+    "This is a ceiling for the authority, not a premium that an enterprise can claim. The rules of each support scheme set the real amount and conditions (article 8.7.1). Other energy premiums, outside title VIII, have their own rules.",
+    "Size classes (article 1.1.3 of the Energy Decree): small is fewer than 50 employees and an annual turnover or balance sheet total of at most 10 million euro (75°); medium-sized is fewer than 250 employees and an annual turnover of at most 50 million euro or a balance sheet total of at most 43 million euro (86°); both must also be independent. Every other enterprise is large (62°).",
+    "The text does not say whether this increase can be combined with the other increases of §2, or whether it can also be added to the lower ceilings of the second and third paragraphs. This is UNKNOWN.",
+    "Article 8.7.4 makes the Government limit support so that, together with public support under other rules, it stays within the maxima of article 8.7.2. The text does not say in so many words that the adapted maxima of the Energy Decision count here.",
+    "The start date is the version date of the archived Codex Vlaanderen text of the Energy Decision. A later Codex copy, for the version valid on 7 January 2027, shows the same article from 5 July 2024 with no end date. The act that set this version was not checked.",
+    "Split on 24 December 2026 from lk-5047a878-bea0-4798-b485-61fed7cef489; this record states only the increase of 20 percentage points for small and 10 for medium-sized enterprises.",
+    "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+  ],
+  "authorityType": "LEGISLATION",
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-07-05",
+      "evidenceIds": ["e2"],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 7.1.1 of the Energy Decision, the latest version start among the quoted passages. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived text shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  },
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-5047a878-bea0-4798-b485-61fed7cef489",
+      "evidenceIds": ["e2"],
+      "note": "Atomic successor: the increase of 20 percentage points for small and 10 for medium-sized enterprises."
+    }
+  ],
+  "review": null
+}

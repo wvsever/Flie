@@ -216,27 +216,24 @@ describe('confirmedEarlier', () => {
 
 describe('knownAnswers', () => {
   it('reads the customer and the building from lines confirmed before', () => {
-    const vat = (treatment: VatTreatment) => ({
-      vat: { treatment, rulesVersion: 1, confirmedAt: '2026-12-24T09:00:00Z' },
-    });
-    expect(knownAnswers([{ vat: null }, vat('renovation')])).toEqual({
+    expect(knownAnswers(['renovation'])).toEqual({
       customer: 'end-user',
       job: null,
       special: null,
     });
-    expect(knownAnswers([vat('adapted-home')])).toEqual({
+    expect(knownAnswers(['adapted-home'])).toEqual({
       customer: null,
       job: 'special',
       special: 'adapted',
     });
     // Two kinds of building share this one.
-    expect(knownAnswers([vat('public-housing')])).toEqual({
+    expect(knownAnswers(['public-housing'])).toEqual({
       customer: null,
       job: 'special',
       special: null,
     });
-    expect(knownAnswers([vat('normal'), vat('reverse-charge')]).customer).toBe('returns');
-    expect(knownAnswers([vat('normal')])).toEqual({ customer: null, job: null, special: null });
+    expect(knownAnswers(['normal', 'reverse-charge']).customer).toBe('returns');
+    expect(knownAnswers(['normal'])).toEqual({ customer: null, job: null, special: null });
   });
 });
 

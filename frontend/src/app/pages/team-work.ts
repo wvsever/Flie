@@ -31,6 +31,8 @@ import { localToday, shiftDays } from '../shared/today';
 import type { Apprentice } from './apprentice-rules';
 import { learnersOn, type Learners, type StudentList } from './team-learners';
 import { TeamWorkCard, type TeamAnswer } from './team-work-card';
+import { TeamWorkStatement } from './team-work-statement';
+import { agencyStatements } from './team-work-statement-rules';
 
 const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'choice-off': 'teamWork.off',
@@ -47,7 +49,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
  */
 @Component({
   selector: 'flie-team-work',
-  imports: [RouterLink, TeamWorkCard],
+  imports: [RouterLink, TeamWorkCard, TeamWorkStatement],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -243,6 +245,18 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
               </ul>
             </section>
           }
+
+          @if (statements().length > 0) {
+            <section class="card" aria-labelledby="team-statements">
+              <h2 id="team-statements">{{ i18n.t('teamWork.statement.title') }}</h2>
+              <p class="small">{{ i18n.t('teamWork.statement.hint') }}</p>
+              <p class="notice small" role="note">{{ i18n.t('teamWork.statement.warning') }}</p>
+              @for (statement of statements(); track statement.agencyId) {
+                <flie-team-work-statement [data]="data" [statement]="statement" />
+              }
+              <p class="muted small">{{ i18n.t('teamWork.statement.source') }}</p>
+            </section>
+          }
         }
       }
       <p class="muted small">{{ i18n.t('teamWork.agency') }}</p>
@@ -284,6 +298,12 @@ export class TeamWork implements OnInit {
   protected readonly sites = computed(() => {
     const used = new Set(this.rows().flatMap((row) => row.siteIds));
     return (this.data()?.sites ?? []).filter((site) => used.has(site.worksiteId));
+  });
+
+  /** One statement per temporary agency with a worker in the month. */
+  protected readonly statements = computed(() => {
+    const data = this.data();
+    return data === null ? [] : agencyStatements(data);
   });
 
   ngOnInit(): void {

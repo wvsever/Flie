@@ -16,6 +16,7 @@ const COLUMN = {
   'after-sales': 'file_id',
   'payment-reminder': 'invoice_id',
   'quotation-question': 'revision_id',
+  'contract-renewal': 'contract_id',
 } as const satisfies Record<LetterKind, string>;
 
 const NO_INVOICE = '0 AS disputed, 0 AS askableCents, 0 AS entries';
@@ -31,6 +32,10 @@ const FACTS: Readonly<Record<LetterKind, string>> = {
     FROM invoices i WHERE i.id = ? AND i.kind = 'invoice' AND i.state = 'issued'`,
   'quotation-question': `SELECT NOT (r.state = 'in-review' AND ${UNANSWERED}) AS closed,
       ${NO_INVOICE} FROM quotation_revisions r WHERE r.id = ?`,
+  // Only while it renews by itself and the customer can still object.
+  'contract-renewal': `SELECT c.renewal_months IS NULL OR c.ended_on IS NOT NULL
+      OR COALESCE(c.object_by, c.ends_on) < ?2 AS closed, ${NO_INVOICE}
+    FROM maintenance_contracts c WHERE c.id = ?1`,
 };
 
 /** The project of an invoice or a quotation version; only those have one customer. */
@@ -47,6 +52,7 @@ interface Row {
   file_id: string | null;
   invoice_id: string | null;
   revision_id: string | null;
+  contract_id: string | null;
   recipient: string;
   subject: string;
   body: string;
@@ -84,17 +90,32 @@ export class D1LetterMailStore implements LetterMailStore {
     private readonly newId: () => string = () => crypto.randomUUID(),
   ) {}
 
-  async facts(kind: LetterKind, subjectId: string): Promise<LetterFacts | null> {
-    const row = await this.db.prepare(FACTS[kind]).bind(subjectId).first<{
-      closed: number;
-      disputed: number;
-      askableCents: number;
-      entries: number;
-    }>();
+  async facts(kind: LetterKind, subjectId: string, on: LocalDate): Promise<LetterFacts | null> {
+    const values = kind === 'contract-renewal' ? [subjectId, on] : [subjectId];
+    const row = await this.db
+      .prepare(FACTS[kind])
+      .bind(...values)
+      .first<{
+        closed: number;
+        disputed: number;
+        askableCents: number;
+        entries: number;
+      }>();
     return row === null ? null : { ...row, closed: row.closed === 1, disputed: row.disputed === 1 };
   }
 
   async suggested(kind: LetterKind, subjectId: string, on: LocalDate): Promise<string | null> {
+    // A contract's customer is typed text, so only an earlier letter about it says the address.
+    if (kind === 'contract-renewal') {
+      const last = await this.db
+        .prepare(
+          `SELECT recipient FROM letter_mails WHERE contract_id = ? AND state = 'sent'
+           ORDER BY created_at DESC LIMIT 1`,
+        )
+        .bind(subjectId)
+        .first<{ recipient: string }>();
+      return last?.recipient ?? null;
+    }
     const project = PROJECT[kind];
     if (project === undefined) return null;
     // The last letter about the same project, or else its only customer with access today.
@@ -214,6 +235,23 @@ export class D1LetterMailStore implements LetterMailStore {
             `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
              SELECT ?1, ?2, 'invoice.payment-entry-added', 'invoice', ?3, ?4,
                json_object('kind', 'reminder') WHERE changes() = 1`,
+          )
+          .bind(this.newId(), actorId, value.subjectId, value.updatedAt),
+      );
+    if (value.kind === 'contract-renewal' && value.state === 'sent')
+      // The day the customer was reminded (BC76, ADR 0132); an earlier day stays, it counts first.
+      statements.push(
+        this.db
+          .prepare(
+            `UPDATE maintenance_contracts SET reminded_on = ?2, version = version + 1, updated_at = ?3
+             WHERE changes() = 1 AND id = ?1 AND reminded_on IS NULL AND renewal_months IS NOT NULL`,
+          )
+          .bind(value.subjectId, value.writtenOn, value.updatedAt),
+        this.db
+          .prepare(
+            `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+             SELECT ?1, ?2, 'maintenance-contract.updated', 'maintenance-contract', ?3, ?4, '{}'
+             WHERE changes() = 1`,
           )
           .bind(this.newId(), actorId, value.subjectId, value.updatedAt),
       );

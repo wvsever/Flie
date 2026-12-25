@@ -31,6 +31,14 @@ test('an administrator records an acceptance and asks a deposit back', async ({ 
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('.paper-doc')).toBeVisible();
   await expect(page.getByRole('heading', { level: 1 })).toBeHidden();
+  // However long the rest of the page is, no blank pages follow the paper.
+  await page.evaluate(() => {
+    const filler = document.createElement('div');
+    filler.style.height = '5000px';
+    document.querySelector('main')?.append(filler);
+  });
+  const pdf = (await page.pdf({ format: 'A4' })).toString('latin1');
+  expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
   await page.emulateMedia({ media: 'screen' });
 
   await page.getByRole('link', { name: 'Money held back and guarantees' }).click();

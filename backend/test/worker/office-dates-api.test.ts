@@ -46,9 +46,12 @@ async function choose(choices: Record<string, unknown>): Promise<void> {
   await made('PUT', '/company-choices', { ...current, ...choices });
 }
 const reminders = async () =>
-  json<{ productsToComplete: number; trainingsEnding: number }>(
-    await call('/api/v1/office-reminders', { cookie: admin }),
-  );
+  json<{
+    productsToComplete: number;
+    trainingsEnding: number;
+    asbestosNotices: { title: string; moved: boolean }[];
+    asbestosTrainings: number;
+  }>(await call('/api/v1/office-reminders', { cookie: admin }));
 
 async function product(over: Record<string, unknown> = {}): Promise<string> {
   const id = crypto.randomUUID();
@@ -121,6 +124,62 @@ describe('hazardous products and trainings on the Overview (BC49)', () => {
     expect((await reminders()).trainingsEnding).toBe(1);
     await env.DB.prepare('UPDATE workers SET active = 0 WHERE id = ?').bind(bo).run();
     expect((await reminders()).trainingsEnding).toBe(0);
+  });
+});
+
+describe('own asbestos removal on the Overview (BC48, ADR 0198)', () => {
+  const removal = async (title: string, ahead: number, start?: number): Promise<string> => {
+    const id = crypto.randomUUID();
+    await made('POST', `/worksites/${HARBOUR}/work-orders`, {
+      id,
+      title,
+      plannedOn: addDays(today, ahead),
+    });
+    await made('PUT', `/work-orders/${id}/asbestos-removal`, {
+      version: 0,
+      method: 'simple',
+      ...(start === undefined ? {} : { noticeSentOn: today, noticeStartOn: addDays(today, start) }),
+    });
+    return id;
+  };
+
+  it('names work without a notice four weeks ahead, and work that moved since', async () => {
+    await choose({ asbestosCheck: true, asbestosRemoval: true });
+    await removal('Too far', 30);
+    await removal('Soon', 29);
+    await removal('Told', 25, 25);
+    await removal('Moved', 40, 35);
+    const accepted = await removal('Accepted', 5);
+    await env.DB.prepare(
+      "UPDATE work_orders SET state = 'accepted', assignee_worker_id = ? WHERE id = ?",
+    )
+      .bind(workers[0], accepted)
+      .run();
+    expect((await reminders()).asbestosNotices).toMatchObject([
+      { title: 'Soon', moved: false },
+      { title: 'Moved', moved: true },
+    ]);
+    await choose({ asbestosRemoval: false });
+    expect(await reminders()).toMatchObject({ asbestosNotices: [], asbestosTrainings: 0 });
+  });
+
+  it('counts a worker whose training or refresher ends, one year without a last day', async () => {
+    const [an = '', bo = ''] = workers;
+    const trained = (workerId: string, kind: string, obtained: number, until: number | null) =>
+      made('POST', '/safety-qualifications', {
+        id: crypto.randomUUID(),
+        workerId,
+        kind,
+        obtainedOn: addDays(today, obtained),
+        validUntil: until === null ? null : addDays(today, until),
+      });
+    await trained(an, 'asbestos-training', -400, null);
+    await trained(bo, 'asbestos-simple-training', -10, 31);
+    expect((await reminders()).asbestosTrainings).toBe(0);
+    await choose({ asbestosCheck: true, asbestosRemoval: true });
+    expect((await reminders()).asbestosTrainings).toBe(1);
+    await trained(an, 'asbestos-refresher', -40, null);
+    expect((await reminders()).asbestosTrainings).toBe(0);
   });
 });
 

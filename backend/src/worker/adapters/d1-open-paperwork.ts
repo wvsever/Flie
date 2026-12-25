@@ -1,6 +1,8 @@
 import {
+  NOTICE_AHEAD_DAYS,
   RECEIPT_AFTER_DAYS,
   RECEIPT_UNTIL_DAYS,
+  type OpenNotice,
   type OpenRequest,
   type PaperworkFound,
   type SiteRemovals,
@@ -62,6 +64,25 @@ const OPEN = `SELECT
      GROUP BY q.worker_id
      HAVING MAX(COALESCE(q.valid_until, '9999-12-31')) <= date(?1, '+30 days'))
   ) AS trainingsEnding,
+  (SELECT json_group_array(json_object('workOrderId', id, 'title', title, 'plannedOn', planned_on,
+     'moved', moved)) FROM (
+     SELECT o.id, o.title, o.planned_on, r.notice_sent_on IS NOT NULL AS moved
+     FROM work_order_asbestos_removals r JOIN work_orders o ON o.id = r.work_order_id
+     JOIN worksites s ON s.id = o.worksite_id
+     WHERE r.method IS NOT NULL AND s.country = 'BE' AND o.state <> 'accepted'
+       AND o.planned_on >= ?1
+       AND ((r.notice_sent_on IS NULL AND o.planned_on <= date(?1, '+${String(NOTICE_AHEAD_DAYS)} days'))
+         OR r.notice_start_on <> o.planned_on)
+     ORDER BY o.planned_on, o.title COLLATE NOCASE, o.id LIMIT 100)
+  ) AS asbestosNotices,
+  (SELECT COUNT(*) FROM (
+     SELECT 1 FROM safety_qualifications q JOIN workers w ON w.id = q.worker_id
+     WHERE q.kind IN ('asbestos-training', 'asbestos-simple-training', 'asbestos-refresher')
+       AND q.withdrawn_on IS NULL AND w.active = 1
+     GROUP BY q.worker_id
+     -- A record without a last day counts one year: the refresher is yearly.
+     HAVING MAX(COALESCE(q.valid_until, date(q.obtained_on, '+1 year', '-1 day'))) <= date(?1, '+30 days'))
+  ) AS asbestosTrainings,
   (SELECT draft_settings FROM privacy_papers WHERE id = 1) AS draft`;
 
 /** The two statements, for a batch with the caller's own: the nightly run counts its calls. */
@@ -87,6 +108,10 @@ export function readPaperwork(
     contractDates: Number(row['contractDates'] ?? 0),
     productsToComplete: Number(row['productsToComplete'] ?? 0),
     trainingsEnding: Number(row['trainingsEnding'] ?? 0),
+    asbestosNotices: (
+      parse('asbestosNotices') as (Omit<OpenNotice, 'moved'> & { moved: number })[]
+    ).map((order) => ({ ...order, moved: order.moved === 1 })),
+    asbestosTrainings: Number(row['asbestosTrainings'] ?? 0),
     draft: typeof row['draft'] === 'string' ? (JSON.parse(row['draft']) as PrivacySettings) : null,
     holds: readHolds(holds?.results[0] as Record<string, number> | undefined),
   };
