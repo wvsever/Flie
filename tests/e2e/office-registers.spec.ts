@@ -77,6 +77,17 @@ test('a hired machine, and things handed to a worker once the company turns it o
   await expect(page.locator('[data-tool-places]')).toContainText('no site or vehicle, entered on');
   await expectNoAxeViolations(page);
 
+  // From a site's page: what the office recorded there.
+  await page.goto('/sites');
+  await page
+    .getByRole('link', { name: /Harbour Lane/ })
+    .first()
+    .click();
+  await page.getByRole('link', { name: 'Tools on this site' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tools on this site');
+  await expect(page.getByText('The office recorded no tool at this site.')).toBeVisible();
+  await expectNoAxeViolations(page);
+
   await page.goto('/worker-items');
   await page.getByRole('link', { name: 'Company choices' }).click();
   const card = page.getByRole('region', { name: 'Things handed to workers' });

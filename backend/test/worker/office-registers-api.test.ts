@@ -565,6 +565,39 @@ describe('tools and things handed to workers', () => {
     expect(await count('tool_places')).toBe(0);
   });
 
+  it('shows a site its tools, without the hire company, cost or papers', async () => {
+    await add('/tools', {
+      ...HIRED,
+      worksiteId: HARBOUR,
+      dayCostCents: 14_500,
+      hireEndsOn: addDays(today, 3),
+    });
+    await add('/tools', DRILL);
+    await add('/tools', { ...DRILL, worksiteId: HARBOUR, goneOn: today });
+    const path = `/worksites/${HARBOUR}/tools`;
+    const seen = await api('GET', path, undefined, supervisor);
+    expect(seen.status).toBe(200);
+    const { tools } = await json<{ tools: Fields[] }>(seen);
+    expect(tools).toHaveLength(1);
+    expect(Object.keys(tools[0] ?? {}).sort()).toEqual([
+      'hireEndsOn',
+      'id',
+      'identifier',
+      'kind',
+      'name',
+      'nextInspectionOn',
+      'placedOn',
+    ]);
+    expect((await api('GET', path)).status).toBe(200);
+    expect((await api('GET', path, undefined, employee)).status).toBe(403);
+    // A site this supervisor does not lead, and one that does not exist, look the same.
+    await env.DB.prepare('DELETE FROM assignments WHERE worksite_id = ?').bind(HARBOUR).run();
+    for (const site of [HARBOUR, NOWHERE])
+      expect((await api('GET', `/worksites/${site}/tools`, undefined, supervisor)).status).toBe(
+        404,
+      );
+  });
+
   it('keeps the last fifty places of a tool', async () => {
     const drill = await add('/tools', DRILL);
     const sites = [HARBOUR, null];

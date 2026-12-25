@@ -20,9 +20,10 @@ interface Choices {
 }
 
 /**
- * On the site page: the ways to what stands there for the crew (BC80), and to the logs the company
- * switched on: pollution (BC84), signs on a site with a street permit (BC87) and pumping where the
- * Flemish rules may apply (BC88). Belgian sites only.
+ * On the site page: the ways to the tools recorded there (BC72), to what stands there for the crew
+ * (BC80), and to the logs the company switched on: pollution (BC84), signs on a site with a street
+ * permit (BC87) and pumping where the Flemish rules may apply (BC88). Outside Belgium only the
+ * tools.
  */
 @Component({
   selector: 'flie-site-log-links',
@@ -61,17 +62,27 @@ export class SiteLogLinks implements OnInit {
   private readonly permitted = signal(false);
 
   protected readonly links = computed(() => {
-    if (this.country() !== 'BE') return [];
+    const belgian = this.country() === 'BE';
     const { pollutionLog, signRounds, pumpingLog } = this.choices();
     const flemish = this.region() === null || this.region() === 'flanders';
     return [
-      { path: 'facilities', label: 'facilities.title', on: this.session.isAdmin() },
-      { path: 'pollution', label: 'pollution.title', on: pollutionLog === true },
-      { path: 'signs', label: 'signs.title', on: signRounds === true && this.permitted() },
-      { path: 'pumping', label: 'pumping.title', on: pumpingLog === true && flemish },
+      { path: 'tools', label: 'siteTools.title', on: true },
+      { path: 'facilities', label: 'facilities.title', on: belgian && this.session.isAdmin() },
+      { path: 'pollution', label: 'pollution.title', on: belgian && pollutionLog === true },
+      {
+        path: 'signs',
+        label: 'signs.title',
+        on: belgian && signRounds === true && this.permitted(),
+      },
+      { path: 'pumping', label: 'pumping.title', on: belgian && pumpingLog === true && flemish },
     ].filter(({ on }) => on) as readonly {
       readonly path: string;
-      readonly label: 'facilities.title' | 'pollution.title' | 'signs.title' | 'pumping.title';
+      readonly label:
+        | 'siteTools.title'
+        | 'facilities.title'
+        | 'pollution.title'
+        | 'signs.title'
+        | 'pumping.title';
     }[];
   });
 

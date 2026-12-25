@@ -238,6 +238,7 @@ export type RouteId =
   | 'tools.list'
   | 'tools.add'
   | 'tool.places'
+  | 'worksite.tools'
   | 'tool.update'
   | 'tool.remove'
   | 'workerItems.list'
@@ -1129,6 +1130,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/tools', methods: { GET: 'tools.list', POST: 'tools.add' } },
   { path: '/tools/:id', methods: { PUT: 'tool.update', DELETE: 'tool.remove' } },
   { path: '/tools/:id/places', methods: { GET: 'tool.places' } },
+  { path: '/worksites/:id/tools', methods: { GET: 'worksite.tools' } },
   { path: '/worker-items', methods: { GET: 'workerItems.list', POST: 'workerItems.add' } },
   { path: '/worker-items/:id', methods: { PUT: 'workerItem.update', DELETE: 'workerItem.remove' } },
   { path: '/damage-files', methods: { GET: 'damageFiles.list', POST: 'damageFiles.add' } },
