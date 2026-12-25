@@ -3219,3 +3219,12 @@ Original acquisition: [Actions run 51748974891](https://github.com/wvsever/Flie/
 | `breyne-act-1971-recopy-2026-12` | [Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act), Justel consolidated text, new copy with readable characters](https://www.ejustice.just.fgov.be/eli/wet/1971/07/09/1971070904/justel) | browser | LEGISLATION | VERIFIED | 38837 | `4ef78c9ae5dfc66e6e98cf50336c49ec829e285962455d012be1996bbc1dfa9d` |
 | `economic-law-code-2013-recopy-2026-12` | [Code of Economic Law of 28 February 2013, Justel consolidated text, new copy with readable characters, without the annex to book XIV and four images](https://www.ejustice.just.fgov.be/eli/wet/2013/02/28/2013A11134/justel) | browser | LEGISLATION | VERIFIED | 6686054 | `6844be59ba3f345f350f409604ddee0bd827b25046963be128ccca1990f21cc1` |
 | `royal-decree-2023-04-07-recopy-2026-12` | [Royal decree of 7 April 2023 on basic safety training for temporary or mobile construction sites, Justel text, new copy with readable characters](https://www.ejustice.just.fgov.be/eli/besluit/2023/04/07/2023201732/justel) | browser | LEGISLATION | VERIFIED | 23380 | `2f4e2c7f1a12624803609a5849b369b0f793da084910afe389d6ce9e25d67a72` |
+
+## Reviewed acquisition batch 2026-12-25 (run 51759607901)
+
+Original acquisition: [Actions run 51759607901](https://github.com/wvsever/Flie/actions/runs/51759607901). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `be-2011035991-gazette-article` | [Flemish decree of 18 November 2011 amending the Energy Decree of 8 May 2009 (energy performance of buildings), NUMAC 2011035991, original Dutch Gazette page: arts. 1 to 30, without the formula image in point 2.1.3 of the annex](https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2011-12-15&numac=2011035991) | browser | LEGISLATION | VERIFIED | 63653 | `733504de11f98c1203e66325cd2b83ced6c3f32b848bfa2796ef0542c270d218` |
+| `be-2025203331-gazette-article` | [Notice adapting on 1 January 2026 the wage amounts of the Employment Contracts Act of 3 July 1978 (art. 131), NUMAC 2025203331, original Dutch Gazette page](https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2025-11-13&numac=2025203331) | browser | LEGISLATION | VERIFIED | 11396 | `6208fcdcbbcb4076e76e25bdbba370311bcddbb98ee35dbfe4c41d18f14ff93e` |
