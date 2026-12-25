@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-7a6d1957-32b5-4f95-a53b-7299cb106de2",
   "kind": "financial",
-  "title": "Guarantee deposit for restoration equal to estimated execution cost or financial equivalent, forfeited if restoration is two years late",
+  "title": "Flemish framework enforcement decree art. 101 (only where the sector law includes it): guarantee deposit for restoration equal to estimated execution cost or financial equivalent, forfeited if restoration is two years late",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [],
   "evidence": [
@@ -35,6 +35,56 @@
       "versionStart": "2023-09-08",
       "versionEnd": "",
       "quote": "als het feitelijk herstel nog niet is uitgevoerd binnen twee jaar na de datum waarop het gerealiseerd moest zijn"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+      "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9",
+      "passageId": "p-d363b03852ad96e76f9a5866",
+      "versionId": "1483375",
+      "versionStart": "2023-09-08",
+      "versionEnd": "",
+      "quote": "Ook als Vlaamse regelgeving dit decreet van toepassing heeft gesteld conform artikel 3, zijn de artikelen van dit hoofdstuk alleen van toepassing wanneer de Vlaamse regelgeving dit uitdrukkelijk bepaalt, onder de voorwaarden die ze stelt."
+    },
+    {
+      "id": "e5",
+      "sourceId": "vcro-codex",
+      "sourceSha256": "ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad",
+      "passageId": "p-9b8a2950b6478c083df82c73",
+      "versionId": "1507044",
+      "versionStart": "2026-04-01",
+      "versionEnd": "",
+      "quote": "Het Kaderdecreet Vlaamse Handhaving van 14 juli 2023 is, met inbegrip van hoofdstuk 10, afdeling 3, 4, 6, 7, 8, 9, 10, 11, 12 en 13, van toepassing op de handhaving van alle misdrijven en inbreuken, vermeld in deze titel."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+      "passageId": "p-f57555692c3b45047a697455",
+      "versionId": "",
+      "versionStart": "2026-12-03",
+      "versionEnd": "",
+      "quote": "Het Kaderdecreet Vlaamse Handhaving van 14 juli 2023 is, met inbegrip van hoofdstuk 10, afdeling 2, 3, 4, 6, 7, 9, 10, 11, 12 en 13, van toepassing op deze titel"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-housing-codex-decree-2020-07-17",
+      "sourceSha256": "a3643875e10cbe56d973c420885d2429673f37b10875a6eda0eb36cf8e830a96",
+      "passageId": "p-b50f77895e7077a3ad721ea3",
+      "versionId": "1544699",
+      "versionStart": "2026-09-08",
+      "versionEnd": "",
+      "quote": "Het Kaderdecreet Vlaamse Handhaving van 14 juli 2023 is, met inbegrip van hoofdstuk 10, afdeling 4, 8 en 11,"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+      "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9",
+      "passageId": "p-e5e7c8d03e91042f982bc4cc",
+      "versionId": "1483390",
+      "versionStart": "2023-09-08",
+      "versionEnd": "",
+      "quote": "onverminderd de verplichting van de overtreder om tot dat herstel over te gaan."
     }
   ],
   "actor": {
@@ -45,12 +95,21 @@
     "text": "May require the offender to pay a guarantee deposit released only when restoration in kind is done (minus the authority's costs).",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Applies only where the sector regulation, besides being subject to the decree (art. 3), expressly includes chapter 10, section 11 (art. 86).",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "In the archived texts, art. 6.1.2 of the Flemish spatial planning code (VCRO), art. 16.1.1 § 2 of the DABM (environment) and art. 1.8 § 1 of the Flemish Housing Code (housing quality) include it.",
+      "evidenceIds": ["e5", "e6", "e7"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
-      "text": "Forfeited to the authority if restoration is not done within two years after the due date.",
-      "evidenceIds": ["e3"]
+      "text": "Forfeited to the restoration authority if restoration is not done within two years after the due date; the duty to restore continues.",
+      "evidenceIds": ["e3", "e8"]
     }
   ],
   "quantities": [
@@ -63,6 +122,7 @@
     "Research package(s) rq-d64a1211036631394c2001701637275f, rq-58bd8f6fb4582a80ba4490a0b73a7a02. Sources: archived Justel consolidated Dutch text of the Flemish framework decree of 14 July 2023 on the enforcement of Flemish regulation (Kaderdecreet Vlaamse Handhaving; decree, LEGISLATION; title block: published 29 August 2023, in force 8 September 2023, text updated to 12 June 2026; U+FFFD characters kept as extracted) and, where cited, the Codex Vlaanderen consolidated JSON of the same decree (publisher article-version IDs and dates are metadata, not verified). Passages headed 'TOEKOMSTIG RECHT' in Justel carry the amendments of the decree of 5 June 2026 with entry into force 8 September 2026 per their footnotes.",
     "Scope: under article 3 the decree applies to a body of Flemish regulation only where a decree declares it applicable (arts. 25, 26 and 84 apply to all Flemish regulation; arts. 4, 6 and 77-83 when the Flemish Government so decides). Which Flemish rules relevant to construction companies (environment, spatial planning, soil, waste, energy, heritage) have been brought under it was not checked.",
     "Article 101.",
+    "LR5 improvement 2026-12-25: the condition of art. 86 and the continuing duty to restore after forfeiture added.",
     "Current applicability and effective period are unverified beyond the archived footnotes and Codex version dates; check the authentic publication, the implementing decrees and the sectoral decree that declares this framework applicable. No executable rule; empty collections do not imply absence."
   ],
   "review": null

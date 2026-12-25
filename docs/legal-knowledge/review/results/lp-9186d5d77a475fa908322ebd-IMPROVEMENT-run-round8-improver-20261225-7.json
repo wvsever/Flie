@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9186d5d77a475fa908322ebd",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round8-improver-20261225-7",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0f458f5cee59eea059bbbd784f8c29a815447811",
+  "startedAt": "2026-12-25T19:10:27Z",
+  "completedAt": "2026-12-25T19:11:18Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29"
+    },
+    {
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "sourceSha256": "00b046d361889269e48e7089b6c2d0f25717029a7bb9e4b82a7c174ddddf9b70"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c"
+    },
+    {
+      "sourceId": "flemish-social-supervision-amendment-decree-2023-10-27",
+      "sourceSha256": "2fa760e1b1d3c1cd3e244bd98d24ee6b2c32d4681bdd5571a4d5f5cb9e14211b"
+    },
+    {
+      "sourceId": "foreign-workers-act-1999",
+      "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189"
+    }
+  ],
+  "assigned": [
+    "lk-57e1a3a2-5525-411d-97b4-b0a0b9bcf89c",
+    "lk-78833604-b92c-4bea-bb04-d39e7627f509"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-57e1a3a2-5525-411d-97b4-b0a0b9bcf89c",
+      "inputSha256": "d36db45d03386d6c779029014893dfd81e170c057c51913e37a95a3b09bbb284",
+      "outputSha256": "2bd9bd4e5ab0a94305253c6adf4fd533076e86ca07c67c085ac0613abc2bca4d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round8-20261225-i f1] The title limits the duty to the case where the employer itself ends the contract ('when it ends the contract ... or significantly changes the working conditions'). Art. 9, § 1 of the Flemish decree is not limited in that way: point 1° says 'bij verbreking van de arbeidsovereenkomst' and point 2° 'bij elke betekenisvolle wijziging', without naming who ends or changes. Read as written, a contract ended by the worker also has to be notified within 15 calendar days. Only the penalty provisions (Flemish art. 12, § 1, second paragraph of the Act; art. 13/2, § 2 of the social supervision decree) are limited to the employer that itself ends the contract or makes the change. The title carries that penalty limit into the duty and contradicts the action claim, which correctly says 'when the employment contract is ended'. A reader of the title would not notify when the worker resigns. The title also leaves out that the change must be one that can affect the validity of the authorisation (point 2°).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e9"],
+          "proposedCorrection": "Title: 'Employer must notify the Flemish authority within 15 calendar days when the contract of a work-authorised worker is terminated or the working conditions change significantly in a way that may affect the authorisation; a new Blue Card or seasonal employer must notify the new contract'. In the first quantities claim or a limitation, say that the duty in art. 9, § 1 does not depend on who ends the contract, while the two penalties cover only the employer that ends it or makes the change.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The title corrected (the duty does not depend on who ends the contract; only the penalties are limited to the act of the employer); the open starting day stated; the archived legal basis for the multiplication by 8 cited (Act of 5 March 1952, art. 1).",
+          "resolutionEvidence": ["e18"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus run-opus-round8-20261225-i f2] Art. 9 does not say from which event the 15 calendar days run (day of notice, last working day, signature or start of the new contract). The record gives the period without a starting point and does not say that the text leaves it open. For a deadline record that is the fact a user needs to calculate the date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e7"],
+          "proposedCorrection": "Add to the timing claim or limitations: 'Art. 9 does not state the day from which the 15 calendar days run; not established here.'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The title corrected (the duty does not depend on who ends the contract; only the penalties are limited to the act of the employer); the open starting day stated; the archived legal basis for the multiplication by 8 cited (Act of 5 March 1952, art. 1).",
+          "resolutionEvidence": ["e18"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus run-opus-round8-20261225-i f3] The multiplication by 8 is correct under Criminal Code art. 78, § 1, second paragraph. The record leaves out its direct legal basis, archived here: art. 1, third paragraph, of the Act of 5 March 1952 (inserted by the Act of 16 March 2026, art. 2, in force 1 September 2026; criminal-surcharges-act-1952-03-05, p-ffcd467d4bd7204ab2e43494), which declares that paragraph applicable to special laws that set no penalty level. It also does not say that the first paragraph of that art. 1 now adds 2.5 surcharge decimes, and that the explanatory memorandum (Chamber 56-1373/001, not law) applies them on top of the 8 (a factor of 10, so EUR 1,000 to 10,000). The sentence 'Earlier facts keep the surcharges' suggests that no surcharge question exists for later facts. The project settled on 8 as the value of the legal instruments (open question row 49), so the amount itself stands.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "Cite art. 1, third paragraph, of the Act of 5 March 1952 as evidence and add a limitation: the reading of the explanatory memorandum that the 2.5 surcharge decimes come on top (factor 10) is a parliamentary reading, not law (open question row 49).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The title corrected (the duty does not depend on who ends the contract; only the penalties are limited to the act of the employer); the open starting day stated; the archived legal basis for the multiplication by 8 cited (Act of 5 March 1952, art. 1).",
+          "resolutionEvidence": ["e18"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round8-20261225-i f4] The action says that a new Blue Card or seasonal employer must send a copy of the contract. That is correct (art. 9, §§ 2 and 3), but quotes e5 and e7 stop just before 'en bezorgt die een kopie van de arbeidsovereenkomst', so no quoted text supports it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Extend e5 and e7 to include 'en bezorgt die een kopie van de arbeidsovereenkomst', or add a quote with those words.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The title corrected (the duty does not depend on who ends the contract; only the penalties are limited to the act of the employer); the open starting day stated; the archived legal basis for the multiplication by 8 cited (Act of 5 March 1952, art. 1).",
+          "resolutionEvidence": ["e18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f8209e11dcc5c0bf61669fc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6705674aeb4e0e01a4d70d51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31c4045317260ea7bea39ebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-572192016d78b82a09153180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2eb505c2dfddf3b2df0ab9d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abdea403be94c5b826efaefa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-78833604-b92c-4bea-bb04-d39e7627f509",
+      "inputSha256": "2979155ae8710d76d4b7903d7c5dc995576a590df3fe40ac8c5dc5fa6894efa8",
+      "outputSha256": "24fa1144da2594bedc55cb808a0c4dd66026763ed79d4a00f1552307ef2a8d5f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "[Opus run-opus-round8-20261225-h f1] Flemish art. 12, § 2, extends special confiscation to goods that were the object of the offence, that served to commit it, or that were intended for committing it. The claim names only goods \"used for the offence\".",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Special confiscation may extend to movable goods, and to immovable goods by incorporation or destination, that were the object of the offence or that served or were intended to commit it, even if not owned by the offender.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. The archived legal basis for the multiplication by 8 cited (Act of 5 March 1952, art. 1); the goods open to special confiscation stated in full.",
+          "resolutionEvidence": ["e18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-572192016d78b82a09153180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-257c8a997bf1e58b58c4c415",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abdea403be94c5b826efaefa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 5736 none existed for these records. MINOR remarks on records that passed were not applied."
+}

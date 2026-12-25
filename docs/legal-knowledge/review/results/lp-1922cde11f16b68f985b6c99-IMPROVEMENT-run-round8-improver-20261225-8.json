@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1922cde11f16b68f985b6c99",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round8-improver-20261225-8",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3e36b87cd9f0856eebc050838458752d15698868",
+  "startedAt": "2026-12-25T19:13:26Z",
+  "completedAt": "2026-12-25T19:15:25Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29"
+    },
+    {
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "sourceSha256": "00b046d361889269e48e7089b6c2d0f25717029a7bb9e4b82a7c174ddddf9b70"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c"
+    },
+    {
+      "sourceId": "foreign-workers-act-1999",
+      "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189"
+    }
+  ],
+  "assigned": ["lk-78833604-b92c-4bea-bb04-d39e7627f509"],
+  "items": [
+    {
+      "propositionId": "lk-78833604-b92c-4bea-bb04-d39e7627f509",
+      "inputSha256": "24fa1144da2594bedc55cb808a0c4dd66026763ed79d4a00f1552307ef2a8d5f",
+      "outputSha256": "97f70e8ec8393c58cd595a1e369c4ba973f01db12bf94758daee0d9bb805d9a6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round8-20261225-j f1] Flemish art. 12, § 1 punishes items 1° to 3° only if the employer acts \"in strijd met de bepalingen van deze wet en de uitvoeringsbesluiten ervan\". The words are inside quote e1, but no claim states them. The action and the title forbid without limit letting a \"foreign national\" work without a permit or card, and art. 2, 1° of the Act defines foreign nationals as everyone without Belgian nationality. Read as written, the record makes it an offence to employ workers who need no permit or card: art. 2, § 1 of the Flemish decree of 7 December 2018 provides the permit and card for third-country nationals only (EU workers fall outside), its arts. 6 and 16 admit listed groups by operation of law (for example third-country workers posted by an EEA or Swiss employer), and art. 3 places the permit and card inside the single permit for stays over 90 days. These groups are common on construction sites.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a condition with evidence e1: \"Items 1° to 3° are punishable only when the employer acts contrary to the Act and its implementing decrees, so only where a work permit, work card or other work authorisation was required; persons who need none or are admitted to work by operation of law (Flemish decree of 7 December 2018, arts. 6 and 16) are not covered, and for stays over 90 days the permit and card are contained in the single permit (art. 3).\" Quote those articles, change the action to \"without a required work permit or work card\", add \"required\" to the title, and refer to lk-c92d2df9 and lk-f7e4af62.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The condition that an authorisation was required added. Example of persons admitted by operation of law: third-country workers posted by an EEA or Swiss employer who meet all conditions (lk-f7e4af62). Other exemptions in the implementing decrees were not listed.",
+          "resolutionEvidence": ["e19", "e20", "e21"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-572192016d78b82a09153180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-257c8a997bf1e58b58c4c415",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abdea403be94c5b826efaefa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee3570c683f925fa933305e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-646a3be8246e447e1298a380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbed6e0233fbbd314169feed",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 5736 none existed for these records. MINOR remarks on records that passed were not applied."
+}

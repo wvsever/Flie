@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-4c4da517-93e1-4ca3-9b51-0b3d2f9e2794",
   "kind": "deadline",
-  "title": "Besluit Vlaamse Codex Wonen arts. 5.121 and 5.130 (versions from 30 August 2024): for a social loan, the lender sets which renovation works are strictly necessary for the dwelling to meet the safety, health and housing-quality standards and the borrower must borrow the estimated amount above 1000 euro; those works are carried out within three years of signing the loan deed (extendable for force majeure) or the loan is called in early; for purchase on plan or renovation the loan is released by progress of the works, and works needing an urban-planning permit are paid only after the permit is shown; for renovation works the loan may not exceed the lender's own estimated cost of the works it accepts, including VAT (ramend bestek), and in total not the sale value after the works",
+  "title": "Besluit Vlaamse Codex Wonen arts. 5.121 and 5.130 (versions from 30 August 2024): for a social loan, the lender sets which renovation works are strictly necessary for the dwelling to meet the safety, health and housing-quality standards and the borrower must borrow the estimated amount if it exceeds 1000 euro; those works are carried out within three years of signing the loan deed (extendable for force majeure) or the loan is called in early; for purchase on plan or renovation the loan is released by progress of the works, and works needing an urban-planning permit are paid only after the permit is shown; the loan may not exceed the combination of elements of art. 5.121, in which the works count for the lender's own estimate including VAT plus notary costs, nor the sale value after the works",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [],
   "evidence": [
@@ -85,6 +85,56 @@
       "versionStart": "2024-08-30",
       "versionEnd": "",
       "quote": "Het bedrag van de lening mag niet hoger zijn dan de verkoopwaarde van het beleende onroerend goed, in voorkomend geval na het uitvoeren van de beleende werken."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-64afa111a91bbdd89e1196ea",
+      "versionId": "1514914",
+      "versionStart": "2024-08-30",
+      "versionEnd": "",
+      "quote": "Het bedrag van de lening mag niet hoger zijn dan een combinatie van de volgende elementen:"
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-64afa111a91bbdd89e1196ea",
+      "versionId": "1514914",
+      "versionStart": "2024-08-30",
+      "versionEnd": "",
+      "quote": "1° de koopprijs van de beleende woning, in voorkomend geval inclusief btw en registratierechten, en notariskosten;"
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-64afa111a91bbdd89e1196ea",
+      "versionId": "1514914",
+      "versionStart": "2024-08-30",
+      "versionEnd": "",
+      "quote": "2° de erfpachtvergoeding, vermeld in artikel 5.119, zesde lid, inclusief de registratierechten en notariskosten;"
+    },
+    {
+      "id": "e12",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-64afa111a91bbdd89e1196ea",
+      "versionId": "1514914",
+      "versionStart": "2024-08-30",
+      "versionEnd": "",
+      "quote": "4° de som van de bedragen van de schulden, inclusief de wederbeleggingsvergoeding, als het gaat om de terugbetaling van schulden voor het behoud van de gezinswoning"
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-3c19b2dd832f52fd0c9a128b",
+      "versionId": "1514915",
+      "versionStart": "2024-08-30",
+      "versionEnd": "",
+      "quote": "Als de ontlener daardoor insolvabel zou worden, kan er geen lening worden toegestaan."
     }
   ],
   "actor": {
@@ -97,14 +147,18 @@
   },
   "conditions": [
     {
-      "text": "For renovation works the loan amount is capped by the lender's own estimated cost (ramend bestek) of the works it accepts, including VAT, and the total loan may not exceed the sale value after the works.",
-      "evidenceIds": ["e7", "e8"]
+      "text": "The loan may not exceed a combination of: the purchase price with taxes and notary costs; the ground-lease fee with registration duties and notary costs; for renovation, improvement or adaptation, the lender's own estimate of the works it accepts, including VAT, plus notary costs; and certain debts repaid to keep the family home after divorce or separation. It may also not exceed the sale value of the property, after the works where relevant.",
+      "evidenceIds": ["e9", "e10", "e11", "e7", "e8", "e12"]
     }
   ],
   "exceptions": [
     {
       "text": "The lender may extend the three-year term in case of force majeure.",
       "evidenceIds": ["e3"]
+    },
+    {
+      "text": "No loan can be granted if borrowing the amount for the necessary works would make the borrower insolvent.",
+      "evidenceIds": ["e13"]
     }
   ],
   "timing": [
@@ -123,6 +177,7 @@
     "Archived Codex Vlaanderen consolidation of the Besluit Vlaamse Codex Wonen van 2021 (SHA-256 01d95548…); arts. 5.121 and 5.130 are shown in their versions from 30 August 2024 (version IDs 1514914 and 1514915). Whether these versions are still in force on 9 December 2026, and any later amendment, was not verified.",
     "The lender's method for releasing funds by progress of the works is not in the decree and was not read; the identity of the lender (Vlaams Woningfonds or other) was not checked here.",
     "For a contractor this means a customer financed by a social loan may only be able to pay per progress stage and after showing the permit; Flie could record stage completion as the company's own statement, never as the lender's acceptance.",
+    "LR5 improvement 2026-12-25: the loan cap restated as the combination of art. 5.121; notary costs and the insolvency exclusion added.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [

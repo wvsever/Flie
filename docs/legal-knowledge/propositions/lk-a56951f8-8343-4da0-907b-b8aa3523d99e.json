@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-a56951f8-8343-4da0-907b-b8aa3523d99e",
   "kind": "deadline",
-  "title": "Besluit Vlaamse Codex Wonen van 2021, annex 24, art. 2 (rules on obligations and sanctions for buyers of social lots, version from 1 January 2021), applied by art. 5.57/1, 6° also to subsidised initiators other than the VMSW and housing companies: the buyer of a social lot builds a wind-tight dwelling on it within four years of the deed of purchase, occupies it personally for ten years from provisional acceptance, and sends the seller a copy of the environmental permit and its file within two months of its approval to show that the volume is within the permitted limit; if no building activity has started within four years the sale is dissolved by law, and if works started but the dwelling is not wind-tight an annual compensation may be due from the fifth year; the four-year term is suspended for delays caused by circumstances beyond the buyer's control",
+  "title": "Besluit Vlaamse Codex Wonen van 2021, annex 24, art. 2 (rules on obligations and sanctions for buyers of social lots, version from 1 January 2021), applied by art. 5.57/1, 6° also to subsidised initiators other than the VMSW and housing companies: the buyer of a social lot builds a wind-tight dwelling on it within four years of the deed of purchase, occupies it personally for ten years from provisional acceptance and in that time does not dispose of the lot or the dwelling or grant a right in rem on them, and sends the seller a copy of the environmental permit and its file within two months of its approval to show that the volume is within the permitted limit; if no building activity has started within four years the sale is dissolved by law, and if works started but the dwelling is not wind-tight an annual compensation may be due from the fifth year; the four-year term is suspended for delays caused by circumstances beyond the buyer's control",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [],
   "evidence": [
@@ -85,6 +85,26 @@
       "versionStart": "2021-01-01",
       "versionEnd": "",
       "quote": "De verplichtingen en de sancties bij niet-naleving van de verplichtingen voor de kopers van sociale koopwoningen en sociale kavels zijn bepaald in het reglement van de verplichtingen en sancties voor de kopers van sociale koopwoningen en sociale kavels, dat is opgenomen in bijlage 24, die bij dit besluit is gevoegd."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-38e3ac1a41a06559145765a3",
+      "versionId": "1412957",
+      "versionStart": "2021-01-01",
+      "versionEnd": "",
+      "quote": "Hij vervreemdt de sociale kavel en de woning die erop gebouwd is, gedurende die termijn niet en staat er geen zakelijk recht op af."
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-38e3ac1a41a06559145765a3",
+      "versionId": "1412957",
+      "versionStart": "2021-01-01",
+      "versionEnd": "",
+      "quote": "Minstens een van de personen die de sociale kavel hebben gekocht, of, bij het overlijden van de personen die de sociale kavel hebben gekocht, een van de erfgenamen die een zakelijk recht heeft geërfd om de woning te bewonen, woont persoonlijk in de woning;"
     }
   ],
   "actor": {
@@ -92,13 +112,17 @@
     "evidenceIds": ["e2"]
   },
   "action": {
-    "text": "Builds a wind-tight dwelling within four years, occupies it personally for ten years from provisional acceptance, and sends the seller the building permit and file within two months of approval to show the volume limit is respected.",
-    "evidenceIds": ["e2", "e3"]
+    "text": "Builds a wind-tight dwelling within four years, occupies it personally for ten years from provisional acceptance, does not dispose of the lot or the dwelling or grant a right in rem on them in that time, and sends the seller the building permit and file within two months of approval to show the volume limit is respected.",
+    "evidenceIds": ["e2", "e3", "e9"]
   },
   "conditions": [
     {
       "text": "Art. 5.224 refers the obligations and sanctions of buyers of social lots to the annex 24 rules; under art. 5.57/1, 6°, they also apply to the other initiators that article names.",
       "evidenceIds": ["e1", "e7", "e8"]
+    },
+    {
+      "text": "Personal occupation is met when at least one of the buyers lives there or, after their death, an heir who inherited a right in rem to live in the dwelling.",
+      "evidenceIds": ["e10"]
     }
   ],
   "exceptions": [
@@ -123,6 +147,7 @@
     "The obligations rest on the buyer, not on the builder; the text does not define 'winddicht'. A builder's planning for such a client could show the four-year date and provisional acceptance, as the client's own deadlines, not as a legal assessment.",
     "The compensation amounts (fractions of the difference between market value and price) and the separate rules for social purchase dwellings (chapter 1 of the annex) were read but are not set out here. Art. 5.57/1 is read here as covering initiators other than the VMSW and housing companies that received or receive subsidies for the operations of art. 5.57; the sentence is ambiguous and was not checked further.",
     "Art. 5.224 (passage p-f5f8009b4bc4c77ea461464f, version from 1 January 2021, not in any assignment page) is cited as context.",
+    "LR5 improvement 2026-12-25: the ten-year ban on disposal and the meaning of personal occupation added. The article also sets compensation for breach of points 2° and 3° and for disposal before or during construction; those amounts are not claimed here.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [

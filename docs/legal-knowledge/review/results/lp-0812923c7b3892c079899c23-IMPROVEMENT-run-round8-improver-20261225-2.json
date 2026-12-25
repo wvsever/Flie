@@ -1,0 +1,643 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0812923c7b3892c079899c23",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round8-improver-20261225-2",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2258579e4339e19727c58a124d5a6dff0e2a09c6",
+  "startedAt": "2026-12-25T18:56:03Z",
+  "completedAt": "2026-12-25T18:56:57Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "constitutional-court-2015-116",
+      "sourceSha256": "6b001c25a111f9da0d82eaf4ae6e9f26261abc3e9dc7af3fba6a48c69708a1d2"
+    },
+    {
+      "sourceId": "contribution-reductions-royal-decree-2003-05-16",
+      "sourceSha256": "30cd7fb39ed2475f135a100acd0b200f4af9f633d360f62db2ebd8f42dd68b49"
+    },
+    {
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4"
+    },
+    {
+      "sourceId": "eu-accessibility-act-directive-2019-882",
+      "sourceSha256": "bd47421380d55776e3cbd5a74f55130522698a5067a0db518749a5be9e04732f"
+    },
+    {
+      "sourceId": "nar-cao-109-binding-royal-decree-2014",
+      "sourceSha256": "682acfe7b95c8a2e4557a50087dda660e4f1e8afae2fd27406eb73c103f9f05a"
+    },
+    {
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "sourceSha256": "efe86e6e54d9baa2240445da081946a5d5e10343dd7106873681df6a5e2f5db2"
+    },
+    {
+      "sourceId": "pc124-notice-periods-royal-decree-2012-12-10",
+      "sourceSha256": "c4eb9f985b1cc19fe34542c0503d92182198bac962edab65090a212b72249c6b"
+    },
+    {
+      "sourceId": "programme-act-i-2002-12-24",
+      "sourceSha256": "4f92f248a338d722fce41295caf5b7838ab6f5be59ef68059744e749d7e112c3"
+    },
+    {
+      "sourceId": "rsz-dmfa-remuneration-codes",
+      "sourceSha256": "08bf2db86cd85595582509a843d6b2c15a3e40f9a442c5e51d6cda7ce9be4aa2"
+    },
+    {
+      "sourceId": "rsz-dmfa-working-time-codification",
+      "sourceSha256": "0e3998b92a112e9a247487eae1a3f82f820aae8f8fed4907aa37c961a8ba7a30"
+    },
+    {
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356"
+    },
+    {
+      "sourceId": "social-security-principles-act-1981",
+      "sourceSha256": "a0cf7eec36c0708902083f0affd3dd6501b255c9686c5d988ecbb522464f3ac4"
+    },
+    {
+      "sourceId": "unified-status-act-2013-12-26",
+      "sourceSha256": "2e923110eda67bc9637b6dac5f0629e0af78e3882ac058acc4527d7f71d26678"
+    }
+  ],
+  "assigned": [
+    "lk-4887b147-4692-44f2-8131-fd393bd7062e",
+    "lk-dd622376-ff6d-4f26-9bfd-058d765434db",
+    "lk-0ab56994-b2e9-4902-aa2b-036ece46cf95",
+    "lk-d98dd94e-8c3a-4991-8b73-efc786f4b246",
+    "lk-c5a5dab6-9d33-4218-ae06-a957fdbe6aff",
+    "lk-dd61d00e-3545-4f45-af21-278127484361",
+    "lk-11ecf93e-5ae0-4ede-9f90-33166fdb2ee7",
+    "lk-88fa67aa-2729-4161-8f88-2a3d09ffd207"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4887b147-4692-44f2-8131-fd393bd7062e",
+      "inputSha256": "b61c8dae0ab9955b38d1d0493e506e40f2cf277d4377fa7cd080484d4406a26b",
+      "outputSha256": "1e9b1513b50229aa30f1122884db55303a1a436df4b445fbcf0396ec6532ab35",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round8-20261225-c f1] The record states unconditional duties to keep the service conformant with Annex 1, to correct and to notify, and has no exception. Art. VIII.62 § 1 (bundle passage p-b99a03) makes the Annex 1 requirements apply only in so far as compliance needs no fundamental alteration of the service and imposes no disproportionate burden, and art. VIII.59 § 2 lets the King exclude micro-enterprises from all or some of them. Neither is stated or mentioned as a limitation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add an exception: the requirements do not apply in so far as they would fundamentally alter the service or impose a disproportionate burden (art. VIII.62: documented assessment, notice to the officials that the exception is used, no reliance on the burden ground with outside funding), and the King may exclude micro-enterprises (art. VIII.59 § 2). Quote p-b99a03 and link lk-c18485ea-b514-499d-a2e3-f6f1db5676ea.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The exceptions of arts. VIII.62 and VIII.59 § 2 added; lk-c18485ea-b514-499d-a2e3-f6f1db5676ea states art. VIII.62 separately. Annexes 1 and 3 and any royal decree on micro-enterprises were not read.",
+          "resolutionEvidence": ["e8", "e9", "e10", "e11", "e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77cff9c94a8d2373d62ec6ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a56384850741e87402058cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b99a03edbb74bea2d2662db0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67e7421f26efa109241422c7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-dd622376-ff6d-4f26-9bfd-058d765434db",
+      "inputSha256": "8b2edc078fbc86e065486a30bdabda55f990fef442a35c5485d7facd8ed57836",
+      "outputSha256": "1aedac7a59f069b26270e12fd988b8202b870d87020e8033db3347642a56096c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round8-20261225-c f1] The action says in-scope services may be provided \"only in conformity\" with Annex 1 and three exceptions are listed, but the general statutory exception is missing: under art. VIII.62 § 1 the requirements apply only in so far as compliance needs no fundamental alteration of the service and imposes no disproportionate burden. The list of exceptions therefore reads as complete while the main one is absent.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add an exception for art. VIII.62 (fundamental alteration or disproportionate burden, on a documented assessment) with a quote from passage p-b99a03 of the same source, and link lk-c18485ea-b514-499d-a2e3-f6f1db5676ea.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The exception of art. VIII.62 added; lk-c18485ea-b514-499d-a2e3-f6f1db5676ea states it separately. Annexes 1 and 3 were not read.",
+          "resolutionEvidence": ["e15", "e16", "e17", "e18", "e19"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-opus-round8-20261225-c f2] The limitation places the Book VIII definitions in art. I.9; in the cited passage p-daad5f they stand in art. I.9/1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Replace \"art. I.9\" by \"art. I.9/1\".",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. The exception of art. VIII.62 added; lk-c18485ea-b514-499d-a2e3-f6f1db5676ea states it separately. Annexes 1 and 3 were not read.",
+          "resolutionEvidence": ["e15", "e16", "e17", "e18", "e19"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a56384850741e87402058cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67e7421f26efa109241422c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daad5f032c44ef78c7256ee7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-912fbd437da92d8e00e9e34f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79bb90d262b0fa894d69d900",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78d60c8daec51997c6882d3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b99a03edbb74bea2d2662db0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-0ab56994-b2e9-4902-aa2b-036ece46cf95",
+      "inputSha256": "2be66ee84aedf9f49676830925d592c3fc1921827abcda73450bbb94afc99589",
+      "outputSha256": "b4a2dfe41898d101e42bf968268f9f125ac9f7fd2c77f25b7bbeb59a3eb6ac5d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round8-20261225-c f1] Art. 119.8 gives the wage for the normal day only to the flat-paid homeworker who is fit for work (\"arbeidsgeschikte\"). The record drops that condition, so a worker prevented by illness seems entitled to it, while sickness follows other rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say \"a flat-paid homeworker who is fit for work and, for a reason beyond their control, cannot start or continue work\"; list fitness for work as a condition.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. Fitness for work and the telework exclusion added.",
+          "resolutionEvidence": ["e6", "e7", "e8"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round8-20261225-c f2] Art. 119.1 § 2 of the same Act says arts. 119.3 to 119.12 do not apply to workers covered by the National Labour Council telework agreement, nor to public-sector workers under a special telework regime set by the King. The record states arts. 119.7, 119.8 and 119.10 for all homeworkers without that exclusion.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception of art. 119.1 § 2, with a quote from that article (archived in employment-contracts-act-1978).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. Fitness for work and the telework exclusion added.",
+          "resolutionEvidence": ["e6", "e7", "e8"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round8-20261225-c f3] Three separate rules with different beneficiaries are joined: no suspension under arts. 49-50, wage for the interrupted day (flat-paid), and 1/7 of the weekly wage (not flat-paid).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Consider one record per article.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. Fitness for work and the telework exclusion added.",
+          "resolutionEvidence": ["e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e68d434329c55715117cddff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91c08314f3d6bf195d33da22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c58bedfbb236ee45cc052851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d98cca7e5a7e61bf7682dd8d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d98dd94e-8c3a-4991-8b73-efc786f4b246",
+      "inputSha256": "2bc3db8b2f364bee9fa00b8f9d631fc7a20abf901439aa29652366a251a37ea0",
+      "outputSha256": "b22bff845eeb5b80513ed19ea338ea915602f578b5b7723f2ca8f3a5a62f4a11",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round8-20261225-c f1] Two exceptions are missing. Art. 119.1 § 2 of the same Act excludes arts. 119.3 to 119.12 for workers under the National Labour Council telework agreement and for public-sector workers under a special telework regime. And the duty to supply help, tools and materials applies only \"behoudens strijdige bepaling\" (unless otherwise agreed), which is in quote e5 but not in the claim.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the telework exclusion of art. 119.1 § 2 with a quote, and \"unless otherwise agreed\" to the duty to supply help, tools and materials.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The telework exclusion and the reservation \"unless otherwise agreed\" added.",
+          "resolutionEvidence": ["e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c56d7d309b4ccd82796cb624",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5815f2d66ed8eac7a44c2d60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-707930b12637094b0c35025e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d98cca7e5a7e61bf7682dd8d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c5a5dab6-9d33-4218-ae06-a957fdbe6aff",
+      "inputSha256": "c718591abd38dd354ca0c34405b3a3d3978f3bcf387964e384eaa9b0bcab00c5",
+      "outputSha256": "66e81800e4fa16452892b86f67d03abbaba58b7aa6e6e21366190d30a6265bca",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round8-20261225-c f1] The title says art. 11 of agreement no. 109 kept the rule \"only\" for workers with a structurally shortened notice under art. 70 § 4. Art. 2 § 5 of the agreement also applies chapter V alone to workers with a temporarily shortened notice under art. 70 § 1, until 31 December 2015 (e8, e9), as the record's own exception says. The title contradicts the claims and leaves out a group.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Replace \"only for workers with a structurally shortened notice under art. 70 § 4\" by \"for workers with a temporarily shortened notice under art. 70 § 1 until 31 December 2015 and for workers with a structurally shortened notice under art. 70 § 4\".",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The title names both groups; the literal \"or\", the rule on notice and the ban on combination added.",
+          "resolutionEvidence": ["e52", "e53"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-opus-round8-20261225-c f2] Art. 63 defines arbitrary dismissal as given for reasons unrelated to aptitude or conduct \"of\" (or) not based on the operational needs. The record writes \"and\" and does not say that this is an interpretation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Give the literal \"or\" and note separately how it is read, if a source for that reading is cited.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Accepted after reading the archived text. The title names both groups; the literal \"or\", the rule on notice and the ban on combination added.",
+          "resolutionEvidence": ["e52", "e53"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus run-opus-round8-20261225-c f3] Art. 63 also says the indemnity is due whether or not notice was observed, and that it cannot be combined with the protection indemnities listed in its last paragraph. Neither is stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add both rules with quotes from p-ede998.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The title names both groups; the literal \"or\", the rule on notice and the ban on combination added.",
+          "resolutionEvidence": ["e52", "e53"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round8-20261225-c f4] The record joins the historic rule, its end, the continuation under agreement no. 109, the conditions of art. 70 § 4 and the PC 124 notice scales, and still carries notes that texts are not archived which later notes overrule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e7"],
+          "proposedCorrection": "Split the historic rule from the continuation under agreement no. 109, and remove the overruled notes.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The title names both groups; the literal \"or\", the rule on notice and the ban on combination added.",
+          "resolutionEvidence": ["e52", "e53"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ede998ea0303dd8da2bf0bf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f95684862d1845a7e414505e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-208e795a7c32474db21f15f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae65c5808c6452481b27a4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98689c7ea4e988a7caf6f0fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f5afe53e5d2c9cdd3e3ae91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e82ddfc15d8441bdd1e2682b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a24d59f036d073436036dac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2cb1514f2744d57181fc38c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2dab88958050437ee185623",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-441fd2be0a1b3982a1d9788c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b854b9991a4b249d511fe95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-550aad9ed9b25c6984267dea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9cd0a92de19154975e37885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68cf02870ed91a1991a423aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c4a9b47f4d1d138bbea1eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3041e85f02dd30bae228e576",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b1ccc6a444fcf524d21d737",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e088739f40863104e812e940",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b755c158de6423e079a6d212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-676732458d29506b6de052a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8d4f85cd8962edc7235f595",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29227defb532b364e6fda99e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-dd61d00e-3545-4f45-af21-278127484361",
+      "inputSha256": "50ac5e9abc8ffcc3b4c5795a9ba8a09e1b7b0338577b4052f3dd8dc4bed3a87b",
+      "outputSha256": "8b9df7e54926cdc2c31190ec0c6535720699efc1bf165f45741bb2e7149b066a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus run-opus-round8-20261225-c f1] The extra month is due at the start (\"bij het ingaan\") of each additional five-year service period (e4), not per further period completed. The title and the quantity (\"plus one month per additional five-year period\") do not say so, and suggest three months instead of four for, for example, six years of service.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "State: three months for one to five years of service, plus one month from the start of each additional five-year period (four months once the sixth year begins). Adjust the title.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. The extra month is due when each further five-year period starts, not when it ends.",
+          "resolutionEvidence": ["p-b938356e3441f1a84c92ad13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b938356e3441f1a84c92ad13",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-11ecf93e-5ae0-4ede-9f90-33166fdb2ee7",
+      "inputSha256": "fdda7e667cb897cb287aa43690dffb7d82b1ae3666d4ac39f9ac40cbd9f678f0",
+      "outputSha256": "967e0bd6a61db09ffba2a9b0fc5423acb62da3a9e4b7f54cad31479b13e3ad40",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-opus-round8-20261225-c f1] The title announces the excluded wage codes, but the exception lists only codes 3, 9 and 22. The same sentence of the instructions also excludes the amounts declared under wage codes 7, 11, 13, 15 and 23.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add: \"nor to amounts declared under wage codes 7, 11, 13, 15 and 23\", and extend quote e5 to the end of that sentence.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The excluded amounts under wage codes 7, 11, 13, 15 and 23 added; the meaning of these codes was not read.",
+          "resolutionEvidence": ["e25"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b3b0c073c4eb1793a77f5b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1f746c59602395a01167bb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-676c7b0c070c3974bafd7f94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1133cba28db277e6e9ff4b29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-162a58a110ed60e829515c58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dbeed72928d8c3a16c1560b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-849d34455e8d184df5941edc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2cfedfe4385b85aac5c462e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd5f5165c1b500f2e87a06f7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-88fa67aa-2729-4161-8f88-2a3d09ffd207",
+      "inputSha256": "6e64592c93c255f8b769644ff31cad480a20bd6c736d06442ab4972d08f99c34",
+      "outputSha256": "05f975e3aaee1a97be59ffa3fc5a51f772faadb76f6100f5e52ab7a410f7878d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-opus-round8-20261225-c f1] The 25% increase in the fourth quarter is stated without its derogation. For recognised temporary-work agencies the increase is only 15% and applies in the first quarter (instructions, next sentence of p-8d4f68). Art. 2 of the royal decree says the same in the cited passage p-fbb8ec: factor 1.15 on the first quarter for agency workers. As written, conditions 2 and 5 are wrong for agency workers, construction agency workers included.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e18"],
+          "proposedCorrection": "Add the exception: for workers of recognised temporary-work agencies W is increased by 15% in the first quarter instead (factor 1.15 in the decree), with quotes from p-8d4f68 and p-fbb8ec.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The derogation for temporary agency workers and the rounding of W and of the factors added.",
+          "resolutionEvidence": ["e22", "e23", "e24", "e25"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus run-opus-round8-20261225-c f2] The factors (13 x D / J) and (13 x U / H) are themselves rounded to two decimals, 0.005 upwards, before S is rounded to the cent. Only the last rounding is stated, which changes S.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add the rounding of the factor, quoting p-6b3b0c.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The derogation for temporary agency workers and the rounding of W and of the factors added.",
+          "resolutionEvidence": ["e22", "e23", "e24", "e25"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d4f6877ff27b440a15a5f4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b3b0c073c4eb1793a77f5b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9533858eb62acfb5ffa0891",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86134ec69646b0ed06219fce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-953515024bae198dda712600",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d3b82aeb947f93f35941e04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-676c7b0c070c3974bafd7f94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbb8ecedc084a11fd87e6ca7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a68d1db580290364db313686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-162a58a110ed60e829515c58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dbeed72928d8c3a16c1560b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 5736 none existed for these records. MINOR remarks on records that passed were not applied."
+}

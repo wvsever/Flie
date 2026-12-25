@@ -822,3 +822,18 @@ Address not found yet:
 - [ ] Annexes 1 to 3 of the Antwerp low-emission zone regulation, and any change by the city council after December 2023. `lk-3388642f`, `lk-53e159d4`, `lk-8573a605`, `lk-a423d9d5`, `lk-b7616abd`.
 - [ ] Annex 6 (airtightness) to the Flemish ministerial decree of 28 December 2018 on energy performance; the articles are archived as `flemish-energy-ministerial-decision`. `lk-584104d7`.
 - [ ] The VMSW standard form and templates, and the communication rules for EU-funded support (the site board); guidance, not law. `lk-9eb6bc73`.
+
+From the first review of unlinked records ([review report](legal-knowledge/research-results/unlinked-records-review-round-8-2026-12-25.md)); not in the archive, address not looked up yet:
+
+- [ ] Flemish shipping decree (Scheepvaartdecreet), consolidated; only the amending decree of 5 June 2026 is archived. `lk-6bafa256`, `lk-6e6b7511`, `lk-9768a7b1`, `lk-d3448123`.
+- [ ] Cooperation agreement of 2 February 2018 on residence and work permits for foreign workers, in particular art. 19 (incomplete applications). `lk-104eab6d`.
+- [ ] Cooperation agreement of 6 December 2018 implementing the one of 2 February 2018. `lk-20169a53`.
+- [ ] Flemish decree of 30 April 2004 on social supervision, consolidated, in particular art. 13/2 (administrative fines); only the amending decree of 27 October 2023 is archived. `lk-57e1a3a2`, `lk-78833604`.
+- [ ] National Labour Council collective agreement no. 43 of 2 May 1988 with the current amount of the guaranteed average minimum monthly income. `lk-8fac266f`.
+- [ ] National Labour Council collective agreement no. 85 on telework. `lk-0ab56994`, `lk-d98dd94e`.
+- [ ] Income Tax Code 1992, arts. 66, 32/1 and 32/2, consolidated, income 2026. `lk-43fdf21d`, `lk-cebcfded`, `lk-68abbdd5`.
+- [ ] Social Penal Code art. 101 as it read before the Act of 15 May 2024. `lk-1adcd478`, `lk-4926044d`.
+- [ ] Annexes 1 and 3 to Book VIII of the Code of Economic Law (accessibility requirements, criteria for a disproportionate burden). `lk-4887b147`, `lk-c18485ea`, `lk-dd622376`.
+- [ ] The Flemish ministerial list of middle-skilled functions with a structural shortage and the current VDAB shortage-occupation list. `lk-fd37d9d1`.
+- [ ] The royal decree that sets the start of chapter 12 (removals sector), if it exists. `lk-04e71ef5`, `lk-2d92d993`, `lk-b376fa89`, `lk-f2675dda`.
+- [ ] Regulation (Euratom, EC) No 2185/96 (on-the-spot checks by the Commission), English. `lk-664bb649`.

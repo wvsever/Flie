@@ -1,0 +1,2176 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-49093b49a3d46c35113ba63b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round8-20261225-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3f41124255ee1a1a66de39ab021ce41aa4b29a2a",
+  "startedAt": "2026-12-25T18:44:17Z",
+  "completedAt": "2026-12-25T18:49:57Z",
+  "assigned": [
+    "lk-3bee567f-d9da-48e5-9662-4a802f68d611",
+    "lk-3d67b468-eb74-4d85-9979-a90229bc2ff2",
+    "lk-43ddd6ca-3b30-4cbd-b95e-53ce4e87bcb6",
+    "lk-6bafa256-7e76-44c3-aa54-8ecd04b28cf4",
+    "lk-6e6b7511-aaa3-4241-934a-3d2339942ba0",
+    "lk-7738c1bc-ba8a-48e8-b288-e8bfab5a883e",
+    "lk-9768a7b1-5b2a-4295-984a-79c00af92cc4",
+    "lk-acf16f9b-c8c9-4fc7-bdda-984b6aec4bd9",
+    "lk-c4d3f2fb-6464-4c41-9dc6-cdd8c2ac6947",
+    "lk-d3448123-2221-4837-8e9f-a9053e5fe202",
+    "lk-e5ff0a6d-2ede-4f55-a65b-a6f5fc89d632",
+    "lk-def20d5d-a469-4ad2-bf0d-3bf8b7baa1f5",
+    "lk-4507ce66-a324-4708-b30a-779fc487d6cf",
+    "lk-104eab6d-777e-4524-929b-019f3676ff49",
+    "lk-20169a53-c08f-4519-b82d-bee6a60deee3",
+    "lk-3a6df6e4-79d4-40a9-9746-53c64e968125",
+    "lk-44b5b3d0-265e-4798-a231-f0f9134975a7",
+    "lk-57e1a3a2-5525-411d-97b4-b0a0b9bcf89c",
+    "lk-6c850c82-ede9-4e31-8fba-12e9bc21ea01",
+    "lk-722f3935-4f64-430e-8d80-8336ae86a653",
+    "lk-8fac266f-4195-4177-9b5c-28e6e38ec183",
+    "lk-98bf2151-ac90-49d6-8e70-3a073ec9d2ec",
+    "lk-ac13148a-36d7-487a-9c0e-2de82e899dde",
+    "lk-ac315892-9e8e-406e-a92d-c57f3a969635",
+    "lk-bd3d8983-6617-4d0a-a4d8-91190be86b56",
+    "lk-fd37d9d1-637b-4ab7-9126-85a0f4c76337",
+    "lk-532714ad-a2fb-407a-8b4a-855cb509dbc3",
+    "lk-78833604-b92c-4bea-bb04-d39e7627f509",
+    "lk-340a9c73-0234-4280-9da1-370fc26d2464",
+    "lk-0eb2d1f2-3bc9-4192-bf8f-5d5755b8e8a9",
+    "lk-28d00e4c-d7ba-4d49-8ad6-de148eac76cf",
+    "lk-62c4c0a4-80ec-4f92-9a2b-677686cb2675",
+    "lk-7b7d082d-fbab-44af-8479-800fb6efc718",
+    "lk-e70fd8e3-1f72-4a5f-8508-878574acdf2f",
+    "lk-04e71ef5-bd9e-4821-beb2-6138f1276481",
+    "lk-2d92d993-d419-43b2-9f92-53cc9d051e5f",
+    "lk-b376fa89-d726-4be2-8c0c-f0529ad3a5e0",
+    "lk-f2675dda-baf9-4612-a238-8fd0d2d118bc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3bee567f-d9da-48e5-9662-4a802f68d611",
+      "inputSha256": "b890dfd3d10688b28d6042639aaf5884439cf9dd5b1d27f9b0f5b9098c634c22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation \"Not a construction rule\" is too broad. The offences are archived (flemish-housing-codex-decree-2020-07-17, versions 1544705 to 1544707): 3.34 addresses the landlord, sub-lessor or person making a non-conforming or overcrowded dwelling available, 3.35 premises not mainly meant for housing with safety or health defects or lacking basic utilities, and 3.36 the habit or participation in an association's activity. A company that houses workers can be covered.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Name the offences and actors of arts. 3.34 to 3.36 and say that a company housing its workers can fall under them.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-67d370dcb9733127300e5c97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ca929f420ddefb1da28ace8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34711d02d8b1a73b8cc11dd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b9696fede4b86c8b3c3a202",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b014dc4efe078f03270aef6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "b890dfd3d10688b28d6042639aaf5884439cf9dd5b1d27f9b0f5b9098c634c22",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Read arts. 3.34 to 3.36: the offences address whoever lets or makes available a non-conforming, overcrowded or non-residential dwelling, so they reach a construction company only if it houses people itself.",
+        "blind": true
+      },
+      "notes": "Penalty levels and maximum fines match arts. 3.34 to 3.36 as amended."
+    },
+    {
+      "propositionId": "lk-3d67b468-eb74-4d85-9979-a90229bc2ff2",
+      "inputSha256": "a40bd2d2ddab1248c0f3def277f86d75f8479e3d40c6b698b730e167b6456cab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the Gazette publication date was not found. The archived Codex metadata of the decree gives 12 June 2026 (p. 31858); art. 82 starts on 12 June 2026 and art. 58 on 12 June 2028 unless the Government sets an earlier date.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State publication on 12 June 2026 and give the resulting dates.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bb2b191c47812d7059e5047f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75636d087e62fe55d9bdc559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df4e6a0d241bf603e0a566a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "a40bd2d2ddab1248c0f3def277f86d75f8479e3d40c6b698b730e167b6456cab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The commencement article of the amending decree itself governs when all the penalty changes apply, for every addressee in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "General date and exceptions match the commencement article."
+    },
+    {
+      "propositionId": "lk-43ddd6ca-3b30-4cbd-b95e-53ce4e87bcb6",
+      "inputSha256": "41a09b5a17f56017d8080afffa60e888953b0f1a91df032e7d443259e2733c7e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The offences and the consolidated text are archived. KLIP decree art. 17 (version 1544676) covers among others no or late registration, no or late plan request, breach of art. 11, § 2 and wilfully wrong information. Art. 18 of the same amending decree inserts art. 17/1, which applies the enforcement framework decree, so an alternative administrative fine under its art. 28 is possible.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the limitation with a list of the offences relevant to contractors and refer to art. 17/1.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4866e5b1af6d1d86be1e8bfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e7da27a5b0d52915c3f581c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aae63d50b7019e81350af22f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "41a09b5a17f56017d8080afffa60e888953b0f1a91df032e7d443259e2733c7e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "KLIP duties bind whoever must submit a plan request before ground works in the Flemish Region, which includes contractors doing earthworks.",
+        "blind": true
+      },
+      "notes": "Level and EUR 800,000 maximum match."
+    },
+    {
+      "propositionId": "lk-6bafa256-7e76-44c3-aa54-8ecd04b28cf4",
+      "inputSha256": "2068634f734b10408f7e696d73a355b22f75f8e1dadd148e20eb220784f22678",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 119, § 1, last paragraph, is omitted: for the offence of item 3° (contrary to art. 56) the master's penalty may be reduced to a quarter of that of the owner or operator if it is proven that the owner or operator gave a written or oral order to act in that way. The record names the master as punishable and has no exceptions, so it states the master's exposure too broadly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add to exceptions, with a quote of art. 119, § 1, last paragraph: for item 3° the master's penalty may be reduced to a quarter of the owner's or operator's penalty if a written or oral order of the owner or operator is proven.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "Art. 65 of the same amending decree inserts art. 137/1 in the Scheepvaartdecreet: the administrative fine amounts are indexed every 1 January, with the index of December 2026 as the starting index. The record gives the amounts as if fixed.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add that the administrative fine amounts are indexed yearly on 1 January under art. 137/1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5e3e3e1ca0d5c42dee159cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56e53f814cc194b0d783c324",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e7665dd683a4550233bb129",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb61b9d33b28652c4506f88e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "authentic Belgisch Staatsblad publication of the cited text",
+        "consolidated Scheepvaartdecreet (not found in the archive)"
+      ],
+      "attestation": {
+        "propositionSha256": "2068634f734b10408f7e696d73a355b22f75f8e1dadd148e20eb220784f22678",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 119 addresses masters, owners and operators of ships under the Scheepvaartdecreet, not construction employers as such.",
+        "blind": true
+      },
+      "notes": "Level, maximum fine and alternative fine are correct."
+    },
+    {
+      "propositionId": "lk-6e6b7511-aaa3-4241-934a-3d2339942ba0",
+      "inputSha256": "7bd07c6c450eb01b7ee8bf8ecb1c7514a7cb98d977e13d9fa2a1609ab0f1cad6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The intoxication exclusion (art. 61, 1°) starts two years after publication unless the Government sets an earlier date. Publication was on 12 June 2026 according to the archived Codex metadata, so the date is 12 June 2028 at the latest. The title does not say that this part starts later.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State in title and timing that the intoxication exclusion starts on 12 June 2028 unless an earlier date is set.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "Art. 65 of the same amending decree inserts art. 137/1 in the Scheepvaartdecreet: the administrative fine amounts are indexed every 1 January, with the index of December 2026 as the starting index. The record gives the amounts as if fixed.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add that the administrative fine amounts are indexed yearly on 1 January under art. 137/1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9974c3c1ef4a4da4004b9750",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09b913bc12b215bdbe1c031e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dded807411567a4d32fd7bad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb2b191c47812d7059e5047f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75636d087e62fe55d9bdc559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df4e6a0d241bf603e0a566a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "authentic Belgisch Staatsblad publication of the cited text",
+        "consolidated Scheepvaartdecreet (not found in the archive)"
+      ],
+      "attestation": {
+        "propositionSha256": "7bd07c6c450eb01b7ee8bf8ecb1c7514a7cb98d977e13d9fa2a1609ab0f1cad6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 133 concerns administrative fines for infringements of the Scheepvaartdecreet by those using ships and waterways, not construction activity as such.",
+        "blind": true
+      },
+      "notes": "Fine range matches."
+    },
+    {
+      "propositionId": "lk-7738c1bc-ba8a-48e8-b288-e8bfab5a883e",
+      "inputSha256": "cc0f16190aa3e917085051d0fdaade09ac51201bb8f6ed941c98975a1ab487be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-76d510056c3b97e6d5224613",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b8dc8ac070301e0fd07dafc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52d417469e45620a2bb5adfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac9312fd0aea95166d25e973",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "cc0f16190aa3e917085051d0fdaade09ac51201bb8f6ed941c98975a1ab487be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 103 and 104 of the framework decree apply to anyone bound by secrecy or obstructing supervision under Flemish rules that use the framework, including inspected companies.",
+        "blind": true
+      },
+      "notes": "Compared with the consolidated arts. 103 and 104; identical."
+    },
+    {
+      "propositionId": "lk-9768a7b1-5b2a-4295-984a-79c00af92cc4",
+      "inputSha256": "4c0856891edd8bfccb713032e71c3b9cf0a321ce4b7b526a437f00a601480017",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7484671289eb9bef6e716e36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fa761a0c8ee18d9d8d987f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55ff3281684b20735b6ccec9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7c518322c34e2f1218eb127",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "authentic Belgisch Staatsblad publication of the cited text",
+        "consolidated Scheepvaartdecreet (not found in the archive)"
+      ],
+      "attestation": {
+        "propositionSha256": "4c0856891edd8bfccb713032e71c3b9cf0a321ce4b7b526a437f00a601480017",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 111 only designates which authorities may fine under the Scheepvaartdecreet; it puts no duty on a company.",
+        "blind": true
+      },
+      "notes": "Designation, including Antwerp staff for the Scheldekaaien, matches."
+    },
+    {
+      "propositionId": "lk-acf16f9b-c8c9-4fc7-bdda-984b6aec4bd9",
+      "inputSha256": "fc8c6aa443f7f07746c0a8ab284201b30ef529cfd6bd1cf46b53df829d1aee1a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-20c8728b57888f035a0ffe38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8a47f93c0a691d44714635e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b82f6f171409e23dbbc5cb5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7f5ea06e622befc783f1119",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "fc8c6aa443f7f07746c0a8ab284201b30ef529cfd6bd1cf46b53df829d1aee1a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 1.8 organises the enforcement of housing quality by the authorities and puts no direct duty on a construction employer.",
+        "blind": true
+      },
+      "notes": "Matches art. 1.8."
+    },
+    {
+      "propositionId": "lk-c4d3f2fb-6464-4c41-9dc6-cdd8c2ac6947",
+      "inputSha256": "8f1e0f44832f026ba92aed6ec429d25603ec75079f6f9f7ad351dd8c3090490b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The three-quarters rate applies to natural persons only where the offence is also punishable with imprisonment. The title gives it for natural persons in general.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add \"for offences also punishable with imprisonment\" to the title.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the consolidated framework decree was not compared. The consolidated art. 28 (version 1544792) is archived and has the same wording.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the limitation with the comparison result.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9a358c085037654c1868853a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f02edab05fadc3e003ea64e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8a4483c6e67930ad6859f9a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "8f1e0f44832f026ba92aed6ec429d25603ec75079f6f9f7ad351dd8c3090490b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 28 is the default rule for alternative administrative fines wherever Flemish legislation applies the framework decree, so it can reach a contractor under such legislation.",
+        "blind": true
+      },
+      "notes": "Fractions match."
+    },
+    {
+      "propositionId": "lk-d3448123-2221-4837-8e9f-a9053e5fe202",
+      "inputSha256": "04fd0e2fbe812e76d0b6b9a55d698735a12b770d0a5cad5f89a0e4a528deb40f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Item 5° does not apply where the fact is already punished by art. 53, § 1, 8°, of the decree of 16 June 2006. The record does not say so.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add this exception for item 5°.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "Art. 65 of the same amending decree inserts art. 137/1 in the Scheepvaartdecreet: the administrative fine amounts are indexed every 1 January, with the index of December 2026 as the starting index. The record gives the amounts as if fixed.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add that the administrative fine amounts are indexed yearly on 1 January under art. 137/1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d49e5b14cb394eb91e8abb6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-067abd40b172ca73ca7df11f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97d0bbfe6127f9220e81e1a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5e3e3e1ca0d5c42dee159cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e53f814cc194b0d783c324",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "authentic Belgisch Staatsblad publication of the cited text",
+        "consolidated Scheepvaartdecreet (not found in the archive)"
+      ],
+      "attestation": {
+        "propositionSha256": "04fd0e2fbe812e76d0b6b9a55d698735a12b770d0a5cad5f89a0e4a528deb40f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 118 addresses persons breaching navigation rules of the Scheepvaartdecreet, not construction employers as such.",
+        "blind": true
+      },
+      "notes": "Level, maximum and alternative fine match."
+    },
+    {
+      "propositionId": "lk-e5ff0a6d-2ede-4f55-a65b-a6f5fc89d632",
+      "inputSha256": "b0cc25bd093a6f13d1f4d098df50beaf7e9945ef6e3ea384121216270f2982c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-75636d087e62fe55d9bdc559",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df4e6a0d241bf603e0a566a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d54211838bfd28b967f7993",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "authentic Belgisch Staatsblad publication of the cited text",
+        "consolidated decree of 24 January 2003 on movable cultural heritage (not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "b0cc25bd093a6f13d1f4d098df50beaf7e9945ef6e3ea384121216270f2982c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 24 addresses dealings with protected movable cultural heritage, not construction works.",
+        "blind": true
+      },
+      "notes": "Levels and maxima match the amending article."
+    },
+    {
+      "propositionId": "lk-def20d5d-a469-4ad2-bf0d-3bf8b7baa1f5",
+      "inputSha256": "5bd74f71871880db7fe136007a9d9f7f04d4767d8adafca72e1ce0d618f247c0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The claim on high-quality service (point 23°) has no supporting quote. The same point also forbids harming the interests of the user's staff.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Quote point 23° and add the second half.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-93b5afb094bb53ead2422728",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51bf827e066fae7a8796759e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0288165fbfaeb1d607c4a55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "5bd74f71871880db7fe136007a9d9f7f04d4767d8adafca72e1ce0d618f247c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The code of conduct binds temporary work agencies; a construction company meets it only as the user of agency workers.",
+        "blind": true
+      },
+      "notes": "Other points match their quotes."
+    },
+    {
+      "propositionId": "lk-4507ce66-a324-4708-b30a-779fc487d6cf",
+      "inputSha256": "d973fb5fc77c58d26a2ec09d26b485c23a51c5198354f3e3ae7936acc3277a11",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "\"Existing shortage-based permits\" is not the wording of the transitional rule, which concerns authorisations granted under the former art. 18, § 1 (the labour-market route). The action states this correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say \"authorisations granted under the former art. 18, § 1\".",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the ministerial date for arts. 9, 13 and 15 was not read. The archived Codex text starts these articles on 1 September 2026 (versions 1535462, 1535466 and 1535468); they concern the application fee and proof of payment.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State 1 September 2026 as start date of arts. 9, 13 and 15 according to the Codex.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e4fd009243bcdce0d73b5304",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88847a971819fdff33d935a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-616c26cb9ca9badcb08aaee4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb06ef3ec676e4edf2e9a00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "authentic Belgisch Staatsblad publication of the cited text",
+        "art. 18 of the decree of 7 December 2018 as it read before 1 January 2026 (not archived)",
+        "ministerial decree setting the start date of arts. 9, 13 and 15"
+      ],
+      "attestation": {
+        "propositionSha256": "d973fb5fc77c58d26a2ec09d26b485c23a51c5198354f3e3ae7936acc3277a11",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The transitional rules decide which regime applies to any Flemish employer, construction included, with a pending application or older permit.",
+        "blind": true
+      },
+      "notes": "Dates of the general rule match."
+    },
+    {
+      "propositionId": "lk-104eab6d-777e-4524-929b-019f3676ff49",
+      "inputSha256": "7b4c23ae5788ca4d2c171cacec89ad00420063f1f4cbeb6801195a4e6eba8c1c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 72 belongs to chapter 10, which under art. 2, § 1, of the decree covers only the work permit and work card cases (at most 90 days, frontier workers, au pairs). The title and action present the completeness procedure, with fifteen days and inadmissibility, as the rule for every work authorisation application. Applications in the combined procedure for longer stays (chapter 9) follow art. 66 of the decree and art. 19, §§ 2 and 3, of the cooperation agreement of 2 February 2018.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit title and action to applications under chapter 10 and add that scope as a condition with a reference to art. 69; say that chapter 9 applications follow art. 66 and the cooperation agreement.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cff2acfda3dbddeedf586967",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-007a431490b0917c363ee817",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-680366d20f5ce4d7527eef2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16296df0fda3780477fad892",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "authentic Belgisch Staatsblad publication of the cited text",
+        "cooperation agreement of 2 February 2018, art. 19 (no archived copy found)"
+      ],
+      "attestation": {
+        "propositionSha256": "7b4c23ae5788ca4d2c171cacec89ad00420063f1f4cbeb6801195a4e6eba8c1c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 72 applies to employers in any sector, construction included, who apply for an authorisation under chapter 10.",
+        "blind": true
+      },
+      "notes": "The reading of the fifteen days with § 3 is sound."
+    },
+    {
+      "propositionId": "lk-20169a53-c08f-4519-b82d-bee6a60deee3",
+      "inputSha256": "ed7b1cbf25092227b7079d91f11d2a855982a3bd95fbb3db1e92c779d2b0fafb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9095e199873daac2cc1033a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f882754dde995e535a26d74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77d8f49baec78312743d6538",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "authentic Belgisch Staatsblad publication of the cited text",
+        "cooperation agreement of 6 December 2018 (no archived copy found)"
+      ],
+      "attestation": {
+        "propositionSha256": "ed7b1cbf25092227b7079d91f11d2a855982a3bd95fbb3db1e92c779d2b0fafb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The definitions govern the whole decree and so apply to any employer of third-country nationals in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Definitions match."
+    },
+    {
+      "propositionId": "lk-3a6df6e4-79d4-40a9-9746-53c64e968125",
+      "inputSha256": "b56a50092c2dedab2adf0d8c66e05b543f3683fd64995b3aa55ff7e63fc2d262",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record combines three separate rules: § 1 (one authorisation and one employer), § 2 (establishment of the employer or user) and § 3 (the 80% rule).",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Consider one record per paragraph.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b7cd3f94b96082350725ceb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2a6a6716b1a96e31bf7d52f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ea07a11bb6955415a062f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e568b408c48fab39d8b1c2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e90c180a004a4840f519b10",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "b56a50092c2dedab2adf0d8c66e05b543f3683fd64995b3aa55ff7e63fc2d262",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 4 applies to every fixed-duration authorisation, including those for construction workers employed by a contractor.",
+        "blind": true
+      },
+      "notes": "All three paragraphs match, exceptions included."
+    },
+    {
+      "propositionId": "lk-44b5b3d0-265e-4798-a231-f0f9134975a7",
+      "inputSha256": "49a8d3439730751b5ddda8bd4f4dd08354e7584641754989c8d79949015d8cb5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Under art. 41 (chapter 9), which the limitation says was not read, the employer files the application as the worker's representative. The record names only the third-country national.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add that the employer submits the application on the worker's behalf under art. 41.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d6a1fc1c0f9fb65ea2150b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd2620586bc221a77d55de38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-710342d68a5e602850c1eddc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "49a8d3439730751b5ddda8bd4f4dd08354e7584641754989c8d79949015d8cb5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule applies to any worker authorised for at most 90 days who stays on, whatever the sector, so also to site workers.",
+        "blind": true
+      },
+      "notes": "The 90-day rule matches."
+    },
+    {
+      "propositionId": "lk-57e1a3a2-5525-411d-97b4-b0a0b9bcf89c",
+      "inputSha256": "befb5802b0291f09b0daa71113f62df405de4c8ca36d4fb7a1ddcea9d0fad855",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "For facts since 1 September 2026 the stated fine is no longer the applicable amount. Criminal Code Book 1, art. 78, § 1, second paragraph (archived in criminal-code-book-1-introduction-act-2024-02-29), multiplies by 8 the minimum and maximum of fines in special laws that set no penalty level; earlier facts keep the surcharges of the Act of 5 March 1952. The Flemish art. 16 of the Act of 30 April 1999 applies Book 1, except chapter V, to these offences. EUR 100 to 1,000 then reads as EUR 800 to 8,000 (level 1). This follows from reading the texts together; no archived text says so for this Act expressly, and none was found that opts out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e11"],
+          "proposedCorrection": "Keep EUR 100 to 1,000 as the amount in the Act and add: for facts from 1 September 2026 read under Criminal Code art. 78 as EUR 800 to 8,000; earlier facts keep the surcharges. Also state that the fine multiplied per worker is capped at 100 times the maximum.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f25dc26c8931c50cd3bbd39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8209e11dcc5c0bf61669fc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6705674aeb4e0e01a4d70d51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31c4045317260ea7bea39ebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a2c0aced17219c65219c382",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66ac7d49da23267eabb7c862",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-572192016d78b82a09153180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1fd2f9dda44f223e287c4cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0724e43c5aaba6361f3440eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2eb505c2dfddf3b2df0ab9d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34b79d2606ed83d6a7980276",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "authentic Belgisch Staatsblad publication of the cited text",
+        "art. 13/2 of the social supervision decree of 30 April 2004 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "befb5802b0291f09b0daa71113f62df405de4c8ca36d4fb7a1ddcea9d0fad855",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The notification duty of art. 9 binds any employer of a work-authorised third-country national, including contractors.",
+        "blind": true
+      },
+      "notes": "Notification rules, periods and the administrative fine of EUR 50 to 500 match."
+    },
+    {
+      "propositionId": "lk-6c850c82-ede9-4e31-8fba-12e9bc21ea01",
+      "inputSha256": "7a889c1716f5fb0e99620cd225cfea5663ae417c40ad7c0635841017aa887888",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-31571240a74296af180e703d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d8859c8bfa28ecf1fa0bd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b384c5daaf11de0a90a630aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-203c8bd2208d55c4e00a2641",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-137c4f67df64ff1ee7ea98da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a3c4496ec3b91ffe39abfd2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "7a889c1716f5fb0e99620cd225cfea5663ae417c40ad7c0635841017aa887888",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 23 limits seasonal work to agriculture, horticulture and the hotel and catering sector, so construction employers cannot use this category.",
+        "blind": true
+      },
+      "notes": "Matches art. 24/1. Grounds 2° and 3° are not quoted, which is acceptable here."
+    },
+    {
+      "propositionId": "lk-722f3935-4f64-430e-8d80-8336ae86a653",
+      "inputSha256": "a40eba28e5d5e73f91f655c982332632ebdae4ca238c37e48d89e13d390e9813",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c93a59bf5038067238b8e259",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e58c01e2e1c031e2bb117e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5dd8a2366ca09cea18fa150a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "a40eba28e5d5e73f91f655c982332632ebdae4ca238c37e48d89e13d390e9813",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The refusal grounds of art. 12 apply to applications by employers in every sector, construction included.",
+        "blind": true
+      },
+      "notes": "Grounds and the exception match."
+    },
+    {
+      "propositionId": "lk-8fac266f-4195-4177-9b5c-28e6e38ec183",
+      "inputSha256": "05b31f2dfd7d7bf4f600eb7577fb3ec6f62e73e5d6fcc50fa9219e85eb519b0f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 76, § 2, is omitted. The minimum-income floor applies without prejudice to wages due under collective agreements declared generally binding, and an authorisation for a middle-skilled function under art. 18 is issued only if the worker is not graded as unskilled. The title and action present the GMMI as the whole pay test, while in construction the generally binding sector wages decide.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add both rules of art. 76, § 2, with a quote, and word the title as \"not below the GMMI, without prejudice to generally binding collective-agreement wages\".",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exception for the cases of art. 17, 8°, 10°, 11° and 18° stands only in the limitations and without the item numbers.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Move it to exceptions and name the items.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7632ca69814f17e3327622c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d68b370ad78b0c12e4a60e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fe803caa1000b594dfe214a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c93a59bf5038067238b8e259",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e58c01e2e1c031e2bb117e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5dd8a2366ca09cea18fa150a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "authentic Belgisch Staatsblad publication of the cited text",
+        "collective agreement no. 43 with the current GMMI amount"
+      ],
+      "attestation": {
+        "propositionSha256": "05b31f2dfd7d7bf4f600eb7577fb3ec6f62e73e5d6fcc50fa9219e85eb519b0f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The income test applies to authorisations for all employees except seasonal workers; in construction the binding joint-committee wages come on top.",
+        "blind": true
+      },
+      "notes": "Art. 76, § 1, matches."
+    },
+    {
+      "propositionId": "lk-98bf2151-ac90-49d6-8e70-3a073ec9d2ec",
+      "inputSha256": "26f890654b1312e6e59232339a4d2ef1bc0dc5c2babc09b2417cd396088cf3ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-eb471b099b31d1099b1dc27a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b3554452f87b1d10e6c4af1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d6a1fc1c0f9fb65ea2150b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73c58d9ca0e957402def161f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "26f890654b1312e6e59232339a4d2ef1bc0dc5c2babc09b2417cd396088cf3ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The transitional rule of 1 January 2019 concerns permits and applications from before 2019, so it no longer governs current applications.",
+        "blind": true
+      },
+      "notes": "Historical record; matches the final provisions."
+    },
+    {
+      "propositionId": "lk-ac13148a-36d7-487a-9c0e-2de82e899dde",
+      "inputSha256": "e3cd6dee324548c2efc11450d9988b792897c618590b84b24f19e522affdaf8f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 17, 1°, also requires a higher-education diploma and a highly qualified function; the salary threshold alone does not suffice.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the diploma and function requirement for art. 17, 1°.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d060d4bc5f0d0773a849e7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d93d2cfdd32ff6c40afef62b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50088c2a26831a949cee873b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a20cb02b2c37fa2dd70b2c9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7fd9809443ee2f01f3f8575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31571240a74296af180e703d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27ef24c7d3cffcebf1919d28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69af0c4207d6b9ed25683225",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-beea5b1fae6c48c34e091ef5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "authentic Belgisch Staatsblad publication of the cited text",
+        "current average gross annual salary used as the base amount"
+      ],
+      "attestation": {
+        "propositionSha256": "e3cd6dee324548c2efc11450d9988b792897c618590b84b24f19e522affdaf8f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The salary percentages apply to highly qualified staff, managers and Blue Card holders of any employer, including engineers in construction.",
+        "blind": true
+      },
+      "notes": "Percentages match."
+    },
+    {
+      "propositionId": "lk-ac315892-9e8e-406e-a92d-c57f3a969635",
+      "inputSha256": "20c82e81bf66731a75973b695b5f453b391d31e8bc15ecec05a4c1c2f5047f60",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1dc13d2e12d9092839e6c548",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b40a81a4ee4f3242c29bcd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9002270ae891b904ad56146b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66e064bf87c65e1a9414de39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd8bcbf62815061984921332",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2224d653e2505ac12e0331a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "20c82e81bf66731a75973b695b5f453b391d31e8bc15ecec05a4c1c2f5047f60",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The provisions address recognised research organisations hosting researchers, not construction employers.",
+        "blind": true
+      },
+      "notes": "Matches."
+    },
+    {
+      "propositionId": "lk-bd3d8983-6617-4d0a-a4d8-91190be86b56",
+      "inputSha256": "b6917a41db426d56fcbe84e21a5465f68e33fc72497436b5bcc3a7ed938477c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-24a3510a87fbd79dc99089bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5638814ae6a96feb80b3614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a47e025bec9ffbb34e30726",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d8023bd527b58b0c113529",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bacbba101e8c5625b3b69f7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-532dc95ffd70582cb1ea0936",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c4d59adb8cfb8c3783bd311",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "b6917a41db426d56fcbe84e21a5465f68e33fc72497436b5bcc3a7ed938477c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Renewal periods apply to any employer whose worker holds an expiring Flemish authorisation, including contractors.",
+        "blind": true
+      },
+      "notes": "Periods and exceptions match."
+    },
+    {
+      "propositionId": "lk-fd37d9d1-637b-4ab7-9126-85a0f4c76337",
+      "inputSha256": "6a7982015bb9185f7fae2afe49b778839993d5f1ce0bf0f2699fd5234cf04596",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The effect of art. 18, § 2, is omitted: for middle-skilled functions (level 3 or 4) on the minister's list of structural shortages, revised at least every two years, the conditions of § 1 are presumed to be met. The record mentions only the minister's assessment criteria, under timing, so it presents the labour-market test as always required. Art. 63 also waives the proof of recruitment efforts for these functions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add to exceptions: for functions on the ministerial list of art. 18, § 2, the conditions of § 1 are presumed met and no proof of recruitment efforts is needed (art. 63). Quote § 2.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50088c2a26831a949cee873b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-042eb037b06d79f1e1c2696b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a221f6965b07ff0a0417e849",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c43df715a0a672bab72ea35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fb41ef6ed92178db25c3d3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1bf1c411931f111305b2ac1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "authentic Belgisch Staatsblad publication of the cited text",
+        "ministerial list of structural shortage functions",
+        "VDAB shortage-occupation list"
+      ],
+      "attestation": {
+        "propositionSha256": "6a7982015bb9185f7fae2afe49b778839993d5f1ce0bf0f2699fd5234cf04596",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 18 is the route by which employers established in Belgium obtain authorisations for middle-skilled trades, which include construction trades.",
+        "blind": true
+      },
+      "notes": "§ 1 conditions, presumptions and periods match."
+    },
+    {
+      "propositionId": "lk-532714ad-a2fb-407a-8b4a-855cb509dbc3",
+      "inputSha256": "85e2cc57a2478b852a240398f88870f8ad58adb2c3f3d99b9d050903a6476f4f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-abdea403be94c5b826efaefa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ad104335a4eec8aea4ed0c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "85e2cc57a2478b852a240398f88870f8ad58adb2c3f3d99b9d050903a6476f4f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The civil liability rule applies to every employer whose agents or appointees are fined under the Act in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Matches the Flemish variant."
+    },
+    {
+      "propositionId": "lk-78833604-b92c-4bea-bb04-d39e7627f509",
+      "inputSha256": "843102a021d29475f14e4a4194bb1ba7c0783e706f58e6e2f78f77be8bb53f29",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "For facts since 1 September 2026 the stated penalties must be read under Criminal Code Book 1, art. 78 (archived in criminal-code-book-1-introduction-act-2024-02-29): fines in special laws that set no penalty level are multiplied by 8 (§ 1, second paragraph, and § 2) and a maximum prison term of one to three years reads as a level 2 penalty (§ 1, 7°). The Flemish art. 16 applies Book 1, except chapter V, to these offences. EUR 300 to 3,000 then reads as EUR 2,400 to 24,000 and EUR 100 to 1,000 as EUR 800 to 8,000. The limitation refers only to surcharges, which now apply only to earlier facts. This follows from reading the texts together; no archived text says so for the Flemish art. 12 expressly, and none was found that opts out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Keep the amounts of the Act and add: for facts from 1 September 2026 read under Criminal Code art. 78 as a level 2 penalty with a fine of EUR 2,400 to 24,000 (1° to 3°) and as a level 1 penalty with a fine of EUR 800 to 8,000 (wilful failure to notify); earlier facts keep the surcharges.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66ac7d49da23267eabb7c862",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-572192016d78b82a09153180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1fd2f9dda44f223e287c4cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "authentic Belgisch Staatsblad publication of the cited text",
+        "art. 13/2 of the social supervision decree of 30 April 2004 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "843102a021d29475f14e4a4194bb1ba7c0783e706f58e6e2f78f77be8bb53f29",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish art. 12 punishes any employer, contractors included, who employs a foreign national without or outside a permit.",
+        "blind": true
+      },
+      "notes": "Offences, amounts in the Act, multiplication and cap match the text of the Act."
+    },
+    {
+      "propositionId": "lk-340a9c73-0234-4280-9da1-370fc26d2464",
+      "inputSha256": "e3e6e796bda79b965f2a2b6547af1f981ba6ded6f9f2e92ff909c71e893a3d93",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 66, § 2, applies to contracts equal to or above the EU thresholds, not only above them.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Write \"equal to or above\".",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says art. 7 was not read, but it is archived in the same source. Also, § 3 covers information that is incomplete or incorrect (\"onjuist\").",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Read and cite art. 7 and add \"incorrect\" to the § 3 claim.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e71c83dee15ed332be774a5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e90b112d89e78f450ebf412",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b9cdc842c16c8eee9f2de68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "e3e6e796bda79b965f2a2b6547af1f981ba6ded6f9f2e92ff909c71e893a3d93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 66 applies to tenderers for public contracts, which construction companies are when they bid for public works.",
+        "blind": true
+      },
+      "notes": "Award conditions and rejection duty match."
+    },
+    {
+      "propositionId": "lk-0eb2d1f2-3bc9-4192-bf8f-5d5755b8e8a9",
+      "inputSha256": "7ba53c3f41ed846647ffca180cfa69839272c9ffcbd4049ca34120e166b9a071",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-73f066c1e4f190a0d71b46f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dc1c75a2f5f2ae36dd0d734",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61227a9f347460675afb0e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c2691c5440e7defe2a31146",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a9f1425f5be259f0dd78730",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6546e2d230b2679002eaf5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ba06965cecaee8f8d366f7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "7ba53c3f41ed846647ffca180cfa69839272c9ffcbd4049ca34120e166b9a071",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 40, § 2, 2°, concerns vehicle trains with several trailers, which contractors can use to move plant on the public road.",
+        "blind": true
+      },
+      "notes": "Matches art. 40; in force from 1 June 2027."
+    },
+    {
+      "propositionId": "lk-28d00e4c-d7ba-4d49-8ad6-de148eac76cf",
+      "inputSha256": "5740f08247d3b9106b452053d6aedd61061f9cb7d0205d481a1497e9023a4370",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The trailer exception requires secured seats that protect the hands, feet and back. The record omits this condition.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the seat condition to the exception.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 42, § 2, requires seats fitted with a belt to be occupied first, which matters for crew vans, and is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add it or refer to a separate record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61227a9f347460675afb0e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c2691c5440e7defe2a31146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8093da17f88b0b4d2144484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-244a94de71d8cff2b3b8021d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de298115f543692b38c37f7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e5fadb2ebb5f77c2557de4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3f99f1347a2cd1dd365f422",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05173d2d90906bbca4d3c31d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "5740f08247d3b9106b452053d6aedd61061f9cb7d0205d481a1497e9023a4370",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 41 and 42 bind drivers and passengers of any vehicle, including vans and trailers that carry crews.",
+        "blind": true
+      },
+      "notes": "Quoted paragraphs match the wording as amended."
+    },
+    {
+      "propositionId": "lk-62c4c0a4-80ec-4f92-9a2b-677686cb2675",
+      "inputSha256": "95fe32e544e9c6f635e76d47770ac704a68b92974544ca27cffb5482153b6a3a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 2, 48, adds that refuelling or charging counts as parking. The parked-vehicle condition does not mention it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add that refuelling or charging counts as parking.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b856514271b5593c651f6d40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fec7bfc243f2b3741b237c35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9222630bdfee185b1e0a000a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58768afad98d2f34d6656904",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24475874ed3016d83e0b6570",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7a7b8d006cd5d5b17c94d0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b64008ba6ae153429939bb03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d30f7cee071ff19f576b55a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6406f6d98f5ece79311c14c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc39c9f273fbb16266b18002",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ec473585b67044344bef585",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4081eb9d6e38ae988b956f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e61b7c432699d16c694f5fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4d8c326724d011060797f5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b41c9438adb5b500e3fd8ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "95fe32e544e9c6f635e76d47770ac704a68b92974544ca27cffb5482153b6a3a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 8, § 5, binds every driver, including employees using a phone or tablet in a company vehicle.",
+        "blind": true
+      },
+      "notes": "Quotes on art. 8.4 of the 1975 code and judgment 266.069 were compared and match."
+    },
+    {
+      "propositionId": "lk-7b7d082d-fbab-44af-8479-800fb6efc718",
+      "inputSha256": "c6d88a0a480ce33e999589fb14bbd7fc82ffc6236b68618427df74711f09aef5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-983e1c4129ba1de1cc6c6be4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ada8952f5234015ac3ef38e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b856514271b5593c651f6d40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5199118440c62f80b06ea05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b0945436b854f283a759db2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d244bb4b94e1ccd6f8116dc9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "c6d88a0a480ce33e999589fb14bbd7fc82ffc6236b68618427df74711f09aef5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 7, § 3, forbids anyone to obstruct or endanger traffic on the public road, which covers materials and dirt from a site.",
+        "blind": true
+      },
+      "notes": "Matches as amended; in force from 1 June 2027."
+    },
+    {
+      "propositionId": "lk-e70fd8e3-1f72-4a5f-8508-878574acdf2f",
+      "inputSha256": "53a140cfc2dfb590dbba5ad18787b82d1b6a73f26c93839259c20b2c7743df78",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The text speaks of motor vehicles, not goods vehicles, and requires approval under Regulation (EU) 2018/858. The approval condition stands only in the title.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Use \"motor vehicles\" and add the approval condition to the conditions.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f32c1e63386cb9977778baa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58768afad98d2f34d6656904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24475874ed3016d83e0b6570",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7a7b8d006cd5d5b17c94d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc5f232ad6585f0d1ba3a3b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa7c5746da4374449907116b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-933845b06adbe943240e2810",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cdf347441ceb059813db37f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-975f1dc54913ff084abeabc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57ea22f4ba46d44452dc5d45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb6649778cfe57b4e70a1275",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["authentic Belgisch Staatsblad publication of the cited text"],
+      "attestation": {
+        "propositionSha256": "53a140cfc2dfb590dbba5ad18787b82d1b6a73f26c93839259c20b2c7743df78",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The definition covers electric or hydrogen vans up to 4,250 kg, a type of vehicle contractors use.",
+        "blind": true
+      },
+      "notes": "Mass limits, energy sources and the C21 exception match."
+    },
+    {
+      "propositionId": "lk-04e71ef5-bd9e-4821-beb2-6138f1276481",
+      "inputSha256": "5ee359fbf9b9823baf79a101ec563fe1dcb166f9ef132137db4f255b62ad15b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Arts. 180, 2° and 181 limit chapter 12 to workplaces where removals activities are carried out that fall under the declaration of works of art. 30quinquies, § 8, of the Act of 27 June 1969. The record names the removals scope but not this limit.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the condition that the workplace has removals activities subject to the declaration under art. 30quinquies, § 8, of the Act of 27 June 1969.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-22704dfbb1900e3462e8387d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c45b36694943ab18ef2cf119",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46db3e17683b078b0f3ec43a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "authentic Belgisch Staatsblad publication of the cited text",
+        "royal decree setting the start of chapter 12 (none found in the archive)"
+      ],
+      "attestation": {
+        "propositionSha256": "5ee359fbf9b9823baf79a101ec563fe1dcb166f9ef132137db4f255b62ad15b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Chapter 12 covers workplaces of the removals sector only; construction sites have their own attendance rules.",
+        "blind": true
+      },
+      "notes": "Division of responsibility matches art. 193."
+    },
+    {
+      "propositionId": "lk-2d92d993-d419-43b2-9f92-53cc9d051e5f",
+      "inputSha256": "09e83a5325e656d67b7a8b4059c732d08680a014cae5c9eb186aac24bb86ac94",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Arts. 180, 2° and 181 limit chapter 12 to workplaces where removals activities are carried out that fall under the declaration of works of art. 30quinquies, § 8, of the Act of 27 June 1969. The record names the removals scope but not this limit.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the condition that the workplace has removals activities subject to the declaration under art. 30quinquies, § 8, of the Act of 27 June 1969.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09916c7566e3db6234590747",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96136a277f89c8be59ac9f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71acc1eae1c3f6457b08b9bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "authentic Belgisch Staatsblad publication of the cited text",
+        "royal decree setting the start of chapter 12 (none found in the archive)"
+      ],
+      "attestation": {
+        "propositionSha256": "09e83a5325e656d67b7a8b4059c732d08680a014cae5c9eb186aac24bb86ac94",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 189, § 2, sets registration times for removals workers only, not for construction workers.",
+        "blind": true
+      },
+      "notes": "Eight-hour correction and cancellation rules match."
+    },
+    {
+      "propositionId": "lk-b376fa89-d726-4be2-8c0c-f0529ad3a5e0",
+      "inputSha256": "5dc24e46c4f49f68439956e2a451c1b7dc973ab3a12543f23b98df18f6ae0143",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Arts. 180, 2° and 181 limit chapter 12 to workplaces where removals activities are carried out that fall under the declaration of works of art. 30quinquies, § 8, of the Act of 27 June 1969. The record names the removals scope but not this limit.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the condition that the workplace has removals activities subject to the declaration under art. 30quinquies, § 8, of the Act of 27 June 1969.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 192, third and fourth paragraphs, let each subcontractor apply the equivalent method of art. 182, § 1, 2°, instead. The action states only use of the supplied system, and the exception mentions only the agreement between contractor and subcontractors of the first paragraph.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the alternative of the equivalent method.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e7c24ca92970f1e79e4f7d75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22704dfbb1900e3462e8387d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c45b36694943ab18ef2cf119",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "authentic Belgisch Staatsblad publication of the cited text",
+        "royal decree setting the start of chapter 12 (none found in the archive)"
+      ],
+      "attestation": {
+        "propositionSha256": "5dc24e46c4f49f68439956e2a451c1b7dc973ab3a12543f23b98df18f6ae0143",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 192 binds the contractor and subcontractors of removals work, not a building contractor in that capacity.",
+        "blind": true
+      },
+      "notes": "Duty to provide and use the system matches."
+    },
+    {
+      "propositionId": "lk-f2675dda-baf9-4612-a238-8fd0d2d118bc",
+      "inputSha256": "8cb11d5239c1c6a0bba7cace09cd84f55ca72f83c8763ffc75470fa88ceb286f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Arts. 180, 2° and 181 limit chapter 12 to workplaces where removals activities are carried out that fall under the declaration of works of art. 30quinquies, § 8, of the Act of 27 June 1969. The record names the removals scope but not this limit.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the condition that the workplace has removals activities subject to the declaration under art. 30quinquies, § 8, of the Act of 27 June 1969.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c62810d2148c117c84e50dc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3219cbcb43cc7387bae6d9e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-519482d42ab285ca0ddd8fb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "authentic Belgisch Staatsblad publication of the cited text",
+        "royal decree setting the start of chapter 12 and royal decree under art. 183, § 3 (none found in the archive)"
+      ],
+      "attestation": {
+        "propositionSha256": "8cb11d5239c1c6a0bba7cace09cd84f55ca72f83c8763ffc75470fa88ceb286f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 183 lists the data of the removals registration system, which does not apply to construction sites.",
+        "blind": true
+      },
+      "notes": "Data list matches."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.7,
+      "detail": "run once by the orchestrator at 3f41124255ee1a1a66de39ab021ce41aa4b29a2a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 8.5,
+      "detail": "run once by the orchestrator at 3f41124255ee1a1a66de39ab021ce41aa4b29a2a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 44
+  }
+}

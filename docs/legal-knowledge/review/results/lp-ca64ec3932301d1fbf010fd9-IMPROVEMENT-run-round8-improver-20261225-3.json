@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ca64ec3932301d1fbf010fd9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round8-improver-20261225-3",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f5305ac333f9777228ad3ae56361351155f47203",
+  "startedAt": "2026-12-25T18:57:18Z",
+  "completedAt": "2026-12-25T18:59:09Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "act-2025-12-18-various-tax",
+      "sourceSha256": "7871157dc0688536b25b2b962e14659c9e7de23bb3071b3285a9a63f92d9b50f"
+    },
+    {
+      "sourceId": "income-tax-code-art-198bis-income-2026",
+      "sourceSha256": "d1262a8004d0ecc9eac1ac2a4705a7f22cc7569317e9c8979e9988cea7526536"
+    },
+    {
+      "sourceId": "income-tax-code-art-275-5-income-2026",
+      "sourceSha256": "f624083b76544ea44bf935d7e4ac6dfbd75a6f07adc0aa20de56f726791cbea5"
+    },
+    {
+      "sourceId": "income-tax-code-art-275-9-1-historical",
+      "sourceSha256": "72ae71690be03898fa129aabbf25b200849714e0a56b9989fdf34a0eb339929b"
+    },
+    {
+      "sourceId": "income-tax-code-art-275-9-1-income-2026",
+      "sourceSha256": "6c2ea8cbec2f50579a6a7c8f9cfeff320a30b31e492fe26f5ac080ade07ff887"
+    },
+    {
+      "sourceId": "income-tax-code-art-36-income-2026",
+      "sourceSha256": "ec25dad576fcafe5823883e5fadfb08dd67a3bf0f66db726f0d6ce4be6b7cd1e"
+    },
+    {
+      "sourceId": "income-tax-code-art-550-income-2026",
+      "sourceSha256": "89d2f47ab01a5f96258a0e5e1764fc7895991eb7c98b0b804ec19e3fc50ece23"
+    },
+    {
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "sourceSha256": "f1d234e09edd413a56ff82ef666af80a11e3398d43f231d12e0cf382880f9499"
+    },
+    {
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796"
+    },
+    {
+      "sourceId": "various-fiscal-provisions-act-2023-07-31",
+      "sourceSha256": "3935a7119c4eb55ffe2f1adbd4af07b16a48cdea0208f4229dd4bc3f24ae6ca4"
+    },
+    {
+      "sourceId": "withholding-exemption-amendment-royal-decree-2024-12-20",
+      "sourceSha256": "edaa8b9c42ef15834a99cb90184aaa07cf7f5a60bd1390287f77b83948732215"
+    }
+  ],
+  "assigned": [
+    "lk-43fdf21d-0971-4868-960e-8caff789bbee",
+    "lk-03e6cd1a-6b13-4fa9-a431-a41bf8714f4d",
+    "lk-61d6d575-5b25-4439-83be-042bcd66f683"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-43fdf21d-0971-4868-960e-8caff789bbee",
+      "inputSha256": "d329778b53e567b74cf1a69fddcc12ffe22b563c434905c890419a63d88bd883",
+      "outputSha256": "ddbadc68df14f0b311c38963951c37718e5216f894d741285ae940ebebd00a93",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round8-20261225-d f1] The record states the art. 66, § 1/1 rates and caps as applying to any plug-in hybrid bought, leased or hired before 2028. ITC art. 550 (art. 10 of the Act of 25 November 2021 as replaced by art. 26 of this same Act of 18 December 2025, and replaced again by art. 58 of the Act of 10 February 2026; archived as income-tax-code-art-550-income-2026) opens 'In afwijking van artikel 66, §§ 1 en 1/1' and governs the costs of vehicles bought, leased or hired before 1 January 2026, with its own formula and its own treatment of plug-in hybrids bought from 1 July 2023 to 31 December 2025. The 75 pct. cap of § 1/1 therefore covers in practice acquisitions in 2026 and 2027 only. The record names art. 550 only as one of the articles that art. 198bis switches off.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e14"],
+          "proposedCorrection": "Add an exception: costs of vehicles bought, leased or hired before 1 January 2026 follow ITC art. 550 in derogation of art. 66, §§ 1 and 1/1 (cite income-tax-code-art-550-income-2026), and change the title and first condition to 'bought, leased or hired from 1 January 2026 and before 1 January 2028' for the 75 pct. cap.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The derogation of art. 550 for vehicles from before 2026 added and the 75 pct. cap placed in 2026 and 2027.",
+          "resolutionEvidence": ["e24", "e25"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d092d09277c37cc30deaefa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-281f58a440c4b0b0e4bed397",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2750eb985043586d6a63fad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d4ba884db26015acb036939",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca98e79192a2fc61350d8360",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeb6c92341895861eb7e4c24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0471b2f284b2b7ccaa6e47b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e40cd9b1b25219759e8b43a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dcf183b96861ead3d84a27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0b8aaad34c28b54ebc1fa48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3969ee234b58fe72aa3d9a72",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-03e6cd1a-6b13-4fa9-a431-a41bf8714f4d",
+      "inputSha256": "f0213336233920d609361b9ee9fbf4e0d5ed39a22b597f163b256293223f3808",
+      "outputSha256": "f2e0a4e688e289598ed337a82de4c8856619a2a780787433fbb8e0ff71fbd184",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round8-20261225-d f1] The cited RSVZ page itself says that the withholding applies 'vanaf 30 oktober 2026' and is introduced in phases by size of the total social debt, starting with the largest. The record gives no start date and no phasing, so it reads as a duty for every invoice and every debtor at any time.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add timing: the withholding applies from 30 October 2026 and is phased in by size of the debt, starting with the largest debts (RSVZ page; the legal text fixing this is not archived).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The start date, the phasing and the private-client exception added; the private-client exception is also stated in lk-992775e4-4815-4629-b3a7-bc93de91c67d. The legal text that sets the start date and the phases is not archived; the page gives no dates for the later phases.",
+          "resolutionEvidence": ["e7", "e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round8-20261225-d f2] The actor is any client. The same page and Royal Decree No. 38, art. 15/1, § 7, exclude a natural person who has works done solely for private purposes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception for private natural-person clients, with a link to lk-992775e4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The start date, the phasing and the private-client exception added; the private-client exception is also stated in lk-992775e4-4815-4629-b3a7-bc93de91c67d. The legal text that sets the start date and the phases is not archived; the page gives no dates for the later phases.",
+          "resolutionEvidence": ["e7", "e8", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce1e3209ab973ec87bfae7b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1240245f018e3618a0ddb72c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bddda8c5a96cc9e748a5eaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc4f6ce8d1e9452c02bf26cd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-61d6d575-5b25-4439-83be-042bcd66f683",
+      "inputSha256": "e07bebc8ca712965952c896e60c8e1c02d82766e912f7e9dd84a852edc93f307",
+      "outputSha256": "75db8665ce5f5533ebf7b5d3116fd2b54bc474a60b74953b1ef49e365996f83b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round8-20261225-d f1] The record joins two unrelated exemptions from paying over payroll withholding tax: the shift-work-bis scheme (ITC art. 2755, § 1/1) and the natural-disaster scheme (ITC art. 2759/1). They have different employers, bases, percentages, conditions and dates (1 January 2021 and until 31 December 2026; 1 August 2021), and the conditions field covers only the first. As a result material conditions of both are missing: for shift work the one-third working-time norm, the shift premium and the limits on interruption and overlap; for natural disasters the regional certificate and the no-cumulation rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e8", "e10", "e12", "e14"],
+          "proposedCorrection": "Split into (a) shift-work-bis: 22.8 pct. amount, correction factor, team, premium and one-third working-time conditions, until 31 December 2026; and (b) natural disaster: 30 pct., 25 pct. cap, 40-month period, 30th-month form, regional certificate, no cumulation, from 1 August 2021. Give each its own conditions and exceptions with quotes from the archived arts. 2755 and 2759/1.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-fa4ad3e9-c1e2-4958-aeae-30160b3fe60f, lk-a8e3d569-21c2-4517-a95e-2d5b99e97cd8. The successors state each rule separately with their own evidence. Split into lk-fa4ad3e9-c1e2-4958-aeae-30160b3fe60f, lk-a8e3d569-21c2-4517-a95e-2d5b99e97cd8 because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-937f57b53049c12c6c380756",
+            "p-4025ec83925091df3ef7cc7e",
+            "p-dcda5d880c95a41919c0c26f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-937f57b53049c12c6c380756",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4025ec83925091df3ef7cc7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcda5d880c95a41919c0c26f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dee10fea52811f788078542",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5529f87312fe5b4010a1f939",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29315a0fe98fff43446d9474",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54f596b7fda72274795960da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a8e6aae79bdcdb6e1efcef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2199421016e03b5f97e48e72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dc4afa4e94ed6e8092b092e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae106cf6da7d743b927cab10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0607101651dd42565dfaa90d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-347bda395d0ecbd32ecf9078",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-fa4ad3e9-c1e2-4958-aeae-30160b3fe60f",
+        "lk-a8e3d569-21c2-4517-a95e-2d5b99e97cd8"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 5736 none existed for these records. MINOR remarks on records that passed were not applied."
+}
