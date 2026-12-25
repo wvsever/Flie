@@ -274,6 +274,8 @@ import * as shortcomings from '../application/shortcomings';
 import { D1ShortcomingStore } from './adapters/d1-shortcoming-store';
 import * as afterSales from '../application/after-sales';
 import { D1AfterSalesStore } from './adapters/d1-after-sales-store';
+import * as customerDefects from '../application/customer-defects';
+import { D1CustomerDefectStore } from './adapters/d1-customer-defect-store';
 import { handoverReminders } from '../application/handover-reminders';
 import * as heldAmounts from '../application/held-amounts';
 import { D1HeldAmountStore } from './adapters/d1-held-amount-store';
@@ -281,6 +283,8 @@ import * as maintenanceContracts from '../application/maintenance-contracts';
 import { D1MaintenanceContractStore } from './adapters/d1-maintenance-contract-store';
 import * as publicAdvances from '../application/public-advances';
 import { D1PublicAdvanceStore } from './adapters/d1-public-advance-store';
+import * as acceptanceRecords from '../application/acceptance-records';
+import { D1AcceptanceRecordStore } from './adapters/d1-acceptance-record-store';
 import * as projectAcceptances from '../application/project-acceptances';
 import { D1ProjectAcceptanceStore } from './adapters/d1-project-acceptance-store';
 import * as serviceJobs from '../application/service-jobs';
@@ -2092,6 +2096,12 @@ const extraDeps = (c: Context): quotationExtras.CustomerExtraDeps => ({
   customerAccess: customerAccess(c.env.DB),
 });
 
+const defectDeps = (c: Context): customerDefects.CustomerDefectDeps => ({
+  ...c.sites,
+  defects: new D1CustomerDefectStore(c.env.DB),
+  customerAccess: customerAccess(c.env.DB),
+});
+
 /** The handover file shared with a project's customers (BC40, BC18, ADR 0164). */
 const handoverDeps = (c: Context): handoverShares.CustomerHandoverDeps => ({
   ...c.sites,
@@ -2950,6 +2960,15 @@ const acceptanceDeps = (c: Context): projectAcceptances.ProjectAcceptanceDeps =>
   ...c.sites,
   acceptances: new D1ProjectAcceptanceStore(c.env.DB),
 });
+const acceptanceRecordDeps = async (
+  c: Context,
+): Promise<acceptanceRecords.AcceptanceRecordDeps> => ({
+  ...c.sites,
+  records: new D1AcceptanceRecordStore(c.env.DB),
+  companyName: async () =>
+    (await new D1IdentityStore(c.env.DB).getCompany())?.displayName ?? 'Flie',
+  sealer: await recordSealer(c.env),
+});
 const afterSalesDeps = (c: Context): afterSales.AfterSalesDeps => ({
   ...c.sites,
   afterSales: new D1AfterSalesStore(c.env.DB),
@@ -3198,6 +3217,31 @@ const HANDED_OVER_HANDLERS = {
   ),
   'project.acceptance.remove': siteRead(
     (c) => projectAcceptances.removeAcceptance(acceptanceDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.acceptanceRecords.list': siteRead(
+    async (c) =>
+      acceptanceRecords.listAcceptanceRecords(await acceptanceRecordDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.acceptanceRecords.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await acceptanceRecords.addAcceptanceRecord(
+        await acceptanceRecordDeps(c),
+        c.actor,
+        id(c),
+        body,
+      );
+      return respond(
+        c,
+        result,
+        (value) => ({ record: value.record }),
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'acceptanceRecord.remove': siteRead(
+    async (c) =>
+      acceptanceRecords.removeAcceptanceRecord(await acceptanceRecordDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'project.stop.get': siteRead(
@@ -5795,6 +5839,18 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
         quotationExtras.answerExtra(extraDeps(context), customer, id(context), body),
       )(c),
     ),
+  'customer.project.defects': customerRead((c, customer) =>
+    customerDefects.listDefects(defectDeps(c), customer, id(c)),
+  ),
+  'customer.project.defects.add': (c) => {
+    const customer = c.customer;
+    if (customer === null)
+      return Promise.resolve(failureResponse({ kind: 'unauthenticated' }, c.requestId));
+    return withJson(c, async (body) => {
+      const result = await customerDefects.reportDefect(defectDeps(c), customer, id(c), body);
+      return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+    });
+  },
   'customer.project.handover': customerRead((c, customer) =>
     handoverShares.getCustomerHandover(handoverDeps(c), customer, id(c)),
   ),

@@ -14,6 +14,12 @@ import { I18n } from '../i18n/i18n.service';
 import { answerBy, notifyBy } from '../shared/privacy-log';
 import { localToday } from '../shared/today';
 
+interface SiteRemovals {
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly count: number;
+}
+
 interface OfficeReminders {
   readonly lateInvoices: number;
   readonly quotationsToAsk: number;
@@ -25,11 +31,9 @@ interface OfficeReminders {
   /** Absent in an answer from before its count was added (BC43). */
   readonly publicLetters?: number;
   /** The open paperwork (ADR 0171), absent in an answer from before it. */
-  readonly wasteReceipts?: readonly {
-    readonly worksiteId: string;
-    readonly worksiteLabel: string;
-    readonly count: number;
-  }[];
+  readonly wasteReceipts?: readonly SiteRemovals[];
+  /** Absent in an answer from before it (BC52). */
+  readonly wasteRegister?: readonly SiteRemovals[];
   readonly privacyRequests?: readonly { readonly receivedOn: string; readonly extended: boolean }[];
   readonly privacyIncidents?: readonly string[];
   readonly privacySettingsChanged?: boolean;
@@ -132,7 +136,8 @@ export class OfficeReminder implements OnInit {
       ...counted('officeReminder.contract', found.contractDates ?? 0, '/quotations'),
       ...counted('officeReminder.training', found.trainingsEnding ?? 0, '/dossier'),
       ...counted('officeReminder.products', found.productsToComplete ?? 0, '/hazardous-products'),
-      ...this.receipts(found.wasteReceipts ?? []),
+      ...this.removals('receipts', found.wasteReceipts ?? []),
+      ...this.removals('register', found.wasteRegister ?? []),
     ];
   });
 
@@ -167,18 +172,18 @@ export class OfficeReminder implements OnInit {
     return lines;
   }
 
-  private receipts(sites: NonNullable<OfficeReminders['wasteReceipts']>): Line[] {
+  private removals(kind: 'receipts' | 'register', sites: readonly SiteRemovals[]): Line[] {
     const more = sites.length - SITES_NAMED;
     return [
       ...sites.slice(0, SITES_NAMED).map(({ worksiteId, worksiteLabel, count }) => ({
         link: `/sites/${worksiteId}`,
-        text: this.i18n.t(count === 1 ? 'officeReminder.receipts.one' : 'officeReminder.receipts', {
+        text: this.i18n.t(`officeReminder.${kind}${count === 1 ? '.one' : ''}`, {
           site: worksiteLabel,
           count,
         }),
       })),
       ...(more > 0
-        ? [{ link: '/sites', text: this.i18n.t('officeReminder.receiptsMore', { count: more }) }]
+        ? [{ link: '/sites', text: this.i18n.t(`officeReminder.${kind}More`, { count: more }) }]
         : []),
     ];
   }

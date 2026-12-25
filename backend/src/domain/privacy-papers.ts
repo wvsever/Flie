@@ -14,6 +14,7 @@ export const PRIVACY_KINDS = [
   'work-orders',
   'photos',
   'signatures',
+  'acceptances',
   'receipts',
   'purchases',
   'mileage',
@@ -109,6 +110,7 @@ export const PRIVACY_CHOICES = {
   workerItems: true,
   officeMail: false,
   letterMails: true,
+  customerDefects: true,
   workerEnergyPhoto: true,
   paySpecialWork: true,
   payShiftHours: true,
@@ -126,6 +128,10 @@ export const PRIVACY_CHOICES = {
   regionalFlemishWaste: false,
   regionalWalloonWaste: false,
   regionalFinds: false,
+  regionalFlemishAsbestos: false,
+  regionalFlemishDischarge: false,
+  regionalBrusselsHours: false,
+  regionalBrusselsDewatering: false,
   regionalEnergyPapers: false,
   chainCheck: false,
   sickPayList: true,
@@ -168,6 +174,8 @@ export interface PrivacyAnswers {
   readonly transfers: string;
   /** What people must give, and what happens if they do not (art. 13(2)(e)). */
   readonly duty: string;
+  /** The same for customers, whose reasons to give data are others. */
+  readonly customerDuty: string;
   readonly measures: string;
   /** Per kind of record; a kind left out is still to complete. */
   readonly bases: Readonly<Partial<Record<PrivacyKind, string>>>;
@@ -178,9 +186,18 @@ export const EMPTY_ANSWERS: PrivacyAnswers = {
   officer: '',
   transfers: '',
   duty: '',
+  customerDuty: '',
   measures: '',
   bases: {},
 };
+const ANSWER_FIELDS = [
+  'contact',
+  'officer',
+  'transfers',
+  'duty',
+  'customerDuty',
+  'measures',
+] as const;
 export const ANSWER_MAX = 1000;
 export const BASIS_MAX = 300;
 
@@ -196,14 +213,15 @@ export function readPrivacyAnswers(
   | { readonly ok: true; readonly answers: PrivacyAnswers }
   | { readonly ok: false; readonly field: string } {
   const body = record(input);
-  const read: Record<'contact' | 'officer' | 'transfers' | 'duty' | 'measures', string> = {
+  const read: Record<(typeof ANSWER_FIELDS)[number], string> = {
     contact: '',
     officer: '',
     transfers: '',
     duty: '',
+    customerDuty: '',
     measures: '',
   };
-  for (const field of ['contact', 'officer', 'transfers', 'duty', 'measures'] as const) {
+  for (const field of ANSWER_FIELDS) {
     const value = body[field] ?? '';
     if (typeof value !== 'string' || value.trim().length > ANSWER_MAX) return { ok: false, field };
     read[field] = value.trim();

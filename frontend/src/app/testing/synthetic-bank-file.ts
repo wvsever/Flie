@@ -108,3 +108,19 @@ export function camtFile(version: string, entries: readonly CamtEntry[]): string
     '</Stmt></BkToCstmrStmt></Document>',
   ].join('');
 }
+
+/** A CSV export of no bank in particular: a title above the column names, semicolons, quotes. */
+export function csvFile(
+  rows: readonly (readonly string[])[],
+  header: readonly string[] = [
+    'Boekingsdatum',
+    'Bedrag',
+    'Naam tegenpartij',
+    'Rekening tegenpartij',
+    'Mededeling',
+  ],
+): string {
+  const line = (cells: readonly string[]): string =>
+    cells.map((cell) => `"${cell.replaceAll('"', '""')}"`).join(';');
+  return ['Verrichtingen (synthetic);;', '', line(header), ...rows.map(line)].join('\r\n');
+}

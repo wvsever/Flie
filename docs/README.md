@@ -183,11 +183,16 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Documents of a project decision | [docs/adr/0188-documents-of-a-project.md](adr/0188-documents-of-a-project.md) |
 | Photos of events and signed papers decision | [docs/adr/0189-photos-of-events-and-signed-papers.md](adr/0189-photos-of-events-and-signed-papers.md) |
 | Letters e-mailed from Flie decision | [docs/adr/0190-letters-by-email.md](adr/0190-letters-by-email.md) |
+| Handover files in one download decision | [docs/adr/0195-handover-files-in-one-download.md](adr/0195-handover-files-in-one-download.md) |
+| Later orders of a prevention measure decision | [docs/adr/0196-later-orders-of-a-prevention-measure.md](adr/0196-later-orders-of-a-prevention-measure.md) |
 | Payment file for the bank decision | [docs/adr/0179-payment-file-for-the-bank.md](adr/0179-payment-file-for-the-bank.md) |
 | One worker record fills in another decision | [docs/adr/0180-links-between-worker-records.md](adr/0180-links-between-worker-records.md) |
 | Visits planned from a maintenance contract decision | [docs/adr/0181-visits-planned-from-a-contract.md](adr/0181-visits-planned-from-a-contract.md) |
 | Worksheet for catch-up rest and the limit of 143 hours decision | [docs/adr/0182-recovery-worksheet.md](adr/0182-recovery-worksheet.md) |
 | Estimate of a job against its recorded cost decision | [docs/adr/0191-estimate-against-cost.md](adr/0191-estimate-against-cost.md) |
+| Defects reported by customers decision | [docs/adr/0193-defects-reported-by-customers.md](adr/0193-defects-reported-by-customers.md) |
+| Acceptance records per phase and signed on screen decision | [docs/adr/0194-acceptance-records.md](adr/0194-acceptance-records.md) |
+| Asbestos, pumped water, working hours and dewatering per region decision | [docs/adr/0197-more-regional-rules.md](adr/0197-more-regional-rules.md) |
 | Acceptance and guarantee dates decision | [docs/adr/0129-acceptance-dates.md](adr/0129-acceptance-dates.md) |
 | Complaints and repairs after handover decision | [docs/adr/0130-after-sales.md](adr/0130-after-sales.md) |
 | Money held back and guarantees decision | [docs/adr/0131-held-amounts.md](adr/0131-held-amounts.md) |

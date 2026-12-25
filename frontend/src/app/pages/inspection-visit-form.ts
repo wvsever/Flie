@@ -10,10 +10,12 @@ import {
   untracked,
   type Signal,
 } from '@angular/core';
+import { Api } from '../api/api';
 import type { Worksite } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
 import { FormField, sameStored, type FieldOption } from '../shared/form-field';
+import { snagsPath, type Snag } from '../shared/snags';
 import {
   AUTHORITIES,
   LETTER_KINDS,
@@ -22,6 +24,7 @@ import {
   type InspectionVisit,
   type InspectionVisitFields,
 } from './inspection-visit-rules';
+import { itemText } from './inspection-visit-text';
 
 const LINE = {
   kind: 'papers',
@@ -31,6 +34,7 @@ const LINE = {
   dueOn: '',
   doneOn: '',
   place: '',
+  itemId: '',
 };
 const LETTER = {
   kind: 'proposal',
@@ -66,6 +70,17 @@ const change = <T extends { readonly id: string }>(
   field: keyof T,
   value: string,
 ): T[] => items.map((item) => (item.id === id ? { ...item, [field]: value } : item));
+
+/** A site's snags or the register of equipment inspections, of which one is read at a time. */
+interface ProofLists {
+  readonly snags?: readonly Pick<Snag, 'id' | 'location' | 'description'>[];
+  readonly inspections?: readonly {
+    readonly id: string;
+    readonly equipment: string;
+    readonly identifier: string | null;
+    readonly inspectedOn: string;
+  }[];
+}
 
 const MOST_LINES = 30;
 const MOST_LETTERS = 10;
@@ -192,8 +207,20 @@ const MOST_LETTERS = 10;
             [label]="i18n.t('visitsBy.place')"
             [options]="options.place()"
             [value]="line.place"
-            (valueChange)="setLine(line.id, 'place', $event)"
+            (valueChange)="setPlace(line.id, $event)"
           />
+          @if (itemOptions(line); as options) {
+            <flie-form-field
+              [name]="'line-item-' + n"
+              kind="select"
+              [label]="
+                i18n.t(line.place === 'snags' ? 'visitsBy.item.snags' : 'visitsBy.item.equipment')
+              "
+              [options]="options"
+              [value]="line.itemId"
+              (valueChange)="setLine(line.id, 'itemId', $event)"
+            />
+          }
           <p>
             <button type="button" class="btn btn-secondary" (click)="dropLine(line.id)">
               {{ i18n.t('visitsBy.dropLine', { number: n + 1 }) }}
@@ -332,6 +359,9 @@ export class InspectionVisitForm {
 
   protected readonly mostLines = MOST_LINES;
   protected readonly mostLetters = MOST_LETTERS;
+  private readonly api = inject(Api);
+  /** What can be picked as proof, by the path it was read from. */
+  private readonly items = signal<Readonly<Record<string, readonly FieldOption[]>>>({});
   protected readonly draft = signal<Draft>(VISIT);
   protected readonly lines = signal<readonly DraftLine[]>([]);
   protected readonly letters = signal<readonly DraftLetter[]>([]);
@@ -391,6 +421,61 @@ export class InspectionVisitForm {
         this.fill(visit);
       });
     });
+    effect(() => {
+      const paths = this.lines().flatMap(({ place }) => this.itemPath(place) ?? []);
+      untracked(() => {
+        for (const path of new Set(paths)) void this.readItems(path);
+      });
+    });
+  }
+
+  private itemPath(place: string): string | null {
+    const site = this.draft().worksiteId;
+    if (place === 'equipment') return '/equipment-inspections';
+    return place === 'snags' && site !== '' ? snagsPath(site) : null;
+  }
+
+  /** Reads a list once; when it cannot be read, the line keeps naming only the page. */
+  private async readItems(path: string): Promise<void> {
+    if (path in this.items()) return;
+    this.items.update((items) => ({ ...items, [path]: [] }));
+    try {
+      const read = await this.api.get<ProofLists>(path);
+      const options = [
+        ...(read.snags ?? []).map(({ id, location, description }) => ({
+          id,
+          label: `${location}: ${description.slice(0, 80)}`,
+          day: null,
+        })),
+        ...(read.inspections ?? []).map(({ id, equipment, identifier, inspectedOn }) => ({
+          id,
+          label: [equipment, identifier ?? ''].join(' ').trim(),
+          day: inspectedOn,
+        })),
+      ].map((item) => ({ value: item.id, label: itemText(item, this.i18n) }));
+      this.items.update((items) => ({ ...items, [path]: options }));
+    } catch {
+      this.items.update((items) =>
+        Object.fromEntries(Object.entries(items).filter(([read]) => read !== path)),
+      );
+    }
+  }
+
+  /** What a line can name, the one it names already included; null when there is nothing. */
+  protected itemOptions(line: DraftLine): FieldOption[] | null {
+    const path = this.itemPath(line.place);
+    if (path === null) return null;
+    const options = this.items()[path] ?? [];
+    const stored = this.visit()?.lines.find(({ id }) => id === line.id);
+    const named =
+      line.itemId !== '' &&
+      stored?.itemId === line.itemId &&
+      stored.item !== null &&
+      !options.some(({ value }) => value === line.itemId)
+        ? [{ value: line.itemId, label: itemText(stored.item, this.i18n) }]
+        : [];
+    if (options.length + named.length === 0) return null;
+    return [{ value: '', label: this.i18n.t('visitsBy.item.none') }, ...named, ...options];
   }
 
   private choices(rows: readonly (readonly [string, MessageKey])[]): Signal<FieldOption[]> {
@@ -433,6 +518,7 @@ export class InspectionVisitForm {
         dueOn: line.dueOn ?? '',
         doneOn: line.doneOn ?? '',
         place: line.place ?? '',
+        itemId: line.itemId ?? '',
       })),
     );
     this.letters.set(
@@ -450,6 +536,15 @@ export class InspectionVisitForm {
 
   protected set(field: keyof Draft, value: string): void {
     this.draft.update((draft) => ({ ...draft, [field]: value }));
+    // A snag belongs to one site.
+    if (field === 'worksiteId')
+      this.lines.update((lines) =>
+        lines.map((line) => (line.place === 'snags' ? { ...line, itemId: '' } : line)),
+      );
+  }
+  protected setPlace(id: string, place: string): void {
+    this.setLine(id, 'place', place);
+    this.setLine(id, 'itemId', '');
   }
   protected setLine(id: string, field: keyof typeof LINE, value: string): void {
     this.lines.update((lines) => change(lines, id, field, value));
@@ -488,6 +583,7 @@ export class InspectionVisitForm {
         dueOn: line.when === 'day' ? line.dueOn || null : null,
         doneOn: line.doneOn || null,
         place: PLACES.find((place) => place === line.place) ?? null,
+        itemId: line.itemId || null,
       })),
       letters: this.letters().map((letter) => ({
         id: letter.id,

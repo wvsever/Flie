@@ -46,7 +46,9 @@ export interface OpenWithdrawal {
  * Fourteen days, and the weekend and public holidays the last one may fall in: a contract signed,
  * or whose information was given, earlier than this has no period left in the plan.
  */
-export const WITHDRAWAL_LOOKBACK_DAYS = 21;
+const WITHDRAWAL_LOOKBACK_DAYS = 21;
+/** While no day is recorded for the information, the customer has twelve months more (art. VI.68). */
+const UNINFORMED_LOOKBACK_DAYS = WITHDRAWAL_LOOKBACK_DAYS + 366;
 
 export interface ContractCheckStore {
   get(quotationId: string): Promise<ContractChecks | null>;
@@ -66,8 +68,11 @@ export interface ContractCheckStore {
     now: string,
   ): Promise<boolean>;
   seller(): Promise<Seller | null>;
-  /** Signed away from the premises or informed since the day, with a right to withdraw. */
-  openWithdrawals(since: LocalDate): Promise<OpenWithdrawal[]>;
+  /**
+   * With a right to withdraw: signed away from the premises or informed since the first day, or
+   * signed since the second without a day for the information.
+   */
+  openWithdrawals(since: LocalDate, uninformedSince: LocalDate): Promise<OpenWithdrawal[]>;
 }
 
 export interface ContractCheckDeps {
@@ -187,6 +192,16 @@ export async function saveLiabilityInsurance(
     : fail({ kind: 'conflict', reason: 'stale-version' });
 }
 
+/** What a customer may still withdraw from on a day, for the plan and the ready-to-start check. */
+export const openWithdrawals = (
+  checks: Pick<ContractCheckStore, 'openWithdrawals'>,
+  day: LocalDate,
+): Promise<OpenWithdrawal[]> =>
+  checks.openWithdrawals(
+    addDays(day, -WITHDRAWAL_LOOKBACK_DAYS),
+    addDays(day, -UNINFORMED_LOOKBACK_DAYS),
+  );
+
 /** The contracts a customer may still withdraw from, for the notes beside the plan (BC79). */
 export async function listOpenWithdrawals(
   deps: SiteDeps & Pick<ContractCheckDeps, 'checks'>,
@@ -194,6 +209,5 @@ export async function listOpenWithdrawals(
 ): Promise<Result<{ readonly contracts: readonly OpenWithdrawal[] }>> {
   const allowed = office(actor);
   if (!allowed.ok) return allowed;
-  const since = addDays(await today(deps), -WITHDRAWAL_LOOKBACK_DAYS);
-  return ok({ contracts: await deps.checks.openWithdrawals(since) });
+  return ok({ contracts: await openWithdrawals(deps.checks, await today(deps)) });
 }

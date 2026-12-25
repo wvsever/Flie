@@ -30,3 +30,7 @@ The name of the person who reported is free text: it is in no export per person,
 ## Amendment: by e-mail (24 December 2026)
 
 An administrator can e-mail each of the three papers from the same page, as a company choice that is off by default ([ADR 0190](0190-letters-by-email.md)).
+
+## Amendment: reports by customers (24 December 2026)
+
+A customer can open a file from their own area, as a company choice that is off by default ([ADR 0193](0193-defects-reported-by-customers.md)).

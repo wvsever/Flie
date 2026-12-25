@@ -33,3 +33,7 @@ The handover dossier named what Flie did not hold: plans, as-built drawings and 
 - **Links to files kept elsewhere.** Rejected: a customer could not open them, and access would not follow the shared version.
 - **A copy of each file per shared version.** Rejected: more storage, and a withdrawn version would leave copies.
 - **Letting a supervisor read them.** Not now: a product document can hold prices.
+
+## Amendment: one download (24 December 2026)
+
+One download of all files, with photos and signatures, is built ([ADR 0195](0195-handover-files-in-one-download.md)).

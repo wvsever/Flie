@@ -21,6 +21,17 @@ export interface VisitLine {
   readonly dueOn: string | null;
   readonly doneOn: string | null;
   readonly place: (typeof PLACES)[number] | null;
+  /** The one snag or equipment inspection that is the proof, when the office picked it. */
+  readonly itemId: string | null;
+}
+/** What a line's `itemId` names; the day is that of an equipment inspection. */
+export interface VisitItem {
+  readonly label: string;
+  readonly day: string | null;
+}
+export interface ListedLine extends VisitLine {
+  /** Null without one, and once it was deleted. */
+  readonly item: VisitItem | null;
 }
 export interface VisitLetterFields {
   readonly id: string;
@@ -58,6 +69,7 @@ export interface InspectionVisit extends InspectionVisitFields {
   readonly id: string;
   readonly version: number;
   readonly siteLabel: string;
+  readonly lines: readonly ListedLine[];
   readonly letters: readonly VisitLetter[];
   readonly stopAppealBy: string | null;
   readonly photos: readonly { readonly id: string; readonly lineId: string | null }[];

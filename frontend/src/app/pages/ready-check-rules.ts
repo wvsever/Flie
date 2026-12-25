@@ -18,7 +18,7 @@ import type {
   Worksite,
 } from '../api/models';
 import { installationWide } from './compliance-summary';
-import { earlyStarts, type OpenWithdrawal } from './early-start-rules';
+import { earlyStarts, type EarlyStart, type OpenWithdrawal } from './early-start-rules';
 import { adviserQuestions, currentEngagement, validity } from './dossier-rules';
 import { confirmStartBy } from './ground-works-notes';
 import {
@@ -40,6 +40,12 @@ import {
   type CoordinatorAdvice,
   type SiteCoordination,
 } from './site-coordination-rules';
+
+const EARLY_CODES = {
+  request: 'early-start',
+  information: 'early-start-uninformed',
+  'never-informed': 'early-start-never-informed',
+} as const satisfies Record<EarlyStart['missing'], ReadyCode>;
 
 /** A planned shift as `GET /plan` returns it. */
 export interface PlannedShift {
@@ -106,6 +112,7 @@ export type ReadyCode =
   // to start; administrators only.
   | 'early-start'
   | 'early-start-uninformed'
+  | 'early-start-never-informed'
   // BC80, ADR 0149: nobody planned holds a first-aid record and the card names nobody else.
   | 'first-aid-open'
   // BC56, ADR 0122: installed equipment in Brussels of which no day the network operator was told
@@ -1084,7 +1091,7 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
     id: start.worksiteId,
     name: start.worksiteLabel,
     kind: 'gap',
-    code: start.missing === 'request' ? 'early-start' : 'early-start-uninformed',
+    code: EARLY_CODES[start.missing],
     endedOn: start.until,
     quotationId: start.quotationId,
   }));
