@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-976a9c27a89b17b575559ab5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "0a134e19173cd49e3bf483114763eb6cc993b9a7",
+  "startedAt": "2026-12-25T03:08:22Z",
+  "completedAt": "2026-12-25T03:14:52Z",
+  "assigned": ["lk-507e9ebd-e52e-4c76-bc31-36ca83890350"],
+  "items": [
+    {
+      "propositionId": "lk-507e9ebd-e52e-4c76-bc31-36ca83890350",
+      "inputSha256": "b345fa7f4b4d1b6664573d40b4c097d6dd3a2c11de0a94468d4c8af5087f75f4",
+      "outputSha256": "8554b3c5867c5625b0dc7a0af831ed1d4dd7f29cc137fc122d80657c371982e8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f1] The record limits the rule to property that is on the safeguard list (art. 215) or protected (art. 234). Art. 219 applies all effects of listing to property under a listing procedure, and art. 236 does the same for property under a protection procedure. Arts. 215 and 234 sit among those effects (Section II 'Gevolgen' of chapters III and IV), so a mayor's demolition order for a property under a pending procedure is also subject to notification, Government approval and the forty-day rule.",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add a condition (with quotes from arts. 219 and 236, passages p-22e2b95e5932f462fb6a4163 and p-3d6e5beb24a98195d5620428): the rule also applies to property under a listing or protection procedure, from publication of the decision to start the procedure in the Belgian Official Gazette or its earlier notification, until the end of the procedure; adjust the title accordingly.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed in the archived CoBAT text: art. 215 stands in chapter III 'De bewaarlijst', Afdeling II 'Gevolgen' (arts. 214-219), and art. 234 in chapter IV 'De bescherming', Afdeling II 'Gevolgen van de bescherming'. Art. 219: 'Alle gevolgen van de inschrijving op de bewaarlijst zijn van toepassing op de ... goederen die het voorwerp uitmaken van een procedure voor de inschrijving op de bewaarlijst'; art. 236: 'Alle gevolgen van de bescherming gelden voor de goederen ... waarvoor een beschermingsprocedure aan de gang is'. Added both quotes (e9, e10) and a condition with the start points each article states (art. 219: Gazette publication of the Government decision or earlier notification of it, until the procedure ends; art. 236: Gazette publication of the decision or earlier notification to the owner); title and actor extended; one dated LR5 limitation added. Art. 219 does not name the addressee of the notification, so the record does not say 'owner' for listing.",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "p-22e2b95e5932f462fb6a4163",
+            "p-3d6e5beb24a98195d5620428"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f05172a0731e05a25c453ee5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8750464401ff9ab1eec40038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22e2b95e5932f462fb6a4163",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d6e5beb24a98195d5620428",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Equally authentic French text of the Brussels Planning Code (CoBAT): not archived; only the Dutch Justel consolidation (text updated to 27 October 2026, SHA-256 35ad18cc...) was read.",
+        "New Municipal Law arts. 133 and 135: not read."
+      ],
+      "notes": "Rev-a MAJOR f1 verified against archived arts. 215, 219, 234 and 236 and the section headings of chapters III and IV, and fixed; rev-b passed the record. Records lk-61de9549-5bdc-4fb6-9d71-2c97bbce6143 and lk-eb9f0748-a16a-4770-a5da-7abc9463302d already apply arts. 219/236 the same way. No split or merge."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 in a worktree at main 0a134e19173c with the correction; no diagnostic names lk-507e9ebd"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9952 records, 4269 edges, 0 errors, 0 dependency cycles, 60 warnings (elsewhere)"
+    },
+    {
+      "command": "validate.proposition fr-c626376c-5ca4-4def-8cf8-bb33bcbfb9a5 and validate.history fr-a6684fa0-0dba-4f6a-9370-22fa412e11ff",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main 5fff1f372648 (expectedDigests matched; record and source unchanged since 0a134e19173c); history requires an IMPROVEMENT item b345fa7f4b4d -> 8554b3c5867c"
+    }
+  ],
+  "notes": "Package scope improvement:lp-766ea0bb86b04d54a0aa3ede. One assigned record corrected; no twins with the same defect found among records citing arts. 215/234."
+}
