@@ -1,0 +1,325 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9490e10fab128644679ba156",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "4bb927f0b883167f5f43c50a235cf6aae01ecbda",
+  "startedAt": "2026-12-25T17:50:13Z",
+  "completedAt": "2026-12-25T17:50:13Z",
+  "assigned": [
+    "lk-18acbe6f-bf44-40eb-be35-50c557dffd72",
+    "lk-26697241-2698-43d3-ade2-bc06a7c49b08",
+    "lk-26697241-2698-43d3-ade2-bc06a7c49b09",
+    "lk-33c871f6-53f9-4d7a-9acf-0db1e10da82c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-18acbe6f-bf44-40eb-be35-50c557dffd72",
+      "inputSha256": "7d2cc10486060affe12ee774f03ad3c829bde0b4d11b168885de28b964e24448",
+      "outputSha256": "95bd2eacfb346ffdc94fc43271b271250bc1fb309f930920652f42270fd0352b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say what underground storage is. A contractor with a buried waste container or tank could think that the rule applies to it.",
+          "resolutionNote": "Condition added with the definition of art. 1.1.2.",
+          "resolutionEvidence": ["p-80b387df831c6b424da133d3"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say that the rule belongs to the landfill section, which applies only to rubrics 2.3.6 and 2.4.4.",
+          "resolutionNote": "Condition added from art. 5.2.4.0.1.",
+          "resolutionEvidence": ["p-e8b83401d97fa00c81dfe5af", "p-54e94804663eee940dbd52ce"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title speaks of underground storage of waste in general.",
+          "resolutionNote": "The title now names the deep permanent storage and the two rubrics.",
+          "resolutionEvidence": [
+            "p-e8b83401d97fa00c81dfe5af",
+            "p-54e94804663eee940dbd52ce",
+            "p-80b387df831c6b424da133d3"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor reads as the operator of any underground storage of waste.",
+          "resolutionNote": "Limited to the storage meant by the definition and section 5.2.4.",
+          "resolutionEvidence": ["p-e8b83401d97fa00c81dfe5af", "p-80b387df831c6b424da133d3"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2017-02-23, the youngest part of the corrected record (the definition).",
+          "resolutionEvidence": [
+            "p-188d8e25c16e6961d869ba1a",
+            "p-e8b83401d97fa00c81dfe5af",
+            "p-6d10800f956e060dda4fbf82",
+            "p-be8f8f533b4e45a3610d7337"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-80b387df831c6b424da133d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8b83401d97fa00c81dfe5af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54e94804663eee940dbd52ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-188d8e25c16e6961d869ba1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d10800f956e060dda4fbf82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be8f8f533b4e45a3610d7337",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-26697241-2698-43d3-ade2-bc06a7c49b08",
+      "inputSha256": "76c8b4dc026974fdea15082eab3c8c334838c87e6767af7cd7dee6b40c6442da",
+      "outputSha256": "7ec5cb4a391b5c452721ecf1061d8c4831069c15580fd08fd8453d7fa7fe3d11",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record states the measuring rule without saying that it belongs to the conditions for classified installations. A contractor on a non-classified asbestos removal site could think that the text imposes it there; the article for such works (art. 6.4.0.1) names no measuring method.",
+          "resolutionNote": "Condition added, from the heading of part 4 and art. 4.4.4.2, § 4.",
+          "resolutionEvidence": ["p-381c7dbe6281b0b164472406", "p-e6602274ca4bd4c996879389"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title does not name the classified installations.",
+          "resolutionNote": "The title now names them.",
+          "resolutionEvidence": ["p-381c7dbe6281b0b164472406", "p-e6602274ca4bd4c996879389"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation does not say what holds for non-classified works.",
+          "resolutionNote": "It now names art. 6.4.0.1, which sets the emission limits for such works but no measuring method.",
+          "resolutionEvidence": ["p-381c7dbe6281b0b164472406", "p-e6602274ca4bd4c996879389"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2019-10-01, the archived version of art. 4.4.4.2; the annex itself is printed without a date.",
+          "resolutionEvidence": ["p-054c2c42b0d559d89f1089df", "p-381c7dbe6281b0b164472406"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-381c7dbe6281b0b164472406",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-054c2c42b0d559d89f1089df",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-26697241-2698-43d3-ade2-bc06a7c49b09",
+      "inputSha256": "b48a23b2b27dacd45e48480a7c48a3f688d0d246bc93c312e5c04cfd0c8d5aa2",
+      "outputSha256": "be58a8d95b7cefff577e93a22bb134e7b49677cfbd0046550d03368dd1daaa77",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record states the measuring rule without saying that it belongs to the conditions for classified installations. A contractor on a non-classified asbestos removal site could think that the text imposes it there; the article for such works (art. 6.4.0.1) names no measuring method.",
+          "resolutionNote": "Condition added, from the heading of part 4 and art. 4.4.4.2, § 4.",
+          "resolutionEvidence": ["p-381c7dbe6281b0b164472406", "p-e6602274ca4bd4c996879389"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title does not name the classified installations.",
+          "resolutionNote": "The title now names them.",
+          "resolutionEvidence": ["p-381c7dbe6281b0b164472406", "p-e6602274ca4bd4c996879389"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation does not say what holds for non-classified works.",
+          "resolutionNote": "It now names art. 6.4.0.1, which sets the emission limits for such works but no measuring method.",
+          "resolutionEvidence": ["p-381c7dbe6281b0b164472406", "p-e6602274ca4bd4c996879389"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2019-10-01, the archived version of art. 4.4.4.2; the annex itself is printed without a date.",
+          "resolutionEvidence": ["p-054c2c42b0d559d89f1089df", "p-381c7dbe6281b0b164472406"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-381c7dbe6281b0b164472406",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-054c2c42b0d559d89f1089df",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-33c871f6-53f9-4d7a-9acf-0db1e10da82c",
+      "inputSha256": "d312b81fe89f227884ba0d722099907be01c4c6b13316d64846dcb00ce68a0a4",
+      "outputSha256": "79d9ba5d6f6b793e5bc8ea67cea59d356c88f4c825bf0cc0762b02db932cccd2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The condition names areas the minister designates but not that they have been designated, so a reader cannot tell that the duty applies.",
+          "resolutionNote": "The ministerial decree of 19 May 2025 is named as the designation.",
+          "resolutionEvidence": ["p-c8f37c4ff8928518442c92f3"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation leaves open whether any area is designated and says that the rule does not apply without a designation, while the archive holds the designating decree.",
+          "resolutionNote": "The designation, its entry into force and the missing map are stated; the remark on the earlier improvement is reduced to the pointer to the sibling record and the reason for the actor.",
+          "resolutionEvidence": ["p-c8f37c4ff8928518442c92f3", "p-adf02303995314f3cfe5c9de"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The designation of the areas was not cited.",
+          "resolutionNote": "Two passages of the ministerial decree of 19 May 2025 were added.",
+          "resolutionEvidence": ["p-c8f37c4ff8928518442c92f3", "p-adf02303995314f3cfe5c9de"],
+          "evidenceIds": ["e6", "e7"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 1 July 2025, the first day of construction or full renewal that the article covers; the areas were designated by then.",
+          "resolutionEvidence": [
+            "p-ea4f02aaa79d9a12b535ce6c",
+            "p-c8f37c4ff8928518442c92f3",
+            "p-adf02303995314f3cfe5c9de"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c8f37c4ff8928518442c92f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adf02303995314f3cfe5c9de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea4f02aaa79d9a12b535ce6c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-0e5606c1-e411-47f4-ae7b-82295e1e341a and validate.history fr-5ff8c418-c435-4db1-93f9-711a33328103",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}
