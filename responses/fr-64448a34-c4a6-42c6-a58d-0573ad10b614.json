@@ -1,0 +1,638 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T09:48:28Z",
+  "executorCommit": "9de208526f0dba115128471d08f089577621b602",
+  "requestCommit": "4f4334fb38c4cf0ff14d0a291e794f25a6803f2b",
+  "resourceUsage": {
+   "processCpuNanoseconds": 31169025850,
+   "processPeakRssBytes": 1578618880,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 31169025489,
+   "waitedChildCpuNanoseconds": 2720895000,
+   "waitedChildPeakRssBytes": 1578618880
+  },
+  "runAttempt": "1",
+  "runId": "51765333594",
+  "startedAt": "2026-12-25T09:47:52Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 20190,
+   "path": "responses/fr-64448a34-c4a6-42c6-a58d-0573ad10b614/plan.json",
+   "sha256": "7ff58e2ead8865059774253d0c607453f1b17d18a210685ad11d6529862aac21"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-64448a34-c4a6-42c6-a58d-0573ad10b614",
+ "requestSha256": "c9cb126810f32ecc8d045c0b62e0f1f45f087f3c23e9a2e399ab66fec6452d62",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 24,
+   "NO_EDIT": 0,
+   "RECHECK": 0,
+   "REMARKS": 0
+  },
+  "items": [
+   {
+    "currentDigest": "fcea66da96454955858c44457ad4d35c1e5f3b10532ab02034f5c4f0f2988a21",
+    "id": "lk-00302ab6-fac6-4326-bea6-f519b56d7678",
+    "pinnedDigest": "fcea66da96454955858c44457ad4d35c1e5f3b10532ab02034f5c4f0f2988a21",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-b7ead29ba28f7ff0ef94de2e-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-b7ead29ba28f7ff0ef94de2e-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "53432535deef841868c402271092268c4ccc4b704a2aa9079162a6e65354295f",
+    "id": "lk-02d62557-3187-425e-95fe-bfb49004fbc9",
+    "pinnedDigest": "53432535deef841868c402271092268c4ccc4b704a2aa9079162a6e65354295f",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-a6872a7955c8f568c02ea58e-INITIAL_REVIEW-run-opus-round5-20261224-c.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "599a3c940c14b50878c67dc90012f89cae512327edaf0e901a4cae511676dcb4",
+    "id": "lk-0b62cfe6-7b69-4ca9-b5d2-d8136ff3a0b7",
+    "pinnedDigest": "599a3c940c14b50878c67dc90012f89cae512327edaf0e901a4cae511676dcb4",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-85304da2fbc6975fddc2dbe2-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-85304da2fbc6975fddc2dbe2-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8c4dfe523014ad71c40bf01f-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8c4dfe523014ad71c40bf01f-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "14e3af8eb6decb9d3ee03c84f3b62b4a98d0d229e8eff7844718fb4301733760",
+    "id": "lk-1b48f075-bc5f-48e2-a9e5-83e35b688503",
+    "pinnedDigest": "14e3af8eb6decb9d3ee03c84f3b62b4a98d0d229e8eff7844718fb4301733760",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-a6872a7955c8f568c02ea58e-INITIAL_REVIEW-run-opus-round5-20261224-c.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "4d84a17991eddc65417def728e4ba98368b5cbcd2f31af71351c4a2061b5612c",
+    "id": "lk-1ec45898-945a-4dbf-b88c-01306d47172a",
+    "pinnedDigest": "4d84a17991eddc65417def728e4ba98368b5cbcd2f31af71351c4a2061b5612c",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-a6872a7955c8f568c02ea58e-INITIAL_REVIEW-run-opus-round5-20261224-c.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "ac6a3296e9716cf38f510c8f89c7ec97d8c9fbaddc907466cdf0bf45ad99ced2",
+    "id": "lk-1f398836-7ee1-4dd4-bfa2-d119a58e91fd",
+    "pinnedDigest": "ac6a3296e9716cf38f510c8f89c7ec97d8c9fbaddc907466cdf0bf45ad99ced2",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8c4dfe523014ad71c40bf01f-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8c4dfe523014ad71c40bf01f-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "6eb1ce1e7642048b5a621d80d4d984e2a703e2a8c0a0916eb958328a170db495",
+    "id": "lk-3388642f-75a6-4747-b09c-dafa175e2a48",
+    "pinnedDigest": "6eb1ce1e7642048b5a621d80d4d984e2a703e2a8c0a0916eb958328a170db495",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-a6872a7955c8f568c02ea58e-INITIAL_REVIEW-run-opus-round5-20261224-c.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "fcdc065ce2fd2e046c19a372ed3be075519d1c628952a72c6237a50031edcf57",
+    "id": "lk-476c699b-7452-4617-8384-795522f950bb",
+    "pinnedDigest": "fcdc065ce2fd2e046c19a372ed3be075519d1c628952a72c6237a50031edcf57",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-a6872a7955c8f568c02ea58e-INITIAL_REVIEW-run-opus-round5-20261224-c.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "a0dd7aedddb627e447c3365fc4f16c9a6abffc5501f09ef3a0097597e20ff4c6",
+    "id": "lk-4f8e3219-b559-4d7c-90b2-dbd441ddabdf",
+    "pinnedDigest": "a0dd7aedddb627e447c3365fc4f16c9a6abffc5501f09ef3a0097597e20ff4c6",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-a6872a7955c8f568c02ea58e-INITIAL_REVIEW-run-opus-round5-20261224-c.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "161031475268a4897e7db6d1e40520762f1c8e1c755e51d95ffc974ce90f694d",
+    "id": "lk-53e159d4-a4e0-48af-b55e-f0e8939c91c6",
+    "pinnedDigest": "161031475268a4897e7db6d1e40520762f1c8e1c755e51d95ffc974ce90f694d",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-a6872a7955c8f568c02ea58e-INITIAL_REVIEW-run-opus-round5-20261224-c.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "1d85df4cf903674ffb41aca0cbf95d7d707b1e8307a8c12181060cdaf5c80221",
+    "id": "lk-56b1347e-4ad8-45b0-ad56-ea0a0b2fb9bd",
+    "pinnedDigest": "1d85df4cf903674ffb41aca0cbf95d7d707b1e8307a8c12181060cdaf5c80221",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-8c4dfe523014ad71c40bf01f-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-8c4dfe523014ad71c40bf01f-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "cdc4cab4c2950834d1e9d4da21e328204dae818ee9652da983975ed7bc4329a4",
+    "id": "lk-62e9b5b5-31ee-4f97-a2d7-3ba7bdc1e7a2",
+    "pinnedDigest": "cdc4cab4c2950834d1e9d4da21e328204dae818ee9652da983975ed7bc4329a4",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8c4dfe523014ad71c40bf01f-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8c4dfe523014ad71c40bf01f-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "e11254d65d39eda7b88d65c7468cb5e6bcb1347121409a3c9686f7b0bc886542",
+    "id": "lk-65edacfb-8bf4-4b23-800d-d01249387ce6",
+    "pinnedDigest": "e11254d65d39eda7b88d65c7468cb5e6bcb1347121409a3c9686f7b0bc886542",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-85304da2fbc6975fddc2dbe2-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-85304da2fbc6975fddc2dbe2-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8c4dfe523014ad71c40bf01f-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8c4dfe523014ad71c40bf01f-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "ca82e6f788659dcf636e964c1c13a7e7b0b023626173e9a0d0f32e07d773bd5e",
+    "id": "lk-8cd56516-3aef-4a13-a258-a199c6866487",
+    "pinnedDigest": "ca82e6f788659dcf636e964c1c13a7e7b0b023626173e9a0d0f32e07d773bd5e",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-85304da2fbc6975fddc2dbe2-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-85304da2fbc6975fddc2dbe2-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8c4dfe523014ad71c40bf01f-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-8c4dfe523014ad71c40bf01f-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "c47e7b1bb61790200ee1ad9ff3d3cdaf1bb7256a96c59d8acd69dbd5597ae9a1",
+    "id": "lk-8dc8a07a-4f6b-4d54-86d1-862c4058c95d",
+    "pinnedDigest": "c47e7b1bb61790200ee1ad9ff3d3cdaf1bb7256a96c59d8acd69dbd5597ae9a1",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-a6872a7955c8f568c02ea58e-INITIAL_REVIEW-run-opus-round5-20261224-c.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "5e1024c2501c3697e3f8986da69ca733b1dca3ee59397bcd8a7d14fe38c313da",
+    "id": "lk-97f9a1f3-1712-49fd-b7ee-c3d5da3b1acd",
+    "pinnedDigest": "5e1024c2501c3697e3f8986da69ca733b1dca3ee59397bcd8a7d14fe38c313da",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-a6872a7955c8f568c02ea58e-INITIAL_REVIEW-run-opus-round5-20261224-c.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-ca1734911e20c9312c357c59-FINAL_REVIEW-run-opus-round6-20261224-e.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "bde3918138fe5528c0bcf1039ecfdea49f2cdd21489ab969ccbb9bef3c49e500",
+    "id": "lk-a423d9d5-4b84-4812-8e73-5a65541046fe",
+    "pinnedDigest": "bde3918138fe5528c0bcf1039ecfdea49f2cdd21489ab969ccbb9bef3c49e500",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-a6872a7955c8f568c02ea58e-INITIAL_REVIEW-run-opus-round5-20261224-c.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "ffe7981a618d316edf5cf3336ec51a0ef24a68a61f118f5b96ed1e1eac831077",
+    "id": "lk-ae9f10aa-6480-462a-b466-3ed04a0ac1a8",
+    "pinnedDigest": "ffe7981a618d316edf5cf3336ec51a0ef24a68a61f118f5b96ed1e1eac831077",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8c4dfe523014ad71c40bf01f-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8c4dfe523014ad71c40bf01f-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "8cb9a229e1d998ad99ca7b747d7c4dcf6ecdb3893aca2e5822be972b451f825a",
+    "id": "lk-b5852cb5-4206-4dd4-ae12-b999ea94e85c",
+    "pinnedDigest": "8cb9a229e1d998ad99ca7b747d7c4dcf6ecdb3893aca2e5822be972b451f825a",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-a6872a7955c8f568c02ea58e-INITIAL_REVIEW-run-opus-round5-20261224-c.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "39e71ae275d694675ed0e062e32b4587fe591cc89386ee0c0c1c151fd89ca2be",
+    "id": "lk-d096a0da-3f3e-450c-b8c8-fb59fc00219c",
+    "pinnedDigest": "39e71ae275d694675ed0e062e32b4587fe591cc89386ee0c0c1c151fd89ca2be",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-a6872a7955c8f568c02ea58e-INITIAL_REVIEW-run-opus-round5-20261224-c.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "71bb8bae1c7de5cd13377afd949b57b3559f8f439e8d19a7c32227cd6dbe241d",
+    "id": "lk-dd025dbd-9a9d-4873-8af1-d344cd5b1a1d",
+    "pinnedDigest": "71bb8bae1c7de5cd13377afd949b57b3559f8f439e8d19a7c32227cd6dbe241d",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-ce44ec33361bd16013b1e915-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-ce44ec33361bd16013b1e915-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "16322c7f79fcdcdb754114d7660be1b5b3f2812080ceec1bc482dc8067640476",
+    "id": "lk-ea2865be-9437-4fe8-b504-38ba451e1e72",
+    "pinnedDigest": "16322c7f79fcdcdb754114d7660be1b5b3f2812080ceec1bc482dc8067640476",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-85304da2fbc6975fddc2dbe2-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-85304da2fbc6975fddc2dbe2-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8c4dfe523014ad71c40bf01f-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8c4dfe523014ad71c40bf01f-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "ab5cf402c6fe8c5e6ffe02bdd7cb18a00339599500456b422e23f1fe1aeaf4f5",
+    "id": "lk-f3b3a219-e2f9-4a69-9549-fcd547a6fdba",
+    "pinnedDigest": "ab5cf402c6fe8c5e6ffe02bdd7cb18a00339599500456b422e23f1fe1aeaf4f5",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8c4dfe523014ad71c40bf01f-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8c4dfe523014ad71c40bf01f-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "c170a920a9db115aae7d084b42e63dbf04203242e249845b802b57e336718426",
+    "id": "lk-fba24987-40dd-4704-821e-1d59767fcfcb",
+    "pinnedDigest": "c170a920a9db115aae7d084b42e63dbf04203242e249845b802b57e336718426",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8c4dfe523014ad71c40bf01f-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8c4dfe523014ad71c40bf01f-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "fcea66da96454955858c44457ad4d35c1e5f3b10532ab02034f5c4f0f2988a21",
+      "id": "lk-00302ab6-fac6-4326-bea6-f519b56d7678"
+     },
+     {
+      "digest": "53432535deef841868c402271092268c4ccc4b704a2aa9079162a6e65354295f",
+      "id": "lk-02d62557-3187-425e-95fe-bfb49004fbc9"
+     },
+     {
+      "digest": "599a3c940c14b50878c67dc90012f89cae512327edaf0e901a4cae511676dcb4",
+      "id": "lk-0b62cfe6-7b69-4ca9-b5d2-d8136ff3a0b7"
+     },
+     {
+      "digest": "14e3af8eb6decb9d3ee03c84f3b62b4a98d0d229e8eff7844718fb4301733760",
+      "id": "lk-1b48f075-bc5f-48e2-a9e5-83e35b688503"
+     },
+     {
+      "digest": "4d84a17991eddc65417def728e4ba98368b5cbcd2f31af71351c4a2061b5612c",
+      "id": "lk-1ec45898-945a-4dbf-b88c-01306d47172a"
+     },
+     {
+      "digest": "ac6a3296e9716cf38f510c8f89c7ec97d8c9fbaddc907466cdf0bf45ad99ced2",
+      "id": "lk-1f398836-7ee1-4dd4-bfa2-d119a58e91fd"
+     },
+     {
+      "digest": "6eb1ce1e7642048b5a621d80d4d984e2a703e2a8c0a0916eb958328a170db495",
+      "id": "lk-3388642f-75a6-4747-b09c-dafa175e2a48"
+     },
+     {
+      "digest": "fcdc065ce2fd2e046c19a372ed3be075519d1c628952a72c6237a50031edcf57",
+      "id": "lk-476c699b-7452-4617-8384-795522f950bb"
+     },
+     {
+      "digest": "a0dd7aedddb627e447c3365fc4f16c9a6abffc5501f09ef3a0097597e20ff4c6",
+      "id": "lk-4f8e3219-b559-4d7c-90b2-dbd441ddabdf"
+     },
+     {
+      "digest": "161031475268a4897e7db6d1e40520762f1c8e1c755e51d95ffc974ce90f694d",
+      "id": "lk-53e159d4-a4e0-48af-b55e-f0e8939c91c6"
+     },
+     {
+      "digest": "1d85df4cf903674ffb41aca0cbf95d7d707b1e8307a8c12181060cdaf5c80221",
+      "id": "lk-56b1347e-4ad8-45b0-ad56-ea0a0b2fb9bd"
+     },
+     {
+      "digest": "cdc4cab4c2950834d1e9d4da21e328204dae818ee9652da983975ed7bc4329a4",
+      "id": "lk-62e9b5b5-31ee-4f97-a2d7-3ba7bdc1e7a2"
+     },
+     {
+      "digest": "e11254d65d39eda7b88d65c7468cb5e6bcb1347121409a3c9686f7b0bc886542",
+      "id": "lk-65edacfb-8bf4-4b23-800d-d01249387ce6"
+     },
+     {
+      "digest": "ca82e6f788659dcf636e964c1c13a7e7b0b023626173e9a0d0f32e07d773bd5e",
+      "id": "lk-8cd56516-3aef-4a13-a258-a199c6866487"
+     },
+     {
+      "digest": "c47e7b1bb61790200ee1ad9ff3d3cdaf1bb7256a96c59d8acd69dbd5597ae9a1",
+      "id": "lk-8dc8a07a-4f6b-4d54-86d1-862c4058c95d"
+     },
+     {
+      "digest": "5e1024c2501c3697e3f8986da69ca733b1dca3ee59397bcd8a7d14fe38c313da",
+      "id": "lk-97f9a1f3-1712-49fd-b7ee-c3d5da3b1acd"
+     },
+     {
+      "digest": "bde3918138fe5528c0bcf1039ecfdea49f2cdd21489ab969ccbb9bef3c49e500",
+      "id": "lk-a423d9d5-4b84-4812-8e73-5a65541046fe"
+     },
+     {
+      "digest": "ffe7981a618d316edf5cf3336ec51a0ef24a68a61f118f5b96ed1e1eac831077",
+      "id": "lk-ae9f10aa-6480-462a-b466-3ed04a0ac1a8"
+     },
+     {
+      "digest": "8cb9a229e1d998ad99ca7b747d7c4dcf6ecdb3893aca2e5822be972b451f825a",
+      "id": "lk-b5852cb5-4206-4dd4-ae12-b999ea94e85c"
+     },
+     {
+      "digest": "39e71ae275d694675ed0e062e32b4587fe591cc89386ee0c0c1c151fd89ca2be",
+      "id": "lk-d096a0da-3f3e-450c-b8c8-fb59fc00219c"
+     },
+     {
+      "digest": "71bb8bae1c7de5cd13377afd949b57b3559f8f439e8d19a7c32227cd6dbe241d",
+      "id": "lk-dd025dbd-9a9d-4873-8af1-d344cd5b1a1d"
+     },
+     {
+      "digest": "16322c7f79fcdcdb754114d7660be1b5b3f2812080ceec1bc482dc8067640476",
+      "id": "lk-ea2865be-9437-4fe8-b504-38ba451e1e72"
+     },
+     {
+      "digest": "ab5cf402c6fe8c5e6ffe02bdd7cb18a00339599500456b422e23f1fe1aeaf4f5",
+      "id": "lk-f3b3a219-e2f9-4a69-9549-fcd547a6fdba"
+     },
+     {
+      "digest": "c170a920a9db115aae7d084b42e63dbf04203242e249845b802b57e336718426",
+      "id": "lk-fba24987-40dd-4704-821e-1d59767fcfcb"
+     }
+    ],
+    "packageId": "lp-eef493e94540fad307c6fcad",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-9eea5678555cdc615f925bb6"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
