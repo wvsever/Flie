@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-9dc20ce4-17cb-46d4-9512-0acbc432b3c8",
   "kind": "threshold",
-  "title": "Self-employed social debt for RSVZ withholding: content, exclusions and 2026 threshold",
+  "title": "Self-employed social debt for RSVZ withholding in 2026: content, exclusions and the threshold of EUR 2,647 that applies until 31 December 2026",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
   "evidence": [
@@ -195,6 +195,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De invoering van de inhoudingsplicht zal gefaseerd verlopen in functie van het bedrag van de samengevoegde sociale schuld, te beginnen met de grootste samengevoegde sociale schulden."
+    },
+    {
+      "id": "e20",
+      "sourceId": "rsvz-index-royal-decree-2025-11-25",
+      "sourceSha256": "cda962de8a445255f6ede8e5b57ea169988df5991f33ebf661884fb5eac86950",
+      "passageId": "p-81cb17e8ca081ab0a73e28b2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 1. Met het oog op de berekening van de bijdragen verschuldigd voor het jaar 2026:"
+    },
+    {
+      "id": "e21",
+      "sourceId": "rsvz-index-royal-decree-2025-11-25",
+      "sourceSha256": "cda962de8a445255f6ede8e5b57ea169988df5991f33ebf661884fb5eac86950",
+      "passageId": "p-cb7f929800f8beb7018a62ca",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 2. Dit koninklijk besluit treedt in werking op 1 januari 2026."
     }
   ],
   "actor": {
@@ -244,15 +264,16 @@
   ],
   "quantities": [
     {
-      "text": "Threshold stated as EUR 2,647 for 2026 (guidance).",
-      "evidenceIds": ["e3"]
+      "text": "Threshold stated as EUR 2,647 for 2026 only (RSVZ guidance), so until 31 December 2026. The law adjusts the amount on 1 January of each year; the amount for 2027 is not archived and must not be guessed.",
+      "evidenceIds": ["e3", "e10"]
     },
     {
       "text": "Statutory base amount EUR 558.55 linked to the art. 14 § 1 index; the 2026 art. 14 § 1 fraction is 676,50/142,75. The King may, by a decree deliberated in the Council of Ministers, raise 'het bedrag bedoeld in 5°' to at most EUR 5,000; no decree using this power is cited here, and the 2026 figure is consistent with indexation alone (see limitations).",
-      "evidenceIds": ["e10", "e14", "e18"]
+      "evidenceIds": ["e10", "e14", "e18", "e20"]
     }
   ],
   "limitations": [
+    "This record is about calendar year 2026. The definition of social debts and the exclusions have no end date and go on in lk-7de305a5-c478-4dbd-bc93-071a8e083578, lk-06568953-81fa-433e-a50f-d0e96f0af424 and lk-581d76b9-3466-41bc-acbe-1a7546151bda; lk-7de305a5-c478-4dbd-bc93-071a8e083578 also holds the phased introduction and the conflict on debts disputed in court. The base amount and its indexation are in lk-f4abdc05-40aa-4d7a-81c8-d9e8b702e9b9. No record holds the 2027 amount.",
     "e1 to e3 are an RSVZ press release of 28 September 2026 and e4 to e6 an archived RSZ guidance page, not legislation. e15 is RSVZ web guidance (instruction). e16 and e17 are a DLPA law-firm article (SECONDARY commentary, not law and not official guidance). The legal content is now checked against art. 15/1 § 1, 5° of royal decree no. 38 (royal-decree-38-1967, Justel consolidation to 1 June 2026; art. 15/1 in force 1 July 2024). The Programme Act of 30 May 2026, art. 142, amends only §§ 4 to 6 and does not change this definition.",
     "Conflict (guidance vs legislation): the press release excludes debts 'waarover een geschil loopt voor de rechtbanken'; the statutory exclusions in art. 15/1 § 1 are only the threshold, a payment term not yet expired, a correctly respected instalment plan and an existing RSZ and tax debt. No archived legal basis for a court-dispute exclusion was found (whether a contested amount is not 'opeisbaar' is not settled by these texts). The law excludes a sum that 'niet meer bedraagt dan' the threshold, so a sum exactly equal to it does not count; the press release says 'onder de wettelijke drempel'.",
     "Phasing by debt type (guidance vs secondary vs legislation): art. 15/1 § 1, 5° (e7) counts administrative fines under the decree without distinction; RSVZ's page (e15) says fines for late and fictitious affiliation and costs come only 'in een latere fase'; DLPA (e16, SECONDARY) lists those fines as social debts without that caveat. No archived legal text provides this phasing or a date for the later phase (registry rsvz-withholding-start-2026-10-30 stays EXISTENCE_UNCONFIRMED). DLPA (e17) repeats the court-dispute exclusion but names no legal basis, so the conflict above is unchanged. Securex and DLPA also give EUR 2,647 for 2026; that is not added as evidence because neither cites a legal text and the figure is already explained by the indexation check below.",
@@ -269,5 +290,20 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-royal-decree-no-38-and-rsz-withholding-guidance"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e20", "e21", "e3", "e10"],
+      "note": "Start of the amount: art. 15/1, § 1, 5°, adjusts it on 1 January of each year, the index decree for 2026 is in force from 1 January 2026, and RSVZ gives EUR 2,647 for 2026. The definition itself is in force from 1 July 2024; RSVZ guidance (not law) has withholdings applied from 30 October 2026."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e10", "e3", "e20"],
+      "note": "Exclusive. The amount is adjusted on 1 January of each year, so EUR 2,647 holds until 31 December 2026. The amount for 2027 is not archived."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

@@ -1,0 +1,625 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ec21f251a5f7b93f115c673f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "d5a603bc2affda1cbd44542d19d989edeca6ba92",
+  "startedAt": "2026-12-25T03:41:40Z",
+  "completedAt": "2026-12-25T03:41:40Z",
+  "assigned": [
+    "lk-0ba184ee-a28e-4e2f-9bfa-3fde7490b8e8",
+    "lk-0e3b8cbe-40ec-4a34-9e08-bfae85a2fbed",
+    "lk-1470f954-a9f0-41e7-ba7e-e424ba4921f6",
+    "lk-3d38dfbf-1900-4c07-9566-3b12f5a66ff9",
+    "lk-684a2e0a-a34e-43bc-96f9-35140f02993c",
+    "lk-6eb5f9a0-f90a-4ebf-b1c4-44dc27a5d5e3",
+    "lk-7c9dc345-e1ee-4633-bda8-9234cb2c0e9d",
+    "lk-7e31c352-99f5-4c33-b5fa-30fb9d494e71",
+    "lk-a6a40b74-29b6-44c2-9ec8-530090aa4c19",
+    "lk-cf1274b7-36a8-4c90-8ac5-a40d20ba5d4a",
+    "lk-f03b1fce-9a65-45ad-9750-6da2b02b4870"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0ba184ee-a28e-4e2f-9bfa-3fde7490b8e8",
+      "inputSha256": "986f20d7c16c1bbb811407512d29be2d17051a5b875c308a3800ee54f4954b65",
+      "outputSha256": "d279c3a5b29d27c991d57ebe63afc96ca94fc734719d2efba3a7c20d4f55412d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "'Valid until 30 September 2027' can be read as an allowance for the coming winter, which the agreement does not give.",
+          "resolutionNote": "The timing now speaks of the term of the agreement.",
+          "resolutionEvidence": ["p-9320b1da518dc0c7b8915b98"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "An old change note stood between the limitations and the point on the winter of 2026-2027 was missing.",
+          "resolutionNote": "Change note removed; the point and its record added.",
+          "resolutionEvidence": ["p-9320b1da518dc0c7b8915b98"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no period.",
+          "resolutionNote": "Period added with evidence.",
+          "resolutionEvidence": ["p-9320b1da518dc0c7b8915b98"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9320b1da518dc0c7b8915b98",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-0e3b8cbe-40ec-4a34-9e08-bfae85a2fbed",
+      "inputSha256": "ab92ba6e8247917b9529632a7c6168b749b58116dc8a2a19a5393a4419154602",
+      "outputSha256": "ab92ba6e8247917b9529632a7c6168b749b58116dc8a2a19a5393a4419154602",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-e59ceb7a-77fa-49a9-ad6a-f345f3a86a63",
+        "lk-5f4a6518-01f7-4386-b787-09ed1438a54e",
+        "lk-4d53400f-1ff3-4224-b91c-e31202ee1f29",
+        "lk-20579d4c-31e2-421c-a3d8-64584c36e1ed"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record joined the figures of four periods (assessment years 2025, 2026, 2027-2028 and from 2029).",
+          "resolutionNote": "Split into lk-e59ceb7a-77fa-49a9-ad6a-f345f3a86a63, lk-5f4a6518-01f7-4386-b787-09ed1438a54e, lk-4d53400f-1ff3-4224-b91c-e31202ee1f29, lk-20579d4c-31e2-421c-a3d8-64584c36e1ed, each with its own figures and period.",
+          "resolutionEvidence": [
+            "p-8b65136e7210d0c3c44a10bd",
+            "p-fa3fb45a8c3744853caf3d1b",
+            "p-7859d7db058d7e63c7598e94",
+            "p-c486a94a1427985de9fc7365"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The figures until assessment year 2026 were quoted partly from a bill (DOC 55 3697/016).",
+          "resolutionNote": "The successors quote the adopted Programme Act of 22 December 2023.",
+          "resolutionEvidence": [
+            "p-8b65136e7210d0c3c44a10bd",
+            "p-7f80a149d93a2988465ac9ff",
+            "p-23029f801c1a859a5e5c6456",
+            "p-3cf4172f5b738f9cb2ca2e38"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b65136e7210d0c3c44a10bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa3fb45a8c3744853caf3d1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7859d7db058d7e63c7598e94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c486a94a1427985de9fc7365",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f80a149d93a2988465ac9ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23029f801c1a859a5e5c6456",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cf4172f5b738f9cb2ca2e38",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1470f954-a9f0-41e7-ba7e-e424ba4921f6",
+      "inputSha256": "398fd144338bc4ae1408805631540b2459f29f134760981776ae8336128dafd1",
+      "outputSha256": "c366eaafc699f642cf4f77057440406ddb5463c408b8fc208682beb6798f405b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates, although the source states the term.",
+          "resolutionNote": "Dates from art. 17: 1 January 2026 to 31 December 2027.",
+          "resolutionEvidence": ["p-67ac9282e9a8a8bfb5e90464"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not show the period.",
+          "resolutionNote": "Period added to the title.",
+          "resolutionEvidence": ["p-67ac9282e9a8a8bfb5e90464"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-67ac9282e9a8a8bfb5e90464",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3d38dfbf-1900-4c07-9566-3b12f5a66ff9",
+      "inputSha256": "8c3b3ef7fbb041cd32c989340c0dbf23e949e7fc1ab91980005c3a9d8eeb8988",
+      "outputSha256": "8c3b3ef7fbb041cd32c989340c0dbf23e949e7fc1ab91980005c3a9d8eeb8988",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-cdb90043-b5d4-4f6e-8333-844f0a4d060d",
+        "lk-151c7168-c1ff-48c7-8a03-8e8ceeb44e31"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record joined two ceiling rules: another ceiling by generally binding CAO was possible until 30 June 2026 and is not from 1 July 2026.",
+          "resolutionNote": "Split into lk-cdb90043-b5d4-4f6e-8333-844f0a4d060d (until 30 June 2026) and lk-151c7168-c1ff-48c7-8a03-8e8ceeb44e31 (from 1 July 2026).",
+          "resolutionEvidence": [
+            "p-c8b92979e91abdcd0887f4cd",
+            "p-fdfbf393a43e7a6c6593fb10",
+            "p-0b37c0551110c6976e84df86"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The floor and the ceiling were quoted partly from a bill (DOC 55 3697/016).",
+          "resolutionNote": "Both successors quote only the adopted acts.",
+          "resolutionEvidence": ["p-c8b92979e91abdcd0887f4cd", "p-f8eae5c28d960c8654cbb1c3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c8b92979e91abdcd0887f4cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdfbf393a43e7a6c6593fb10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b37c0551110c6976e84df86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8eae5c28d960c8654cbb1c3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-684a2e0a-a34e-43bc-96f9-35140f02993c",
+      "inputSha256": "e4d826f4a33b320f80f73f43df28ec59d8d7f4995d2e251e006b003bccebdb34",
+      "outputSha256": "16df4c25b37b113086c17ef60fb658e481d52b06ca5ac0ccff502fd355100f89",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title described the deposit notice; it did not say that a right for workers is recorded that ends on 31 December 2026.",
+          "resolutionNote": "The title gives the right, its period and its maximum.",
+          "resolutionEvidence": ["p-811f4d6e6ac2efc2cc081080", "p-6ace070b8041b840114a18cf"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The right was stated without its end date.",
+          "resolutionNote": "End date added.",
+          "resolutionEvidence": ["p-811f4d6e6ac2efc2cc081080"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "It was not said that the position from 1 January 2027 is unknown, and an editing remark stood between the limitations.",
+          "resolutionNote": "Stated; editing remark removed.",
+          "resolutionEvidence": ["p-811f4d6e6ac2efc2cc081080"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no period of application.",
+          "resolutionNote": "1 July 2025 to 1 January 2027 (exclusive).",
+          "resolutionEvidence": ["p-811f4d6e6ac2efc2cc081080", "p-a231cf63d9211762fbeb98bd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-811f4d6e6ac2efc2cc081080",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ace070b8041b840114a18cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a231cf63d9211762fbeb98bd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-6eb5f9a0-f90a-4ebf-b1c4-44dc27a5d5e3",
+      "inputSha256": "57f529a49d5775ff565a0acd73974bdd6549d75157a80089ff7af9e57657daa4",
+      "outputSha256": "57f529a49d5775ff565a0acd73974bdd6549d75157a80089ff7af9e57657daa4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-741a77c3-da64-4ca0-8126-0def0a19af8a",
+        "lk-ee4c6b3b-839b-46bb-a9d9-9124ea728e5e",
+        "lk-1598c586-85c2-418c-bdc6-4279a9be706e"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record joins the rule and base amounts of art. 39 (from 1 January 2024) with the indexed amounts for accidents from 1 January 2026 and from 1 January 2025.",
+          "resolutionNote": "Split into lk-741a77c3-da64-4ca0-8126-0def0a19af8a, lk-ee4c6b3b-839b-46bb-a9d9-9124ea728e5e, lk-1598c586-85c2-418c-bdc6-4279a9be706e, each with one rule and its own period.",
+          "resolutionEvidence": [
+            "p-73cc1a51b5debd01730d8e59",
+            "p-8e159b3478147580a51c6efd",
+            "p-b7d56900a2caa83712689200"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73cc1a51b5debd01730d8e59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e159b3478147580a51c6efd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7d56900a2caa83712689200",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7c9dc345-e1ee-4633-bda8-9234cb2c0e9d",
+      "inputSha256": "675c82c3108015f92ce752cc2192c69c8d100d18815be06711d38db27090bc29",
+      "outputSha256": "5167ed84f90287c56aa1aaa4323bf477913190876510c312b22516375c93d7e9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The agreement has a fixed term that ends on 31 December 2026, but the record had no end date.",
+          "resolutionNote": "Added 1 January 2025 to 31 December 2026 (exclusive end 2027-01-01).",
+          "resolutionEvidence": ["p-b654c649156885eaf5e92b74", "p-223ef70bab11ccc32e565a7d"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "\"2025-2026\" did not say until which day.",
+          "resolutionNote": "States the exact term.",
+          "resolutionEvidence": ["p-b654c649156885eaf5e92b74"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The quotation for the end stopped before the date.",
+          "resolutionNote": "Added the line with 31 December 2026.",
+          "resolutionEvidence": ["p-b654c649156885eaf5e92b74"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The record only told the reader to check for a successor.",
+          "resolutionNote": "Says that none is archived.",
+          "resolutionEvidence": ["p-b654c649156885eaf5e92b74"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no quotation for the date or statement that was added.",
+          "resolutionNote": "Added the quotation(s) from the archived text.",
+          "resolutionEvidence": ["p-b654c649156885eaf5e92b74"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b654c649156885eaf5e92b74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223ef70bab11ccc32e565a7d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7e31c352-99f5-4c33-b5fa-30fb9d494e71",
+      "inputSha256": "701d38104568e2a2fd203544ac0338c2e9b07e3a085944b9b3580555da05d5cc",
+      "outputSha256": "701d38104568e2a2fd203544ac0338c2e9b07e3a085944b9b3580555da05d5cc",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-6b40cd8e-bd77-481b-bb73-db7351645882",
+        "lk-c5ef4909-718e-42ba-9e7e-2d3d38197ccc"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record joins two agreements with different periods.",
+          "resolutionNote": "Split into lk-6b40cd8e-bd77-481b-bb73-db7351645882, lk-c5ef4909-718e-42ba-9e7e-2d3d38197ccc, each with one rule and its own period.",
+          "resolutionEvidence": ["p-d028f9ec1a4b05b54823d619", "p-10de4f8baeabfc96ab093ef3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d028f9ec1a4b05b54823d619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10de4f8baeabfc96ab093ef3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a6a40b74-29b6-44c2-9ec8-530090aa4c19",
+      "inputSha256": "23f21795c9b74b7a6d59b6ceb12c9fb94e69692e6383c720219f55f3e104b083",
+      "outputSha256": "1f350a40d90e08c9919c1e4ee198c82a4d13047ffc2b36dabd329de1671198b4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates, although the source states the term.",
+          "resolutionNote": "Dates from the notice: 1 October 2026 to 31 December 2026.",
+          "resolutionEvidence": ["p-bec96b88cca92a836bde5ec1"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not show the period.",
+          "resolutionNote": "Period added to the title.",
+          "resolutionEvidence": ["p-bec96b88cca92a836bde5ec1"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The timing did not say that the agreement covers one quarter only.",
+          "resolutionNote": "Said so.",
+          "resolutionEvidence": ["p-bec96b88cca92a836bde5ec1"]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "No pointer to the amounts from 1 January 2027.",
+          "resolutionNote": "lk-a737f6c1-ce47-48ab-839e-67a4e89d8b45 named.",
+          "resolutionEvidence": ["p-bec96b88cca92a836bde5ec1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bec96b88cca92a836bde5ec1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-cf1274b7-36a8-4c90-8ac5-a40d20ba5d4a",
+      "inputSha256": "1ef036d52c7159bc442bde66f88f3ad2f766d2da247ea1a8f7ae36045924b82a",
+      "outputSha256": "d2ee6841a935820fe70de62c6931f0f1e868b877994e180cecb74921a51c9ac3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record describes an agreement that was replaced from 1 January 2023 but has no start or end date.",
+          "resolutionNote": "Added the start of 1 January 2022 and the exclusive end of 1 January 2023.",
+          "resolutionEvidence": [
+            "p-d10f75546f2641921ece1ff6",
+            "p-9c6619bd9490117c9bac5eed",
+            "p-75072585d51f96525ed93e55"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title opened as if the notice were current and gave the end only late in a bracket.",
+          "resolutionNote": "The title now opens with the period in which the agreement applied.",
+          "resolutionEvidence": ["p-d10f75546f2641921ece1ff6", "p-75072585d51f96525ed93e55"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "Several lines only described earlier reviews and corrections, one of them already withdrawn.",
+          "resolutionNote": "Lines that only described earlier editing or the repair of quotations were removed or reduced to their legal substance; no legal content was lost.",
+          "resolutionEvidence": ["p-75072585d51f96525ed93e55"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d10f75546f2641921ece1ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c6619bd9490117c9bac5eed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75072585d51f96525ed93e55",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f03b1fce-9a65-45ad-9750-6da2b02b4870",
+      "inputSha256": "7476982605a2b3c068914ab95086bc29973f9f018022baeb45988befcb7b3565",
+      "outputSha256": "a9ebb1e34329d3197ec4e9af63b3fed1f180eee98e023742ebbeeb580960240a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates, although the source states the term.",
+          "resolutionNote": "Dates from the notice: 1 November 2026 to 31 December 2028.",
+          "resolutionEvidence": ["p-d7775e56fefc91e4569c3343"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not show the period.",
+          "resolutionNote": "Period added to the title.",
+          "resolutionEvidence": ["p-d7775e56fefc91e4569c3343"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "No pointer to the records that hold the content and the rest days of 2026.",
+          "resolutionNote": "Records named.",
+          "resolutionEvidence": ["p-d7775e56fefc91e4569c3343"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d7775e56fefc91e4569c3343",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-bd3c1323-00c3-4396-8b18-08719f4b72cf and validate.history fr-c51bcfc1-d88f-4d56-93dd-dbead1073a8f",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds sourced start and end dates to records of rules with a fixed term, a known repeal or a known change, and corrects wording that could mislead about the period. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}
