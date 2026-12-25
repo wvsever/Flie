@@ -161,5 +161,7 @@
 | [EV-8553ac07-696e-4971-86a3-c8b8321d846d](evidence/ev-8553ac07-696e-4971-86a3-c8b8321d846d.md#ev-8553ac07-696e-4971-86a3-c8b8321d846d) | Time on a day not worked because of the weather, named before approving (BC6) |
 | [EV-816289c2-a70d-4b1e-a305-23e7fe5f596a](evidence/ev-816289c2-a70d-4b1e-a305-23e7fe5f596a.md#ev-816289c2-a70d-4b1e-a305-23e7fe5f596a) | What the authority accepted of a claim, per line (BC25) |
 | [EV-ac530634-ee2b-4015-bb44-a90f53e714d3](evidence/ev-ac530634-ee2b-4015-bb44-a90f53e714d3.md#ev-ac530634-ee2b-4015-bb44-a90f53e714d3) | A letter to the insurer from a damage or theft file (BC73) |
+| [EV-aa84ce7c-48cf-494f-9634-c42cb0b4b35a](evidence/ev-aa84ce7c-48cf-494f-9634-c42cb0b4b35a.md#ev-aa84ce7c-48cf-494f-9634-c42cb0b4b35a) | A price revision as a line of a draft invoice (BC10) |
+| [EV-9012193e-9fe5-44f2-9c22-c5fbfd47b7a8](evidence/ev-9012193e-9fe5-44f2-9c22-c5fbfd47b7a8.md#ev-9012193e-9fe5-44f2-9c22-c5fbfd47b7a8) | A list of tools per place (BC72) |
 | [EV-0d93e712-048e-46d4-90e7-ddcb7e76814e](evidence/ev-0d93e712-048e-46d4-90e7-ddcb7e76814e.md#ev-0d93e712-048e-46d4-90e7-ddcb7e76814e) | The last day to answer a creditor's claim, maintenance and more toilets on the Overview, returns for pumped water in the weekly e-mail, and a note on a project billed both ways (BC82, BC57, BC80, BC88, BC10) |
 | [EV-f17ee84d-f03f-49f4-b4c6-8d1fae3d821e](evidence/ev-f17ee84d-f03f-49f4-b4c6-8d1fae3d821e.md#ev-f17ee84d-f03f-49f4-b4c6-8d1fae3d821e) | Notes about apprentices for supervisors (BC75) |

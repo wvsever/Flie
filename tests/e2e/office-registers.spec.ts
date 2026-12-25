@@ -69,6 +69,10 @@ test('a hired machine, and things handed to a worker once the company turns it o
   await expect(page.getByRole('article', { name: 'Still on hire' })).toContainText(
     '2 days: €290.00',
   );
+  await page.getByLabel('Where', { exact: true }).selectOption('');
+  await expect(page.getByRole('article', { name: 'Check what is there' })).toContainText(
+    'Mini digger (demo)',
+  );
   await expectNoAxeViolations(page);
 
   await page.goto('/worker-items');

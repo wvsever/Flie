@@ -27,3 +27,10 @@ Linking a tool to a worker, which would make the whole register personal data; s
 ## Consequences
 
 Not built: a history of where a tool was, a scan code, and a worker's or supervisor's view. An inspection can start from a tool since 25 December 2026 ([ADR 0111](0111-equipment-inspections.md)). For a specialist: whether a company needs this list of protective equipment, for which no text was found.
+
+## Amendment: a list per place, and tools at a closed site (25 December 2026)
+
+Accepted by the agent for [BC72](../belgian-construction/bc72.md). No migration and no new route.
+
+- The office picks a site or vehicle, or "no site or vehicle", and prints what the register says is there, with a box to tick, the next inspection day and room for a remark. It names no person. What is ticked on paper does not change Flie.
+- A tool whose site is no longer active is marked **Still at a closed site**, because it is easily forgotten and a hired one keeps costing money. Flie moves nothing and does not stop the site from being closed.
