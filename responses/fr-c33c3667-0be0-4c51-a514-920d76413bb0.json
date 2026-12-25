@@ -1,0 +1,2674 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T07:47:35Z",
+  "executorCommit": "ad757ad31a44ddd0aa59f4dcd6de2f87e79ec3d8",
+  "requestCommit": "6bb0a0f6ebf4e48be35059a52171604fb2402ead",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1674335315,
+   "processPeakRssBytes": 943259648,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1674335405,
+   "waitedChildCpuNanoseconds": 1568816000,
+   "waitedChildPeakRssBytes": 943259648
+  },
+  "runAttempt": "1",
+  "runId": "51749803867",
+  "startedAt": "2026-12-25T07:47:31Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-c33c3667-0be0-4c51-a514-920d76413bb0",
+ "requestSha256": "963f0d6d165b23f04b746f9f29b00c9744176e7bc3c3d0156e10a6999990801b",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "ebaba482db965ebd74b43895b979b6930a30c0723c1f28f532d97c423ff4adeb",
+   "digestVersion": "2",
+   "executorCommit": "ad757ad31a44ddd0aa59f4dcd6de2f87e79ec3d8",
+   "mainCommit": "ad757ad31a44ddd0aa59f4dcd6de2f87e79ec3d8",
+   "propositionDigests": {
+    "lk-006692ec-32f2-4485-8574-e64532307ea4": "e07f7a609ac828ac31e94376bc0fc29f2c5e20f1964b5ec0d27f07d5fe6e71e2",
+    "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f": "92bc251eebce26c0d289e36692361038a9ae57554cbbc402420854f19ee0405a",
+    "lk-1ab5af47-da96-4f74-8a42-5f8fe863ee83": "9b57e0d542b7c7c9251220effe8a1a17a564ecfa3f493a814369f46c96173525",
+    "lk-1e0a77f8-2b09-4a89-9c29-13ef04dbfcbd": "680ebac211155cef96dba0706259eaebda11378a1c78b635c5e7e2ab6171be5b",
+    "lk-251e81ce-8b55-458e-bb92-00471f68b53e": "36ef86aab2146d7671e6081d66c2fbad96f7259c4effff6ae90b06645700d7f2",
+    "lk-4833cb9e-c86b-4e86-b635-ad0bf33e50f5": "72ebe686dc2b72573ade90b7f392e058531c4897eedca1e0d52690d6dcc2e2d9",
+    "lk-617d7841-2697-495a-ba4d-e642b3b1e8e0": "f2bb1a85e1bb28985d6af21cbad325a4f9b2f92331e3907830488c0d52dede8e",
+    "lk-640a0db1-87e2-4e0e-9acc-d52f1c5a9b73": "0d0b6fec687a278a050624cf7732bca7e74a9a3af9d3d1c173270d84112cf861",
+    "lk-643557f0-8266-45f2-9aa4-aea1a8cd4aa6": "b14754c4bce789aa2885ab6d198d08c2269223e8f77e314e39f340afbea1d50a",
+    "lk-64395198-ff1a-4756-92a3-2a572d84805d": "3af5383245cf55a2b7e2858eed82a50726de3bb3c0c4a59830fd609b98dbe791",
+    "lk-70b58898-5f13-44db-88a4-e6159ccc3de3": "b0feb13fa60c7ba7b24c63af655e5cf910e249f02275ef771d46fe6825f93810",
+    "lk-8daf0e1e-d346-40bd-a71f-8fd7d25e33ce": "28c430c3e860c5c7376d55a2495ba7f7dd78d494e521862bf8b9ef19f34ca7d3",
+    "lk-9961669c-8a82-4e68-95fb-433361188495": "75e4928bfd8dd5689cefc9ec4d7dd86f3a057f43920537ce32ded2b5ab96855d",
+    "lk-9d60611f-e0dc-492d-9e4f-2109e5797208": "eb2e3d341187ad11cc17041a87ae214b7b0c1ba0d460823fa907f98d533aa2c6",
+    "lk-9ed323d4-0c3d-4470-bc2c-077c122342b4": "3da2187ee8cb7000c93607bf45e640589525d744a6d0c2a11f0147ffd45ac543",
+    "lk-d089d470-fc13-4907-9a6c-dc29d9598565": "a6344ecdc80347fdb47d563477071d32087d368b75fc01ec3cdfab31855cb644",
+    "lk-f386f890-6de1-4aec-931c-1f300c10c705": "b56cb90c1fe989399ac4794f0d30484961c7bb7e3036a2ee3096a5b6b0f75044"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "68e54ff24d0dd884aa009caae9ebd4d0a59925d4ec9c127ff3fae2402ac14ec8",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "fdf86b6ebeddef6086d491dc5e02a49745df965d9e641a20e0c7ab98e0ad8623",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest fdf86b6ebedd; this record has 36ef86aab214",
+      "propositionId": "lk-251e81ce-8b55-458e-bb92-00471f68b53e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "36ef86aab2146d7671e6081d66c2fbad96f7259c4effff6ae90b06645700d7f2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b48bf6f85b557ca01570ac17",
+      "sourceId": "circular-2020-c-38-withholding-exemption-construction-teams",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b48bf6f85b557ca01570ac17",
+      "sourceId": "circular-2020-c-38-withholding-exemption-construction-teams",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b48bf6f85b557ca01570ac17",
+      "sourceId": "circular-2020-c-38-withholding-exemption-construction-teams",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6490e9c4b767e939e1318d64",
+      "sourceId": "circular-2020-c-38-withholding-exemption-construction-teams",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b48bf6f85b557ca01570ac17",
+      "sourceId": "circular-2020-c-38-withholding-exemption-construction-teams",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1a304bfcedca2274bf8d636c",
+      "sourceId": "itc-royal-decree-annex-iiiter-income-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1a304bfcedca2274bf8d636c",
+      "sourceId": "itc-royal-decree-annex-iiiter-income-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b1b11550d7a851c63c68f4d2",
+      "sourceId": "itc-royal-decree-annex-iiiter-income-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b1b11550d7a851c63c68f4d2",
+      "sourceId": "itc-royal-decree-annex-iiiter-income-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b1b11550d7a851c63c68f4d2",
+      "sourceId": "itc-royal-decree-annex-iiiter-income-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-55f322ab5f93bc0494595b75",
+      "sourceId": "kb-wib-92-amendment-royal-decree-2022-05-19-art-95-2",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-8e67ee0e9ea68f8ac2f18d59",
+      "sourceId": "income-tax-code-art-275-5-income-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-8e67ee0e9ea68f8ac2f18d59",
+      "sourceId": "income-tax-code-art-275-5-income-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-5df3128b5bbbadbb8420ed5f",
+      "sourceId": "income-tax-code-art-275-5-income-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-8e67ee0e9ea68f8ac2f18d59",
+      "sourceId": "income-tax-code-art-275-5-income-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-ccf12a835df92647c7290ca6",
+      "sourceId": "various-fiscal-provisions-act-2022-12-21",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-8a973d72eaf3434e15de1e4b",
+      "sourceId": "various-fiscal-provisions-act-2022-12-21",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-d2b08c8dcff17159cff4cab5",
+      "sourceId": "various-fiscal-provisions-act-2022-12-21",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-3058c4c742a1c9db7fdc8eda",
+      "sourceId": "agency-agreement-team-work-royal-decree-2024-09-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-251e81ce-8b55-458e-bb92-00471f68b53e",
+    "valid": true
+   },
+   {
+    "currentDigest": "1c48926638805a4e713ccade6edaa0830c0420c6469571d483253fe606a1efde",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 1c4892663880; this record has 680ebac21115",
+      "propositionId": "lk-1e0a77f8-2b09-4a89-9c29-13ef04dbfcbd",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "680ebac211155cef96dba0706259eaebda11378a1c78b635c5e7e2ab6171be5b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-986609faabbe7913c762783c",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-986609faabbe7913c762783c",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-986609faabbe7913c762783c",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-986609faabbe7913c762783c",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-986609faabbe7913c762783c",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-986609faabbe7913c762783c",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-fe1d1ca5e81626ec3fc990c0",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-66615fc5718399624c7d620f",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-f3bbac31fd30bbde2ace9ece",
+      "sourceId": "labour-act-2026-05-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-c7941fd8be18b89d8707f501",
+      "sourceId": "labour-act-2026-05-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-f8b8c21d2b3ecefc6036adf2",
+      "sourceId": "labour-act-2026-05-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-ee2ac9d30f1dd5f007cf45eb",
+      "sourceId": "labour-act-2026-05-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-85e756603e1922d816b60b99",
+      "sourceId": "labour-act-2026-05-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-971950b6d9bd33b7075df9f9",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-fe1d1ca5e81626ec3fc990c0",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-fe1d1ca5e81626ec3fc990c0",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1e0a77f8-2b09-4a89-9c29-13ef04dbfcbd",
+    "valid": true
+   },
+   {
+    "currentDigest": "d398a439723c36c215e4a8259c188a209c037bf0cf0c5ef81e81cdacdb8d15bd",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d398a439723c; this record has 0d0b6fec687a",
+      "propositionId": "lk-640a0db1-87e2-4e0e-9acc-d52f1c5a9b73",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0d0b6fec687a278a050624cf7732bca7e74a9a3af9d3d1c173270d84112cf861",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-65c89598b89d2464a4f3e90a",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-429078831b051d27fa3e9ae8",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-429078831b051d27fa3e9ae8",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-429078831b051d27fa3e9ae8",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-2c69dabf6c1f15420fa59e66",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-4a521767c701965a47644925",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-0c102377645fc933f9e8f671",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-0c102377645fc933f9e8f671",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-0c102377645fc933f9e8f671",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-0c102377645fc933f9e8f671",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-0c102377645fc933f9e8f671",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-0c102377645fc933f9e8f671",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-7f5d2994b4b36454c4b1b754",
+      "sourceId": "construction-works-royal-decree-1960-05-30",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-2c69dabf6c1f15420fa59e66",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-0c102377645fc933f9e8f671",
+      "sourceId": "construction-works-act-1960",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-422ee9d26bcc1840ff472cb6",
+      "sourceId": "social-documents-royal-decree-5-1978-justel-2026-12-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-310acc48706a5ead2e510cd4",
+      "sourceId": "social-documents-royal-decree-5-1978-justel-2026-12-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-27844b92e1ec7025e027307e",
+      "sourceId": "social-documents-royal-decree-5-1978-justel-2026-12-09",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-640a0db1-87e2-4e0e-9acc-d52f1c5a9b73",
+    "valid": true
+   },
+   {
+    "currentDigest": "ae59d75cef05b17c1f18e79530597036c49463d5287448e4583c9d8a2e3899e3",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ae59d75cef05; this record has 92bc251eebce",
+      "propositionId": "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "92bc251eebce26c0d289e36692361038a9ae57554cbbc402420854f19ee0405a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-5924b8ff13a9595089b4c1ac",
+      "sourceId": "notice-periods-act-2026-06-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-5924b8ff13a9595089b4c1ac",
+      "sourceId": "notice-periods-act-2026-06-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-d3c8f9a36e52ed883cc9a477",
+      "sourceId": "notice-periods-act-2026-06-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-d3c8f9a36e52ed883cc9a477",
+      "sourceId": "notice-periods-act-2026-06-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6ed6a3e11f7bc9913bb85ce6",
+      "sourceId": "notice-periods-act-2026-06-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-230115811614637416317aae",
+      "sourceId": "notice-periods-act-2026-06-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-1da7cae447e3176d6d4514e5",
+      "sourceId": "notice-periods-act-2026-06-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-127dbfd51e6ad65aef7922ea",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-127dbfd51e6ad65aef7922ea",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-127dbfd51e6ad65aef7922ea",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-5c4a9b47f4d1d138bbea1eca",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-121cac168b882ef0e255ed53",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-685c522352731d4143c80b7f",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-685c522352731d4143c80b7f",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-4d493570f69d3307b88bc988",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-32fa47e567caad6a41a17bc4",
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-32fa47e567caad6a41a17bc4",
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-32fa47e567caad6a41a17bc4",
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-32fa47e567caad6a41a17bc4",
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-32fa47e567caad6a41a17bc4",
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-32fa47e567caad6a41a17bc4",
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-6bee939b0777ada28605c66b",
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-8a3a8d9bc83da0e0a96e7d51",
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-6b5533515547a569f75a1064",
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e44",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e45",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e46",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e47",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e48",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e49",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e50",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e51",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e52",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e53",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e54",
+      "passageId": "p-e61844f8077ddb2905fab5e4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e55",
+      "passageId": "p-e61844f8077ddb2905fab5e4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e56",
+      "passageId": "p-08d8ea4057b8711c0d292ae6",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e57",
+      "passageId": "p-08d8ea4057b8711c0d292ae6",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e58",
+      "passageId": "p-08d8ea4057b8711c0d292ae6",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e59",
+      "passageId": "p-8dc2df2af5f63adea9f49d6b",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e60",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e61",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e62",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e63",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e64",
+      "passageId": "p-338c65a89b82c464c2010fef",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e65",
+      "passageId": "p-39beb5ef41a41f434b5ce2b0",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e66",
+      "passageId": "p-48db36317e5d7756c02bcdec",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e67",
+      "passageId": "p-48db36317e5d7756c02bcdec",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e68",
+      "passageId": "p-48db36317e5d7756c02bcdec",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e69",
+      "passageId": "p-48db36317e5d7756c02bcdec",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e70",
+      "passageId": "p-17175eab05756527b42e3ac6",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e71",
+      "passageId": "p-c275dc6a28bdc368696469ea",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e72",
+      "passageId": "p-c275dc6a28bdc368696469ea",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e73",
+      "passageId": "p-de9dc74577365114457ab1a0",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e74",
+      "passageId": "p-d4d34dbfd942098e8af3e421",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e75",
+      "passageId": "p-d4d34dbfd942098e8af3e421",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e76",
+      "passageId": "p-b909ef42984111f801179c22",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e77",
+      "passageId": "p-b909ef42984111f801179c22",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e78",
+      "passageId": "p-13374d765bda058856fcebb7",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e79",
+      "passageId": "p-13374d765bda058856fcebb7",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e80",
+      "passageId": "p-143605cc87fbda2795384171",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e81",
+      "passageId": "p-685c522352731d4143c80b7f",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e82",
+      "passageId": "p-685c522352731d4143c80b7f",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e83",
+      "passageId": "p-685c522352731d4143c80b7f",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e84",
+      "passageId": "p-de9dc74577365114457ab1a0",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e85",
+      "passageId": "p-1f301fb5cb41c4ecdc16a91e",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f",
+    "valid": true
+   },
+   {
+    "currentDigest": "b921eeb81c7a9d473c32abf92cde491fecbd4cbff6e6e263e3c49b14e64fdb71",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest b921eeb81c7a; this record has f2bb1a85e1bb",
+      "propositionId": "lk-617d7841-2697-495a-ba4d-e642b3b1e8e0",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f2bb1a85e1bb28985d6af21cbad325a4f9b2f92331e3907830488c0d52dede8e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-656e652d721d92eb40fd8512",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-656e652d721d92eb40fd8512",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bdeef1367d5a51839c3aade9",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bdeef1367d5a51839c3aade9",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-015b2cae79a8fbfe893a95e1",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-015b2cae79a8fbfe893a95e1",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-015b2cae79a8fbfe893a95e1",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-05c4f8219beb25e4e766c489",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-bdeef1367d5a51839c3aade9",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-05c4f8219beb25e4e766c489",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b082dc361adc270efaf212cf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-656e652d721d92eb40fd8512",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-617d7841-2697-495a-ba4d-e642b3b1e8e0",
+    "valid": true
+   },
+   {
+    "currentDigest": "42d4db64bc75d5f4bdce31698fbd31802b091ac2252e9ed930bb4bf79348f5f1",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 42d4db64bc75; this record has b14754c4bce7",
+      "propositionId": "lk-643557f0-8266-45f2-9aa4-aea1a8cd4aa6",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b14754c4bce789aa2885ab6d198d08c2269223e8f77e314e39f340afbea1d50a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b50d2def93e06e82b41964b0",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-643557f0-8266-45f2-9aa4-aea1a8cd4aa6",
+    "valid": true
+   },
+   {
+    "currentDigest": "e996bbcfaa993676502bda48585b8b03779ea81c47ab4b88a4c7d33c0ff5483f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e996bbcfaa99; this record has b0feb13fa60c",
+      "propositionId": "lk-70b58898-5f13-44db-88a4-e6159ccc3de3",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b0feb13fa60c7ba7b24c63af655e5cf910e249f02275ef771d46fe6825f93810",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ba4b2e26fc3a9074923d25ce",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-70b58898-5f13-44db-88a4-e6159ccc3de3",
+    "valid": true
+   },
+   {
+    "currentDigest": "af765cdaa4ef4fb6d38cfe87c65796d6494c0d96f89e55cf1d3beb8ad49816e8",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest af765cdaa4ef; this record has 3da2187ee8cb",
+      "propositionId": "lk-9ed323d4-0c3d-4470-bc2c-077c122342b4",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "3da2187ee8cb7000c93607bf45e640589525d744a6d0c2a11f0147ffd45ac543",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ba4b2e26fc3a9074923d25ce",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-ba4b2e26fc3a9074923d25ce",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9ed323d4-0c3d-4470-bc2c-077c122342b4",
+    "valid": true
+   },
+   {
+    "currentDigest": "f609e96af4345babac30c8c63fab27925373e3c948f3062d9546922250cd519e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f609e96af434; this record has 75e4928bfd8d",
+      "propositionId": "lk-9961669c-8a82-4e68-95fb-433361188495",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "75e4928bfd8dd5689cefc9ec4d7dd86f3a057f43920537ce32ded2b5ab96855d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-813cbf9ad5acd7fb4020ffc9",
+      "sourceId": "income-tax-code-art-275-1-income-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-813cbf9ad5acd7fb4020ffc9",
+      "sourceId": "income-tax-code-art-275-1-income-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-813cbf9ad5acd7fb4020ffc9",
+      "sourceId": "income-tax-code-art-275-1-income-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-813cbf9ad5acd7fb4020ffc9",
+      "sourceId": "income-tax-code-art-275-1-income-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d599d9e6f359c5d379e8c418",
+      "sourceId": "itc-royal-decree-art-95-1-income-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d599d9e6f359c5d379e8c418",
+      "sourceId": "itc-royal-decree-art-95-1-income-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d599d9e6f359c5d379e8c418",
+      "sourceId": "itc-royal-decree-art-95-1-income-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-813cbf9ad5acd7fb4020ffc9",
+      "sourceId": "income-tax-code-art-275-1-income-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-12bd71bb5e282e08996dcfb9",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-813cbf9ad5acd7fb4020ffc9",
+      "sourceId": "income-tax-code-art-275-1-income-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-813cbf9ad5acd7fb4020ffc9",
+      "sourceId": "income-tax-code-art-275-1-income-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-813cbf9ad5acd7fb4020ffc9",
+      "sourceId": "income-tax-code-art-275-1-income-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-813cbf9ad5acd7fb4020ffc9",
+      "sourceId": "income-tax-code-art-275-1-income-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-339778fe3192c901481f11f3",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-fee3bfac3d569f2235fc79c7",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-813cbf9ad5acd7fb4020ffc9",
+      "sourceId": "income-tax-code-art-275-1-income-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-f77dbd677a25736631d407d1",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-f77dbd677a25736631d407d1",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-813cbf9ad5acd7fb4020ffc9",
+      "sourceId": "income-tax-code-art-275-1-income-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-813cbf9ad5acd7fb4020ffc9",
+      "sourceId": "income-tax-code-art-275-1-income-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-6ddb6a41b98cf86ba71cdfda",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-d0d0aaaf4afae404c69d6a0b",
+      "sourceId": "kb-wib-92-amendment-royal-decree-2026-11-20-correction-factor",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-cecef2ba15bc42409d3b7211",
+      "sourceId": "kb-wib-92-amendment-royal-decree-2026-11-20-correction-factor",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-813cbf9ad5acd7fb4020ffc9",
+      "sourceId": "income-tax-code-art-275-1-income-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-813cbf9ad5acd7fb4020ffc9",
+      "sourceId": "income-tax-code-art-275-1-income-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-e83fe2babf8c0d253782b078",
+      "sourceId": "personal-income-tax-reform-act-2026-07-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-70ae02c757db6c354721427d",
+      "sourceId": "personal-income-tax-reform-act-2026-07-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-164afd79d7277336e2973557",
+      "sourceId": "interprofessional-agreement-2023-2024-act-2023-07-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-164afd79d7277336e2973557",
+      "sourceId": "interprofessional-agreement-2023-2024-act-2023-07-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-ce8b9af85c8cd411f28dd9ee",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-f86e806e252acbe87f81c5ab",
+      "sourceId": "interprofessional-agreement-2023-2024-act-2023-07-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-afcde47aa5ecb7c400c805c6",
+      "sourceId": "programme-act-2025-07-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-6e409bb31c9deec5af3084c8",
+      "sourceId": "personal-income-tax-reform-act-2026-07-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-37e6893031054149d376ced9",
+      "sourceId": "personal-income-tax-reform-act-2026-07-15",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9961669c-8a82-4e68-95fb-433361188495",
+    "valid": true
+   },
+   {
+    "currentDigest": "f783a670454fd50aef987a79a08f97bf4f5822b0d697b18b94b65a594775f92d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f783a670454f; this record has 72ebe686dc2b",
+      "propositionId": "lk-4833cb9e-c86b-4e86-b635-ad0bf33e50f5",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "72ebe686dc2b72573ade90b7f392e058531c4897eedca1e0d52690d6dcc2e2d9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b8253394cb8ee94ef9ec5fbd",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-502fe3da9537254ce449a857",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-502fe3da9537254ce449a857",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-502fe3da9537254ce449a857",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-502fe3da9537254ce449a857",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-19d98034bd3bfb7678527945",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-19d98034bd3bfb7678527945",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-250f2dee20ae3823a1c11069",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-eddb7dfe007bab49258fe4d4",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-eddb7dfe007bab49258fe4d4",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-099f8d255a46c42b477cfa7e",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-8fda164f08f57466303ad630",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-6d469053bd19b9c942a87a5d",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-05327ad65df6b7beca0dec82",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-05327ad65df6b7beca0dec82",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-df0003c42b20e391a06576f5",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-258fb3e61696574336d6bee5",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-9f893a01906e298c9311c594",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-8948372cbdd1714f4734e43e",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-8948372cbdd1714f4734e43e",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-8f31fbdc11c6f97d4e641d8a",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-6d469053bd19b9c942a87a5d",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-0f47bc3fc09a20bb78d27ca8",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-502fe3da9537254ce449a857",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-502fe3da9537254ce449a857",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-885245650cdeb31b65484f99",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-885245650cdeb31b65484f99",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-885245650cdeb31b65484f99",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-31d75e5b863cdd6875d7c201",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-eb644c969871ccb5b7e2fd5b",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-3ae28d2b76f9698c8c773bc2",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-c5017784164864b3b219f11c",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-f5954f81477001ba9dd045d4",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-3dc95ee99b1598d91ac941d2",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-0a3fe81f43e9b68c13499ae7",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-724010f7078cfeb44b4529a0",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-bb19f0c489db9f3087b57d4d",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4833cb9e-c86b-4e86-b635-ad0bf33e50f5",
+    "valid": true
+   },
+   {
+    "currentDigest": "74fcfb4a65f39f2d79a400c70d8a761e1bcc493dbd57a001eb26af9fc1889688",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 74fcfb4a65f3; this record has eb2e3d341187",
+      "propositionId": "lk-9d60611f-e0dc-492d-9e4f-2109e5797208",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "eb2e3d341187ad11cc17041a87ae214b7b0c1ba0d460823fa907f98d533aa2c6",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8948372cbdd1714f4734e43e",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8948372cbdd1714f4734e43e",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-eddb7dfe007bab49258fe4d4",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-eddb7dfe007bab49258fe4d4",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-502fe3da9537254ce449a857",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-2eddfc6f108e84c0434cd3f5",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-2eddfc6f108e84c0434cd3f5",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-2eddfc6f108e84c0434cd3f5",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b9d68836c526187c0ac97194",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-5e0009738bd8d8dac917098e",
+      "sourceId": "nar-cao-table-2026-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b9d68836c526187c0ac97194",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-f5954f81477001ba9dd045d4",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-3dc95ee99b1598d91ac941d2",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9d60611f-e0dc-492d-9e4f-2109e5797208",
+    "valid": true
+   },
+   {
+    "currentDigest": "5663ce571b242fdd70123c9b5f1f7a80f5185b428767120273d56055a295ca6f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 5663ce571b24; this record has a6344ecdc803",
+      "propositionId": "lk-d089d470-fc13-4907-9a6c-dc29d9598565",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a6344ecdc80347fdb47d563477071d32087d368b75fc01ec3cdfab31855cb644",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2f60489d86e2dd052591fb51",
+      "sourceId": "programme-act-2023-12-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2f60489d86e2dd052591fb51",
+      "sourceId": "programme-act-2023-12-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2f60489d86e2dd052591fb51",
+      "sourceId": "programme-act-2023-12-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-208acd46ffd21d473da3ab4b",
+      "sourceId": "programme-act-2023-12-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-fe9ac2239ddf70d6ee072771",
+      "sourceId": "programme-act-2026-05-30-justel",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-fe9ac2239ddf70d6ee072771",
+      "sourceId": "programme-act-2026-05-30-justel",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c914e5478faa290b77caf5bb",
+      "sourceId": "programme-act-2026-05-30-justel",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-8143d1ede4506f37b66e30ed",
+      "sourceId": "programme-act-2023-12-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-8143d1ede4506f37b66e30ed",
+      "sourceId": "programme-act-2023-12-22",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d089d470-fc13-4907-9a6c-dc29d9598565",
+    "valid": true
+   },
+   {
+    "currentDigest": "a3c059df8e0432e96c034855ae074dc145bde874155b48bebe08893918ba988f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a3c059df8e04; this record has e07f7a609ac8",
+      "propositionId": "lk-006692ec-32f2-4485-8574-e64532307ea4",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e07f7a609ac828ac31e94376bc0fc29f2c5e20f1964b5ec0d27f07d5fe6e71e2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-05589211e3b61fe065fc616f",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-05589211e3b61fe065fc616f",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8277d5f64c7644bb84f890c4",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8277d5f64c7644bb84f890c4",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-58a882a36626cf89fd8e3060",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-58a882a36626cf89fd8e3060",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "sourceId": "rsz-checkinatwork-portal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "sourceId": "rsz-checkinatwork-portal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-0641e6d451465f0caf204963",
+      "sourceId": "rsz-ciao-employer-page",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-adb995d376d6050a86c68b41",
+      "sourceId": "rsz-ciao-leaflet-construction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-487602b358727ca124d4c4dc",
+      "sourceId": "rsz-ciao-who",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-8f50e2c9980143797eee9e2d",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-8a6aff4bdc33da07b55825d1",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-149c2db62b2dcc9bdbad8088",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-963066add3c6fc45e4516cf0",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-82ecc5194e6d4e8682a57b67",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-1926ae2ebd268f41dcf50512",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-06c0791c2bea35da128390bb",
+      "sourceId": "rsz-checkinatwork-employer-management-guide",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "sourceId": "rsz-checkinatwork-portal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "sourceId": "rsz-checkinatwork-portal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-7a6651e43bf44eb723ac8a33",
+      "sourceId": "rsz-checkinatwork-employer-management-guide",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-f546d0b63c25d6d5a5e07ee9",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-f546d0b63c25d6d5a5e07ee9",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-9fb7cf3eb66de4358913f285",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-88bbdde0e3f3c112b0180cd2",
+      "sourceId": "presence-registration-act-2013-12-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-ecb70b6f1b047791a186efbb",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-c5fc14d2c5c093cce4712085",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-c5fc14d2c5c093cce4712085",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-c5fc14d2c5c093cce4712085",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-9e2f13afb8ba9725839187ef",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-006692ec-32f2-4485-8574-e64532307ea4",
+    "valid": true
+   },
+   {
+    "currentDigest": "0614ca356c9febd88229c067ec1643cf8e157a885c113a410bcf48d7fa1413d9",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0614ca356c9f; this record has 28c430c3e860",
+      "propositionId": "lk-8daf0e1e-d346-40bd-a71f-8fd7d25e33ce",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "28c430c3e860c5c7376d55a2495ba7f7dd78d494e521862bf8b9ef19f34ca7d3",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-05589211e3b61fe065fc616f",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8277d5f64c7644bb84f890c4",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8277d5f64c7644bb84f890c4",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-58a882a36626cf89fd8e3060",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-58a882a36626cf89fd8e3060",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "sourceId": "rsz-checkinatwork-portal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "sourceId": "rsz-checkinatwork-portal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "sourceId": "rsz-checkinatwork-portal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-9fb7cf3eb66de4358913f285",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-05589211e3b61fe065fc616f",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-0b0c73c734c4188d398d4119",
+      "sourceId": "royal-decree-2014-02-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-88bbdde0e3f3c112b0180cd2",
+      "sourceId": "presence-registration-act-2013-12-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-ecb70b6f1b047791a186efbb",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-c5fc14d2c5c093cce4712085",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-c5fc14d2c5c093cce4712085",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-c5fc14d2c5c093cce4712085",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-9e2f13afb8ba9725839187ef",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8daf0e1e-d346-40bd-a71f-8fd7d25e33ce",
+    "valid": true
+   },
+   {
+    "currentDigest": "f6c191659e0b6258cba4b4d047b5f56119270b5cb84db08642307c5de40a879e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f6c191659e0b; this record has 9b57e0d542b7",
+      "propositionId": "lk-1ab5af47-da96-4f74-8a42-5f8fe863ee83",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "9b57e0d542b7c7c9251220effe8a1a17a564ecfa3f493a814369f46c96173525",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1cdf2b07963c5b506ef38db4",
+      "sourceId": "rsz-checkinatwork-who-registers",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1cdf2b07963c5b506ef38db4",
+      "sourceId": "rsz-checkinatwork-who-registers",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1cdf2b07963c5b506ef38db4",
+      "sourceId": "rsz-checkinatwork-who-registers",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "sourceId": "royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "sourceId": "royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-217a232c81a3b94c5be967dc",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "sourceId": "rsz-checkinatwork-portal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "sourceId": "rsz-checkinatwork-portal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-ecb70b6f1b047791a186efbb",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-c5fc14d2c5c093cce4712085",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-c5fc14d2c5c093cce4712085",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-c5fc14d2c5c093cce4712085",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-9e2f13afb8ba9725839187ef",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-7d35d2d317a24334578231c6",
+      "sourceId": "rsz-checkinatwork-who-registers",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-eaf117bae389eaad25c77925",
+      "sourceId": "rsz-checkinatwork-who-registers",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1ab5af47-da96-4f74-8a42-5f8fe863ee83",
+    "valid": true
+   },
+   {
+    "currentDigest": "52684a8e97e69de01ad52b976759460cd65dde8b5a50be4f08e87cb5f20d83f2",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 52684a8e97e6; this record has b56cb90c1fe9",
+      "propositionId": "lk-f386f890-6de1-4aec-931c-1f300c10c705",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b56cb90c1fe989399ac4794f0d30484961c7bb7e3036a2ee3096a5b6b0f75044",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2721b2268f7c34ea0c131f7d",
+      "sourceId": "social-documents-royal-decree-5-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2721b2268f7c34ea0c131f7d",
+      "sourceId": "social-documents-royal-decree-5-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2721b2268f7c34ea0c131f7d",
+      "sourceId": "social-documents-royal-decree-5-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b7e6698841eecec6d50484ab",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ba20600c9b24bbc92ae04aa0",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b04323817756abfdd55d3f4b",
+      "sourceId": "social-documents-royal-decree-5-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b04323817756abfdd55d3f4b",
+      "sourceId": "social-documents-royal-decree-5-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ba0f2772ec9c9232b3a3ee76",
+      "sourceId": "social-documents-royal-decree-5-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-4eba4fa6ee3364e37106d347",
+      "sourceId": "social-documents-royal-decree-5-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-4eba4fa6ee3364e37106d347",
+      "sourceId": "social-documents-royal-decree-5-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b04323817756abfdd55d3f4b",
+      "sourceId": "social-documents-royal-decree-5-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-ba20600c9b24bbc92ae04aa0",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-f0c47c85993cca91ca12cc36",
+      "sourceId": "work-transparency-directive-transposition-act-2022-10-07",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-f5232fa07f53f1dc6816cb10",
+      "sourceId": "work-transparency-directive-transposition-act-2022-10-07",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-8962ebd4a678fda9be6a8c55",
+      "sourceId": "work-transparency-directive-transposition-act-2022-10-07",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f386f890-6de1-4aec-931c-1f300c10c705",
+    "valid": true
+   },
+   {
+    "currentDigest": "eeda83c9096c059a728e2d41d321f74c5147d94d22fd406a44200d25588aeddc",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest eeda83c9096c; this record has 3af5383245cf",
+      "propositionId": "lk-64395198-ff1a-4756-92a3-2a572d84805d",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "3af5383245cf55a2b7e2858eed82a50726de3bb3c0c4a59830fd609b98dbe791",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0e24ddbdf2027d887a039dff",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-11cc97f496b772ab84fd1b2c",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-cb56690c50b409575ef277d4",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-d290849426d5773018517fa4",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-64395198-ff1a-4756-92a3-2a572d84805d",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 17
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 17,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 17,
+   "valid": 17
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
