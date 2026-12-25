@@ -1,5 +1,6 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { D1OfficeMailLog } from '../../src/worker/adapters/d1-office-mail-log';
 import worker from '../../src/worker/index';
 import {
   call,
@@ -123,6 +124,39 @@ describe('the facilities card (BC80)', () => {
     });
     expect((await send('DELETE', path, admin)).status).toBe(200);
     expect((await send('DELETE', path, admin)).status).toBe(404);
+  });
+
+  it('gives the Overview the people planned per day on a site with a card', async () => {
+    const planned = async (): Promise<unknown> =>
+      (await get<{ plannedSites: unknown }>('/office-reminders')).plannedSites;
+    const later = (days: number): string =>
+      new Date(Date.parse(`${DAY}T12:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+    await env.DB.prepare('DELETE FROM shifts').run();
+    const plan = (day: string, workers: number) =>
+      env.DB.prepare(
+        `INSERT INTO shifts (id, worker_id, worksite_id, shift_date, starts_at, ends_at, created_by, created_at)
+         SELECT ?1 || w.id, w.id, ?2, ?1, '07:30', '16:00', ?3, '2026-01-05T08:00:00Z' FROM workers w
+         ORDER BY w.id LIMIT ?4`,
+      ).bind(day, HARBOUR, DEMO.admin, workers);
+    await env.DB.batch([plan(later(0), 1), plan(later(14), 2), plan(later(15), 3)]);
+    expect(await planned()).toEqual([]);
+    await send('PUT', path, admin, { ...card, version: 0 });
+    expect(await planned()).toMatchObject([
+      {
+        worksiteId: HARBOUR,
+        others: 6,
+        planned: [
+          { date: later(0), workers: 1 },
+          { date: later(14), workers: 2 },
+        ],
+      },
+    ]);
+    // Another committee's rules give no numbers.
+    await env.DB.prepare(
+      `INSERT INTO joint_committees (id, staff_group, committee, starts_on, created_at)
+       VALUES ('c1', 'manual', '149.01', '2020-01-01', '2026-01-05T08:00:00Z')`,
+    ).run();
+    expect(await planned()).toEqual([]);
   });
 
   it('keeps who provides the changing rooms (migration 0216)', async () => {
@@ -408,6 +442,10 @@ describe('pumping (BC88)', () => {
       'range',
     ]);
 
+    // The weekly office e-mail counts the same jobs.
+    const mailed = async (): Promise<number> =>
+      (await new D1OfficeMailLog(env.DB).open(DAY, DAY)).counts.pumping;
+    expect(await mailed()).toBe(1);
     // Asked from 1 January until 14 March only.
     const due = DAY.slice(5) < '03-15' ? 1 : 0;
     expect(await get('/office-reminders')).toMatchObject({ pumpingReturns: due });
@@ -417,6 +455,7 @@ describe('pumping (BC88)', () => {
       version: 1,
     });
     expect(await get('/office-reminders')).toMatchObject({ pumpingReturns: 0 });
+    expect(await mailed()).toBe(0);
 
     await choose({ pumpingLog: false });
     expect(await get(year)).toMatchObject({ enabled: false, jobs: [] });

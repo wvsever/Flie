@@ -14711,6 +14711,9 @@ paths:
                     quotationsToAsk,
                     supplierInvoicesDue,
                     claimDays,
+                    plannedSites,
+                    undeclaredHolds,
+                    maintainedAppliances,
                     inspectionDay,
                     pumpingReturns,
                     publicLetters,
@@ -14726,6 +14729,7 @@ paths:
                     certificatesEnding,
                     pollution,
                     invoicesNotSent,
+                    assessmentsToReview,
                     asbestosNotices,
                     asbestosTrainings,
                   ]
@@ -14738,6 +14742,32 @@ paths:
                     type: [string, 'null']
                     format: date
                     description: The first last day of what an inspectorate asked and is still open.
+                  plannedSites:
+                    type: array
+                    description: People planned together per day in the coming 14 days, on sites with a facilities card (ADR 0149).
+                    items:
+                      type: object
+                      required: [worksiteId, worksiteLabel, others, planned]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        others: { type: integer, minimum: 0 }
+                        planned:
+                          type: array
+                          items:
+                            type: object
+                            required: [date, workers]
+                            properties:
+                              date: { type: string, format: date }
+                              workers: { type: integer, minimum: 1 }
+                  undeclaredHolds:
+                    type: array
+                    items: { type: string, format: date }
+                    description: The days that letters came by which a creditor claims what the company owes, while the declaration is open (ADR 0158).
+                  maintainedAppliances:
+                    type: integer
+                    minimum: 0
+                    description: Appliances in the maintenance register, 0 while the company keeps none (ADR 0116).
                   pumpingReturns:
                     type: integer
                     minimum: 0
@@ -14837,6 +14867,18 @@ paths:
                     type: integer
                     minimum: 0
                     description: Invoices whose last sending over Peppol was refused or has no answer, in the last 30 days.
+                  assessmentsToReview:
+                    type: array
+                    description: >-
+                      Active sites with risk assessments whose review day has come and that no later one of the same
+                      subject replaced, the most first (BC37, ADR 0089).
+                    items:
+                      type: object
+                      required: [worksiteId, worksiteLabel, count]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        count: { type: integer, minimum: 1 }
                   asbestosTrainings:
                     type: integer
                     minimum: 0
@@ -15547,7 +15589,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [month, specialWork, shiftHours, hours]
+                required: [month, specialWork, shiftHours, hours, approved]
                 properties:
                   month: { type: string }
                   specialWork: { type: boolean }
@@ -15555,6 +15597,18 @@ paths:
                   hours:
                     type: array
                     items: { $ref: '#/components/schemas/SupplementHours' }
+                  approved:
+                    type: array
+                    description: >-
+                      The approved time that started on each day listed in hours, per worker; a day without any is
+                      left out.
+                    items:
+                      type: object
+                      required: [workerId, date, minutes]
+                      properties:
+                        workerId: { type: string, format: uuid }
+                        date: { type: string, format: date }
+                        minutes: { type: integer, minimum: 0 }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }

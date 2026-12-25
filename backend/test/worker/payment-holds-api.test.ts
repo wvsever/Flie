@@ -54,6 +54,25 @@ const list = async (): Promise<{ enabled: boolean; years: number; holds: Fields[
   json(await send('GET', '/payment-holds'));
 
 describe('letters that a creditor claims what the company owes', () => {
+  it('gives the Overview the days of open letters, and nothing without the key', async () => {
+    const days = async (keys = UNLOCKED as { OFFICIAL_ID_KEY?: string }): Promise<unknown> =>
+      (
+        await json<Fields>(
+          await send('GET', '/office-reminders', undefined, admin, keys as typeof UNLOCKED),
+        )
+      )['undeclaredHolds'];
+    expect(await days()).toEqual([]);
+    await choose({ paymentHolds: true });
+    await send('POST', '/payment-holds', letter());
+    await send('POST', '/payment-holds', letter({ id: SECOND, kind: 'other' }));
+    expect(await days()).toEqual([ago(20)]);
+    expect(await days({})).toEqual([]);
+    const other = btoa(String.fromCharCode(...Array.from({ length: 32 }, () => 7)));
+    expect(await days({ OFFICIAL_ID_KEY: other })).toEqual([]);
+    await send('PUT', `/payment-holds/${FIRST}`, letter({ version: 1, declaredOn: ago(1) }));
+    expect(await days()).toEqual([]);
+  });
+
   it('keeps nothing until the company chooses to', async () => {
     expect(await list()).toEqual({ enabled: false, years: 5, holds: [] });
     expect(await refusal(await send('POST', '/payment-holds', letter()))).toEqual([
