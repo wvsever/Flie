@@ -1,0 +1,687 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0d7a941a8210a100a0a23914",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "71e5f056b40392de4f93623ea5f0a3a1b2c00dbc",
+  "startedAt": "2026-12-25T13:47:54Z",
+  "completedAt": "2026-12-25T13:54:04Z",
+  "assigned": [
+    "lk-10de9b6f-de03-4c09-90a7-6f5405775dd2",
+    "lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a",
+    "lk-7857f08e-3e8d-4074-89b9-fbe6c9a6a31a",
+    "lk-790fda5e-2e52-4ea6-ad45-e82275d56bd9",
+    "lk-a216e252-d4db-466a-ae6d-64cbea291828",
+    "lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa",
+    "lk-c0f6f808-56e7-46fb-bf63-0cfbacaea587",
+    "lk-c3f4d968-00b7-4d56-94cd-a3daccbd17d9",
+    "lk-cdd56278-f35c-457d-8125-97b9d43531b1",
+    "lk-ea1f6703-466f-4629-abd5-23a848b5a1a1",
+    "lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2",
+    "lk-fc5368c4-264a-48ba-b506-7c4ea6d918cd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-10de9b6f-de03-4c09-90a7-6f5405775dd2",
+      "inputSha256": "dfdb96eb87025106bcb0e6f8172d1e21074ad0090c3547a4c3ea073fb0284eb3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "Art. 24 § 2 lets the Government shift waste-management costs wholly or partly to the producer of the product and distributors, without prejudice to arts. 26 and 26/1; the record says this is not covered, which is correct and sufficient.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-08186b5a012c972b2b1c3f04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-185c4befd873a2d5a14e07e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41f8e43e8ddce22e28f25ef9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the Brussels waste ordinance after 18 February 2025: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "dfdb96eb87025106bcb0e6f8172d1e21074ad0090c3547a4c3ea073fb0284eb3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region waste-holder rule that applies to a construction company as producer or holder of non-household construction waste in the Region.",
+        "blind": true
+      },
+      "notes": "Quotation matches art. 24 § 1 first paragraph and the 2021 insertion (ORD 2021-05-06/01 art. 15, in force 22-05-2021). Single rule (cost bearing), correct actors (first producer, current or previous holders). No duplicate ACTIVE record found. Brussels waste ordinance of 14 June 2012 (archived Justel consolidation, text updated to 18 February 2025) read in full for arts. 3, 5, 6, 23, 24 and 24/1; later amendments after that date not archived."
+    },
+    {
+      "propositionId": "lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a",
+      "inputSha256": "baec48de3d43124b259b4da8ec7e048140cb77afe3f009ec15c7dc0d1c577e45",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action says aggregates are applied durably \"only\" bound under § 2 or unbound under § 3, but art. 4.8.1 § 4 allows another application on a written request approved by Leefmilieu Brussel. The limitation points to the § 4 record, so the overstatement is bounded, but the action alone reads as an absolute restriction.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add \"unless another application is approved under § 4 (lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2)\" to the action, or add an EXCEPTIONS entry or relationship to the § 4 record.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The scope turns on the definition of \"gerecycleerd granulaat\" in Brudalex art. 1.1, 53° (stony, sandy and bituminous fraction from processing rubble, inserted with effect from 1 August 2025), together with \"puin\" (52°) and \"constructie\" (49°); the record does not state it although it is archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 1.1, 53° definition (and 52°) to the actor or a condition, with a quotation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffa04b194e33f2685d9064d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree of the Brussels Government of 24 October 2024 (amending Brudalex; commencement provisions): not archived.",
+        "Brussels soil ordinance of 5 March 2009 is archived (brussels-soil-ordinance-2009) but was not read for the meaning of pollution in § 3, 1."
+      ],
+      "attestation": {
+        "propositionSha256": "baec48de3d43124b259b4da8ec7e048140cb77afe3f009ec15c7dc0d1c577e45",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region rule on construction and demolition waste or recycled aggregates that directly concerns contractors working on Brussels worksites.",
+        "blind": false
+      },
+      "notes": "Quotations of §§ 1-3 and the in-force note (01-08-2025) match the archive; §§ 1-3 form one rule (scope plus the conditions for each durable use mode). The \"unbound\" label for § 1, 2 (\"zich niet vermengen met de bodem\") is a gloss but the quoted conditions are faithful. §§ 6-7 are bounded as not covered. Other ACTIVE records on art. 4.8.2/4.8.3 (crushers) are not duplicates. Brudalex decree of 1 December 2016 (archived Justel consolidation, text updated to 13 February 2025, amendment list to the decree of 17 September 2026) read in full for arts. 1.1-1.7, 3.6.3 (future), 3.7.1-3.7.2, 4.8.1-4.8.17 and 5.7. Blindness: attested false because the record's own improvement note discloses what an earlier review of its predecessor objected to (content marked as \"now\" recorded/stated); no review result, second opinion or run log was opened."
+    },
+    {
+      "propositionId": "lk-7857f08e-3e8d-4074-89b9-fbe6c9a6a31a",
+      "inputSha256": "87b05954f4b193a034a4195cfacaf41af843a809e2bd588bebd069e9ea58b775",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/conditions/1",
+          "explanation": "§ 3 refers to Regulation (EC) No 1013/2006, which is the ordinance wording; that Regulation has since been replaced by Regulation (EU) 2024/1157 (archived as eu-waste-shipment-regulation-2024-1157). The record correctly quotes the statute; a note on the replacement would help users.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally note that the referenced shipment regulation has been replaced by Regulation (EU) 2024/1157."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd7c30be8f72a9d94e4aa726",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08186b5a012c972b2b1c3f04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-185c4befd873a2d5a14e07e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the Brussels waste ordinance after 18 February 2025: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "87b05954f4b193a034a4195cfacaf41af843a809e2bd588bebd069e9ea58b775",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region waste-holder rule that applies to a construction company as producer or holder of non-household construction waste in the Region.",
+        "blind": true
+      },
+      "notes": "Quotations of art. 23 § 1 and § 3 (both paragraphs) match the archive; §§ 1 and 3 belong together (treatment duty and continuing responsibility after handover). Definitions in art. 3 (7° producer incl. first producer, 8° holder, 9° dealer, 11° collector) support the actor. Art. 5 exclusions (e.g. soil in situ) are not material. No duplicate ACTIVE record found. Brussels waste ordinance of 14 June 2012 (archived Justel consolidation, text updated to 18 February 2025) read in full for arts. 3, 5, 6, 23, 24 and 24/1; later amendments after that date not archived."
+    },
+    {
+      "propositionId": "lk-790fda5e-2e52-4ea6-ad45-e82275d56bd9",
+      "inputSha256": "230e7338e741a7406a63cf7ad838143d38bf391b20a3db0d7dc4894513c6736b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/lifecycle",
+          "explanation": "Compound record (art. 23 §§ 1-4, art. 24 § 1 and Brudalex traceability rules) correctly retained as SPLIT with successors lk-7857f08e, lk-fc5368c4, lk-10de9b6f and lk-a216e252; the Brudalex rules it repeats are held by lk-2d31bc4a, lk-3b7ce4ab, lk-e4e2a16f and lk-583680d9, which exist and are ACTIVE.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd7c30be8f72a9d94e4aa726",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08186b5a012c972b2b1c3f04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-185c4befd873a2d5a14e07e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41f8e43e8ddce22e28f25ef9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7014d11d38f98b9a4337408a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c57958f912cae5e3441d6a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-887e64be3229d9eb1b766b4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c52a37bce94901285631853",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9855cc938a84708e66073f74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4aee311ab360c9ed2c1f83c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08cb072e3683f74841c83075",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the Brussels waste ordinance after 18 February 2025: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "230e7338e741a7406a63cf7ad838143d38bf391b20a3db0d7dc4894513c6736b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region waste-holder rule that applies to a construction company as producer or holder of non-household construction waste in the Region.",
+        "blind": false
+      },
+      "notes": "Record kept as SPLIT history with successor edges; its compound content is now carried by atomic successors, which satisfies the ATOMICITY probe (retain composite as SPLIT). The text was checked against the archived article and contains no misquotation. Brudalex arts. 1.3-1.7 quotations (traceability document, invoice, handover, register contents) match the archive. Brussels waste ordinance of 14 June 2012 (archived Justel consolidation, text updated to 18 February 2025) read in full for arts. 3, 5, 6, 23, 24 and 24/1; later amendments after that date not archived. Brudalex decree of 1 December 2016 (archived Justel consolidation, text updated to 13 February 2025, amendment list to the decree of 17 September 2026) read in full for arts. 1.1-1.7, 3.6.3 (future), 3.7.1-3.7.2, 4.8.1-4.8.17 and 5.7. Blindness: attested false because the record text itself states the earlier atomicity conclusion (lifecycle SPLIT reason \"Compound record ...\") that led to the split; no review result, second opinion or run log was opened."
+    },
+    {
+      "propositionId": "lk-a216e252-d4db-466a-ae6d-64cbea291828",
+      "inputSha256": "60a162ea79c51dce7eb989189c6e552227a9062c36728e5ff2e8e52614abd64c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the definitions of collector and transporter were not read, but they are archived: art. 3, 11° \"inzamelaar\" is any undertaking that collects waste professionally and 12° \"vervoerder\" is any undertaking that transports waste professionally. Whether a contractor carrying its own waste is a \"vervoerder\" remains a reading, but the definitions should be stated.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote art. 3, 11° and 12° in the actor and keep the application to a contractor carrying its own waste as an explicit open reading.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd7c30be8f72a9d94e4aa726",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08186b5a012c972b2b1c3f04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-185c4befd873a2d5a14e07e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d45c3ed2efdc0f7e337324c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3 definitions (11° inzamelaar, 12° vervoerder)."
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the Brussels waste ordinance after 18 February 2025: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "60a162ea79c51dce7eb989189c6e552227a9062c36728e5ff2e8e52614abd64c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region delivery duty that can concern a construction company acting as collector or transporter of construction waste, or its waste contractors.",
+        "blind": true
+      },
+      "notes": "Quotation of art. 23 § 2 matches the archive; one actor (collectors and transporters) and one duty. No duplicate ACTIVE record found. Brussels waste ordinance of 14 June 2012 (archived Justel consolidation, text updated to 18 February 2025) read in full for arts. 3, 5, 6, 23, 24 and 24/1; later amendments after that date not archived."
+    },
+    {
+      "propositionId": "lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa",
+      "inputSha256": "ab6a2e304047b1ac9f3f0c7db2b7281cc504df5781b164e06d078e7a9feb18d9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/lifecycle",
+          "explanation": "Compound art. 4.8.1 §§ 1-5 record correctly retained as SPLIT with successors lk-1f2d4473 (§§ 1-3), lk-f8f98f3c (§ 4) and lk-ea1f6703 (§ 5); the successors add the future-law status of sections 4 and 5 that this history record did not state.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffa04b194e33f2685d9064d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree of the Brussels Government of 24 October 2024 (amending Brudalex; commencement provisions): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "ab6a2e304047b1ac9f3f0c7db2b7281cc504df5781b164e06d078e7a9feb18d9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region rule on construction and demolition waste or recycled aggregates that directly concerns contractors working on Brussels worksites.",
+        "blind": false
+      },
+      "notes": "Record kept as SPLIT history with successor edges; its compound content is now carried by atomic successors, which satisfies the ATOMICITY probe (retain composite as SPLIT). The text was checked against the archived article and contains no misquotation. Brudalex decree of 1 December 2016 (archived Justel consolidation, text updated to 13 February 2025, amendment list to the decree of 17 September 2026) read in full for arts. 1.1-1.7, 3.6.3 (future), 3.7.1-3.7.2, 4.8.1-4.8.17 and 5.7. Blindness: attested false because the record text itself states the earlier atomicity conclusion (lifecycle SPLIT reason \"Compound record ...\") that led to the split; no review result, second opinion or run log was opened."
+    },
+    {
+      "propositionId": "lk-c0f6f808-56e7-46fb-bf63-0cfbacaea587",
+      "inputSha256": "70fcc22f958299f590f764c57b788d39f4aa9f5c4c2e93e18a148a32463dc69a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/lifecycle",
+          "explanation": "Compound art. 3.7.1 §§ 1-3 record correctly retained as SPLIT with successors lk-cdd56278 (§§ 1, 3, 4 and art. 3.7.2) and lk-c3f4d968 (§ 2).",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da344e4a8db687faaa2292fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a8c23d6a792ded19845b76e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8965177a059f3d222a656328",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree of the Brussels Government of 23 June 2022 (amending Brudalex art. 3.7.1; commencement and transitional provisions): not archived.",
+        "Commission Decision 2000/532/EC (waste list, chapter 17): not archived.",
+        "Brussels ordinance of 5 June 1997 on environmental permits and its classification list (which worksites need a declaration or permit): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "70fcc22f958299f590f764c57b788d39f4aa9f5c4c2e93e18a148a32463dc69a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region rule on construction and demolition waste or recycled aggregates that directly concerns contractors working on Brussels worksites.",
+        "blind": false
+      },
+      "notes": "Record kept as SPLIT history with successor edges; its compound content is now carried by atomic successors, which satisfies the ATOMICITY probe (retain composite as SPLIT). The text was checked against the archived article and contains no misquotation. Brudalex decree of 1 December 2016 (archived Justel consolidation, text updated to 13 February 2025, amendment list to the decree of 17 September 2026) read in full for arts. 1.1-1.7, 3.6.3 (future), 3.7.1-3.7.2, 4.8.1-4.8.17 and 5.7. Blindness: attested false because the record text itself states the earlier atomicity conclusion (lifecycle SPLIT reason \"Compound record ...\") that led to the split; no review result, second opinion or run log was opened."
+    },
+    {
+      "propositionId": "lk-c3f4d968-00b7-4d56-94cd-a3daccbd17d9",
+      "inputSha256": "900b243a4becfd078b6f063bf6f12f587f2832104fc98ade49c5ebf0b31bd2b3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 3.7.1 stands in Title III chapter 7 \"Gescheiden inzameling van afvalstoffen andere dan huishoudelijke\" (separate collection of non-household waste); the actor states \"holder of waste listed in chapter 17\" without that chapter scope, which is wider than the text read in context.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the duty sits in the chapter on non-household waste, so the actor is the holder of non-household waste listed in chapter 17 of the waste list.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "ACTIVE lk-42fec2de-ed96-4293-afd9-a796190dd23a (waste ordinance art. 19) restates Brudalex art. 3.7.1 § 2 as one of its conditions. It is not a true duplicate (its main rule is art. 19), but the overlap should be linked so the § 2 rule has one authoritative record.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a relationship between this record and lk-42fec2de (or remove the restatement there in a separate improvement)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da344e4a8db687faaa2292fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a8c23d6a792ded19845b76e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8965177a059f3d222a656328",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commission Decision 2000/532/EC (waste list, chapter 17): not archived.",
+        "Decree of the Brussels Government of 23 June 2022 (amending Brudalex art. 3.7.1; commencement and transitional provisions): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "900b243a4becfd078b6f063bf6f12f587f2832104fc98ade49c5ebf0b31bd2b3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region rule on construction and demolition waste or recycled aggregates that directly concerns contractors working on Brussels worksites.",
+        "blind": true
+      },
+      "notes": "Quotations of § 2, § 3 and § 4 match the archive; § 2 carries no amendment marker and §§ 3-4 refer only to § 1, as stated. applicationFrom UNKNOWN is justified because earlier versions and the 2022 decree are not archived. Brudalex decree of 1 December 2016 (archived Justel consolidation, text updated to 13 February 2025, amendment list to the decree of 17 September 2026) read in full for arts. 1.1-1.7, 3.6.3 (future), 3.7.1-3.7.2, 4.8.1-4.8.17 and 5.7."
+    },
+    {
+      "propositionId": "lk-cdd56278-f35c-457d-8125-97b9d43531b1",
+      "inputSha256": "df4dc70be0335548c43ee380c04486fa8b15040d9f920b103d2a24f99e35de77",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 3.7.2 is a separate article, inserted by the decree of 24 October 2024 with effect from 1 August 2025, and is a permission on how the § 1 streams may be collected rather than a condition of the sorting duty. It is closely tied to § 1 and the record states its own start date, so the combination does not misstate the rule, but it is independently amendable.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider holding art. 3.7.2 in its own record linked to this one, or relabel it as a modality/permission rather than a condition.",
+          "evidenceIds": ["e7", "e8"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "ACTIVE lk-42fec2de-ed96-4293-afd9-a796190dd23a (waste ordinance art. 19) restates Brudalex art. 3.7.1 § 1, § 3 and art. 3.7.2 as conditions. Not a true duplicate (different main rule), but the overlap is unlinked.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a relationship to lk-42fec2de (DEPENDS_ON art. 19 or a note), or remove the restatement there in a separate improvement."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da344e4a8db687faaa2292fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a8c23d6a792ded19845b76e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8965177a059f3d222a656328",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cba703c6d50ca7b1812ef74d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree of the Brussels Government of 23 June 2022 (amending Brudalex art. 3.7.1; commencement and transitional provisions): not archived.",
+        "Brussels ordinance of 5 June 1997 on environmental permits and its classification list (which worksites need a declaration or permit): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "df4dc70be0335548c43ee380c04486fa8b15040d9f920b103d2a24f99e35de77",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region rule on construction and demolition waste or recycled aggregates that directly concerns contractors working on Brussels worksites.",
+        "blind": false
+      },
+      "notes": "Quotations of § 1 (sixteen streams), § 3, § 4, the 2022 note and art. 3.7.2 with its 2025 note match the archive; chapter heading (non-household waste) agrees with the actor. applicationFrom UNKNOWN is a cautious but supportable choice since the 2022 amending decree is not archived. Brudalex decree of 1 December 2016 (archived Justel consolidation, text updated to 13 February 2025, amendment list to the decree of 17 September 2026) read in full for arts. 1.1-1.7, 3.6.3 (future), 3.7.1-3.7.2, 4.8.1-4.8.17 and 5.7. Blindness: attested false because the record's own improvement note discloses what an earlier review of its predecessor objected to (content marked as \"now\" recorded/stated); no review result, second opinion or run log was opened."
+    },
+    {
+      "propositionId": "lk-ea1f6703-466f-4629-abd5-23a848b5a1a1",
+      "inputSha256": "199f0cc60e347b7e86271044679686faaa65f917d287b193cbe8ccf040b828f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/timing/2",
+          "explanation": "Future Brudalex art. 3.6.3 § 1, 1 (in force 13 August 2027) excludes from end-of-waste status \"een gerecycleerd granulaat in een tijdelijke toepassing zoals bedoeld in artikel 4.8.1 § 4\", although temporary use is in § 5; this apparent cross-reference slip in the archived text is relevant context for temporary use and could be noted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally note the future art. 3.6.3 exclusion of temporarily applied aggregates and its reference to § 4."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffa04b194e33f2685d9064d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9c3a053333f978c381ad1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9479798557988f5e681afbaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96bfe3910bfccad5f3425b61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa47caac93e456857a00c4c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66ea81ad7790d1f397dd000c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-790c9fb082d13086c7c1f175",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da344e4a8db687faaa2292fa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Future art. 3.6.3 (end-of-waste) referring to temporary use."
+        }
+      ],
+      "unreadSources": [
+        "Decree of the Brussels Government of 24 October 2024 (amending Brudalex; commencement provisions): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "199f0cc60e347b7e86271044679686faaa65f917d287b193cbe8ccf040b828f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region rule on construction and demolition waste or recycled aggregates that directly concerns contractors working on Brussels worksites.",
+        "blind": false
+      },
+      "notes": "Quotation of § 5 matches the archive; the four cumulative conditions and the three-year non-renewable limit are correct. Sections 4 and 5 of chapter 8 are marked TOEKOMSTIG_RECHT with entry into force 13-08-2027, so keeping the pre-2027 content of condition 1 UNKNOWN is correct. Brudalex decree of 1 December 2016 (archived Justel consolidation, text updated to 13 February 2025, amendment list to the decree of 17 September 2026) read in full for arts. 1.1-1.7, 3.6.3 (future), 3.7.1-3.7.2, 4.8.1-4.8.17 and 5.7. Blindness: attested false because the record's own improvement note discloses what an earlier review of its predecessor objected to (content marked as \"now\" recorded/stated); no review result, second opinion or run log was opened."
+    },
+    {
+      "propositionId": "lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2",
+      "inputSha256": "a724b01fcf30b440b0d690472552ec2d121bfc7b6fefd5f25b4aa82d63b72c85",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ffa04b194e33f2685d9064d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree of the Brussels Government of 24 October 2024 (amending Brudalex; commencement provisions): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "a724b01fcf30b440b0d690472552ec2d121bfc7b6fefd5f25b4aa82d63b72c85",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region rule on construction and demolition waste or recycled aggregates that directly concerns contractors working on Brussels worksites.",
+        "blind": true
+      },
+      "notes": "Quotation of § 4 matches the archive; one procedure (written request with description and justification, 30 days for Leefmilieu Brussel to approve or refuse). The unknown start, day type and effect of silence are correctly kept UNKNOWN. Brudalex decree of 1 December 2016 (archived Justel consolidation, text updated to 13 February 2025, amendment list to the decree of 17 September 2026) read in full for arts. 1.1-1.7, 3.6.3 (future), 3.7.1-3.7.2, 4.8.1-4.8.17 and 5.7."
+    },
+    {
+      "propositionId": "lk-fc5368c4-264a-48ba-b506-7c4ea6d918cd",
+      "inputSha256": "520a6801b2a5f570268997061f2ff8fd4b295679aacd216ba381299c2edc904f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fd7c30be8f72a9d94e4aa726",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08186b5a012c972b2b1c3f04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-185c4befd873a2d5a14e07e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the Brussels waste ordinance after 18 February 2025: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "520a6801b2a5f570268997061f2ff8fd4b295679aacd216ba381299c2edc904f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region waste-holder rule that applies to a construction company as producer or holder of non-household construction waste in the Region.",
+        "blind": true
+      },
+      "notes": "Quotations of art. 23 § 4 (1° to 3° and the Government power) match the archive, including the 2015 insertion of 3° and the 2021 removal marked in it and the paragraph removed by the 2015 ordinance. One actor and one proof duty with alternative means of proof (correctly OR). Brudalex arts. 1.6 and 1.7 rules are held by linked records. No duplicate ACTIVE record found. Brussels waste ordinance of 14 June 2012 (archived Justel consolidation, text updated to 18 February 2025) read in full for arts. 3, 5, 6, 23, 24 and 24/1; later amendments after that date not archived."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.2,
+      "detail": "run by the remote factory executor at 71e5f056b40392de4f93623ea5f0a3a1b2c00dbc"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 10.0,
+      "detail": "run by the remote factory executor at 71e5f056b40392de4f93623ea5f0a3a1b2c00dbc"
+    }
+  ],
+  "notes": "Blind FINAL_REVIEW of corrected and split records against the archived Dutch Justel consolidations of the Brussels waste ordinance (2012) and Brudalex (2016). No CRITICAL or MAJOR finding. No record has DEPENDS_ON or EXCEPTION_TO relationships, so no dependencyDigests are bound."
+}
