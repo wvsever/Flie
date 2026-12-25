@@ -24,6 +24,8 @@ export interface ClaimLine {
   /** For a revision only: the coefficient times 100 000, and the amount it applies to. */
   readonly revisionFactor?: number | null;
   readonly revisionBaseCents?: number | null;
+  /** What the authority's record accepts for this line; empty when no correction is noted. */
+  readonly acceptedCents?: number | null;
 }
 export interface StoredStatement {
   readonly claimId: string;
@@ -177,6 +179,34 @@ export function revisionLine(
 
 export const statementCents = (lines: readonly ClaimLine[]): number =>
   lines.reduce((sum, line) => sum + lineCents(line), 0);
+
+/** What the authority accepts over all lines: its corrections, and the other lines as claimed. */
+export const acceptedCents = (lines: readonly ClaimLine[]): number =>
+  lines.reduce((sum, line) => sum + (line.acceptedCents ?? lineCents(line)), 0);
+
+/**
+ * The typed lines with the corrections noted before. A correction belongs to the line as it was
+ * claimed, so it goes when the line's text, price or quantity changes.
+ */
+export function withCorrections(
+  typed: readonly ClaimLine[],
+  stored: readonly ClaimLine[],
+): ClaimLine[] {
+  const corrected = stored.filter((line) => line.acceptedCents != null);
+  return typed.map((line) => {
+    const at = corrected.findIndex(
+      (old) =>
+        old.kind === line.kind &&
+        old.itemKey === line.itemKey &&
+        old.description === line.description &&
+        old.unit === line.unit &&
+        old.unitPriceCents === line.unitPriceCents &&
+        old.quantityThousandths === line.quantityThousandths,
+    );
+    const [old] = at < 0 ? [] : corrected.splice(at, 1);
+    return old === undefined ? line : { ...line, acceptedCents: old.acceptedCents ?? null };
+  });
+}
 
 export const STATEMENT_CSV_HEADER = [
   'kind',

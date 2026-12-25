@@ -7,6 +7,8 @@ import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import { CompanyPapers } from './company-papers';
 import { DamageFiles } from './damage-files';
+import { DamageLetter } from './damage-letter';
+import type { CompanyPaper, DamageFile } from './office-rules';
 import { OfficeDue } from './office-due';
 import { OfficeYear } from './office-year';
 import { Tools } from './tools';
@@ -338,6 +340,78 @@ describe('office pages', () => {
     );
     expect(sheet?.textContent).toContain('€1,200.00');
     expect(sheet?.textContent).not.toContain('Tell the insurer by');
+    const letter = page.root.querySelector('.office-paper')?.textContent ?? '';
+    expect(letter).toContain('Two drills');
+    expect(letter).toContain('Photos enclosed: 1.');
+    // No policy chosen: the insurer and the number stay open.
+    expect(letter).toContain('Policy number: …');
+  });
+
+  it('writes the report to the insurer first, and a question about the claim after it', () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    const fixture = TestBed.createComponent(DamageLetter);
+    const file: DamageFile = {
+      id: 'd1',
+      version: 1,
+      kind: 'theft',
+      happenedOn: '2026-12-01',
+      happenedAt: '07:15',
+      place: 'Harbour',
+      description: 'Two drills',
+      worksiteId: null,
+      vehicleId: null,
+      toolId: 't1',
+      paperId: 'p1',
+      policeReference: 'PV 12 (demo)',
+      claimNumber: null,
+      reportBy: null,
+      reportedOn: null,
+      answerBy: null,
+      estimatedCents: null,
+      ownShareCents: 25_000,
+      paidCents: null,
+      closedOn: null,
+    };
+    const policy: CompanyPaper = {
+      id: 'p1',
+      version: 1,
+      kind: 'insurance',
+      name: 'Tools policy',
+      otherParty: 'Insurer (demo)',
+      reference: 'POL-1',
+      startsOn: null,
+      endsOn: null,
+      noticeBy: null,
+      keptAt: null,
+      closedOn: null,
+      replacesId: null,
+    };
+    const text = (changes: Partial<DamageFile> = {}): string => {
+      fixture.componentRef.setInput('file', { ...file, ...changes });
+      fixture.componentRef.setInput('policy', policy);
+      fixture.componentRef.setInput('items', ['Drill set']);
+      fixture.componentRef.setInput('photos', 0);
+      fixture.componentRef.setInput('today', '2026-12-02');
+      fixture.detectChanges();
+      return (
+        (fixture.nativeElement as HTMLElement).querySelector('.office-paper')?.textContent ?? ''
+      );
+    };
+    const report = text();
+    for (const part of ['Insurer (demo)', 'POL-1', '07:15', 'Drill set', 'PV 12 (demo)'])
+      expect(report).toContain(part);
+    // Nothing empty is mentioned, and the own share is not the insurer's news.
+    for (const part of ['estimate', 'Photos', '250']) expect(report).not.toContain(part);
+
+    const ask = text({ reportedOn: '2026-12-02' });
+    expect(ask).toContain('We have no claim number yet.');
+    expect(ask).toContain('when we can expect your decision');
+    const paid = text({ reportedOn: '2026-12-02', claimNumber: 'C-9', paidCents: 50_000 });
+    expect(paid).toContain('Claim number: C-9');
+    expect(paid).toContain('You have paid €500.00.');
+    expect(paid).not.toContain('no claim number');
   });
 
   it('lists a van’s products per unit, with what the sheet lacks, and nothing for an empty van', async () => {
