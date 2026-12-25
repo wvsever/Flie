@@ -1,0 +1,823 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ece7b512bbd0a91349d7d915",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "672642ae5213b4dbbc75035688e2925921de6d76",
+  "startedAt": "2026-12-25T20:15:31Z",
+  "completedAt": "2026-12-25T20:25:02Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "vcro-codex",
+      "sourceSha256": "ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad"
+    }
+  ],
+  "assigned": [
+    "lk-2459b341-61ec-4221-8c61-a9434a0eebd4",
+    "lk-2e8a6068-877a-4b31-9d1f-92be269b39e1",
+    "lk-31630df3-35b1-4391-8b50-b49eca2651cb",
+    "lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6",
+    "lk-6dceb359-6d94-45eb-be46-82adb8d51c00",
+    "lk-7016b71a-2f4a-42a2-af92-000000000155",
+    "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+    "lk-889cc951-4068-4c77-9e38-0c8090998d9d",
+    "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+    "lk-c17b50d2-b4b1-440b-9288-16437ee1fc81",
+    "lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2459b341-61ec-4221-8c61-a9434a0eebd4",
+      "inputSha256": "8327f13111da98652c1752542474f339368cfbe67448b44099ff468e483d59d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships/2",
+          "explanation": "The DEPENDS_ON edge targets lk-4183d9ab-3497-4013-acc8-fed04e61e406, which is now a SPLIT historical record; its active successors for art. 3.1.1 § 5 are lk-2541596a-90ac-40be-9dcc-7a7965d1447b (first paragraph) and lk-24ad7dc6-5ad9-4c3f-874e-0957289cb3cc (second paragraph). The record itself quotes and states both exemptions (e10, e11), so the legal content is unaffected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Retarget the DEPENDS_ON edge to lk-2541596a-90ac-40be-9dcc-7a7965d1447b and lk-24ad7dc6-5ad9-4c3f-874e-0957289cb3cc.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6942fb1a66f21d939c13b5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-490c1a0244a3d3f030797452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89c82018280a6de0ff658e82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50ff4804ab6b4750bdcecfb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8dc654b5a70d1805a3779db4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffc6fab444f0ddab28846390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-440a23799222a08235b5ab85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cc7bd580decffd86f33ddef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c8c3e4088f66bbb9c889cb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9242c87a8c046d2b1ec924e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03bb45cd283eda9c97502b53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c05e259734733020e3ca5643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dceb3596d9425eb3e4682ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f11dbeca1cf713857882727",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05dcdc37b8350926846e49dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbc7c775456b8f2dc64fc11f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78a75d56aafbb7ca60a2131d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c838b76466f43dc529bb350a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9a42b4b6ac6d8f803830a7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cafd1dadd5b56693fbddd637",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bc786d2a6a49d8e08f51174",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd8809d6ece6341821f83a76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34030665bb225dc0df366df5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9fd31ffcfaa296b934e1f92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd06f9bf5107679ef9915583",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-301a03a32f49c17ef70950bb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3856ef2e-f0c2-4ceb-b10f-0e85766febc1": "3633196b173b79746d486042591695a46ba45b9c71a7565f9f26ebc70436cc1f",
+        "lk-4183d9ab-3497-4013-acc8-fed04e61e406": "d3482ef662e55e8ff0632687541d3ec614cb6b00228ebd029592c0b91eda78f6"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of VLAREM II art. 5.30.0.2 and 5.30.1.2 (not archived; only Codex consolidations read).",
+        "Spatial plans and subdivision permits that delimit residential areas (not archived)."
+      ],
+      "attestation": {
+        "propositionSha256": "8327f13111da98652c1752542474f339368cfbe67448b44099ff468e483d59d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that operates a class 1 rubric 30 installation in Flanders (for example a concrete or precast plant) is bound; site work tied to actual building, demolition or road works is excluded by art. 5.30.0.1 § 2.",
+        "blind": false
+      },
+      "notes": "Not a duplicate of lk-6dceb359-6d94-45eb-be46-82adb8d51c00: this record holds the art. 5.30.0.2 § 1, 2° prohibition and lists its exceptions; lk-6dceb359 is the atomic exception record for art. 5.30.1.2 linked by EXCEPTION_TO. Text of arts. 5.30.0.2 and 5.30.1.2 checked identical in the Codex copy of 13 December 2026 (one version, no future version). Dependency digests recomputed at 672642ae. blind false: the record text names earlier independent reviews (claude-20261223-rv18a, claude-20261223-fr8) and the corrections they led to."
+    },
+    {
+      "propositionId": "lk-6dceb359-6d94-45eb-be46-82adb8d51c00",
+      "inputSha256": "c2e35053613078af26598b1725ee6bb46f22d627b668aeecbf6cea87dcf34439",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c05e259734733020e3ca5643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dceb3596d9425eb3e4682ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f11dbeca1cf713857882727",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89c82018280a6de0ff658e82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-440a23799222a08235b5ab85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03bb45cd283eda9c97502b53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6942fb1a66f21d939c13b5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-490c1a0244a3d3f030797452",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2459b341-61ec-4221-8c61-a9434a0eebd4": "8327f13111da98652c1752542474f339368cfbe67448b44099ff468e483d59d2"
+      },
+      "unreadSources": ["Belgian Official Gazette text of VLAREM II art. 5.30.1.2 (not archived)."],
+      "attestation": {
+        "propositionSha256": "c2e35053613078af26598b1725ee6bb46f22d627b668aeecbf6cea87dcf34439",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds a construction company only if it operates an installation of subrubric 20.3.5, 30.2.1° or 30.9 in Flanders; the permit may deviate.",
+        "blind": false
+      },
+      "notes": "Not a duplicate (see lk-2459b341). Art. 5.30.1.1 and 5.30.1.2 read in both Codex copies; the open question on subrubric 20.3.5 and class 1 is correctly kept unknown. blind false: the LR5 improvement note records the corrections an earlier review asked for."
+    },
+    {
+      "propositionId": "lk-2e8a6068-877a-4b31-9d1f-92be269b39e1",
+      "inputSha256": "71fd0b706c40f4612bc891871286f86adec84eca05a077ffbe22ac990989ba35",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "successorIds": [
+        "lk-c17b50d2-b4b1-440b-9288-16437ee1fc81",
+        "lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6",
+        "lk-31630df3-35b1-4391-8b50-b49eca2651cb"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "True duplicate: arts. 4.1, 4.2 and 4.3, each read with art. 4.4, are stated in full (with the seaport values this record leaves out) by the ACTIVE atomic records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb, citing the Codex versions from 1 March 2026; the Justel passages quoted here carry the same wording. The record itself says to use those records. Keeping it ACTIVE counts the three exemptions twice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e8", "e12"],
+          "proposedCorrection": "Mark this record MERGED into lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3), keeping it as history; move the Flie limitation (no permit decision by Flie) and the classified-installation caveat into the survivors if wanted.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Three independently amendable exemptions (arts. 4.1, 4.2 and 4.3, amended separately by arts. 6, 7 and 8 of the decree of 6 February 2026) are joined in one record.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Resolved by the merge into the three atomic successors.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-236bb62c07b42eac8ea5d508",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-f9d51ed3810aca06b209473a",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-e586142a503bf3c9bab36661",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-8480e827bb4a07e1d8e9a372",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "notes": "Survivors: lk-c17b50d2, lk-4c39e6ff, lk-31630df3. Justel quotations carry replacement characters; the Codex text is the better evidence. Record text describes earlier improvement corrections (not attested blind; no attestation on a non-PASS item)."
+    },
+    {
+      "propositionId": "lk-c17b50d2-b4b1-440b-9288-16437ee1fc81",
+      "inputSha256": "f6c9f4bd7bb37773583b80f76cbc0b5aafdd5f22f63e269ef85f157a15357dec",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says that 'woongebied in de ruime zin' is not defined in art. 1.1. It is: art. 1.1, 14° (version from 1 March 2026, passage p-427aa42350050312011d13eb, which this record already cites for the seaport and industrial-area definitions) defines it as 'elk gebied, bestemd voor de oprichting van residentiële woningen, ook als het onderworpen is aan bijzondere voorwaarden'. The setback condition at /conditions/4 therefore rests on an undefined term in the record while the decree defines it, and the record tells users the opposite of the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Quote art. 1.1, 14° from p-427aa42350050312011d13eb as evidence, state the definition in the setback condition, and remove 'woongebied in de ruime zin' from the 'not defined' sentence. For 'ruimtelijk kwetsbaar gebied' (not defined in the decree) either cite VCRO art. 1.1.2, 10° (vcro-codex, p-cbd7e860d2a5a3d63def2606) as the likely source definition or keep it explicitly unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-774b07d9e24996c05c6ddb79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930218ccc00746b9a41c570e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9017d4728cff0c6b69a9ab3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-879a98e88594a328ef0a3509",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba59975285746dbdc3d93c41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6815242aed29e097b6ef95e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-427aa42350050312011d13eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b31f84009fb70ee965ea7ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7a4fccf269555d4f8f83cd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03c47f66de1acf65fdf8a19a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8063a1ad7f92270adf7575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90a8f0e2cc1c29fb75a168d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb6328e58f4f655ae2c666b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbd7e860d2a5a3d63def2606",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VCRO art. 1.1.2, 10° (vcro-codex, version from 20 August 2026): definition of ruimtelijk kwetsbare gebieden."
+        }
+      ],
+      "unreadSources": [
+        "Land-use plans and seaport delimitations that fix residential, industrial, vulnerable and seaport areas (not archived).",
+        "Fire-safety rules on compartmentation (not archived)."
+      ],
+      "notes": "Art. 4.1 (Codex version from 1 March 2026, the only archived version), art. 4.4 (version from 24 August 2024), arts. 1.1 to 1.6 and the amending decree of 6 February 2026 (art. 27, in force 1 March 2026) checked: values, distances, seaport ceilings and conditions match the text. Survivor for art. 4.1 over the duplicate lk-2e8a6068-877a-4b31-9d1f-92be269b39e1. Only the definition point blocks. Not attested blind: the record text reports the conclusions of the earlier blind reviews of lk-72979cee."
+    },
+    {
+      "propositionId": "lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6",
+      "inputSha256": "7de0ead21120470b3d1e610877a4668232890358ef0288ea8d0a273165a9982a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says that 'woongebied in de ruime zin' is not defined in art. 1.1. It is: art. 1.1, 14° (version from 1 March 2026, passage p-427aa42350050312011d13eb, which this record already cites for the seaport and industrial-area definitions) defines it as 'elk gebied, bestemd voor de oprichting van residentiële woningen, ook als het onderworpen is aan bijzondere voorwaarden'. The setback condition at /conditions/3 therefore rests on an undefined term in the record while the decree defines it, and the record tells users the opposite of the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Quote art. 1.1, 14° from p-427aa42350050312011d13eb as evidence, state the definition in the setback condition, and remove 'woongebied in de ruime zin' from the 'not defined' sentence. For 'ruimtelijk kwetsbaar gebied' (not defined in the decree) either cite VCRO art. 1.1.2, 10° (vcro-codex, p-cbd7e860d2a5a3d63def2606) as the likely source definition or keep it explicitly unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-774b07d9e24996c05c6ddb79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-930218ccc00746b9a41c570e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-038645ef0d7587a8a7c16a23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9017d4728cff0c6b69a9ab3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-879a98e88594a328ef0a3509",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92d55bac1fbdc708b1472888",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba59975285746dbdc3d93c41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6815242aed29e097b6ef95e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-427aa42350050312011d13eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b31f84009fb70ee965ea7ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7a4fccf269555d4f8f83cd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03c47f66de1acf65fdf8a19a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8063a1ad7f92270adf7575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90a8f0e2cc1c29fb75a168d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb6328e58f4f655ae2c666b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbd7e860d2a5a3d63def2606",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VCRO art. 1.1.2, 10° (vcro-codex, version from 20 August 2026): definition of ruimtelijk kwetsbare gebieden."
+        }
+      ],
+      "unreadSources": [
+        "Land-use plans and seaport delimitations that fix residential, industrial, vulnerable and seaport areas (not archived).",
+        "Fire-safety rules on compartmentation (not archived)."
+      ],
+      "notes": "Art. 4.2 (Codex version from 1 March 2026, the only archived version), art. 4.4 (version from 24 August 2024), arts. 1.1 to 1.6 and the amending decree of 6 February 2026 (art. 27, in force 1 March 2026) checked: values, distances, seaport ceilings and conditions match the text. Survivor for art. 4.2 over the duplicate lk-2e8a6068-877a-4b31-9d1f-92be269b39e1. Only the definition point blocks. Not attested blind: the record text reports the conclusions of the earlier blind reviews of lk-72979cee."
+    },
+    {
+      "propositionId": "lk-31630df3-35b1-4391-8b50-b49eca2651cb",
+      "inputSha256": "d6d128fba03ea71ce41d18405c67c4f9fe43fed55975004377406ae0bc102ba5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says that 'woongebied in de ruime zin' is not defined in art. 1.1. It is: art. 1.1, 14° (version from 1 March 2026, passage p-427aa42350050312011d13eb, which this record already cites for the seaport and industrial-area definitions) defines it as 'elk gebied, bestemd voor de oprichting van residentiële woningen, ook als het onderworpen is aan bijzondere voorwaarden'. The setback condition at /conditions/4 therefore rests on an undefined term in the record while the decree defines it, and the record tells users the opposite of the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Quote art. 1.1, 14° from p-427aa42350050312011d13eb as evidence, state the definition in the setback condition, and remove 'woongebied in de ruime zin' from the 'not defined' sentence. For 'ruimtelijk kwetsbaar gebied' (not defined in the decree) either cite VCRO art. 1.1.2, 10° (vcro-codex, p-cbd7e860d2a5a3d63def2606) as the likely source definition or keep it explicitly unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-930218ccc00746b9a41c570e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038645ef0d7587a8a7c16a23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-879a98e88594a328ef0a3509",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92d55bac1fbdc708b1472888",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba59975285746dbdc3d93c41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6815242aed29e097b6ef95e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-427aa42350050312011d13eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b31f84009fb70ee965ea7ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7a4fccf269555d4f8f83cd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03c47f66de1acf65fdf8a19a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8063a1ad7f92270adf7575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90a8f0e2cc1c29fb75a168d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb6328e58f4f655ae2c666b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbd7e860d2a5a3d63def2606",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VCRO art. 1.1.2, 10° (vcro-codex, version from 20 August 2026): definition of ruimtelijk kwetsbare gebieden."
+        }
+      ],
+      "unreadSources": [
+        "Land-use plans and seaport delimitations that fix residential, industrial, vulnerable and seaport areas (not archived).",
+        "Fire-safety rules on compartmentation (not archived)."
+      ],
+      "notes": "Art. 4.3 (Codex version from 1 March 2026, the only archived version), art. 4.4 (version from 24 August 2024), arts. 1.1 to 1.6 and the amending decree of 6 February 2026 (art. 27, in force 1 March 2026) checked: values, distances, seaport ceilings and conditions match the text. Survivor for art. 4.3 over the duplicate lk-2e8a6068-877a-4b31-9d1f-92be269b39e1. Only the definition point blocks. Not attested blind: the record text reports the conclusions of the earlier blind reviews of lk-72979cee."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000155",
+      "inputSha256": "5c9bee4fb7522f2ccc7230c9487231680eef676f7d9d7561be003a7ddb6c3f4b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor text names the activity, not a party, and the action text (\"Category A above stated thermal input\") is not a full sentence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e9"],
+          "proposedCorrection": "Actor: the operator (and, for the Soil Decree duties, the transferor) of an installation of former rubric 20.3.8 whose operation began before 1 June 2015. Action: Annex I lists the installation as a risk installation of category A.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The record says rubric 20.3.8 carries no remark in the unofficial VLAREM I list of 31 May 2015. Its column 4 ('bemerkingen') carries 'Yk' (p-7d7f5f77d3bf5b5c91dd2382), and the list's legend for Y rubrics sets how total nominal thermal input is computed (all combustion units added, units below 3 MW and biomass-only units left out). Whether Annex I footnote 4, which speaks of remarks in the rubric description, brings this in is not settled.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Replace 'carries no remark' with: the description carries no remark; column 4 shows Yk, and whether the Y legend's input-aggregation rule applies through footnote 4 is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9307f8c796479e4404f603f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d7f5f77d3bf5b5c91dd2382",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official text of the VLAREM I classification list as in force on 31 May 2015 (only the unofficial OVAM consolidation is archived).",
+        "DABM art. 5.1.1, 10° and 11° (not read)."
+      ],
+      "attestation": {
+        "propositionSha256": "5c9bee4fb7522f2ccc7230c9487231680eef676f7d9d7561be003a7ddb6c3f4b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company is bound only if it operates or transfers land with a gypsum drying, calcining or board production installation above 20 MW whose operation began before 1 June 2015.",
+        "blind": false
+      },
+      "notes": "Survivor of the duplicate pair with lk-889cc951-4068-4c77-9e38-0c8090998d9d (same Annex I row 20.3.8, category A); this record is the fuller one (art. 21 scope and exclusions, legend, footnote 4). Art. 21 (version from 12 February 2024) checked. blind false: the record text states an earlier duplicate conclusion and an LR5 improvement."
+    },
+    {
+      "propositionId": "lk-889cc951-4068-4c77-9e38-0c8090998d9d",
+      "inputSha256": "bd33e03d3eeceb96340c6d77748ce83c4ce5df763bfeced002ad67eac9ecd5b6",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "successorIds": ["lk-7016b71a-2f4a-42a2-af92-000000000155"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "True duplicate: the ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000155 states the same VLAREBO Annex I row 20.3.8 (gypsum drying or calcining, board production with combustion units above 20 MW, category A) from the same table, with the art. 21 scope, exclusions and legend that this record lacks. The two quote word-for-word the same row (p-49187057208961b4566085e9 and p-9307f8c796479e4404f603f6).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Mark this record MERGED into lk-7016b71a-2f4a-42a2-af92-000000000155, keeping it as history.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-49187057208961b4566085e9",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "notes": "Survivor: lk-7016b71a-2f4a-42a2-af92-000000000155."
+    },
+    {
+      "propositionId": "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+      "inputSha256": "7905c4cf165fc87bf93cf20e5c2270e983ef42439bb7430b8680bcf41acb3420",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e7e35217be8bdd125da67a49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Versions of Energiebesluit art. 6.4.1/6 between 1 July 2022 and 1 July 2025 (not archived)."
+      ],
+      "attestation": {
+        "propositionSha256": "7905c4cf165fc87bf93cf20e5c2270e983ef42439bb7430b8680bcf41acb3420",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The bar binds the investor who applies; a construction company is affected only as the issuer of invoices for works a client claims a premium for.",
+        "blind": false
+      },
+      "notes": "Not a duplicate of lk-8048817a-c9b4-48ef-9994-c50111bec685: same sentence, but this record is bounded to publisher version 1527401 (to 31 December 2026) and lk-8048817a holds version 1545978 from 1 January 2027, so the periods do not overlap. § 3, third paragraph, checked identical in versions 1527401, 1545978 and the copy valid on 7 January 2027; art. 69 and art. 66 of the decree of 29 May 2026 read. Survivor for the five-year bar over lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250; on that merge the 2022 evidence (art. 23 and art. 50 of the decree of 4 February 2022) can move here to cover 1 July 2022 to 30 June 2025. blind false: the record names earlier LR5 packages and their corrections."
+    },
+    {
+      "propositionId": "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+      "inputSha256": "205ad3db21df805ee60b1fc16fe4a5c2bf32a50f7fa4531da125c584455451ef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Network-operator practice and single-desk procedure (not law; not read)."],
+      "attestation": {
+        "propositionSha256": "205ad3db21df805ee60b1fc16fe4a5c2bf32a50f7fa4531da125c584455451ef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The bar binds the investor who applies; a construction company is affected only as the issuer of invoices for works a client claims a premium for.",
+        "blind": false
+      },
+      "notes": "Version successor of lk-9f291f8a for 1 January 2027 onward; not a duplicate since lk-9f291f8a now ends on 31 December 2026. Art. 18 of the decree of 29 May 2026 changes only § 5; § 3 is unchanged. blind false: the record text names this session (claude-w25-rev-a) as an earlier reviewer and states earlier review outcomes."
+    },
+    {
+      "propositionId": "lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250",
+      "inputSha256": "ff1a047d18376e26d94e3b1f9a64fbf4dd0ccc19bbe8fee631659d6efee917c8",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "successorIds": [
+        "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+        "lk-8dd7889d-af6a-4fb1-a544-18723cc51335"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "True duplicate in time: with applicationUntil UNKNOWN, while the record itself says § 3 reads the same in the versions from 1 July 2025 and 1 January 2027, the five-year bar here is also stated by ACTIVE lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 (to 31 December 2026) and lk-8048817a-c9b4-48ef-9994-c50111bec685 (from 1 January 2027), and the ten-year bar by ACTIVE lk-8dd7889d-af6a-4fb1-a544-18723cc51335 and lk-bff6e9cc-5066-4ff8-b42b-7573220947cd. From 1 July 2025 every date has two active records for each waiting period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Merge the five-year bar into lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 (survivor; take over e3, e5 and e6 so it covers the 2022 wording from 1 July 2022, noting that the versions between 2022 and 2025 are not archived) and the ten-year bar into lk-8dd7889d-af6a-4fb1-a544-18723cc51335. Keep the grouping rule of § 3, first and second paragraphs (e1, e2), which no other active record states, as its own atomic successor before retiring this record.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Three independently amendable sentences of art. 6.4.1/6 § 3 (grouping of works into one category and one application; five-year bar for arts. 6.4.1/1 and 6.4.1/5; ten-year bar for arts. 6.4.1/1/1 and 6.4.1/5/1) form one record, while the corpus already holds each waiting period separately.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Resolved by the merge and the separate grouping successor described in f1.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/3",
+          "explanation": "e4 quotes the ten-year sentence only up to the premium articles; the operative words (same investor, same category, same building) are not quoted, though the timing item relies on them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Quote the full fourth paragraph of § 3 if the sentence is kept anywhere.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6478303d359629789875e008",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dee4fb58c51edc71683b352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc021088388a47010cf84a45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Survivors: lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 (five-year bar) and lk-8dd7889d-af6a-4fb1-a544-18723cc51335 (ten-year bar, outside this package); the grouping rule needs a new atomic record. Outside this package: lk-8dd7889d (OPEN_ENDED from 1 July 2025) overlaps lk-bff6e9cc (from 1 January 2027) and should be bounded to 31 December 2026 as lk-9f291f8a was. Art. 23 and art. 50 of the decree of 4 February 2022 read in full."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 672642ae5213b4dbbc75035688e2925921de6d76",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 672642ae5213b4dbbc75035688e2925921de6d76",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.6
+    }
+  ],
+  "effort": {
+    "toolCalls": 75
+  },
+  "notes": "Four suspected-duplicate groups. VLAREM 5.30: lk-2459b341 and lk-6dceb359 are not duplicates (prohibition and its atomic exception). Permit-free acts arts. 4.1 to 4.4: lk-2e8a6068 is the duplicate, survivors lk-c17b50d2, lk-4c39e6ff, lk-31630df3. VLAREBO 20.3.8: lk-889cc951 is the duplicate, survivor lk-7016b71a-...-000000000155. Energy premiums five-year bar: lk-9f291f8a and lk-8048817a are version successors, not duplicates; lk-fef3afda is the duplicate, survivor lk-9f291f8a. VCRO art. 1.1.2 passage cited from outside the bundle (sourceSnapshot)."
+}

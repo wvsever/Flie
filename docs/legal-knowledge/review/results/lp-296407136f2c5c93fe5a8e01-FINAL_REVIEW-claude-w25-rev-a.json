@@ -1,0 +1,715 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-296407136f2c5c93fe5a8e01",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c16adbd8005fa28cf8ff841ef5b8da1711afac76",
+  "startedAt": "2026-12-25T19:55:28Z",
+  "completedAt": "2026-12-25T20:00:41Z",
+  "assigned": [
+    "lk-2e850b1f-99f9-4003-a53a-a37e8a44ba48",
+    "lk-500a346e-7341-4d25-80af-94bc1fdd74cb",
+    "lk-a814782d-cd94-4505-a67d-c786b488b955",
+    "lk-b6c899e7-dfbd-4c24-88b0-592832fe853d",
+    "lk-e30c5ee8-ea4e-46fb-a98a-aa20627272af",
+    "lk-e8fd0bb3-bf80-4414-ae54-8aa2a7c49b03",
+    "lk-eb610da3-ccde-43b3-a6ca-7b0f2f4a9e5d",
+    "lk-ebc1cedf-e7dd-44cf-a647-fb0ea7c49b0a",
+    "lk-ebc1cedf-e7dd-44cf-a647-fb0ea7c49b0b",
+    "lk-ec4a8a8a-9b68-46b4-964a-097304c5c578",
+    "lk-ee22fec5-44a6-46d7-a90e-40a5c9e62d19",
+    "lk-f1f4d7dd-bbca-46c7-b992-3629b8d51c1e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2e850b1f-99f9-4003-a53a-a37e8a44ba48",
+      "inputSha256": "2e6753a23c017534773fc559a1d8081c34e67299ff2774f7399115a043d1b9e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says art. 4.2.1.2 describes subrubric 53.5 dewatering 'for example basements or underground car parks'. Art. 4.2.1.2, second paragraph, only mentions a rubric 53.5 dewatering needed for constructions or sites 'die al gebouwd waren', in the context of mixed dewatering and rainwater discharges; the examples are not in that article (basements appear only in the explanatory note to the 2024 decree, not as law). The title's 'permanent dewatering of existing constructions' is likewise a descriptive gloss: subrubric 53.5 reads 'bemaling noodzakelijk om het gebruik of de exploitatie van constructies of terreinen mogelijk te maken of te houden; onderhoudswerken uit te voeren'.",
+          "proposedCorrection": "Drop the examples or attribute them to the explanatory note as context, and describe subrubric 53.5 with its own wording (use or exploitation of constructions or sites, or maintenance works on them).",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f054f2a5d17fb7103ac511b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f3ef1699b4485562e99b58f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c6a1be363269fae2242a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81bb6e926d1d09d16a7d015e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726cf1a7afb0579acacec5e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ee05c09a86dcdb09e92a84c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the BVR of 21 June 2024 (only the archived Codex and the archived decree text were read)",
+        "Permit or notification conditions of a given dewatering (not legislation; case-specific)"
+      ],
+      "attestation": {
+        "propositionSha256": "2e6753a23c017534773fc559a1d8081c34e67299ff2774f7399115a043d1b9e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates or has operated a permanent dewatering of subrubric 53.5 for the use of a building (for example a basement), whether permitted or notified.",
+        "blind": true
+      },
+      "notes": "§ 2 text, scope (art. 5.53.6.1/1.1, subrubric 53.5 incl. class 3 notifications) and the 'vergund of waarvan akte is genomen' transition verified against flemish-vlarem-ii-1995 (archived Codex text at the bundle base) and the dated copy flemish-vlarem-ii-1995-codex-2026-12-13 read in full for the cited articles; enacting decree flemish-vlarem-ii-water-amendment-decree-2024-06-21 read for arts. 4.2.9.1 and 5.53.6.1/1.2. One rule; no duplicate ACTIVE record found (art. 5.53.6.1.2 § 5 covers construction dewatering, a different subsection). Not penal; no fine stated."
+    },
+    {
+      "propositionId": "lk-500a346e-7341-4d25-80af-94bc1fdd74cb",
+      "inputSha256": "c34159bd2f7d0f5511e7fd3092f04fb544b02cfac1a1d8ccb9d28d5b5b756a2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b40eeb92da65d11056e702dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a3063657d44c3313626995d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9594fc4aefe84d6c98cbbaec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98e485dc9a4e8e263c9b4f4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d3453c245856b65012f9482",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7d9c56113851331edd2d20",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II annex 2C (list of hazardous substances) not read; the record says so",
+        "Belgian Official Gazette text of the BVR of 21 June 2024"
+      ],
+      "attestation": {
+        "propositionSha256": "c34159bd2f7d0f5511e7fd3092f04fb544b02cfac1a1d8ccb9d28d5b5b756a2e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that discharges dewatering water allowed by the dewatering cascade or classified in rubric 3.8.",
+        "blind": true
+      },
+      "notes": "§ 1 (both scope sentences), § 3, 1° and its general reach, and the separate § 3, 4° and § 4 verified against flemish-vlarem-ii-1995 (archived Codex text at the bundle base) and the dated copy flemish-vlarem-ii-1995-codex-2026-12-13 read in full for the cited articles; enacting decree flemish-vlarem-ii-water-amendment-decree-2024-06-21 read for arts. 4.2.9.1 and 5.53.6.1/1.2. No later version or amending act found in the archive. One rule; siblings § 3, 2° (lk-e30c5ee8) and 3° (lk-5a71b8f4) are distinct, no duplicate."
+    },
+    {
+      "propositionId": "lk-a814782d-cd94-4505-a67d-c786b488b955",
+      "inputSha256": "db5feb649b6b658b3af6d0b2b9a9bc53ab5195d17c51530c3f1b3d7bc1a18eba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2120cfb36ecbd76aaa64ad80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1f4d7ddbbcae6c739923629",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae3701476f7e79e5faa5231a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9ff6bea8141a2cec9e1897e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25899327a8da70b915a15994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ac84703a9f7f2fadcf00d22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Federal pressure-equipment legislation behind the EC declaration and CE marking not read; the record says so"
+      ],
+      "attestation": {
+        "propositionSha256": "db5feb649b6b658b3af6d0b2b9a9bc53ab5195d17c51530c3f1b3d7bc1a18eba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant where a construction company operates a rubric 16 gas installation with CE-marked pressure equipment.",
+        "blind": true
+      },
+      "notes": "Art. 5.16.1.3 first paragraph and the chapter scope of art. 5.16.1.1 § 1 verified in flemish-vlarem-ii-1995 (archived Codex text at the bundle base) and the dated copy flemish-vlarem-ii-1995-codex-2026-12-13 read in full for the cited articles; versions open-ended. Second paragraph is lk-253dbd36; parallel art. 5.17.3.1.3 is lk-b9f30594 (different section). No duplicate."
+    },
+    {
+      "propositionId": "lk-b6c899e7-dfbd-4c24-88b0-592832fe853d",
+      "inputSha256": "b6edfb975ee1e76d7b7f1a323b7d1d49ee4a435f26515d1e3a9f9eee7eae0e50",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Same as the § 2 successor: the 'for example basements or underground car parks' examples are attributed to art. 4.2.1.2, which does not contain them; it mentions only constructions or sites 'die al gebouwd waren' in a mixed-discharge context. The title's 'permanent dewatering of existing constructions' is a gloss on subrubric 53.5.",
+          "proposedCorrection": "Drop or re-attribute the examples and describe subrubric 53.5 in its own words.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f054f2a5d17fb7103ac511b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f3ef1699b4485562e99b58f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c6a1be363269fae2242a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81bb6e926d1d09d16a7d015e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-726cf1a7afb0579acacec5e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the BVR of 21 June 2024 (only the archived Codex and the archived decree text were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "b6edfb975ee1e76d7b7f1a323b7d1d49ee4a435f26515d1e3a9f9eee7eae0e50",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company operating a permit-requiring (class 1 or 2) subrubric 53.5 dewatering of a building that does not drain by gravity to a collection sump.",
+        "blind": true
+      },
+      "notes": "§ 1 (permit-requiring only, derogation from art. 5.53.4.1, gravity-sump exception, transition only for activities 'vergund' before 1 July 2025) verified against flemish-vlarem-ii-1995 (archived Codex text at the bundle base) and the dated copy flemish-vlarem-ii-1995-codex-2026-12-13 read in full for the cited articles; enacting decree flemish-vlarem-ii-water-amendment-decree-2024-06-21 read for arts. 4.2.9.1 and 5.53.6.1/1.2; art. 5.53.4.1 § 1 limits that section to class 1 activities of listed rubrics, consistent with the record's bounded note. Subrubric 53.5 classes checked in flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03. One rule; no duplicate."
+    },
+    {
+      "propositionId": "lk-e30c5ee8-ea4e-46fb-a98a-aa20627272af",
+      "inputSha256": "995ab339eaef0501e4f14e2ac72c7dd43c342c4251dfdde9224ec4fe2108a904",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b40eeb92da65d11056e702dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a3063657d44c3313626995d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9594fc4aefe84d6c98cbbaec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98e485dc9a4e8e263c9b4f4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d3453c245856b65012f9482",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7d9c56113851331edd2d20",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II annex 2.4.1 (natural groundwater pH) not read; the record says so",
+        "Belgian Official Gazette text of the BVR of 21 June 2024"
+      ],
+      "attestation": {
+        "propositionSha256": "995ab339eaef0501e4f14e2ac72c7dd43c342c4251dfdde9224ec4fe2108a904",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company discharging dewatering water into surface water (including indirectly) within art. 4.2.9.1 § 1.",
+        "blind": true
+      },
+      "notes": "All six limit values, units, the natural-pH alternative, the permit reservation and the carve-out for 3° discharges checked word for word against flemish-vlarem-ii-1995 (archived Codex text at the bundle base) and the dated copy flemish-vlarem-ii-1995-codex-2026-12-13 read in full for the cited articles; enacting decree flemish-vlarem-ii-water-amendment-decree-2024-06-21 read for arts. 4.2.9.1 and 5.53.6.1/1.2. One rule; part 6 record art. 6.2.2.1.2 § 5 (lk-7b940a3b) concerns a different article, not a duplicate."
+    },
+    {
+      "propositionId": "lk-e8fd0bb3-bf80-4414-ae54-8aa2a7c49b03",
+      "inputSha256": "e56f5ef1393af43d6e7d8e5218fe0f89415a9bcd4518938cdac4d9b8ffc65669",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-467244ffe31f33893a22bbed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8fd0bb3bf80e4140e548aa2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9901f32affe21d748a0012f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27e88419b2eb1cd22dae86f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e9ccdbc3482429f339e048",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3649200ba22cc5b5e8e6d832",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-549852d09f39c1d310b97a3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53074d115df3ddf2b421fb00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f67f4a01cf3861ebc94308f8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["VLAREM I wording of subrubrics 59.3 and 4.3 not read; the record says so"],
+      "attestation": {
+        "propositionSha256": "e56f5ef1393af43d6e7d8e5218fe0f89415a9bcd4518938cdac4d9b8ffc65669",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to a vehicle-refinishing installation (subrubric 59.3, 2°, or 4.3 for vehicle coating outside the factory); the record correctly excludes ordinary site painting.",
+        "blind": true
+      },
+      "notes": "Art. 5.4.3.2.4 § 3 (two alternative extraction locations plus an additional receptacle) and art. 5.4.3.2.1 scope and new-vehicle exclusion verified in flemish-vlarem-ii-1995 (archived Codex text at the bundle base) and the dated copy flemish-vlarem-ii-1995-codex-2026-12-13 read in full for the cited articles; arts. 5.4.3.2.2-5.4.3.2.3 contain no derogation from § 3. The two sentences of § 3 attach to one operation; keeping them together is justified. No duplicate (§§ 1, 2 and 4 are separate records)."
+    },
+    {
+      "propositionId": "lk-eb610da3-ccde-43b3-a6ca-7b0f2f4a9e5d",
+      "inputSha256": "a943d7cac4d7565d3584133bf6f211cc273f1b2fd7e67ce7318c34eb3301070e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2f054f2a5d17fb7103ac511b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f3ef1699b4485562e99b58f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c6a1be363269fae2242a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81bb6e926d1d09d16a7d015e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-726cf1a7afb0579acacec5e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ee05c09a86dcdb09e92a84c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a943d7cac4d7565d3584133bf6f211cc273f1b2fd7e67ce7318c34eb3301070e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical compound record; its two successors cover the rules for construction companies operating subrubric 53.5 dewatering.",
+        "blind": false
+      },
+      "notes": "Split original kept as history: lifecycle SPLIT with successor IDs lk-b6c899e7 (§ 1) and lk-2e850b1f (§ 2), both ACTIVE with SPLIT_FROM edges; together they cover the whole article as verified against the archived text. Not to be cited. Attested non-blind: listed in knownReviewExposure and its limitations name an earlier review."
+    },
+    {
+      "propositionId": "lk-ebc1cedf-e7dd-44cf-a647-fb0ea7c49b0a",
+      "inputSha256": "7ec2a2e8f30481300e21967c6735a13750126db4a67e6e84826258928633973f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ac07e306df4ffd434a0a0d0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebc1cedfe7ddf4cf4647fb0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ab20279cc1ddbee380faa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d933bc60009bab031c911f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-839439c352c2f865e907d9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-861cf63ea76c5741742b0917",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e874801a24d931b5a507af4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2028f61479d1caa06b6fd320",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59c7dd957a403bd65679a653",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ff4f34c4d4cb22cfbfc7f45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da3757e6f797170f40884a2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-423e269bbe29bc276653c710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b54b1d97a35ba5f336799e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71137739682a5404e5cde1e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8eb7cb63a5b359c049016fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8502942c46fd4781339d9502",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f93e72319af4fe25d235fa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ab08eeb4a18321553821fce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60e856b825203c2499c1a6ca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of BVR 19 January 1999 replacing annex 5.17.5 not read; the annex is undated in the archive"
+      ],
+      "attestation": {
+        "propositionSha256": "7ec2a2e8f30481300e21967c6735a13750126db4a67e6e84826258928633973f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only where a construction company places underground metal tanks covered by arts. 5.17.4.2.4 § 3, 5.6.1.2.4 § 3 or 5.17.3.1.7; the duty falls on the corrosion expert.",
+        "blind": true
+      },
+      "notes": "Annex 5.17.5 point 2.3 (second paragraph), point 2.2 log, point 2.4 alternative and the three referring articles with their five-year and cathodic-protection waivers verified in flemish-vlarem-ii-1995 (archived Codex text at the bundle base) and the dated copy flemish-vlarem-ii-1995-codex-2026-12-13 read in full for the cited articles. One rule; no duplicate."
+    },
+    {
+      "propositionId": "lk-ebc1cedf-e7dd-44cf-a647-fb0ea7c49b0b",
+      "inputSha256": "8ea06d5bf7bb3723484c9380e66aff0d0aab38f63a0689853697ceb2c2409541",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ac07e306df4ffd434a0a0d0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebc1cedfe7ddf4cf4647fb0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ab20279cc1ddbee380faa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d933bc60009bab031c911f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-839439c352c2f865e907d9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-861cf63ea76c5741742b0917",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e874801a24d931b5a507af4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2028f61479d1caa06b6fd320",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59c7dd957a403bd65679a653",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da3757e6f797170f40884a2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-423e269bbe29bc276653c710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b54b1d97a35ba5f336799e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71137739682a5404e5cde1e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8eb7cb63a5b359c049016fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8502942c46fd4781339d9502",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of BVR 19 January 1999 replacing annex 5.17.5 not read",
+        "The international codes listed in annex point 3.1 (NBN 207 CR/23, NPR 6912, BS CP 1021, NACE RP0285/RP0169) are not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "8ea06d5bf7bb3723484c9380e66aff0d0aab38f63a0689853697ceb2c2409541",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only where a construction company installs underground metal tanks or pipes with cathodic protection.",
+        "blind": true
+      },
+      "notes": "Point 3.2.1 wording, the point 3.1 code-of-good-practice framing and the referring articles (5.17.4.2.4 § 3, 5.6.1.2.4 § 3, 5.17.3.1.7 incl. 1° 'bekleding ... volgens een code van goede praktijk' and the 10 kV coating rule) checked in flemish-vlarem-ii-1995 (archived Codex text at the bundle base) and the dated copy flemish-vlarem-ii-1995-codex-2026-12-13 read in full for the cited articles. The record correctly keeps binding force UNKNOWN rather than stating an unconditional duty."
+    },
+    {
+      "propositionId": "lk-ec4a8a8a-9b68-46b4-964a-097304c5c578",
+      "inputSha256": "ee1a9025243aa7cc51ea4200ba8407ed1a690853ffc3ab2d2aaa26dee635d38a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b40eeb92da65d11056e702dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a3063657d44c3313626995d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9594fc4aefe84d6c98cbbaec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98e485dc9a4e8e263c9b4f4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d3453c245856b65012f9482",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7d9c56113851331edd2d20",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ee1a9025243aa7cc51ea4200ba8407ed1a690853ffc3ab2d2aaa26dee635d38a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical compound record; its successors cover the dewatering-water discharge rules for construction companies.",
+        "blind": false
+      },
+      "notes": "Split original kept as history: lifecycle SPLIT with successors lk-500a346e (§ 3, 1°) and lk-e30c5ee8 (§ 3, 2°), both ACTIVE with SPLIT_FROM edges; § 3, 3° is lk-5a71b8f4. Its narrower historical actor (rubric 3.8 only) is corrected in the successors. Not to be cited. Attested non-blind: listed in knownReviewExposure and its limitations name an earlier review."
+    },
+    {
+      "propositionId": "lk-ee22fec5-44a6-46d7-a90e-40a5c9e62d19",
+      "inputSha256": "bb4fb9c58965c1011e85973b9cdd88d7232052b3eb379eedda87c1e7881749b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ee43945e5b612f891767ea6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee22fec544a676d7a90e40a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb4fa37b2befc673f9a2ddcc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9c642778e009fee8ea7dbda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7646939b05d6272458b94219",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e8daba4a704169deaeb5b19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bbb08928fcf6f73ba107f87d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fdffee3acd140b4d9c426fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b63636a7e3521f097207a234",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree of 5 April 1995 arts. 2.2.6 and 10.2.4 not read; the record says so"
+      ],
+      "attestation": {
+        "propositionSha256": "bb4fb9c58965c1011e85973b9cdd88d7232052b3eb379eedda87c1e7881749b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Internal rule for the VMM air entity's ambient-air measuring networks; imposes nothing on a construction company.",
+        "blind": true
+      },
+      "notes": "Arts. 1.3.4.1-1.3.4.3 read in flemish-vlarem-ii-1995 (archived Codex text at the bundle base) and the dated copy flemish-vlarem-ii-1995-codex-2026-12-13 read in full for the cited articles; versions open-ended. No duplicate."
+    },
+    {
+      "propositionId": "lk-f1f4d7dd-bbca-46c7-b992-3629b8d51c1e",
+      "inputSha256": "0f717fdf3c2d7976e605a8c4bc66343ce84d3c638bdb46117a83c0ba0635b8a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2120cfb36ecbd76aaa64ad80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1f4d7ddbbcae6c739923629",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae3701476f7e79e5faa5231a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "0f717fdf3c2d7976e605a8c4bc66343ce84d3c638bdb46117a83c0ba0635b8a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical compound record; successors cover the rubric 16 pressure-equipment presumption and marking duty.",
+        "blind": true
+      },
+      "notes": "Split original kept as history: lifecycle SPLIT with successors lk-a814782d (first paragraph) and lk-253dbd36 (second paragraph), both ACTIVE; the successors fix the vague actor and the exception's evidence binding to the first paragraph only. Not to be cited."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c16adbd8005fa28cf8ff841ef5b8da1711afac76",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c16adbd8005fa28cf8ff841ef5b8da1711afac76",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 10.0
+    }
+  ],
+  "notes": "Final review of 9 changed or new records and 3 split originals. Blind attested false for lk-eb610da3 and lk-ec4a8a8a (knownReviewExposure; their limitations name an earlier review); true for the others. No MAJOR or CRITICAL finding; MINOR only on the two art. 5.53.6.1/1.2 successors."
+}
