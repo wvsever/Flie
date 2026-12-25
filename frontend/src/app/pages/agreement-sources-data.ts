@@ -8,7 +8,7 @@
  */
 
 /** Changes with every change to an entry, so a quoted list can be told apart. */
-export const AGREEMENTS_VERSION = { number: 2, date: '2026-12-23' } as const;
+export const AGREEMENTS_VERSION = { number: 3, date: '2026-12-24' } as const;
 
 export interface AgreementText {
   readonly en: string;
@@ -17,7 +17,7 @@ export interface AgreementText {
 }
 
 /** Where Flie works something out from an agreement. */
-export type AgreementUse = 'safety' | 'calendar' | 'economic' | 'allowances';
+export type AgreementUse = 'safety' | 'calendar' | 'economic' | 'travel' | 'allowances';
 
 export interface Agreement {
   /** The registration number, without /CO/124. */
@@ -141,7 +141,7 @@ export const AGREEMENTS: readonly Agreement[] = [
     },
     changes: null,
     successor: '200903',
-    usedIn: [],
+    usedIn: ['calendar'],
   },
   {
     number: '196413',
@@ -161,7 +161,7 @@ export const AGREEMENTS: readonly Agreement[] = [
     },
     changes: '172954',
     successor: '200903',
-    usedIn: [],
+    usedIn: ['calendar'],
   },
   {
     number: '200903',
@@ -237,7 +237,7 @@ export const AGREEMENTS: readonly Agreement[] = [
     },
     changes: null,
     successor: null,
-    usedIn: [],
+    usedIn: ['travel'],
   },
   {
     number: '181686',
@@ -257,7 +257,7 @@ export const AGREEMENTS: readonly Agreement[] = [
     },
     changes: '156421',
     successor: null,
-    usedIn: [],
+    usedIn: ['travel'],
   },
   {
     number: '198496',
@@ -273,7 +273,7 @@ export const AGREEMENTS: readonly Agreement[] = [
     decree: null,
     changes: '156421',
     successor: null,
-    usedIn: [],
+    usedIn: ['travel'],
   },
   {
     number: '123027',

@@ -6,10 +6,17 @@
  */
 import type { DossierDocument, DossierKind, Engagement, PostingStatus } from '../api/models';
 import { shiftDays } from '../shared/today';
+import { addMonths } from './economic-unemployment-rules';
 
 export type Validity = 'valid' | 'ending' | 'ended' | 'future';
 /** Days before the last day in which a document counts as ending. */
 export const ENDING_DAYS = 30;
+/**
+ * The same for a work permit. Its renewal is asked at the latest two months before the last day
+ * (Flemish Government decree of 7 December 2018; Walloon decree of 16 May 2019, art. 45), so the
+ * office needs longer to collect the papers.
+ */
+export const PERMIT_ENDING_DAYS = 120;
 
 export const WORKER_KINDS: readonly DossierKind[] = [
   'limosa',
@@ -84,13 +91,23 @@ export const A1_COUNTRIES = [
 ] as const;
 
 export function validity(
-  document: Pick<DossierDocument, 'validFrom' | 'validUntil'>,
+  document: Pick<DossierDocument, 'validFrom' | 'validUntil'> & { readonly kind?: DossierKind },
   today: string,
 ): Validity {
   if (document.validFrom > today) return 'future';
   if (document.validUntil === null) return 'valid';
   if (document.validUntil < today) return 'ended';
-  return document.validUntil <= shiftDays(today, ENDING_DAYS) ? 'ending' : 'valid';
+  const days = document.kind === 'work-permit' ? PERMIT_ENDING_DAYS : ENDING_DAYS;
+  return document.validUntil <= shiftDays(today, days) ? 'ending' : 'valid';
+}
+
+/** For a work permit that ends, the day two months before its last day. Null for other kinds. */
+export function renewPermitBy(
+  document: Pick<DossierDocument, 'kind' | 'validUntil'>,
+): string | null {
+  return document.kind === 'work-permit' && document.validUntil !== null
+    ? addMonths(document.validUntil, -2)
+    : null;
 }
 
 /** The engagement that covers today, if any. */
@@ -157,6 +174,39 @@ export function adviserQuestions(
         document.validUntil < today,
     );
   return (['limosa', 'a1'] as const).filter((kind) => !held(kind) && !(kind === 'limosa' && seen));
+}
+
+/** Days before the thirteenth month in which the dossier names it, so a notice can still go out. */
+export const LONG_POSTING_DAYS = 90;
+
+export interface LongPosting {
+  /** The last day of the twelfth month: the reasoned notice goes out before it ends. */
+  readonly noticeUntil: string;
+  /** The first day of the thirteenth month. */
+  readonly after12: string;
+  /** The first day of the nineteenth month, after a notice in time. */
+  readonly after18: string;
+}
+
+/**
+ * When more Belgian terms start to apply to a posted worker (Act of 5 March 2002, art. 5, § 2):
+ * after twelve months, or eighteen after a reasoned notice in time. Counted from the engagement's
+ * start; Flie does not know an earlier posting or a replaced colleague's months, which add up.
+ * Null until 90 days before, and when the engagement ends in time.
+ */
+export function longPosting(
+  engagement: Pick<Engagement, 'startsOn' | 'endsOn' | 'postingStatus'>,
+  today: string,
+): LongPosting | null {
+  if (engagement.postingStatus !== 'posted') return null;
+  const after12 = addMonths(engagement.startsOn, 12);
+  if (engagement.endsOn !== null && engagement.endsOn < after12) return null;
+  if (today < shiftDays(after12, -LONG_POSTING_DAYS)) return null;
+  return {
+    noticeUntil: shiftDays(after12, -1),
+    after12,
+    after18: addMonths(engagement.startsOn, 18),
+  };
 }
 
 /** Documents ending within the window, and those that have ended, for the reminder. */

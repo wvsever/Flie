@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-7999e7e1-9a5c-414c-a6d2-caf083e25c46",
   "kind": "obligation",
-  "title": "Deferred archaeology procedure: excavation extent and conditions",
+  "title": "Deferred archaeology route (onderafdeling 7): excavation extent and execution conditions (art. 5.4.19)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-7fa5f48d-be81-400a-8c53-247abdcbb326"],
   "evidence": [
@@ -25,28 +25,56 @@
       "versionStart": "2019-04-01",
       "versionEnd": "",
       "quote": "Bij verkavelingsdossiers heeft de opgraving in voorkomend geval betrekking op de volledige zone die voor ontwikkeling in aanmerking komt en op het volledige projectgebied."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+      "passageId": "p-900af9c7c772191bdd534479",
+      "versionId": "1455670",
+      "versionStart": "2023-01-01",
+      "versionEnd": "",
+      "quote": "In voorkomend geval geldt de aktename als toelating voor de in de nota omschreven archeologische opgraving in de mate dat de vergunde werken, vermeld in artikel 5.4.3, overeenstemmen met de werken zoals omschreven in de nota waarvan akte is genomen. De Vlaamse Regering kan de nadere regels daarvoor bepalen."
     }
   ],
   "actor": {
-    "text": "Party carrying out archaeological excavation",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Anyone carrying out the excavation (art. 5.4.19 is impersonal)",
+    "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Limit excavation to actually disturbed zone and comply with acknowledgement conditions and code of good practice.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Limit the excavation to the zone actually disturbed by the planned ground intervention, and carry it out in accordance with the conditions of the acknowledgement and the code of good practice.",
+    "evidenceIds": ["e1"]
   },
-  "conditions": [],
-  "exceptions": [
+  "conditions": [
     {
-      "text": "Subdivision dossiers may concern entire developable zone and project area.",
-      "evidenceIds": ["e1", "e2"]
+      "text": "Applies in the procedure of onderafdeling 7 (intrusive preliminary investigation deferred until after the permit application): the excavation is the one described in a note acknowledged under art. 5.4.17; where applicable the acknowledgement counts as authorisation for that excavation to the extent that the permitted works of art. 5.4.3 correspond to the works described in the acknowledged note.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "For subdivision files, where applicable, the excavation covers the whole zone eligible for development and the whole project area.",
+      "evidenceIds": ["e2"]
     }
   ],
+  "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Unreviewed research from archived Art. 5.4.19; version 1349482 (2019-04-01T00:00:00 to ?); batch P1-015 package rq-662d19409f7ba5adf5b9fa4c7367f369. Verify the complete article, exceptions, applicable date, authentic publication, amendments, transitional measures and referenced provisions before use.",
-    "The recorded publisher version is not a verified effective period. Empty claim arrays are not proof of absence. No executable rule or entitlement determination."
+    "The recorded publisher version is not a verified effective period. Empty claim arrays are not proof of absence. No executable rule or entitlement determination.",
+    "LR5 improvement 2026-12-25: the subdivision sentence is now a condition that widens the excavation area where applicable (it was wrongly an optional exception), and the onderafdeling 7 route condition (art. 5.4.17 acknowledgement) is added. The same wording in the ordinary archaeology-note route is art. 5.4.11 (lk-7d214b18-f2c3-4f7f-9f35-1dab2381c4ef); the two records differ only in the route and the acknowledgement that governs."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2023-01-01",
+      "evidenceIds": ["e3"],
+      "note": "Start of the archived version of art. 5.4.17 of the Heritage Decree, quoted for the acknowledged note that governs the excavation. The rule on the extent and execution of the excavation (art. 5.4.19) is quoted from a version that starts on 1 April 2019 and may have applied in the same way from then."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

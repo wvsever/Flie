@@ -1,0 +1,609 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-75356b78c49b4a3f5fc909f3",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "0743492453f8c94287aad392ea9893963c451736",
+  "startedAt": "2026-12-24T03:16:25Z",
+  "completedAt": "2026-12-24T03:21:52Z",
+  "assigned": [
+    "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+    "lk-51b9487c-8e51-45df-8d3a-f8450e1b2de2",
+    "lk-5c93db48-5fe4-40b6-ba36-38dc661e3d55",
+    "lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3",
+    "lk-60643400-7e62-4f74-84bf-e408f16e89f6",
+    "lk-644eca9e-32fe-49be-be9d-c3509adfcbab",
+    "lk-65e84a79-e0e6-4a6c-b9f1-71f8e0f72cde",
+    "lk-6a423174-6f15-4e72-90dc-389daaaace73",
+    "lk-6faaf053-4b7f-42a2-8935-2174a0f0eeb1",
+    "lk-d64b050a-80c8-47d3-8c44-27be80ee3059"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+      "inputSha256": "63b86f22a65d8551a05a520dcddc77fc553e7d6daa0a641a9db7159618e49dfe",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "evidenceIds": ["e5", "e6", "e7", "e8", "e9"],
+          "explanation": "True duplicate: ACTIVE lk-5f1676d3-256b-46be-a49b-90427d0fef67 states the same rule of the ministerial decree of 7 May 1999 (contractor places past the works the yellow-on-black board with the signalling responsible's name and telephone number; arts. 3 and 4, distances and letter heights) for categories 2 and 3, which this record already covers together with categories 1, 4 and 5. Two ACTIVE records now state one rule; the other record also gives only 'at most 30 m' for category 3, whereas art. 4.1.4° b) sets at most 50 m for strongly hindering works.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5 (it covers arts. 2 to 6 with both category 3 distances); merge lk-5f1676d3-256b-46be-a49b-90427d0fef67 into it (lifecycle MERGED, successor this record), moving any Ghent-specific context of that record to a limitation or to the Ghent records.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "evidenceIds": ["e22"],
+          "explanation": "The removal duty of art. 1.5.1 (signs, signalling material and the name/telephone panels are removed as soon as the works end) is a separate obligation with its own trigger (end of works) and its own cross-reference to art. 78.1.2 of the Road Code, and it is already stated by ACTIVE lk-c14d8b30-381e-47d6-9d09-a06f6dbc7891 (art. 1.5). Adding it here, in the title and conditions, makes this record compound and duplicates that record.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Remove 'the panel is removed once the works are finished' from the title and drop conditions[3] and evidence e22; add a limitation pointing to lk-c14d8b30-381e-47d6-9d09-a06f6dbc7891 for removal.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 5.3 (category 4 works on verges that pedestrians must use for lack of a pavement: delimitation, lighting, 1.00 m corridor) also provides no panel, but is not listed with arts. 5.2.2 and 7 among the no-panel cases. The transitional rule of art. 12 (permits issued before entry into force could use the 1977 signalling, except category 1) is historical and need not be added.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 5.3 to the list of category 4 cases without the panel."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b6687b4bc62b571cdcda0e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fb153a2790d0335b2c51943",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23aa6f252b711503fac6d435",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3114b3d29009e609fb30c25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c2e457e9d1161d6c5ca4977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33665e62bddd6c5a99a1280e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5181ad4f03523b5b29a6329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe92a0dae3019b6b5e8f0765",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b74f3016156e42ccc442db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60f4bf01e0b014bb43515700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6c26dea559ef1f11c046861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfd8f4a98f237b4cfc1906c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8920ea556138f9cdc68bea61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-453252e6a5562c611f3f53e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0d4966b031a62883b1dc4cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f237179dc126ea341abd553",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3b245ed458a04f704990fc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-395ec86b3b08b527bf0b65e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88f1ea93476c2b7c054a6eb5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1-4 of the decree (drawings in the Gazette of 21 May 1999, pp. 17823-17830): not captured by the text extraction; not read.",
+        "Gazette context passages of gazette-1999-05-21-works-signalling-annexes other than the nine cited passages listed: not read individually; the same articles were read in full in the Justel consolidation.",
+        "Any Flemish or Brussels replacement of the 1999 decree after 1 June 2027: not archived; archived Flemish traffic regulation of 19 July 2024 (art. 55) and federal Public Road Code of 3 June 2024 enter into force on 1 June 2027 and were read only for currency."
+      ],
+      "notes": "Distances, letter heights, category 5 references (arts. 6.1-6.5), art. 5.2 corridor condition, art. 9.2 repetition and commencement (art. 13: 1 July 1999; arts. 3-7: 1 October 1999) verified against the full Justel consolidation and the cited Gazette columns; Walloon repeal noted. Currency on 24 December 2026: the 1975 Road Code (art. 78) still applies until the 2024 codes start on 1 June 2027, so the record's 'unknown after 1 June 2027' limitation is right. Blind false: known review exposure on this digest and reviewer conclusions stated in its limitations."
+    },
+    {
+      "propositionId": "lk-51b9487c-8e51-45df-8d3a-f8450e1b2de2",
+      "inputSha256": "4fcb36f1ddea777f056e145c9d624628edcacfa24e28b92122a30fa11d0bd094",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bc6957d7fe149e803d4f172f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c05058fa02474c55fb9dea10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b792fa05eecb9531c7ce0340",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25671b7be07839f285fc56ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a417c9457cb8c098d3c15df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d64b050a-80c8-47d3-8c44-27be80ee3059": "0a3d5fcbf26f058929ab67cf9bf2c86c6fdcdf2a0eec3375a0f4310691c10288"
+      },
+      "unreadSources": [
+        "Materials Decree art. 46 (levy rates referred to by the exceptions) read only for context in flemish-materials-decree-2011 (version from 1 January 2026); not cited."
+      ],
+      "attestation": {
+        "propositionSha256": "4fcb36f1ddea777f056e145c9d624628edcacfa24e28b92122a30fa11d0bd094",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The landfill ban applies to waste produced or delivered for disposal by a construction company in the Flemish Region, including mixed construction and demolition waste and other combustible waste."
+      },
+      "notes": "Art. 4.5.1 (version 1546416 from 23 July 2026, third paragraph added by art. 5 of the amending decree of 5 June 2026) and art. 4.5.3 §§ 1-2 (version from 1 January 2020) match the record; art. 4.5.3 § 1 allows derogations only from art. 4.5.1, first paragraph, as stated. No other ACTIVE record states this rule. Dependency lk-d64b050a digest recomputed with legal-review.py proposition_digest on origin/main."
+    },
+    {
+      "propositionId": "lk-5c93db48-5fe4-40b6-ba36-38dc661e3d55",
+      "inputSha256": "b58c0863c18ef666f9e808b9d3acfa2640864257a375b5efecdea24f5e82f2e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Historical SPLIT record: the archived text (VLAREMA arts. 4.5.1 and 4.5.2) confirms that the original joined independently amendable rules; lifecycle.state is SPLIT and every successor (lk-d64b050a-80c8-47d3-8c44-27be80ee3059, lk-51b9487c-8e51-45df-8d3a-f8450e1b2de2) exists on main as an ACTIVE record with a SPLIT_FROM edge back to this record. The original wording is kept as history and is not reviewed as current law.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bc6957d7fe149e803d4f172f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25671b7be07839f285fc56ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39017511f6cc8f214b79f0c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ceda38bcd8ed90aefee83e6c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b58c0863c18ef666f9e808b9d3acfa2640864257a375b5efecdea24f5e82f2e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Reviewed as a retained SPLIT original: split justified by the binding text, successors present with back-edges; not for affirmative retrieval. Blind false: the lifecycle reason on this digest states earlier reviewers' conclusions."
+    },
+    {
+      "propositionId": "lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3",
+      "inputSha256": "32448e08e47596680a05db26ed6eeaf817c1389a70f9d8902e0d9553fab363f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Historical SPLIT record: the archived text (VLAREMA arts. 5.5.3.1, 5.5.3.4, 5.5.3.5/1, 5.5.3.7, 5.5.4.2, 5.5.4.3, 5.5.4.3/1, 5.5.4.5 and 5.5.5.1, with different actors and triggers under two regimes) confirms that the original joined independently amendable rules; lifecycle.state is SPLIT and every successor (lk-fce8ee9a-2183-40f1-987d-baacb275bedd, lk-f7911266-c211-4ef2-b246-36f2bcba1472, lk-abe73fcf-c7f6-4544-bdef-a820e5bf0de0, lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38, lk-d38e2623-953b-4500-bf39-7752ef58bf61, lk-197725ac-abff-45a3-8d64-b9f34c5b531d) exists on main as an ACTIVE record with a SPLIT_FROM edge back to this record. The original wording is kept as history and is not reviewed as current law.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2066c36fb08e4da78d182688",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90eeb527fd467758cc27710e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f74ac3fa10fe68fa7a898b7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a304bfa8860d8b819899652",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b64f24340b271064fe43e691",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b55085cb1296314994b909",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46b672e302a16e7e2c2770cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c4125a6f86801415c79de18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bb47cb7147d59dea3836b96",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "32448e08e47596680a05db26ed6eeaf817c1389a70f9d8902e0d9553fab363f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Reviewed as a retained SPLIT original: split justified by the binding text, successors present with back-edges; not for affirmative retrieval. Blind false: the lifecycle reason on this digest states earlier reviewers' conclusions."
+    },
+    {
+      "propositionId": "lk-60643400-7e62-4f74-84bf-e408f16e89f6",
+      "inputSha256": "572d88b4c5f5e22d2ee41cddc68c3fe2abcd7308567d7785692ee2b32ddf5b93",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Historical SPLIT record: the archived text (VLAREMA art. 4.3.5 §§ 1-3: the demolition-certificate duty and distinct contents of the ministerial standard procedure) confirms that the original joined independently amendable rules; lifecycle.state is SPLIT and every successor (lk-603d6b11-2227-4e87-a454-747a986b4232, lk-06b7c1d9-6ede-4310-8c4f-ab7848f6419f, lk-df45988d-de70-4dbf-a08b-545769de3fa3) exists on main as an ACTIVE record with a SPLIT_FROM edge back to this record. The original wording is kept as history and is not reviewed as current law.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d20245a7032a40666e3a4b65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d36d7d7d0e10300824aebc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34cd0b34f2846e73073c99e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "572d88b4c5f5e22d2ee41cddc68c3fe2abcd7308567d7785692ee2b32ddf5b93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Reviewed as a retained SPLIT original: split justified by the binding text, successors present with back-edges; not for affirmative retrieval. Blind false: the lifecycle reason on this digest states earlier reviewers' conclusions.",
+      "unreadSources": [
+        "Ministerial standard procedure for the traceability system (art. 4.3.5 § 3): not archived; not read."
+      ]
+    },
+    {
+      "propositionId": "lk-644eca9e-32fe-49be-be9d-c3509adfcbab",
+      "inputSha256": "967b016e2ecbc8fd855fcdfe94672dacd2b7faa3ba26a1d8af5b66588825d0ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e2"],
+          "explanation": "The second paragraph of art. 13 § 1 is an enabling power of the Flemish Government, not a condition of the registration duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move the enabling power to a limitation or note; leave conditions empty."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e0b408765cfe8e106438e83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7c23b2c06f732b2ad85c1bb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "967b016e2ecbc8fd855fcdfe94672dacd2b7faa3ba26a1d8af5b66588825d0ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "A construction company that collects or transports waste professionally in the Flemish Region may fall under the registration duty; the limitation correctly leaves own-waste transport and the producer question open."
+      },
+      "notes": "Art. 13 § 1 (version 1185452 from 1 June 2012, sole archived version) matches; the 2024 amending decree touches art. 13 § 2 only. VLAREMA art. 1.2.1 § 2, 85° and arts. 6.1.2.1 and 6.1.3.1 read to verify the limitation; no other ACTIVE record states art. 13 § 1. Blind false: known review exposure."
+    },
+    {
+      "propositionId": "lk-65e84a79-e0e6-4a6c-b9f1-71f8e0f72cde",
+      "inputSha256": "90cd0ae7ef066e0bc18a574a39219c0e9daf6830568fa80ca74328bba922ee55",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Historical SPLIT record: the archived text (VLAREMA arts. 4.6.1 and 4.6.2 with the definitions in art. 1.2.1 § 2) confirms that the original joined independently amendable rules; lifecycle.state is SPLIT and every successor (lk-dc842b32-fd3e-4308-b671-1444d5b69e64, lk-3c832af6-c6b5-44f2-9569-ebdc49b9eabc) exists on main as an ACTIVE record with a SPLIT_FROM edge back to this record. The original wording is kept as history and is not reviewed as current law.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd6903efacd8a7d94611490d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-483a7feb88a9f61dad92e702",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77b86ac4a5256143eb42db1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e5fa9937a4ce347a11bc178",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "90cd0ae7ef066e0bc18a574a39219c0e9daf6830568fa80ca74328bba922ee55",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Reviewed as a retained SPLIT original: split justified by the binding text, successors present with back-edges; not for affirmative retrieval. Blind false: the lifecycle reason on this digest states earlier reviewers' conclusions."
+    },
+    {
+      "propositionId": "lk-6a423174-6f15-4e72-90dc-389daaaace73",
+      "inputSha256": "f3374e3bef8a0fa94b5783c579ff94897fcee9f09a890fb03c0999e91f6954b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b3bb8c5985fe17a69492d81b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f3374e3bef8a0fa94b5783c579ff94897fcee9f09a890fb03c0999e91f6954b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "A construction company that buys, replaces or discards professional electrical equipment in the Flemish Region is a professional user to which the cost allocation applies."
+      },
+      "notes": "Art. 3.4.4.4, 2° a)-c) (version 1249474 from 22 September 2014, sole archived version) matches; art. 3.4.4.1 §§ 1-3 read for the take-back scope (14°: professional WEEE from 13 August 2005; §§ 2-3 exclusions) referred to in the limitation. No other ACTIVE record states this rule. Blind false: known review exposure."
+    },
+    {
+      "propositionId": "lk-6faaf053-4b7f-42a2-8935-2174a0f0eeb1",
+      "inputSha256": "569b983126d4f8968954911e9078ebd6fbf02cc34b54b7287393c1bfb7b0c043",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Historical SPLIT record: the archived text (VLAREMA art. 5.2.8.4 §§ 1-2, five holder duties with different triggers, and the infringement listing of the Omgevingshandhavingsbesluit art. 24) confirms that the original joined independently amendable rules; lifecycle.state is SPLIT and every successor (lk-815cb006-c17d-4baf-b8bb-92787a73684e, lk-1d9be1b2-6f99-488f-800f-fcf7f7354251, lk-cfb5da7d-439d-4166-b14e-2e74e35d5dfd) exists on main as an ACTIVE record with a SPLIT_FROM edge back to this record. The original wording is kept as history and is not reviewed as current law.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3111f2c840b02baaa6de3ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9542163719486bb27636377c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa31101884c11e8409b33408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f3ee4ef34cf42ca67fcc971",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2544eca13cd09b72fab724f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f53b9a1e3c385021bcc45eb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56d4f60618900aa840de1e5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75176f4ffdc500ea78d222c6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "569b983126d4f8968954911e9078ebd6fbf02cc34b54b7287393c1bfb7b0c043",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Reviewed as a retained SPLIT original: split justified by the binding text, successors present with back-edges; not for affirmative retrieval. Blind false: the lifecycle reason on this digest states earlier reviewers' conclusions."
+    },
+    {
+      "propositionId": "lk-d64b050a-80c8-47d3-8c44-27be80ee3059",
+      "inputSha256": "0a3d5fcbf26f058929ab67cf9bf2c86c6fdcdf2a0eec3375a0f4310691c10288",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-25671b7be07839f285fc56ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39017511f6cc8f214b79f0c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c05058fa02474c55fb9dea10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b792fa05eecb9531c7ce0340",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc6957d7fe149e803d4f172f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ceda38bcd8ed90aefee83e6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a417c9457cb8c098d3c15df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "0a3d5fcbf26f058929ab67cf9bf2c86c6fdcdf2a0eec3375a0f4310691c10288",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The incineration ban covers business residual waste and mixed construction and demolition waste of a construction company in the Flemish Region that are not managed under section 5.5 or subsection 5.2.16."
+      },
+      "notes": "Art. 4.5.2 §§ 1 and 3 (version 1546417 from 23 July 2026; art. 6 of the amending decree of 5 June 2026 inserted 'ter voorbereiding voor hergebruik of' in § 1, 1°) and art. 4.5.3 §§ 1-2 match; omitted items § 1, 3° and 5° and § 2 are disclosed in limitations. No other ACTIVE record states this rule."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.6,
+      "detail": "run by the remote factory executor at 0743492453f8c94287aad392ea9893963c451736"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.7,
+      "detail": "run by the remote factory executor at 0743492453f8c94287aad392ea9893963c451736"
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  },
+  "notes": "Blind FINAL_REVIEW of changed revisions and retained SPLIT originals. Member files are identical on origin/main 7c92ce6b4e06196b4b61c3fdfe7051285bd480de; digests recomputed with scripts/legal-review.py."
+}

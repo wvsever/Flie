@@ -1,0 +1,873 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e914417fd3d13e456f8450a0",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "cd1e933ff9225575738248fa909cc163b6e20127",
+  "startedAt": "2026-12-24T19:26:34Z",
+  "completedAt": "2026-12-24T19:26:34Z",
+  "assigned": [
+    "lk-12095de6-522d-4ead-8d42-1c4787b0e494",
+    "lk-19a6ac74-79d6-4c0f-903e-bd40bb44007f",
+    "lk-1d80481e-de29-4da8-9165-f84109fb7231",
+    "lk-1fe8bb22-d981-404d-a440-041548f52d21",
+    "lk-21a90521-1e62-4b65-9320-02cf1e0217c9",
+    "lk-23557173-22aa-4edc-8ba8-beabee751e3a",
+    "lk-271d5999-9621-4f51-8422-fcf9cfa497de",
+    "lk-6caa7eff-3611-453a-8b41-7523005ffb50",
+    "lk-6f8828e1-3caa-4024-a841-97f00b57cc8c",
+    "lk-91a2c06b-3964-4cce-9513-d3ec1a8db823",
+    "lk-967b59ff-9292-4aaf-8f33-56744b49dda6",
+    "lk-a1b38c10-d1e2-4211-922a-3c2234a0b109",
+    "lk-a28b76bd-5903-4b44-9a95-662d76209f91",
+    "lk-a502a5c6-5d1e-4e9c-8a9b-a6d798ddd436",
+    "lk-acacd8a0-fe51-4d0f-86ea-1508d3007de6",
+    "lk-b3e316a4-09c8-4808-87e6-c026f1d7c4db",
+    "lk-b3e7455d-b062-4440-9962-3e5976d85438",
+    "lk-be27155c-51b8-4f7f-aa4e-c39c78722271",
+    "lk-c2d64571-1ad5-4d17-86cd-70b126b27f55",
+    "lk-d00e697b-397c-4417-9bb9-dd1ab133ff68",
+    "lk-e17b680e-ff56-436d-9e1f-96095117d11a",
+    "lk-f1822d35-b05e-45f6-ad14-187e7f63c174",
+    "lk-f2f7a018-82fe-4601-9b50-02514922801d",
+    "lk-fbe082d2-ae26-4719-a3d2-4215705f0d30",
+    "lk-fff11bed-2690-4dfa-be5a-f2077173a45a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-12095de6-522d-4ead-8d42-1c4787b0e494",
+      "inputSha256": "d57a661d0dbd3d54e61ce99f191ac3cbed26259345e7fec4ae6f8b7e1b25e149",
+      "outputSha256": "9066d4700c1c78e614bcf03a464af6d303c0991478a30c10f24809db342169ef",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that the contracts of art. 94, first paragraph, 1°, below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 162 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 8). The archived text shows no amendment marker on art. 135, which applied before that date: title 3 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 June 2017, art. 129). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-8d409594d3837d1cd5617de5", "p-b4e6d6f301ab76dd56e99048"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4e6d6f301ab76dd56e99048",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-19a6ac74-79d6-4c0f-903e-bd40bb44007f",
+      "inputSha256": "993afeb06a09eb321bbfd8f9495e77170cd318c6c594ee8e9c55cfbb1fd1470b",
+      "outputSha256": "b8980b047db4e2cd7700aa5457c89f97ddfb6632c3e4f7a22f9d4d33efd39b3f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that contracts below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 92 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 6). The archived text shows no amendment marker on art. 57, which applied before that date: title 2 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 April 2017, art. 131). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-a87745043ee071a5a07da9ba", "p-75ea3212956a9ed9aa0a7e9b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1d80481e-de29-4da8-9165-f84109fb7231",
+      "inputSha256": "7c071af700f6ecaaadb613babd371daca6184b4b4012ba2adb19a2c8abcbab2b",
+      "outputSha256": "6ff83a320515c8b6d42cb86c2ab0a67c769b5e2991c49b8b1cb1e81730e2a402",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that the contracts of art. 94, first paragraph, 1°, below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 162 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 8). The archived text shows no amendment marker on art. 150, which applied before that date: title 3 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 June 2017, art. 129). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-8d409594d3837d1cd5617de5", "p-b4e6d6f301ab76dd56e99048"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4e6d6f301ab76dd56e99048",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1fe8bb22-d981-404d-a440-041548f52d21",
+      "inputSha256": "90b77870183be794061f568fec9011c9909441bbf00ab0aa774b524b5035799c",
+      "outputSha256": "aa8ff7bca1931a9973cc3286f98e55c8d43dcf6b9dc7a02349dcbf2a390a3b8d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that the contracts of art. 94, first paragraph, 1°, below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 162 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 8). The archived text shows no amendment marker on arts. 147 and 7, which applied before that date: title 3 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 June 2017, art. 129). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-8d409594d3837d1cd5617de5", "p-b4e6d6f301ab76dd56e99048"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4e6d6f301ab76dd56e99048",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-21a90521-1e62-4b65-9320-02cf1e0217c9",
+      "inputSha256": "3b62c4aadb4e8fc79973d854828d270f3889fc0e0d86f672a6599e610af0f65d",
+      "outputSha256": "839c57b7a229f35bfc5a43124fa7da7d5146ac11cfce3264e1522a0c6e1d38d0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2025-01-01 added. Latest start among the parts stated here: the record says that contracts below EUR 30,000 remain subject to art. 165 § 2, and that point of art. 92 (3°) starts on 1 January 2025 according to the Justel marker (Act of 8 February 2023, art. 6). The correction rule of art. 70 applied before that date: title 2 of the Act of 17 June 2016 applies to contracts published, or for which tenders were invited, from 30 June 2017 (royal decree of 18 April 2017, art. 131). The quoted art. 70 stands in its present wording from 31 May 2022 (Act of 18 May 2022, art. 7). The Act of 8 February 2023 is not archived, so any first-application rule of its own was not checked.",
+          "resolutionEvidence": ["p-a87745043ee071a5a07da9ba", "p-75ea3212956a9ed9aa0a7e9b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-23557173-22aa-4edc-8ba8-beabee751e3a",
+      "inputSha256": "37be41a1cab0e0ec4e311565fe4ceb996c0cb56df20f760851dc000aa6ca2815",
+      "outputSha256": "92cf7128bd5e5d06cd305c44193c942836c55269c1f1b89e9081188a7d46b23b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2017-06-30 added. The articles of the Act of 17 June 2016 that were not yet in force apply from 30 June 2017 to contracts published, or that should have been published, from that date and, without a duty to publish, to contracts for which tenders were invited from that date (title 2: royal decree of 18 April 2017, art. 131; title 3: royal decree of 18 June 2017, art. 129). Points 16° to 21° of art. 2 carry no amendment marker in the archived text; the 2019 and 2022 changes of art. 2 concern later points.",
+          "resolutionEvidence": ["p-75ea3212956a9ed9aa0a7e9b", "p-b4e6d6f301ab76dd56e99048"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4e6d6f301ab76dd56e99048",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-271d5999-9621-4f51-8422-fcf9cfa497de",
+      "inputSha256": "4e1cd9eb1aba94aeda412a3f186bb134dc514a1a5fb8a5cbc667ec20bf94567d",
+      "outputSha256": "20e057d0fa539bbfa2f24022ef046fa219388993b3f25936aad05da651bad420",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2019-01-01 added. Latest start among the parts stated here: since 1 January 2019 only self-employed persons in the risk sectors count as posted self-employed persons (Programme Act (I) of 27 December 2006, art. 137, 8°; royal decree of 20 March 2007, art. 3, according to the Justel markers), and the exclusions of art. 2, 5° to 7°, of that decree are repealed. Art. 153, third paragraph, applied before that date to a wider group, from 1 April 2007 (art. 167). The trainee words in the record are history: they ended on 30 June 2013.",
+          "resolutionEvidence": [
+            "p-32fb0c4d6e5f9900838228e4",
+            "p-b0ee9b76d7ce79af5da1b7fa",
+            "p-023be845464bc5a72615278a",
+            "p-e4ead5edf3c99c17471ce635"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ee9b76d7ce79af5da1b7fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023be845464bc5a72615278a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4ead5edf3c99c17471ce635",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-6caa7eff-3611-453a-8b41-7523005ffb50",
+      "inputSha256": "a1b6e0a4d4e91b5bdde0f75f48058e86b890b92e994483132561804e50365d9e",
+      "outputSha256": "d322ec7b7ccdb4ae5352e5edf0c7646a275e12ce7f415d0bd7e5c06cdd1051ea",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 2(1) of Directive (EU) 2024/2853 covers products placed on the market or put into service after 9 December 2026, so the first day is 10 December 2026. For products of 9 December itself the text is unclear, because art. 21 keeps the old directive only for products from before that date. The directive binds the member states; it reaches companies and injured persons only through national law, and the record found no Belgian transposing act.",
+          "resolutionEvidence": ["p-4c18c0fc0fd410241aa7f60e", "p-f858349c523446d7bc24da6d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-6f8828e1-3caa-4024-a841-97f00b57cc8c",
+      "inputSha256": "139e0092637850b5115d0369e3d0503981aba58c21c0a5b177df4c89c035721e",
+      "outputSha256": "724353a279a14cb155d54ef681cde32df2deb3cf92b3af5cefaa00878315d83e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 2(1) of Directive (EU) 2024/2853 covers products placed on the market or put into service after 9 December 2026, so the first day is 10 December 2026. For products of 9 December itself the text is unclear, because art. 21 keeps the old directive only for products from before that date. The directive binds the member states; it reaches companies and injured persons only through national law, and the record found no Belgian transposing act.",
+          "resolutionEvidence": ["p-4c18c0fc0fd410241aa7f60e", "p-f858349c523446d7bc24da6d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-91a2c06b-3964-4cce-9513-d3ec1a8db823",
+      "inputSha256": "6e0b958e583f0c347bcb92999e454605bec93d5a9ccc0a0ed5366a255bc70e26",
+      "outputSha256": "1fb3f4aa13abc18c28324b30b63ba27bd9822f03d3bb79850ed8a2a24fece203",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 2(1) of Directive (EU) 2024/2853 covers products placed on the market or put into service after 9 December 2026, so the first day is 10 December 2026. For products of 9 December itself the text is unclear, because art. 21 keeps the old directive only for products from before that date. The directive binds the member states; it reaches companies and injured persons only through national law, and the record found no Belgian transposing act.",
+          "resolutionEvidence": ["p-4c18c0fc0fd410241aa7f60e", "p-f858349c523446d7bc24da6d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-967b59ff-9292-4aaf-8f33-56744b49dda6",
+      "inputSha256": "66502aff6dd71090e6951d99b44f577b4b0d4c0c60c8afc042dc72fda188808c",
+      "outputSha256": "429165286682b91a8b1725e76dd0907e4946d30e77e3332374dbda80dffda6b4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2019-01-01 added. Latest start among the parts stated here: since 1 January 2019 only self-employed persons in the risk sectors count as posted self-employed persons (Programme Act (I) of 27 December 2006, art. 137, 8°; royal decree of 20 March 2007, art. 3, according to the Justel markers), and the exclusions of art. 2, 5° to 7°, of that decree are repealed. Art. 153, fifth paragraph, applied before that date to a wider group, from 1 April 2007 (art. 167). Art. 6 of the decree on cancelling dates from 1 July 2013.",
+          "resolutionEvidence": [
+            "p-32fb0c4d6e5f9900838228e4",
+            "p-b0ee9b76d7ce79af5da1b7fa",
+            "p-023be845464bc5a72615278a",
+            "p-e4ead5edf3c99c17471ce635"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ee9b76d7ce79af5da1b7fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023be845464bc5a72615278a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4ead5edf3c99c17471ce635",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a1b38c10-d1e2-4211-922a-3c2234a0b109",
+      "inputSha256": "96b5ec3dbf770e2c4cf6c7aee345ab4b7720562088d914930854f5b1add6ea8e",
+      "outputSha256": "25631c7db28451ac27d1228e28aed8f885dbcb15e2aa30e27ca00f23642099fb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2019-01-01 added. Latest start among the parts stated here: since 1 January 2019 only self-employed persons in the risk sectors count as posted self-employed persons (Programme Act (I) of 27 December 2006, art. 137, 8°; royal decree of 20 March 2007, art. 3, according to the Justel markers), and the exclusions of art. 2, 5° to 7°, of that decree are repealed. Art. 153, sixth paragraph, applied before that date to a wider group, from 1 April 2007 (art. 167).",
+          "resolutionEvidence": [
+            "p-32fb0c4d6e5f9900838228e4",
+            "p-b0ee9b76d7ce79af5da1b7fa",
+            "p-023be845464bc5a72615278a",
+            "p-e4ead5edf3c99c17471ce635"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ee9b76d7ce79af5da1b7fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023be845464bc5a72615278a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4ead5edf3c99c17471ce635",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a28b76bd-5903-4b44-9a95-662d76209f91",
+      "inputSha256": "ec5e2dd6f6751fc41ac9c6e0c225a1e00100db0c75b46aa6c0f691736552723b",
+      "outputSha256": "9d5026a433d79490db9321a19d89f78822ec2e227f1d22a66d1cbe990d95e759",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 2(1) of Directive (EU) 2024/2853 covers products placed on the market or put into service after 9 December 2026, so the first day is 10 December 2026. For products of 9 December itself the text is unclear, because art. 21 keeps the old directive only for products from before that date. The directive binds the member states; it reaches companies and injured persons only through national law, and the record found no Belgian transposing act.",
+          "resolutionEvidence": ["p-4c18c0fc0fd410241aa7f60e", "p-f858349c523446d7bc24da6d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a502a5c6-5d1e-4e9c-8a9b-a6d798ddd436",
+      "inputSha256": "6cd25434b90dcfa1e499f4da36f0f2abc055c49e2ec24046754dc13fdcf9e56e",
+      "outputSha256": "f1cf4da29920788a79ff393ad44d68e60e25847e14632cc2158f62bac6940668",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 2(1) of Directive (EU) 2024/2853 covers products placed on the market or put into service after 9 December 2026, so the first day is 10 December 2026. For products of 9 December itself the text is unclear, because art. 21 keeps the old directive only for products from before that date. The directive binds the member states; it reaches companies and injured persons only through national law, and the record found no Belgian transposing act.",
+          "resolutionEvidence": ["p-4c18c0fc0fd410241aa7f60e", "p-f858349c523446d7bc24da6d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-acacd8a0-fe51-4d0f-86ea-1508d3007de6",
+      "inputSha256": "42980f7f9538026afae2009e2eedbbed5ff4e1b51c0f64943efa155e746ca692",
+      "outputSha256": "01fdd6fc2ea3d3bb52a77c960dc34ba96f58e5030688955878b1f72d44edde52",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2019-01-01 added. Latest start among the parts stated here: since 1 January 2019 only self-employed persons in the risk sectors count as posted self-employed persons (Programme Act (I) of 27 December 2006, art. 137, 8°; royal decree of 20 March 2007, art. 3, according to the Justel markers), and the exclusions of art. 2, 5° to 7°, of that decree are repealed. Art. 153, fourth paragraph, applied before that date to a wider group, from 1 April 2007 (art. 167).",
+          "resolutionEvidence": [
+            "p-32fb0c4d6e5f9900838228e4",
+            "p-b0ee9b76d7ce79af5da1b7fa",
+            "p-023be845464bc5a72615278a",
+            "p-e4ead5edf3c99c17471ce635"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ee9b76d7ce79af5da1b7fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023be845464bc5a72615278a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4ead5edf3c99c17471ce635",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b3e316a4-09c8-4808-87e6-c026f1d7c4db",
+      "inputSha256": "1874fc8612f63d3f9b753bb68d4151c32408cf0f922cff465e25b53d9b7e754b",
+      "outputSha256": "612555f924a20a61d0a50df8c3516d41bf6e2a24deecd4ce3e21324ec5405516",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 2(1) of Directive (EU) 2024/2853 covers products placed on the market or put into service after 9 December 2026, so the first day is 10 December 2026. For products of 9 December itself the text is unclear, because art. 21 keeps the old directive only for products from before that date. The directive binds the member states; it reaches companies and injured persons only through national law, and the record found no Belgian transposing act.",
+          "resolutionEvidence": ["p-4c18c0fc0fd410241aa7f60e", "p-f858349c523446d7bc24da6d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b3e7455d-b062-4440-9962-3e5976d85438",
+      "inputSha256": "b55f5896011f7f550c3da54d06e8ad77ad3e4d5e3271cece0c769f41f4e23c2f",
+      "outputSha256": "81b07b2c3198453a289999018fd323fb8db7aa991ae26bf20842dc42d86a47d7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 2(1) of Directive (EU) 2024/2853 covers products placed on the market or put into service after 9 December 2026, so the first day is 10 December 2026. For products of 9 December itself the text is unclear, because art. 21 keeps the old directive only for products from before that date. The directive binds the member states; it reaches companies and injured persons only through national law, and the record found no Belgian transposing act.",
+          "resolutionEvidence": ["p-4c18c0fc0fd410241aa7f60e", "p-f858349c523446d7bc24da6d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-be27155c-51b8-4f7f-aa4e-c39c78722271",
+      "inputSha256": "8bee26caacc5cfeef62d604e33a59013bcb45d84fb4c0d7b053c1e11618e2f4e",
+      "outputSha256": "591308972a16e6380f7f56a2397f83b17bd0610cb77cb0be450eff3343aaaa48",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2019-01-01 added. Latest start among the parts stated here: since 1 January 2019 only self-employed persons in the risk sectors count as posted self-employed persons (Programme Act (I) of 27 December 2006, art. 137, 8°; royal decree of 20 March 2007, art. 3, according to the Justel markers), and the exclusions of art. 2, 5° to 7°, of that decree are repealed. Art. 153, first paragraph, applied before that date to a wider group, from 1 April 2007 (art. 167). The trainee variant in the record is history: it ended on 30 June 2013.",
+          "resolutionEvidence": [
+            "p-32fb0c4d6e5f9900838228e4",
+            "p-b0ee9b76d7ce79af5da1b7fa",
+            "p-023be845464bc5a72615278a",
+            "p-e4ead5edf3c99c17471ce635"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ee9b76d7ce79af5da1b7fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023be845464bc5a72615278a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4ead5edf3c99c17471ce635",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c2d64571-1ad5-4d17-86cd-70b126b27f55",
+      "inputSha256": "73d845de782e5cabf110ad5b0030de2fa6c6df9d87924cf0d57beb3345d09736",
+      "outputSha256": "b25213242b5a0d58b36d91975526a6b96995eef98bf09f7f2dd4cf2b9ea7773f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 2(1) of Directive (EU) 2024/2853 covers products placed on the market or put into service after 9 December 2026, so the first day is 10 December 2026. For products of 9 December itself the text is unclear, because art. 21 keeps the old directive only for products from before that date. The directive binds the member states; it reaches companies and injured persons only through national law, and the record found no Belgian transposing act.",
+          "resolutionEvidence": ["p-4c18c0fc0fd410241aa7f60e", "p-f858349c523446d7bc24da6d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d00e697b-397c-4417-9bb9-dd1ab133ff68",
+      "inputSha256": "6403f08bf73546d7cb8ae9366e081d62ebbbdae26a675c7a9bfcc8abdd3e90dc",
+      "outputSha256": "4648b80714edb977f6aa12fb27aa690f7b0496e6e3e2691bce597ccf685229df",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2019-01-01 added. Latest start among the parts stated here: the risk sectors (royal decree of 20 March 2007, art. 3) and the present list of exclusions (its art. 2), both from 1 January 2019 according to the Justel markers. Art. 155 of the Programme Act (I) of 27 December 2006 applies in its present wording from 1 July 2013 and then covered a wider group of self-employed persons.",
+          "resolutionEvidence": [
+            "p-b0ee9b76d7ce79af5da1b7fa",
+            "p-023be845464bc5a72615278a",
+            "p-2609d9a6aa28741b18f1bf4b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0ee9b76d7ce79af5da1b7fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023be845464bc5a72615278a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2609d9a6aa28741b18f1bf4b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e17b680e-ff56-436d-9e1f-96095117d11a",
+      "inputSha256": "e37424c41121b0c03c99ac84a5176fde0251b707fc3476ce2c68f79337110a93",
+      "outputSha256": "c58479b9559d9df4fb321b060e4d0a86558ca9a076de2689f86ea78b66139612",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 2(1) of Directive (EU) 2024/2853 covers products placed on the market or put into service after 9 December 2026, so the first day is 10 December 2026. For products of 9 December itself the text is unclear, because art. 21 keeps the old directive only for products from before that date. The directive binds the member states; it reaches companies and injured persons only through national law, and the record found no Belgian transposing act.",
+          "resolutionEvidence": ["p-4c18c0fc0fd410241aa7f60e", "p-f858349c523446d7bc24da6d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f1822d35-b05e-45f6-ad14-187e7f63c174",
+      "inputSha256": "f779ec6d5d9f80cae1c2abf8d13f057927d56fc52f3fd62bb4101eb577202a36",
+      "outputSha256": "3e7fbdf799dba077ff96c0e95af15bebce1c9f3dffa6f8566695318620a40977",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 2(1) of Directive (EU) 2024/2853 covers products placed on the market or put into service after 9 December 2026, so the first day is 10 December 2026. For products of 9 December itself the text is unclear, because art. 21 keeps the old directive only for products from before that date. The directive binds the member states; it reaches companies and injured persons only through national law, and the record found no Belgian transposing act.",
+          "resolutionEvidence": ["p-4c18c0fc0fd410241aa7f60e", "p-f858349c523446d7bc24da6d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f2f7a018-82fe-4601-9b50-02514922801d",
+      "inputSha256": "065233e0859dc32f25ac213df06b85ef847a15e85a800be7c31e103d277e8b7d",
+      "outputSha256": "7a87f87233739e79e6222a98fce18da2fdf90e9e92a5b58397deca0e32f538d7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 2(1) of Directive (EU) 2024/2853 covers products placed on the market or put into service after 9 December 2026, so the first day is 10 December 2026. For products of 9 December itself the text is unclear, because art. 21 keeps the old directive only for products from before that date. The repeal of Directive 85/374/EEC starts one day earlier, on 9 December 2026. The directive binds the member states; it reaches companies and injured persons only through national law, and the record found no Belgian transposing act.",
+          "resolutionEvidence": ["p-4c18c0fc0fd410241aa7f60e", "p-f858349c523446d7bc24da6d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-fbe082d2-ae26-4719-a3d2-4215705f0d30",
+      "inputSha256": "ed3fcb63f79a67339466240317b3cf7510f58e9a25566bff04afdc6357701e8e",
+      "outputSha256": "ba15f94696dbfffdc738ad692236544abf55e8a12cf700f56b3435c4334d9e89",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 22(1) of Directive (EU) 2024/2853 requires the national rules to be in force by 9 December 2026 at the latest; from that day the duty must be met. The directive itself entered into force earlier, on the twentieth day after its publication on 18 November 2024 (art. 23), so member states were bound to prepare before this date.",
+          "resolutionEvidence": ["p-4ed078248242cd5ccd890895"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ed078248242cd5ccd890895",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-fff11bed-2690-4dfa-be5a-f2077173a45a",
+      "inputSha256": "e6ca07c2efb756d99093f2963599bc8559dbb3e280c2c348f894557169158211",
+      "outputSha256": "e480f723ef2259c300efefc3ff50a709e3f51bfdb1fea8d319fac8070982d4ef",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 2(1) of Directive (EU) 2024/2853 covers products placed on the market or put into service after 9 December 2026, so the first day is 10 December 2026. For products of 9 December itself the text is unclear, because art. 21 keeps the old directive only for products from before that date. The directive binds the member states; it reaches companies and injured persons only through national law, and the record found no Belgian transposing act.",
+          "resolutionEvidence": ["p-4c18c0fc0fd410241aa7f60e", "p-f858349c523446d7bc24da6d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-9c0a2b14-315a-4f45-baa8-091de9572aea and validate.history fr-689f0313-ff2d-4de9-8139-8ee88b687c89",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-4befe027-2b1c-434e-aac1-d95bf3acf874",
   "kind": "obligation",
   "title": "Ghent police regulation on the execution of works, arts. 4 and 6: excavations are shored to prevent movement of the road or underground pipes and to prevent accidents; works that may spread dust or waste onto surrounding properties or the public road start only after impermeable screens are in place, save an exception granted by the mayor",
@@ -47,7 +47,8 @@
   "limitations": [
     "Source: City of Ghent, 'Politiereglement betreffende de uitvoering van werken' (council 3 December 1991, amended 21 March 2005, 24 November 2014, 20 February 2017 and 27 June 2023, last published 29 June 2023), PDF archived with SHA-256 a2c35f94…85e, no version IDs and no per-article dates; later amendments not verified.",
     "Art. 13: the regulation does not apply in the port area defined under the Flemish Port Decree of 2 March 1999, except in its residential streets.",
-    "Research only, not legal advice. Flie builds no rule from it; dates and checklists the office types stay the company's own records and never block a plan."
+    "Research only, not legal advice. Flie builds no rule from it; dates and checklists the office types stay the company's own records and never block a plan.",
+    "LR5 improvement 2026-12-24: split into lk-5e284861-b8e9-4dce-9ffe-2aa981b3b745 (art. 4, shoring) and lk-858cdf60-be4f-479a-ab5c-240473cd7a36 (art. 6, screens with the mayor's exception) after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-2dd140a354661d36fff441e5) found this record compound (ATOMICITY, MAJOR). This record is kept unchanged as history; its successors carry the corrections."
   ],
   "secondOpinions": [
     {
@@ -57,5 +58,13 @@
       "report": "docs/legal-knowledge/research-results/p1-123-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two separate articles with different triggers: art. 4 (shoring of excavations, no exception) and art. 6 (impermeable screens before dust- or waste-producing works, save the mayor's exception). Two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-2dd140a354661d36fff441e5) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-5e284861-b8e9-4dce-9ffe-2aa981b3b745",
+      "lk-858cdf60-be4f-479a-ab5c-240473cd7a36"
+    ]
+  }
 }

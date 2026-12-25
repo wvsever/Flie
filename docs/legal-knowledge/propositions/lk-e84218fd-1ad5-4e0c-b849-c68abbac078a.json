@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e84218fd-1ad5-4e0c-b849-c68abbac078a",
   "kind": "obligation",
   "title": "VLAREM II arts. 5.32.8.2.2.1 and 5.32.8.3.1 (versions from 1 October 2019): slip-resistant bottom of a hot whirlpool (placed under that heading, although the text says 'zwembad') and of an immersion bath permitted or acknowledged after 1 October 2019",
@@ -82,6 +82,7 @@
     "Scope of art. 5.32.8.2.2.1: it is the first article under the heading 'Onderafdeling 5.32.8.2.2. Hot whirlpools', 'Architectonische normen', and its neighbours concern hot whirlpools, while swimming pools have their own slip-resistance rule in art. 5.32.8.2.1.2, § 2. Two readings: (a) it applies to hot whirlpools, its word 'zwembad' being a drafting slip; (b) it applies to every swimming pool permitted or acknowledged after 1 October 2019, over the whole bottom. The text does not settle this; the placement favours (a). A human should decide which reading the company applies.",
     "Read in the Codex copy of VLAREM II (`flemish-vlarem-ii-1995`, SHA-256 1acee144…), which holds the article versions in force on 6 December 2026. Its table of contents lists section 5.32.8 with no end date, and the saved VLAREM II amendment decrees of 12 September 2025 and 1 October 2026 do not touch them. Future article versions that Codex lists but the copy leaves out were not checked one by one. Verify the authentic Gazette text, the classification rubric and any permit-specific conditions before use.",
     "Register entry: the environmental permit conditions of a classified installation (REG-21d350fa). The rules bind the operator; a contractor is bound only through the operator's order.",
+    "LR5 improvement 2026-12-24: split into lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee (art. 5.32.8.2.2.1, ambiguity kept open) and lk-95cded9e-65db-4a51-8f62-f79fcce67055 (art. 5.32.8.3.1); this record keeps its original text, evidence and history and is no longer the current statement.",
     "Research proposition only; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
   "review": null,
@@ -92,5 +93,13 @@
       "verdict": "NEEDS_HUMAN",
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
-  ]
+  ],
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two articles in different subsections for different bath types: art. 5.32.8.2.2.1 (hot whirlpools, whose text says 'zwembad') and art. 5.32.8.3.1 (immersion baths); an Opus initial review (claude-w25-rev-a, package lp-6cef8c676f7267d34bcc2113) asked for a split and a GPT-6.2 review asked to keep the ambiguous article apart for human decision. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee",
+      "lk-95cded9e-65db-4a51-8f62-f79fcce67055"
+    ]
+  }
 }

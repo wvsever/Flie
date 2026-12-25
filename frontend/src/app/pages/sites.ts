@@ -10,6 +10,8 @@ import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import type { Project, RecordState, Worksite } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
+import { AccountCache } from '../offline/account-cache';
+import { keepSites, knownSites } from '../offline/known-sites';
 import { Session } from '../session/session.service';
 import { ProjectCertificates } from './project-certificates';
 import { ProjectPublicContract } from './project-public-contract';
@@ -29,12 +31,30 @@ import { SitePermitReminder } from './site-permit-reminder';
     SitePermitReminder,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    /* A project's links sit under each other, so each is a full touch target. */
+    .row-main > a.small {
+      padding: 0.375rem 0;
+    }
+  `,
   template: `
     <div class="page page-split page-split-form">
       <header class="page-header">
         <h1>{{ i18n.t('sites.title') }}</h1>
         @if (!admin()) {
           <p class="muted">{{ i18n.t('sites.supervisedOnly') }}</p>
+        }
+        @if (choices().maintenanceRegister) {
+          <a routerLink="/maintenance">{{ i18n.t('maintenance.title') }}</a>
+        }
+        @if (choices().afterSales) {
+          <a routerLink="/after-sales">{{ i18n.t('afterSales.title') }}</a>
+        }
+        @if (choices().inspectionVisits) {
+          <a routerLink="/inspection-visits">{{ i18n.t('visitsBy.title') }}</a>
+        }
+        @if (admin()) {
+          <a routerLink="/held-amounts">{{ i18n.t('held.title') }}</a>
         }
       </header>
 
@@ -44,6 +64,9 @@ import { SitePermitReminder } from './site-permit-reminder';
         <flie-site-permit-reminder />
       }
 
+      @if (offline()) {
+        <p class="notice small" data-offline>{{ i18n.t('sites.offline') }}</p>
+      }
       @if (error(); as error) {
         <p class="notice notice-error" role="alert">{{ error }}</p>
       }
@@ -195,6 +218,20 @@ import { SitePermitReminder } from './site-permit-reminder';
                       <a class="small" [routerLink]="['/projects', project.id, 'handover']">{{
                         i18n.t('handover.open')
                       }}</a>
+                      <a class="small" [routerLink]="['/projects', project.id, 'acceptance']">{{
+                        i18n.t('acceptance.title')
+                      }}</a>
+                      <a class="small" [routerLink]="['/projects', project.id, 'costs']">{{
+                        i18n.t('costs.title')
+                      }}</a>
+                      <a class="small" [routerLink]="['/projects', project.id, 'stop']">{{
+                        i18n.t('stop.title')
+                      }}</a>
+                      @if (choices().energyEvidence) {
+                        <a class="small" [routerLink]="['/projects', project.id, 'energy']">{{
+                          i18n.t('energy.open')
+                        }}</a>
+                      }
                       <flie-project-public-contract [project]="project" />
                     }
                   </div>
@@ -227,6 +264,7 @@ export class Sites implements OnInit {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   private readonly session = inject(Session);
+  private readonly cache = inject(AccountCache);
 
   protected readonly admin = computed(() => this.session.isAdmin());
   protected readonly worksites = signal<Worksite[]>([]);
@@ -234,7 +272,16 @@ export class Sites implements OnInit {
   protected readonly activeProjects = computed(() =>
     this.projects().filter((project) => project.state === 'active'),
   );
+  /** The registers the company switched on; their links are left out while this is not known. */
+  protected readonly choices = signal<{
+    readonly maintenanceRegister?: boolean;
+    readonly energyEvidence?: boolean;
+    readonly afterSales?: boolean;
+    readonly inspectionVisits?: boolean;
+  }>({});
   protected readonly loaded = signal(false);
+  /** Whether the list is what this phone read last (ADR 0175). */
+  protected readonly offline = signal(false);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly siteLabel = signal('');
@@ -244,6 +291,13 @@ export class Sites implements OnInit {
 
   ngOnInit(): void {
     void this.run(() => this.load());
+    if (this.admin())
+      this.api.get<ReturnType<typeof this.choices>>('/company-choices').then(
+        (choices) => {
+          this.choices.set(choices);
+        },
+        () => undefined,
+      );
   }
 
   private async load(): Promise<void> {
@@ -251,8 +305,21 @@ export class Sites implements OnInit {
     const projects = this.admin()
       ? this.api.get<{ projects: Project[] }>('/projects')
       : Promise.resolve({ projects: [] });
-    const [siteList, projectList] = await Promise.all([sites, projects]);
+    let lists;
+    try {
+      lists = await Promise.all([sites, projects]);
+    } catch (error: unknown) {
+      const kept =
+        error instanceof ApiError && error.status === 0 ? await knownSites(this.cache) : [];
+      if (kept.length === 0 || this.loaded()) throw error;
+      this.worksites.set([...kept]);
+      this.offline.set(true);
+      return;
+    }
+    const [siteList, projectList] = lists;
     this.worksites.set(siteList.worksites);
+    this.offline.set(false);
+    void keepSites(this.cache, siteList.worksites);
     this.projects.set(projectList.projects);
     this.loaded.set(true);
   }

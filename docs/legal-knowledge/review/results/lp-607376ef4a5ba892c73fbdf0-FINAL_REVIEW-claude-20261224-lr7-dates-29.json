@@ -1,0 +1,1342 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-607376ef4a5ba892c73fbdf0",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-29"
+  },
+  "baseCommit": "54ec4f76bd2dd6265e261789ab017a162fe5c0b9",
+  "startedAt": "2026-12-24T04:27:50Z",
+  "completedAt": "2026-12-24T04:38:04Z",
+  "assigned": [
+    "lk-12c96671-48db-48f3-9dea-2a9b8a22c657",
+    "lk-2463a1e0-a412-4e70-8804-6de6088639b0",
+    "lk-2cf989c4-bca0-4d4c-b3a8-d77acbec1ccd",
+    "lk-31d35d32-4684-4c76-8581-3f4028fef066",
+    "lk-31e35ac5-d43c-4ab0-863f-52496a6a59c4",
+    "lk-4fd76523-b770-4697-a6b7-6d60737d6918",
+    "lk-6218cd8e-aed6-48ef-94db-2efd92a59b11",
+    "lk-65c3e72e-dc6e-4d90-9fc8-29a47bc9c59f",
+    "lk-67ef0a0d-0a3b-4915-ab03-220f6da84763",
+    "lk-724f8835-1a7f-4b2e-9f39-d13a4644afe0",
+    "lk-854df95f-61da-4218-9f13-0d588d100e15",
+    "lk-9b9906f4-c3cf-48c2-a8c7-95dcd6c6e414",
+    "lk-9df8ff70-6145-40b2-8ba4-2fdc331e3736",
+    "lk-b2b5fbfc-6d33-428e-90ed-eb32c5e4c580",
+    "lk-c1b21b15-31e8-4082-8b21-03fa6ad17d6e",
+    "lk-e1295b01-81fd-42b6-9150-1b3ea5b4bdf1",
+    "lk-fd49b6e1-0f9a-433a-87cc-2c16d5ff9b76"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-12c96671-48db-48f3-9dea-2a9b8a22c657",
+      "inputSha256": "87f0c3f40668374e8365bcf13f1c1218416005feab22dd852d9c25a6b9376d80",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date is later than the quoted wording needs. The only basis for 1 January 2025 is the Justel marker (5) of art. 9 (royal decree of 12 August 2024, art. 3), but that marker brackets only paragraphs 2, 3 and 3/1. The quoted derogation rule is paragraph 4, under marker (3), in force 30 June 2017, with the deletion of exception 2° under marker (4), in force 28 April 2018, which leaves the signed agreement as the only exception, as the record states. Every other quoted part dates from 30 June 2017 or earlier, so the note is wrong that this is the start of the quoted parts of art. 9. The rule is still shown as in force today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set the start date to 2018-04-28, cite the matching marker of art. 9 § 4, and correct the note.",
+          "evidenceIds": ["e19"],
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ac228f5e0746d564f9bc57d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5de9f996cbb94918fbf3c5b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-250313752ad50898308f827e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2de87bc5f4670101431b50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49911e86042b0a86f266739b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 May 2014 and royal decree of 12 August 2024: amending decrees not archived; entry into force taken from the Justel markers"
+      ],
+      "notes": "Start date checked against all markers of the quoted articles and against arts. 46 and 49 of the royal decree of 22 June 2017 (Official Gazette copy on vlaanderen.be, in force 30 June 2017). The Justel site refused automated access, so changes to the decree after 16 September 2024 were only checked with a web search, which showed none.",
+      "attestation": {
+        "propositionSha256": "87f0c3f40668374e8365bcf13f1c1218416005feab22dd852d9c25a6b9376d80",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company when it performs a public contract within arts. 5 and 6 of the royal decree of 14 January 2013; not to private works.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2463a1e0-a412-4e70-8804-6de6088639b0",
+      "inputSha256": "60069b5fba06a3b9cfc760ea9de5440ec2a068e10e002c311cdffcf5e4de0925",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date is later than the quoted wording needs. The only basis for 1 January 2025 is the Justel marker (5) of art. 9 (royal decree of 12 August 2024, art. 3), but that marker brackets only paragraphs 2, 3 and 3/1. The quoted derogation rule is paragraph 4, under marker (3), in force 30 June 2017. Every other quoted part dates from 30 June 2017 or earlier, so the note is wrong that this is the start of the quoted parts of art. 9. The rule is still shown as in force today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set the start date to 2017-06-30, cite the matching marker of art. 9 § 4, and correct the note.",
+          "evidenceIds": ["e10"],
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-496ab2e056ce6ee00eb8d4e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af86fce8790174f8a89b647a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9656dc660c20914187b804f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2de87bc5f4670101431b50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49911e86042b0a86f266739b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 May 2014 and royal decree of 12 August 2024: amending decrees not archived; entry into force taken from the Justel markers"
+      ],
+      "notes": "Start date checked against all markers of the quoted articles and against arts. 46 and 49 of the royal decree of 22 June 2017 (Official Gazette copy on vlaanderen.be, in force 30 June 2017). The Justel site refused automated access, so changes to the decree after 16 September 2024 were only checked with a web search, which showed none.",
+      "attestation": {
+        "propositionSha256": "60069b5fba06a3b9cfc760ea9de5440ec2a068e10e002c311cdffcf5e4de0925",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company when it performs a public contract within arts. 5 and 6 of the royal decree of 14 January 2013; not to private works.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2cf989c4-bca0-4d4c-b3a8-d77acbec1ccd",
+      "inputSha256": "c41b0d56d78a9e1421a5ca1cf45bc7483d095a826a18393d0e607461b1fd55c0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bf0dde166c587516efb2c62b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-081bf695a782c16c38659bec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7080302f5b36cc869bd9aa0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49911e86042b0a86f266739b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-595fd861f69752e3d9d379a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-054f1f2822c6c3e3c25aaf26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-253c21c86a32dee3d737559c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a67d679f6949cce4d76cffbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 May 2014 and royal decree of 12 August 2024: amending decrees not archived; entry into force taken from the Justel markers"
+      ],
+      "notes": "Not blind: the limitations of the record itself, or the list of known exposure in the bundle, refer to an earlier review of this record. Start date checked against all markers of the quoted articles and against arts. 46 and 49 of the royal decree of 22 June 2017 (Official Gazette copy on vlaanderen.be, in force 30 June 2017). The Justel site refused automated access, so changes to the decree after 16 September 2024 were only checked with a web search, which showed none.",
+      "attestation": {
+        "propositionSha256": "c41b0d56d78a9e1421a5ca1cf45bc7483d095a826a18393d0e607461b1fd55c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company when it performs a public contract within arts. 5 and 6 of the royal decree of 14 January 2013; not to private works.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-31d35d32-4684-4c76-8581-3f4028fef066",
+      "inputSha256": "fbb4e08f8e7b9c3eacad7d098de10d051557c35170363667868e0981809a9e00",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f70783c406067329513b0c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22363f1786abe4bff8dd9257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd81e7cb0cc54ad417413b47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9728f7c33e98572df6beb095",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 May 2014 and royal decree of 12 August 2024: amending decrees not archived; entry into force taken from the Justel markers"
+      ],
+      "notes": "Start date checked against all markers of the quoted articles and against arts. 46 and 49 of the royal decree of 22 June 2017 (Official Gazette copy on vlaanderen.be, in force 30 June 2017). The Justel site refused automated access, so changes to the decree after 16 September 2024 were only checked with a web search, which showed none.",
+      "attestation": {
+        "propositionSha256": "fbb4e08f8e7b9c3eacad7d098de10d051557c35170363667868e0981809a9e00",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company when it performs a public contract within arts. 5 and 6 of the royal decree of 14 January 2013; not to private works.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-b2b5fbfc-6d33-428e-90ed-eb32c5e4c580": "6a866fd3349f6718379b526a055330491c65501795699c3e3b5b397b2b63b67d"
+      }
+    },
+    {
+      "propositionId": "lk-31e35ac5-d43c-4ab0-863f-52496a6a59c4",
+      "inputSha256": "6df1e341490ac0bd8d2f0867bbe6b826524faa4227efc8428d17e09a80a0c742",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date is later than the quoted wording needs. The only basis for 1 January 2025 is the Justel marker (5) of art. 9 (royal decree of 12 August 2024, art. 3), but that marker brackets only paragraphs 2, 3 and 3/1. The quoted derogation rule is paragraph 4, under marker (3), in force 30 June 2017, with the deletion of exception 2° under marker (4), in force 28 April 2018, which leaves the signed agreement as the only exception, as the record states. Every other quoted part dates from 30 June 2017 or earlier, so the note is wrong that this is the start of the quoted parts of art. 9. The rule is still shown as in force today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set the start date to 2018-04-28, cite the matching marker of art. 9 § 4, and correct the note.",
+          "evidenceIds": ["e18"],
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-08cbfb0340b78ae445077683",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf0dde166c587516efb2c62b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-081bf695a782c16c38659bec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-054f1f2822c6c3e3c25aaf26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-253c21c86a32dee3d737559c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a67d679f6949cce4d76cffbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 May 2014 and royal decree of 12 August 2024: amending decrees not archived; entry into force taken from the Justel markers"
+      ],
+      "notes": "Start date checked against all markers of the quoted articles and against arts. 46 and 49 of the royal decree of 22 June 2017 (Official Gazette copy on vlaanderen.be, in force 30 June 2017). The Justel site refused automated access, so changes to the decree after 16 September 2024 were only checked with a web search, which showed none.",
+      "attestation": {
+        "propositionSha256": "6df1e341490ac0bd8d2f0867bbe6b826524faa4227efc8428d17e09a80a0c742",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company when it performs a public contract within arts. 5 and 6 of the royal decree of 14 January 2013; not to private works.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4fd76523-b770-4697-a6b7-6d60737d6918",
+      "inputSha256": "5c71885e311962e202dd659c7b8cf3151ced01f3ab9f3738949491fe402b2bc1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date is later than the quoted wording needs. The only basis for 1 January 2025 is the Justel marker (5) of art. 9 (royal decree of 12 August 2024, art. 3), but that marker brackets only paragraphs 2, 3 and 3/1. The quoted derogation rule is paragraph 4, under marker (3), in force 30 June 2017. Every other quoted part dates from 30 June 2017 or earlier, so the note is wrong that this is the start of the quoted parts of art. 9. The rule is still shown as in force today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set the start date to 2017-06-30, cite the matching marker of art. 9 § 4, and correct the note.",
+          "evidenceIds": ["e9"],
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f67bacb655ca4b49d982906a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70783c406067329513b0c63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22363f1786abe4bff8dd9257",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-054f1f2822c6c3e3c25aaf26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-253c21c86a32dee3d737559c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a67d679f6949cce4d76cffbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 May 2014 and royal decree of 12 August 2024: amending decrees not archived; entry into force taken from the Justel markers"
+      ],
+      "notes": "Start date checked against all markers of the quoted articles and against arts. 46 and 49 of the royal decree of 22 June 2017 (Official Gazette copy on vlaanderen.be, in force 30 June 2017). The Justel site refused automated access, so changes to the decree after 16 September 2024 were only checked with a web search, which showed none.",
+      "attestation": {
+        "propositionSha256": "5c71885e311962e202dd659c7b8cf3151ced01f3ab9f3738949491fe402b2bc1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company when it performs a public contract within arts. 5 and 6 of the royal decree of 14 January 2013; not to private works.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6218cd8e-aed6-48ef-94db-2efd92a59b11",
+      "inputSha256": "d2e356912c69668495c27aa0361e52c922d59542c4d9c06fcb676ca49fe52686",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date is later than the quoted wording needs. The only basis for 1 January 2025 is the Justel marker (5) of art. 9 (royal decree of 12 August 2024, art. 3), but that marker brackets only paragraphs 2, 3 and 3/1. The quoted derogation rule is paragraph 4, under marker (3), in force 30 June 2017, with the deletion of exception 2° under marker (4), in force 28 April 2018, which leaves the signed agreement as the only exception, as the record states. Every other quoted part dates from 30 June 2017 or earlier, so the note is wrong that this is the start of the quoted parts of art. 9. The rule is still shown as in force today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set the start date to 2018-04-28, cite the matching marker of art. 9 § 4, and correct the note.",
+          "evidenceIds": ["e18"],
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b0d549d9254dd0a6e03fb17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74f4dacf3cbe99cea51b5afe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c637bd9a99e2b743ead9cc5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf5bb3033dc5223879e01fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-988de3ae73e031f8a8ea7182",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-156b2966da2e51bb6d46f096",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2de87bc5f4670101431b50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49911e86042b0a86f266739b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 May 2014 and royal decree of 12 August 2024: amending decrees not archived; entry into force taken from the Justel markers"
+      ],
+      "notes": "Start date checked against all markers of the quoted articles and against arts. 46 and 49 of the royal decree of 22 June 2017 (Official Gazette copy on vlaanderen.be, in force 30 June 2017). The Justel site refused automated access, so changes to the decree after 16 September 2024 were only checked with a web search, which showed none.",
+      "attestation": {
+        "propositionSha256": "d2e356912c69668495c27aa0361e52c922d59542c4d9c06fcb676ca49fe52686",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company when it performs a public contract within arts. 5 and 6 of the royal decree of 14 January 2013; not to private works.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-65c3e72e-dc6e-4d90-9fc8-29a47bc9c59f",
+      "inputSha256": "a0888a1cb803f0948b2f7fe552cc1f7337bd73c48cd56c07bd0989df494c1b1d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The start date is right, but the record does not say that the new texts apply only to contracts published (or that should have been published), or for which an invitation was sent, from the start date. Art. 11 of the Act of 22 December 2023 (Chamber text DOC 55 3609/006, read online; the Act itself is not archived) says so: 1 January 2024 for arts. 12/1 to 12/8 and 1 February 2024 for the change to art. 67 of the decree.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the first-application rule: contracts published or invited from 1 January 2024 (Act) and 1 February 2024 (art. 67 § 2).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd81e7cb0cc54ad417413b47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-175120853aab21dee8450506",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-267db119de407830f8121925",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5ebcb13cda022839d37320e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60be53c0160709ea9a1751c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8f067c3a46d31395ce78984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d88d021286a5b54d6932e241",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc8a5a275566441aed10937e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d8f0208baccd91d518ac357",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3daf9e6156ac956f2230777",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 22 December 2023 as published in the Belgian Official Gazette (only the adopted Chamber text was read)"
+      ],
+      "notes": "Start date checked against all markers of the quoted articles and arts. 11 of the adopted Act of 22 December 2023. The Justel site refused automated access, so changes to the decree after 16 September 2024 were only checked with a web search, which showed none.",
+      "attestation": {
+        "propositionSha256": "a0888a1cb803f0948b2f7fe552cc1f7337bd73c48cd56c07bd0989df494c1b1d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company when it performs a public contract within arts. 5 and 6 of the royal decree of 14 January 2013; not to private works.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-f95eccd4-d3ce-40d7-9ced-76eff72f0418": "89462d2e01ad6e564e1c469be929909484a5e871200ddcb6076863cfb76c82e3"
+      }
+    },
+    {
+      "propositionId": "lk-67ef0a0d-0a3b-4915-ab03-220f6da84763",
+      "inputSha256": "2e80ded3a786bb3c6bbff8bbad7b91466a398a642cc6e71c1ba5fbb57ad11b43",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date is later than the quoted wording needs. The only basis for 1 January 2025 is the Justel marker (5) of art. 9 (royal decree of 12 August 2024, art. 3), but that marker brackets only paragraphs 2, 3 and 3/1. The quoted derogation rule is paragraph 4, under marker (3), in force 30 June 2017. Every other quoted part dates from 30 June 2017 or earlier, so the note is wrong that this is the start of the quoted parts of art. 9. The rule is still shown as in force today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set the start date to 2017-06-30, cite the matching marker of art. 9 § 4, and correct the note.",
+          "evidenceIds": ["e16"],
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title limits the 30 to 75 day window for special techniques or materials to 'class-5 works'. Art. 76 § 2, first paragraph, 3° covers works of class 5 or lower; the condition and timing claims state this correctly.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'works of class 5 or less needing special techniques or materials' in the title.",
+          "evidenceIds": ["e4"],
+          "rootCause": "OTHER",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af86fce8790174f8a89b647a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9656dc660c20914187b804f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b2002b20fb1dea971c759f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2de87bc5f4670101431b50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9ccf6a71aa8d888c875406b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49911e86042b0a86f266739b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 May 2014 and royal decree of 12 August 2024: amending decrees not archived; entry into force taken from the Justel markers"
+      ],
+      "notes": "Start date checked against all markers of the quoted articles and against arts. 46 and 49 of the royal decree of 22 June 2017 (Official Gazette copy on vlaanderen.be, in force 30 June 2017). The Justel site refused automated access, so changes to the decree after 16 September 2024 were only checked with a web search, which showed none.",
+      "attestation": {
+        "propositionSha256": "2e80ded3a786bb3c6bbff8bbad7b91466a398a642cc6e71c1ba5fbb57ad11b43",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company when it performs a public contract within arts. 5 and 6 of the royal decree of 14 January 2013; not to private works.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-724f8835-1a7f-4b2e-9f39-d13a4644afe0",
+      "inputSha256": "ba4caea828cf72ca46b1badc7f3eecadd745efe321de1202c89fe458c049fc97",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6e4c3b6401b08e883f89f1e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f65a08f489b19f3849912c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-496ab2e056ce6ee00eb8d4e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 May 2014 and royal decree of 12 August 2024: amending decrees not archived; entry into force taken from the Justel markers"
+      ],
+      "notes": "Not blind: the limitations of the record itself, or the list of known exposure in the bundle, refer to an earlier review of this record. Start date checked against all markers of the quoted articles and against arts. 46 and 49 of the royal decree of 22 June 2017 (Official Gazette copy on vlaanderen.be, in force 30 June 2017). The Justel site refused automated access, so changes to the decree after 16 September 2024 were only checked with a web search, which showed none.",
+      "attestation": {
+        "propositionSha256": "ba4caea828cf72ca46b1badc7f3eecadd745efe321de1202c89fe458c049fc97",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company when it performs a public contract within arts. 5 and 6 of the royal decree of 14 January 2013; not to private works.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-854df95f-61da-4218-9f13-0d588d100e15",
+      "inputSha256": "295e8c4292893b106aa28b7f781703b15d585e7000b356087891190f5b2dda1a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The start date is right, but the record does not say that contracts published before 1 January 2025 may keep the earlier text. The royal decree of 12 August 2024 is not archived; published legal commentary (Caluwaerts Uytterhoeven, legalnews.be) says that it applies to contracts published from 1 January 2025.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Archive the royal decree of 12 August 2024 and add its first-application rule, or state that the version for earlier contracts is unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a19d91b355047e065a96d0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-498d60715a6c08ef5d39cbe2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd3d42a460dc31f3e777eff1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95335473cd621c8005d0bcc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4a56620e5787abf7e347ac5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc615792ba14bb551faa544",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 May 2014 and royal decree of 12 August 2024: amending decrees not archived; entry into force taken from the Justel markers"
+      ],
+      "notes": "Not blind: the limitations of the record itself, or the list of known exposure in the bundle, refer to an earlier review of this record. Start date checked against all markers of the quoted articles and against arts. 46 and 49 of the royal decree of 22 June 2017 (Official Gazette copy on vlaanderen.be, in force 30 June 2017). The Justel site refused automated access, so changes to the decree after 16 September 2024 were only checked with a web search, which showed none.",
+      "attestation": {
+        "propositionSha256": "295e8c4292893b106aa28b7f781703b15d585e7000b356087891190f5b2dda1a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company when it performs a public contract within arts. 5 and 6 of the royal decree of 14 January 2013; not to private works.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-9b9906f4-c3cf-48c2-a8c7-95dcd6c6e414",
+      "inputSha256": "d4eeb16468ab1593368d17c67fd9214d800aec7e9714b26a8a30d0504959b16a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The start date is right, but the record does not say that contracts published before 1 January 2025 may keep the earlier text. The royal decree of 12 August 2024 is not archived; published legal commentary (Caluwaerts Uytterhoeven, legalnews.be) says that it applies to contracts published from 1 January 2025.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Archive the royal decree of 12 August 2024 and add its first-application rule, or state that the version for earlier contracts is unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d5ebcb13cda022839d37320e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a19d91b355047e065a96d0ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-498d60715a6c08ef5d39cbe2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-375cfcf4f68cfc1c25876d90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95335473cd621c8005d0bcc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4a56620e5787abf7e347ac5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 May 2014 and royal decree of 12 August 2024: amending decrees not archived; entry into force taken from the Justel markers"
+      ],
+      "notes": "Not blind: the limitations of the record itself, or the list of known exposure in the bundle, refer to an earlier review of this record. Start date checked against all markers of the quoted articles and against arts. 46 and 49 of the royal decree of 22 June 2017 (Official Gazette copy on vlaanderen.be, in force 30 June 2017). The Justel site refused automated access, so changes to the decree after 16 September 2024 were only checked with a web search, which showed none.",
+      "attestation": {
+        "propositionSha256": "d4eeb16468ab1593368d17c67fd9214d800aec7e9714b26a8a30d0504959b16a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company when it performs a public contract within arts. 5 and 6 of the royal decree of 14 January 2013; not to private works.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-9df8ff70-6145-40b2-8ba4-2fdc331e3736",
+      "inputSha256": "3d3f8d57fdbc28d9c464db8f0b5a56082d20b48011c59aa08ce234d47a80134a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date is later than the quoted wording needs. The only basis for 1 January 2025 is the Justel marker (5) of art. 9 (royal decree of 12 August 2024, art. 3), but that marker brackets only paragraphs 2, 3 and 3/1. The quoted derogation rule is paragraph 4, under marker (3), in force 30 June 2017. Every other quoted part dates from 30 June 2017 or earlier, so the note is wrong that this is the start of the quoted parts of art. 9. The rule is still shown as in force today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set the start date to 2017-06-30, cite the matching marker of art. 9 § 4, and correct the note.",
+          "evidenceIds": ["e14"],
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-545e12fb15b9e17ee372b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c0c21fba332112d6ec2898a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-225c89d741b8e0b6d291bb9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-054f1f2822c6c3e3c25aaf26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-253c21c86a32dee3d737559c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a67d679f6949cce4d76cffbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 May 2014 and royal decree of 12 August 2024: amending decrees not archived; entry into force taken from the Justel markers"
+      ],
+      "notes": "Start date checked against all markers of the quoted articles and against arts. 46 and 49 of the royal decree of 22 June 2017 (Official Gazette copy on vlaanderen.be, in force 30 June 2017). The Justel site refused automated access, so changes to the decree after 16 September 2024 were only checked with a web search, which showed none.",
+      "attestation": {
+        "propositionSha256": "3d3f8d57fdbc28d9c464db8f0b5a56082d20b48011c59aa08ce234d47a80134a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company when it performs a public contract within arts. 5 and 6 of the royal decree of 14 January 2013; not to private works.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b2b5fbfc-6d33-428e-90ed-eb32c5e4c580",
+      "inputSha256": "6a866fd3349f6718379b526a055330491c65501795699c3e3b5b397b2b63b67d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f70783c406067329513b0c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22363f1786abe4bff8dd9257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd81e7cb0cc54ad417413b47",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 May 2014 and royal decree of 12 August 2024: amending decrees not archived; entry into force taken from the Justel markers"
+      ],
+      "notes": "Start date checked against all markers of the quoted articles and against arts. 46 and 49 of the royal decree of 22 June 2017 (Official Gazette copy on vlaanderen.be, in force 30 June 2017). The Justel site refused automated access, so changes to the decree after 16 September 2024 were only checked with a web search, which showed none.",
+      "attestation": {
+        "propositionSha256": "6a866fd3349f6718379b526a055330491c65501795699c3e3b5b397b2b63b67d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company when it performs a public contract within arts. 5 and 6 of the royal decree of 14 January 2013; not to private works.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c1b21b15-31e8-4082-8b21-03fa6ad17d6e",
+      "inputSha256": "21a68a400eab646c7359a9949c7103f99debb3ffec992ab96047a9b922b5b841",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date is later than the quoted wording needs. The only basis for 1 January 2025 is the Justel marker (5) of art. 9 (royal decree of 12 August 2024, art. 3), but that marker brackets only paragraphs 2, 3 and 3/1. The quoted derogation rule is paragraph 4, under marker (3), in force 30 June 2017. Every other quoted part dates from 30 June 2017 or earlier, so the note is wrong that this is the start of the quoted parts of art. 9. The rule is still shown as in force today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set the start date to 2017-06-30, cite the matching marker of art. 9 § 4, and correct the note.",
+          "evidenceIds": ["e10"],
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-496ab2e056ce6ee00eb8d4e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af86fce8790174f8a89b647a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9656dc660c20914187b804f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2de87bc5f4670101431b50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49911e86042b0a86f266739b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 May 2014 and royal decree of 12 August 2024: amending decrees not archived; entry into force taken from the Justel markers"
+      ],
+      "notes": "Start date checked against all markers of the quoted articles and against arts. 46 and 49 of the royal decree of 22 June 2017 (Official Gazette copy on vlaanderen.be, in force 30 June 2017). The Justel site refused automated access, so changes to the decree after 16 September 2024 were only checked with a web search, which showed none.",
+      "attestation": {
+        "propositionSha256": "21a68a400eab646c7359a9949c7103f99debb3ffec992ab96047a9b922b5b841",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company when it performs a public contract within arts. 5 and 6 of the royal decree of 14 January 2013; not to private works.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e1295b01-81fd-42b6-9150-1b3ea5b4bdf1",
+      "inputSha256": "3b15fda15fb2a1440d2810fdd96626da76248d90932e2e01a0e371099638a87d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date is later than the quoted wording needs. The only basis for 1 January 2025 is the Justel marker (5) of art. 9 (royal decree of 12 August 2024, art. 3), but that marker brackets only paragraphs 2, 3 and 3/1. The quoted derogation rule is paragraph 4, under marker (3), in force 30 June 2017, with the deletion of exception 2° under marker (4), in force 28 April 2018, which leaves the signed agreement as the only exception, as the record states. Every other quoted part dates from 30 June 2017 or earlier, so the note is wrong that this is the start of the quoted parts of art. 9. The rule is still shown as in force today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set the start date to 2018-04-28, cite the matching marker of art. 9 § 4, and correct the note.",
+          "evidenceIds": ["e13"],
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5de9f996cbb94918fbf3c5b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250313752ad50898308f827e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b0d549d9254dd0a6e03fb17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2de87bc5f4670101431b50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49911e86042b0a86f266739b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 May 2014 and royal decree of 12 August 2024: amending decrees not archived; entry into force taken from the Justel markers"
+      ],
+      "notes": "Start date checked against all markers of the quoted articles and against arts. 46 and 49 of the royal decree of 22 June 2017 (Official Gazette copy on vlaanderen.be, in force 30 June 2017). The Justel site refused automated access, so changes to the decree after 16 September 2024 were only checked with a web search, which showed none.",
+      "attestation": {
+        "propositionSha256": "3b15fda15fb2a1440d2810fdd96626da76248d90932e2e01a0e371099638a87d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company when it performs a public contract within arts. 5 and 6 of the royal decree of 14 January 2013; not to private works.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fd49b6e1-0f9a-433a-87cc-2c16d5ff9b76",
+      "inputSha256": "49689b561337b066f5ff0b91df27383a870e570169b2ab5ca5c3a572fc05be8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation gives the art. 96 exclusion for works promotion contracts as if it still applies. The archived text shows that art. 96 was repealed by the royal decree of 22 June 2017, art. 46, in force 30 June 2017.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the art. 96 exclusion is historical and was repealed on 30 June 2017.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5f65a08f489b19f3849912c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-496ab2e056ce6ee00eb8d4e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af86fce8790174f8a89b647a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be2cd1e1bed9a6e00dca43a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11ca35a52895962138c55994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f5172e3ae390226685ef6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 May 2014 and royal decree of 12 August 2024: amending decrees not archived; entry into force taken from the Justel markers"
+      ],
+      "notes": "Not blind: the limitations of the record itself, or the list of known exposure in the bundle, refer to an earlier review of this record. Start date checked against all markers of the quoted articles and against arts. 46 and 49 of the royal decree of 22 June 2017 (Official Gazette copy on vlaanderen.be, in force 30 June 2017). The Justel site refused automated access, so changes to the decree after 16 September 2024 were only checked with a web search, which showed none.",
+      "attestation": {
+        "propositionSha256": "49689b561337b066f5ff0b91df27383a870e570169b2ab5ca5c3a572fc05be8e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company when it performs a public contract within arts. 5 and 6 of the royal decree of 14 January 2013; not to private works.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 54ec4f76bd2dd6265e261789ab017a162fe5c0b9",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 54ec4f76bd2dd6265e261789ab017a162fe5c0b9",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.4
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd"
+    },
+    {
+      "sourceId": "public-procurement-act-2016",
+      "sourceSha256": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48"
+    }
+  ]
+}

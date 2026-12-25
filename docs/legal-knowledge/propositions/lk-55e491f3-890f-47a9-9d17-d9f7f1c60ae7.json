@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-55e491f3-890f-47a9-9d17-d9f7f1c60ae7",
   "kind": "exception",
   "title": "Royal decree no. 1 art. 13 (from 1 January 2025): a simplified invoice is allowed up to EUR 100 excluding VAT and in other listed cases, with reduced mentions, but not for listed cross-border operations nor for operations where the customer owes the tax under VAT Code art. 51, §§ 2 or 4",
@@ -85,6 +85,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "à partir du 01.01.2025"
+    },
+    {
+      "id": "e9",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-1478ea7b84df41c2221b92bf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(Le texte de l’AR n° 1, article 13, alinéa 1er, 4°, est inséré et alinéa 2, 2°, est remplacé (Art. 3, AR 15.12.2024, M.B. 24.12.2024, p. 141348,\nNumac : 2024011655) à partir du 01.01.2025"
     }
   ],
   "actor": {
@@ -133,14 +143,18 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "457cbca1777de309c2da522ed7b0208b697ac1f3c1d5a008cf365a77d2d4ba8d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 13 of royal decree no. 1 was read in full in the unofficial French FisconetPlus collection (a secondary source) and the limit, cases and exclusions match; it is stated as a permission. It applies to a company running Flie for small invoices, and the open point on art. 20 reverse charge is disclosed."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-01-01",
+      "evidenceIds": ["e9"],
+      "note": "Art. 13 of royal decree no. 1 was last amended from 1 January 2025. The date is the publisher's own note in the FisconetPlus collection (unofficial, updated to the royal decree of 14 February 2026). An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

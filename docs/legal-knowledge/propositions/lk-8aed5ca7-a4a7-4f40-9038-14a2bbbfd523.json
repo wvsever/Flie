@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-8aed5ca7-a4a7-4f40-9038-14a2bbbfd523",
+  "kind": "obligation",
+  "title": "Ghent parking annual authorisation (2018), art. 5, § 1, first paragraph, first sentence: the annual authorisation may be used only for the own business activities of the company that holds it",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "sourceSha256": "a7c88563c72cdc4f00bcfe51721d86a07d94928e33404202c260fcee0f470766",
+      "passageId": "p-a301c20102e6ea7068ee8858",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 1. De jaartoelating mag enkel gebruikt worden voor de eigen bedrijfsactiviteiten van de\nonderneming die er de houder van is."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "sourceSha256": "a7c88563c72cdc4f00bcfe51721d86a07d94928e33404202c260fcee0f470766",
+      "passageId": "p-f8b481a49099b23e3bf852b0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit reglement treedt in werking op 1 januari 2019."
+    }
+  ],
+  "actor": {
+    "text": "The company that holds the annual authorisation.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Uses the annual authorisation only for its own business activities.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: City of Ghent, 'Reglement over de jaartoelating voor tijdelijke inname van parkeerplaatsen' (council 19 November 2018, published 21 November 2018, in force 1 January 2019 under art. 9), PDF archived with SHA-256 a7c88563…470766, no version IDs. No amendment is listed in the copy; whether it was amended or repealed since was not verified.",
+    "It is an annual authorisation to reserve parking places with temporary E1 no-parking signs for construction or removal jobs (for example containers or removal lifts), not a parking permit for vans; occupations outside it follow the regular permit procedure of the police regulation on private occupation of the public road.",
+    "The second sentence of the same paragraph (a holder that uses subcontractors stays directly liable towards the City of Ghent for compliance with the regulation) is recorded in lk-a1ca2393-2fee-482d-bdc4-2c9469abea28.",
+    "The sticker rules of art. 5, § 6 are in lk-d00e8688-1645-4bd6-a8f1-b9ad64c7d221; its second sentence allows third parties to use the 'Jaartoelating' sticker only in the context of subcontracting on behalf of the holder, in accordance with art. 5, § 1.",
+    "LR5 improvement 2026-12-24: split from lk-1de6a659-0dad-43f1-853c-ab6890f0535a, which the final review claude-w25-rev-b (package lp-23a26cd27e55c1884bf26240) found joined two separately amendable rules of art. 5, § 1, first paragraph (the own-business use restriction and the holder's direct liability when it uses subcontractors) with different triggers; this record states one of them from the archived text. The original keeps its text and history.",
+    "Research only, not legal advice. Flie decides no eligibility and never blocks a plan; dates the office types stay the company's own records."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-1de6a659-0dad-43f1-853c-ab6890f0535a",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: own business use only (art. 5, § 1, first paragraph, first sentence)."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2019-01-01",
+      "evidenceIds": ["e2"],
+      "note": "Art. 9 of the Ghent regulation on the annual authorisation for temporary occupation of parking places: in force from 1 January 2019. Under art. 8, authorisations issued or renewed in 2018 were extended into 2019; the text does not say that art. 5 did not apply to them. The archived copy shows no amendment; later amendments were not checked."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

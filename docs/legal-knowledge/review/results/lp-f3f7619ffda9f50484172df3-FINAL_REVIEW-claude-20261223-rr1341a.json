@@ -1,0 +1,976 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f3f7619ffda9f50484172df3",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-rr1341a"
+  },
+  "baseCommit": "15f85b3c1fbd7c26efe61cba2f9451afa4eade97",
+  "startedAt": "2026-12-23T20:08:17Z",
+  "completedAt": "2026-12-23T20:18:44Z",
+  "assigned": [
+    "lk-058db9fe-0956-4c07-ac48-2d51d3fc5964",
+    "lk-24ca045a-49c6-4a52-8e8b-182f70caabc7",
+    "lk-306decd4-8f1a-4c7a-ab60-de96a42862e9",
+    "lk-314efe34-7305-40a1-a776-a3e3875e9034",
+    "lk-371f255e-45f2-42fe-afd7-792b08a1b634",
+    "lk-3b3d3879-f11b-4cae-9537-3b8110b1e1c6",
+    "lk-764001e2-cfd2-473a-a933-8f079270ef98",
+    "lk-839c9a72-6a92-4c64-995f-db19ae4c18dd",
+    "lk-a1937daa-f687-42d0-a662-ea1e46788ed1",
+    "lk-ae6219ed-7174-4c30-9f2a-d7c5bb5dc21d",
+    "lk-c488298d-5570-48e2-bc30-45b080afd54f",
+    "lk-deca7c41-a81c-4364-8a62-6d92a942a210",
+    "lk-e4957e58-817e-4dd6-b01e-abfd13b62785"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-058db9fe-0956-4c07-ac48-2d51d3fc5964",
+      "inputSha256": "3900a1f7c629d788f55a4b467023a7467e8f978de36f01ae8ac4601d4f05c37a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 8 (declaration at the latest when the worker starts) is omitted, and so is the alternative identification data (name, birth, residence) for a worker without an identification number.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 8 deadline and the alternative data, or point to the records that hold them.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13c2e4d93ac408aec5defacd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b30e2c9e38e8227f628456f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-071a909650e11a48bed6edf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74df6399c1a2667dab6fe47a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b5cedee616e6d70f2c66c19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1ea77811d44c9e2c62c3f86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "3900a1f7c629d788f55a4b467023a7467e8f978de36f01ae8ac4601d4f05c37a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal scope and the commencement annotations of the cited articles checked in the archived consolidated text. Amendments after the archive date were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-24ca045a-49c6-4a52-8e8b-182f70caabc7",
+      "inputSha256": "74a95787f4a1e2e991daa71ccad519f209d01b4905bb5d52b8c5d0248bba0975",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Where the writing is missing, the worker may end the contract within seven days of starting without notice or compensation (arts. 4 § 1 and 8 § 3). This is omitted. The art. 4 consequence also covers a writing without the content required by the second paragraph.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the right to end the contract and the incomplete writing.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba20600c9b24bbc92ae04aa0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0b391030540aa808bfc3c8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3bf8d3e6aeba27b4bbdac5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526a541b0af27172ebb57bf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2c6661cf82ab083d844f97b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4404edfb00680ee60e748e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a623cfed67fe2aa4855f623c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f31e0476c3561a4cfde205b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1a8dd339-ff40-47c9-9824-77aeb099ac62": "9011c593edb070386f6a58be7b7fa47cf740655cd9b9e9d67e69ae5b0fa097ba",
+        "lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18": "ca1ec4bfc358d0fb938268cb315a47668e0d499c1bb618a425b28d92443165d8"
+      },
+      "attestation": {
+        "propositionSha256": "74a95787f4a1e2e991daa71ccad519f209d01b4905bb5d52b8c5d0248bba0975",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": false,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal scope and the commencement annotations of the cited articles checked in the archived consolidated text. Amendments after the archive date were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-306decd4-8f1a-4c7a-ab60-de96a42862e9",
+      "inputSha256": "546b3e2bcc82469284a6b743d48f600d3dbf94a8d39a9792167c8b22d40e1e0a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-74deed30c992bece48b4a3a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc5cfe930ce3c27fa8ff9673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c162a9192154bf61bd1d1b8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5976040d-b174-4945-9125-c4cc4f8054ba": "ee52c145326391656ca6b6ef30bf7627f0e92cf84bc79d18195f9b4371e7f4d9"
+      },
+      "attestation": {
+        "propositionSha256": "546b3e2bcc82469284a6b743d48f600d3dbf94a8d39a9792167c8b22d40e1e0a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": false,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal scope and the commencement annotations of the cited articles checked in the archived consolidated text. Amendments after the archive date were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-314efe34-7305-40a1-a776-a3e3875e9034",
+      "inputSha256": "a260dfbc124d373a948eadee70730e64ba42e0b912ad7d68ac2466f24c7e163d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The hourly data of art. 6 § 1, 6° and the data per assignment of § 2, second paragraph, are omitted. The title also suggests that the start-of-work deadline is special to open-ended contracts, while art. 8 is general.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add or point to the omitted data and reword the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-259f507f60119ae7f872150c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c853d16bdc6bb72302deda07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43466fcadae227899e930923",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1ea77811d44c9e2c62c3f86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bc846c9af1845cb1018ac01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ef23566071f98b5a8578c1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a260dfbc124d373a948eadee70730e64ba42e0b912ad7d68ac2466f24c7e163d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal scope and the commencement annotations of the cited articles checked in the archived consolidated text. Amendments after the archive date were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-371f255e-45f2-42fe-afd7-792b08a1b634",
+      "inputSha256": "299279f4a7a318cf58005166dc1d2fa8bc28d74e6a7a13e8bd84d91d863710d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f48006e290af3d316467fcbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4683509efbd2f7a14b3bff5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d4631a2ca2e563c7240151e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "299279f4a7a318cf58005166dc1d2fa8bc28d74e6a7a13e8bd84d91d863710d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal scope and the commencement annotations of the cited articles checked in the archived consolidated text. Amendments after the archive date were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-3b3d3879-f11b-4cae-9537-3b8110b1e1c6",
+      "inputSha256": "da5c6ad19e2559512522c36fab956fb4827baf7bb9b06885d44422837e7b3a76",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "One limitation says that art. 7 was not read and a later one says that it was. The first also refers to a passage of the superseded file.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Remove the superseded limitation.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b1ea77811d44c9e2c62c3f86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bc846c9af1845cb1018ac01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ef23566071f98b5a8578c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c853d16bdc6bb72302deda07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43466fcadae227899e930923",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ab64161192e2c7cd12e682d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "da5c6ad19e2559512522c36fab956fb4827baf7bb9b06885d44422837e7b3a76",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": false,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal scope and the commencement annotations of the cited articles checked in the archived consolidated text. Amendments after the archive date were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-764001e2-cfd2-473a-a933-8f079270ef98",
+      "inputSha256": "47fa7e48c0efdc293917c27826632521969214db088cd780741b098b6c926b79",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "One limitation on what was read of art. 3 is contradicted by a later one, and passage references of the superseded file remain.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Remove the superseded limitation and references.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a0d41b744b731813a52d157",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e74d69280d4e4abef0f43563",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74df6399c1a2667dab6fe47a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa67cabb87bb556af21aff77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d9dd2329f1d5d5dfc0d6ebe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96bb6e19d102acafe9002eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13c2e4d93ac408aec5defacd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b30e2c9e38e8227f628456f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56686a83a32a56b95e63cd88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66c7682040fae864da1cabc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31060e4fc903d2499f3e8644",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ab64161192e2c7cd12e682d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65ade6229837ffa353b2111d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71dd376c2bb5f7468353ed45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "47fa7e48c0efdc293917c27826632521969214db088cd780741b098b6c926b79",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": false,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal scope and the commencement annotations of the cited articles checked in the archived consolidated text. Amendments after the archive date were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-839c9a72-6a92-4c64-995f-db19ae4c18dd",
+      "inputSha256": "8c01e126519cf3caa2a563a99f8a8c9edb929abbe0010abd1d5493a44c0b0a6c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record says that the temporary exclusions ceased on 1 January 2005 but does not mention the annotations of art. 3 that remove them from the text from 1 July 2006.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the later repeal date as lk-764001e2 does.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-569bc181cc893cf95c1797aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3660cddf9e2792b12c6f822",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec629dd18f0fae0430c3462",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56686a83a32a56b95e63cd88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66c7682040fae864da1cabc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31060e4fc903d2499f3e8644",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8c01e126519cf3caa2a563a99f8a8c9edb929abbe0010abd1d5493a44c0b0a6c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal scope and the commencement annotations of the cited articles checked in the archived consolidated text. Amendments after the archive date were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-a1937daa-f687-42d0-a662-ea1e46788ed1",
+      "inputSha256": "1019006565580e4832b153dc0e0b2bcf020e956b7bfa4298e52cd870177bc0ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 32bis § 3 gives a fallback to the worker organisations of the joint committee where there is no union delegation. The record omits it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the fallback.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc5cfe930ce3c27fa8ff9673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c162a9192154bf61bd1d1b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edbe74ae499af1dc83cf9441",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a31b288a09e92b258220061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-752970ddee3515a20a7e4605",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-118839aca43a2b1cecc96324",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea40487da96632fac0ac0c86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3248eb598da08206257e4ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ed12691025f1ef4842e925e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3f1fe098bf4bb0cefced2dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "1019006565580e4832b153dc0e0b2bcf020e956b7bfa4298e52cd870177bc0ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": false,
+        "applicability": "NOT_CHECKED"
+      }
+    },
+    {
+      "propositionId": "lk-ae6219ed-7174-4c30-9f2a-d7c5bb5dc21d",
+      "inputSha256": "46635dc44f87c81b86becee0110078b60bbbdedeb59e650cb88f49ade852a20c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f9f1432145494899631dbfce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9d68836c526187c0ac97194",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-724010f7078cfeb44b4529a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1aeb5583bec4e4a40371c13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5375cf025f5b74b0a17111d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a607250f2490c6e0d10905e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f22077f6985fe543f1326528",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8948372cbdd1714f4734e43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f31fbdc11c6f97d4e641d8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9b29f8ab1f67c39c515832d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e9be9126afa307334abd45a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b237403bf7baf1a15f91e78d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a18cd34f3949bfd235a7ad80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bb8afec6307f1b31b379a9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-054acb0e74e41511bdc10c13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b42a833cb8b312d7942f7e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-681903adfa6167632bf3be74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b96ed8eecb11e197539b1b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e777438428110c081d684b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe61edf3c28bb0671d044d90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53600d6e6dfbd82210da08f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bad5a13b0c4fa487853a39fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ce80c73366a236fcae2029c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-475640c7e5bb9df96eef118c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b47c72d8c8851a90e278bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f436b8c4d08253bf2248289e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4aeb31fe532be6672503d39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250f2dee20ae3823a1c11069",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f42e6502d22a659f9a8bdda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0b869de6fdacfd6e283e798",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32372adc565cf99577b97e49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8c3897d91738003654b3b5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a3fe81f43e9b68c13499ae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c46e56f355fb9393d9ec7d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca8de52067cd476553ffed1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5de8614079e51e679288c0b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ec1a1609dfd6d21edcfb5c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71af273be8985f2f39b9e53a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31d75e5b863cdd6875d7c201",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d414fa2ec0ba5d065f66d2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a533d12b2cc87b0e69fa385a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79067585ff06d18e2dad1ae9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "46635dc44f87c81b86becee0110078b60bbbdedeb59e650cb88f49ade852a20c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": false,
+        "applicability": "NOT_CHECKED"
+      }
+    },
+    {
+      "propositionId": "lk-c488298d-5570-48e2-bc30-45b080afd54f",
+      "inputSha256": "0f3cea36b50e967462712d6f74db304d35a68b0d060c1b5ea8f5d38715bab5bb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record says that the King sets the deadline for an extension of the working day. Art. 9quinquies of the same archived decree sets it: at the latest within the eight hours after the end hour first declared, or until 8:00 on the next calendar day where that end hour is between 20:00 and 24:00.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the art. 9quinquies deadline and cite it.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3acbd24a28a2bdcbe73d4688",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46ec6ae27090d7d094a5af1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac61e8c9cd0d57003c5f7a6f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "0f3cea36b50e967462712d6f74db304d35a68b0d060c1b5ea8f5d38715bab5bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal scope and the commencement annotations of the cited articles checked in the archived consolidated text. Amendments after the archive date were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-deca7c41-a81c-4364-8a62-6d92a942a210",
+      "inputSha256": "8af6ad194116467ce77b6e20e648a5f89169b5a00ccd0e6253bd3d414c539360",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-71dd376c2bb5f7468353ed45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc2be6fcbda8be688d4cb848",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3acbd24a28a2bdcbe73d4688",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8ef23566071f98b5a8578c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35a907dd92427f0c86b72a36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e02fbe7f9759104c6ca3c2a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8af6ad194116467ce77b6e20e648a5f89169b5a00ccd0e6253bd3d414c539360",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal scope and the commencement annotations of the cited articles checked in the archived consolidated text. Amendments after the archive date were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-e4957e58-817e-4dd6-b01e-abfd13b62785",
+      "inputSha256": "35c1548bf918a57cba8868e75641effdb6bf5da42482414c20f73703a3d3f987",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7b5cedee616e6d70f2c66c19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1ea77811d44c9e2c62c3f86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bc846c9af1845cb1018ac01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b30e2c9e38e8227f628456f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-071a909650e11a48bed6edf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-259f507f60119ae7f872150c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57d9ed6000c604059b6d5265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cd4076fd47c97fcff5be809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6189440733cb90049faa1a93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9751d0a51633fe1f252ccadd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6022aee4de900ae6d242bb4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88dc21c9f1afd68c8a069119",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f02a2257cbb6323fe11f64db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb61bc59121d1554434762b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a267ed9c0bc49212df1983b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec942b7da81af09616be6777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5b4ea8013efe96c543edc68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31eb33aa4714c070f7f2c9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa01d816f871706b590a854",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "35c1548bf918a57cba8868e75641effdb6bf5da42482414c20f73703a3d3f987",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "NOT_CHECKED"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 15f85b3c1fbd7c26efe61cba2f9451afa4eade97",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 15f85b3c1fbd7c26efe61cba2f9451afa4eade97",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.2
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "sourceSha256": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf"
+    },
+    {
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "sourceSha256": "ab047b14f30a5e71c36a22e4a1a6708b6b77651a19ebdcf6b597e6410a6fae77"
+    },
+    {
+      "sourceId": "nar-cao-table-2026-04",
+      "sourceSha256": "f3131bbdf718f19d6974b7ca6871dd26682ae31fd259d288182ca4fa3fd7199b"
+    },
+    {
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "sourceSha256": "3489cac67ed7e17fd3bbfd997a5a94ed6d71d92159806ccf90c5fbc0829d025a"
+    },
+    {
+      "sourceId": "rsz-royal-decree-1969",
+      "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593"
+    },
+    {
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "sourceSha256": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+    },
+    {
+      "sourceId": "temporary-unemployment-control-card-royal-decree-2024-07-09",
+      "sourceSha256": "9c8e2476361130158afd7b8f4873def25de72e73e21b06ff5e896141a6d09f85"
+    },
+    {
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "sourceSha256": "8775b53bc31cbf315cebf626a54907b56c1e0fdb762360ed701593c7cef72f61"
+    },
+    {
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    }
+  ]
+}

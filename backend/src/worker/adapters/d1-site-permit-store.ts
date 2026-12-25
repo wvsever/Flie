@@ -1,5 +1,6 @@
 import type { MailFailure } from '../../application/mail-ports';
 import type {
+  PermitFile,
   PermitReminderRecord,
   PermitReminderState,
   SitePermitSettings,
@@ -23,6 +24,7 @@ interface Row {
   gipod_reference: string | null;
   gipod_requested_on: string | null;
   gipod_entered_on: string | null;
+  file_stored_at: string | null;
   version: number;
 }
 
@@ -74,6 +76,7 @@ const toPermit = (r: Row): SitePermit => ({
   gipodReference: r.gipod_reference,
   gipodRequestedOn: r.gipod_requested_on,
   gipodEnteredOn: r.gipod_entered_on,
+  hasFile: r.file_stored_at !== null,
   version: r.version,
 });
 
@@ -240,6 +243,66 @@ export class D1SitePermitStore implements SitePermitStore {
         .bind(permit.id),
     ]);
     return (removed?.meta.changes ?? 0) === 1;
+  }
+
+  async file(id: string): Promise<PermitFile | null> {
+    const row = await this.db
+      .prepare(
+        `SELECT object_key, size_bytes, file_stored_at FROM site_permits
+         WHERE id = ? AND object_key IS NOT NULL`,
+      )
+      .bind(id)
+      .first<{ object_key: string; size_bytes: number; file_stored_at: string | null }>();
+    return row === null
+      ? null
+      : {
+          objectKey: row.object_key,
+          sizeBytes: row.size_bytes,
+          stored: row.file_stored_at !== null,
+        };
+  }
+
+  async reserveFile(id: string, objectKey: string, sizeBytes: number): Promise<boolean> {
+    const result = await this.db
+      .prepare(
+        `UPDATE site_permits SET object_key = ?2, size_bytes = ?3, file_stored_at = NULL
+         WHERE id = ?1 AND (object_key IS NULL OR object_key = ?2)`,
+      )
+      .bind(id, objectKey, sizeBytes)
+      .run();
+    return result.meta.changes === 1;
+  }
+
+  async markFileStored(
+    actorId: string,
+    permit: SitePermit,
+    objectKey: string,
+    now: string,
+  ): Promise<boolean> {
+    const [marked] = await this.db.batch([
+      this.db
+        .prepare('UPDATE site_permits SET file_stored_at = ? WHERE id = ? AND object_key = ?')
+        .bind(now, permit.id, objectKey),
+      this.audit(actorId, 'site-permit.file-stored', permit, now),
+    ]);
+    return (marked?.meta.changes ?? 0) === 1;
+  }
+
+  async forgetFile(
+    actorId: string,
+    permit: SitePermit,
+    objectKey: string,
+    now: string,
+  ): Promise<void> {
+    await this.db.batch([
+      this.db
+        .prepare(
+          `UPDATE site_permits SET object_key = NULL, size_bytes = NULL, file_stored_at = NULL
+           WHERE id = ? AND object_key = ?`,
+        )
+        .bind(permit.id, objectKey),
+      this.audit(actorId, 'site-permit.file-removed', permit, now),
+    ]);
   }
 
   async settings(): Promise<SitePermitSettings | null> {

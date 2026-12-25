@@ -1,0 +1,1039 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3e061b2de0c1bae4699ee6fc",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "eeaacb431c8367a5c20e0528c542e84d1bfc8951",
+  "startedAt": "2026-12-24T05:54:45Z",
+  "completedAt": "2026-12-24T06:18:54Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29"
+    },
+    {
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b"
+    },
+    {
+      "sourceId": "pipelines-act-1965",
+      "sourceSha256": "b922647356125d397f0178d878453cec63c76a85f88eff447df5e73f5feec8e8"
+    },
+    {
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "sourceSha256": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3"
+    },
+    {
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb"
+    }
+  ],
+  "assigned": [
+    "lk-09c76cb5-897d-4e43-b1ba-32f89facfa42",
+    "lk-304408ba-4dc4-4bfa-9e2c-4cf564d9b780",
+    "lk-414514ef-d478-4eef-a966-7e743739c36b",
+    "lk-52fd9287-2776-4a49-8e1d-2a1bf65c4c31",
+    "lk-5a80efe5-45e2-46c8-a4ea-e8ff50fe7281",
+    "lk-aa0e49a5-3bda-4bc5-b708-c844a6b02ed4",
+    "lk-ae5b90a3-8dde-4fcd-b23b-16412aac8474",
+    "lk-df80d045-18eb-4208-b816-cbbd10fe8a13",
+    "lk-e8a45c5b-e92e-4329-9570-c2836e548b95",
+    "lk-ec0bef12-e136-4d8e-b625-e7de940cacb0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-09c76cb5-897d-4e43-b1ba-32f89facfa42",
+      "inputSha256": "2163a6109307672767454ea90965d58fb56eea28b27699371b90f07d48aacf0b",
+      "outputSha256": "0196bcd1d1a28650e345e91f81a51c14847fc882704527ddfa3c3274a87911de",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "proposedCorrection": "Add that the transporters communicate general and specific safety measures, which the contractor takes into account when agreeing the extra measures.",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 4, third paragraph, also says the transporters inform the contractor of the general and specific safety measures to be observed; the action does not mention that the contractor receives and must take account of them.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 4, third paragraph, says the transporters also notify the contractor of 'de algemene en specifieke veiligheidsmaatregelen die moeten nageleefd worden' and include new or modified installations; added to the timing entry (e10). The text then requires the contractor, after receiving the information, to consult the transporters and provide the extra measures in the protected zone (fourth paragraph), which the action already states; no wording beyond the text was added.",
+          "resolutionEvidence": ["p-37dda205312d282f0a8f92b1", "e10"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "proposedCorrection": "Split independent actor/trigger/deadline obligations; include response content and central point definition, link Article 5 work-start prohibition and Article 5/1 urgent exception.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "id": "f2",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1723 f1] Article 4 contains contractor consultation, electronic notification, post-response consultation/protective measures and three-working-day telephone confirmation; transporters have a separate fifteen-working-day response duty. Responses include new or modified installations and general and specific safety measures. Article 1(8) also includes minister-designated central application or connected region-recognized equivalent, omitted from the operative condition. Separate the Chapter II actor and tasks, do not imply this is all underground networks.",
+          "resolution": "DISMISSED",
+          "resolutionNote": "Split not made; the two blind Opus reviews passed the record on atomicity and the text supports them: every duty in art. 4 has the contractor as subject ('raadpleegt de aannemer het centraal meldpunt', 'De aannemer laat de vervoerders ... weten', 'pleegt de aannemer overleg', 'De aannemer bevestigt telefonisch') and one trigger ('Vooraleer met de uitvoering van de werken te beginnen', for all works except art. 5/1 urgent repairs); the transporters' fifteen-working-day answer is stated only as timing, as in the parallel chapter II art. 3 record lk-e2500539. The other points of the finding were accepted: the response content (new or modified installations, general and specific safety measures) and the full art. 1, 8° central-point definition (including a connected, regionally recognised application) were added, and a limitation links art. 5 (lk-608832f4: no works in the protected zone before all answers) and the art. 5/1 exclusion. The record does not imply that all underground networks are covered (second limitation).",
+          "resolutionEvidence": [
+            "p-37dda205312d282f0a8f92b1",
+            "p-e306bcb22b1291ec6570a257",
+            "p-c218bbbc97c7ee129e09cb22",
+            "e10",
+            "e11",
+            "e12"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37dda205312d282f0a8f92b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c218bbbc97c7ee129e09cb22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text and the French and German texts of the royal decree of 21 September 1988 and of the royal decree of 22 April 2019; the technical code approved by ministerial decree of 7 June 2017: not archived, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: added the transporters' answer content and the full central-point definition; split request dismissed with evidence."
+    },
+    {
+      "propositionId": "lk-304408ba-4dc4-4bfa-9e2c-4cf564d9b780",
+      "inputSha256": "1881029edab0c02cef478e757707ab513f8f56767fa1195af78912d24276261f",
+      "outputSha256": "1881029edab0c02cef478e757707ab513f8f56767fa1195af78912d24276261f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "proposedCorrection": "Split into (a) art. 6/2, § 1 client/designer duties; (b) art. 6/2, § 2 contractor notice, transporter consultation and telephone confirmation; (c) art. 6/2, § 3 protected-zone preconditions, trial trenches, findings document and marking duty. Keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a f1] The record packs two actors and two triggers: the client or designer duties at design stage (art. 6/2, § 1: central-point check, immediate notice, consultation, passing information to the contractor) and the contractor duties before and during execution (§ 2 notice and telephone confirmation; § 3 waiting for information, trial trenches, findings document, marking). These are independently amendable requirements; for chapter II the same content is split into arts. 3 (lk-e2500539), 4 (lk-09c76cb5) and 5 (lk-608832f4).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; all three reviews agree and the text supports them: § 1 addresses 'de bouwheer of, in zijn naam, de ontwerper' from the design stage, § 2 'de aannemer' before the start and § 3 the works in the protected zone. Split into lk-844199d1-7605-4c77-a0ce-bb46e1da04e5 (§ 1), lk-098a2972-34f1-4c76-8a13-7cae8ace3b12 (§ 2) and lk-7957585d-cc46-443f-9d41-b69adf656824 (§ 3), each with the art. 6 chapter III scope and the art. 6/2 heading as conditions; the original is marked SPLIT.",
+          "resolutionEvidence": ["p-42fe6b048470d71868897e48", "p-d005a8d707b3a97f83022a68"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "proposedCorrection": "Add these elements in the successors.",
+          "id": "f2",
+          "explanation": "[Opus claude-w25-rev-a f2] § 3 also requires the contractor to take all protection and conservation measures before working and makes it responsible for maintaining the marking of the route as fixed in the findings document; where the transporter does not come on site it sends its assessment in writing. These are omitted, and § 1 last paragraph (client passes information and measures to the contractor) is not stated.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: lk-7957585d-cc46-443f-9d41-b69adf656824 adds 'alle maatregelen ter beveiliging en instandhouding' before the works, the contractor's responsibility for maintaining the route marking (§ 3, last paragraph) and the written assessment where the transporter does not come on site; lk-844199d1-7605-4c77-a0ce-bb46e1da04e5 states the § 1 last paragraph hand-over of information and measures to the contractor.",
+          "resolutionEvidence": ["p-42fe6b048470d71868897e48"]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "proposedCorrection": "State each consultation period in its own successor with the agreed-later-date and binding-deadline wording.",
+          "id": "f3",
+          "explanation": "[Opus claude-w25-rev-a f3] The timing entry reads the § 2 consultation as invitation of the contractor only; § 1 has a parallel invitation of the client or designer within fifteen working days of the design-stage notice, and both paragraphs allow a later agreed date and a different rule where the utility operator is bound by a binding deadline.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: lk-844199d1-7605-4c77-a0ce-bb46e1da04e5 states the § 1 invitation of the client or designer and lk-098a2972-34f1-4c76-8a13-7cae8ace3b12 the § 2 invitation of the contractor, each with the fifteen working days from receipt of the notification, the agreed later date within a reasonable period and the binding-deadline rule, quoted from p-42fe6b048470d71868897e48.",
+          "resolutionEvidence": ["p-42fe6b048470d71868897e48"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e3", "e4", "e5", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Split into (a) art. 6/2, § 1: client or designer, from the design stage, consults the central point, notifies the transporters immediately, consults them where invited (within fifteen working days) and passes the information and measures to the contractor; (b) art. 6/2, § 2: contractor consults the central point, notifies the transporters and confirms the start by telephone at least three working days ahead; (c) art. 6/2, § 3: no works in the protected zone before all transporters' information, trial trenches in the transporter's presence unless it waives, signed findings document on site and the contractor's duty to maintain the route marking (last paragraph, currently missing). Keep art. 6 (chapter III scope) and the 15 m zone as conditions of each.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "explanation": "[Opus claude-w25-rev-b f1] The record bundles distinct duties of different actors from art. 6/2: the client or designer's design-stage consultation and notification (§ 1), the contractor's central-point consultation, notification and telephone confirmation before starting (§ 2), and the contractor's protected-zone waiting, trial-trench and findings-document rules (§ 3), plus the transporter's consultation invitation. For chapter II the same rules are kept as separate records (art. 3 lk-e2500539, art. 4 lk-09c76cb5, art. 5 lk-608832f4); here they form one record, so no single actor, action or condition set is accurate for the whole.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted and split as proposed into lk-844199d1-7605-4c77-a0ce-bb46e1da04e5 (§ 1), lk-098a2972-34f1-4c76-8a13-7cae8ace3b12 (§ 2, including the art. 6/1 rule that passed-on information does not replace notification) and lk-7957585d-cc46-443f-9d41-b69adf656824 (§ 3, including the route-marking duty); the art. 6 scope and, where relevant, the 15 m chapter III protected zone are kept as conditions.",
+          "resolutionEvidence": [
+            "p-42fe6b048470d71868897e48",
+            "p-d005a8d707b3a97f83022a68",
+            "p-e306bcb22b1291ec6570a257",
+            "p-c5b3530fa4aa01619f09f5fb"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "proposedCorrection": "Represent §1 design handoff and §2 contractor response as separate stages, with receipt-based deadlines, binding utility time limits, §3 protective measures and maintenance of marking, off-site document and narrow waiver.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ],
+          "id": "f5",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1723 f1] Article 6/2 §1 requires design-stage immediate notification, transporter response within fifteen working days, consultation with client/designer if needed and transfer of information/measures to contractor; §2 has a separate response and conditional consultation involving the contractor. The structured action misses the design-stage handoff, the explicit two response duties, protective measures and maintenance of route marking in §3. Later consultations must be by agreement within reasonable/binding time. Trial-trench waiver does not waive all protective measures. Off-site assessment document must be transmitted.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the § 1 design-stage hand-over and § 2 contractor procedure are separate records (lk-844199d1-7605-4c77-a0ce-bb46e1da04e5, lk-098a2972-34f1-4c76-8a13-7cae8ace3b12), each with its receipt-based fifteen-working-day answer and consultation periods and the binding-deadline wording; lk-7957585d-cc46-443f-9d41-b69adf656824 states the § 3 protective measures, route-marking maintenance and off-site assessment document, and records that the derogation names only the omission of trial trenches or of the transporter's presence ('door niet te laten overgaan tot het uitvoeren van proefsleuven of niet aanwezig te hoeven zijn').",
+          "resolutionEvidence": ["p-42fe6b048470d71868897e48", "p-c5b3530fa4aa01619f09f5fb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42fe6b048470d71868897e48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5b3530fa4aa01619f09f5fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37dda205312d282f0a8f92b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c218bbbc97c7ee129e09cb22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text and the French and German texts of the royal decree of 21 September 1988 and of the royal decree of 22 April 2019; the technical code approved by ministerial decree of 7 June 2017: not archived, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-844199d1-7605-4c77-a0ce-bb46e1da04e5 (§ 1), lk-098a2972-34f1-4c76-8a13-7cae8ace3b12 (§ 2) and lk-7957585d-cc46-443f-9d41-b69adf656824 (§ 3); original marked SPLIT, digest unchanged.",
+      "successorIds": [
+        "lk-844199d1-7605-4c77-a0ce-bb46e1da04e5",
+        "lk-098a2972-34f1-4c76-8a13-7cae8ace3b12",
+        "lk-7957585d-cc46-443f-9d41-b69adf656824"
+      ]
+    },
+    {
+      "propositionId": "lk-414514ef-d478-4eef-a966-7e743739c36b",
+      "inputSha256": "258a2c98cc57273635259a4cf80fa7a1df9711fcb895304149f3676d4cec0a89",
+      "outputSha256": "faf2c327dae7551b0309204f1faddbb78e4f944f96f3b93d7d6a823417c1a39e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "proposedCorrection": "Add the protection-measures condition, the marking duty and the written assessment where the transporter does not attend.",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 6/3, § 1 also requires the contractor to have taken all protection and conservation measures before working, makes it responsible for maintaining the route marking fixed in the findings document, and provides that a transporter not coming on site sends a written assessment; these are not in the action.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: added the sixth-paragraph condition 'alle maatregelen ter beveiliging en instandhouding van die vervoerinstallaties heeft genomen', the ninth-paragraph route-marking duty and the eighth-paragraph written assessment where the transporter does not come on site.",
+          "resolutionEvidence": ["p-37fd8d60cfa27614b9b7c4be", "e12", "e13", "e14"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e7", "e9"],
+          "proposedCorrection": "Add the marking duty, the \"alle maatregelen ter beveiliging\" condition and the transporter's written assessment alternative to the action/conditions, with quotations from p-37fd8d60cfa27614b9b7c4be.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 6/3, § 1 also makes the contractor responsible for maintaining the site marking of the route as fixed in the findings document (last paragraph), requires all protective measures to be taken before the works, and provides that a transporter who does not come to the site sends the contractor a document with its assessment instead; these are not mentioned.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the marking duty, the protective-measures condition and the transporter's written assessment are now in the title, action and exceptions, quoted from p-37fd8d60cfa27614b9b7c4be.",
+          "resolutionEvidence": ["p-37fd8d60cfa27614b9b7c4be", "e12", "e13", "e14"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "proposedCorrection": "Include protective measures, route-marking maintenance and absent-transporter document, distinguish §1 from §2 and document the narrow waiver and Article 6/1 interaction.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11"],
+          "id": "f3",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1723 f1] Article 6/3 §1 nonmanual small planned works requires not only trial trenches but all protective and preservation measures before execution. It also requires route-marking maintenance and an assessment document sent when transporter does not attend. The waiver concerns trenches or transporter presence only. Article 6/1 transfer of information does not replace notification. The §1 first sentence mentions §2 despite §2 expressly addressing manual works; preserve this textual tension rather than conflating categories.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: protective and conservation measures, route-marking maintenance and the absent-transporter document added; the exception now says the text names only two derogations (no trial trenches, or no presence of the transporter); the art. 6/1 rule that passed-on information does not release the contractor from notifying is a new condition (e15). The § 1 first-sentence reference to § 2 stays recorded as an unresolved textual tension in the limitations, without conflating manual and other small planned works.",
+          "resolutionEvidence": [
+            "p-37fd8d60cfa27614b9b7c4be",
+            "p-c5b3530fa4aa01619f09f5fb",
+            "e12",
+            "e13",
+            "e14",
+            "e15"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37fd8d60cfa27614b9b7c4be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5b3530fa4aa01619f09f5fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42fe6b048470d71868897e48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text and the French and German texts of the royal decree of 21 September 1988 and of the royal decree of 22 April 2019; the technical code approved by ministerial decree of 7 June 2017: not archived, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: added protective measures, route marking, absent-transporter assessment, answer content and the art. 6/1 rule."
+    },
+    {
+      "propositionId": "lk-52fd9287-2776-4a49-8e1d-2a1bf65c4c31",
+      "inputSha256": "a53f0e0e8d41e246b292deee471b91fcdb4b6698684b7ce67ab6a3de3a7398a0",
+      "outputSha256": "9646b63954b85e1575153eeb9f71d928121eba54ce06f043e5dacf51b09312d0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "proposedCorrection": "Move it to the limitations or to its own record.",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a f1] The purchase request of art. 12, first and second paragraphs (owner asks the minister that the easement holder buy the occupied land, art. 14 applies failing agreement) is an independent right, not a condition of the relocation request and notice.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the purchase request of art. 12, first and second paragraphs, is an independent right; removed from the conditions and stated in a limitation (with the art. 14 fallback), citing p-a3a03e43e7e0f39852745745.",
+          "resolutionEvidence": ["p-a3a03e43e7e0f39852745745"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "proposedCorrection": "Add the art. 1, 72°-73° definitions and drop \"or their contractor\" from the actor text.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f2",
+          "explanation": "[Opus claude-w25-rev-a f2] \"Ondoordringbare muur\" and \"ondoordringbare omheining\" are defined in art. 1, 72° and 73°: fences of meadows, fields or woods are never impenetrable fences. The actor text also adds \"their contractor\", whereas the text gives the right to the owner or the person entitled to build or enclose, and the limitation itself says a contractor's role was not established.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: added the art. 1, 72° and 73° definitions (fences of meadows, fields or woods are never impenetrable fences) as a condition, and dropped 'or their contractor' from the actor, which the text does not name.",
+          "resolutionEvidence": ["p-f833bfac94260ffd2dc02151", "e5", "e6", "e7"]
+        },
+        {
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the purchase-request sentence to limitations (or a separate record) and drop \"or their contractor\" from the actor text, keeping it as an open question in limitations.",
+          "rootCause": "OTHER",
+          "id": "f3",
+          "explanation": "[Opus claude-w25-rev-b f1] The owner's right to ask the easement holder to buy the occupied land (art. 12, first and second paragraphs) is an independent right, not a condition of the move request or of the six-month notice; listing it under conditions misstates the Boolean structure. The actor text also adds \"or their contractor\" as a practical reading that the limitations themselves say was not established.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the purchase request moved from the conditions to a limitation and 'or their contractor' dropped from the actor; whether a contractor may send the notice stays an open point in the limitations.",
+          "resolutionEvidence": ["p-a3a03e43e7e0f39852745745"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a3a03e43e7e0f39852745745",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f833bfac94260ffd2dc02151",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a999ae06461bc0ec502cde",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the Act of 12 April 1965 and its amending acts; the royal decrees implementing arts. 12, 16, 3° and 17/2 (periods, officials, payment rules): not identified in the archive, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: purchase request moved to limitations, actor narrowed, art. 1, 72°-73° added."
+    },
+    {
+      "propositionId": "lk-5a80efe5-45e2-46c8-a4ea-e8ff50fe7281",
+      "inputSha256": "9090ccc808ff18208fee41bb991ab65c014954b16d177a591f255e27e23ab815",
+      "outputSha256": "d7cf152718c6bd0bef0cc0d7218282b21285a95dac79c24c2d3cd9cb7cd3031d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "proposedCorrection": "Shorten the title to the third paragraph and keep the first paragraph as context.",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a f1] The title also states the permit holder's general right to work on the public domain (first paragraph), which is a different rule from the relocation and cost allocation of the third paragraph that the action states; the King's right (second paragraph) is rightly kept as context.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the title now states only the third paragraph, with the second paragraph as the referent of 'Ditzelfde recht'; the first paragraph is kept as context.",
+          "resolutionEvidence": ["p-cc91632bf9e2dcbf906b81a5"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e7", "e8"],
+          "proposedCorrection": "Limit this financial record to art. 9, third paragraph (cost of relocations imposed by the State, province or municipality for their own public domain, with the listed reasons, the authority-borne cost otherwise, the prior price estimate and own execution), keeping the second paragraph only as the referent of \"ditzelfde recht\"; move the first paragraph (operator's works right, subject to permit conditions and all applicable rules) to its own record or drop it as low relevance.",
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 9 contains three rules: the permit holder's right to carry out works on the public domain under the permit conditions and applicable law (first paragraph), the King's right to have the route changed in the national interest at the operator's cost (second paragraph), and the State/province/municipality's right with the cost allocation (third paragraph). The title states all three and the record puts the first paragraph under conditions of the third paragraph's cost allocation, which is not a condition of it.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted in the form both reviewers allow: the record is narrowed to art. 9, third paragraph (relocations imposed by the State, province or municipality on their own public domain, the listed reasons, the authority-borne cost otherwise, the prior price estimate and own execution); the second paragraph stays as the referent of 'Ditzelfde recht'; the first paragraph (operator's works right) is no longer a condition and is kept only as context in the actor, because it has low relevance as a separate rule for this financial record. No new record was created for it.",
+          "resolutionEvidence": ["p-cc91632bf9e2dcbf906b81a5"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "proposedCorrection": "State the future-law status of the 2014 amendment in timing and add art. 16, 3° as a related reference.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "explanation": "[Opus claude-w25-rev-b f2] Per the title note, art. 9 is amended by the act of 8 May 2014, art. 23, from a date not yet fixed, and the Constitutional Court annulled the inserted eighth to eleventh paragraphs only for regional public domain; the record should say plainly that the three paragraphs are the text in force and that the amended version is future law with no entry-into-force date. Art. 16, 3° (the King sets procedure and formalities for art. 9 uses and relocations) is not mentioned.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: a timing entry now quotes the title note ('Art. 9 ; 13 ; 15/1 gewijzigd met ingang op een onbepaalde datum bij W 2014-05-08/23') and states that the three paragraphs are the text shown as in force and the amended version is future law without an entry-into-force date; art. 16, first paragraph, 3° is added as a related condition (procedure and formalities set by the King).",
+          "resolutionEvidence": [
+            "p-87b9a7e1ae44ef51c2ebc0cc",
+            "p-21ff3b2bb7fa13d8b42af425",
+            "e9",
+            "e10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cc91632bf9e2dcbf906b81a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87b9a7e1ae44ef51c2ebc0cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21ff3b2bb7fa13d8b42af425",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the Act of 12 April 1965 and its amending acts; the royal decrees implementing arts. 12, 16, 3° and 17/2 (periods, officials, payment rules): not identified in the archive, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: narrowed to art. 9, third paragraph; future-law note and art. 16, 3° added."
+    },
+    {
+      "propositionId": "lk-aa0e49a5-3bda-4bc5-b708-c844a6b02ed4",
+      "inputSha256": "e27a212911fd6d0f17788f3935086d37dead74bad9ab306fb6cad9c8c7150151",
+      "outputSha256": "e27a212911fd6d0f17788f3935086d37dead74bad9ab306fb6cad9c8c7150151",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "proposedCorrection": "Split into a reference record for art. 16, first paragraph, 8° (legal basis of the 1988 decree), a sanction record for art. 17/2, § 1, 2° (administrative fine, cumulation cap of four times the maximum, civil liability of undertakings), and a sanction record for art. 19 (criminal penalty, recidivism, arts. 523 and 525 for intentional damage); keep art. 17/1 and art. 20/1, § 2 as context or their own records.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins five independently amendable provisions with different actors and consequences: the King's delegation for works near pipelines (art. 16, first paragraph, 8°), the permit holder's duty of means (art. 17/1, § 2), the King's power to attach criminal penalties to designated decree provisions (art. 20/1, § 2), the administrative fine (art. 17/2, § 1, 2°) and the criminal penalty (art. 19).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviews agree and the text supports them. Split into lk-a37fed2c-3073-4429-8cbd-089bfa93da3f (art. 16, first paragraph, 8° delegation, legal basis of the 1988 decree), lk-792ffef5-bf3c-4d2d-8cce-5dfa7c3e1fed (art. 17/2, § 1, 2° administrative fine with the cumulation cap and the civil liability of undertakings) and lk-206e938b-fc9b-448e-a8d6-f7c1d3b08feb (art. 19 criminal penalty with recidivism and arts. 523 and 525); art. 17/1, § 2 and art. 20/1, § 2 are kept as context in the limitations of lk-a37fed2c-3073-4429-8cbd-089bfa93da3f and lk-206e938b-fc9b-448e-a8d6-f7c1d3b08feb. The original is marked SPLIT.",
+          "resolutionEvidence": [
+            "p-21ff3b2bb7fa13d8b42af425",
+            "p-2f9ca5aeefd788a3ff215383",
+            "p-60d3ca0162820a8fb22442f2",
+            "p-b5ffa2b7f18fd23bd3d7e4b3",
+            "p-2f7609c7d50a594ee00b7c08"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/2",
+          "proposedCorrection": "State the art. 19 amounts as nominal and add: for facts from 1 September 2026 read under Criminal Code art. 78, § 1 as a level 1 penalty with fine €19.84 to €19,831.52 (×8); earlier facts with the surcharge decimes then applicable. Same for the art. 20/1, § 2 cap (×8: €3,966.32).",
+          "rootCause": "STALE_VERSION",
+          "id": "f2",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 19 (eight days to one month, fine €2.48 to €2,478.94) and the art. 20/1, § 2 cap (six months, €495.79) are special-law penalties without a penalty level. From 1 September 2026 Criminal Code Book I, art. 78, § 1, reads a maximum of eight days to twelve months imprisonment or a fine above €25 as a level 1 penalty and multiplies the fine amounts of the special law by 8 (facts before that date: surcharge decimes of the Act of 5 March 1952). The record states the nominal amounts as the penalty and says the multiplier was \"not established\", although the instruments settle it (open question 49: ×8; the ×10 reading is parliamentary, not law).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted for art. 19: lk-206e938b-fc9b-448e-a8d6-f7c1d3b08feb states the amounts as nominal and, for facts from 1 September 2026, the Criminal Code art. 78, § 1 reading as a level 1 penalty (maximum of the main penalty eight days to twelve months) with the fine x8 (€19.84 to €19,831.52), the surcharge decimes for earlier facts and § 6 (no heavier penalty than the special law). The proposed x8 conversion of the art. 20/1, § 2 cap (€3,966.32) was not adopted: § 2 caps penalties the King may set for designated provisions, no such designation was found, and art. 78, § 1 reads the penalty 'in de bijzondere strafwet of in de uitvoering van de bijzondere strafwetten'; the cap is kept as context without conversion.",
+          "resolutionEvidence": [
+            "p-60d3ca0162820a8fb22442f2",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-9a6e1377e8647755f16c613a",
+            "p-f0803676ea34e8a468ce19c1",
+            "p-2f7609c7d50a594ee00b7c08"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/2",
+          "proposedCorrection": "Add them in the sanction successors.",
+          "id": "f3",
+          "explanation": "[Opus claude-w25-rev-a f3] Art. 19 also doubles the fine and raises imprisonment to fifteen days to three years on recidivism, and its third paragraph applies arts. 523 and 525 of the Criminal Code to intentional damage of any gas transport installation; art. 17/2 caps cumulated administrative fines at four times the maximum and makes undertakings civilly liable. These are omitted.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: lk-206e938b-fc9b-448e-a8d6-f7c1d3b08feb adds the recidivism rule (fine doubled, fifteen days to three years) and the third paragraph (arts. 523 and 525 for intentional damage to any gas transport installation); lk-792ffef5-bf3c-4d2d-8cce-5dfa7c3e1fed adds the cumulation cap of four times the maximum and the civil liability of undertakings.",
+          "resolutionEvidence": ["p-60d3ca0162820a8fb22442f2", "p-2f9ca5aeefd788a3ff215383"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e7", "e8", "e9"],
+          "proposedCorrection": "Keep this record as the art. 16, first paragraph, 8° delegation (with the well-being-at-work proviso and the 1988 decree preamble); move art. 17/2, § 1, 2° (administrative fine for breach of decrees based on arts. 16 and 17, including the 1988 decree) and art. 19 (criminal penalty) to separate penalty records, and art. 17/1 and art. 20/1, § 2 to limitations or separate records.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins five provisions with different subjects and actors: the King's rule-making power for works near pipelines (art. 16, first paragraph, 8°), the permit holder's duty of means (art. 17/1, § 2), the King's power to set criminal penalties for designated decree provisions (art. 20/1, § 2), the administrative fine of €50 to €20,000 (art. 17/2, § 1, 2°) and the criminal penalty of art. 19. Each has its own conditions and legal effect; one record cannot carry them consistently.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted and split as proposed: lk-a37fed2c-3073-4429-8cbd-089bfa93da3f keeps the art. 16, first paragraph, 8° delegation with the well-being-at-work proviso and the 1988 decree preamble; lk-792ffef5-bf3c-4d2d-8cce-5dfa7c3e1fed and lk-206e938b-fc9b-448e-a8d6-f7c1d3b08feb are the separate penalty records; art. 17/1, § 2 and art. 20/1, § 2 are in limitations.",
+          "resolutionEvidence": [
+            "p-21ff3b2bb7fa13d8b42af425",
+            "p-23a10ca2bb29e9230b5493b4",
+            "p-2f9ca5aeefd788a3ff215383",
+            "p-60d3ca0162820a8fb22442f2"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/2",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Restate the art. 19 penalty for facts from 1 September 2026 under Criminal Code Book I art. 78, § 1 (level 1; fine amounts x8: €19.84 to €19,831.52), with the pre-2026 amounts and opdeciemen for earlier facts, citing p-2c025f9cf55afa75c207eb8e; note that the recidivism rule (up to three years) and art. 78, §§ 3-6 need their own reading. The administrative fine of art. 17/2 is not converted by art. 78.",
+          "rootCause": "STALE_VERSION",
+          "id": "f5",
+          "explanation": "[Opus claude-w25-rev-b f2] The art. 19 penalty is stated as eight days to one month imprisonment and a fine of €2.48 to €2,478.94, and the limitations leave the \"criminal-law surcharge multiplier\" open. Since 1 September 2026 Book I of the Criminal Code (introduced by the Act of 29 February 2024) applies: art. 78, § 1 reads a special-law penalty whose maximum is between eight days and twelve months imprisonment as a level 1 penalty, and for facts after its entry into force the minimum and maximum fine of the special law are multiplied by 8 (€19.84 to €19,831.52); for earlier facts the opdeciemen under the act of 5 March 1952 apply instead. Art. 19 sets no penalty level, so this reading governs. The record states the pre-September 2026 position as current.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: lk-206e938b-fc9b-448e-a8d6-f7c1d3b08feb restates the art. 19 penalty under Criminal Code Book I art. 78, § 1 (level 1; fines x8: €19.84 to €19,831.52) for facts from 1 September 2026, with the surcharge decimes for earlier facts, citing p-2c025f9cf55afa75c207eb8e; the recidivism reading and art. 78, §§ 3-5 are recorded as not established. lk-792ffef5-bf3c-4d2d-8cce-5dfa7c3e1fed states the administrative fine as printed and records that the bearing of art. 78 on it was not established.",
+          "resolutionEvidence": [
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1",
+            "p-60d3ca0162820a8fb22442f2",
+            "p-2f9ca5aeefd788a3ff215383"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-21ff3b2bb7fa13d8b42af425",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f9ca5aeefd788a3ff215383",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d3ca0162820a8fb22442f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23a10ca2bb29e9230b5493b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5ffa2b7f18fd23bd3d7e4b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f7609c7d50a594ee00b7c08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the Act of 12 April 1965 and its amending acts; the royal decrees implementing arts. 12, 16, 3° and 17/2 (periods, officials, payment rules): not identified in the archive, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-a37fed2c-3073-4429-8cbd-089bfa93da3f, lk-792ffef5-bf3c-4d2d-8cce-5dfa7c3e1fed and lk-206e938b-fc9b-448e-a8d6-f7c1d3b08feb; original marked SPLIT, digest unchanged.",
+      "successorIds": [
+        "lk-a37fed2c-3073-4429-8cbd-089bfa93da3f",
+        "lk-792ffef5-bf3c-4d2d-8cce-5dfa7c3e1fed",
+        "lk-206e938b-fc9b-448e-a8d6-f7c1d3b08feb"
+      ]
+    },
+    {
+      "propositionId": "lk-ae5b90a3-8dde-4fcd-b23b-16412aac8474",
+      "inputSha256": "0219e9140bee64befd6edaaba2825f237c7325d64c4e46c8d52f0f3c4be61c53",
+      "outputSha256": "0219e9140bee64befd6edaaba2825f237c7325d64c4e46c8d52f0f3c4be61c53",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "proposedCorrection": "Split into (a) owner removal request by registered letter and GRD-only removal; (b) GRD unilateral removal or disconnection right after warning the owner; (c) removal cost allocation with the textual inconsistency kept as UNKNOWN.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a f1] Section IV.h is packed into one obligation with different actors and triggers: the owner's registered-letter removal request and the GRD's check, the GRD-only removal rule, the GRD's unilateral removal right for safety, fraud or one year of non-use, and the cost allocation (owner versus URD). The cost allocation is itself internally inconsistent in the text (removal at URD request charged to the owner, disconnection and restoration at URD request charged to the URD; unilateral removal \"aux frais de l'URD\"), which the limitation notes but which is mixed into one rule.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; split into lk-fb37e62b-41c6-4357-9562-c5294e17f131 (removal on the owner's written request, GRD-only removal of its part, and the costs of that removal) and lk-51de679f-8645-4cf4-8f31-4feee2474d03 (the GRD's own removal or disconnection right after warning). The cost allocation is stated with its trigger in each successor rather than as a third record, following the other reviewer's two-way split; the ORES text's inconsistency is kept: in lk-fb37e62b-41c6-4357-9562-c5294e17f131 the R.T. Gaz art. 106, § 2 owner rule leads and the ORES URD charge is stated as a divergence; in lk-51de679f-8645-4cf4-8f31-4feee2474d03 who pays is UNKNOWN.",
+          "resolutionEvidence": [
+            "p-98082d1ca5e5346e73a17eb1",
+            "p-1477f30d22ccc14c50cab5a0",
+            "p-aba027f90bf1fa4111eebc13",
+            "p-5f097187cb8879c0e15ce814",
+            "p-b0afa9950980672f9e32cb76"
+          ]
+        },
+        {
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "proposedCorrection": "Mark the title as an operator connection condition, not law, as done for the ORES G-02/G-04 records.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "id": "f2",
+          "explanation": "[Opus claude-w25-rev-a f2] The title presents operator connection conditions (a CWaPE-approved DSO regulation subordinate to the R.T. Gaz, binding by contract) without marking them as not law; only the limitations say so.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the titles of lk-fb37e62b-41c6-4357-9562-c5294e17f131 and lk-51de679f-8645-4cf4-8f31-4feee2474d03 mark the ORES text as 'operator conditions approved by CWaPE, not law' and lead with the binding R.T. Gaz.",
+          "resolutionEvidence": [
+            "p-98082d1ca5e5346e73a17eb1",
+            "p-aba027f90bf1fa4111eebc13",
+            "p-b0afa9950980672f9e32cb76"
+          ]
+        },
+        {
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "missingSource": "walloon-gas-distribution-technical-regulation-2007 arts. 106-107 (archived)",
+          "proposedCorrection": "Lead with R.T. Gaz arts. 106-107 (quotations from p-aba027f90bf1fa4111eebc13, p-5f097187cb8879c0e15ce814, p-b0afa9950980672f9e32cb76), state the ORES IV.h text as operator conditions supplementing it, and record the cost divergence as a conflict where the binding text leads.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "explanation": "[Opus claude-w25-rev-b f1] The binding Walloon R.T. Gaz (AGW of 12 July 2007), which the limitations say prevails, is archived and regulates the same matter: art. 106, § 1 (removal on the owner's written request if no URD still uses the connection), § 2 (removal costs and restoration of premises, private roads and land borne by the owner) and art. 107 (the GRD may remove or disconnect a connection unused for more than one year only after warning and hearing the URD or owner beforehand, within the general conditions; the URD or owner may keep it by sharing maintenance costs). The record relies only on the subordinate operator regulation, does not cite the binding text, omits the prior-hearing condition and the keep-for-a-project option, and states the operator text's \"aux frais de l'URD\" and safety/fraud grounds without noting that the binding text puts removal costs on the owner and gives no safety/fraud removal right in art. 107.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: lk-fb37e62b-41c6-4357-9562-c5294e17f131 leads with R.T. Gaz art. 106, §§ 1-2 (removal on the owner's written request if no URD uses the connection; removal and restoration costs on the owner) and lk-51de679f-8645-4cf4-8f31-4feee2474d03 with art. 107 (removal or disconnection of a connection unused for more than one year, within the general conditions and after warning and hearing the URD or owner; keeping it for projects under study with shared maintenance costs). The ORES text is stated as supplementing operator conditions; the URD cost charge and the safety or fraud grounds, which art. 107 does not name, are stated as operator conditions where the binding text leads.",
+          "resolutionEvidence": [
+            "p-aba027f90bf1fa4111eebc13",
+            "p-5f097187cb8879c0e15ce814",
+            "p-b0afa9950980672f9e32cb76",
+            "p-98082d1ca5e5346e73a17eb1",
+            "p-1477f30d22ccc14c50cab5a0"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "proposedCorrection": "Split into (a) removal on the owner's written request, done only by the GRD or its contractor, costs on the owner; (b) the GRD's removal or disconnection of an unused connection after warning and hearing (R.T. Gaz art. 107) and the operator's added safety/fraud grounds.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "explanation": "[Opus claude-w25-rev-b f2] The record joins the owner's removal request and the GRD-only removal rule with the GRD's own unilateral removal right (a different actor and trigger) and two cost-allocation rules.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted and split as proposed into lk-fb37e62b-41c6-4357-9562-c5294e17f131 and lk-51de679f-8645-4cf4-8f31-4feee2474d03.",
+          "resolutionEvidence": [
+            "p-98082d1ca5e5346e73a17eb1",
+            "p-aba027f90bf1fa4111eebc13",
+            "p-b0afa9950980672f9e32cb76"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-98082d1ca5e5346e73a17eb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1477f30d22ccc14c50cab5a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aba027f90bf1fa4111eebc13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f097187cb8879c0e15ce814",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0afa9950980672f9e32cb76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c07cdba1fc5b7e034cf8d58d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13cc891a98fd29f5359b73ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current ORES connection regulation (any version after 2014), the Walloon gas market decree of 19 December 2002 and the R.T. Gaz general conditions under art. 15: not archived or not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-fb37e62b-41c6-4357-9562-c5294e17f131 and lk-51de679f-8645-4cf4-8f31-4feee2474d03; original marked SPLIT, digest unchanged; formal review kept (it binds the unchanged digest).",
+      "successorIds": [
+        "lk-fb37e62b-41c6-4357-9562-c5294e17f131",
+        "lk-51de679f-8645-4cf4-8f31-4feee2474d03"
+      ]
+    },
+    {
+      "propositionId": "lk-df80d045-18eb-4208-b816-cbbd10fe8a13",
+      "inputSha256": "a9cf4315d6a9679f8648cf6458e8d327b18e6c16778664b0e2ddde43c70511b1",
+      "outputSha256": "a9cf4315d6a9679f8648cf6458e8d327b18e6c16778664b0e2ddde43c70511b1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "proposedCorrection": "Split into (a) GRD-only works on and maintenance of its part of the connection, with ownership as condition; (b) GRD-only manoeuvres with the URD downstream-valve exception and the manoeuvre cost rule; (c) URD/owner prohibition on moving or repositioning the connection or meter and duty to keep it usable and accessible.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins four sections and several independent rules: ownership of the connection (IV.a), GRD-only maintenance and works (IV.b), the owner's duty to keep the connection usable and accessible (IV.b), GRD-only manoeuvres and outside valves with a URD valve exception and cost rule (IV.d), and the ban on moving GRD equipment (IV.b, IV.f). Different actors (anyone other than the GRD; the URD or owner) and different consequences.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted and split as proposed into lk-fe9afb9e-e9f8-4ff8-bbe8-10d68b9bed4a (GRD-only works and maintenance on its part, ownership as condition), lk-79756110-dc6d-4aab-846e-63a91da8e25e (GRD-only manoeuvres with the URD valve exception and the manoeuvre cost rule) and lk-75d178c5-2899-409e-91f3-bbc8498bd678 (URD/owner prohibition on moving the connection or meter and duty to keep it usable and accessible).",
+          "resolutionEvidence": [
+            "p-c97651b46759f330a4fc97fa",
+            "p-388df628274d6eee5a393b92",
+            "p-949e43d6201a99e054e98adb",
+            "p-a32d53d3926363ec8b9cebb5",
+            "p-cdeeb8fae935f7906e796052"
+          ]
+        },
+        {
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "proposedCorrection": "Mark the title as an operator connection condition, not law, as done for the ORES G-02/G-04 records.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "id": "f2",
+          "explanation": "[Opus claude-w25-rev-a f2] The title presents operator connection conditions (a CWaPE-approved DSO regulation subordinate to the R.T. Gaz, binding by contract) without marking them as not law; only the limitations say so.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the titles of lk-fe9afb9e-e9f8-4ff8-bbe8-10d68b9bed4a, lk-79756110-dc6d-4aab-846e-63a91da8e25e and lk-75d178c5-2899-409e-91f3-bbc8498bd678 mark the ORES text as operator conditions approved by CWaPE, not law.",
+          "resolutionEvidence": [
+            "p-c97651b46759f330a4fc97fa",
+            "p-949e43d6201a99e054e98adb",
+            "p-cdeeb8fae935f7906e796052"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into a prohibition record (no one but the GRD or its mandated contractor places, modifies, moves, removes or operates the GRD part; URD/owner may not move the connection or meter), a URD/owner upkeep-and-no-damage obligation, a permission record for the URD valve, and keep ownership and manoeuvre costs as conditions or separate financial records.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "explanation": "[Opus claude-w25-rev-b f1] The record combines at least six rules with different actors and effects: GRD ownership up to and including the meter, GRD-only maintenance and works on its part, GRD-only manoeuvres and outside valves, the URD/owner prohibition on moving GRD equipment, the URD/owner upkeep and non-damage duty, the URD's permission to operate its valve, and the cost of manoeuvres. A permission, a cost rule and an ownership rule cannot share one prohibition record.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted in substance with the other reviewer's three-way split (lk-fe9afb9e-e9f8-4ff8-bbe8-10d68b9bed4a, lk-79756110-dc6d-4aab-846e-63a91da8e25e, lk-75d178c5-2899-409e-91f3-bbc8498bd678). The URD valve permission is kept as an exception in lk-79756110-dc6d-4aab-846e-63a91da8e25e because the binding text frames it as a derogation from the manoeuvre prohibition ('Par dérogation au §1er, l'URD ... peut toutefois ... actionner le robinet'); the URD/owner upkeep duty and the prohibition on moving GRD equipment share actor and object and are together in lk-75d178c5-2899-409e-91f3-bbc8498bd678; ownership is a condition of lk-fe9afb9e-e9f8-4ff8-bbe8-10d68b9bed4a and the manoeuvre costs are quantities of lk-79756110-dc6d-4aab-846e-63a91da8e25e.",
+          "resolutionEvidence": [
+            "p-9974e3e7ecefdd9e15fe4f86",
+            "p-949e43d6201a99e054e98adb",
+            "p-a32d53d3926363ec8b9cebb5",
+            "p-388df628274d6eee5a393b92",
+            "p-cdeeb8fae935f7906e796052"
+          ]
+        },
+        {
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "missingSource": "walloon-gas-distribution-technical-regulation-2007 arts. 4, 54, 55 (archived)",
+          "proposedCorrection": "Lead with R.T. Gaz arts. 4, § 1 and 55, §§ 1-3 (p-c07cdba1fc5b7e034cf8d58d, p-37703ac9ca0e77655c627255, p-8b9cb10c362bbe7458cebd37, p-9974e3e7ecefdd9e15fe4f86) and state ORES IV.a-IV.f as supplementing operator conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "explanation": "[Opus claude-w25-rev-b f2] The same rules are in the binding R.T. Gaz, which is archived and which the limitations say prevails: art. 4, § 1 (GRD alone may install, modify, reinforce, remove, move, repair, maintain and operate its network including connections, possibly through subcontracting), art. 54, § 2 (property limits follow the general connection conditions), art. 55, § 1 (only the GRD intervenes or manoeuvres on the connection), § 2 (costs of manoeuvres at the URD's request \"peuvent être portés\" to the URD) and § 3 (the URD or its delegate may operate the tap directly upstream of its access point unless sealed or contra-indicated). The record cites only the operator regulation, so a contractual condition stands where binding law exists, and the valve description is not reconciled with the binding wording.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: lk-fe9afb9e-e9f8-4ff8-bbe8-10d68b9bed4a leads with R.T. Gaz art. 4, § 1 and art. 54, § 2, lk-79756110-dc6d-4aab-846e-63a91da8e25e with art. 55, §§ 1-3 (including 'peuvent être portées' for costs and the contract derogation), and lk-75d178c5-2899-409e-91f3-bbc8498bd678 cites art. 4, § 1; the ORES sections are stated as supplementing operator conditions, the valve descriptions are recorded as not reconciled, and the existing art. 55 records lk-9e83eb20 and lk-4e8201fb are cross-referenced.",
+          "resolutionEvidence": [
+            "p-c07cdba1fc5b7e034cf8d58d",
+            "p-595e416f9183a80a7919511e",
+            "p-37703ac9ca0e77655c627255",
+            "p-8b9cb10c362bbe7458cebd37",
+            "p-9974e3e7ecefdd9e15fe4f86"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c97651b46759f330a4fc97fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13cc891a98fd29f5359b73ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-388df628274d6eee5a393b92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-949e43d6201a99e054e98adb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a32d53d3926363ec8b9cebb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdeeb8fae935f7906e796052",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c07cdba1fc5b7e034cf8d58d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-595e416f9183a80a7919511e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37703ac9ca0e77655c627255",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b9cb10c362bbe7458cebd37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9974e3e7ecefdd9e15fe4f86",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current ORES connection regulation (any version after 2014), the Walloon gas market decree of 19 December 2002 and the R.T. Gaz general conditions under art. 15: not archived or not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-fe9afb9e-e9f8-4ff8-bbe8-10d68b9bed4a, lk-79756110-dc6d-4aab-846e-63a91da8e25e and lk-75d178c5-2899-409e-91f3-bbc8498bd678; original marked SPLIT, digest unchanged; formal review kept.",
+      "successorIds": [
+        "lk-fe9afb9e-e9f8-4ff8-bbe8-10d68b9bed4a",
+        "lk-79756110-dc6d-4aab-846e-63a91da8e25e",
+        "lk-75d178c5-2899-409e-91f3-bbc8498bd678"
+      ]
+    },
+    {
+      "propositionId": "lk-e8a45c5b-e92e-4329-9570-c2836e548b95",
+      "inputSha256": "c98ae93a5803c9dbe3b1d01e4bddf8de421aecce0e56ca083789283f8af15805",
+      "outputSha256": "c98ae93a5803c9dbe3b1d01e4bddf8de421aecce0e56ca083789283f8af15805",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "proposedCorrection": "Split into (a) prior consultation of the GRD for works near the connection; (b) removal request before demolition at the owner's cost (consider linking with the IV.h successor); (c) immediate damage reporting to the GRD, with the liability consequence of late notice; keep the third-party information, safety-prescription and insurer duties as separate records or context.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins at least six duties with different triggers: prior consultation of the GRD for works near the connection (IV.e, IV.f), communication of the URD's safety prescriptions before works or tests on its installations (IV.e), informing third parties on works or transfer of real rights (IV.e, IV.f), taking precautions and requesting removal before demolition (IV.f), immediate reporting of damage or non-conformity (IV.f) and reporting to the insurer after a loss (IV.f).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted and split into lk-ca24060f-521f-4f10-bdb7-4c192fedf94d (prior consultation of the GRD), lk-e91caf59-3e3b-4341-8828-ca27d28e84f3 (informing and binding third parties), lk-4ffc43d8-9545-4bbb-899e-02e1027b2342 (precautions and removal request before demolition at the owner's cost, linked to the IV.h successor lk-fb37e62b-41c6-4357-9562-c5294e17f131) and lk-a3e12789-1b99-4cda-bb7e-1d2d9b893d7c (immediate damage reporting with the liability consequence). The safety-prescription duty (IV.e) and the insurer report (IV.f) are kept as context in the limitations of lk-ca24060f-521f-4f10-bdb7-4c192fedf94d and lk-a3e12789-1b99-4cda-bb7e-1d2d9b893d7c, as both reviewers allowed.",
+          "resolutionEvidence": [
+            "p-a32d53d3926363ec8b9cebb5",
+            "p-cdeeb8fae935f7906e796052",
+            "p-2659f5d527a56564ad27c875",
+            "p-98082d1ca5e5346e73a17eb1"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "proposedCorrection": "Add it to the damage-reporting successor.",
+          "id": "f2",
+          "explanation": "[Opus claude-w25-rev-a f2] IV.f adds that without timely notification of damage the GRD's liability cannot be engaged; this consequence is omitted.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: lk-a3e12789-1b99-4cda-bb7e-1d2d9b893d7c states that without notice, or with notice too late to remedy the damage effectively, the GRD's liability cannot be engaged, quoted from p-2659f5d527a56564ad27c875.",
+          "resolutionEvidence": ["p-2659f5d527a56564ad27c875"]
+        },
+        {
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "proposedCorrection": "Mark the title as an operator connection condition, not law, as done for the ORES G-02/G-04 records.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "id": "f3",
+          "explanation": "[Opus claude-w25-rev-a f3] The title presents operator connection conditions (a CWaPE-approved DSO regulation subordinate to the R.T. Gaz, binding by contract) without marking them as not law; only the limitations say so.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the titles of lk-ca24060f-521f-4f10-bdb7-4c192fedf94d-lk-a3e12789-1b99-4cda-bb7e-1d2d9b893d7c mark the ORES text as operator conditions approved by CWaPE, not law.",
+          "resolutionEvidence": [
+            "p-a32d53d3926363ec8b9cebb5",
+            "p-cdeeb8fae935f7906e796052",
+            "p-2659f5d527a56564ad27c875"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split at least into: prior consultation before works near the connection; informing (and binding) third parties who carry out works; removal request before demolition; immediate damage report to the GRD. Move the insurer report and the safety-prescriptions duty to separate records or limitations.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins seven duties with different triggers and timing: prior consultation of the GRD on works near the connection, communication of the URD's safety prescriptions before works or tests on its installations, informing third parties on works or a change of real rights, the general precaution duty, the prior removal request before demolition at the owner's cost, immediate reporting of visible damage to the GRD, and reporting damage to the insurer after a loss.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted and split as proposed (lk-ca24060f-521f-4f10-bdb7-4c192fedf94d, lk-e91caf59-3e3b-4341-8828-ca27d28e84f3, lk-4ffc43d8-9545-4bbb-899e-02e1027b2342, lk-a3e12789-1b99-4cda-bb7e-1d2d9b893d7c); the insurer report and the safety-prescriptions duty are in limitations.",
+          "resolutionEvidence": [
+            "p-a32d53d3926363ec8b9cebb5",
+            "p-cdeeb8fae935f7906e796052",
+            "p-2659f5d527a56564ad27c875",
+            "p-98082d1ca5e5346e73a17eb1"
+          ]
+        },
+        {
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "missingSource": "walloon-gas-distribution-technical-regulation-2007 arts. 56-57 (archived)",
+          "proposedCorrection": "Lead with R.T. Gaz arts. 56, § 2 and 57, §§ 1-2 (p-8a0b2a266237c875147a6bda, p-4862f4c9f106164e806e8253, p-c7b48c9b59ea4edd87bccd7a), add the duty to impose the obligations on the third parties, and state ORES IV.e-IV.f as supplementing operator conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f5",
+          "explanation": "[Opus claude-w25-rev-b f2] The binding R.T. Gaz, archived, states the core duties: art. 57, § 1 (URD or owner consults the GRD beforehand where works near the connection risk damaging or affecting the network), art. 57, § 2 (it must inform the third parties it charges with works near the connection of its existence and impose on them its own obligations) and art. 56, § 2 (immediate report of damage, infringement or non-conformity it can reasonably see). The record relies only on the operator regulation and omits the binding duty to pass the obligations on to the contractor, which is the provision most relevant to a construction company.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: lk-ca24060f-521f-4f10-bdb7-4c192fedf94d leads with R.T. Gaz art. 57, § 1, lk-e91caf59-3e3b-4341-8828-ca27d28e84f3 with art. 57, § 2 including the duty to impose the URD's or owner's obligations on the third parties it charges with works, and lk-a3e12789-1b99-4cda-bb7e-1d2d9b893d7c with art. 56, § 2; ORES IV.e-IV.f are stated as supplementing operator conditions, and the existing R.T. Gaz records lk-49b550b4, lk-11f79795 and lk-b8011bb2 are cross-referenced.",
+          "resolutionEvidence": [
+            "p-4862f4c9f106164e806e8253",
+            "p-c7b48c9b59ea4edd87bccd7a",
+            "p-8a0b2a266237c875147a6bda"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a32d53d3926363ec8b9cebb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdeeb8fae935f7906e796052",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2659f5d527a56564ad27c875",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4862f4c9f106164e806e8253",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7b48c9b59ea4edd87bccd7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a0b2a266237c875147a6bda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aba027f90bf1fa4111eebc13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f097187cb8879c0e15ce814",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98082d1ca5e5346e73a17eb1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current ORES connection regulation (any version after 2014), the Walloon gas market decree of 19 December 2002 and the R.T. Gaz general conditions under art. 15: not archived or not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-ca24060f-521f-4f10-bdb7-4c192fedf94d, lk-e91caf59-3e3b-4341-8828-ca27d28e84f3, lk-4ffc43d8-9545-4bbb-899e-02e1027b2342 and lk-a3e12789-1b99-4cda-bb7e-1d2d9b893d7c; original marked SPLIT, digest unchanged; formal review kept.",
+      "successorIds": [
+        "lk-ca24060f-521f-4f10-bdb7-4c192fedf94d",
+        "lk-e91caf59-3e3b-4341-8828-ca27d28e84f3",
+        "lk-4ffc43d8-9545-4bbb-899e-02e1027b2342",
+        "lk-a3e12789-1b99-4cda-bb7e-1d2d9b893d7c"
+      ]
+    },
+    {
+      "propositionId": "lk-ec0bef12-e136-4d8e-b625-e7de940cacb0",
+      "inputSha256": "504cd3bb83c6212eae05a1e76c198e07d47a096a5fd44223213ad8a031add24f",
+      "outputSha256": "e3295c47f325a28396ab8707e7f31fc2c75b66da13cef6929a00787d33949a7b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "proposedCorrection": "Add a pointer to art. 19, third paragraph, in the limitations.",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 19, third paragraph, of the Act applies arts. 523 and 525 of the (old) Criminal Code to intentional damage or destruction of any gas transport installation, which is the sanction most directly attached to this prohibition; it is not mentioned.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: a limitation now points to art. 19, third paragraph (arts. 523 and 525 of the Criminal Code for intentional damage to or destruction of any gas transport installation) and to the art. 19 penalty record lk-206e938b-fc9b-448e-a8d6-f7c1d3b08feb; whether a breach of art. 11 itself falls under art. 19, first paragraph, is recorded as not established.",
+          "resolutionEvidence": ["p-60d3ca0162820a8fb22442f2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60d3ca0162820a8fb22442f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a999ae06461bc0ec502cde",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the Act of 12 April 1965 and its amending acts; the royal decrees implementing arts. 12, 16, 3° and 17/2 (periods, officials, payment rules): not identified in the archive, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: pointer to art. 19, third paragraph, and the art. 19 record added."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9275 propositions, worktree at main eeaacb431c83 with the corrections and 15 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9275 records, 3360 edges, 0 errors, 0 dependency cycles, 32 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-0e18cfdc-85f0-447e-aa46-688901ce6c4c and validate.history fr-0adb6c93-cd49-4519-b169-367f46338af1",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 25 records at main 02fa84e47afc, 0 errors; expectedDigests matched; history requires the IMPROVEMENT chain from the starting digests for the five changed records; 15 new records"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-3e061b2de0c1bae4699ee6fc, fence 1509 (scope improvement:lp-30a8f1840a47677b433ab040), routed by improvement.plan fr-f419edb3-98bd-45f6-bbb9-7005f52b4e33. Findings handled: the published INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b (package lp-30a8f1840a47677b433ab040) and gpt62-lr7c-20261220-1723 (package lp-6f5469a6a3f8462f49d252c5); every MAJOR and MINOR finding resolved except one MAJOR split request on lk-09c76cb5, dismissed with quoted evidence. Splits: lk-304408ba into lk-844199d1-7605-4c77-a0ce-bb46e1da04e5, lk-098a2972-34f1-4c76-8a13-7cae8ace3b12, lk-7957585d-cc46-443f-9d41-b69adf656824; lk-aa0e49a5 into lk-a37fed2c-3073-4429-8cbd-089bfa93da3f, lk-792ffef5-bf3c-4d2d-8cce-5dfa7c3e1fed, lk-206e938b-fc9b-448e-a8d6-f7c1d3b08feb; lk-ae5b90a3 into lk-fb37e62b-41c6-4357-9562-c5294e17f131, lk-51de679f-8645-4cf4-8f31-4feee2474d03; lk-df80d045 into lk-fe9afb9e-e9f8-4ff8-bbe8-10d68b9bed4a, lk-79756110-dc6d-4aab-846e-63a91da8e25e, lk-75d178c5-2899-409e-91f3-bbc8498bd678; lk-e8a45c5b into lk-ca24060f-521f-4f10-bdb7-4c192fedf94d, lk-e91caf59-3e3b-4341-8828-ca27d28e84f3, lk-4ffc43d8-9545-4bbb-899e-02e1027b2342, lk-a3e12789-1b99-4cda-bb7e-1d2d9b893d7c (review null, no secondOpinions); originals keep their digests and history. No typed edge in the corpus points to any split original; only the assigned records lk-09c76cb5, lk-52fd9287, lk-5a80efe5 and lk-ec0bef12 named lk-304408ba or lk-aa0e49a5 in limitations, now updated."
+}

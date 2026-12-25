@@ -11,5 +11,23 @@ export default [
     path: ':id/premium',
     loadComponent: () => import('./premium-sheet').then((m) => m.PremiumSheetPage),
   },
+  {
+    path: 'price-revision',
+    loadComponent: () => import('./price-revision').then((m) => m.PriceRevisionPage),
+  },
+  // What customers paid, and claims in a bankruptcy: company choices (BC66, BC77; ADRs 0133, 0136).
+  {
+    path: 'payments',
+    loadComponent: () => import('./customer-payments').then((m) => m.CustomerPaymentsPage),
+  },
+  // Which invoice each payment in a bank's file is for (BC66, ADR 0178).
+  {
+    path: 'bank-file',
+    loadComponent: () => import('./bank-file').then((m) => m.BankFilePage),
+  },
+  {
+    path: 'bankruptcies',
+    loadComponent: () => import('./bankruptcies').then((m) => m.Bankruptcies),
+  },
   { path: ':id', loadComponent: () => import('./invoice').then((m) => m.InvoicePage) },
 ] satisfies Routes;

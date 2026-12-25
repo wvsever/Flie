@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-d04f27ab-e25a-4b13-8c40-8df9b31c0005",
   "kind": "obligation",
   "title": "CRA economic operator traceability",
@@ -45,6 +45,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Marktdeelnemers moeten de in lid 1 bedoelde informatie kunnen verstrekken tot tien jaar nadat het product met digitale elementen aan hen is geleverd, en tot tien jaar nadat zij het product met digitale elementen hebben geleverd."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze verordening is van toepassing met ingang van 11 december 2027."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 14 is evenwel van toepassing met ingang van 11 september 2026, en hoofdstuk IV (de artikelen 35 tot en met 51) is van toepassing met ingang van 11 juni 2026."
     }
   ],
   "actor": {
@@ -73,14 +93,18 @@
     "Verify scope, commercial activity, role, Article 71 application dates and transitional provisions; no conclusion on Flie itself.",
     "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-08eb28ef-900f-4ffa-bde0-51784be06bad",
-    "propositionSha256": "c181f5cafb2002011208d0c96bb3827ad8508089a3ea9620050fd2195c0ff794",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read Article 23 with the definition of economic operator in Article 3(12) of Regulation (EU) 2024/2847; the duty to name suppliers and, if available, recipients for ten years is quoted as written. It belongs to the register's applicability assessment."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-12-11",
+      "evidenceIds": ["e5", "e6"],
+      "note": "Future rule: Art. 71(2) of Regulation (EU) 2024/2847 lets the Regulation apply from 11 December 2027, and Art. 23 is not among the provisions that apply earlier (Art. 14 from 11 September 2026, Chapter IV from 11 June 2026). Products placed on the market before that date are covered as Art. 69 sets out. A later postponement was not checked."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

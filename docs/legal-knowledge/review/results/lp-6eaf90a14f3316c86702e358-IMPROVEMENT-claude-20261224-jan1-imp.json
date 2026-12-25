@@ -1,0 +1,1154 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6eaf90a14f3316c86702e358",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-jan1-imp"
+  },
+  "baseCommit": "7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+  "startedAt": "2026-12-24T07:54:38Z",
+  "completedAt": "2026-12-24T07:54:38Z",
+  "assigned": [
+    "lk-16ec04da-7077-49d3-aeb5-bc61a7c49b2e",
+    "lk-5ba14699-20d4-469f-a63d-efc4c9e62d01",
+    "lk-68a90e5b-d7b0-4406-b3a8-9a29b8d51c04",
+    "lk-73311c40-a167-4769-aec7-9d4ea7c49b2f",
+    "lk-94f3d699-cff0-45df-a662-0277a7c49b2d",
+    "lk-9642efeb-90cb-4f3c-bad8-44b8b8d51c07",
+    "lk-9b3b226d-d85f-4b82-b7c5-c31cb8d51c08",
+    "lk-a9fd5158-164d-4a18-a035-893ac9e62d1a",
+    "lk-b1e126b2-7e67-4820-beeb-786fb8d51c06",
+    "lk-c87ef202-e8b4-4b63-aa02-091bc9e62d1b",
+    "lk-d2b6ca07-1fde-40c9-a50f-4e97c9e62d0f",
+    "lk-e65287e7-ce3b-4225-b490-9e40b8d51c05"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-16ec04da-7077-49d3-aeb5-bc61a7c49b2e",
+      "inputSha256": "e839242ad55dab1cbb08ac2542d34a475bfda1d2ec065a936e96ebbd50c7e936",
+      "outputSha256": "bd9088c712ef20df05cb0804f47732bb13e39c7fb78a700ab966db57a00ae58f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "The record presented art. 2.5.2.2.4 as an archived text without stating that it stopped applying on 11 December 2026.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "applicationUntil 2026-12-11 (exclusive) and HISTORICAL added; proved by the decree of 1 October 2026 (amending article and art. 42) and the new article version.",
+          "resolutionEvidence": [
+            "p-16ec04da7077d9d30eb5bc61",
+            "p-f9043ceaf177874cb2486cca",
+            "p-ccb5be770b50f645bfb711cf",
+            "p-8d5df6f6945b2819d80efba0",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor was a generic \"party\", although the act names the authority charged with the assessment.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "VMM named, with the article that gives it the assessment task as evidence.",
+          "resolutionEvidence": [
+            "p-16ec04da7077d9d30eb5bc61",
+            "p-f9043ceaf177874cb2486cca",
+            "p-ccb5be770b50f645bfb711cf",
+            "p-8d5df6f6945b2819d80efba0",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record did not say where the rule on reference methods is now.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 2.5.2.2.5 (from 11 December 2026) named.",
+          "resolutionEvidence": [
+            "p-16ec04da7077d9d30eb5bc61",
+            "p-f9043ceaf177874cb2486cca",
+            "p-ccb5be770b50f645bfb711cf",
+            "p-8d5df6f6945b2819d80efba0",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-16ec04da7077d9d30eb5bc61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9043ceaf177874cb2486cca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccb5be770b50f645bfb711cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5df6f6945b2819d80efba0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-5ba14699-20d4-469f-a63d-efc4c9e62d01",
+      "inputSha256": "5f08e4001c361b7745dd3b62fe87c6e0efe4b2575bcacea08acf0c1bb2c84454",
+      "outputSha256": "43ee4dd7f7fd9694cb807a9e195412400b50e2ed54c13909c0148feac1719342",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "The record presented art. 2.5.7.2 as an archived text without stating that it stopped applying on 11 December 2026.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "applicationUntil 2026-12-11 (exclusive) and HISTORICAL added; proved by the decree of 1 October 2026 (amending article and art. 42) and the new article version.",
+          "resolutionEvidence": [
+            "p-5ba1469920d4069f263defc4",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d",
+            "p-f8f47978db8b1af2bb3208cb",
+            "p-f88ae51e03585023c3812fad",
+            "p-680388bc5760e080ee60e1e8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor was a generic \"party\", although the act names the authority charged with the assessment.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "VMM named, with the article that gives it the assessment task as evidence.",
+          "resolutionEvidence": [
+            "p-5ba1469920d4069f263defc4",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d",
+            "p-f8f47978db8b1af2bb3208cb",
+            "p-f88ae51e03585023c3812fad",
+            "p-680388bc5760e080ee60e1e8"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record did not say which pollutants the duty covered; it read as a general air pollutant duty.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Limited to arsenic, cadmium, nickel and benzo(a)pyrene, as §§ 1 and 6 of the article show.",
+          "resolutionEvidence": [
+            "p-5ba1469920d4069f263defc4",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d",
+            "p-f8f47978db8b1af2bb3208cb",
+            "p-f88ae51e03585023c3812fad",
+            "p-680388bc5760e080ee60e1e8"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The lighter regimes of §§ 3 and 4 were missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added with quotes from §§ 3 and 4.",
+          "resolutionEvidence": [
+            "p-5ba1469920d4069f263defc4",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d",
+            "p-f8f47978db8b1af2bb3208cb",
+            "p-f88ae51e03585023c3812fad",
+            "p-680388bc5760e080ee60e1e8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ba1469920d4069f263defc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77d979216466d4be5f7825f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b841231ef82b75dd3b26f5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-567b2133b12a2204ce04e989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-018674a62175db22b9194c5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8f47978db8b1af2bb3208cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f88ae51e03585023c3812fad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-680388bc5760e080ee60e1e8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-68a90e5b-d7b0-4406-b3a8-9a29b8d51c04",
+      "inputSha256": "e729400d59e665f7d99402259dd277b0619e81d8d739cdfd40cbdb165484c8c2",
+      "outputSha256": "6ca8fbede23b2f41cdc09e942975302c6b1bb4211540ecd6cfeb17f5ca2e3ac3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "The record presented art. 2.5.7.2 as an archived text without stating that it stopped applying on 11 December 2026.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "applicationUntil 2026-12-11 (exclusive) and HISTORICAL added; proved by the decree of 1 October 2026 (amending article and art. 42) and the new article version.",
+          "resolutionEvidence": [
+            "p-68a90e5bd7b0f406d3a89a29",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d",
+            "p-9642efeb90cb5f3c0ad844b8",
+            "p-5ba1469920d4069f263defc4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor was a generic \"party\", although the act names the authority charged with the assessment.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "VMM named, with the article that gives it the assessment task as evidence.",
+          "resolutionEvidence": [
+            "p-68a90e5bd7b0f406d3a89a29",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d",
+            "p-9642efeb90cb5f3c0ad844b8",
+            "p-5ba1469920d4069f263defc4"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The trigger and the pollutants were not stated as conditions.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added from §§ 1, 2 and 5.",
+          "resolutionEvidence": [
+            "p-68a90e5bd7b0f406d3a89a29",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d",
+            "p-9642efeb90cb5f3c0ad844b8",
+            "p-5ba1469920d4069f263defc4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68a90e5bd7b0f406d3a89a29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77d979216466d4be5f7825f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b841231ef82b75dd3b26f5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-567b2133b12a2204ce04e989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-018674a62175db22b9194c5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9642efeb90cb5f3c0ad844b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ba1469920d4069f263defc4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-73311c40-a167-4769-aec7-9d4ea7c49b2f",
+      "inputSha256": "76167ac352859ae5d7018562eebc65e707bbc8ee5dc616f1a682493156ee7a73",
+      "outputSha256": "ec3f8bdc1f24a651a645e9431fcd19ee268f6e8465a0fb9dd8b2701bedeb4696",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "The record presented art. 2.5.2.2.5 as an archived text without stating that it stopped applying on 11 December 2026.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "applicationUntil 2026-12-11 (exclusive) and HISTORICAL added; proved by the decree of 1 October 2026 (amending article and art. 42) and the new article version.",
+          "resolutionEvidence": [
+            "p-73311c40a16757695ec79d4e",
+            "p-f9043ceaf177874cb2486cca",
+            "p-5f288998137460ca642d8ab5",
+            "p-11f6b2baf54f26195057cd46",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor was a generic \"party\", although the act names the authority charged with the assessment.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "VMM named, with the article that gives it the assessment task as evidence.",
+          "resolutionEvidence": [
+            "p-73311c40a16757695ec79d4e",
+            "p-f9043ceaf177874cb2486cca",
+            "p-5f288998137460ca642d8ab5",
+            "p-11f6b2baf54f26195057cd46",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The trigger stood in the action only, and the fallback for missing data omitted that campaigns had to be held where and when levels were probably highest.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Trigger and full fallback stated as separate conditions.",
+          "resolutionEvidence": [
+            "p-73311c40a16757695ec79d4e",
+            "p-f9043ceaf177874cb2486cca",
+            "p-5f288998137460ca642d8ab5",
+            "p-11f6b2baf54f26195057cd46",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73311c40a16757695ec79d4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9043ceaf177874cb2486cca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f288998137460ca642d8ab5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11f6b2baf54f26195057cd46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-94f3d699-cff0-45df-a662-0277a7c49b2d",
+      "inputSha256": "2c4bc3e0f6dddaa7a8689b69e4d060fe77ab6ed52412a2a33d62b15b56eee0ee",
+      "outputSha256": "c157d6e523d76cb7428cbd2d55a90a09b03cba2b88cba083575eddec473ce420",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "The record presented art. 2.5.2.1.4 as an archived text without stating that it stopped applying on 11 December 2026.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "applicationUntil 2026-12-11 (exclusive) and HISTORICAL added; proved by the decree of 1 October 2026 (amending article and art. 42) and the new article version.",
+          "resolutionEvidence": [
+            "p-94f3d699cff0c5dff6620277",
+            "p-f9043ceaf177874cb2486cca",
+            "p-aa5ab41587dbf7185810b639",
+            "p-b7d74fef301d46d7c72994e2",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record made VMM responsible for air quality management in all zones; the text names no actor for that, and art. 2.5.2.1.3 divides the tasks between VMM and the minister.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The two sentences are kept apart and the division of tasks is explained in the limitations.",
+          "resolutionEvidence": [
+            "p-94f3d699cff0c5dff6620277",
+            "p-f9043ceaf177874cb2486cca",
+            "p-aa5ab41587dbf7185810b639",
+            "p-b7d74fef301d46d7c72994e2",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94f3d699cff0c5dff6620277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9043ceaf177874cb2486cca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa5ab41587dbf7185810b639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7d74fef301d46d7c72994e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-9642efeb-90cb-4f3c-bad8-44b8b8d51c07",
+      "inputSha256": "e2959bd058f4e8b92a5e350480a49b82f6fbe8f4f1651aa3749f381951a45137",
+      "outputSha256": "561541eb9a25492aac193dfd701d7b03f0dddb5e391abc8fa94778c0a8dba850",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "The record presented art. 2.5.7.2 as an archived text without stating that it stopped applying on 11 December 2026.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "applicationUntil 2026-12-11 (exclusive) and HISTORICAL added; proved by the decree of 1 October 2026 (amending article and art. 42) and the new article version.",
+          "resolutionEvidence": [
+            "p-9642efeb90cb5f3c0ad844b8",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor was a generic \"party\", although the act names the authority charged with the assessment.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "VMM named, with the article that gives it the assessment task as evidence.",
+          "resolutionEvidence": [
+            "p-9642efeb90cb5f3c0ad844b8",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The pollutants, the EMEP coordination and the recommendation on divalent mercury were missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added from § 9; the recommendation is marked as not binding.",
+          "resolutionEvidence": [
+            "p-9642efeb90cb5f3c0ad844b8",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The minimum of one station and the resolution for shared stations were merged in one line.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Stated separately.",
+          "resolutionEvidence": [
+            "p-9642efeb90cb5f3c0ad844b8",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9642efeb90cb5f3c0ad844b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77d979216466d4be5f7825f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b841231ef82b75dd3b26f5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-567b2133b12a2204ce04e989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-018674a62175db22b9194c5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-9b3b226d-d85f-4b82-b7c5-c31cb8d51c08",
+      "inputSha256": "ed64852e13e17fe2e78b1d0c2326ac4b229011c9c3c1e5a93f6875b9a5d3d149",
+      "outputSha256": "cc0a0f85afa78b9424566091486571b7f9e1f05fdc5f45eaf54e01b224e1b769",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "The record presented art. 2.5.7.2 as an archived text without stating that it stopped applying on 11 December 2026.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "applicationUntil 2026-12-11 (exclusive) and HISTORICAL added; proved by the decree of 1 October 2026 (amending article and art. 42) and the new article version.",
+          "resolutionEvidence": [
+            "p-9b3b226dd85f0b82e7c5c31c",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d",
+            "p-9642efeb90cb5f3c0ad844b8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor was a generic \"party\", although the act names the authority charged with the assessment.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "VMM named, with the article that gives it the assessment task as evidence.",
+          "resolutionEvidence": [
+            "p-9b3b226dd85f0b82e7c5c31c",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d",
+            "p-9642efeb90cb5f3c0ad844b8"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The pollutants and the examples of other sources were missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added from § 1 and § 11.",
+          "resolutionEvidence": [
+            "p-9b3b226dd85f0b82e7c5c31c",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d",
+            "p-9642efeb90cb5f3c0ad844b8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b3b226dd85f0b82e7c5c31c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77d979216466d4be5f7825f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b841231ef82b75dd3b26f5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-567b2133b12a2204ce04e989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-018674a62175db22b9194c5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9642efeb90cb5f3c0ad844b8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a9fd5158-164d-4a18-a035-893ac9e62d1a",
+      "inputSha256": "1ebdc9e5c91003c5e71dec1c0596e51450bff2784ec877b2edd750534e56020b",
+      "outputSha256": "2ba51742c9338698163f3a53a9ed08776a1954f3c6c6a8886fe9fd360930bf61",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "The record presented art. 2.5.2.1.1 as an archived text without stating that it stopped applying on 11 December 2026.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "applicationUntil 2026-12-11 (exclusive) and HISTORICAL added; proved by the decree of 1 October 2026 (amending article and art. 42) and the new article version.",
+          "resolutionEvidence": [
+            "p-a9fd5158164d1a184035893a",
+            "p-91ed91276f3e9445e55e6270",
+            "p-7d7251b4d8ee484d52e46315",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "\"Party interpreting the scope of the section\" is not in the text.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Stated that the article has no addressee.",
+          "resolutionEvidence": [
+            "p-a9fd5158164d1a184035893a",
+            "p-91ed91276f3e9445e55e6270",
+            "p-7d7251b4d8ee484d52e46315",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a9fd5158164d1a184035893a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91ed91276f3e9445e55e6270",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d7251b4d8ee484d52e46315",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-b1e126b2-7e67-4820-beeb-786fb8d51c06",
+      "inputSha256": "58323d483221674eccb83730fa44de1d37956083fa9797d14bdc63fd36f998cb",
+      "outputSha256": "1a4b1f3890029fcec96d2f477fa82b0cba3edf38935b37c54ab626ab79841f9e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "The record presented art. 2.5.7.2 as an archived text without stating that it stopped applying on 11 December 2026.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "applicationUntil 2026-12-11 (exclusive) and HISTORICAL added; proved by the decree of 1 October 2026 (amending article and art. 42) and the new article version.",
+          "resolutionEvidence": [
+            "p-b1e126b27e67b820ceeb786f",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor was a generic \"party\", although the act names the authority charged with the assessment.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "VMM named, with the article that gives it the assessment task as evidence.",
+          "resolutionEvidence": [
+            "p-b1e126b27e67b820ceeb786f",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The purpose, the six named compounds and the annex reference were missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added from the quoted paragraph.",
+          "resolutionEvidence": [
+            "p-b1e126b27e67b820ceeb786f",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b1e126b27e67b820ceeb786f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77d979216466d4be5f7825f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b841231ef82b75dd3b26f5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-567b2133b12a2204ce04e989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-018674a62175db22b9194c5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c87ef202-e8b4-4b63-aa02-091bc9e62d1b",
+      "inputSha256": "fd7106b1b3c9e0db1a6806116e4550fecbbc45a975ca08447b6e0513852e856d",
+      "outputSha256": "12f88cb5a05914925f29d8ce7ebb2a41882f1c9d787a4ca2247d4716c3039bb0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "The record presented art. 2.5.2.2.3 as an archived text without stating that it stopped applying on 11 December 2026.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "applicationUntil 2026-12-11 (exclusive) and HISTORICAL added; proved by the decree of 1 October 2026 (amending article and art. 42) and the new article version.",
+          "resolutionEvidence": [
+            "p-c87ef202e8b4fb634a02091b",
+            "p-f9043ceaf177874cb2486cca",
+            "p-cccafd86058eee5903f1e9c1",
+            "p-f4f1ec1aadccd6bc5dcb5270",
+            "p-41ec355d33c7820eb041c16b",
+            "p-045547985e3d7e305a6b281d",
+            "p-7e3dba5f1ec56301cf6cc11c",
+            "p-34cb58e4732a81f60046268c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor was a generic \"party\", although the act names the authority charged with the assessment.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "VMM named, with the article that gives it the assessment task as evidence.",
+          "resolutionEvidence": [
+            "p-c87ef202e8b4fb634a02091b",
+            "p-f9043ceaf177874cb2486cca",
+            "p-cccafd86058eee5903f1e9c1",
+            "p-f4f1ec1aadccd6bc5dcb5270",
+            "p-41ec355d33c7820eb041c16b",
+            "p-045547985e3d7e305a6b281d",
+            "p-7e3dba5f1ec56301cf6cc11c",
+            "p-34cb58e4732a81f60046268c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The two cumulative conditions of § 3 were summarised in the action and the conditions list was empty; the pollutants covered were not stated.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each condition stated separately with its own quote; pollutants added from § 1.",
+          "resolutionEvidence": [
+            "p-c87ef202e8b4fb634a02091b",
+            "p-f9043ceaf177874cb2486cca",
+            "p-cccafd86058eee5903f1e9c1",
+            "p-f4f1ec1aadccd6bc5dcb5270",
+            "p-41ec355d33c7820eb041c16b",
+            "p-045547985e3d7e305a6b281d",
+            "p-7e3dba5f1ec56301cf6cc11c",
+            "p-34cb58e4732a81f60046268c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c87ef202e8b4fb634a02091b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9043ceaf177874cb2486cca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cccafd86058eee5903f1e9c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4f1ec1aadccd6bc5dcb5270",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41ec355d33c7820eb041c16b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3dba5f1ec56301cf6cc11c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34cb58e4732a81f60046268c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d2b6ca07-1fde-40c9-a50f-4e97c9e62d0f",
+      "inputSha256": "9c8dc6384dd790efb61885e1a956f50ddda8410911303ca68dfdf7475ed08113",
+      "outputSha256": "5f780826d856077fb6411b2d389f4461acdb2932b4da14448b0e2c2bd28ee65b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The quoted list ended on 11 December 2026 and the record did not say so. From 12 December 2026 compression fittings and technically tight equipment are no longer excluded.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split by period; dates proved by arts. 6 and 100 of the decree of 12 September 2025 and both article versions.",
+          "resolutionEvidence": [
+            "p-d2b6ca071fde00c9550f4e97",
+            "p-29ef62cf009e5fb0154e2a48",
+            "p-a32bfc223e58beb42af41ae2",
+            "p-435db22208bd8b80c6a8ab43",
+            "p-b7d0adeac1d8b24afb47b304",
+            "p-a7197fdedc92d22b81146ef8",
+            "p-631a246605ee14657d65d85c",
+            "p-ceddcd0fffaebd3ffd7df75a",
+            "p-ebf8ca9e3255148ce6f38907"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "\"Party assessing equipment scope\" is not in the text.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The successors name the operator, from art. 4.4.6.2.1, § 1.",
+          "resolutionEvidence": [
+            "p-d2b6ca071fde00c9550f4e97",
+            "p-29ef62cf009e5fb0154e2a48",
+            "p-a32bfc223e58beb42af41ae2",
+            "p-435db22208bd8b80c6a8ab43",
+            "p-b7d0adeac1d8b24afb47b304",
+            "p-a7197fdedc92d22b81146ef8",
+            "p-631a246605ee14657d65d85c",
+            "p-ceddcd0fffaebd3ffd7df75a",
+            "p-ebf8ca9e3255148ce6f38907"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record did not mention that excluded equipment is also left out of the threshold test.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added in both successors from annex 4.4.6, chapter I.",
+          "resolutionEvidence": [
+            "p-d2b6ca071fde00c9550f4e97",
+            "p-29ef62cf009e5fb0154e2a48",
+            "p-a32bfc223e58beb42af41ae2",
+            "p-435db22208bd8b80c6a8ab43",
+            "p-b7d0adeac1d8b24afb47b304",
+            "p-a7197fdedc92d22b81146ef8",
+            "p-631a246605ee14657d65d85c",
+            "p-ceddcd0fffaebd3ffd7df75a",
+            "p-ebf8ca9e3255148ce6f38907"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d2b6ca071fde00c9550f4e97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29ef62cf009e5fb0154e2a48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a32bfc223e58beb42af41ae2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-435db22208bd8b80c6a8ab43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7d0adeac1d8b24afb47b304",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7197fdedc92d22b81146ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-631a246605ee14657d65d85c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ceddcd0fffaebd3ffd7df75a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebf8ca9e3255148ce6f38907",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-625912cd-4b0b-4bbe-b714-0373543b2915",
+        "lk-aa0e8d9d-038d-4a5b-afd1-f018f9518fb5"
+      ]
+    },
+    {
+      "propositionId": "lk-e65287e7-ce3b-4225-b490-9e40b8d51c05",
+      "inputSha256": "c606a1c5674270b1b9d935793543979e9a9dbe2e7ecd7e22d6ecefd04fd97a34",
+      "outputSha256": "6b6931ce5ac4cef48b9257366e04e5acf515bd597d421c27b0300551ad89af9a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "The record presented art. 2.5.7.2 as an archived text without stating that it stopped applying on 11 December 2026.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "applicationUntil 2026-12-11 (exclusive) and HISTORICAL added; proved by the decree of 1 October 2026 (amending article and art. 42) and the new article version.",
+          "resolutionEvidence": [
+            "p-e65287e7ce3b922544909e40",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor was a generic \"party\", although the act names the authority charged with the assessment.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "VMM named, with the article that gives it the assessment task as evidence.",
+          "resolutionEvidence": [
+            "p-e65287e7ce3b922544909e40",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record did not say which pollutants were covered.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Limited to arsenic, cadmium, nickel and benzo(a)pyrene, as § 7 states.",
+          "resolutionEvidence": [
+            "p-e65287e7ce3b922544909e40",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Conditions were empty although the paragraph sets them.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Purpose of the points and the \"only data source\" condition added.",
+          "resolutionEvidence": [
+            "p-e65287e7ce3b922544909e40",
+            "p-77d979216466d4be5f7825f1",
+            "p-6b841231ef82b75dd3b26f5c",
+            "p-567b2133b12a2204ce04e989",
+            "p-018674a62175db22b9194c5e",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e65287e7ce3b922544909e40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77d979216466d4be5f7825f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b841231ef82b75dd3b26f5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-567b2133b12a2204ce04e989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-018674a62175db22b9194c5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-a7c287c8-9934-45f4-bd6c-5e0272e0fcc3 and validate.history fr-40d29a44-cfb1-4eb9-94e8-425247965305",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Corrects records that quote Flemish article versions ending in December 2026. Drafted by subagents of this session after reading both versions; each new digest needs an independent review."
+}

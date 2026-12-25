@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-d5ea6a0e-99ca-43e0-99b4-65b026e43c7e",
   "kind": "obligation",
   "title": "VLAREM II art. 4.2.8.1.1 §§ 1-4 and 6: in a municipality with a definitive zoning plan, domestic wastewater discharged by a classified installation in an outlying area to be optimised individually or collectively (individueel or collectief te optimaliseren buitengebied) must meet pH 6.5-9, BOD5 at most 25 mg/l, suspended solids at most 60 mg/l, no hazardous substances above ten times the classification criterion, no floating layer, and a leak-tight, stable, durable and corrosion-resistant installation; in areas to be optimised individually an individual treatment plant (IBA) sized to the connected population equivalents with at least 90% BOD and 70% suspended-solids removal is deemed compliant; in areas to be optimised collectively an individual pre-treatment installation built and run under the code of good practice is deemed compliant",
@@ -136,18 +136,10 @@
     "The hazardous-substance criterion refers to annex 2.3.1, art. 3 (surface-water quality standards), not proposed here. Product certification rules for IBAs and the municipal zoning plans themselves were not read.",
     "Art. 4.2.8.1.1 is in part 4, which applies to classified installations. Under art. 4.2.1.1 (version from 8 April 2025) the conditions for domestic wastewater from dwellings and for other domestic wastewater up to 600 m3 per year are in part 6, not here. The second paragraph of § 4 and § 5 are not restated: wastewater from more than ten temporary sanitary units placed in the open air at a publicly accessible facility must be treated by an individual treatment plant; and whether a pre-treatment installation must be disconnected depends on the drainage situation and the treatment technology.",
     "Archived VLAREM II consolidation (Codex Vlaanderen open data) only; passages carry no version ID. The quoted article versions are marked as applying from the date in their heading with no recorded end in the archived table of contents, but force on 9 December 2026, later amendments (several VLAREM II provisions change from 11 December 2026) and the authentic Belgian Official Gazette text were not verified.",
+    "LR5 improvement 2026-12-24: split into lk-9c6ff593-9532-43fa-ae55-42384157b4a2 (§§ 1, 2 and 4, now with the other-harmful-substances prohibition, the § 4 second paragraph and the part 6 carve-out), lk-d2c91f5b-31db-4825-bc92-b1753fe9ec22 (§ 3) and lk-45a1ce95-9c9f-43d9-a61b-7a36cf24d5bf (§ 6, with § 5); this record keeps its original text, evidence and history and is no longer the current statement.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish absence of conditions. No executable rule and no legal advice."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "0959bfb2449ede11b8110c287492226889dd5a057376450baee7796937eb14d8",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 4.2.8.1.1 was read in full (§§ 1 to 6) with arts. 4.2.1.1 and 4.2.1.3, and every claim has a quote that says it; the wording (areas to be optimised, not optimised areas), the actor (classified installations), the disinfection condition and the limitation on §§ 4 and 5 and on part 6 were corrected at this review. No later version of the quoted articles is in the saved consolidation. It applies to a construction or field-service company that operates a classified site in such an area or installs individual treatment plants. On the merge with the concurrent Opus review the deemed compliance of § 4, first paragraph was added as an exception with its quote (e7), as Opus had done."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
@@ -167,5 +159,14 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
     }
-  ]
+  ],
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining paragraphs of art. 4.2.8.1.1 with distinct triggers (§ 1 conditions with the §§ 2 and 4 deemed-compliance rules; § 3 timing for installations permitted before the definitive zoning plan; § 6 disconnection); an Opus initial review (claude-w25-rev-b, package lp-99609775e3a39bb3b04a4f18) asked for a split and a GPT-6.2 review found omissions now stated in the successors. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-9c6ff593-9532-43fa-ae55-42384157b4a2",
+      "lk-d2c91f5b-31db-4825-bc92-b1753fe9ec22",
+      "lk-45a1ce95-9c9f-43d9-a61b-7a36cf24d5bf"
+    ]
+  }
 }

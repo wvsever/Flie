@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-b9ab44fa-4a51-4b0d-9790-adfd8ae4279a",
   "kind": "financial",
-  "title": "Combined regional and municipal EPB sanctions",
+  "title": "Combined regional and municipal EPB sanctions (art. 13.4.6 § 2), whose referenced municipal provisions have no current text in the archive",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
   "evidence": [
@@ -15,6 +15,26 @@
       "versionStart": "2023-12-17",
       "versionEnd": "",
       "quote": "§ 2. In afwijking van § 1 zal het VEKA indien uit de EPB-aangifte blijkt dat zowel aan de EPB-eisen, vermeld in artikel 11.1.1, § 1, als de EPB-eisen, vermeld in § 1/1, niet is voldaan, de sancties, vermeld in § 1, eerste lid, 1°, wat betreft het K-peil, en § 1, eerste lid, 2° en 15°, enkel opleggen wanneer de gemeente niet binnen één jaar na het indienen van de EPB-aangifte is overgegaan tot het sanctioneren van de aangifteplichtige op grond van artikel 13.6.1, § 1. Deze sanctie wordt door het VEKA vermeerderd met de sanctie, vermeld in artikel 13.6.1, § 1, eerste lid. De maximale boete bedraagt 25 euro per m3 nieuw gecreëerd beschermd volume."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-cb757de971148096687e75a3",
+      "versionId": "1312313",
+      "versionStart": "2017-03-30",
+      "versionEnd": "",
+      "quote": "..."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-b711e41ae1517a940d4c4f17",
+      "versionId": "1312295",
+      "versionStart": "2017-03-30",
+      "versionEnd": "",
+      "quote": "§ 1. De Vlaamse Regering bepaalt de EPB-eisen waaraan gebouwen moeten voldoen waarvoor een aanvraag tot het verkrijgen van een de omgevingsvergunning voor stedenbouwkundige handelingen, als vermeld in artikel 4.2.1, 1°, 6° en 7°, van de Vlaamse Codex Ruimtelijke Ordening van 15 mei 2009, wordt ingediend."
     }
   ],
   "actor": {
@@ -22,13 +42,17 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Where both regional and additional municipal EPB requirements are unmet, VEKA imposes specified sanctions only if municipality has not sanctioned declarant under article 13.6.1 §1 within one year; VEKA adds specified municipal sanction.",
+    "text": "Art. 13.4.6 § 2 provides that, where the EPB declaration shows that both the EPB requirements of art. 11.1.1 § 1 and the requirements of § 1/1 are not met, VEKA imposes the specified sanctions only if the municipality has not sanctioned the declarant under art. 13.6.1 § 1 within one year, and adds the sanction of art. 13.6.1 § 1, first paragraph. On the archived text in force this mechanism cannot be applied: see the condition below. Do not present a municipal EPB sanction or this derogation as current law.",
     "evidenceIds": ["e1"]
   },
   "conditions": [
     {
       "text": "Both sets of EPB requirements not met according to EPB declaration; specified sanctions under article 13.4.6 §2.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "In the archived Codex text in force, art. 11.1.1 (version 1312295, from 30 March 2017) contains only §§ 1 and 2 and no § 1/1, and art. 13.6.1 (version 1312313, from 30 March 2017) reads only \"...\". The stricter municipal requirements and the municipal sanction that § 2 presupposes therefore have no identifiable current basis on the archived text, and whether § 2 still has any field of application is UNKNOWN.",
+      "evidenceIds": ["e2", "e3"]
     }
   ],
   "exceptions": [],
@@ -46,16 +70,9 @@
   ],
   "limitations": [
     "Article 13.4.6 §2. Verify all referenced sanction categories and calculation; not a universal EPB fine cap.",
+    "The amending act that removed art. 11.1.1 § 1/1 and the text of art. 13.6.1 is not archived, and no earlier version of either article is archived; art. 11.1.14 § 2 still refers to art. 11.1.1 § 1/1. The status of stricter municipal EPB requirements and sanctions stays UNKNOWN until that history is archived.",
+    "LR5 improvement 2026-12-24: two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-feccf9c63ed91fe97fce590b) (finding f1, MAJOR CURRENCY in both) found the record presented § 2 as operative although the provisions it depends on have no current text; added the dependency on arts. 11.1.1 and 13.6.1 with evidence and marked the operative effect UNKNOWN.",
     "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-4819b631-7f3c-4896-8dbc-69b6f477665c",
-    "propositionSha256": "38f499176c574f85d2179b685603ef1ef8ee6044c2cb7779b4bc6cd871865f8e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 13.4.6 §§ 1 and 2 of the Energy Decree were read and § 2 is quoted and stated correctly, including the EUR 25 per m3 cap for this case. The fines fall on the EPB declarant, so it concerns a company running Flie where it is the declarant, and fits the EPB entry."
-  }
+  "review": null
 }

@@ -25,6 +25,7 @@ const CONTAINER: SitePermit = {
   gipodReference: null,
   gipodRequestedOn: null,
   gipodEnteredOn: null,
+  hasFile: false,
   version: 1,
 };
 

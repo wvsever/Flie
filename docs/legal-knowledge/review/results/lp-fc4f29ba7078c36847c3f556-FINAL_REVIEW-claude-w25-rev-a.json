@@ -1,0 +1,977 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fc4f29ba7078c36847c3f556",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+  "startedAt": "2026-12-25T01:58:24Z",
+  "completedAt": "2026-12-25T02:08:54Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "mvp-contractor-information-sheet",
+      "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    },
+    {
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-housing-codex-decree-2020-07-17",
+      "sourceSha256": "a3643875e10cbe56d973c420885d2429673f37b10875a6eda0eb36cf8e830a96"
+    },
+    {
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    },
+    {
+      "sourceId": "flemish-residential-renovation-obligation",
+      "sourceSha256": "49aa405d457ae94413a40f5a959456608bf5f8a341ee4759234c17184374998b"
+    },
+    {
+      "sourceId": "flemish-nonresidential-renovation-obligation",
+      "sourceSha256": "0a3d9dbb026f62887f7e9abd369e3acc381bbca8f4809bafe35cb903f51a2ac0"
+    }
+  ],
+  "assigned": [
+    "lk-248bae32-d392-497a-93cd-dc58f5b93b01",
+    "lk-2de4929c-60ee-41dc-b2c1-3f96533ea18c",
+    "lk-489c04b5-e517-4cd7-a846-e29697b65566",
+    "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9",
+    "lk-539fb210-c6d8-4956-a3f0-921d3d10f745",
+    "lk-569426d0-fbf2-41a5-bfa5-f1666a09e5e7",
+    "lk-7bfcc303-f178-4180-a70f-15952a771642",
+    "lk-969239e1-8e6c-4c6d-b8e3-3c53999f33ae",
+    "lk-b3e10850-1e86-4507-9592-ef5c529acf85",
+    "lk-c984fa50-667c-4e0b-946f-f8813a9f7a06",
+    "lk-d88df858-7265-44d8-bf92-d9a2af248217",
+    "lk-ebb0a008-8d96-4223-866c-79e67f86cb91"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-248bae32-d392-497a-93cd-dc58f5b93b01",
+      "inputSha256": "3da17213016af6d9de71d21ef17432e9818eca6f87bd048b72b236b07c7d158f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "The record repeats the sheet's footnote 5 that an (additional) floor insulation layer below the minimum Rd \"komt wel in aanmerking voor MVL\" without condition and says the legal basis of Mijn VerbouwLening was not read. The binding basis is archived in the same instrument: Energiebesluit art. 7.9.2/0/12 (version 1535839 from 1 January 2026; same text in the Codex version valid on 7 January 2027) grants the verbouwlening for 1° the categories of works of Besluit Vlaamse Codex Wonen art. 5.189, § 2, first paragraph, 1° to 6° (whose insulation items carry the art. 6.4.1/1 criteria) and for 5° \"de plaatsing door een aannemer van bijkomende isolatie om te komen tot de minimale warmteweerstand Rd, vermeld in artikel 6.4.1/1, §1, eerste lid, 5°\". An extra layer below the minimum thus counts for the loan only when placed by a contractor and bringing the element to the minimum Rd; the sheet's unconditional reading goes beyond the binding text. The same article's last paragraph also lets related works count for the loan when the applicant shows the element already meets the insulation level, which differs from the sheet's \"only with sufficient new insulation\". Binding text leads; this conflict must be stated, not left as unread guidance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e91"],
+          "missingSource": "Energiebesluit art. 7.9.2/0/12 (flemish-energy-decree-2010 p-b8964b8e3f7dc529049cf371 and p-f207a6a863ab948fe1dcd86f; flemish-energy-decree-2010-codex-2027-01-07 p-77222a28c81c9cf7420abd61) is archived but not cited",
+          "proposedCorrection": "Cite art. 7.9.2/0/12, first paragraph, 1° and 5° and its last paragraph; state that for MVL an additional floor layer counts only if placed by a contractor to reach the minimum Rd of art. 6.4.1/1, § 1, first paragraph, 5°, and that related works also count where the element already meets the insulation level; keep the sheet's footnote 5 as guidance that is broader than the binding text and drop the limitation that the MVL basis was not read (or narrow it to any ministerial rules not searched).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ac06c04c5e6d20a8f4c55e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a9de43adb7ae662175dc82e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a736bdfcb1d95dad4cb74267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 7.9.2/0/12, first and later paragraphs (version 1535839 from 1 January 2026): verbouwlening investments, including 5° additional insulation to reach the minimum Rd"
+        },
+        {
+          "passageId": "p-f207a6a863ab948fe1dcd86f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 7.9.2/0/12, last paragraph: related works for the verbouwlening, with the alternative proof that the element already meets the insulation level"
+        },
+        {
+          "passageId": "p-77222a28c81c9cf7420abd61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex text valid on 7 January 2027, art. 7.9.2/0/12 (version from 1 January 2027): same 1° and 5°"
+        },
+        {
+          "passageId": "p-99c7033e1d61918d21fdaeac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex text valid on 7 January 2027, art. 7.9.2/0/12, related-works paragraph"
+        }
+      ],
+      "unreadSources": [
+        "STS 71-1 (not archived; cavity-filling technical specification referred to by the sheet and by art. 6.4.1/1, § 1, 2°)",
+        "Ministerial rules, if any, on the verbouwlening technical conditions (not searched beyond Energiebesluit art. 7.9.2/0/12 and Besluit Vlaamse Codex Wonen art. 5.189)"
+      ],
+      "attestation": {
+        "propositionSha256": "3da17213016af6d9de71d21ef17432e9818eca6f87bd048b72b236b07c7d158f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors placing floor insulation for clients applying for Mijn VerbouwPremie or Mijn VerbouwLening in Flanders; the record states eligibility guidance, not a duty.",
+        "blind": true
+      },
+      "notes": "Sheet (all 9 pages) read in full; Rd ≥ 2 m²K/W, intermediate floors and floor covering exclusions, recommended invoice data and footnote 5 quoted correctly; MVP side matches art. 6.4.1/1, § 1, 5° and art. 5.189, § 2, 4°, a). No duplicate ACTIVE record found. Open: MVL binding basis (art. 7.9.2/0/12) omitted."
+    },
+    {
+      "propositionId": "lk-2de4929c-60ee-41dc-b2c1-3f96533ea18c",
+      "inputSha256": "bc66474fe1dcb66421888fee193935d67ac182b1068f942946aeedb12679bb5d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "The record repeats the sheet's footnote 5 that an (additional) roof or attic-floor insulation layer below the minimum Rd \"komt wel in aanmerking voor MVL\" without condition and says the legal basis of Mijn VerbouwLening was not read. The binding basis is archived in the same instrument: Energiebesluit art. 7.9.2/0/12 (version 1535839 from 1 January 2026; same text in the Codex version valid on 7 January 2027) grants the verbouwlening for 1° the categories of works of Besluit Vlaamse Codex Wonen art. 5.189, § 2, first paragraph, 1° to 6° (whose insulation items carry the art. 6.4.1/1 criteria) and for 5° \"de plaatsing door een aannemer van bijkomende isolatie om te komen tot de minimale warmteweerstand Rd, vermeld in artikel 6.4.1/1, §1, eerste lid, 1°\". An extra layer below the minimum thus counts for the loan only when placed by a contractor and bringing the element to the minimum Rd; the sheet's unconditional reading goes beyond the binding text. The same article's last paragraph also lets related works count for the loan when the applicant shows the element already meets the insulation level, which differs from the sheet's \"only with sufficient new insulation\". Binding text leads; this conflict must be stated, not left as unread guidance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e91"],
+          "missingSource": "Energiebesluit art. 7.9.2/0/12 (flemish-energy-decree-2010 p-b8964b8e3f7dc529049cf371 and p-f207a6a863ab948fe1dcd86f; flemish-energy-decree-2010-codex-2027-01-07 p-77222a28c81c9cf7420abd61) is archived but not cited",
+          "proposedCorrection": "Cite art. 7.9.2/0/12, first paragraph, 1° and 5° and its last paragraph; state that for MVL an additional roof or attic-floor layer counts only if placed by a contractor to reach the minimum Rd of art. 6.4.1/1, § 1, first paragraph, 1°, and that related works also count where the element already meets the insulation level; keep the sheet's footnote 5 as guidance that is broader than the binding text and drop the limitation that the MVL basis was not read (or narrow it to any ministerial rules not searched).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The title and conditions state that roof windows and domes need Ug ≤ 1.0 W/m²K \"for an MVP application only\", following the sheet's footnote 3, and treat MVL as guidance only. Energiebesluit art. 7.9.2/0/12, first paragraph, 1° grants the verbouwlening for the categories of works of Besluit Vlaamse Codex Wonen art. 5.189, § 2, first paragraph, 1° to 6°, and art. 5.189, § 2, 1°, f) lists roof penetrations with \"de lichtkoepels die voorzien zijn van glas met een warmtegeleidingscoëfficiënt (Ug) van maximaal 1,0 W/m2K\"; art. 5.189, § 2 also states that works 1° to 6° qualify for a verbouwlening. On the binding text the dome glass requirement therefore also applies to MVL; the sheet's footnote conflicts with the instrument, which is the default (D-047877e9 / Q-e694eb3e).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e90", "e14"],
+          "proposedCorrection": "Drop \"for an MVP application only\" from the title and quantities as a statement of law; state that the binding list of works (art. 5.189, § 2, 1°, f), applied to the loan by art. 7.9.2/0/12, 1°) sets Ug ≤ 1.0 W/m²K for roof domes for both MVP and MVL, record the sheet's footnote 3 as guidance that conflicts with it, and note that the grammatical reach of the Ug condition to roof windows (dak(vlak)ramen) is not explicit in the binding text.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-80f5a5893488f50f5bd450a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2357d544a5344ba4f15db658",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3152aadb08aa2a25ed353ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c948d8513502838dffde146",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-617bd647639864e56b3e205a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a9de43adb7ae662175dc82e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a736bdfcb1d95dad4cb74267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e6b034a182ec8b5277bc78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 7.9.2/0/12, first and later paragraphs (version 1535839 from 1 January 2026): verbouwlening investments, including 5° additional insulation to reach the minimum Rd"
+        },
+        {
+          "passageId": "p-f207a6a863ab948fe1dcd86f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 7.9.2/0/12, last paragraph: related works for the verbouwlening, with the alternative proof that the element already meets the insulation level"
+        },
+        {
+          "passageId": "p-77222a28c81c9cf7420abd61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex text valid on 7 January 2027, art. 7.9.2/0/12 (version from 1 January 2027): same 1° and 5°"
+        },
+        {
+          "passageId": "p-99c7033e1d61918d21fdaeac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex text valid on 7 January 2027, art. 7.9.2/0/12, related-works paragraph"
+        },
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Besluit Vlaamse Codex Wonen art. 5.189, § 2, last paragraphs: works 1° to 6° qualify for a verbouwlening under art. 5.162/1"
+        }
+      ],
+      "unreadSources": [
+        "STS 71-1 (not archived; cavity-filling technical specification referred to by the sheet and by art. 6.4.1/1, § 1, 2°)",
+        "Ministerial rules, if any, on the verbouwlening technical conditions (not searched beyond Energiebesluit art. 7.9.2/0/12 and Besluit Vlaamse Codex Wonen art. 5.189)"
+      ],
+      "attestation": {
+        "propositionSha256": "bc66474fe1dcb66421888fee193935d67ac182b1068f942946aeedb12679bb5d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Roofing and insulation contractors whose clients apply for Mijn VerbouwPremie or Mijn VerbouwLening in Flanders; eligibility guidance, not a duty.",
+        "blind": true
+      },
+      "notes": "Rd ≥ 4.5 m²K/W, the exclusion list and footnotes verified against the sheet and art. 6.4.1/1, § 1, 1° and art. 5.189, § 2, 1°. Minor: the sheet also excludes attic-floor insulation after insulating the pitched roof of the same space (and vice versa) and cleaning/coating of roofing; the exclusion list is not marked as non-exhaustive. Open: MVL binding basis and the MVP-only Ug reading."
+    },
+    {
+      "propositionId": "lk-489c04b5-e517-4cd7-a846-e29697b65566",
+      "inputSha256": "65985fd50754f41137fe8bd557d7be94248630b6205f8cd938d3362adac57493",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dd45628cdc4da693260935df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35d1243f066e3dcfd751ce15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b134a154a60949b85135934a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16da8dfe6a2187ba8f4ebe7b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "65985fd50754f41137fe8bd557d7be94248630b6205f8cd938d3362adac57493",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns sellers, transferors, drafters of private agreements and notaries of Flemish buildings; a construction company is affected only when it transfers its own building, as the record states.",
+        "blind": true
+      },
+      "notes": "Page passages quoted correctly; Energiedecreet art. 11.2/2.1, § 2 (only archived version 1540861 from 1 September 2026, read in full with § 1) states the three mention duties with no label condition, as recorded. The record now keeps only the page's narrower reading and points to the binding records lk-d8bb8f66, lk-4c18fbe1 and lk-d22ccca8; not a duplicate of them (authority-conflict record)."
+    },
+    {
+      "propositionId": "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9",
+      "inputSha256": "1aa8f2d583e9c6a820eb078d96d755c346dd7ab5c882cb6c156a048631e139ce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2286f920123cdf9e84c80d17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97b8ed07513f240381bd16ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4fb9bcddce4c29428722c59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bba655b0097d1c45c42cadb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0839ea832fcea1d7cb933ae0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b72bf2cd0ac65920ce121f8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59037c7db77b41b2e0fd59ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f10201bb899e21e460807169",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.1, § 1 read for the parallel non-residential path"
+        }
+      ],
+      "unreadSources": [],
+      "dependencyDigests": {
+        "lk-f84eb84a-d1ce-454f-93b0-032a3184e8b3": "1e9deb0703a6219af6225796d68ea491dcf531cc88de56f18e1083a0320f7388"
+      },
+      "attestation": {
+        "propositionSha256": "1aa8f2d583e9c6a820eb078d96d755c346dd7ab5c882cb6c156a048631e139ce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Owners, building-right holders and long leaseholders of Flemish residential units acquired by deed from 2028; relevant to renovation contractors as context only.",
+        "blind": true
+      },
+      "notes": "Art. 9.3.4 (version 1546005 from 1 September 2026; no future version archived) and the Codex text valid on 7 January 2027 both list 2° to 5° as quoted; art. 9.3.6 actor; exemptions of art. 9.3.5 referred to lk-adc709ec. The coalition-agreement abolition is correctly held as an announcement on a guidance page; no archived instrument abolishes the steps. Dependency lk-f84eb84a read; digest computed with legal-review.py proposition_digest."
+    },
+    {
+      "propositionId": "lk-539fb210-c6d8-4956-a3f0-921d3d10f745",
+      "inputSha256": "829ce0332936987922e806fdd5ec98ff211ae3981eb940960ab55f7a5da70386",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [],
+      "successorIds": [
+        "lk-2de4929c-60ee-41dc-b2c1-3f96533ea18c",
+        "lk-d88df858-7265-44d8-bf92-d9a2af248217",
+        "lk-248bae32-d392-497a-93cd-dc58f5b93b01"
+      ],
+      "passages": [
+        {
+          "passageId": "p-80f5a5893488f50f5bd450a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2357d544a5344ba4f15db658",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3152aadb08aa2a25ed353ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c948d8513502838dffde146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ac06c04c5e6d20a8f4c55e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a9de43adb7ae662175dc82e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e6b034a182ec8b5277bc78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Historical record kept with lifecycle SPLIT (compound sheet record split per work category); original text and history preserved; every successor exists and carries a SPLIT_FROM edge to this record. Not current; the successors carry the rules."
+    },
+    {
+      "propositionId": "lk-569426d0-fbf2-41a5-bfa5-f1666a09e5e7",
+      "inputSha256": "f4cb4353925f2fcfcf88e9ac372858da4ebbaed7f9c7f2e732e92cca710fe0ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says \"no legal instrument read addresses\" declaratory deeds. The Energiebesluit does address them, but only for the EPC duties: art. 9.2.5/0 (residential, arts. 9.2.3 and 9.2.3/1) and art. 9.2.10/0 (non-residential, arts. 9.2.8 and 9.2.8/1) state that those duties do not apply to \"authentieke akten met een declaratieve werking\". The renovation-obligation chapter (arts. 9.3.1 to 9.3.3, versions from 1 September 2026) has no such exception, so the page's statement has no express counterpart in the binding renovation text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the sentence with: the Energiebesluit excludes declaratory deeds expressly only from the EPC duties (arts. 9.2.5/0 and 9.2.10/0, see lk-a0c9d1f0); arts. 9.3.1 to 9.3.3 contain no such exception and name only the listed transactions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a9214ca26b4ce482ab2913d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-449b15b4d242690870e003f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2f308e27cda6bcac8716eac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8631ffa049d7bd30de2feea5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.2.10/0: declaratory deeds excluded from the non-residential EPC duties only"
+        },
+        {
+          "passageId": "p-b6093259f681a8528336ec55",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.2.5/0: same for residential EPC duties"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.1, § 1: qualifying transactions, no declaratory-deed exception"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f4cb4353925f2fcfcf88e9ac372858da4ebbaed7f9c7f2e732e92cca710fe0ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Parties to notarial deeds on Flemish non-residential buildings; a construction company is concerned only for its own buildings; guidance reading only.",
+        "blind": true
+      },
+      "notes": "Non-residential page read in full; the quoted table row is exact. Circular OMG/VEKA 2022/1 (both archived files) has no text on declaratory deeds. Stated as guidance, not law. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-7bfcc303-f178-4180-a70f-15952a771642",
+      "inputSha256": "462ffde666c81a79c464a4fb115648a1024391bb51d45d03951d5e74df52fef8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1dec4f426eea355038b59452",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dda06e328736e0f20ec97cec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3db2f3bea7950706818ca601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b75e7832d44e4e17136701f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8c22825c5901228700013bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb395840a5aba82816657dca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dee4fb58c51edc71683b352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc021088388a47010cf84a45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "462ffde666c81a79c464a4fb115648a1024391bb51d45d03951d5e74df52fef8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Investors (including installers' clients) applying for the art. 6.4.1/1/5 control-device premium paid by the distribution system operator; historical premium for 2021-2024 investments.",
+        "blind": true
+      },
+      "notes": "Art. 15 of the decree of 4 February 2022 and art. 50, 2° read in the archived Justel text; Energiebesluit art. 6.4.1/1/5 (version 1454224 from 10 September 2022, unchanged in the Codex text valid on 7 January 2027) keeps the 24-month window and the 2021-2024 investment limit. Art. 6.4.1/6, § 5 (current and 2027 versions) does not change this. Amendment-provenance record linked by AMENDS to lk-c8c22825; not a duplicate."
+    },
+    {
+      "propositionId": "lk-969239e1-8e6c-4c6d-b8e3-3c53999f33ae",
+      "inputSha256": "5a85f7e9d79843af924dd804dfa156d97f746e1fc603ba273b64e74379db4b8f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [],
+      "successorIds": [
+        "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9",
+        "lk-b3e10850-1e86-4507-9592-ef5c529acf85"
+      ],
+      "passages": [
+        {
+          "passageId": "p-2bba655b0097d1c45c42cadb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0839ea832fcea1d7cb933ae0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b72bf2cd0ac65920ce121f8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bada4b7a72658ea28c8fb03",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Historical record kept with lifecycle SPLIT (compound guidance record split into the art. 9.3.4 label path and the 2030 housing-quality standard); original text and history preserved; every successor exists and carries a SPLIT_FROM edge to this record. Not current; the successors carry the rules."
+    },
+    {
+      "propositionId": "lk-b3e10850-1e86-4507-9592-ef5c529acf85",
+      "inputSha256": "f030dac2277e4a690fffd595d321a0e5fd67c571d021a5f1a72e7479b1b224e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the implementing standard was not found \"by a text search\" of the Besluit Vlaamse Codex Wonen van 2021. Art. 3.2, § 1 of that decision (version 1492169 from 8 January 2024) places the requirements and standards of Codex art. 3.1, § 1 in the technical-report models of annexes 4, 5, 6 and 6/2, and the archived JSON holds only the headings of those annexes, not their content. The reason the standard stays UNKNOWN is therefore that the annexes are not archived as text, not only that a search found nothing.",
+          "resolution": "OPEN",
+          "missingSource": "Besluit Vlaamse Codex Wonen van 2021, annexes 4, 5, 6 and 6/2 (technical reports) as in force from 1 January 2030",
+          "proposedCorrection": "Add that art. 3.2, § 1 refers the housing-quality requirements to annexes 4, 5, 6 and 6/2, whose content is not archived, and add those annexes to the missing sources.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0839ea832fcea1d7cb933ae0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b72bf2cd0ac65920ce121f8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bada4b7a72658ea28c8fb03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dcdf3bb004b6f5df79688c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b64f0318bac36632bc802ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f836da164f9fd78601631ba5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-168c7aad89765149216a2979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6533cc508f485300f216e642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6baa153717191771d7f9b5ac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Besluit Vlaamse Codex Wonen art. 3.2, § 1: requirements set in annexes 4, 5, 6 and 6/2"
+        }
+      ],
+      "unreadSources": [
+        "Besluit Vlaamse Codex Wonen van 2021, annexes 4, 5, 6 and 6/2 (only headings archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f030dac2277e4a690fffd595d321a0e5fd67c571d021a5f1a72e7479b1b224e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Landlords of Flemish dwellings; relevant to renovation contractors only as context; content of the 2030 standard kept UNKNOWN.",
+        "blind": true
+      },
+      "notes": "Codex Wonen art. 3.1 (version 1540975 from 30 March 2026) read in full: § 1, 9° and the heritage derogation in § 3 quoted correctly; the page's 2030 date and label path are kept as guidance and UNKNOWN in law. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-c984fa50-667c-4e0b-946f-f8813a9f7a06",
+      "inputSha256": "d36e640042645d834ecdff4f1c594a9c04d524859051215d623a6e78dd91446a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3cf81c80075861fa8b37649b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dec4f426eea355038b59452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dda06e328736e0f20ec97cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7789b74068464c27b073368",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4392e24cce9dc9abb9732827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-557acfb0c41390f261f225fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f36d55dfde4a6ae2872574a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd23119c211f2b63494b31fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4577b1a19432b7e0c57f1fbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ede9f1f7c2dd305722d99ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30158154461be38e14223f34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac55ea6b76eaaa0d60342e72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dee4fb58c51edc71683b352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc021088388a47010cf84a45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d36e640042645d834ecdff4f1c594a9c04d524859051215d623a6e78dd91446a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applicants for the art. 6.4.1/1/4 thorough-renovation (label) premium paid by the distribution system operator; relevant to renovation contractors as client context.",
+        "blind": true
+      },
+      "notes": "Art. 14, 1° and art. 50, 2° read in the Justel text; Energiebesluit art. 6.4.1/1/4 (version 1536094 from 1 January 2026, read §§ 1-5; same in the Codex text valid on 7 January 2027): § 1, fifth paragraph and § 1, second paragraph, 1° as quoted; § 5 cut-off of 30 June 2026 stated and its interaction left open, which is accurate. The renumbering from \"vierde lid\" to \"derde lid\" is noted. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-d88df858-7265-44d8-bf92-d9a2af248217",
+      "inputSha256": "378b0c9eb390b0b7dbd02c884ec3f5f46b4c58fc0da74c649ab656f8aeafc2fd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The record repeats the sheet's footnote 5 that an (additional) outer-wall (inside or outside) insulation layer below the minimum Rd \"komt wel in aanmerking voor MVL\" without condition and says the legal basis of Mijn VerbouwLening was not read. The binding basis is archived in the same instrument: Energiebesluit art. 7.9.2/0/12 (version 1535839 from 1 January 2026; same text in the Codex version valid on 7 January 2027) grants the verbouwlening for 1° the categories of works of Besluit Vlaamse Codex Wonen art. 5.189, § 2, first paragraph, 1° to 6° (whose insulation items carry the art. 6.4.1/1 criteria) and for 5° \"de plaatsing door een aannemer van bijkomende isolatie om te komen tot de minimale warmteweerstand Rd, vermeld in artikel 6.4.1/1, §1, eerste lid, 3° and 4° (cavity filling, 2°, is not named)\". An extra layer below the minimum thus counts for the loan only when placed by a contractor and bringing the element to the minimum Rd; the sheet's unconditional reading goes beyond the binding text. The same article's last paragraph also lets related works count for the loan when the applicant shows the element already meets the insulation level, which differs from the sheet's \"only with sufficient new insulation\". Binding text leads; this conflict must be stated, not left as unread guidance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e91", "e6"],
+          "missingSource": "Energiebesluit art. 7.9.2/0/12 (flemish-energy-decree-2010 p-b8964b8e3f7dc529049cf371 and p-f207a6a863ab948fe1dcd86f; flemish-energy-decree-2010-codex-2027-01-07 p-77222a28c81c9cf7420abd61) is archived but not cited",
+          "proposedCorrection": "Cite art. 7.9.2/0/12, first paragraph, 1° and 5° and its last paragraph; state that for MVL an additional outer-wall (inside or outside) layer counts only if placed by a contractor to reach the minimum Rd of art. 6.4.1/1, § 1, first paragraph, 3° and 4° (cavity filling, 2°, is not named), and that related works also count where the element already meets the insulation level; keep the sheet's footnote 5 as guidance that is broader than the binding text and drop the limitation that the MVL basis was not read (or narrow it to any ministerial rules not searched).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2357d544a5344ba4f15db658",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3152aadb08aa2a25ed353ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c948d8513502838dffde146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ac06c04c5e6d20a8f4c55e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a9de43adb7ae662175dc82e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a736bdfcb1d95dad4cb74267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e6b034a182ec8b5277bc78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 7.9.2/0/12, first and later paragraphs (version 1535839 from 1 January 2026): verbouwlening investments, including 5° additional insulation to reach the minimum Rd"
+        },
+        {
+          "passageId": "p-f207a6a863ab948fe1dcd86f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 7.9.2/0/12, last paragraph: related works for the verbouwlening, with the alternative proof that the element already meets the insulation level"
+        },
+        {
+          "passageId": "p-77222a28c81c9cf7420abd61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex text valid on 7 January 2027, art. 7.9.2/0/12 (version from 1 January 2027): same 1° and 5°"
+        },
+        {
+          "passageId": "p-99c7033e1d61918d21fdaeac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex text valid on 7 January 2027, art. 7.9.2/0/12, related-works paragraph"
+        },
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Besluit Vlaamse Codex Wonen art. 5.189, § 2, last paragraphs: works 1° to 6° qualify for a verbouwlening under art. 5.162/1"
+        }
+      ],
+      "unreadSources": [
+        "STS 71-1 (not archived; cavity-filling technical specification referred to by the sheet and by art. 6.4.1/1, § 1, 2°)",
+        "Ministerial rules, if any, on the verbouwlening technical conditions (not searched beyond Energiebesluit art. 7.9.2/0/12 and Besluit Vlaamse Codex Wonen art. 5.189)",
+        "Energiebesluit art. 8.5.1, § 1, 8° (competence certificate, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "378b0c9eb390b0b7dbd02c884ec3f5f46b4c58fc0da74c649ab656f8aeafc2fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors insulating outer walls for clients applying for Mijn VerbouwPremie or Mijn VerbouwLening in Flanders; eligibility guidance, not a duty.",
+        "blind": true
+      },
+      "notes": "Rd values, the architect or certificate condition (quoted from the binding row with its table-alignment caveat), the shared-wall exclusion and recommended invoice data verified. Open: MVL binding basis omitted."
+    },
+    {
+      "propositionId": "lk-ebb0a008-8d96-4223-866c-79e67f86cb91",
+      "inputSha256": "cf9ee19024e03e0f96a13e67e74ea7d60552e4a2236d4744354d254149982a0e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [],
+      "successorIds": [
+        "lk-c984fa50-667c-4e0b-946f-f8813a9f7a06",
+        "lk-7bfcc303-f178-4180-a70f-15952a771642",
+        "lk-3205b8e3-ba93-4481-8f71-c3b66795f4b1",
+        "lk-8cc55382-ed46-4bc0-a5b5-aef4c7a79f65"
+      ],
+      "passages": [
+        {
+          "passageId": "p-3cf81c80075861fa8b37649b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dec4f426eea355038b59452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dda06e328736e0f20ec97cec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3db2f3bea7950706818ca601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2c4b16bdbb1d0b19149b207",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b8243bc8adc8a568eddf2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21339a0f505b75968765ccb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d317152e7839fe62291aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f5ed7b4cbfc92756f8c29b4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Historical record kept with lifecycle SPLIT (four amendments of the 2022 decree split per amended article); original text and history preserved; every successor exists and carries a SPLIT_FROM edge to this record. Not current; the successors carry the rules."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.5
+    }
+  ],
+  "effort": {
+    "toolCalls": 84
+  },
+  "notes": "Blind final review of the improved revisions and split originals; the binding texts were read in the archived JSON/HTML of origin/main 726c206."
+}

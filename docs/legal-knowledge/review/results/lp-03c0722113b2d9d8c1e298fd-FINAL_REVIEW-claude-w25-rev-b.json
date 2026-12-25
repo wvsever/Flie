@@ -1,0 +1,1030 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-03c0722113b2d9d8c1e298fd",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fdf9e3f8660f6f86edfd4d01502936e77aa1efbe",
+  "startedAt": "2026-12-24T15:10:20Z",
+  "completedAt": "2026-12-24T15:15:22Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "sourceSha256": "eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac"
+    },
+    {
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "sourceSha256": "3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c"
+    },
+    {
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71"
+    },
+    {
+      "sourceId": "brussels-public-road-code-2024",
+      "sourceSha256": "064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7"
+    },
+    {
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45"
+    }
+  ],
+  "assigned": [
+    "lk-0cb75c4b-bce6-4c83-a7e8-b6ad4e8118ec",
+    "lk-452e9784-44b3-46c1-b228-00a94cebaa3a",
+    "lk-4bd1d4f4-5a25-48f2-8acf-2ad1d9020e09",
+    "lk-5fb60b2a-ed74-40bb-8e74-a030924d0528",
+    "lk-60e5067f-1cc2-4e11-873b-e9d66123b774",
+    "lk-9adfd369-7069-4083-bdf5-47bd64ee8c07",
+    "lk-9e8f9663-f660-440e-8e85-dfc5b3e7546c",
+    "lk-a7bf7200-b6cb-43dd-9565-342ff5fd98b3",
+    "lk-f74d15f1-dd26-485a-b540-f56eba0b8d07"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0cb75c4b-bce6-4c83-a7e8-b6ad4e8118ec",
+      "inputSha256": "e486e06ae694a86831920bbd40c63a0488e53f6c65994759901fdb24303a7928",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "explanation": "The limitation says only that art. 55 of the Flemish traffic regulation takes the place of art. 78 of the 1975 Road Code from 1 June 2027 and that no Brussels replacement is saved. The archive also holds the Brussels Public Road Code of 29 August 2024 (brussels-public-road-code-2024), whose art. 25 repeals the royal decree of 1 December 1975 and whose art. 26 sets entry into force on 1 June 2027, and art. 61 of the Flemish traffic regulation repeals the same royal decree from 1 June 2027 (art. 62 as amended). The decree rests on that royal decree (art. 78.1.1 authorisation, preamble art. 60.2), so its survival after 1 June 2027 is unknown in both regions; this is a future-version point, not a change on the current date.",
+          "proposedCorrection": "Say that the 1975 Road Code, on which this decree and its art. 78.1.1 authorisation rest, is repealed from 1 June 2027 in Flanders (Flemish traffic regulation arts. 61-62) and in Brussels (Brussels Public Road Code arts. 25-26), that no archived Brussels text replaces the works-signalling rules, and that whether this ministerial decree survives that date in either region is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c81efdf71928faffcbc33b91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bea96af5bada3677ddad4c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 7 consolidated, no amendment"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.11 categories"
+        },
+        {
+          "passageId": "p-07eb2ebb82cb67391885fc34",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish traffic regulation art. 55"
+        },
+        {
+          "passageId": "p-b5f39022c3539bebdd0f242a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish art. 61 repeals RD 1975"
+        },
+        {
+          "passageId": "p-da66ec27b48244ef0bde6917",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish art. 62: 1 June 2027"
+        },
+        {
+          "passageId": "p-f368821688ec54215b77d170",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Brussels Code art. 25 repeals RD 1975"
+        },
+        {
+          "passageId": "p-c6188d3a919beb78120e861f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Brussels Code art. 26: 1 June 2027"
+        }
+      ],
+      "unreadSources": [
+        "gazette-1999-05-21-works-signalling-annexes: annexes 1 to 4 (drawings of additional panels, beacons, devices and the barrier) are images the text extraction does not capture; the device types named in the record were not verified against the drawings.",
+        "No archived Flemish or Brussels instrument after 1 June 2027 on the signalling of works (implementing art. 55 of the Flemish traffic regulation or a Brussels equivalent); not available."
+      ],
+      "attestation": {
+        "propositionSha256": "e486e06ae694a86831920bbd40c63a0488e53f6c65994759901fdb24303a7928",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company carrying out mobile road works with a works vehicle on the public road in Belgium is within art. 7, subject to the stated Walloon repeal.",
+        "blind": true
+      },
+      "notes": "Art. 7.1.2 D1/F21 signs, sizes, height, additive to 7.1.1 and the 7.3 escort match both language versions of the Gazette text and the Justel consolidation; Walloon repeal and art. 73 transitional rule and the 1 October 1999 commencement are correct. No active duplicate found.",
+      "dependencyDigests": {
+        "lk-9adfd369-7069-4083-bdf5-47bd64ee8c07": "5209067b973372317dfbf43ffa58fc16639a852f946b0f6497628b9570e32df6"
+      }
+    },
+    {
+      "propositionId": "lk-452e9784-44b3-46c1-b228-00a94cebaa3a",
+      "inputSha256": "e2597898e5c6a4c5361a8b7e5d2daafb2efa9b59aeb91816ad5f06f23446066b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "explanation": "The limitation says only that art. 55 of the Flemish traffic regulation takes the place of art. 78 of the 1975 Road Code from 1 June 2027 and that no Brussels replacement is saved. The archive also holds the Brussels Public Road Code of 29 August 2024 (brussels-public-road-code-2024), whose art. 25 repeals the royal decree of 1 December 1975 and whose art. 26 sets entry into force on 1 June 2027, and art. 61 of the Flemish traffic regulation repeals the same royal decree from 1 June 2027 (art. 62 as amended). The decree rests on that royal decree (art. 78.1.1 authorisation, preamble art. 60.2), so its survival after 1 June 2027 is unknown in both regions; this is a future-version point, not a change on the current date.",
+          "proposedCorrection": "Say that the 1975 Road Code, on which this decree and its art. 78.1.1 authorisation rest, is repealed from 1 June 2027 in Flanders (Flemish traffic regulation arts. 61-62) and in Brussels (Brussels Public Road Code arts. 25-26), that no archived Brussels text replaces the works-signalling rules, and that whether this ministerial decree survives that date in either region is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ae3b66b74e5c5141ee5f802",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-358d5d5aeee477c8ed7d255b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bea96af5bada3677ddad4c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60f4bf01e0b014bb43515700",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 5"
+        },
+        {
+          "passageId": "p-a6c26dea559ef1f11c046861",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 5"
+        },
+        {
+          "passageId": "p-b3b245ed458a04f704990fc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 5"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.11 categories"
+        },
+        {
+          "passageId": "p-07eb2ebb82cb67391885fc34",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish traffic regulation art. 55"
+        },
+        {
+          "passageId": "p-b5f39022c3539bebdd0f242a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish art. 61 repeals RD 1975"
+        },
+        {
+          "passageId": "p-da66ec27b48244ef0bde6917",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish art. 62: 1 June 2027"
+        },
+        {
+          "passageId": "p-f368821688ec54215b77d170",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Brussels Code art. 25 repeals RD 1975"
+        },
+        {
+          "passageId": "p-c6188d3a919beb78120e861f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Brussels Code art. 26: 1 June 2027"
+        }
+      ],
+      "unreadSources": [
+        "gazette-1999-05-21-works-signalling-annexes: annexes 1 to 4 (drawings of additional panels, beacons, devices and the barrier) are images the text extraction does not capture; the device types named in the record were not verified against the drawings.",
+        "No archived Flemish or Brussels instrument after 1 June 2027 on the signalling of works (implementing art. 55 of the Flemish traffic regulation or a Brussels equivalent); not available."
+      ],
+      "attestation": {
+        "propositionSha256": "e2597898e5c6a4c5361a8b7e5d2daafb2efa9b59aeb91816ad5f06f23446066b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company carrying out works off the carriageway that endanger pedestrians, cyclists or moped riders is within art. 5, subject to the stated Walloon repeal.",
+        "blind": true
+      },
+      "notes": "Art. 5.1 advance A31 at 50 m, annex 4 device with one flashing light, corridor widths and 1 m reduction, type II separation with 0.40 m cones, 0.20 m level-difference rule, lighting and F47 at about 25 m match the text. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-4bd1d4f4-5a25-48f2-8acf-2ad1d9020e09",
+      "inputSha256": "f4c1b8568733c51d034548333b157e02572b4fdef2a9201f6d2ee30d31704175",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "explanation": "The limitation says only that art. 55 of the Flemish traffic regulation takes the place of art. 78 of the 1975 Road Code from 1 June 2027 and that no Brussels replacement is saved. The archive also holds the Brussels Public Road Code of 29 August 2024 (brussels-public-road-code-2024), whose art. 25 repeals the royal decree of 1 December 1975 and whose art. 26 sets entry into force on 1 June 2027, and art. 61 of the Flemish traffic regulation repeals the same royal decree from 1 June 2027 (art. 62 as amended). The decree rests on that royal decree (art. 78.1.1 authorisation, preamble art. 60.2), so its survival after 1 June 2027 is unknown in both regions; this is a future-version point, not a change on the current date.",
+          "proposedCorrection": "Say that the 1975 Road Code, on which this decree and its art. 78.1.1 authorisation rest, is repealed from 1 June 2027 in Flanders (Flemish traffic regulation arts. 61-62) and in Brussels (Brussels Public Road Code arts. 25-26), that no archived Brussels text replaces the works-signalling rules, and that whether this ministerial decree survives that date in either region is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bea96af5bada3677ddad4c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 7 consolidated, no amendment"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.11 categories"
+        },
+        {
+          "passageId": "p-07eb2ebb82cb67391885fc34",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish traffic regulation art. 55"
+        },
+        {
+          "passageId": "p-b5f39022c3539bebdd0f242a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish art. 61 repeals RD 1975"
+        },
+        {
+          "passageId": "p-da66ec27b48244ef0bde6917",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish art. 62: 1 June 2027"
+        },
+        {
+          "passageId": "p-f368821688ec54215b77d170",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Brussels Code art. 25 repeals RD 1975"
+        },
+        {
+          "passageId": "p-c6188d3a919beb78120e861f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Brussels Code art. 26: 1 June 2027"
+        }
+      ],
+      "unreadSources": [
+        "gazette-1999-05-21-works-signalling-annexes: annexes 1 to 4 (drawings of additional panels, beacons, devices and the barrier) are images the text extraction does not capture; the device types named in the record were not verified against the drawings.",
+        "No archived Flemish or Brussels instrument after 1 June 2027 on the signalling of works (implementing art. 55 of the Flemish traffic regulation or a Brussels equivalent); not available."
+      ],
+      "attestation": {
+        "propositionSha256": "f4c1b8568733c51d034548333b157e02572b4fdef2a9201f6d2ee30d31704175",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company carrying out mobile road works with a works vehicle on the public road in Belgium is within art. 7, subject to the stated Walloon repeal.",
+        "blind": true
+      },
+      "notes": "Art. 7.5 reduced equipment (two flashing lights, A31 of at least 0.40 m) and its trigger match the text; the EXCEPTION_TO links to the 7.1.1, 7.1.2 and 7.1.3 records are sound. No active duplicate found.",
+      "dependencyDigests": {
+        "lk-9adfd369-7069-4083-bdf5-47bd64ee8c07": "5209067b973372317dfbf43ffa58fc16639a852f946b0f6497628b9570e32df6",
+        "lk-0cb75c4b-bce6-4c83-a7e8-b6ad4e8118ec": "e486e06ae694a86831920bbd40c63a0488e53f6c65994759901fdb24303a7928",
+        "lk-a7bf7200-b6cb-43dd-9565-342ff5fd98b3": "86411ab2340bc1c4ee8d173cece9291c304f59054e8f86d375971d0a40c41b92"
+      }
+    },
+    {
+      "propositionId": "lk-5fb60b2a-ed74-40bb-8e74-a030924d0528",
+      "inputSha256": "d9e831a1a3c8725526049a0e40694143830196b9c73e76db35291b2cbffd9832",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "explanation": "The limitation says only that art. 55 of the Flemish traffic regulation takes the place of art. 78 of the 1975 Road Code from 1 June 2027 and that no Brussels replacement is saved. The archive also holds the Brussels Public Road Code of 29 August 2024 (brussels-public-road-code-2024), whose art. 25 repeals the royal decree of 1 December 1975 and whose art. 26 sets entry into force on 1 June 2027, and art. 61 of the Flemish traffic regulation repeals the same royal decree from 1 June 2027 (art. 62 as amended). The decree rests on that royal decree (art. 78.1.1 authorisation, preamble art. 60.2), so its survival after 1 June 2027 is unknown in both regions; this is a future-version point, not a change on the current date.",
+          "proposedCorrection": "Say that the 1975 Road Code, on which this decree and its art. 78.1.1 authorisation rest, is repealed from 1 June 2027 in Flanders (Flemish traffic regulation arts. 61-62) and in Brussels (Brussels Public Road Code arts. 25-26), that no archived Brussels text replaces the works-signalling rules, and that whether this ministerial decree survives that date in either region is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bea96af5bada3677ddad4c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 7 consolidated, no amendment"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.11 categories"
+        },
+        {
+          "passageId": "p-07eb2ebb82cb67391885fc34",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish traffic regulation art. 55"
+        },
+        {
+          "passageId": "p-b5f39022c3539bebdd0f242a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish art. 61 repeals RD 1975"
+        },
+        {
+          "passageId": "p-da66ec27b48244ef0bde6917",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish art. 62: 1 June 2027"
+        },
+        {
+          "passageId": "p-f368821688ec54215b77d170",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Brussels Code art. 25 repeals RD 1975"
+        },
+        {
+          "passageId": "p-c6188d3a919beb78120e861f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Brussels Code art. 26: 1 June 2027"
+        }
+      ],
+      "unreadSources": [
+        "gazette-1999-05-21-works-signalling-annexes: annexes 1 to 4 (drawings of additional panels, beacons, devices and the barrier) are images the text extraction does not capture; the device types named in the record were not verified against the drawings.",
+        "No archived Flemish or Brussels instrument after 1 June 2027 on the signalling of works (implementing art. 55 of the Flemish traffic regulation or a Brussels equivalent); not available."
+      ],
+      "attestation": {
+        "propositionSha256": "d9e831a1a3c8725526049a0e40694143830196b9c73e76db35291b2cbffd9832",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or road contractor using vehicles for winter road service on the public road is within art. 7.4, subject to the stated Walloon repeal.",
+        "blind": true
+      },
+      "notes": "Art. 7.4 winter-service rule matches the text (two amber flashing lights on top, minimum). No active duplicate found."
+    },
+    {
+      "propositionId": "lk-60e5067f-1cc2-4e11-873b-e9d66123b774",
+      "inputSha256": "e50380de4ee388f6a90bef63379167e65255f99e046466bc03b8250b615d83ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "explanation": "The limitation says only that art. 55 of the Flemish traffic regulation takes the place of art. 78 of the 1975 Road Code from 1 June 2027 and that no Brussels replacement is saved. The archive also holds the Brussels Public Road Code of 29 August 2024 (brussels-public-road-code-2024), whose art. 25 repeals the royal decree of 1 December 1975 and whose art. 26 sets entry into force on 1 June 2027, and art. 61 of the Flemish traffic regulation repeals the same royal decree from 1 June 2027 (art. 62 as amended). The decree rests on that royal decree (art. 78.1.1 authorisation, preamble art. 60.2), so its survival after 1 June 2027 is unknown in both regions; this is a future-version point, not a change on the current date.",
+          "proposedCorrection": "Say that the 1975 Road Code, on which this decree and its art. 78.1.1 authorisation rest, is repealed from 1 June 2027 in Flanders (Flemish traffic regulation arts. 61-62) and in Brussels (Brussels Public Road Code arts. 25-26), that no archived Brussels text replaces the works-signalling rules, and that whether this ministerial decree survives that date in either region is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-799b0716c296a5594799a738",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fb153a2790d0335b2c51943",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7f43632671ad69e38165a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cbed7efae4cd2649f609b53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fb78e4aabd41adbba7c7986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bea96af5bada3677ddad4c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff4a3eb69f552100a8f5b3a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 3"
+        },
+        {
+          "passageId": "p-531bee79f0e545f0f4cac297",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 3"
+        },
+        {
+          "passageId": "p-f700156632f75ea2e42c9cdd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 3"
+        },
+        {
+          "passageId": "p-bfd8f4a98f237b4cfc1906c1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 6.2 applies art. 3"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.11 categories"
+        },
+        {
+          "passageId": "p-07eb2ebb82cb67391885fc34",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish traffic regulation art. 55"
+        },
+        {
+          "passageId": "p-b5f39022c3539bebdd0f242a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish art. 61 repeals RD 1975"
+        },
+        {
+          "passageId": "p-da66ec27b48244ef0bde6917",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish art. 62: 1 June 2027"
+        },
+        {
+          "passageId": "p-f368821688ec54215b77d170",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Brussels Code art. 25 repeals RD 1975"
+        },
+        {
+          "passageId": "p-c6188d3a919beb78120e861f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Brussels Code art. 26: 1 June 2027"
+        }
+      ],
+      "unreadSources": [
+        "gazette-1999-05-21-works-signalling-annexes: annexes 1 to 4 (drawings of additional panels, beacons, devices and the barrier) are images the text extraction does not capture; the device types named in the record were not verified against the drawings.",
+        "No archived Flemish or Brussels instrument after 1 June 2027 on the signalling of works (implementing art. 55 of the Flemish traffic regulation or a Brussels equivalent); not available."
+      ],
+      "attestation": {
+        "propositionSha256": "e50380de4ee388f6a90bef63379167e65255f99e046466bc03b8250b615d83ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company carrying out works on public roads with a limit above 50 up to 90 km/h is within art. 3.2, subject to the stated Walloon repeal.",
+        "blind": true
+      },
+      "notes": "Art. 3.2 distances (300 m, 150 m, optional C43 announced at 200 m), start device with D1 only where part of the works is on the carriageway, at least three lights at most 1.00 m apart, lateral beacons at most 30 m, corridor of art. 3.2.3 b with the stated ambiguity of dans ce cas, and F47 at about 25 m match the text. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-9adfd369-7069-4083-bdf5-47bd64ee8c07",
+      "inputSha256": "5209067b973372317dfbf43ffa58fc16639a852f946b0f6497628b9570e32df6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "explanation": "The limitation says only that art. 55 of the Flemish traffic regulation takes the place of art. 78 of the 1975 Road Code from 1 June 2027 and that no Brussels replacement is saved. The archive also holds the Brussels Public Road Code of 29 August 2024 (brussels-public-road-code-2024), whose art. 25 repeals the royal decree of 1 December 1975 and whose art. 26 sets entry into force on 1 June 2027, and art. 61 of the Flemish traffic regulation repeals the same royal decree from 1 June 2027 (art. 62 as amended). The decree rests on that royal decree (art. 78.1.1 authorisation, preamble art. 60.2), so its survival after 1 June 2027 is unknown in both regions; this is a future-version point, not a change on the current date.",
+          "proposedCorrection": "Say that the 1975 Road Code, on which this decree and its art. 78.1.1 authorisation rest, is repealed from 1 June 2027 in Flanders (Flemish traffic regulation arts. 61-62) and in Brussels (Brussels Public Road Code arts. 25-26), that no archived Brussels text replaces the works-signalling rules, and that whether this ministerial decree survives that date in either region is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c81efdf71928faffcbc33b91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bea96af5bada3677ddad4c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 7 consolidated, no amendment"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.11 categories"
+        },
+        {
+          "passageId": "p-07eb2ebb82cb67391885fc34",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish traffic regulation art. 55"
+        },
+        {
+          "passageId": "p-b5f39022c3539bebdd0f242a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish art. 61 repeals RD 1975"
+        },
+        {
+          "passageId": "p-da66ec27b48244ef0bde6917",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish art. 62: 1 June 2027"
+        },
+        {
+          "passageId": "p-f368821688ec54215b77d170",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Brussels Code art. 25 repeals RD 1975"
+        },
+        {
+          "passageId": "p-c6188d3a919beb78120e861f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Brussels Code art. 26: 1 June 2027"
+        }
+      ],
+      "unreadSources": [
+        "gazette-1999-05-21-works-signalling-annexes: annexes 1 to 4 (drawings of additional panels, beacons, devices and the barrier) are images the text extraction does not capture; the device types named in the record were not verified against the drawings.",
+        "No archived Flemish or Brussels instrument after 1 June 2027 on the signalling of works (implementing art. 55 of the Flemish traffic regulation or a Brussels equivalent); not available."
+      ],
+      "attestation": {
+        "propositionSha256": "5209067b973372317dfbf43ffa58fc16639a852f946b0f6497628b9570e32df6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company carrying out mobile road works with a works vehicle on the public road in Belgium is within art. 7, subject to the stated Walloon repeal.",
+        "blind": true
+      },
+      "notes": "Arts. 7.1.1 and 7.2 base equipment (stripes, panel, two lights, A31 of 0.70 m) and the 7.3 escort match the text; 7.2 is one consequence with an alternative trigger, acceptable as a condition. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-9e8f9663-f660-440e-8e85-dfc5b3e7546c",
+      "inputSha256": "573e01bf705f97491b141a14959d07f23df267a91b7dddc2f0c9494708c5a4d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "explanation": "The limitation says only that art. 55 of the Flemish traffic regulation takes the place of art. 78 of the 1975 Road Code from 1 June 2027 and that no Brussels replacement is saved. The archive also holds the Brussels Public Road Code of 29 August 2024 (brussels-public-road-code-2024), whose art. 25 repeals the royal decree of 1 December 1975 and whose art. 26 sets entry into force on 1 June 2027, and art. 61 of the Flemish traffic regulation repeals the same royal decree from 1 June 2027 (art. 62 as amended). The decree rests on that royal decree (art. 78.1.1 authorisation, preamble art. 60.2), so its survival after 1 June 2027 is unknown in both regions; this is a future-version point, not a change on the current date.",
+          "proposedCorrection": "Say that the 1975 Road Code, on which this decree and its art. 78.1.1 authorisation rest, is repealed from 1 June 2027 in Flanders (Flemish traffic regulation arts. 61-62) and in Brussels (Brussels Public Road Code arts. 25-26), that no archived Brussels text replaces the works-signalling rules, and that whether this ministerial decree survives that date in either region is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ae3b66b74e5c5141ee5f802",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5181ad4f03523b5b29a6329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bea96af5bada3677ddad4c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60f4bf01e0b014bb43515700",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 5"
+        },
+        {
+          "passageId": "p-a6c26dea559ef1f11c046861",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 5"
+        },
+        {
+          "passageId": "p-b3b245ed458a04f704990fc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 5"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.11 categories"
+        },
+        {
+          "passageId": "p-07eb2ebb82cb67391885fc34",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish traffic regulation art. 55"
+        },
+        {
+          "passageId": "p-b5f39022c3539bebdd0f242a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish art. 61 repeals RD 1975"
+        },
+        {
+          "passageId": "p-da66ec27b48244ef0bde6917",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish art. 62: 1 June 2027"
+        },
+        {
+          "passageId": "p-f368821688ec54215b77d170",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Brussels Code art. 25 repeals RD 1975"
+        },
+        {
+          "passageId": "p-c6188d3a919beb78120e861f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Brussels Code art. 26: 1 June 2027"
+        }
+      ],
+      "unreadSources": [
+        "gazette-1999-05-21-works-signalling-annexes: annexes 1 to 4 (drawings of additional panels, beacons, devices and the barrier) are images the text extraction does not capture; the device types named in the record were not verified against the drawings.",
+        "No archived Flemish or Brussels instrument after 1 June 2027 on the signalling of works (implementing art. 55 of the Flemish traffic regulation or a Brussels equivalent); not available."
+      ],
+      "attestation": {
+        "propositionSha256": "573e01bf705f97491b141a14959d07f23df267a91b7dddc2f0c9494708c5a4d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company carrying out works off the carriageway that endanger pedestrians, cyclists or moped riders is within art. 5, subject to the stated Walloon repeal.",
+        "blind": true
+      },
+      "notes": "Art. 5.3 delimitation (annex 4, type II annex 2 or net), lighting and 1.00 m pedestrian corridor match the text. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-a7bf7200-b6cb-43dd-9565-342ff5fd98b3",
+      "inputSha256": "86411ab2340bc1c4ee8d173cece9291c304f59054e8f86d375971d0a40c41b92",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "explanation": "The limitation says only that art. 55 of the Flemish traffic regulation takes the place of art. 78 of the 1975 Road Code from 1 June 2027 and that no Brussels replacement is saved. The archive also holds the Brussels Public Road Code of 29 August 2024 (brussels-public-road-code-2024), whose art. 25 repeals the royal decree of 1 December 1975 and whose art. 26 sets entry into force on 1 June 2027, and art. 61 of the Flemish traffic regulation repeals the same royal decree from 1 June 2027 (art. 62 as amended). The decree rests on that royal decree (art. 78.1.1 authorisation, preamble art. 60.2), so its survival after 1 June 2027 is unknown in both regions; this is a future-version point, not a change on the current date.",
+          "proposedCorrection": "Say that the 1975 Road Code, on which this decree and its art. 78.1.1 authorisation rest, is repealed from 1 June 2027 in Flanders (Flemish traffic regulation arts. 61-62) and in Brussels (Brussels Public Road Code arts. 25-26), that no archived Brussels text replaces the works-signalling rules, and that whether this ministerial decree survives that date in either region is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c81efdf71928faffcbc33b91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bea96af5bada3677ddad4c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 7 consolidated, no amendment"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.11 categories"
+        },
+        {
+          "passageId": "p-07eb2ebb82cb67391885fc34",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish traffic regulation art. 55"
+        },
+        {
+          "passageId": "p-b5f39022c3539bebdd0f242a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish art. 61 repeals RD 1975"
+        },
+        {
+          "passageId": "p-da66ec27b48244ef0bde6917",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish art. 62: 1 June 2027"
+        },
+        {
+          "passageId": "p-f368821688ec54215b77d170",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Brussels Code art. 25 repeals RD 1975"
+        },
+        {
+          "passageId": "p-c6188d3a919beb78120e861f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Brussels Code art. 26: 1 June 2027"
+        }
+      ],
+      "unreadSources": [
+        "gazette-1999-05-21-works-signalling-annexes: annexes 1 to 4 (drawings of additional panels, beacons, devices and the barrier) are images the text extraction does not capture; the device types named in the record were not verified against the drawings.",
+        "No archived Flemish or Brussels instrument after 1 June 2027 on the signalling of works (implementing art. 55 of the Flemish traffic regulation or a Brussels equivalent); not available."
+      ],
+      "attestation": {
+        "propositionSha256": "86411ab2340bc1c4ee8d173cece9291c304f59054e8f86d375971d0a40c41b92",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company carrying out mobile road works with a works vehicle on the public road in Belgium is within art. 7, subject to the stated Walloon repeal.",
+        "blind": true
+      },
+      "notes": "Art. 7.1.3 type II annex 3 device and warning vehicle about 500 m ahead with the type I device, A31 and optional F79 match the text; the silence on 7.1.1 equipment is correctly left open. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-f74d15f1-dd26-485a-b540-f56eba0b8d07",
+      "inputSha256": "477a7ee4c93a4c09b20ba5020a740c85433c8ad6158e6f6440eea9bf13e7a904",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "explanation": "The limitation says only that art. 55 of the Flemish traffic regulation takes the place of art. 78 of the 1975 Road Code from 1 June 2027 and that no Brussels replacement is saved. The archive also holds the Brussels Public Road Code of 29 August 2024 (brussels-public-road-code-2024), whose art. 25 repeals the royal decree of 1 December 1975 and whose art. 26 sets entry into force on 1 June 2027, and art. 61 of the Flemish traffic regulation repeals the same royal decree from 1 June 2027 (art. 62 as amended). The decree rests on that royal decree (art. 78.1.1 authorisation, preamble art. 60.2), so its survival after 1 June 2027 is unknown in both regions; this is a future-version point, not a change on the current date.",
+          "proposedCorrection": "Say that the 1975 Road Code, on which this decree and its art. 78.1.1 authorisation rest, is repealed from 1 June 2027 in Flanders (Flemish traffic regulation arts. 61-62) and in Brussels (Brussels Public Road Code arts. 25-26), that no archived Brussels text replaces the works-signalling rules, and that whether this ministerial decree survives that date in either region is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ae3b66b74e5c5141ee5f802",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c2e457e9d1161d6c5ca4977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33665e62bddd6c5a99a1280e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5181ad4f03523b5b29a6329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bea96af5bada3677ddad4c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60f4bf01e0b014bb43515700",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 5"
+        },
+        {
+          "passageId": "p-a6c26dea559ef1f11c046861",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 5"
+        },
+        {
+          "passageId": "p-b3b245ed458a04f704990fc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 5"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.11 categories"
+        },
+        {
+          "passageId": "p-07eb2ebb82cb67391885fc34",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish traffic regulation art. 55"
+        },
+        {
+          "passageId": "p-b5f39022c3539bebdd0f242a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish art. 61 repeals RD 1975"
+        },
+        {
+          "passageId": "p-da66ec27b48244ef0bde6917",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Flemish art. 62: 1 June 2027"
+        },
+        {
+          "passageId": "p-f368821688ec54215b77d170",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Brussels Code art. 25 repeals RD 1975"
+        },
+        {
+          "passageId": "p-c6188d3a919beb78120e861f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Brussels Code art. 26: 1 June 2027"
+        }
+      ],
+      "unreadSources": [
+        "gazette-1999-05-21-works-signalling-annexes: annexes 1 to 4 (drawings of additional panels, beacons, devices and the barrier) are images the text extraction does not capture; the device types named in the record were not verified against the drawings.",
+        "No archived Flemish or Brussels instrument after 1 June 2027 on the signalling of works (implementing art. 55 of the Flemish traffic regulation or a Brussels equivalent); not available."
+      ],
+      "attestation": {
+        "propositionSha256": "477a7ee4c93a4c09b20ba5020a740c85433c8ad6158e6f6440eea9bf13e7a904",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company carrying out works off the carriageway that endanger pedestrians, cyclists or moped riders is within art. 5, subject to the stated Walloon repeal.",
+        "blind": true
+      },
+      "notes": "Art. 5.2 with the 1.00 m corridor precondition, the art. 5.1 fallback and the 5.2.1/5.2.2 length split match the text. No active duplicate found.",
+      "dependencyDigests": {
+        "lk-452e9784-44b3-46c1-b228-00a94cebaa3a": "e2597898e5c6a4c5361a8b7e5d2daafb2efa9b59aeb91816ad5f06f23446066b"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fdf9e3f8660f6f86edfd4d01502936e77aa1efbe",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fdf9e3f8660f6f86edfd4d01502936e77aa1efbe",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.4
+    }
+  ],
+  "notes": "Final review of nine split successors of the 7 May 1999 ministerial decree on signalling works, verified against the bilingual Gazette text, the Justel consolidation (only the Walloon repeal recorded) and arts. 72-73 of the Walloon decree of 16 December 2020; future repeal of the 1975 Road Code from 1 June 2027 read in the Flemish and Brussels codes."
+}

@@ -1,0 +1,664 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-69795d8142cdb00654a8e675",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+  "startedAt": "2026-12-24T09:36:57Z",
+  "completedAt": "2026-12-24T09:47:46Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03",
+      "sourceSha256": "988ce636c537e4d2d5dd9065a40a85efeadbfc4b13317898ed4511da024d47fd"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "sourceSha256": "847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7"
+    }
+  ],
+  "assigned": [
+    "lk-31da274d-7c37-4d09-9200-4f8d52dcfa7c",
+    "lk-74d7f256-994a-4011-b537-81cbfa0bafdb",
+    "lk-8992bebf-7e6a-4b71-866f-d4b0dbd754be",
+    "lk-9416b8b4-ea67-4093-b390-e3681d0cf08c",
+    "lk-cef5979b-c7d7-422d-ba30-c89ddcfe8f15"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-31da274d-7c37-4d09-9200-4f8d52dcfa7c",
+      "inputSha256": "0c736c0b718c16b0b9491dc03a823bcd72b0151cea5bba21a8da20e20af18662",
+      "outputSha256": "348863ab6bc6e7f175f1fe1104dc136dca45895d744d509e90aadd28fcbe6f6b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Rubric 2.2.2, h) of annex 1 (flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03, version from 3 November 2026) is not simply an installation treating waste of one site on the spot: it covers storage and mechanical treatment of waste from one specific construction and demolition site or road work where at least 50% of the material is reused after treatment at the place where it arose, the installation operates for no longer than one year and lies at most 1000 m from the road work or on the site parcel or an adjacent parcel (class 3). The limitation that a crusher brought to one site is outside this section therefore overstates the exclusion; a crusher not meeting those conditions falls under another rubric 2 heading and within section 5.2.1. Rubrics 2.3.2, f) and 2.3.3, b) (now readable in the same annex) cover residual liquids from filling and cleaning crop-protection equipment.",
+          "proposedCorrection": "Replace the rubric 2.2.2, h) sentence with its conditions (one specific construction and demolition site or road work, at least 50% reused on the spot after treatment, operation of at most one year, at most 1000 m from the road work or on the site or adjacent parcel) and drop the unconditional statement about a crusher; describe rubrics 2.3.2, f) and 2.3.3, b) as residual liquids from crop-protection equipment.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both final reviews agree; rev-b rated it MAJOR, rev-a MINOR). Verified in the archived classification list in force from 3 November 2026 (flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03): rubric 2.2.2, h) reads 'afvalstoffen, afkomstig van één specifiek bouw- en sloopwerf of wegenwerk, waarbij minstens 50% van de stoffen na behandeling nuttig wordt aangewend op de plaats van het ontstaan ervan, waarbij de inrichting niet langer dan één jaar in exploitatie zal zijn en waarbij de inrichting zich op maximaal 1000 m van het wegenwerk bevindt of ter plaatse (op het perceel zelf of op een aangrenzend perceel) van de bouw- en sloopwerf' (class 3), and rubrics 2.3.2, f) and 2.3.3, b) cover 'restvloeistoffen, afkomstig van het vullen en het schoonmaken van apparatuur voor de toepassing van gewasbeschermingsmiddelen' (2.3.2, f) 'met uitzondering van hand- en rugspuitapparatuur'). The unconditional crusher sentence is replaced: a crusher or screen on one site is outside the section only if it meets every condition of h); one that does not is not excluded by § 6, and its classification under another heading of rubric 2 is left undetermined (the text read does not settle it for every case). The three rubric lines are now quoted as evidence of the art. 5.2.1.1, § 6 exception, whose text states their content.",
+          "resolutionEvidence": ["p-c9e0fb7c6da089eb59498de1", "p-2a44b7d484f6d8240892251d"],
+          "id": "f1"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f2] The archived Codex consolidation of 13 December 2026 lists arts. 5.2.1.1 (04/10/2014 - ...) and 5.2.1.2 (01/06/2020 - ...) as current with no later version, and the quoted text of 5.2.1.2 §§ 5-6 is identical there; the limitation that force after 9 December 2026 and the amendments from 11 December 2026 were not verified can be narrowed.",
+          "proposedCorrection": "Record that the 13 December 2026 consolidation still shows arts. 5.2.1.1 and 5.2.1.2 in the quoted versions with no later version; keep the note that the Official Gazette texts were not read.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. In the archived consolidation of versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) the table of contents lists '5.2.1.1. (04/10/2014 - ...)' and '5.2.1.2. (01/06/2020 - ...)', the article headings read 'ART. 5.2.1.1. (vanaf 2014-10-04)' and 'ART. 5.2.1.2. (vanaf 2020-06-01)', and every quotation of the record from those articles occurs there unchanged. The currency limitation now says so and keeps the caveat that amendments after 13 December 2026 and the Official Gazette text were not verified.",
+          "resolutionEvidence": [
+            "p-1f5bc479354faeeb0d3748b0",
+            "p-59bcac98358b0718379c2efb",
+            "p-774567b7777120382c419cb2",
+            "p-2e3a94ef82c4c2557570f9f5"
+          ],
+          "id": "f2"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation states that rubric 2.2.2, h) 'is the class 3 installation that treats waste of one building or demolition site or road work on the spot', so 'a crusher brought to one site is outside this section'. The archived classification list (flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03, rubric 2.2.2, h), version from 3 November 2026) limits h) to waste from one specific building and demolition site or road work 'waarbij minstens 50% van de stoffen na behandeling nuttig wordt aangewend op de plaats van het ontstaan ervan, waarbij de inrichting niet langer dan één jaar in exploitatie zal zijn en waarbij de inrichting zich op maximaal 1000 m van het wegenwerk bevindt of ter plaatse (op het perceel zelf of op een aangrenzend perceel) van de bouw- en sloopwerf'. A mobile crusher on one site that does not meet the 50% on-site reuse, one-year and location conditions falls under another rubric 2 heading and remains within section 5.2.1, so the unconditional conclusion overstates the art. 5.2.1.1, § 6 exclusion for exactly the case most relevant to a construction company.",
+          "proposedCorrection": "Replace the gloss with: 'Rubric 2.2.2, h) covers the storage and mechanical treatment of waste from one specific building and demolition site or road work where at least 50% of the material is reused after treatment at the place of origin, the installation operates for at most one year and stands on the site itself or an adjacent parcel (or within 1000 m of the road work); only a crusher meeting all those conditions is outside this section; a crusher that does not meet them is classified under another rubric 2 heading and this rule applies.' Cite the annex 1 rubric text as evidence, or drop the crusher conclusion.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both final reviews agree; rev-b rated it MAJOR, rev-a MINOR). Verified in the archived classification list in force from 3 November 2026 (flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03): rubric 2.2.2, h) reads 'afvalstoffen, afkomstig van één specifiek bouw- en sloopwerf of wegenwerk, waarbij minstens 50% van de stoffen na behandeling nuttig wordt aangewend op de plaats van het ontstaan ervan, waarbij de inrichting niet langer dan één jaar in exploitatie zal zijn en waarbij de inrichting zich op maximaal 1000 m van het wegenwerk bevindt of ter plaatse (op het perceel zelf of op een aangrenzend perceel) van de bouw- en sloopwerf' (class 3), and rubrics 2.3.2, f) and 2.3.3, b) cover 'restvloeistoffen, afkomstig van het vullen en het schoonmaken van apparatuur voor de toepassing van gewasbeschermingsmiddelen' (2.3.2, f) 'met uitzondering van hand- en rugspuitapparatuur'). The unconditional crusher sentence is replaced: a crusher or screen on one site is outside the section only if it meets every condition of h); one that does not is not excluded by § 6, and its classification under another heading of rubric 2 is left undetermined (the text read does not settle it for every case). The three rubric lines are now quoted as evidence of the art. 5.2.1.1, § 6 exception, whose text states their content.",
+          "resolutionEvidence": ["p-c9e0fb7c6da089eb59498de1", "p-2a44b7d484f6d8240892251d"],
+          "id": "f3"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation says force on 9 December 2026 and later amendments (from 11 December 2026) were not verified. Checked against the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): its table of contents shows art. 5.2.1.1 (04/10/2014 - ...) and art. 5.2.1.2 (01/06/2020 - ...) as open-ended, with the quoted text unchanged; the caveat can be narrowed.",
+          "proposedCorrection": "State that the archived consolidation of 13 December 2026 shows the provision in the quoted version with no end date, and keep the caveat that the Belgian Official Gazette text was not read.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. In the archived consolidation of versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) the table of contents lists '5.2.1.1. (04/10/2014 - ...)' and '5.2.1.2. (01/06/2020 - ...)', the article headings read 'ART. 5.2.1.1. (vanaf 2014-10-04)' and 'ART. 5.2.1.2. (vanaf 2020-06-01)', and every quotation of the record from those articles occurs there unchanged. The currency limitation now says so and keeps the caveat that amendments after 13 December 2026 and the Official Gazette text were not verified.",
+          "resolutionEvidence": [
+            "p-1f5bc479354faeeb0d3748b0",
+            "p-59bcac98358b0718379c2efb",
+            "p-774567b7777120382c419cb2",
+            "p-2e3a94ef82c4c2557570f9f5"
+          ],
+          "id": "f4"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94066e064927facce81dce4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-516a3862efc1c268a557b9e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e0fb7c6da089eb59498de1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a44b7d484f6d8240892251d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f5bc479354faeeb0d3748b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21a1a8f39d4ad1234eb0bcb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59bcac98358b0718379c2efb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41eda0afc192b9124934542e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-774567b7777120382c419cb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e3a94ef82c4c2557570f9f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d962927103e28698ba772ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46c429cb0dc53b5e68d82258",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: rubric 2.2.2, h), 2.3.2, f) and 2.3.3, b) conditions quoted and stated in the art. 5.2.1.1, § 6 exception; unconditional crusher sentence replaced; currency limitation narrowed to the 13 December 2026 consolidation."
+    },
+    {
+      "propositionId": "lk-74d7f256-994a-4011-b537-81cbfa0bafdb",
+      "inputSha256": "e13421545e3ca316942ef6df08e40a0fb6cee18cbcb9e8e9d6cd17a220cc12a4",
+      "outputSha256": "1e95f2dcb25183462e8364cb94711e2bb57f69b874f80dcd4be911d4b1772a2b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Rubric 2.2.2, h) of annex 1 (flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03, version from 3 November 2026) is not simply an installation treating waste of one site on the spot: it covers storage and mechanical treatment of waste from one specific construction and demolition site or road work where at least 50% of the material is reused after treatment at the place where it arose, the installation operates for no longer than one year and lies at most 1000 m from the road work or on the site parcel or an adjacent parcel (class 3). The limitation that a crusher brought to one site is outside this section therefore overstates the exclusion; a crusher not meeting those conditions falls under another rubric 2 heading and within section 5.2.1. Rubrics 2.3.2, f) and 2.3.3, b) (now readable in the same annex) cover residual liquids from filling and cleaning crop-protection equipment.",
+          "proposedCorrection": "Replace the rubric 2.2.2, h) sentence with its conditions (one specific construction and demolition site or road work, at least 50% reused on the spot after treatment, operation of at most one year, at most 1000 m from the road work or on the site or adjacent parcel) and drop the unconditional statement about a crusher; describe rubrics 2.3.2, f) and 2.3.3, b) as residual liquids from crop-protection equipment.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both final reviews agree; rev-b rated it MAJOR, rev-a MINOR). Verified in the archived classification list in force from 3 November 2026 (flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03): rubric 2.2.2, h) reads 'afvalstoffen, afkomstig van één specifiek bouw- en sloopwerf of wegenwerk, waarbij minstens 50% van de stoffen na behandeling nuttig wordt aangewend op de plaats van het ontstaan ervan, waarbij de inrichting niet langer dan één jaar in exploitatie zal zijn en waarbij de inrichting zich op maximaal 1000 m van het wegenwerk bevindt of ter plaatse (op het perceel zelf of op een aangrenzend perceel) van de bouw- en sloopwerf' (class 3), and rubrics 2.3.2, f) and 2.3.3, b) cover 'restvloeistoffen, afkomstig van het vullen en het schoonmaken van apparatuur voor de toepassing van gewasbeschermingsmiddelen' (2.3.2, f) 'met uitzondering van hand- en rugspuitapparatuur'). The unconditional crusher sentence is replaced: a crusher or screen on one site is outside the section only if it meets every condition of h); one that does not is not excluded by § 6, and its classification under another heading of rubric 2 is left undetermined (the text read does not settle it for every case). The three rubric lines are now quoted as evidence of the art. 5.2.1.1, § 6 exception, whose text states their content.",
+          "resolutionEvidence": ["p-c9e0fb7c6da089eb59498de1", "p-2a44b7d484f6d8240892251d"],
+          "id": "f1"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f2] The archived Codex consolidation of 13 December 2026 lists arts. 5.2.1.1 (04/10/2014 - ...) and 5.2.1.2 (01/06/2020 - ...) as current with no later version, and the quoted text of 5.2.1.2 §§ 5-6 is identical there; the limitation that force after 9 December 2026 and the amendments from 11 December 2026 were not verified can be narrowed.",
+          "proposedCorrection": "Record that the 13 December 2026 consolidation still shows arts. 5.2.1.1 and 5.2.1.2 in the quoted versions with no later version; keep the note that the Official Gazette texts were not read.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. In the archived consolidation of versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) the table of contents lists '5.2.1.1. (04/10/2014 - ...)' and '5.2.1.2. (01/06/2020 - ...)', the article headings read 'ART. 5.2.1.1. (vanaf 2014-10-04)' and 'ART. 5.2.1.2. (vanaf 2020-06-01)', and every quotation of the record from those articles occurs there unchanged. The currency limitation now says so and keeps the caveat that amendments after 13 December 2026 and the Official Gazette text were not verified.",
+          "resolutionEvidence": [
+            "p-1f5bc479354faeeb0d3748b0",
+            "p-59bcac98358b0718379c2efb",
+            "p-774567b7777120382c419cb2",
+            "p-2e3a94ef82c4c2557570f9f5"
+          ],
+          "id": "f2"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation states that rubric 2.2.2, h) 'is the class 3 installation that treats waste of one building or demolition site or road work on the spot', so 'a crusher brought to one site is outside this section'. The archived classification list (flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03, rubric 2.2.2, h), version from 3 November 2026) limits h) to waste from one specific building and demolition site or road work 'waarbij minstens 50% van de stoffen na behandeling nuttig wordt aangewend op de plaats van het ontstaan ervan, waarbij de inrichting niet langer dan één jaar in exploitatie zal zijn en waarbij de inrichting zich op maximaal 1000 m van het wegenwerk bevindt of ter plaatse (op het perceel zelf of op een aangrenzend perceel) van de bouw- en sloopwerf'. A mobile crusher on one site that does not meet the 50% on-site reuse, one-year and location conditions falls under another rubric 2 heading and remains within section 5.2.1, so the unconditional conclusion overstates the art. 5.2.1.1, § 6 exclusion for exactly the case most relevant to a construction company.",
+          "proposedCorrection": "Replace the gloss with: 'Rubric 2.2.2, h) covers the storage and mechanical treatment of waste from one specific building and demolition site or road work where at least 50% of the material is reused after treatment at the place of origin, the installation operates for at most one year and stands on the site itself or an adjacent parcel (or within 1000 m of the road work); only a crusher meeting all those conditions is outside this section; a crusher that does not meet them is classified under another rubric 2 heading and this rule applies.' Cite the annex 1 rubric text as evidence, or drop the crusher conclusion.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both final reviews agree; rev-b rated it MAJOR, rev-a MINOR). Verified in the archived classification list in force from 3 November 2026 (flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03): rubric 2.2.2, h) reads 'afvalstoffen, afkomstig van één specifiek bouw- en sloopwerf of wegenwerk, waarbij minstens 50% van de stoffen na behandeling nuttig wordt aangewend op de plaats van het ontstaan ervan, waarbij de inrichting niet langer dan één jaar in exploitatie zal zijn en waarbij de inrichting zich op maximaal 1000 m van het wegenwerk bevindt of ter plaatse (op het perceel zelf of op een aangrenzend perceel) van de bouw- en sloopwerf' (class 3), and rubrics 2.3.2, f) and 2.3.3, b) cover 'restvloeistoffen, afkomstig van het vullen en het schoonmaken van apparatuur voor de toepassing van gewasbeschermingsmiddelen' (2.3.2, f) 'met uitzondering van hand- en rugspuitapparatuur'). The unconditional crusher sentence is replaced: a crusher or screen on one site is outside the section only if it meets every condition of h); one that does not is not excluded by § 6, and its classification under another heading of rubric 2 is left undetermined (the text read does not settle it for every case). The three rubric lines are now quoted as evidence of the art. 5.2.1.1, § 6 exception, whose text states their content.",
+          "resolutionEvidence": ["p-c9e0fb7c6da089eb59498de1", "p-2a44b7d484f6d8240892251d"],
+          "id": "f3"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation says force on 9 December 2026 and later amendments (from 11 December 2026) were not verified. Checked against the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): its table of contents shows art. 5.2.1.1 (04/10/2014 - ...) and art. 5.2.1.2 (01/06/2020 - ...) as open-ended, with the quoted text unchanged; the caveat can be narrowed.",
+          "proposedCorrection": "State that the archived consolidation of 13 December 2026 shows the provision in the quoted version with no end date, and keep the caveat that the Belgian Official Gazette text was not read.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. In the archived consolidation of versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) the table of contents lists '5.2.1.1. (04/10/2014 - ...)' and '5.2.1.2. (01/06/2020 - ...)', the article headings read 'ART. 5.2.1.1. (vanaf 2014-10-04)' and 'ART. 5.2.1.2. (vanaf 2020-06-01)', and every quotation of the record from those articles occurs there unchanged. The currency limitation now says so and keeps the caveat that amendments after 13 December 2026 and the Official Gazette text were not verified.",
+          "resolutionEvidence": [
+            "p-1f5bc479354faeeb0d3748b0",
+            "p-59bcac98358b0718379c2efb",
+            "p-774567b7777120382c419cb2",
+            "p-2e3a94ef82c4c2557570f9f5"
+          ],
+          "id": "f4"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37ffb3f522f0759e42209a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e0fb7c6da089eb59498de1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a44b7d484f6d8240892251d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f5bc479354faeeb0d3748b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21a1a8f39d4ad1234eb0bcb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59bcac98358b0718379c2efb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41eda0afc192b9124934542e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-774567b7777120382c419cb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e3a94ef82c4c2557570f9f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d962927103e28698ba772ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46c429cb0dc53b5e68d82258",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: rubric 2.2.2, h), 2.3.2, f) and 2.3.3, b) conditions quoted and stated in the art. 5.2.1.1, § 6 exception; unconditional crusher sentence replaced; currency limitation narrowed to the 13 December 2026 consolidation."
+    },
+    {
+      "propositionId": "lk-8992bebf-7e6a-4b71-866f-d4b0dbd754be",
+      "inputSha256": "24590aea73b40022c947a0ff26783cb17b5bb9073d94ab8f423443b107a9065c",
+      "outputSha256": "937534a4d66373ae7dc94b49766171f123e52822132d844933339e53cc612fb4",
+      "digestVersion": "2",
+      "changeKind": "STALE_LIMITATION",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The archived Codex consolidation of 13 December 2026 lists arts. 6.5.1.1, 6.5.5.1, 6.5.5.2 and 6.5.7.2 in their versions from 1 January 2025 as current (01/01/2025 - ...), with no later version, and the archived amending decree of 6 September 2024 (numac 2024009829, Official Gazette 30 October 2024; in force 1 January 2025 under its final article) contains the same text. The limitation that force on 24 December 2026 was not verified can be narrowed.",
+          "proposedCorrection": "State that the 13 December 2026 consolidation and the Gazette text of the amending decree of 6 September 2024 (in force 1 January 2025) confirm the quoted versions, with no later version shown.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. In flemish-vlarem-ii-1995-codex-2026-12-13 the table of contents lists '6.5.1.1. (01/01/2025 - ...)', '6.5.5.1. (01/01/2025 - ...)', '6.5.5.2. (01/01/2025 - ...)' and '6.5.7.2. (01/01/2025 - ...)', and every quotation of the record occurs there unchanged. The archived Codex text of the amending decree of 6 September 2024 (numac 2024009829, Belgisch Staatsblad 2024-10-30) replaces arts. 6.5.5.1, 6.5.5.2 and 6.5.7.2 with the quoted wording, and its art. 72 reads 'Dit besluit treedt in werking op 1 januari 2025, met uitzondering van artikel 71' (art. 71 amends another decree). Reviewer rev-a called this the Gazette text; it is the Codex copy with the Gazette reference, so the limitation keeps the caveat that the authentic Gazette text and amendments after 13 December 2026 were not verified.",
+          "resolutionEvidence": [
+            "p-1d30507da1cb9fc087cb820c",
+            "p-2d2ada636db580da099ce914",
+            "p-76b2f97c3295a26942923729",
+            "p-f6710c9397118420c766a6b7",
+            "p-9277940993c007a797e02c9a"
+          ],
+          "id": "f1"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says whether the 1 January 2025 version is still in force on 24 December 2026 was not verified. Checked against the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): its table of contents shows arts. 6.5.1.1, 6.5.5.1, 6.5.5.2 and 6.5.7.2 as (01/01/2025 - ...) with the quoted text unchanged; the caveat can be narrowed.",
+          "proposedCorrection": "State that the archived consolidation of 13 December 2026 shows the provision in the quoted version with no end date, and keep the caveat that the Belgian Official Gazette text was not read.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. In flemish-vlarem-ii-1995-codex-2026-12-13 the table of contents lists '6.5.1.1. (01/01/2025 - ...)', '6.5.5.1. (01/01/2025 - ...)', '6.5.5.2. (01/01/2025 - ...)' and '6.5.7.2. (01/01/2025 - ...)', and every quotation of the record occurs there unchanged. The archived Codex text of the amending decree of 6 September 2024 (numac 2024009829, Belgisch Staatsblad 2024-10-30) replaces arts. 6.5.5.1, 6.5.5.2 and 6.5.7.2 with the quoted wording, and its art. 72 reads 'Dit besluit treedt in werking op 1 januari 2025, met uitzondering van artikel 71' (art. 71 amends another decree). Reviewer rev-a called this the Gazette text; it is the Codex copy with the Gazette reference, so the limitation keeps the caveat that the authentic Gazette text and amendments after 13 December 2026 were not verified.",
+          "resolutionEvidence": [
+            "p-1d30507da1cb9fc087cb820c",
+            "p-2d2ada636db580da099ce914",
+            "p-76b2f97c3295a26942923729",
+            "p-f6710c9397118420c766a6b7",
+            "p-9277940993c007a797e02c9a"
+          ],
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a783767d004529cb8cfae335",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f774c254dc9bd083620d9643",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1b8263da9b39dd08ffdd0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d30507da1cb9fc087cb820c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d33015d5fba66adff4d74f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d2ada636db580da099ce914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76b2f97c3295a26942923729",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6710c9397118420c766a6b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2fcf697f9e67cb95dffae4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7316dac2947a5d14eb472208",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf2d92c5df417c7026d81ebf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9277940993c007a797e02c9a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: currency limitation narrowed to the 13 December 2026 consolidation and the amending decree of 6 September 2024; no rule text changed."
+    },
+    {
+      "propositionId": "lk-9416b8b4-ea67-4093-b390-e3681d0cf08c",
+      "inputSha256": "bc1172094eb507e02c198ebbffe134880db80431233a88949e76d220f2bea756",
+      "outputSha256": "478d54f4de3497ec79d9be1aaf594abfba7d9855604b1f1111819807c4b714c4",
+      "digestVersion": "2",
+      "changeKind": "STALE_LIMITATION",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The archived Codex consolidation of 13 December 2026 lists arts. 6.5.1.1, 6.5.5.1, 6.5.5.2 and 6.5.7.2 in their versions from 1 January 2025 as current (01/01/2025 - ...), with no later version, and the archived amending decree of 6 September 2024 (numac 2024009829, Official Gazette 30 October 2024; in force 1 January 2025 under its final article) contains the same text. The limitation that force on 24 December 2026 was not verified can be narrowed.",
+          "proposedCorrection": "State that the 13 December 2026 consolidation and the Gazette text of the amending decree of 6 September 2024 (in force 1 January 2025) confirm the quoted versions, with no later version shown.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. In flemish-vlarem-ii-1995-codex-2026-12-13 the table of contents lists '6.5.1.1. (01/01/2025 - ...)', '6.5.5.1. (01/01/2025 - ...)', '6.5.5.2. (01/01/2025 - ...)' and '6.5.7.2. (01/01/2025 - ...)', and every quotation of the record occurs there unchanged. The archived Codex text of the amending decree of 6 September 2024 (numac 2024009829, Belgisch Staatsblad 2024-10-30) replaces arts. 6.5.5.1, 6.5.5.2 and 6.5.7.2 with the quoted wording, and its art. 72 reads 'Dit besluit treedt in werking op 1 januari 2025, met uitzondering van artikel 71' (art. 71 amends another decree). Reviewer rev-a called this the Gazette text; it is the Codex copy with the Gazette reference, so the limitation keeps the caveat that the authentic Gazette text and amendments after 13 December 2026 were not verified.",
+          "resolutionEvidence": [
+            "p-1d30507da1cb9fc087cb820c",
+            "p-2d2ada636db580da099ce914",
+            "p-76b2f97c3295a26942923729",
+            "p-f6710c9397118420c766a6b7",
+            "p-9277940993c007a797e02c9a"
+          ],
+          "id": "f1"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says whether the 1 January 2025 version is still in force on 24 December 2026 was not verified. Checked against the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): its table of contents shows arts. 6.5.1.1, 6.5.5.1, 6.5.5.2 and 6.5.7.2 as (01/01/2025 - ...) with the quoted text unchanged; the caveat can be narrowed.",
+          "proposedCorrection": "State that the archived consolidation of 13 December 2026 shows the provision in the quoted version with no end date, and keep the caveat that the Belgian Official Gazette text was not read.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. In flemish-vlarem-ii-1995-codex-2026-12-13 the table of contents lists '6.5.1.1. (01/01/2025 - ...)', '6.5.5.1. (01/01/2025 - ...)', '6.5.5.2. (01/01/2025 - ...)' and '6.5.7.2. (01/01/2025 - ...)', and every quotation of the record occurs there unchanged. The archived Codex text of the amending decree of 6 September 2024 (numac 2024009829, Belgisch Staatsblad 2024-10-30) replaces arts. 6.5.5.1, 6.5.5.2 and 6.5.7.2 with the quoted wording, and its art. 72 reads 'Dit besluit treedt in werking op 1 januari 2025, met uitzondering van artikel 71' (art. 71 amends another decree). Reviewer rev-a called this the Gazette text; it is the Codex copy with the Gazette reference, so the limitation keeps the caveat that the authentic Gazette text and amendments after 13 December 2026 were not verified.",
+          "resolutionEvidence": [
+            "p-1d30507da1cb9fc087cb820c",
+            "p-2d2ada636db580da099ce914",
+            "p-76b2f97c3295a26942923729",
+            "p-f6710c9397118420c766a6b7",
+            "p-9277940993c007a797e02c9a"
+          ],
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9133059840163eac5e6d5a88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78498d83e9de3a3fd789bb48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d30507da1cb9fc087cb820c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d33015d5fba66adff4d74f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d2ada636db580da099ce914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76b2f97c3295a26942923729",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6710c9397118420c766a6b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2fcf697f9e67cb95dffae4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7316dac2947a5d14eb472208",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf2d92c5df417c7026d81ebf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9277940993c007a797e02c9a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: currency limitation narrowed to the 13 December 2026 consolidation and the amending decree of 6 September 2024; no rule text changed."
+    },
+    {
+      "propositionId": "lk-cef5979b-c7d7-422d-ba30-c89ddcfe8f15",
+      "inputSha256": "a8c6267931347d16090d73a460fb3019b34fff5ab37be26c219c5e699f769ddf",
+      "outputSha256": "8ef4d63b68ae278b9d0f846d304c20f13855ca41c40354924b4949edae238454",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Rubric 2.2.2, h) of annex 1 (flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03, version from 3 November 2026) is not simply an installation treating waste of one site on the spot: it covers storage and mechanical treatment of waste from one specific construction and demolition site or road work where at least 50% of the material is reused after treatment at the place where it arose, the installation operates for no longer than one year and lies at most 1000 m from the road work or on the site parcel or an adjacent parcel (class 3). The limitation that a crusher brought to one site is outside this section therefore overstates the exclusion; a crusher not meeting those conditions falls under another rubric 2 heading and within section 5.2.1. Rubrics 2.3.2, f) and 2.3.3, b) (now readable in the same annex) cover residual liquids from filling and cleaning crop-protection equipment.",
+          "proposedCorrection": "Replace the rubric 2.2.2, h) sentence with its conditions (one specific construction and demolition site or road work, at least 50% reused on the spot after treatment, operation of at most one year, at most 1000 m from the road work or on the site or adjacent parcel) and drop the unconditional statement about a crusher; describe rubrics 2.3.2, f) and 2.3.3, b) as residual liquids from crop-protection equipment.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both final reviews agree; rev-b rated it MAJOR, rev-a MINOR). Verified in the archived classification list in force from 3 November 2026 (flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03): rubric 2.2.2, h) reads 'afvalstoffen, afkomstig van één specifiek bouw- en sloopwerf of wegenwerk, waarbij minstens 50% van de stoffen na behandeling nuttig wordt aangewend op de plaats van het ontstaan ervan, waarbij de inrichting niet langer dan één jaar in exploitatie zal zijn en waarbij de inrichting zich op maximaal 1000 m van het wegenwerk bevindt of ter plaatse (op het perceel zelf of op een aangrenzend perceel) van de bouw- en sloopwerf' (class 3), and rubrics 2.3.2, f) and 2.3.3, b) cover 'restvloeistoffen, afkomstig van het vullen en het schoonmaken van apparatuur voor de toepassing van gewasbeschermingsmiddelen' (2.3.2, f) 'met uitzondering van hand- en rugspuitapparatuur'). The unconditional crusher sentence is replaced: a crusher or screen on one site is outside the section only if it meets every condition of h); one that does not is not excluded by § 6, and its classification under another heading of rubric 2 is left undetermined (the text read does not settle it for every case). The three rubric lines are now quoted as evidence of the art. 5.2.1.1, § 6 exception, whose text states their content.",
+          "resolutionEvidence": ["p-c9e0fb7c6da089eb59498de1", "p-2a44b7d484f6d8240892251d"],
+          "id": "f1"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a f2] The archived Codex consolidation of 13 December 2026 lists arts. 5.2.1.1 (04/10/2014 - ...) and 5.2.1.2 (01/06/2020 - ...) as current with no later version, and the quoted text of 5.2.1.2 §§ 5-6 is identical there; the limitation that force after 9 December 2026 and the amendments from 11 December 2026 were not verified can be narrowed.",
+          "proposedCorrection": "Record that the 13 December 2026 consolidation still shows arts. 5.2.1.1 and 5.2.1.2 in the quoted versions with no later version; keep the note that the Official Gazette texts were not read.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. In the archived consolidation of versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) the table of contents lists '5.2.1.1. (04/10/2014 - ...)' and '5.2.1.2. (01/06/2020 - ...)', the article headings read 'ART. 5.2.1.1. (vanaf 2014-10-04)' and 'ART. 5.2.1.2. (vanaf 2020-06-01)', and every quotation of the record from those articles occurs there unchanged. The currency limitation now says so and keeps the caveat that amendments after 13 December 2026 and the Official Gazette text were not verified.",
+          "resolutionEvidence": [
+            "p-1f5bc479354faeeb0d3748b0",
+            "p-59bcac98358b0718379c2efb",
+            "p-774567b7777120382c419cb2",
+            "p-2e3a94ef82c4c2557570f9f5"
+          ],
+          "id": "f2"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation states that rubric 2.2.2, h) 'is the class 3 installation that treats waste of one building or demolition site or road work on the spot', so 'a crusher brought to one site is outside this section'. The archived classification list (flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03, rubric 2.2.2, h), version from 3 November 2026) limits h) to waste from one specific building and demolition site or road work 'waarbij minstens 50% van de stoffen na behandeling nuttig wordt aangewend op de plaats van het ontstaan ervan, waarbij de inrichting niet langer dan één jaar in exploitatie zal zijn en waarbij de inrichting zich op maximaal 1000 m van het wegenwerk bevindt of ter plaatse (op het perceel zelf of op een aangrenzend perceel) van de bouw- en sloopwerf'. A mobile crusher on one site that does not meet the 50% on-site reuse, one-year and location conditions falls under another rubric 2 heading and remains within section 5.2.1, so the unconditional conclusion overstates the art. 5.2.1.1, § 6 exclusion for exactly the case most relevant to a construction company.",
+          "proposedCorrection": "Replace the gloss with: 'Rubric 2.2.2, h) covers the storage and mechanical treatment of waste from one specific building and demolition site or road work where at least 50% of the material is reused after treatment at the place of origin, the installation operates for at most one year and stands on the site itself or an adjacent parcel (or within 1000 m of the road work); only a crusher meeting all those conditions is outside this section; a crusher that does not meet them is classified under another rubric 2 heading and this rule applies.' Cite the annex 1 rubric text as evidence, or drop the crusher conclusion.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both final reviews agree; rev-b rated it MAJOR, rev-a MINOR). Verified in the archived classification list in force from 3 November 2026 (flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03): rubric 2.2.2, h) reads 'afvalstoffen, afkomstig van één specifiek bouw- en sloopwerf of wegenwerk, waarbij minstens 50% van de stoffen na behandeling nuttig wordt aangewend op de plaats van het ontstaan ervan, waarbij de inrichting niet langer dan één jaar in exploitatie zal zijn en waarbij de inrichting zich op maximaal 1000 m van het wegenwerk bevindt of ter plaatse (op het perceel zelf of op een aangrenzend perceel) van de bouw- en sloopwerf' (class 3), and rubrics 2.3.2, f) and 2.3.3, b) cover 'restvloeistoffen, afkomstig van het vullen en het schoonmaken van apparatuur voor de toepassing van gewasbeschermingsmiddelen' (2.3.2, f) 'met uitzondering van hand- en rugspuitapparatuur'). The unconditional crusher sentence is replaced: a crusher or screen on one site is outside the section only if it meets every condition of h); one that does not is not excluded by § 6, and its classification under another heading of rubric 2 is left undetermined (the text read does not settle it for every case). The three rubric lines are now quoted as evidence of the art. 5.2.1.1, § 6 exception, whose text states their content.",
+          "resolutionEvidence": ["p-c9e0fb7c6da089eb59498de1", "p-2a44b7d484f6d8240892251d"],
+          "id": "f3"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation says force on 9 December 2026 and later amendments (from 11 December 2026) were not verified. Checked against the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): its table of contents shows art. 5.2.1.1 (04/10/2014 - ...) and art. 5.2.1.2 (01/06/2020 - ...) as open-ended, with the quoted text unchanged; the caveat can be narrowed.",
+          "proposedCorrection": "State that the archived consolidation of 13 December 2026 shows the provision in the quoted version with no end date, and keep the caveat that the Belgian Official Gazette text was not read.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. In the archived consolidation of versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) the table of contents lists '5.2.1.1. (04/10/2014 - ...)' and '5.2.1.2. (01/06/2020 - ...)', the article headings read 'ART. 5.2.1.1. (vanaf 2014-10-04)' and 'ART. 5.2.1.2. (vanaf 2020-06-01)', and every quotation of the record from those articles occurs there unchanged. The currency limitation now says so and keeps the caveat that amendments after 13 December 2026 and the Official Gazette text were not verified.",
+          "resolutionEvidence": [
+            "p-1f5bc479354faeeb0d3748b0",
+            "p-59bcac98358b0718379c2efb",
+            "p-774567b7777120382c419cb2",
+            "p-2e3a94ef82c4c2557570f9f5"
+          ],
+          "id": "f4"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94066e064927facce81dce4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-516a3862efc1c268a557b9e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e0fb7c6da089eb59498de1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a44b7d484f6d8240892251d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c429cb0dc53b5e68d82258",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f5bc479354faeeb0d3748b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21a1a8f39d4ad1234eb0bcb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59bcac98358b0718379c2efb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41eda0afc192b9124934542e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-774567b7777120382c419cb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e3a94ef82c4c2557570f9f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d962927103e28698ba772ae8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: rubric 2.2.2, h), 2.3.2, f) and 2.3.3, b) conditions quoted and stated in the art. 5.2.1.1, § 6 exception; unconditional crusher sentence replaced; currency limitation narrowed to the 13 December 2026 consolidation. Added on re-reading the instrument: art. 5.2.2.1.4, § 3, 1° (version from 1 October 2019) disapplies art. 5.2.1.2, § 5, fourth paragraph, for mini recycling parks (exception with evidence e8, e9). It does not touch §§ 1-3 or § 6 of art. 5.2.1.2, so lk-31da274d and lk-74d7f256 are unchanged on that point."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9463 propositions, worktree at main 752622393c7e with the five corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9463 records, 3569 edges, 0 errors, 0 dependency cycles, 30 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-ab1e79b0-4c9f-4534-abc5-c6a107240438 and validate.history fr-9a09695c-5043-4c5f-8088-82712f79d188",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 5 records at main 20ee02a0698d, evidence valid, no error diagnostics; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-69795d8142cdb00654a8e675, fence 1775 (scope improvement:lp-ba25ee1f1f1e3bdecc460be6), routed by improvement.plan fr-c9c67b11-cad7-4985-b686-30954ca3ea69. Findings handled: the two published Opus FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all MAJOR and MINOR findings resolved, none dismissed. No split, merge or supersession. Twins not edited (outside the package): the SPLIT original lk-cf30352b-e25c-4d92-8649-5199f0769c4a keeps the unconditional crusher sentence; lk-82218606-e5ee-41c9-b3c4-20c4777db0cd and lk-b4ff82f1-106e-40c3-b94a-0bd0558a6479 (annex 5.17.2) carry the same 'Whether that version is still in force on 24 December 2026, and any later amendment, was not verified' note; whether the 13 December 2026 consolidation settles it for annex 5.17.2 was not checked. No typed relationship in the corpus targets any of the five corrected records."
+}

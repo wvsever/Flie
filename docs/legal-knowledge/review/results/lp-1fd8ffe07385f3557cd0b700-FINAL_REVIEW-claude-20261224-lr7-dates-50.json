@@ -1,0 +1,1872 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1fd8ffe07385f3557cd0b700",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-50"
+  },
+  "baseCommit": "ea0fef02a5414cd3f77cf9447dc9cca70f750407",
+  "startedAt": "2026-12-24T06:37:23Z",
+  "completedAt": "2026-12-24T06:41:49Z",
+  "assigned": [
+    "lk-27c54307-c659-4b69-bd93-9be625436ca4",
+    "lk-4ff7b7eb-a45c-45e7-8e3d-b59dbb8de3c6",
+    "lk-6cae08b9-956e-4fab-a251-ef0fc36b81d4",
+    "lk-737da11e-2b31-4aaf-8f62-630cf0dd7cb7",
+    "lk-82e9ab7d-a130-4398-9e26-b8a50cc82d87",
+    "lk-8561f2fd-0adc-4b62-974c-12d25cc4f6ef",
+    "lk-8cfdbb99-3019-4e0e-b5c3-2a3fa7ce6d47",
+    "lk-a28aba0b-2bb1-4504-b33c-1c80f95545a1",
+    "lk-a44c9f56-23d1-49db-9c16-66afce5abe3a",
+    "lk-a48faa09-00e7-4c58-b28f-9e5acad2b0ba",
+    "lk-a6c3600f-ca32-4086-9b1f-b9c5dce113da",
+    "lk-a8468d18-fcb7-4b9b-9cf4-19b9cbaaa9ee",
+    "lk-ac330be8-23f6-4ec2-bce7-40b1caf5dad4",
+    "lk-b360cd21-ddfd-4c1a-894f-9d7b18e8e0e8",
+    "lk-defbef02-08c4-402a-a104-e3393c5f070f",
+    "lk-e56f2fad-5320-4d93-9779-50c6525224d1",
+    "lk-ee5e6cfb-574f-491f-9c15-374a6a389aaa",
+    "lk-eebadd1d-c24b-4c03-ab25-849e8debb100"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-27c54307-c659-4b69-bd93-9be625436ca4",
+      "inputSha256": "c802d9b165c47c1e64ecbf0eb11e5f9e997a5a6acee121db4c7db6d6719854b4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start 5 September 2016 is the version start of the cited transitional art. 3.2.3.3, not of the rule stated. The articles of subsection 5.17.3.2 that the record states have applied since 1 June 2015 in the quoted wording, and the decree of 18 March 2016 only corrected article references in art. 3.2.3.3, none of which the record states. The start is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e13", "e14", "e15", "e16", "e17", "e18"],
+          "proposedCorrection": "Set applicationFrom to 2015-06-01 and cite the decree of 16 May 2014 (flemish-environment-clp-technical-update-decree-2014-05-16) for the start; keep the later version start only in the note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-950dbf47c240ce4bd0e433d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e03e56d50c8a497c5ab9568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5d8db85054efe8ad7c1ca11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2631623fb3c5a7b09c7133a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85fb285e0fb4d786b5312277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33beaf826a54583fdf10ff9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72401a8366bf991af7c2b787",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4665d6b6ecf51740dfb890d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06a6caea1ef42406a007a563",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c53f5c95fcfaf584dbafa82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f306875d92221782b826f12f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-161658459248d49218d28d1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c3bfd28b6e85501752bd4d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60ef837594079c0fe21bc77b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9c10cae8657cc8bda992cb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-795791dc6947cbee9fcb35ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-061c1eacd77b1e4a7d9def53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9fd5c596781393e2a740047",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b10f70df0296d769602bb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the amending decrees (only the archived Codex texts were read)"
+      ],
+      "notes": "Rule and wording compared with the decree of 16 May 2014; the substantive start is 1 June 2015. The Codex copy of 13 December 2026 shows the cited versions with an open end and identical text; the archived amending decrees of 2024 to 2026 do not name these articles. For existing stores with less strict permit conditions, art. 3.2.3.3 gave until 1 June 2016 for CLP-related rules; that term has passed.",
+      "attestation": {
+        "propositionSha256": "c802d9b165c47c1e64ecbf0eb11e5f9e997a5a6acee121db4c7db6d6719854b4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders that operates a classified store of dangerous products, gases or aerosols on its depot or site falls under it; whether a given store is classified is left open in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4ff7b7eb-a45c-45e7-8e3d-b59dbb8de3c6",
+      "inputSha256": "7d111173097b159cdc304ef41fb71668e403261f42d47c2b1c29f882496b1c28",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start 1 October 2019 is the version start of the cited related art. 5.17.3.1.2, not of the rule stated in subsection 5.17.3.2, which has applied unchanged since 1 June 2015. The decree of 3 May 2019 changed only one word in art. 5.17.3.1.2 § 3, 4° ('voertuigen' became 'motorvoertuigen'); the part quoted here is unchanged since 2015. The start is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11", "e12", "e13", "e14", "e15", "e16"],
+          "proposedCorrection": "Set applicationFrom to 2015-06-01 and cite the decree of 16 May 2014 (flemish-environment-clp-technical-update-decree-2014-05-16) for the start; keep the later version start only in the note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-25e8493e4e545b289fb12986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7356460efaa38dfecacfb772",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-604beb5bd6a2eb30557634d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bcf00857e9a1063bbcad063",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-072c896c429f8d036a3ac8fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c53f5c95fcfaf584dbafa82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f306875d92221782b826f12f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-161658459248d49218d28d1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-498a0d45f8cdc2a79495e7a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c8a1330510a2c9e0910027b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54ab530d62c66670cbc78c31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff407198d1e846efc2de940c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be47f80269f773bfc4a1e855",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ecb781c19230a199877200b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9a175ff1f42b562d0801121",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c3bfd28b6e85501752bd4d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52c1f0d87a850dffd41d6220",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the amending decrees (only the archived Codex texts were read)"
+      ],
+      "notes": "Rule and wording compared with the decree of 16 May 2014; the substantive start is 1 June 2015. The Codex copy of 13 December 2026 shows the cited versions with an open end and identical text; the archived amending decrees of 2024 to 2026 do not name these articles. For existing stores with less strict permit conditions, art. 3.2.3.3 gave until 1 June 2016 for CLP-related rules; that term has passed.",
+      "attestation": {
+        "propositionSha256": "7d111173097b159cdc304ef41fb71668e403261f42d47c2b1c29f882496b1c28",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders that operates a classified store of dangerous products, gases or aerosols on its depot or site falls under it; whether a given store is classified is left open in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6cae08b9-956e-4fab-a251-ef0fc36b81d4",
+      "inputSha256": "b935281ca808a9999caf36737b9a94ba79a04949ace1c349ccf8ff8f53f59550",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start 5 September 2016 is the version start of the cited transitional art. 3.2.3.3, not of the rule stated. The articles of subsection 5.17.3.2 that the record states have applied since 1 June 2015 in the quoted wording, and the decree of 18 March 2016 only corrected article references in art. 3.2.3.3, none of which the record states. The start is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9", "e10", "e11"],
+          "proposedCorrection": "Set applicationFrom to 2015-06-01 and cite the decree of 16 May 2014 (flemish-environment-clp-technical-update-decree-2014-05-16) for the start; keep the later version start only in the note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06a6caea1ef42406a007a563",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e8493e4e545b289fb12986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7356460efaa38dfecacfb772",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c53f5c95fcfaf584dbafa82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f306875d92221782b826f12f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-161658459248d49218d28d1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c3bfd28b6e85501752bd4d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b10f70df0296d769602bb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the amending decrees (only the archived Codex texts were read)"
+      ],
+      "notes": "Rule and wording compared with the decree of 16 May 2014; the substantive start is 1 June 2015. The Codex copy of 13 December 2026 shows the cited versions with an open end and identical text; the archived amending decrees of 2024 to 2026 do not name these articles. For existing stores with less strict permit conditions, art. 3.2.3.3 gave until 1 June 2016 for CLP-related rules; that term has passed.",
+      "attestation": {
+        "propositionSha256": "b935281ca808a9999caf36737b9a94ba79a04949ace1c349ccf8ff8f53f59550",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders that operates a classified store of dangerous products, gases or aerosols on its depot or site falls under it; whether a given store is classified is left open in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-737da11e-2b31-4aaf-8f62-630cf0dd7cb7",
+      "inputSha256": "497c12859fd3244ec2f6706afa126b758d3d2135d7cf0a0db302c95f1206151b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1ba9f9e5ad6c1e3d257ebee9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8993d9f3bf3c2c1964d12c1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb7d19af952fe53e9c986cc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b57d1eac1efe1065468121a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-186a4a6b2618825fd93c0fc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the amending decrees (only the archived Codex texts were read)",
+        "Decree of the Flemish Government that made the 23 February 2017 change (not archived; the change was derived by comparing the two texts)"
+      ],
+      "notes": "The 23 February 2017 version introduced the words 'omgevingsvergunning ...' in the sentence this record states. Date exact for the wording stated. The Codex copy of 13 December 2026 shows the cited versions with an open end and identical text; the archived amending decrees of 2024 to 2026 do not name these articles. For existing stores with less strict permit conditions, art. 3.2.3.3 gave until 1 June 2016 for CLP-related rules; that term has passed.",
+      "attestation": {
+        "propositionSha256": "497c12859fd3244ec2f6706afa126b758d3d2135d7cf0a0db302c95f1206151b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders that operates a classified store of dangerous products, gases or aerosols on its depot or site falls under it; whether a given store is classified is left open in the record.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-ddee66b7-4a51-492c-a506-62c2b523b05f": "4c0679c51b32e0927a0d65d19d4a920299768fd4c5e114d3cfd9b61b456ac081"
+      }
+    },
+    {
+      "propositionId": "lk-82e9ab7d-a130-4398-9e26-b8a50cc82d87",
+      "inputSha256": "decd809dacade8509d39ed8fa5fcd9fe647ec17d3a38ed99b6f8a88288787c81",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start 5 September 2016 is the version start of the cited transitional art. 3.2.3.3, not of the rule stated. The articles of subsection 5.17.3.2 that the record states have applied since 1 June 2015 in the quoted wording, and the decree of 18 March 2016 only corrected article references in art. 3.2.3.3, none of which the record states. The start is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e13", "e14", "e15", "e16"],
+          "proposedCorrection": "Set applicationFrom to 2015-06-01 and cite the decree of 16 May 2014 (flemish-environment-clp-technical-update-decree-2014-05-16) for the start; keep the later version start only in the note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-85fb285e0fb4d786b5312277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33beaf826a54583fdf10ff9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f2ecc89c0ac40b86ad29b4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08b62cfac12bd7ac69a5bac0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-795791dc6947cbee9fcb35ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-061c1eacd77b1e4a7d9def53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-573066ce750d2ea496e6145b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c85f0e9aabdb92f84780e21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c53f5c95fcfaf584dbafa82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f306875d92221782b826f12f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-161658459248d49218d28d1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c3bfd28b6e85501752bd4d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b10f70df0296d769602bb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the amending decrees (only the archived Codex texts were read)"
+      ],
+      "notes": "Rule and wording compared with the decree of 16 May 2014; the substantive start is 1 June 2015. The Codex copy of 13 December 2026 shows the cited versions with an open end and identical text; the archived amending decrees of 2024 to 2026 do not name these articles. For existing stores with less strict permit conditions, art. 3.2.3.3 gave until 1 June 2016 for CLP-related rules; that term has passed.",
+      "attestation": {
+        "propositionSha256": "decd809dacade8509d39ed8fa5fcd9fe647ec17d3a38ed99b6f8a88288787c81",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders that operates a classified store of dangerous products, gases or aerosols on its depot or site falls under it; whether a given store is classified is left open in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8561f2fd-0adc-4b62-974c-12d25cc4f6ef",
+      "inputSha256": "6aed63000d2de7aa516da20ca9bb5bd33561e5e14532133c80b4a494697564ce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start 5 September 2016 is the version start of the cited transitional art. 3.2.3.3, not of the rule stated. The articles of subsection 5.17.3.2 that the record states have applied since 1 June 2015 in the quoted wording, and the decree of 18 March 2016 only corrected article references in art. 3.2.3.3, none of which the record states. The start is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e10", "e11", "e12"],
+          "proposedCorrection": "Set applicationFrom to 2015-06-01 and cite the decree of 16 May 2014 (flemish-environment-clp-technical-update-decree-2014-05-16) for the start; keep the later version start only in the note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ba247681fefea1e3131dfc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a549bf0ea64387f708ba7094",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-679c6a4d79ba4806f1412156",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a18d37738d655e332f8a2a0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2baa2427b24a0171c9ae06fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c53f5c95fcfaf584dbafa82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f306875d92221782b826f12f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-161658459248d49218d28d1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c3bfd28b6e85501752bd4d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b10f70df0296d769602bb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the amending decrees (only the archived Codex texts were read)"
+      ],
+      "notes": "Rule and wording compared with the decree of 16 May 2014; the substantive start is 1 June 2015. The Codex copy of 13 December 2026 shows the cited versions with an open end and identical text; the archived amending decrees of 2024 to 2026 do not name these articles. For existing stores with less strict permit conditions, art. 3.2.3.3 gave until 1 June 2016 for CLP-related rules; that term has passed.",
+      "attestation": {
+        "propositionSha256": "6aed63000d2de7aa516da20ca9bb5bd33561e5e14532133c80b4a494697564ce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders that operates a classified store of dangerous products, gases or aerosols on its depot or site falls under it; whether a given store is classified is left open in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8cfdbb99-3019-4e0e-b5c3-2a3fa7ce6d47",
+      "inputSha256": "5cc5f6450bbec9180f3669514f8c342abd9aa24effb4e5aaea7a4f66a55ed9aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-60e856b825203c2499c1a6ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfe8dc70fffdc298a6196367",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffea21c4d6ecc23a912af8b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9d58308e31938b5d26883c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8685eeb55de17fb2d2ed40d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bc4d086a961c963c02852d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae73106a0ead3f8fcaf584de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf9610b2484b7f64d96050c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the amending decrees (only the archived Codex texts were read)"
+      ],
+      "notes": "Art. 5.17.3.1.9 applies from 1 June 2015 and is unchanged since; art. 5.16.1.9 has the same rule from 4 October 2014. The later start covers both articles stated. The Codex copy of 13 December 2026 shows the cited versions with an open end and identical text; the archived amending decrees of 2024 to 2026 do not name these articles. For existing stores with less strict permit conditions, art. 3.2.3.3 gave until 1 June 2016 for CLP-related rules; that term has passed.",
+      "attestation": {
+        "propositionSha256": "5cc5f6450bbec9180f3669514f8c342abd9aa24effb4e5aaea7a4f66a55ed9aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders that operates a classified store of dangerous products, gases or aerosols on its depot or site falls under it; whether a given store is classified is left open in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a28aba0b-2bb1-4504-b33c-1c80f95545a1",
+      "inputSha256": "744aa8126ca8279a1ab3f4031a83d80ce2186e9070c85e5c618ff866781eaff5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-60e856b825203c2499c1a6ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfe8dc70fffdc298a6196367",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffea21c4d6ecc23a912af8b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9d58308e31938b5d26883c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a42832eb7d0ba2c6af4cd9d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e2521cb198e07ef999e8b63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8685eeb55de17fb2d2ed40d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bc4d086a961c963c02852d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae73106a0ead3f8fcaf584de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf9610b2484b7f64d96050c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9da3bb1caf616106b27ec5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-012134435d7e24cba1f99a22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35c8dbd653b321e47cb0392e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54d653da8be10204fbb416a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the amending decrees (only the archived Codex texts were read)"
+      ],
+      "notes": "Art. 5.17.3.1.9 applies from 1 June 2015 and is unchanged since; art. 5.16.1.9 has the same rule from 4 October 2014. The later start covers both articles stated. The Codex copy of 13 December 2026 shows the cited versions with an open end and identical text; the archived amending decrees of 2024 to 2026 do not name these articles. For existing stores with less strict permit conditions, art. 3.2.3.3 gave until 1 June 2016 for CLP-related rules; that term has passed.",
+      "attestation": {
+        "propositionSha256": "744aa8126ca8279a1ab3f4031a83d80ce2186e9070c85e5c618ff866781eaff5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders that operates a classified store of dangerous products, gases or aerosols on its depot or site falls under it; whether a given store is classified is left open in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a44c9f56-23d1-49db-9c16-66afce5abe3a",
+      "inputSha256": "9ed87dc95c903302b293e5e03e9f2162beaa05823e3e8db7dc2d4774939d30d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start 1 October 2019 is the version start of the cited related art. 5.17.3.1.2, not of the rule stated in subsection 5.17.3.2, which has applied unchanged since 1 June 2015. The decree of 3 May 2019 changed only one word in art. 5.17.3.1.2 § 3, 4° ('voertuigen' became 'motorvoertuigen'); the part quoted here is unchanged since 2015. The start is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e10", "e11", "e12", "e13"],
+          "proposedCorrection": "Set applicationFrom to 2015-06-01 and cite the decree of 16 May 2014 (flemish-environment-clp-technical-update-decree-2014-05-16) for the start; keep the later version start only in the note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7bcf00857e9a1063bbcad063",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-072c896c429f8d036a3ac8fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-498a0d45f8cdc2a79495e7a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c8a1330510a2c9e0910027b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba247681fefea1e3131dfc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a549bf0ea64387f708ba7094",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c53f5c95fcfaf584dbafa82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f306875d92221782b826f12f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-161658459248d49218d28d1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff407198d1e846efc2de940c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be47f80269f773bfc4a1e855",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5480707bfc272bbee08610",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ecb781c19230a199877200b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9a175ff1f42b562d0801121",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54ab530d62c66670cbc78c31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c3bfd28b6e85501752bd4d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52c1f0d87a850dffd41d6220",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the amending decrees (only the archived Codex texts were read)"
+      ],
+      "notes": "Rule and wording compared with the decree of 16 May 2014; the substantive start is 1 June 2015. The Codex copy of 13 December 2026 shows the cited versions with an open end and identical text; the archived amending decrees of 2024 to 2026 do not name these articles. For existing stores with less strict permit conditions, art. 3.2.3.3 gave until 1 June 2016 for CLP-related rules; that term has passed.",
+      "attestation": {
+        "propositionSha256": "9ed87dc95c903302b293e5e03e9f2162beaa05823e3e8db7dc2d4774939d30d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders that operates a classified store of dangerous products, gases or aerosols on its depot or site falls under it; whether a given store is classified is left open in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a48faa09-00e7-4c58-b28f-9e5acad2b0ba",
+      "inputSha256": "c298cabeba3ccb7d4e6edfe3b73fa128ffb1cbcdb95e757c8a974a40c5108f2f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start 1 October 2019 is the version start of the cited related art. 5.17.3.1.2, not of the rule stated in subsection 5.17.3.2, which has applied unchanged since 1 June 2015. The decree of 3 May 2019 changed only one word in art. 5.17.3.1.2 § 3, 4° ('voertuigen' became 'motorvoertuigen'); the part quoted here is unchanged since 2015. The start is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11", "e12", "e13", "e14", "e15", "e16"],
+          "proposedCorrection": "Set applicationFrom to 2015-06-01 and cite the decree of 16 May 2014 (flemish-environment-clp-technical-update-decree-2014-05-16) for the start; keep the later version start only in the note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7bcf00857e9a1063bbcad063",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-072c896c429f8d036a3ac8fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-498a0d45f8cdc2a79495e7a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c8a1330510a2c9e0910027b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7356460efaa38dfecacfb772",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-604beb5bd6a2eb30557634d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-573066ce750d2ea496e6145b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c85f0e9aabdb92f84780e21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c53f5c95fcfaf584dbafa82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f306875d92221782b826f12f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-161658459248d49218d28d1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9a175ff1f42b562d0801121",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54ab530d62c66670cbc78c31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff407198d1e846efc2de940c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ecb781c19230a199877200b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e8493e4e545b289fb12986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c3bfd28b6e85501752bd4d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52c1f0d87a850dffd41d6220",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the amending decrees (only the archived Codex texts were read)"
+      ],
+      "notes": "Rule and wording compared with the decree of 16 May 2014; the substantive start is 1 June 2015. The Codex copy of 13 December 2026 shows the cited versions with an open end and identical text; the archived amending decrees of 2024 to 2026 do not name these articles. For existing stores with less strict permit conditions, art. 3.2.3.3 gave until 1 June 2016 for CLP-related rules; that term has passed.",
+      "attestation": {
+        "propositionSha256": "c298cabeba3ccb7d4e6edfe3b73fa128ffb1cbcdb95e757c8a974a40c5108f2f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders that operates a classified store of dangerous products, gases or aerosols on its depot or site falls under it; whether a given store is classified is left open in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a6c3600f-ca32-4086-9b1f-b9c5dce113da",
+      "inputSha256": "f591fe6399db08b189e4a7dedab3ed37143b3ef8d699615d9efdbcd956f05015",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The version of art. 5.17.3.1.8 from 23 February 2017 differs from the text inserted from 1 June 2015 only in the words 'milieuvergunning', replaced by 'omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit' in two sentences that this record does not state. The quoted wording has applied since 1 June 2015. The start is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Set applicationFrom to 2015-06-01 and cite the decree of 16 May 2014 (flemish-environment-clp-technical-update-decree-2014-05-16) for the start; keep the later version start only in the note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ba9f9e5ad6c1e3d257ebee9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8993d9f3bf3c2c1964d12c1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb7d19af952fe53e9c986cc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b57d1eac1efe1065468121a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-186a4a6b2618825fd93c0fc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58d00983b70148a53179f1fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the amending decrees (only the archived Codex texts were read)",
+        "Decree of the Flemish Government that made the 23 February 2017 change (not archived; the change was derived by comparing the two texts)"
+      ],
+      "notes": "Rule and wording compared with the decree of 16 May 2014; the substantive start is 1 June 2015. The Codex copy of 13 December 2026 shows the cited versions with an open end and identical text; the archived amending decrees of 2024 to 2026 do not name these articles. For existing stores with less strict permit conditions, art. 3.2.3.3 gave until 1 June 2016 for CLP-related rules; that term has passed.",
+      "attestation": {
+        "propositionSha256": "f591fe6399db08b189e4a7dedab3ed37143b3ef8d699615d9efdbcd956f05015",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders that operates a classified store of dangerous products, gases or aerosols on its depot or site falls under it; whether a given store is classified is left open in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a8468d18-fcb7-4b9b-9cf4-19b9cbaaa9ee",
+      "inputSha256": "65cd7dd2995a95e89ad21a198ee1386b78e83b6c116eb89381eca709aa12ab2c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-60e856b825203c2499c1a6ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfe8dc70fffdc298a6196367",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffea21c4d6ecc23a912af8b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a42832eb7d0ba2c6af4cd9d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e2521cb198e07ef999e8b63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8685eeb55de17fb2d2ed40d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bc4d086a961c963c02852d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae73106a0ead3f8fcaf584de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9da3bb1caf616106b27ec5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-012134435d7e24cba1f99a22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35c8dbd653b321e47cb0392e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the amending decrees (only the archived Codex texts were read)"
+      ],
+      "notes": "Art. 5.17.3.1.9 applies from 1 June 2015 and is unchanged since; art. 5.16.1.9 has the same rule from 4 October 2014. The later start covers both articles stated. The Codex copy of 13 December 2026 shows the cited versions with an open end and identical text; the archived amending decrees of 2024 to 2026 do not name these articles. For existing stores with less strict permit conditions, art. 3.2.3.3 gave until 1 June 2016 for CLP-related rules; that term has passed.",
+      "attestation": {
+        "propositionSha256": "65cd7dd2995a95e89ad21a198ee1386b78e83b6c116eb89381eca709aa12ab2c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders that operates a classified store of dangerous products, gases or aerosols on its depot or site falls under it; whether a given store is classified is left open in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ac330be8-23f6-4ec2-bce7-40b1caf5dad4",
+      "inputSha256": "2237860337a104c66d29eb8473f9ffe19c685cdf35c7a17476193d91c37d5a13",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start 5 September 2016 is the version start of the cited transitional art. 3.2.3.3, not of the rule stated. The articles of subsection 5.17.3.2 that the record states have applied since 1 June 2015 in the quoted wording, and the decree of 18 March 2016 only corrected article references in art. 3.2.3.3, none of which the record states. The start is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18", "e19", "e20", "e21", "e22"],
+          "proposedCorrection": "Set applicationFrom to 2015-06-01 and cite the decree of 16 May 2014 (flemish-environment-clp-technical-update-decree-2014-05-16) for the start; keep the later version start only in the note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-795791dc6947cbee9fcb35ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-061c1eacd77b1e4a7d9def53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9fd5c596781393e2a740047",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-282c01a56213940ae6d09c5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72401a8366bf991af7c2b787",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4665d6b6ecf51740dfb890d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06a6caea1ef42406a007a563",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25e8493e4e545b289fb12986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-573066ce750d2ea496e6145b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c85f0e9aabdb92f84780e21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c53f5c95fcfaf584dbafa82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f306875d92221782b826f12f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-161658459248d49218d28d1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c3bfd28b6e85501752bd4d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b10f70df0296d769602bb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the amending decrees (only the archived Codex texts were read)"
+      ],
+      "notes": "Rule and wording compared with the decree of 16 May 2014; the substantive start is 1 June 2015. The Codex copy of 13 December 2026 shows the cited versions with an open end and identical text; the archived amending decrees of 2024 to 2026 do not name these articles. For existing stores with less strict permit conditions, art. 3.2.3.3 gave until 1 June 2016 for CLP-related rules; that term has passed.",
+      "attestation": {
+        "propositionSha256": "2237860337a104c66d29eb8473f9ffe19c685cdf35c7a17476193d91c37d5a13",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders that operates a classified store of dangerous products, gases or aerosols on its depot or site falls under it; whether a given store is classified is left open in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b360cd21-ddfd-4c1a-894f-9d7b18e8e0e8",
+      "inputSha256": "bff449ed791e2d87f856747eb340ea444d62d0d73492f2c5a2bd06b2d30eace0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The version of art. 5.17.3.1.8 from 23 February 2017 differs from the text inserted from 1 June 2015 only in the words 'milieuvergunning', replaced by 'omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit' in two sentences that this record does not state. The quoted wording has applied since 1 June 2015. The start is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Set applicationFrom to 2015-06-01 and cite the decree of 16 May 2014 (flemish-environment-clp-technical-update-decree-2014-05-16) for the start; keep the later version start only in the note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ba9f9e5ad6c1e3d257ebee9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8993d9f3bf3c2c1964d12c1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb7d19af952fe53e9c986cc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b57d1eac1efe1065468121a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-186a4a6b2618825fd93c0fc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58d00983b70148a53179f1fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the amending decrees (only the archived Codex texts were read)",
+        "Decree of the Flemish Government that made the 23 February 2017 change (not archived; the change was derived by comparing the two texts)"
+      ],
+      "notes": "Rule and wording compared with the decree of 16 May 2014; the substantive start is 1 June 2015. The Codex copy of 13 December 2026 shows the cited versions with an open end and identical text; the archived amending decrees of 2024 to 2026 do not name these articles. For existing stores with less strict permit conditions, art. 3.2.3.3 gave until 1 June 2016 for CLP-related rules; that term has passed.",
+      "attestation": {
+        "propositionSha256": "bff449ed791e2d87f856747eb340ea444d62d0d73492f2c5a2bd06b2d30eace0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders that operates a classified store of dangerous products, gases or aerosols on its depot or site falls under it; whether a given store is classified is left open in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-defbef02-08c4-402a-a104-e3393c5f070f",
+      "inputSha256": "fd3562fdb43cf3b5cda75c758b63c0b22f0c100e5441faa11ece89063c7d4d8a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-60e856b825203c2499c1a6ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfe8dc70fffdc298a6196367",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffea21c4d6ecc23a912af8b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9d58308e31938b5d26883c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a42832eb7d0ba2c6af4cd9d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8685eeb55de17fb2d2ed40d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bc4d086a961c963c02852d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae73106a0ead3f8fcaf584de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf9610b2484b7f64d96050c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9da3bb1caf616106b27ec5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the amending decrees (only the archived Codex texts were read)"
+      ],
+      "notes": "Art. 5.17.3.1.9 applies from 1 June 2015 and is unchanged since; art. 5.16.1.9 has the same rule from 4 October 2014. The later start covers both articles stated. The Codex copy of 13 December 2026 shows the cited versions with an open end and identical text; the archived amending decrees of 2024 to 2026 do not name these articles. For existing stores with less strict permit conditions, art. 3.2.3.3 gave until 1 June 2016 for CLP-related rules; that term has passed.",
+      "attestation": {
+        "propositionSha256": "fd3562fdb43cf3b5cda75c758b63c0b22f0c100e5441faa11ece89063c7d4d8a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders that operates a classified store of dangerous products, gases or aerosols on its depot or site falls under it; whether a given store is classified is left open in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e56f2fad-5320-4d93-9779-50c6525224d1",
+      "inputSha256": "1f8344f08b7dab3d06abb02effb06887c517c938c00ea662ed3ff80a1da630f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start 1 October 2019 is the version start of the cited related art. 5.17.3.1.2, not of the rule stated in subsection 5.17.3.2, which has applied unchanged since 1 June 2015. The decree of 3 May 2019 changed only one word in art. 5.17.3.1.2 § 3, 4° ('voertuigen' became 'motorvoertuigen'); the part quoted here is unchanged since 2015. The start is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e10", "e11", "e12", "e13"],
+          "proposedCorrection": "Set applicationFrom to 2015-06-01 and cite the decree of 16 May 2014 (flemish-environment-clp-technical-update-decree-2014-05-16) for the start; keep the later version start only in the note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7bcf00857e9a1063bbcad063",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-072c896c429f8d036a3ac8fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-498a0d45f8cdc2a79495e7a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c8a1330510a2c9e0910027b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba247681fefea1e3131dfc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c53f5c95fcfaf584dbafa82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f306875d92221782b826f12f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-161658459248d49218d28d1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff407198d1e846efc2de940c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be47f80269f773bfc4a1e855",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5480707bfc272bbee08610",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ecb781c19230a199877200b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9a175ff1f42b562d0801121",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54ab530d62c66670cbc78c31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c3bfd28b6e85501752bd4d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52c1f0d87a850dffd41d6220",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the amending decrees (only the archived Codex texts were read)"
+      ],
+      "notes": "Rule and wording compared with the decree of 16 May 2014; the substantive start is 1 June 2015. The Codex copy of 13 December 2026 shows the cited versions with an open end and identical text; the archived amending decrees of 2024 to 2026 do not name these articles. For existing stores with less strict permit conditions, art. 3.2.3.3 gave until 1 June 2016 for CLP-related rules; that term has passed.",
+      "attestation": {
+        "propositionSha256": "1f8344f08b7dab3d06abb02effb06887c517c938c00ea662ed3ff80a1da630f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders that operates a classified store of dangerous products, gases or aerosols on its depot or site falls under it; whether a given store is classified is left open in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ee5e6cfb-574f-491f-9c15-374a6a389aaa",
+      "inputSha256": "26abef792a228f6a36f73d0697f16f0403984d0bb8b3d3caceb0e9b93fceb73d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The version of art. 5.17.3.1.8 from 23 February 2017 differs from the text inserted from 1 June 2015 only in the words 'milieuvergunning', replaced by 'omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit' in two sentences that this record does not state. The quoted wording has applied since 1 June 2015. The start is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Set applicationFrom to 2015-06-01 and cite the decree of 16 May 2014 (flemish-environment-clp-technical-update-decree-2014-05-16) for the start; keep the later version start only in the note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ba9f9e5ad6c1e3d257ebee9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8993d9f3bf3c2c1964d12c1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb7d19af952fe53e9c986cc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b57d1eac1efe1065468121a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-186a4a6b2618825fd93c0fc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the amending decrees (only the archived Codex texts were read)",
+        "Decree of the Flemish Government that made the 23 February 2017 change (not archived; the change was derived by comparing the two texts)"
+      ],
+      "notes": "Rule and wording compared with the decree of 16 May 2014; the substantive start is 1 June 2015. The Codex copy of 13 December 2026 shows the cited versions with an open end and identical text; the archived amending decrees of 2024 to 2026 do not name these articles. For existing stores with less strict permit conditions, art. 3.2.3.3 gave until 1 June 2016 for CLP-related rules; that term has passed.",
+      "attestation": {
+        "propositionSha256": "26abef792a228f6a36f73d0697f16f0403984d0bb8b3d3caceb0e9b93fceb73d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders that operates a classified store of dangerous products, gases or aerosols on its depot or site falls under it; whether a given store is classified is left open in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-eebadd1d-c24b-4c03-ab25-849e8debb100",
+      "inputSha256": "031834fbfb436dade4ecf471b8c77905a4f740ed216768477ce1dc48c01457fa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The version of art. 5.17.3.1.8 from 23 February 2017 differs from the text inserted from 1 June 2015 only in the words 'milieuvergunning', replaced by 'omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit' in two sentences that this record does not state. The quoted wording has applied since 1 June 2015. The start is later than necessary; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Set applicationFrom to 2015-06-01 and cite the decree of 16 May 2014 (flemish-environment-clp-technical-update-decree-2014-05-16) for the start; keep the later version start only in the note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ba9f9e5ad6c1e3d257ebee9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8993d9f3bf3c2c1964d12c1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb7d19af952fe53e9c986cc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b57d1eac1efe1065468121a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-186a4a6b2618825fd93c0fc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58d00983b70148a53179f1fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd0a58f981c3076044fcd07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the amending decrees (only the archived Codex texts were read)",
+        "Decree of the Flemish Government that made the 23 February 2017 change (not archived; the change was derived by comparing the two texts)"
+      ],
+      "notes": "Rule and wording compared with the decree of 16 May 2014; the substantive start is 1 June 2015. The Codex copy of 13 December 2026 shows the cited versions with an open end and identical text; the archived amending decrees of 2024 to 2026 do not name these articles. For existing stores with less strict permit conditions, art. 3.2.3.3 gave until 1 June 2016 for CLP-related rules; that term has passed.",
+      "attestation": {
+        "propositionSha256": "031834fbfb436dade4ecf471b8c77905a4f740ed216768477ce1dc48c01457fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders that operates a classified store of dangerous products, gases or aerosols on its depot or site falls under it; whether a given store is classified is left open in the record.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.1,
+      "detail": "run by the remote factory executor at ea0fef02a5414cd3f77cf9447dc9cca70f750407"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.0,
+      "detail": "run by the remote factory executor at ea0fef02a5414cd3f77cf9447dc9cca70f750407"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-environment-agriculture-amendment-decree-2019-05-03-codex",
+      "sourceSha256": "425af9587b8fc3499aee70c087ae161f3c58496163ea4e04e4e429baad387d77"
+    },
+    {
+      "sourceId": "flemish-environment-amendment-decree-2016-03-18",
+      "sourceSha256": "e510e88bbce9d6f5ccd37ff77aae3b0f556f87d781006b6290ddaf5550e3c896"
+    },
+    {
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "sourceSha256": "10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    }
+  ]
+}

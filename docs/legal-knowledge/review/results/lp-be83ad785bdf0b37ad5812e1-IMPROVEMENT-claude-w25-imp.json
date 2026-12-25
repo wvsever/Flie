@@ -1,0 +1,350 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-be83ad785bdf0b37ad5812e1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "1e86a847a9e3e62493e3bb5d3d8aa255975604df",
+  "startedAt": "2026-12-24T00:54:26Z",
+  "completedAt": "2026-12-24T01:05:56Z",
+  "assigned": [
+    "lk-068d02ac-5c02-4f9d-af5b-e961067fa6bb",
+    "lk-0790c314-d81f-4c19-b221-5fb807f4d6c4",
+    "lk-0ae9b6ff-3720-4935-afc6-59c61b06b9fd",
+    "lk-189406a7-bc38-4f11-a484-00abfcd5bf3d",
+    "lk-1aaf857a-b5fc-42b4-83ee-c061ed9a39ae",
+    "lk-cc9c7408-40f0-431c-a80c-49ac19bc691b"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9053 propositions; existing NOT_YET_IN_FORCE warning for lk-cc9c7408"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9053 records, 3084 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "validate.proposition fr-c2c5c3f7-301f-4a6f-ad73-df63c8c31be2",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "allValid; schema, archived evidence and graph valid for every corrected and new record; only DIFFERS_FROM_MAIN INFO"
+    },
+    {
+      "command": "validate.history fr-6de0518d-c7c9-4eee-9564-5f2f1e536af8",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "allValid; only the required improvement chain is noted, which this result supplies"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-068d02ac-5c02-4f9d-af5b-e961067fa6bb",
+      "inputSha256": "e1768228e54d4c53a66eb64ab8d7cef742b29c4fca4dcf55583e7fa719c42554",
+      "outputSha256": "3a65cc64f563e63e53badd24c2090b759cc7df38eee0c7e02091fd36b3e1ced3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus final a f1] The action joins the minimum service life of annex 5.28, chapter II, § 1 with separate construction duties of §§ 4 to 6 (manure-tight steel and timber connections, timber protection, foil per chapter III) and quotes those only in part (e.g. not the corrosion-resistance and fastener service-life sentences of § 4). The text is correct and the duties share actor and trigger, so this does not block.",
+          "evidenceIds": ["e1", "e4", "e5", "e6"],
+          "proposedCorrection": "Either restrict the action to the § 1 service life and leave §§ 4-6 to their own records, or state §§ 4-6 completely.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified annex 5.28, chapter II, §§ 4-6 (p-fa528671d80c0aea1ba92a92, p-614fecf30a5997f318af63b7, p-95a7e2c043f2baf999519251): the missing sentences of §§ 4 and 5 (strength/stability/tightness and corrosion resistance, fastener service life, manure-tight joints with elastic sealing for timber, below-ground parts) are added as evidence e16-e23 and the action states §§ 4-6 completely (the reviewer's second option); §§ 2-3 are noted as permissive references to chapter I.",
+          "resolutionEvidence": [
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "p-fa528671d80c0aea1ba92a92",
+            "p-614fecf30a5997f318af63b7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e7ab73393f9f0c9301736f07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa528671d80c0aea1ba92a92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-614fecf30a5997f318af63b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95a7e2c043f2baf999519251",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Annex 5.28, chapter II, §§ 4 and 5 now stated completely from the archived passages; nothing else changed.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-0790c314-d81f-4c19-b221-5fb807f4d6c4",
+      "inputSha256": "3c2e518a579d5085de757273faed835653d0723005a390fd42aece1b5ebc1358",
+      "outputSha256": "ae6bed38b326e509fc60db9b1053e0865bacf27a812e7825dc5d60a6a40167d9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus final b f1] The group 1 and group 2 liquid definitions of art. 1.1.2 (e7, e8) are not conditions of the scope rule of art. 5.17.4.1.1 and 5.17.4.1.2; they define terms used by other articles of section 5.17.4. Keeping them as a condition suggests the scope depends on them.",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Move the group definitions to a limitation (or a DEFINES dependency on a dedicated art. 1.1.2 definition record) and keep the conditions to the rubric 17 and pictogram rules.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 5.17.4.1.1 ('Deze afdeling is van toepassing op de inrichtingen vermeld in rubriek 17 ... voor zover het gevaarlijke vaste stoffen of vloeistoffen betreffen') and art. 5.17.4.1.2, § 1 (pictogram rule) do not depend on the art. 1.1.2 group definitions. The conditions now hold the rubric 17 rule (e1) and the pictogram rule (e4); the group definitions stay as background in the existing limitation, and their quotations (e7, e8) are dropped because the record no longer cites them.",
+          "resolutionEvidence": [
+            "e1",
+            "e4",
+            "p-bed215324516fc36b4f4ceb3",
+            "p-256c0827eccaf30608e03f3f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Group definitions moved out of the conditions; scope rule unchanged.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-0ae9b6ff-3720-4935-afc6-59c61b06b9fd",
+      "inputSha256": "441fcddbca6b8b2e117947e75217e62e08df7d607105ac08423ea54e5e4cb366",
+      "outputSha256": "0a75662fa521e7e3d3110d9e3f37b862e812f10633efa614034e7e88de4de056",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-dac55956-7e3c-4dc6-b159-b7838e6bf91e",
+        "lk-4222c590-2bb9-472a-aa66-9f30173b6555",
+        "lk-334c7319-5bca-4d73-b92a-bb9310350971",
+        "lk-201b104c-bba2-4e33-a2cc-dcd1ecbdf96c"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus final b f1] Art. 5.16.4.4.10 § 1 contains requirements with distinct actors and triggers: installation and placement conditions (1°-7°, including the 5 m distances and the coating check by a recognised environmental expert after placing and before covering), the recognised environmental expert's at-least-yearly cathodic-protection check with its follow-up (8°, distinct actor and periodic trigger), the fence (10°) and the operator's duty on definitive taking out of service (11°, distinct trigger). The limitation's justification for not splitting ('same actor and trigger') is not borne out by the text, and 10° and 11° are also restated, with an additional stability requirement, in art. 5.16.4.4.0, 2° and 3°.",
+          "evidenceIds": ["e2", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Retain this record as SPLIT and create successors: (a) installation and placement conditions of § 1, 1°-7° (code of good practice for buried tanks, 5 m distances, corrosion protection with 3 kV/mm coating and -850/-950 mV polarisation, anchoring and pre-cover expert check, 50 cm cover, electrical insulation, approval certificate); (b) the yearly expert check of 8° with its follow-up; (c) the fence of 10°; (d) removal or gas-freeing on definitive taking out of service under 11° (noting art. 5.16.4.4.0, 3° also requires keeping the tank stable). Keep the § 2 and art. 5.16.4.4.0, 6° permit derogation and the section 5.16.4 scope on each successor.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. 5.16.4.4.10, § 1 (p-e791fc1461d7638bbbc49cf2): 8° gives the yearly check to 'de erkende milieudeskundige' and 11° has its own trigger ('wanneer deze definitief buiten dienst gesteld wordt'). Split into lk-dac55956 (1°-7°), lk-4222c590 (8° with follow-up and the 4° values), lk-334c7319 (10°, with art. 5.16.4.4.0, 2°) and lk-201b104c (11°, with the stability requirement of art. 5.16.4.4.0, 3°), each with the § 1 opening words, the scope of art. 5.16.4.1.1 and the derogations of § 2 and art. 5.16.4.4.0, 6°. The original is kept as SPLIT with successorIds.",
+          "resolutionEvidence": [
+            "p-e791fc1461d7638bbbc49cf2",
+            "p-856abbf196f87981d9073c1f",
+            "p-a04747077dacd459c98c6ed1",
+            "p-f3480a381e2960978446f584"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus final b f2] The title says buried tanks and underground pipes are installed, coated and cathodically protected per a code of good practice, but 1° names only buried tanks ('ingegraven houders'); pipes come in through 3° and 4° a). The quantities 3 kV/mm and -850/-950 mV of 4°, against which the yearly check of 8° is made, are omitted.",
+          "evidenceIds": ["e8", "e5"],
+          "proposedCorrection": "Limit the code-of-good-practice clause to buried tanks and state the 4° values in the successor that holds 3°-5° and in the yearly-check successor.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: 1° reads 'van ingegraven houders' only; successor lk-dac55956 limits the code-of-good-practice clause to buried tanks and states the 4° values (3 kV/mm; -850/-950 mV), which are also stated in the yearly-check successor lk-4222c590.",
+          "resolutionEvidence": ["p-e791fc1461d7638bbbc49cf2"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus final a f1] Point 1° applies the code of good practice to the installation, coating, cathodic protection and equipment of buried tanks ('ingegraven houders'), and point 3° makes coating and cathodic protection mandatory 'in any case' for the tank, while underground pipes must be protected against corrosion as advised by the expert. Title and action read as if pipes too must be cathodically protected under 1°.",
+          "evidenceIds": ["e3", "e8"],
+          "proposedCorrection": "Say that 1° and the mandatory coating plus cathodic protection concern the buried tank, and that the tank and underground pipes are protected against corrosion per the expert's advice (3°), with the 3 kV/mm coating rule for both (4° a).",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: 3° requires corrosion protection of 'de houder en de ondergrondse leidingen' on the expert's advice, 'in elk geval' coating and cathodic protection of 'de houder'; 4° a) sets 3 kV/mm for the coating of both. Successor lk-dac55956 states this split of tank and pipes.",
+          "resolutionEvidence": ["p-e791fc1461d7638bbbc49cf2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e791fc1461d7638bbbc49cf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-856abbf196f87981d9073c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a04747077dacd459c98c6ed1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Compound record split into four successors by point of § 1; original kept as SPLIT for history.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-189406a7-bc38-4f11-a484-00abfcd5bf3d",
+      "inputSha256": "d8e125ef97ce2f7b20af83d507ee19c4a85b6d3308314d2d478bb35fb72b3149",
+      "outputSha256": "f85b68af89a02a8633fa601a5e494fc8416310f872ee97381a91442535576752",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus final a f1] DABM art. 5.2.1 §§ 3-5 make the class of the classified installation as a whole follow its highest-class part, so a class-3 boring operated together with class-1 or class-2 parts on the location falls under the environmental permit, not a separate notification. The action pairs class 3 with notification without this qualification.",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add that the notification or permit duty attaches to the classified installation or activity as a whole under DABM art. 5.2.1 §§ 3-5.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified DABM art. 5.2.1, §§ 3-5 (version from 23 February 2017): a first- or second-class classified installation 'omvat ook alle inrichtingen of activiteiten van de [lagere] klasse die samen op de locatie worden geëxploiteerd', and a third-class one 'bestaat uitsluitend uit inrichtingen of activiteiten van de derde klasse'. Added as evidence e7-e9 with a condition and a clause in the action.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "p-6a099354249c1d25f63e3842",
+            "p-9fc061322dd01a0afa67f13e",
+            "p-726c8a726f96d8ab662d07fe"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f522ea02bfad44a43dd99d94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba4554a7fab5e107f0d3313",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a099354249c1d25f63e3842",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fc061322dd01a0afa67f13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-726c8a726f96d8ab662d07fe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "DABM art. 5.2.1, §§ 3-5 added: the class follows the classified installation as a whole.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-1aaf857a-b5fc-42b4-83ee-c061ed9a39ae",
+      "inputSha256": "744552914fd6a4e37ed87cfc913fd1a9b210b889675d7c9f345923fce92ae65f",
+      "outputSha256": "83cc30ba5b758af458408398167f5685154989bb863a482e16154242765e03a9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus final b f1] Art. 4.1.0.1 (part 4 applies to the whole milieutechnische eenheid) means the bulk store need not itself be a classified activity if it lies within the environmental-technical unit of a classified installation; the actor wording 'operator of a classified installation that stores solids in bulk' is slightly narrower.",
+          "proposedCorrection": "Add that part 4 applies to the whole environmental-technical unit (art. 4.1.0.1), citing that article.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. 4.1.0.1: 'De bepalingen van dit deel gelden voor de volledige milieutechnische eenheid.' (p-4bd7e81b3c7c82088b1a2b02, heading without a start date). Added as evidence e11 and named in the actor.",
+          "resolutionEvidence": ["e11", "p-4bd7e81b3c7c82088b1a2b02"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eaa4555c75b276f1ba6e29dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bd7e81b3c7c82088b1a2b02",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Actor widened to the whole environmental-technical unit under art. 4.1.0.1.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-cc9c7408-40f0-431c-a80c-49ac19bc691b",
+      "inputSha256": "52495d1733123dccbed397f60ed1fb2718bbe33ac8e0daa184b39a3068adac1d",
+      "outputSha256": "86eea908aac770b70425e0f15868281c3b5b7e991c26539f0f000da670a7001b",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "[Opus final b f1] The archived Omgevingshandhavingsbesluit (flemish-environmental-enforcement-government-decree-2025-05-23) lists art. 53/6, 11°, first sentence, as an infringement; that sanction is a separate rule and not a defect of this record.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Omgevingshandhavingsbesluit of 23 May 2025, annex 1 (from 1 April 2026), art. 16 lists '53/6, 11°, eerste zin' among the VLAREL obligations whose breach 'wordt beschouwd als een inbreuk' (p-79bb07b47192f08a49ec85ce). As the reviewer says, that is a separate rule; a limitation now points to it without stating it.",
+          "resolutionEvidence": ["p-79bb07b47192f08a49ec85ce"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-092a2bc275e1c228fb9e8f81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79bb07b47192f08a49ec85ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Limitation pointing to the enforcement-decree listing added; the rule itself is unchanged.",
+      "dependencyDigests": {}
+    }
+  ]
+}

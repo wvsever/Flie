@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d1fed3c0c1a5174737ce02da",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-imp"
+  },
+  "baseCommit": "23f7005f08fe81734bb9f8f652bdb255dcb3c611",
+  "startedAt": "2026-12-24T08:27:57Z",
+  "completedAt": "2026-12-24T08:27:57Z",
+  "assigned": [
+    "lk-abe9260f-9ebf-4edb-a146-28a8d02c5460",
+    "lk-ca98e31f-d256-41b5-9c80-9f54e5ca6b0f",
+    "lk-ebfe48db-89f9-4599-bfdc-b71b168c6271",
+    "lk-eef1b6a2-aa2a-42b0-817a-8fcd1d2f4895"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-abe9260f-9ebf-4edb-a146-28a8d02c5460",
+      "inputSha256": "e983f98c26a32e8626537370e1b77f4299ea4d7eedf73a3d423d8be72e774170",
+      "outputSha256": "119310b86ae3e056bb9c11d3160a431b49688f19e369aa5c11867c2ad5879b12",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "The condition ended with the employer deciding after advice. Welfare Act art. 32/2 § 2 refers to art. 32quater, sixth paragraph, which requires the agreement of two thirds of the worker representatives in the Committee.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added the two-thirds condition and quotes from arts. 32/2, 32quater and Code art. I.3-9.",
+          "resolutionEvidence": [
+            "p-5e717e14219e1bcf5d6c37db",
+            "p-a75689f3439282e2db48e93c",
+            "p-290dd9dc39ebb8138a69925a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e717e14219e1bcf5d6c37db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a75689f3439282e2db48e93c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-290dd9dc39ebb8138a69925a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ca98e31f-d256-41b5-9c80-9f54e5ca6b0f",
+      "inputSha256": "9c4c3a6d4ffbb35faa24f89b5171deee0d7c2beb5e265157d4c6ea320d623df2",
+      "outputSha256": "82735cd87244a35e52fba069a3ed5d55858252402ff5bf31a5898767f0ae3922",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/3/text",
+          "explanation": "Code 1 was given for all other catch-up rest, while the same RSZ instruction puts working-time-reduction rest that is not paid when taken under code 20.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Codes 1, 12 and 20 are now distinguished, including the case of partial or full loss of pay that the instruction also puts under code 20.",
+          "resolutionEvidence": ["p-65da66fa58cbab6683f4e04a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65da66fa58cbab6683f4e04a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ebfe48db-89f9-4599-bfdc-b71b168c6271",
+      "inputSha256": "57ef3ed73554ee66ff09dec487d085a82347212f1c5f57568eaa58bd5bd15b90",
+      "outputSha256": "11662587e0cb62133da7e46e2bfc7dccebd10f0d2fbc841d20dd2cc5c755c885",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "explanation": "Art. X.3-11 lifts only the ban of art. X.3-8; the separate ban of art. X.3-11/1 on student workers operating motorised handling equipment was not mentioned.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added an exception with the two narrow derogations and a text reference to lk-f5160b47. No relationship was added, because links stay unchanged.",
+          "resolutionEvidence": ["p-016aa41f3613553dd0a09e31"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title had the same omission.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The title now states that the separate ban of art. X.3-11/1 remains.",
+          "resolutionEvidence": ["p-016aa41f3613553dd0a09e31"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-016aa41f3613553dd0a09e31",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-eef1b6a2-aa2a-42b0-817a-8fcd1d2f4895",
+      "inputSha256": "0cf5f8278411198985f0eee2574cada50902b7e701ce18fb1a0cd2a0d8bd97c6",
+      "outputSha256": "f2a92d8d13b4b4aa1435fb41d198cc3b9491648252675329fe84d6cd469167e7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date 2026-01-01 came from the footnote to the next section heading. Arts. I.4-34 and I.4-35 carry only the footnote of the royal decree of 14 May 2019.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Start date set to 2019-06-21; the wrong evidence item e7 was removed and the footnote of art. I.4-35 was added.",
+          "resolutionEvidence": ["p-32946baade452e2bca4537df", "p-c198baaab7a8d2f41c387fd3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32946baade452e2bca4537df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c198baaab7a8d2f41c387fd3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-526a5bbc-091e-434f-ab92-fb1e64684d2e and validate.history fr-c3f173c4-6a1f-4db3-b83d-fc78faaef3b1",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "LR7-G follow-up: mistakes found by re-reading approved P0 records against the archived texts, each confirmed by a second reading before correction. Wording that would show earlier reviewers' conclusions was removed from limitations."
+}

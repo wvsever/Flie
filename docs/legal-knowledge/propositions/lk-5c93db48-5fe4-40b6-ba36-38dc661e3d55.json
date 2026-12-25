@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-5c93db48-5fe4-40b6-ba36-38dc661e3d55",
   "kind": "prohibition",
   "title": "VLAREMA arts. 4.5.1 and 4.5.2 §§ 1 and 3 (version from 23 July 2026): incineration (R1, D10) and delivery for incineration are banned for separately collected waste for reuse or recycling, waste suitable for reuse or recycling, business residual waste not managed under section 5.5 and mixed construction and demolition waste not managed under subsection 5.2.16; landfilling (D1, D5) is banned for waste under an incineration ban and other combustible waste, with exceptions for reduced-levy recycling residues and residues of physico-chemical soil cleaning",
@@ -131,6 +131,7 @@
     "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6…ab20b5a); arts. 4.5.1 and 4.5.2 are shown in their versions 'vanaf 2026-07-23'. Art. 6.11.1 of VLAREM II (open burning) is referred to; see lk-8b3482fe-06e4-4d6e-8c2c-b8e37fe5b4ad.",
     "Who is the addressee of the ban in a chain (producer, collector or processor) is not specified by the article.",
     "For Flie: at most an office reminder or a field on the site's waste record, kept as the company's own unvalidated record; never a block on workers, and Flie must not decide that the rule applies or is met.",
+    "LR5 improvement 2026-12-24: split into lk-d64b050a-80c8-47d3-8c44-27be80ee3059 (art. 4.5.2 incineration ban with § 3 exceptions and the art. 4.5.3 ministerial derogation) and lk-51b9487c-8e51-45df-8d3a-f8450e1b2de2 (art. 4.5.1 landfill ban with its derogations) after two blind Opus reviews (claude-w25-rev-a and -b) found the record compound and the incineration-ban derogation of art. 4.5.3, § 1 missing; the original text is kept for history and must not be used.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -141,5 +142,13 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the landfill ban of VLAREMA art. 4.5.1 and the incineration ban of art. 4.5.2 §§ 1 and 3, and giving the art. 4.5.3 derogation route only for landfill; two blind Opus reviews (claude-w25-rev-a and -b, 24 December 2026). Original meaning and history are kept.",
+    "successorIds": [
+      "lk-d64b050a-80c8-47d3-8c44-27be80ee3059",
+      "lk-51b9487c-8e51-45df-8d3a-f8450e1b2de2"
+    ]
+  }
 }

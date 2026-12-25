@@ -8,6 +8,8 @@
  * second-hand goods and invoices the customer issues (2°bis, 3°bis, 4°, 7°, 9°ter, 10°bis, 10°ter).
  */
 import type { InvoiceDetail } from '../api/models';
+import { vatPaybackStatement } from './credit-note-statement';
+import { inPlaceOfTax } from './invoice-statements';
 
 export type ParticularStatus = 'present' | 'missing' | 'check';
 
@@ -85,7 +87,7 @@ export function invoiceParticulars(
     ...(zeroRated.length === 0
       ? []
       : [
-          zeroRated.every((line) => filled(line.taxNote))
+          zeroRated.every((line) => filled(line.taxNote) || inPlaceOfTax(line, 'nl') !== null)
             ? ({
                 id: 'zero-rate-wording',
                 article: '9°bis, 10°, 10°quater',
@@ -97,5 +99,28 @@ export function invoiceParticulars(
       ? { id: 'earlier-documents', article: '11°', status: 'present' }
       : { id: 'earlier-documents-unknown', article: '11°', status: 'check' },
     { id: 'other-statements', article: '12°', status: 'check' },
+  ];
+}
+
+export type InvoiceAdvice = 'issue-by' | 'no-due-date' | 'long-term' | 'register';
+
+/** Act of 2 August 2002, art. 4, § 1: the longest term two businesses can agree. */
+const LONGEST_TERM_DAYS = 60;
+
+/**
+ * What else the office should know: until when it can issue a draft (royal decree no. 1, art. 4),
+ * the payment term between businesses, and the register that a credit note with VAT belongs in
+ * (royal decree no. 4, art. 4, § 1, 2° and § 2).
+ */
+export function invoiceAdvice(detail: InvoiceDetail): InvoiceAdvice[] {
+  const { kind, state, paymentTermDays } = detail.invoice;
+  if (kind === 'credit-note') return vatPaybackStatement(detail, 'nl') === null ? [] : ['register'];
+  return [
+    ...(state === 'draft' ? (['issue-by'] as const) : []),
+    ...(paymentTermDays === null
+      ? (['no-due-date'] as const)
+      : paymentTermDays > LONGEST_TERM_DAYS
+        ? (['long-term'] as const)
+        : []),
   ];
 }

@@ -12,6 +12,8 @@ export interface OutboxAction {
   /** The client mutation id; the server treats a resend as a replay. */
   readonly id: string;
   readonly userId: string;
+  /** PUT for a record that is written whole, such as a day of the site diary; POST otherwise. */
+  readonly method?: 'PUT';
   readonly path: string;
   readonly body: Readonly<Record<string, unknown>>;
   /** When the person tapped, on this device. */
@@ -133,14 +135,37 @@ export class Outbox {
     body: Record<string, unknown> & ({ id: string } | { mutationId: string }),
     meta: Record<string, string> = {},
   ): Promise<OutboxAction> {
+    return this.store(
+      'mutationId' in body
+        ? (body as { mutationId: string }).mutationId
+        : (body as { id: string }).id,
+      path,
+      body,
+      meta,
+    );
+  }
+
+  /**
+   * Stores a record that is written whole against the version the person saw. The server answers a
+   * repeat of what it holds as a replay, so the id only names the action on this device.
+   */
+  async put(path: string, body: Record<string, unknown>): Promise<OutboxAction> {
+    return this.store(crypto.randomUUID(), path, body, {}, 'PUT');
+  }
+
+  private async store(
+    id: string,
+    path: string,
+    body: Record<string, unknown>,
+    meta: Record<string, string>,
+    method?: 'PUT',
+  ): Promise<OutboxAction> {
     const userId = this.session.user()?.id;
     if (userId === undefined) throw new Error('No signed-in member');
     const action: OutboxAction = {
-      id:
-        'mutationId' in body
-          ? (body as { mutationId: string }).mutationId
-          : (body as { id: string }).id,
+      id,
       userId,
+      ...(method === undefined ? {} : { method }),
       path,
       body,
       capturedAt: new Date().toISOString(),
@@ -207,7 +232,7 @@ export class Outbox {
       }
       try {
         const form = formBody(action.body);
-        await this.api.send('POST', action.path, form ?? action.body, {
+        await this.api.send(action.method ?? 'POST', action.path, form ?? action.body, {
           timeoutMs: form === null ? SEND_TIMEOUT_MS : FORM_TIMEOUT_MS,
         });
         await this.remove(action.id);
@@ -218,14 +243,14 @@ export class Outbox {
         if (error instanceof ApiError && error.status === 429) {
           // Too many requests at once: nothing was recorded. Keep it and send again once the
           // server's wait has passed, without waiting for a reconnect or another tap.
-          await this.save({ ...action, attempts: action.attempts + 1 });
+          await this.keep({ ...action, attempts: action.attempts + 1 });
           this.retryLater(error.retryAfterSeconds ?? DEFAULT_RETRY_AFTER_SECONDS);
           outcome = 'throttled';
           break;
         }
         // Unreachable or a server error: keep it and try again later.
         if (!(error instanceof ApiError) || error.status === 0 || error.status >= 500) {
-          await this.save({ ...action, attempts: action.attempts + 1 });
+          await this.keep({ ...action, attempts: action.attempts + 1 });
           outcome = 'offline';
           break;
         }
@@ -234,7 +259,7 @@ export class Outbox {
           outcome = 'signed-out';
           break;
         }
-        await this.save({
+        await this.keep({
           ...action,
           state: 'rejected',
           reason: error.reason ?? `http-${String(error.status)}`,
@@ -256,6 +281,11 @@ export class Outbox {
       this.retryTimer = null;
       void this.sync();
     }, wait);
+  }
+
+  /** Saves what became of a send, unless the person replaced the action while it was on its way. */
+  private async keep(action: OutboxAction): Promise<void> {
+    if (this.items().some(({ id }) => id === action.id)) await this.save(action);
   }
 
   private async save(action: OutboxAction): Promise<void> {

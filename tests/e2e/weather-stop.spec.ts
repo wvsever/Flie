@@ -92,6 +92,25 @@ test('the office switches on whole days not worked, and the site records one', a
   await expect(admin.getByRole('region', { name: 'Robin Worker (demo)' })).toContainText(
     'told not to come',
   );
+  const facts = admin.getByRole('region', { name: 'For the monthly notice to the RVA' });
+  await expect(facts).toContainText('Royal decree of 14 November 2011, art. 1bis');
+  // The number on the RVA's receipt is typed, stored encrypted, and removed again.
+  const number = facts.getByLabel('RVA receipt number, Robin Worker (demo)');
+  const keep = facts.getByRole('button', {
+    name: 'Save the RVA receipt number of Robin Worker (demo)',
+  });
+  await expect(facts).toContainText('RVA receipt number: none typed');
+  await number.fill('DEMO-0001');
+  await keep.click();
+  await expect(facts).toContainText('RVA receipt number typed by the office: DEMO-0001');
+  await expectNoAxeViolations(admin);
+  await number.fill('');
+  await keep.click();
+  await expect(facts).toContainText('RVA receipt number: none typed');
+  const year = admin.getByRole('region', { name: 'Bad-weather days this service year' });
+  await year.getByRole('button', { name: 'Count the days per worker' }).click();
+  await expect(year).toContainText(/Days recorded: \d+/);
+  await expectNoAxeViolations(admin);
 
   // Leave the demo as it was: withdrawn, and the choice off again, which hides the day.
   await admin.goto(`/sites/${HARBOUR_SITE}/weather-stop`);

@@ -1,0 +1,570 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2d6fc2a47f9f5e51d5002a83",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+  "startedAt": "2026-12-24T20:19:11Z",
+  "completedAt": "2026-12-24T20:25:04Z",
+  "assigned": [
+    "lk-c4884cdb-4c93-4a83-9165-2bcf92755208",
+    "lk-c5af2f61-6be1-4376-878e-21772141d5a0",
+    "lk-c8046554-23fa-46c5-aee9-0f20dd0c0a4a",
+    "lk-c842127b-68c0-49d5-850c-4cd7da99f0f3",
+    "lk-c8d94c80-1136-486b-83b3-5419b952d05e",
+    "lk-ce155b0f-d903-4867-b279-9b2bbc8bdf5f",
+    "lk-cec8c0bc-54ca-44aa-a7f3-066bf656f103",
+    "lk-d2a8b12e-8ff0-4c8f-bbf0-286b2bb00862",
+    "lk-d3d15e59-e5ce-4a2d-b261-cf4a66a79324",
+    "lk-d43ad322-840f-4fb9-91a6-f5ffab52d40d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c4884cdb-4c93-4a83-9165-2bcf92755208",
+      "inputSha256": "09640b68a0a0c5bafbe637f31192d07d9c412f4d63bf1344effdc29aa140e321",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins two separate sanction rules from art. 13.4.14: § 1 (discretionary fine of EUR 1,000-500,000 for breach of Government obligations under art. 7.7.2, with a mandatory new deadline and repeatable fines until compliance) and § 1/1 (after a VEKA notice and a missed deadline, a mandatory coercive payment of EUR 100 per day for failing the art. 7.7.2 § 10 annual consumption reports, by derogation from art. 13.4.11 § 1, 3°). They have different triggers, addressees, modality (kan versus legt op) and amounts.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) art. 13.4.14 § 1 fine and new-deadline cycle for enterprises, non-commercial institutions and public-law entities in breach of art. 7.7.2 obligations (e1-e3), and (b) art. 13.4.14 § 1/1 notice and EUR 100/day coercive payment for the legal persons with the art. 7.7.2 § 10 reporting duty (e4-e5), noting the derogation from art. 13.4.11 § 1, 3° and the art. 13.4.8 procedure (§ 2).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The actor is given only as the enterprise, non-commercial institution or public-law entity subject to art. 7.7.2. That is wrong for § 1/1: the reporting duty of art. 7.7.2 § 10 (version 1542368 from 7 May 2026) can only be imposed on the listed network and pipeline operators (distribution system operators, local transport and transmission operators, closed distribution, heat/cold network, gas and hydrogen network operators), and § 1/1 targets 'de rechtspersoon die die meldingsplicht heeft', not the enterprise whose buildings are reported.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "In the § 1/1 successor, name as addressee the legal person on whom the Government imposed the art. 7.7.2 § 10 reporting duty (the listed network operators); keep the enterprise actor only in the § 1 successor.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9a082e4e22c8a6cf80bc3cc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fc34a970760033eaa13d604",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2: art. 13.4.8 procedure applies"
+        },
+        {
+          "passageId": "p-48f867a62d4c878b2f9c9e7b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 7.7.2 § 1 obligations"
+        },
+        {
+          "passageId": "p-c90d6c7861929bddfa7cc24b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-993b342f0413da1bdfa88b0d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 7.7.2 § 10 reporting duty limited to network operators"
+        },
+        {
+          "passageId": "p-ae189a9619895107a530e8d3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13.4.11 § 1, 3° general reporting fine derogated from"
+        },
+        {
+          "passageId": "p-99e5af68e6edc6cf584259e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c97ca3c283912f4ee4719c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit implementing measures under art. 7.7.2 (energy audit/energy plan duties) were not read; which enterprises actually carry obligations stays unknown. Implementing Energiebesluit provisions were not searched beyond what is named in the notes; no authentic Belgian Official Gazette (Belgisch Staatsblad) publication was read, only the archived Codex Vlaanderen consolidation."
+      ],
+      "attestation": {
+        "propositionSha256": "09640b68a0a0c5bafbe637f31192d07d9c412f4d63bf1344effdc29aa140e321",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction company is an enterprise to which the Government may impose art. 7.7.2 obligations, so § 1 can apply; § 1/1 applies only to network operators.",
+        "blind": true
+      },
+      "notes": "Read Energy Decree arts. 13.4.14 (version 1540884), 7.7.2 (1542368), 13.4.11 and 13.4.8 in the archived Codex JSON; no future versions archived for them. The fines are administrative, so the Criminal Code Book I art. 78 multiplier is not relevant. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-c5af2f61-6be1-4376-878e-21772141d5a0",
+      "inputSha256": "3dc72c7352964a59c11153ae5bf4a8d286efa8ee0bc6dbfd3d8c0381e42949b4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record states the power to fine per non-compliant building unit and the new deadline, but not the statutory ranges (non-residential unit EUR 500-200,000; residential unit EUR 500-5,000, raised to a EUR 10,000 maximum for a repeated fine) or the repeat cycle until compliance in § 1, third paragraph. The record is correct as far as it goes, and its limitation says not to compute fines.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Optionally add the ranges and the repeat cycle with the EUR 10,000 residential repeat maximum, or point to a record that states them.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 13.4.10 § 3/1/1, last paragraph, says the minimum-label fine under that paragraph cannot be cumulated with art. 13.4.9/1 sanctions. § 2 applies the art. 13.4.8 procedure (notice, 30-day objection, 60-day payment). Neither is mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation naming the non-cumulation rule in art. 13.4.10 § 3/1/1 and the art. 13.4.8 procedure via § 2.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ff5763e6b81d210559a1a562",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6aa9115e9b0b8acc9f73d64f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 11.2/2.1 § 1 version 1540861 in force from 1 September 2026: owner, holder of building right or leaseholder after notarial transfer"
+        },
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13.4.10 § 3/1/1 non-cumulation with art. 13.4.9/1"
+        },
+        {
+          "passageId": "p-99e5af68e6edc6cf584259e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c97ca3c283912f4ee4719c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit provisions setting the minimum renovation requirements and periods under art. 11.2/2.1 were not read; the substantive renovation duty stays outside this record. Implementing Energiebesluit provisions were not searched beyond what is named in the notes; no authentic Belgian Official Gazette (Belgisch Staatsblad) publication was read, only the archived Codex Vlaanderen consolidation."
+      ],
+      "attestation": {
+        "propositionSha256": "3dc72c7352964a59c11153ae5bf4a8d286efa8ee0bc6dbfd3d8c0381e42949b4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that acquires a residential or non-residential building by notarial transfer, or advises such clients, falls under the art. 11.2/2.1 renovation duty that this fine enforces.",
+        "blind": true
+      },
+      "notes": "Art. 13.4.9/1 version 1504705 (from 13 June 2024, no end date or future version in the archive) matches e1-e2. The referenced art. 11.2/2.1 has an archived version from 1 September 2026. Other records citing this passage (lk-2d802860, lk-f5315db3) are guidance-based records with wider content, not true duplicates. Administrative fine: Criminal Code art. 78 is not relevant."
+    },
+    {
+      "propositionId": "lk-c8046554-23fa-46c5-aee9-0f20dd0c0a4a",
+      "inputSha256": "2bc2ad3d1a5eb738cfdfd34200868a9936568451a8ae2c1096a603b75b384649",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 13.3.2 only sets the bounds. Who can be fined, and when, comes from art. 13.3.1 (version 1540867): a written default notice for non-compliance with titles IV, IV/1, V, VI, chapters I-IV of title VII and art. 13.1.2 of the decree and their implementing rules (unless the decree sets a specific procedure) (§ 1); a hearing or proper summons; and no manifest disproportion between the facts and the fine (§ 2). The record gives the actor only as an 'infringer in scope of article 13.3.2' and has no conditions, so it reads as a general fine power over any infringer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add conditions from art. 13.3.1 §§ 1-2: a prior written default notice for breach of the listed titles/articles, a hearing or proper summons, and the proportionality requirement. Optionally note the § 3 reasoned registered notice and the § 5 60-day payment term. Restate the actor as a natural or legal person given a default notice under art. 13.3.1 § 1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-151e38afd70b887a2ec0ad18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3084e3419ea2cb18623c37c2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13.3.1 § 1 scope of default notice"
+        },
+        {
+          "passageId": "p-9d3fc8f968acf69ff3990a5d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13.3.1 § 2 hearing and proportionality"
+        },
+        {
+          "passageId": "p-eb590e63e26543e5a031a654",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff0f15a36ec0b5a096c3dfcb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Implementing Energiebesluit provisions were not searched beyond what is named in the notes; no authentic Belgian Official Gazette (Belgisch Staatsblad) publication was read, only the archived Codex Vlaanderen consolidation."
+      ],
+      "attestation": {
+        "propositionSha256": "2bc2ad3d1a5eb738cfdfd34200868a9936568451a8ae2c1096a603b75b384649",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company falls under these bounds only where it is subject to the listed titles, for example as a producer, energy service provider or market participant, after an art. 13.3.1 procedure.",
+        "blind": true
+      },
+      "notes": "Quoted figures and the 'lower of EUR 5 million or 3% of Flemish energy-market turnover' cap match version 1540868 (from 21 March 2026, no future version archived). Administrative fines: Criminal Code art. 78 is not relevant. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-c842127b-68c0-49d5-850c-4cd7da99f0f3",
+      "inputSha256": "89c891b6b6cb4715036b775b59a107c286a5cdb63adb89ed84332a72ba1bb236",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The key terms are defined elsewhere: 'stookolieketel' in Energy Decree art. 1.1.3, 114°/1, and 'ingrijpende energetische renovatie' in Energiebesluit art. 1.1.1 (archived versions from 20 July 2026 and 1 January 2027 with the same wording: a change of use with protected volume over 800 m3, or full replacement of the climate generators plus insulation of at least 75% of the envelope, excluding dismantling and (partial) rebuilding). The record says to verify definitions but does not name them.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that points to art. 1.1.3, 114°/1 of the decree and art. 1.1.1 of the Energiebesluit for the definitions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee8bcc74ff7873c4df4fdd11",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "first paragraph only; second paragraph is covered by lk-4e675b1d"
+        }
+      ],
+      "unreadSources": [
+        "Implementing Energiebesluit provisions were not searched beyond what is named in the notes; no authentic Belgian Official Gazette (Belgisch Staatsblad) publication was read, only the archived Codex Vlaanderen consolidation."
+      ],
+      "attestation": {
+        "propositionSha256": "89c891b6b6cb4715036b775b59a107c286a5cdb63adb89ed84332a72ba1bb236",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies install heating in new builds and major energy renovations in Flanders, so the oil-boiler ban bears directly on their work.",
+        "blind": true
+      },
+      "notes": "Version 1490032 (from 17 December 2023, no end date or future version) matches e1. The second paragraph (replacement in existing buildings) is a separate rule in lk-4e675b1d, and the sanction is in lk-0a0a13c1; neither duplicates this record. I read definition 114°/1 in art. 1.1.3 and the Energiebesluit art. 1.1.1 definition in the archived flemish-energy-decree-2010 JSON."
+    },
+    {
+      "propositionId": "lk-c8d94c80-1136-486b-83b3-5419b952d05e",
+      "inputSha256": "5bf838f81d2f47d71939f3a15c97b2f621ea087546276d95e7d852efe6da4f55",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 11.1.6/1 § 1 limits the reporter regime to works and acts on buildings where EPB requirements apply under art. 11.1.1, § 1. The record leaves this out, although the reporter role (art. 1.1.3, 127°) already implies it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the condition: works and acts on buildings to which EPB requirements apply under art. 11.1.1, § 1. Optionally point to art. 11.1.7 § 1, under which the reporter files the start declaration with pre-calculation before works start.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0dd8b0c7c5e81b22011767ca",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "first sentence only; the data-supply and non-compliance-advice sentences are in lk-b87969ce and lk-b2a74146"
+        },
+        {
+          "passageId": "p-5ab220046569b68baec21c40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe25fae5f847acfd06b32048",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf2d490b0c2b6176c6c53a12",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 11.1.7 § 1 start declaration with pre-calculation"
+        }
+      ],
+      "unreadSources": [
+        "Energy Decree art. 11.1.1 (EPB scope) was not read in this review. Implementing Energiebesluit provisions were not searched beyond what is named in the notes; no authentic Belgian Official Gazette (Belgisch Staatsblad) publication was read, only the archived Codex Vlaanderen consolidation."
+      ],
+      "attestation": {
+        "propositionSha256": "5bf838f81d2f47d71939f3a15c97b2f621ea087546276d95e7d852efe6da4f55",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB works carried out by a construction company need the reporter's pre-start calculation before the site starts, which affects planning.",
+        "blind": true
+      },
+      "notes": "Version 1312298 (from 30 March 2017, no end date or future version) matches e1. No duplicate ACTIVE record: the other § 2 records cover different sentences."
+    },
+    {
+      "propositionId": "lk-ce155b0f-d903-4867-b279-9b2bbc8bdf5f",
+      "inputSha256": "739f08962fd3c1d8150b711567c245bca4aaea2e4494529efc975329a93e92fc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4604fcb2b9680c3277e80445",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae189a9619895107a530e8d3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13.4.11 § 1, 3°: a VEKA fine of EUR 150-20,000 per infringement for unperformed reporting duties under the decree"
+        }
+      ],
+      "unreadSources": [
+        "Any Government rules on the form and content of these reports (Energiebesluit or the technical regulation) were not read. Implementing Energiebesluit provisions were not searched beyond what is named in the notes; no authentic Belgian Official Gazette (Belgisch Staatsblad) publication was read, only the archived Codex Vlaanderen consolidation."
+      ],
+      "attestation": {
+        "propositionSha256": "739f08962fd3c1d8150b711567c245bca4aaea2e4494529efc975329a93e92fc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that install PV, other renewable electricity systems or batteries in Flanders are installers subject to the monthly report.",
+        "blind": true
+      },
+      "notes": "Version 1490002 (from 17 December 2023, no end date or future version) matches e1: actor, monthly timing, condition of works in the operator's area in the preceding month, and the Government's delegated power. 'Hernieuwbare energiesystemen' is not defined in art. 1.1.3. Possible sanction: art. 13.4.11 § 1, 3°. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-cec8c0bc-54ca-44aa-a7f3-066bf656f103",
+      "inputSha256": "3f9a41dc44187f670b347b3d299069fd7ecb88488f3f924120e862c166f8e11f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins art. 9.1.4 § 2 (energy houses must supply the listed data to VEKA for loan types set by the Government; VEKA is controller for loan management) and § 3 (energy houses may supply a narrower set of data to Wonen in Vlaanderen for the loan task or for checking subsidy conditions under art. 5.52/1 of the Flemish Housing Code; Wonen in Vlaanderen is controller for further processing). The two paragraphs differ in modality (bezorgen versus kunnen bezorgen), recipient, data categories, purposes and controller. The record is typed 'obligation', which is wrong for § 3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7", "e8", "e10", "e13", "e14"],
+          "proposedCorrection": "Split into (a) the § 2 mandatory supply to VEKA (e1-e9), kind obligation, actor energy houses, with VEKA as controller, and (b) the § 3 permitted supply to Wonen in Vlaanderen (e10-e15), kind permission, with its two alternative purposes and Wonen in Vlaanderen as controller.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f33e9edb49017a8d2c32ce2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cf48cdf4d190e5c6b76ea97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63acf5654125526d28906da7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e68f5dee88768b24f2583436",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fb54e94cb792bff29921f22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c3f983b90c968cc3232d7d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 9.1.1, 1° loan task"
+        }
+      ],
+      "unreadSources": [
+        "The Government decisions on loan types and data-exchange modalities, and Flemish Housing Code art. 5.52/1, were not read. Implementing Energiebesluit provisions were not searched beyond what is named in the notes; no authentic Belgian Official Gazette (Belgisch Staatsblad) publication was read, only the archived Codex Vlaanderen consolidation."
+      ],
+      "attestation": {
+        "propositionSha256": "3f9a41dc44187f670b347b3d299069fd7ecb88488f3f924120e862c166f8e11f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duties fall on energy houses and public agencies; a construction company has no role or entitlement under §§ 2-3.",
+        "blind": true
+      },
+      "notes": "Quotes match version 1540857 (from 21 March 2026, no future version). §§ 1 and 4 are separate records (lk-02b5a13e, lk-b17a0795); no duplicate of §§ 2-3 found."
+    },
+    {
+      "propositionId": "lk-d2a8b12e-8ff0-4c8f-bbf0-286b2bb00862",
+      "inputSha256": "85db860058106875cc0cdd1d4c4ca722f62a310d547787b4bfad794a0e967c33",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The info duty in art. 13.1.3, second paragraph (version 1462766) arises only within VEKA's control of arts. 7.1.1, 7.1.2, 7.1.4/1, 7.1/1.1, 7.6.1, 7.6.2, 7.7.1, 7.7.2 and title VIII and their implementing decisions, and requires full cooperation within the reasonable period VEKA sets. The record only says to verify this scope.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the art. 13.1.3 control scope (certificate support schemes, arts. 7.6.x and 7.7.x obligations, title VIII support) in the actor or a condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6117e7715c8c1b35795051d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a59fa9b37008724f03ca598a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13.1.3 scope of VEKA information requests"
+        }
+      ],
+      "unreadSources": [
+        "Implementing Energiebesluit provisions were not searched beyond what is named in the notes; no authentic Belgian Official Gazette (Belgisch Staatsblad) publication was read, only the archived Codex Vlaanderen consolidation."
+      ],
+      "attestation": {
+        "propositionSha256": "85db860058106875cc0cdd1d4c4ca722f62a310d547787b4bfad794a0e967c33",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that receives VEKA support or energy-policy obligations (art. 7.7.2, title VIII) can receive an art. 13.1.3 information request and so be fined under this article.",
+        "blind": true
+      },
+      "notes": "Version 1540873 (from 21 March 2026, no future version) matches e1-e3: a discretionary fine of EUR 500-500,000, a mandatory new deadline, then a discretionary EUR 100/day coercive payment. This is one escalation chain in one article with one addressee, so it is treated as one rule. Administrative fines: Criminal Code art. 78 is not relevant. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-d3d15e59-e5ce-4a2d-b261-cf4a66a79324",
+      "inputSha256": "26a03826e835f10091d4fa3b198df3c504b767b61945bfe6f97309fbd50f3261",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 4.1.16/2 (version 1490001, from 1 January 2025) applies 'in afwijking van artikel 4.1.15, 4.1.16 en 4.1.16/1': for residential and non-residential buildings whose urban-planning permit for new build is applied for from 1 January 2025, distribution system operators no longer provide any gas connection. That derogation overrides the CHP and renewable route of art. 4.1.16/1 for those new builds. The record has no exceptions and calls art. 4.1.16/2 'a separate restriction', so it reads as if a 2025+ new large apartment building with collective CHP could still be connected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception: by derogation, for buildings whose new-build permit is applied for from 1 January 2025 no gas connection is provided at all (art. 4.1.16/2; record lk-789e0dd9-9b48-4409-8c6b-958874cefd6c). Add an EXCEPTION_TO relationship from lk-789e0dd9 or a DEPENDS_ON link, and limit the practical scope of art. 4.1.16/1 for new builds to permit applications from 1 January 2021 to 31 December 2024.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2fe9eb14015243bfad0b59f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a48d10a537099036346479e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.1.16/2 derogation from 1 January 2025"
+        }
+      ],
+      "unreadSources": [
+        "Energy Decree arts. 4.1.15 and 4.1.16 (the general connection duties being derogated from) were not read. The Energiebesluit art. 3.1.62 size and system definitions were not re-read here; they are covered by records lk-d1b8049e, lk-7f59a4c3 and lk-b2ea670d. Implementing Energiebesluit provisions were not searched beyond what is named in the notes; no authentic Belgian Official Gazette (Belgisch Staatsblad) publication was read, only the archived Codex Vlaanderen consolidation."
+      ],
+      "attestation": {
+        "propositionSha256": "26a03826e835f10091d4fa3b198df3c504b767b61945bfe6f97309fbd50f3261",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Developers and builders of large subdivisions, group-housing and apartment projects in Flanders depend on whether a gas connection is available.",
+        "blind": true
+      },
+      "notes": "Version 1490000 (from 1 January 2025, no future version) matches e1-e3. Records lk-d1b8049e, lk-7f59a4c3 and lk-b2ea670d define terms for this record (DEFINES) and are not duplicates."
+    },
+    {
+      "propositionId": "lk-d43ad322-840f-4fb9-91a6-f5ffab52d40d",
+      "inputSha256": "a9ed42b0e6f5892fe4373b59255f6788745cd91187e5acbbf19872fa9e9c6654",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins several rules of art. 13.1.2: the regulator's power to request data (§ 1, first paragraph); the addressees' duty to provide accurate, complete and consistent data (§ 1, second paragraph); the duty to give full cooperation within the regulator's deadline for both information requests and the § 2 on-site access (§ 3, first paragraph); and the regulator's purpose limitation (§ 3, second paragraph). The addressee lists differ: § 1 includes intermediaries in thermal-energy supply and the entities' agents, directors, managers and staff, while § 3 covers only the entities (and the participating undertakings), without intermediaries or personnel. The single actor statement therefore misstates who bears the § 3 duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) the § 1 duty to provide requested data accurately, completely and consistently, with the § 1 addressee list (e2, with e1 as context); (b) the § 3 duty to cooperate within the set deadline with information requests and § 2 access, with the § 3 addressee list (e3); and optionally (c) the regulator's purpose limitation (e4). Note that breaching art. 13.1.2 can lead to a default notice and fine under art. 13.3.1 and 13.3.2.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad7652b616d794c381af4c29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c7d0d511f59456591a5afdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d9a3176b968a432c400784",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2 supervision and access powers"
+        },
+        {
+          "passageId": "p-3084e3419ea2cb18623c37c2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13.3.1 § 1 covers non-compliance with art. 13.1.2"
+        }
+      ],
+      "unreadSources": [
+        "The decree of 19 April 2024 on the operationalisation of a Flemish Utilities Regulator, arts. 6-12 (the regulator's tasks), was not read. Implementing Energiebesluit provisions were not searched beyond what is named in the notes; no authentic Belgian Official Gazette (Belgisch Staatsblad) publication was read, only the archived Codex Vlaanderen consolidation."
+      ],
+      "attestation": {
+        "propositionSha256": "a9ed42b0e6f5892fe4373b59255f6788745cd91187e5acbbf19872fa9e9c6654",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company is an addressee only if it is a market participant (for example a producer or energy service provider) or a heat/cold network owner, operator, producer or supplier.",
+        "blind": true
+      },
+      "notes": "Quotes match version 1540865 (from 21 March 2026, no future version). 'Marktpartij' is defined in art. 1.1.3, 81°. No duplicate ACTIVE record found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.6
+    }
+  ],
+  "notes": "Blind initial review. Read from the archived Codex JSON of flemish-energy-decree-2009 (sha b3fe90b8…) and, for one definition, flemish-energy-decree-2010; no Factory source requests sent. The 2026-05-29 amending act is a Government decree amending the Energiebesluit and does not touch the reviewed articles."
+}

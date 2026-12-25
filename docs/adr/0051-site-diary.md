@@ -54,3 +54,5 @@ No specialist has checked the list, and the Dutch and French texts need a native
 
 
 *23 December 2026:* the diary lists the day's deliveries, read from purchases ([ADR 0086](0086-purchases-and-deliveries.md)), instead of the fixed line that they are not recorded. A list the caller cannot read is still shown as could not be read.
+
+*24 December 2026:* the day's weather, note and ticks can be written without a signal ([ADR 0175](0175-site-records-without-a-signal.md)). The page now sends them through the outbox; the server's rules are unchanged.

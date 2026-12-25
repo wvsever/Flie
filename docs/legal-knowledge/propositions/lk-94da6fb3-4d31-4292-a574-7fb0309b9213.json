@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-94da6fb3-4d31-4292-a574-7fb0309b9213",
   "kind": "obligation",
   "title": "ORES gas connection regulation (2014), section III.a: the GRD sets the connection type from the requested flow, on the basis of the R.T. Gaz and the existing network; one installation may have only one connection; connection costs depend notably on the requested flow and are borne by the URD; the route in private land and the meter location are agreed on the GRD's proposal and, failing written detail, run straight and perpendicular to the road; the URD or holder of real rights grants the GRD the easements needed to lay and keep the connection; execution terms and lead times are given in the offer, which the GRD respects once accepted",
@@ -126,6 +126,7 @@
     "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
     "p-c5d4c5c2af0631f5aeed6dbb is a context passage before the assigned p-d0d127b90871b35f057e8c1f.",
     "For Flie: a site or work order could record the accepted offer reference, the agreed route and planned connection date as company data; Flie must not treat the offer's lead time as a guaranteed date (see the late-connection proposition of this batch).",
+    "LR5 improvement 2026-12-24: split into lk-96a8df1d-c5e7-4b58-8454-b301991ac9d6 (connection costs borne by the URD); lk-78c3322e-097e-4ac1-9d51-634bbbf68112 (route and meter location); lk-3ec11a24-52f4-4991-bf76-26f996ea6201 (easements); lk-454f4aec-6408-4c63-9ee5-9db18116946d (execution terms and lead times of the accepted offer). This record keeps its original meaning and history and is no longer the record to cite.",
     "Research proposition reviewed by Opus against the saved texts, not validated: not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -142,14 +143,15 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "f2ed4dbb560cbcfb0a20f42f8368da8a76d9ae1ccd4755d1df2ea146c4cb1c42",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): section III.a of the 2014 ORES regulation supports the claim; the merge had kept main's condition on the connection type and flow but dropped its quotes e7 and e8, which were restored, and the route quote keeps the technical-standards clause. Operator conditions, not law; the duties fall mainly on the network user or owner."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining independently amendable rules with different actors or triggers; two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0) asked for a split. Original meaning and history are kept. The rule that one installation may have only one connection (III.a) is not given a new record: lk-8e4a0b34-d18c-4112-95be-6d2aab7c6558 states it from III.c.4.",
+    "successorIds": [
+      "lk-96a8df1d-c5e7-4b58-8454-b301991ac9d6",
+      "lk-78c3322e-097e-4ac1-9d51-634bbbf68112",
+      "lk-3ec11a24-52f4-4991-bf76-26f996ea6201",
+      "lk-454f4aec-6408-4c63-9ee5-9db18116946d"
+    ]
   }
 }

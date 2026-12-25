@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-92465e10-7f67-4a21-9c61-989dcf7b0c4b",
   "kind": "obligation",
   "title": "Ministerial decree of 7 May 1999 on signalling works, art. 3 (category 2: roads above 50 up to 90 km/h; Gazette 21 May 1999): A31 at 400 m (strongly hindering) or 300 m (hardly hindering) and at 150 m with a 50 km/h C43 (optional for hardly hindering works) announced at 200 m; an annex 4 barrier with a D1 sign with its lower edge at least 1.50 m above the ground and at least three amber flashing lights at most 1 m apart; cones by day where the barrier does not close access; lateral beacons at most 30 m apart; a pedestrian and cyclist corridor of 1.50 m or 2 m, exceptionally 1 m",
@@ -257,6 +257,7 @@
     "The archived PDF is a whole Gazette issue that also holds individual appointments and company notices with personal data (an earlier copy pinned in the risk register); nothing from those pages is used here.",
     "Passages p-799b0716c296a5594799a738 and p-2fb153a2790d0335b2c51943 lie outside the assigned packages and are cited as context. Distances are approximate and may be adapted to the layout of the place (art. 3.1.1 a).",
     "For Flie: a site record could carry, as the company's own entries, the works category, the signalling authorisation and the name and telephone number shown on the signalling panel; Flie should not decide the category, the distances or whether the signalling is sufficient, and the authorisation of the mayor or road authority may require more.",
+    "LR5 improvement 2026-12-24: split into lk-645ec2d9-fde0-45a9-9c5f-f007107a0af3 (art. 3.1, strongly hindering works) and lk-60e5067f-1cc2-4e11-873b-e9d66123b774 (art. 3.2, hardly hindering works, D1 only where part of the works is on the carriageway) after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-da3b7a633a032ff694971f8c) found the record compound. The original text is kept for history.",
     "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."
   ],
   "secondOpinions": [
@@ -273,5 +274,13 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the art. 3.1 regime for strongly hindering and the art. 3.2 regime for hardly hindering category 2 works, which have their own triggers and distances; it also stated the D1 sign of art. 3.2.2 without its carriageway condition. two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-da3b7a633a032ff694971f8c) asked for a split or that condition. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-645ec2d9-fde0-45a9-9c5f-f007107a0af3",
+      "lk-60e5067f-1cc2-4e11-873b-e9d66123b774"
+    ]
+  }
 }

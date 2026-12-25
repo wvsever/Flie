@@ -97,3 +97,15 @@ A prepared publication commit is local until the response writer creates its bra
 ## Amendment — bounded agent context (16 December 2026)
 
 Accepted by the agent on 16 December 2026. Preserve the canonical request schema and immutable full responses as the only execution contracts. Generate a line-addressable operation schema index from the canonical request schema; the existing interface regression suite rejects stale or unsupported projections. For large responses, atomically store a bounded, SHA-256-bound navigation view beside the canonical response. Views are optional, non-authoritative and require no additional Factory operation; their omission never indicates an unanswered request. No claim, fence, review, publication, evidence or required CI gate is relaxed. The context limit applies only to navigation metadata, not to the underlying legal evidence. Prefer selective retrieval of exact canonical fields and linked evidence. Measure actual response sizes and navigation savings separately from model token telemetry; no operational savings are claimed before deployment and observation.
+
+## Amendment: corrections do not waste finished reviews (24 December 2026)
+
+Status: chosen by the owner on 24 December 2026 ("New rules and Factory fixes"). It takes effect when its pull request merges.
+
+On 23 and 24 December 2026, 20% of 5,014 published corrections carried a CRITICAL or MAJOR finding and 70% only MINOR or INFO remarks. The edits voided about 1,850 published PASS reviews, and one changed record held back every other review of its package. Three rules change:
+
+- A correction is refused (`REVIEW_WAITING`) while a passing review of the same text is finished but not on main, or a reviewer holds a live claim on it. A CRITICAL or MAJOR finding, or a review that objects, always goes through. An accepted review holds a record for at most 24 hours.
+- `improvement.plan` routes an accepted record with only MINOR or INFO remarks to REMARKS instead of IMPROVE. The remarks stay in the immutable results. An improver can still name a record as a follow-up when a remark could mislead.
+- `publish.prepare` publishes a partly outdated ordinary review unchanged for the items that are still current. The changed records still need a new review.
+
+The readiness gate, digests, severities, independence and the number of required reviews do not change. Publishing partly outdated reviews can make a record lose its readiness, because an objection that was stuck with its package becomes visible. That is intended. See [remote execution](../legal-knowledge/review/remote-execution.md#corrections-wait-for-finished-reviews).

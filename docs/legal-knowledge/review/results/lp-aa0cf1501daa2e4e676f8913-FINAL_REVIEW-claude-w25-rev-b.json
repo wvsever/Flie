@@ -1,0 +1,477 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-aa0cf1501daa2e4e676f8913",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "7c7a8abfd5e544383a810a129eddbada3b422a9d",
+  "startedAt": "2026-12-24T08:08:10Z",
+  "completedAt": "2026-12-24T08:11:47Z",
+  "assigned": [
+    "lk-1c1d822f-af86-4c6a-9c0c-8e56911aca2d",
+    "lk-1ef1351b-c8d4-4f2b-8ad9-8504a439c97e",
+    "lk-314f8d31-a053-4599-8b8d-ff6dac47de10",
+    "lk-36d8ed7d-2579-45f9-9942-d6b8276ca883",
+    "lk-601ce02f-7a5f-4d15-965c-a604b69afb69",
+    "lk-67ebad50-4854-42a5-8ae5-63510d5b46c1",
+    "lk-ad9fe821-fc63-4fa9-85ec-1660c164819d",
+    "lk-b1190254-123a-41c3-8971-97d0eed7b8d9",
+    "lk-d39daded-7d91-4041-b088-44ff1ff423aa",
+    "lk-d44ee91a-4d52-4852-b440-7f36c259b3b5",
+    "lk-f2179501-bd91-4434-9622-a287a3278508"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1c1d822f-af86-4c6a-9c0c-8e56911aca2d",
+      "inputSha256": "6a2a6f6803175d30e7508bc6f9eaf5041a07b47e0568ac95f289408015d9630d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 3 states the later-start and the earlier-end rules in two sentences with opposite timing conditions (request before the permitted start; request after the occupation fully ended). They share the same consequence (the change counts only from the request) and the record keeps them as separate conditions, so the pairing is acceptable, but the record does not explain the non-split.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a limitation explaining why the two mirror rules stay in one record (same consequence: a change to the permitted period counts only from the request), or split them on a later edit."
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 3 names no one who sends the request; the record names the taxpayer as actor while its own limitation says art. 3 does not state who sends the notices.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State that art. 3 does not say who makes the request; the taxpayer (art. 5, bouwheer) is the person whose tax is affected."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e07410383b2dc4ba49bb2f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab7d065d548b1916e576fd23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4af6eb5cdb8ee82af408bb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8df0d2472e57c4da48909bc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60272f386187ece97cbba5d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d5a9580fdd441b95fc96f25",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6a2a6f6803175d30e7508bc6f9eaf5041a07b47e0568ac95f289408015d9630d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 2026 Ghent tax on occupying the public domain for works applies to construction companies occupying Ghent public road for site installations in 2026 (art. 1, 2, 5 read in the archived regulation).",
+        "blind": true
+      },
+      "notes": "Read the full archived PDF of the 2026 regulation (art. 1-8, header) and art. 3 and 9 of the archived 2027-2031 regulation; quotations match the archived text. Art. 6 (first-day exemption from the later start date 'conform Artikel 3 gemeld') is related context, not an exception to this rule."
+    },
+    {
+      "propositionId": "lk-1ef1351b-c8d4-4f2b-8ad9-8504a439c97e",
+      "inputSha256": "e705f94b153f08fe5c379e6a963e19545f0d743c8a4da1ceba77e4705ea99fe2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-62075e0ea8740e95b256eb31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b34a6dc234f24bef79bc07a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef8fcde9a420c56d31868d46",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e705f94b153f08fe5c379e6a963e19545f0d743c8a4da1ceba77e4705ea99fe2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The city's general conditions attach to Ghent public-space occupation permits that construction companies hold for site occupations; they bind through the permit, not as a regulation.",
+        "blind": true
+      },
+      "notes": "Read the full archived PDF of the general conditions (sections 1-3); quotations match the archived text."
+    },
+    {
+      "propositionId": "lk-314f8d31-a053-4599-8b8d-ff6dac47de10",
+      "inputSha256": "c7a9ba4f77802be14e8a94d0157c3adc95026658d551e9dd3da275e89a3b9179",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3e07410383b2dc4ba49bb2f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab7d065d548b1916e576fd23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4af6eb5cdb8ee82af408bb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8df0d2472e57c4da48909bc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60272f386187ece97cbba5d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c7a9ba4f77802be14e8a94d0157c3adc95026658d551e9dd3da275e89a3b9179",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 2026 Ghent tax on occupying the public domain for works applies to construction companies occupying Ghent public road for site installations in 2026 (art. 1, 2, 5 read in the archived regulation).",
+        "blind": true
+      },
+      "notes": "Read the full archived PDF of the 2026 regulation (art. 1-8, header) and art. 3 and 9 of the archived 2027-2031 regulation; quotations match the archived text."
+    },
+    {
+      "propositionId": "lk-36d8ed7d-2579-45f9-9942-d6b8276ca883",
+      "inputSha256": "e8bdc9f1bce605972a86e9cf022c2833955f5293ba388fb09a1383e402e29d8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The reporting sentence is passive ('Gebeurlijke schade wordt voor herstel gemeld'); the text does not name the applicant as the person who reports. Liability and reporting share the same trigger (damage due to the occupation) and the reporting serves the repair, so keeping them together is acceptable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note that the reporting sentence names no actor; the applicant is the natural addressee as the person responsible for the damage."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-62075e0ea8740e95b256eb31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b34a6dc234f24bef79bc07a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef8fcde9a420c56d31868d46",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e8bdc9f1bce605972a86e9cf022c2833955f5293ba388fb09a1383e402e29d8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The city's general conditions attach to Ghent public-space occupation permits that construction companies hold for site occupations; they bind through the permit, not as a regulation.",
+        "blind": true
+      },
+      "notes": "Read the full archived PDF of the general conditions (sections 1-3); quotations match the archived text."
+    },
+    {
+      "propositionId": "lk-601ce02f-7a5f-4d15-965c-a604b69afb69",
+      "inputSha256": "464958564a46429682dbd88823469eb1b38518759d1b3074fdbad54a7f921d15",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins two rules with different main actors and consequences: a power of the mayor or a delegate to impose signalling corrections when the holder defaults (e1), and the holder's liability for all costs of any ex officio intervention of the city caused by the holder's default (e2), which is not limited to signalling. A power of an authority and a cost obligation of the permit holder are independently amendable and are filed together as one 'obligation'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) a power record: where the holder defaults, the mayor or a delegate may impose the required signalling corrections (2.4, first indent, first two sentences); and (b) an obligation record: where the city intervenes ex officio because the holder defaults, all resulting costs are borne by the holder (2.4, first indent, third sentence). Keep this record as SPLIT history.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-62075e0ea8740e95b256eb31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b34a6dc234f24bef79bc07a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-583a56d8a7a7682025d92ebc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "464958564a46429682dbd88823469eb1b38518759d1b3074fdbad54a7f921d15",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The city's general conditions attach to Ghent public-space occupation permits that construction companies hold for site occupations; they bind through the permit, not as a regulation.",
+        "blind": true
+      },
+      "notes": "Read the full archived PDF of the general conditions (sections 1-3); quotations match the archived text."
+    },
+    {
+      "propositionId": "lk-67ebad50-4854-42a5-8ae5-63510d5b46c1",
+      "inputSha256": "574c81b06d64fc3bd4541aeabee4d45c8ed54054dfc9c827ae0731d5d4c9cfc2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b0d7ccd56f66e0517b189624",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f7ed3412bf88e27e3623301",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "574c81b06d64fc3bd4541aeabee4d45c8ed54054dfc9c827ae0731d5d4c9cfc2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent works-execution police regulation governs works and private occupations of the public road in Ghent outside the port area (art. 10, 11, 13), which covers construction sites.",
+        "blind": true
+      },
+      "notes": "Read the full archived PDF of the police regulation (art. 1-13, header); quotations match the archived text. Art. 12 sets a municipal administrative fine of at most EUR 120 (adults) / EUR 60 (minors) for breaches of art. 1-11; not stated in the record, which is acceptable."
+    },
+    {
+      "propositionId": "lk-ad9fe821-fc63-4fa9-85ec-1660c164819d",
+      "inputSha256": "e4295332d0d4a9819b25a0fe432435a1527122b19ff22fe7e4be70eadc10fb90",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-62075e0ea8740e95b256eb31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b34a6dc234f24bef79bc07a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-583a56d8a7a7682025d92ebc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e4295332d0d4a9819b25a0fe432435a1527122b19ff22fe7e4be70eadc10fb90",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The city's general conditions attach to Ghent public-space occupation permits that construction companies hold for site occupations; they bind through the permit, not as a regulation.",
+        "blind": true
+      },
+      "notes": "Read the full archived PDF of the general conditions (sections 1-3); quotations match the archived text."
+    },
+    {
+      "propositionId": "lk-b1190254-123a-41c3-8971-97d0eed7b8d9",
+      "inputSha256": "34525f7544203548ec31c2fbcba320b3801caedd97422b52d2627fc1f0db8e73",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3e07410383b2dc4ba49bb2f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab7d065d548b1916e576fd23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4af6eb5cdb8ee82af408bb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8df0d2472e57c4da48909bc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60272f386187ece97cbba5d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "34525f7544203548ec31c2fbcba320b3801caedd97422b52d2627fc1f0db8e73",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 2026 Ghent tax on occupying the public domain for works applies to construction companies occupying Ghent public road for site installations in 2026 (art. 1, 2, 5 read in the archived regulation).",
+        "blind": true
+      },
+      "notes": "Read the full archived PDF of the 2026 regulation (art. 1-8, header) and art. 3 and 9 of the archived 2027-2031 regulation; quotations match the archived text. Art. 4 separately rounds the tax result up to the next euro; not part of this rule."
+    },
+    {
+      "propositionId": "lk-d39daded-7d91-4041-b088-44ff1ff423aa",
+      "inputSha256": "95db466536c54d012b8e71fa8e0ca13e1f9a404febdc39bdc8e4b00aa0ab456f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f51b6c262851184bc1201a51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a816a381324403efd3963fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "95db466536c54d012b8e71fa8e0ca13e1f9a404febdc39bdc8e4b00aa0ab456f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent works-execution police regulation governs works and private occupations of the public road in Ghent outside the port area (art. 10, 11, 13), which covers construction sites.",
+        "blind": true
+      },
+      "notes": "Read the full archived PDF of the police regulation (art. 1-13, header); quotations match the archived text."
+    },
+    {
+      "propositionId": "lk-d44ee91a-4d52-4852-b440-7f36c259b3b5",
+      "inputSha256": "60aac7d49dda46a2816605ff659b5b5c96c35d20ff2eae880e137b8edcda2efb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 11, § 2 contains two independently amendable time limits with different triggers: the occupation may not start earlier than one working day before the works begin (e1), with a mayor's exception attached to that limit only (e2); and the occupation must stop immediately after the works and at the latest on the permit's expiry date (e3), with no exception. Joining them under one action with one exceptions array lets the mayor's exception read as covering the end rule; the record's limitation concedes the exception attaches only to the start limit, which shows the two rules are independent.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) art. 11, § 2, first sentence: no occupation earlier than one working day before the works begin, save an exception by the mayor in duly justified circumstances; and (b) art. 11, § 2, second sentence: after the works and at the latest on the permit's expiry date the occupation ends immediately (no exception stated). Keep this record as SPLIT history.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0d7ccd56f66e0517b189624",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f51b6c262851184bc1201a51",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "60aac7d49dda46a2816605ff659b5b5c96c35d20ff2eae880e137b8edcda2efb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent works-execution police regulation governs works and private occupations of the public road in Ghent outside the port area (art. 10, 11, 13), which covers construction sites.",
+        "blind": true
+      },
+      "notes": "Read the full archived PDF of the police regulation (art. 1-13, header); quotations match the archived text. § 5 (end notice and extension) is a separate rule, correctly cross-referenced."
+    },
+    {
+      "propositionId": "lk-f2179501-bd91-4434-9622-a287a3278508",
+      "inputSha256": "1545dbf7e1a679d6e9e5b93466d557f18f60056aac32736f8d85ed7fdb49c2fe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-62075e0ea8740e95b256eb31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b34a6dc234f24bef79bc07a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef8fcde9a420c56d31868d46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-583a56d8a7a7682025d92ebc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1545dbf7e1a679d6e9e5b93466d557f18f60056aac32736f8d85ed7fdb49c2fe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The city's general conditions attach to Ghent public-space occupation permits that construction companies hold for site occupations; they bind through the permit, not as a regulation.",
+        "blind": true
+      },
+      "notes": "Read the full archived PDF of the general conditions (sections 1-3); quotations match the archived text. The city's removal on approval in the permit is read as the permitted route rather than a true exception; acceptable."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 7c7a8abfd5e544383a810a129eddbada3b422a9d",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 7c7a8abfd5e544383a810a129eddbada3b422a9d",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.1
+    }
+  ],
+  "notes": "Blind final review of changed revisions (split successors). Each record verified against the full archived binding text (or, for the general conditions, the archived INSTRUCTION copy) in the version in force on the review date; duplicates searched in propositions/: none active beyond SPLIT originals. No DEPENDS_ON or EXCEPTION_TO relationships."
+}

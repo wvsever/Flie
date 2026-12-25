@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e50aead9-0b34-4d1d-8eb4-3c99fe1bc804",
   "kind": "definition",
   "title": "Royal decree of 10 June 2001 art. 21: replacement day for a public holiday that falls on a Sunday or a usual day of inactivity; per the Report, the employer keeps paying replacement days within 30 days after a suspension for illness, accident or maternity starts",
@@ -85,6 +85,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "bedoelde dag die gelegen is in een periode van tijdelijke werkloosheid en waarvoor de werkgever loon verschuldigd is"
+    },
+    {
+      "id": "e9",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "sourceSha256": "75470c71a2748a9d50619504e89b7982de8462b9d20b2fa26eeb8c1cdf5e9432",
+      "passageId": "p-8f8c9cd6ff9171d075425776",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 1 januari 2003 (ART. (1))"
+    },
+    {
+      "id": "e10",
+      "sourceId": "royal-decree-1974-04-18",
+      "sourceSha256": "98784cc59c8c49039e5fafa07a6aa667d15148b061b1d2cf15da4ecc732b4598",
+      "passageId": "p-d8d77d7092eecf5d04fad503",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 24 april 1974"
     }
   ],
   "actor": {
@@ -148,14 +168,18 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "48894b2b190d30d3be7ae7c8a9890f53643aafa86e45161a053d5ada365d44ed",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: royal decree of 10 June 2001 art. 21 and art. 22, its Report (labelled as not normative) and art. 12 of the royal decree of 18 April 1974; a quote from art. 22 was added for the temporary-unemployment exception. Public holidays and their replacement days are part of the working-time and holidays part of the entry."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2003-01-01",
+      "evidenceIds": ["e9", "e10"],
+      "note": "Start date that the text itself sets, or that Justel shows for it; the archived copy shows no later amendment for the quoted parts of Art. 21, Art. 22, Art. 12. The other quotes from the royal decree of 10 June 2001 come from the Report to the King, which was published with it."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

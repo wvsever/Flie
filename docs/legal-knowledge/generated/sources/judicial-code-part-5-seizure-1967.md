@@ -13,6 +13,8 @@
 
 [Original archived file](../../../../legal-sources/judicial-code-part-5-seizure-1967.html)
 
+Explicit source-ID mentions in regulatory register: [REG-d2071c64-671b-403c-ba2f-cf46b0781181](../topics/reg-d2071c64-671b-403c-ba2f-cf46b0781181.md)
+
 Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
 
 | Passage | Article context | Paragraph context | Heading / kind | Original locator |

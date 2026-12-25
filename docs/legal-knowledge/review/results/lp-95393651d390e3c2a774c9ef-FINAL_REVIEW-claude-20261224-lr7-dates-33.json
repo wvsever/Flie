@@ -1,0 +1,1076 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-95393651d390e3c2a774c9ef",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-33"
+  },
+  "baseCommit": "54ec4f76bd2dd6265e261789ab017a162fe5c0b9",
+  "startedAt": "2026-12-24T04:28:01Z",
+  "completedAt": "2026-12-24T04:36:01Z",
+  "assigned": [
+    "lk-073e3662-5a0c-4a3f-bedb-9573e382c1ed",
+    "lk-0cd0dd9f-4e7b-4f70-ac41-90e65c950bfd",
+    "lk-1651a4c6-42e9-4ca3-9d7f-f8ff4b6435d7",
+    "lk-22a5d8f2-33ad-42bd-96c0-7a2b3e96cadf",
+    "lk-40ef80d0-ae92-4709-bfe9-c18e7812c895",
+    "lk-5be5cce9-0136-4efe-9ae3-a1db5987191c",
+    "lk-603e8340-177f-442b-be27-51f2ceecd152",
+    "lk-680f58ba-34f7-4f09-b3e0-555f730d4cd6",
+    "lk-8b7ab4e9-6026-4c3b-b00a-89cae43fe26b",
+    "lk-9875c6d2-f052-424a-a3b7-70e756bb6356",
+    "lk-a3b4348e-5104-4a32-8c56-4b989b25f42c",
+    "lk-ae309fee-f635-44a0-b061-72ebe1b64454",
+    "lk-b9525f6d-0fc7-43ac-af6b-99df08c42f81",
+    "lk-be3fd17c-71a6-41b0-88d0-1b09fa6f2c31",
+    "lk-d7bcb18c-7a7c-4340-85c3-3d3c8d2b4584",
+    "lk-f301b9b2-633c-497a-a59f-9a337125e851",
+    "lk-f8f3598a-e868-42e6-aafa-08382798e889"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-073e3662-5a0c-4a3f-bedb-9573e382c1ed",
+      "inputSha256": "8e69aed012ddbba4f5704f43ac82f9df694a95d702317d0965f849cc0fdc27c2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e10"],
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "The start date 21 June 2019 is earlier than wording that the record states. Condition 2 says that the department sets the procedures for composing and keeping the file 'as part of its quality system (art. I.4-84)'. That is art. I.4-84, third paragraph, whose word 'kwaliteitssysteem' has marker 2: royal decree of 12 May 2024, art. 38, in force 20 June 2024. The archived amending decree confirms that it replaced 'kwaliteitshandboek' (quality manual). The note names 21 June 2019 as the latest start date and overlooks marker 2.",
+          "proposedCorrection": "Set applicationFrom to 2024-06-20, with the marker '<KB 2024-05-12/20, art. 38, 029; Inwerkingtreding : 20-06-2024>' in passage p-32b2a5beb7699e1c909c1d7f as evidence and a quote of the third paragraph. Or remove 'as part of its quality system' from condition 2 and keep 2019-06-21."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-319475e52cbc181e01660161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32b2a5beb7699e1c909c1d7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c47cdfbd38b2c1a0bb5060c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66c4bfce2f9579065216590d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb617b144e325f8bd9b87a46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35550366a06e290a841c1d65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7653e162771f7c3918b41c78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa4441e58160e9a9a7f76a53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ff3104d6d2f6932944fab0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0701321eb9b851f63a8831d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e540d7a93a478d8b0b8e203",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "text of the royal decree of 14 May 2019 (own entry-into-force clause; not archived; the FPS Employment page and published summaries, which give publication on 11 June 2019 and 21 June 2019 as start, were read)"
+      ],
+      "notes": "The custody rule and the exception match art. I.4-88. Only the start date does not fit condition 2.",
+      "attestation": {
+        "propositionSha256": "8e69aed012ddbba4f5704f43ac82f9df694a95d702317d0965f849cc0fdc27c2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code applies to every employer and its workers (art. I.1-2), so also to a Belgian construction company; no sector exclusion was found in the provisions read.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0cd0dd9f-4e7b-4f70-ac41-90e65c950bfd",
+      "inputSha256": "fdf313c94733c543d5cf132256216ff97560a4549df7a089e6782c3bcb0d1fa1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ec3f1f065a71d084ae93eb45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9de742ca248825904ee16771",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-162db0d63eb4508e9b4bb1e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66c4bfce2f9579065216590d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb617b144e325f8bd9b87a46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35550366a06e290a841c1d65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa4441e58160e9a9a7f76a53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ff3104d6d2f6932944fab0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0701321eb9b851f63a8831d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "text of the royal decree of 14 May 2019 (own entry-into-force clause; not archived; the FPS Employment page and published summaries, which give publication on 11 June 2019 and 21 June 2019 as start, were read)",
+        "art. 9 of the Act of 22 August 2002 on patients' rights (not read; the record says it is unknown)"
+      ],
+      "notes": "Art. I.4-95 § 2 itself has no marker; the date follows the new physician's title in art. I.4-88, which the record cites for the actor. The date is safe and the note says that earlier wording may have applied.",
+      "attestation": {
+        "propositionSha256": "fdf313c94733c543d5cf132256216ff97560a4549df7a089e6782c3bcb0d1fa1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code applies to every employer and its workers (art. I.1-2), so also to a Belgian construction company; no sector exclusion was found in the provisions read.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1651a4c6-42e9-4ca3-9d7f-f8ff4b6435d7",
+      "inputSha256": "3dd83dc42b8dbb2cccd1a41c32f064413da2e2c5d214cbde311774d29ab6abf8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-324be30163c7ac364833d18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e565e9368486a9b48ada731b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef07d0061e847ee8f5f23057",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b788893710f3ab0dfe3f464",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The only marker of art. II.1-6 (20 June 2024) concerns § 1, 2°, not 4°; the archived amending decree (art. 49) confirms that.",
+      "attestation": {
+        "propositionSha256": "3dd83dc42b8dbb2cccd1a41c32f064413da2e2c5d214cbde311774d29ab6abf8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code applies to every employer and its workers (art. I.1-2), so also to a Belgian construction company; no sector exclusion was found in the provisions read.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-22a5d8f2-33ad-42bd-96c0-7a2b3e96cadf",
+      "inputSha256": "c331e791f3a27d5ddba46f386ada8055540468e3a6d3251be5a18f60bd9740c5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-324be30163c7ac364833d18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e565e9368486a9b48ada731b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef07d0061e847ee8f5f23057",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db27031cb63eb49a938f7380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7535a3328916ade87a34162",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db5cf05cee75a39215fbbfed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d63b63cf62881737c1d618f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f652a7a51d176f772a0374",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42c791a6c365cf8cddaeafe4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08684a2605397fb155124b6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b788893710f3ab0dfe3f464",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The only marker of art. II.1-6 concerns § 1, 2°, and that of art. II.1-7 concerns the fourth paragraph, 7°; neither part is stated here. Arts. II.1-2, II.1-8 and II.1-9 have no marker.",
+      "attestation": {
+        "propositionSha256": "c331e791f3a27d5ddba46f386ada8055540468e3a6d3251be5a18f60bd9740c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code applies to every employer and its workers (art. I.1-2), so also to a Belgian construction company; no sector exclusion was found in the provisions read.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-40ef80d0-ae92-4709-bfe9-c18e7812c895",
+      "inputSha256": "e3c2cd10f4a61fa966f54ecbc5c2563b20a8a21dd3e59d531f087c801b44de9e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-73b1ec21f7e7314ecf4c0d33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddb6969417bd8f0cd764342b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c60cee35a1f30e03402d540",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. I.5-2 has no marker; date of the Code itself.",
+      "attestation": {
+        "propositionSha256": "e3c2cd10f4a61fa966f54ecbc5c2563b20a8a21dd3e59d531f087c801b44de9e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code applies to every employer and its workers (art. I.1-2), so also to a Belgian construction company; no sector exclusion was found in the provisions read.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5be5cce9-0136-4efe-9ae3-a1db5987191c",
+      "inputSha256": "b850751a7c24e518143d3080cb4eeedfbf4dadca7b10b6f5fceead3b01bf5f03",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bbbab405b511f40ee7eacd80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cf2aca6728d2519cc6788d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49386ee328001081021f5407",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac7760fe753f4aa51ed582eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1138a694a045d07528462082",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bc311a7a848793578140a2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a54df528c1111d16f17dede2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f005dd1eaa9f075c3f7122f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6aa183d06e5759b3f9b39a39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Arts. II.1-14, II.1-21 and II.4-4 have no marker; date of the Code itself.",
+      "attestation": {
+        "propositionSha256": "b850751a7c24e518143d3080cb4eeedfbf4dadca7b10b6f5fceead3b01bf5f03",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers from 50 workers are in group B and from 200 in group A (art. II.1-2).",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-603e8340-177f-442b-be27-51f2ceecd152",
+      "inputSha256": "c43aa35fe29f12d7cc2269cd26d6f5e54990c5216095133c45de626a036b654b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2bc311a7a848793578140a2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef9fc5fe290a13a2a05252a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e12eb8651c9881e0279d1b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. II.1-16 has no marker; date of the Code itself.",
+      "attestation": {
+        "propositionSha256": "c43aa35fe29f12d7cc2269cd26d6f5e54990c5216095133c45de626a036b654b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code applies to every employer and its workers (art. I.1-2), so also to a Belgian construction company; no sector exclusion was found in the provisions read.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-680f58ba-34f7-4f09-b3e0-555f730d4cd6",
+      "inputSha256": "93d87d3b81880178fb3978b5a0466b46e4b9dfb7e651594c4c6df3c0675a4db8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-324be30163c7ac364833d18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e565e9368486a9b48ada731b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef07d0061e847ee8f5f23057",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8699e7e7b309f101b45a054a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5a888ed351a234d8209d2b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3efe93665db50b16e59e7454",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db27031cb63eb49a938f7380",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b788893710f3ab0dfe3f464",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The archived amending decree (art. 49) replaced the annex reference by the model on the FPS website from 20 June 2024, which the record states.",
+      "attestation": {
+        "propositionSha256": "93d87d3b81880178fb3978b5a0466b46e4b9dfb7e651594c4c6df3c0675a4db8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code applies to every employer and its workers (art. I.1-2), so also to a Belgian construction company; no sector exclusion was found in the provisions read.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8b7ab4e9-6026-4c3b-b00a-89cae43fe26b",
+      "inputSha256": "8fd20bcd9de646f64c7d8c484e0df494a5ab4677c0f160a18086ce92b5290d66",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7dbfba223fe81506bfdd9897",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e08ee96816cd9481dbf4eb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbbab405b511f40ee7eacd80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d5841dbae9eb72f8a1f964e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The archived amending decree (art. 52) replaced the wording on registered post and repealed the fifth paragraph of § 2 from 20 June 2024; the record states registered post.",
+      "attestation": {
+        "propositionSha256": "8fd20bcd9de646f64c7d8c484e0df494a5ab4677c0f160a18086ce92b5290d66",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code applies to every employer and its workers (art. I.1-2), so also to a Belgian construction company; no sector exclusion was found in the provisions read.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-9875c6d2-f052-424a-a3b7-70e756bb6356",
+      "inputSha256": "9decad4b83658e86a8aa1e53504a712e99d9d5e2047cbec2f1fb21f0bad87743",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-324be30163c7ac364833d18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e565e9368486a9b48ada731b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef07d0061e847ee8f5f23057",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db27031cb63eb49a938f7380",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b788893710f3ab0dfe3f464",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The archived amending decree (art. 49) replaced the annex reference by the model on the FPS website from 20 June 2024, which the record states.",
+      "attestation": {
+        "propositionSha256": "9decad4b83658e86a8aa1e53504a712e99d9d5e2047cbec2f1fb21f0bad87743",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code applies to every employer and its workers (art. I.1-2), so also to a Belgian construction company; no sector exclusion was found in the provisions read.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a3b4348e-5104-4a32-8c56-4b989b25f42c",
+      "inputSha256": "4809f4f36d550ddfb8a9278dbb7f4c7f996b3b02c5996657f98a9457876e7c69",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-324be30163c7ac364833d18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e565e9368486a9b48ada731b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef07d0061e847ee8f5f23057",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6f652a7a51d176f772a0374",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42c791a6c365cf8cddaeafe4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08684a2605397fb155124b6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3efe93665db50b16e59e7454",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db27031cb63eb49a938f7380",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b788893710f3ab0dfe3f464",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The archived amending decree (art. 49) replaced the annex reference by the model on the FPS website from 20 June 2024, which the record states.",
+      "attestation": {
+        "propositionSha256": "4809f4f36d550ddfb8a9278dbb7f4c7f996b3b02c5996657f98a9457876e7c69",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code applies to every employer and its workers (art. I.1-2), so also to a Belgian construction company; no sector exclusion was found in the provisions read.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ae309fee-f635-44a0-b061-72ebe1b64454",
+      "inputSha256": "e40a01640e45ed2b18cb60462026111d1f02600212714e0ad43233d2e4e8cc34",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-324be30163c7ac364833d18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e565e9368486a9b48ada731b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef07d0061e847ee8f5f23057",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db27031cb63eb49a938f7380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7535a3328916ade87a34162",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db5cf05cee75a39215fbbfed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d63b63cf62881737c1d618f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a911fe88016124f5a7b193a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b788893710f3ab0dfe3f464",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The only marker of art. II.1-6 concerns § 1, 2°, and that of art. II.1-7 concerns the fourth paragraph, 7°; neither part is stated here. Arts. II.1-8 to II.1-10 have no marker.",
+      "attestation": {
+        "propositionSha256": "e40a01640e45ed2b18cb60462026111d1f02600212714e0ad43233d2e4e8cc34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code applies to every employer and its workers (art. I.1-2), so also to a Belgian construction company; no sector exclusion was found in the provisions read.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b9525f6d-0fc7-43ac-af6b-99df08c42f81",
+      "inputSha256": "e05e9cc7dfd47da8b3f2c5c09f4b91e7ef210639b472b231b09c01a020d93311",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-324be30163c7ac364833d18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e565e9368486a9b48ada731b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef07d0061e847ee8f5f23057",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db27031cb63eb49a938f7380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7535a3328916ade87a34162",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db5cf05cee75a39215fbbfed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d63b63cf62881737c1d618f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b788893710f3ab0dfe3f464",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The only marker of art. II.1-6 concerns § 1, 2°, and that of art. II.1-7 concerns the fourth paragraph, 7°; neither part is stated here. Arts. II.1-8 and II.1-9 have no marker.",
+      "attestation": {
+        "propositionSha256": "e05e9cc7dfd47da8b3f2c5c09f4b91e7ef210639b472b231b09c01a020d93311",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code applies to every employer and its workers (art. I.1-2), so also to a Belgian construction company; no sector exclusion was found in the provisions read.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-be3fd17c-71a6-41b0-88d0-1b09fa6f2c31",
+      "inputSha256": "42beb1aceba95506446cf8fbca3450551a34981578509fd6e9b40840e5363abb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0f223529a82a2cbd71e8105e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac7760fe753f4aa51ed582eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1138a694a045d07528462082",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ff3104d6d2f6932944fab0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0701321eb9b851f63a8831d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51455303ad40b1e13002c864",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. II.1-13 and art. I.1-3, 14° have no marker; date of the Code itself.",
+      "attestation": {
+        "propositionSha256": "42beb1aceba95506446cf8fbca3450551a34981578509fd6e9b40840e5363abb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code applies to every employer and its workers (art. I.1-2), so also to a Belgian construction company; no sector exclusion was found in the provisions read.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d7bcb18c-7a7c-4340-85c3-3d3c8d2b4584",
+      "inputSha256": "197686bb2ad117c7104dcef199c6582bb34f97b4691f532011db7b30ca1abdca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ec3f1f065a71d084ae93eb45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9de742ca248825904ee16771",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-162db0d63eb4508e9b4bb1e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68a71fa76244633685081055",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa5b2c7742de9646d1d53509",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6726c54116487a3b49bc4ac6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66c4bfce2f9579065216590d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb617b144e325f8bd9b87a46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35550366a06e290a841c1d65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa4441e58160e9a9a7f76a53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ff3104d6d2f6932944fab0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0701321eb9b851f63a8831d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "text of the royal decree of 14 May 2019 (own entry-into-force clause; not archived; the FPS Employment page and published summaries, which give publication on 11 June 2019 and 21 June 2019 as start, were read)"
+      ],
+      "notes": "Latest marker among the parts stated is that of art. I.4-88 (21 June 2019); arts. I.4-92 §§ 2 and 5 and I.4-95 § 1 start on 1 June 2019.",
+      "attestation": {
+        "propositionSha256": "197686bb2ad117c7104dcef199c6582bb34f97b4691f532011db7b30ca1abdca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code applies to every employer and its workers (art. I.1-2), so also to a Belgian construction company; no sector exclusion was found in the provisions read.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f301b9b2-633c-497a-a59f-9a337125e851",
+      "inputSha256": "8864d7d3c0450f8837f802b4e434a3c6b2535ee75fe96f01fc5960bbd28ddab5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ddb6969417bd8f0cd764342b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c60cee35a1f30e03402d540",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd6530f429564240768df94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. I.5-3 has no marker; date of the Code itself.",
+      "attestation": {
+        "propositionSha256": "8864d7d3c0450f8837f802b4e434a3c6b2535ee75fe96f01fc5960bbd28ddab5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code applies to every employer and its workers (art. I.1-2), so also to a Belgian construction company; no sector exclusion was found in the provisions read.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f8f3598a-e868-42e6-aafa-08382798e889",
+      "inputSha256": "223549edf2d50bb50435c05cf53bef1895331f77b37012218920fed125dd68d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5c60cee35a1f30e03402d540",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bd6530f429564240768df94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d024e38846f954497fdfdead",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b85e8fa9c94d4863ee07041",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "text of the royal decree of 14 May 2019 (own entry-into-force clause; not archived; the FPS Employment page and published summaries, which give publication on 11 June 2019 and 21 June 2019 as start, were read)"
+      ],
+      "notes": "Art. I.5-4 has one marker (physician's title, 21 June 2019); art. I.5-5 § 1, first paragraph, has none.",
+      "attestation": {
+        "propositionSha256": "223549edf2d50bb50435c05cf53bef1895331f77b37012218920fed125dd68d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers; the care-room rule only in groups A, B and C.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 9.1,
+      "detail": "run by the remote factory executor at 54ec4f76bd2dd6265e261789ab017a162fe5c0b9"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run by the remote factory executor at 54ec4f76bd2dd6265e261789ab017a162fe5c0b9"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    },
+    {
+      "sourceId": "wellbeing-codex-simplification-royal-decree-2024-05-12",
+      "sourceSha256": "bdc5af3880e3d3412415e78a6f9eae0fe0f4d6bfcdce9aae00352a0cdd0c7e28"
+    }
+  ]
+}

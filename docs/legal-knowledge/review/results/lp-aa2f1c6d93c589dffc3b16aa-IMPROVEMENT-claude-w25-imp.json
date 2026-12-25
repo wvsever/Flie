@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-aa2f1c6d93c589dffc3b16aa",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "6bfa035cf070e822027c5e97fc2ff94e6ff63cf6",
+  "startedAt": "2026-12-24T01:25:10Z",
+  "completedAt": "2026-12-24T01:34:24Z",
+  "assigned": [
+    "lk-e4f81fa1-0e4f-4cd1-ab67-a54104167f04",
+    "lk-f0438fd5-fba3-4197-8509-d1fc5170b8d5"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9140 propositions (worktree at main 6bfa035cf070 with the two corrections); no warning names a changed record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9140 records, 3185 edges, 0 errors, 0 dependency cycles, 31 warnings (unresolved references elsewhere)"
+    },
+    {
+      "command": "validate.proposition fr-a8ac1c4f-53a2-4c42-9053-91396fa72b78 and validate.history fr-60c5b634-e080-4757-b7f6-b5089da816fc",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for both records at main 7eb661a36e0b (expectedDigests matched); history requires an IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-e4f81fa1-0e4f-4cd1-ab67-a54104167f04",
+      "inputSha256": "36ec2920cc3b8d685e87ac1876ac77c8e1b2e1d519268aa275ef1fc88110afd3",
+      "outputSha256": "b68aedbb4f6b3c40ae3e1364b88b14eaaa2997c36e3994fa310dc5bd387755ed",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record limits the separator rule to \"tank installations\" and says only that the annex applies \"as the articles refer to them\", without stating the linking provisions. Art. 4.2.3bis.5 (version from 1 January 2025, p-c6c3d3674378628b99850d9e) makes every hydrocarbon separator imposed as a permit condition (art. 4.2.3bis.1) meet annex 5.17.7, whether or not it serves a tank installation, so the CE-marking, standards, sizing-calculation and 1 January 2028 rules also reach for example a construction yard or workshop separator; conversely, for tank loading areas the annex is applied through art. 5.6.1.1.10 and 5.17.4.1.16, first paragraph, 6°, which do not apply to stores used only for heating buildings or to class 3 stores and allow equivalent permit measures. The actor and scope are therefore both too narrow and, for class 3 tank stores without a permit-imposed separator, too broad.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e11"],
+          "proposedCorrection": "State that annex 5.17.7 point 3.2 binds (a) every hydrocarbon separator imposed in the environmental permit, through art. 4.2.3bis.5 read with art. 4.2.3bis.1, and (b) tank loading areas through art. 5.6.1.1.10 / 5.17.4.1.16, first paragraph, 6°, with their exclusions (heating-only stores, class 3 stores) and the permit-equivalent derogation; cite the passages p-c6c3d3674378628b99850d9e, p-e0a268e1fb586c12b5a395f2, p-58194de3c671807a6bd4c83c and p-77878aa4724510438b539c7d; adjust the title and actor accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Codex text: art. 4.2.3bis.1 (from 1 October 2019) applies the section to hydrocarbon separators imposed as a condition in the environmental permit, and art. 4.2.3bis.5 (from 1 January 2025) makes 'de koolwaterstofafscheider' meet annex 5.17.7, with no tank-installation limit; art. 5.6.1.1.10 and 5.17.4.1.16, first subparagraph, 6°, g, set up the loading-area collection system 'rekening houdend met' annex 5.17.7, and their later subparagraphs allow equivalent permit measures and exclude heating-only stores and class 3 stores (flammable liquids; group 2 dangerous liquids). The title, actor and a new first condition now name both routes (evidence e12-e17); the loading-area exclusions and the permit-equivalent derogation were added as exceptions, stating that art. 4.2.3bis has no such exclusion; DEPENDS_ON edges to lk-6dae2550 (art. 4.2.3bis.1-4), lk-5f84b062 (art. 5.6.1.1.10, 6°) and lk-33fb6d9b (art. 5.17.4.1.16, 6°) were added; the stale 'art. 4.2.3bis not re-read' limitation was replaced.",
+          "resolutionEvidence": [
+            "p-c6c3d3674378628b99850d9e",
+            "p-e0a268e1fb586c12b5a395f2",
+            "p-a4f55eb337eb0996be2c044a",
+            "p-58194de3c671807a6bd4c83c",
+            "p-6b334ae5b20e77d351934b0b",
+            "p-77878aa4724510438b539c7d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The title and actor confine the rule to tank installations, but art. 4.2.3bis.5 (version from 1 January 2025, passage p-c6c3d3674378628b99850d9e) requires every hydrocarbon separator imposed as a permit condition (art. 4.2.3bis.1, passage p-e0a268e1fb586c12b5a395f2) to meet annex 5.17.7. So the CE marking, European-standard and sizing rules of points 3.2 and 3.2.1, with the 1 January 2028 deadline of point 3.4, also apply to permit-required separators outside tank installations, for example at a contractor's yard or wash area. For tanks, the route is art. 5.6.1.1.10, 6° and its section 5.17.4 counterpart. The limitations say art. 4.2.3bis was not re-read, and the record has no link to lk-6dae2550-2efe-4010-974f-b8bb62fc12a2, which quotes art. 4.2.3bis.5.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Name as actor the operator of a classified installation with a hydrocarbon separator, either imposed by its permit (art. 4.2.3bis.1 and 4.2.3bis.5, from 1 January 2025) or required at tank loading areas (art. 5.6.1.1.10, 6° and its section 5.17.4 counterpart). Cite art. 4.2.3bis.5 as evidence, widen the title, and add a relationship to lk-6dae2550-2efe-4010-974f-b8bb62fc12a2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Codex text: art. 4.2.3bis.1 (from 1 October 2019) applies the section to hydrocarbon separators imposed as a condition in the environmental permit, and art. 4.2.3bis.5 (from 1 January 2025) makes 'de koolwaterstofafscheider' meet annex 5.17.7, with no tank-installation limit; art. 5.6.1.1.10 and 5.17.4.1.16, first subparagraph, 6°, g, set up the loading-area collection system 'rekening houdend met' annex 5.17.7, and their later subparagraphs allow equivalent permit measures and exclude heating-only stores and class 3 stores (flammable liquids; group 2 dangerous liquids). The title, actor and a new first condition now name both routes (evidence e12-e17); the loading-area exclusions and the permit-equivalent derogation were added as exceptions, stating that art. 4.2.3bis has no such exclusion; DEPENDS_ON edges to lk-6dae2550 (art. 4.2.3bis.1-4), lk-5f84b062 (art. 5.6.1.1.10, 6°) and lk-33fb6d9b (art. 5.17.4.1.16, 6°) were added; the stale 'art. 4.2.3bis not re-read' limitation was replaced.",
+          "resolutionEvidence": [
+            "p-c6c3d3674378628b99850d9e",
+            "p-e0a268e1fb586c12b5a395f2",
+            "p-a4f55eb337eb0996be2c044a",
+            "p-6b334ae5b20e77d351934b0b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be669dc62386a80440ae33e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6c3d3674378628b99850d9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0a268e1fb586c12b5a395f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f55eb337eb0996be2c044a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58194de3c671807a6bd4c83c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b334ae5b20e77d351934b0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77878aa4724510438b539c7d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dae2550-2efe-4010-974f-b8bb62fc12a2": "cbdaf67b2a5360edec5d3bc1f16a57fa5ef48e676425f152f362b117a0bcf308",
+        "lk-5f84b062-f9e1-4feb-a678-7d58a64c0f4a": "1735b23ad882abe114f8b5f18a51bb0ff23484ecb7161040629fc28cc62a6969",
+        "lk-33fb6d9b-5702-47c1-9a1e-2b8533b3b4b9": "13fc7304d7d23df9fc75074c3b14a4d075fc026f37a5cfb733d327dae5b3f8d1"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of VLAREM II and its amending decrees: not archived/read; force rests on the Codex Vlaanderen consolidation.",
+        "VLAREM II annex 5.3.2 points 52-53 (named in the without-prejudice clause): not read."
+      ],
+      "notes": "Both blind reviews agreed (SCOPE, MAJOR); the binding text supports them. Siblings lk-276e879f, lk-78cdc09e and lk-abac22df (points 3.2.2 and 3.2.3) carry the same tank-installation actor and were not edited (unassigned)."
+    },
+    {
+      "propositionId": "lk-f0438fd5-fba3-4197-8509-d1fc5170b8d5",
+      "inputSha256": "fc3a9818c15996ee0e0405295765e69d613ae5628bc194e872bd5667e7dcab1b",
+      "outputSha256": "6aa52348a410ac85e93b4a0d9f072a1deb2d6fa78d467e47d239f6e0f4d6c6d2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex 5.17.7 points 3.1 and 3.3 reach tank loading areas through art. 5.6.1.1.10 and art. 5.17.4.1.16, first paragraph, 6° (versions from 1 January 2025), which equip the tanker standing place and filling zones \"taking into account\" annex 5.17.7. Both articles provide that 6° does not apply to stores intended only for heating buildings or to class 3 stores (flammable liquids; group 2 dangerous liquids) and that the environmental permit may allow equivalent provisions or measures (p-58194de3c671807a6bd4c83c, p-77878aa4724510438b539c7d). The record states the closing of sewer and surface-water connections for every \"operator of a tank installation with loading operations\" without these exclusions and derogation; a class 3 store, for example a rubric 6.4 flammable-liquid store of 200 l to 50,000 l on a construction yard, is thereby presented as bound although art. 5.6.1.1.10, 6° does not apply to it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Add the linking provisions art. 5.6.1.1.10 and 5.17.4.1.16, first paragraph, 6° as conditions, and as exceptions the non-application of 6° to heating-only stores and to class 3 stores and the possibility of equivalent permit measures, citing p-a4f55eb337eb0996be2c044a, p-58194de3c671807a6bd4c83c, p-6b334ae5b20e77d351934b0b and p-77878aa4724510438b539c7d; narrow the actor accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Codex text: art. 5.6.1.1.10 and 5.17.4.1.16 (from 1 January 2025), first subparagraph, 6°, a, b and g, equip the tanker standing place and filling zones with a collection system taking annex 5.17.7 into account; their next subparagraphs allow equivalent permit measures ('In afwijking van het eerste lid, 6°, kunnen gelijkwaardige voorzieningen of maatregelen in de omgevingsvergunning worden toegelaten') and exclude heating-only stores and class 3 stores (flammable liquids; group 2 dangerous liquids). Added the linking provisions as a first condition (e6, e8), the exclusions and derogation as exceptions (e7, e9), narrowed the actor to operators of such stores other than heating-only or class 3 stores, added DEPENDS_ON edges to lk-5f84b062 and lk-33fb6d9b, and recorded as unknown whether art. 4.2.3bis.5 makes point 3.3 binding at a permit-imposed separator outside a loading area.",
+          "resolutionEvidence": [
+            "p-a4f55eb337eb0996be2c044a",
+            "p-58194de3c671807a6bd4c83c",
+            "p-6b334ae5b20e77d351934b0b",
+            "p-77878aa4724510438b539c7d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be669dc62386a80440ae33e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f55eb337eb0996be2c044a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58194de3c671807a6bd4c83c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b334ae5b20e77d351934b0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77878aa4724510438b539c7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6c3d3674378628b99850d9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a268e1fb586c12b5a395f2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5f84b062-f9e1-4feb-a678-7d58a64c0f4a": "1735b23ad882abe114f8b5f18a51bb0ff23484ecb7161040629fc28cc62a6969",
+        "lk-33fb6d9b-5702-47c1-9a1e-2b8533b3b4b9": "13fc7304d7d23df9fc75074c3b14a4d075fc026f37a5cfb733d327dae5b3f8d1"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of VLAREM II and its amending decrees: not archived/read; force rests on the Codex Vlaanderen consolidation."
+      ],
+      "notes": "Reviewer claude-w25-rev-b passed the record; rev-a's MAJOR EXCEPTIONS finding is supported by the third subparagraph of art. 5.6.1.1.10 and 5.17.4.1.16 and was followed. Siblings lk-6d324318 and lk-7917db3b (points 3.1 and 3.3) lack the same exclusions and were not edited (unassigned)."
+    }
+  ]
+}

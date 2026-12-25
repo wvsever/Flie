@@ -1,0 +1,693 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-223124e6db20dd24702922c7",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "025ad299b6203a19c0db83e39851e8e05743697e",
+  "startedAt": "2026-12-24T07:00:22Z",
+  "completedAt": "2026-12-24T07:06:36Z",
+  "assigned": [
+    "lk-027670f8-8353-4067-81e2-4f9016623cfd",
+    "lk-02ce0e79-b046-4161-92a9-0fbdd36813fc",
+    "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2",
+    "lk-4417537f-e4be-4711-af21-026b962bd593",
+    "lk-a6449655-17d4-4c76-9724-d23dda17df94",
+    "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-027670f8-8353-4067-81e2-4f9016623cfd",
+      "inputSha256": "8a8741af4472baab4d6b26bb00ba109c6d6d728054a8f79a310822b0a831dcd3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdc55ee8012da0243efcc159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9731d3d25c302b95cf23506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebb616b0a1c3e50665abd2d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff84e32696285717241b7bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0feb4e2c164e7e1facb1785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3c02aa292529715ed5aeb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b16f69443a65b86f904b37fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b4b4352cffcf2d6be29d10a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49bf503d2da41f35070c11a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-roadworks-decree-2019-gazette-annexes: annexes 1 (road classes) and 5 (display panels) are images in the Gazette PDF and were not read; French text of the ordinance of 3 May 2018 is not archived; no amending or commencement act after the archived Justel copies (decree: no consolidation shown; ordinance implementing-decree list to 1 July 2025) is archived."
+      ],
+      "attestation": {
+        "propositionSha256": "8a8741af4472baab4d6b26bb00ba109c6d6d728054a8f79a310822b0a831dcd3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies carrying out or commissioning works on the Brussels public road are verzoekers/impétrants under ordinance art. 2, 6°, so the rule applies to them where the site falls under Book III.",
+        "blind": true
+      },
+      "notes": "Art. 39 § 2 and § 3 re-read in the archived Justel French text and the bilingual Gazette; ordinance arts. 2, 53-55, 64 and decree art. 49 re-read. Tunnel 0:00-6:00 and tram 7 h 30 windows, the § 3 24-hour routes, the mayor's exception, Book III scope and the deferred coordination title are stated as in the text. No other ACTIVE record states § 2 (lk-693a8863 is the split original kept as history). Prior-review commentary in the limitations concerns an earlier digest only."
+    },
+    {
+      "propositionId": "lk-02ce0e79-b046-4161-92a9-0fbdd36813fc",
+      "inputSha256": "85a215747d07e8d2f2e080f117e22317d90eef4170a7167cecf17cfd341034dc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "conditions[1] defines the worksites 'for which programming is required' (which trigger the ten-day deadline and the forty-working-day advance notice) only from ordinance art. 22, § 1 (subject to art. 15, § 3 and art. 22, § 2), but omits art. 14 of the decree of 4 April 2019 (Book II, title 3, in force since 1 October 2019), which exempts from programming: 1° worksites not subject to the coordination obligation; 2° worksites whose footprint lies between two crossroads and does not exceed 300 m2 on class A0 roads or 2,500 m2 on other roads and that are carried out in at most 30 working days; 3° mobile worksites. Since the coordination title (ordinance Book II, title 4, including the art. 24 coordination duty) has not entered into force (decree art. 49, § 1, 1°), art. 14, 1° may mean that no worksite currently requires programming, so that the first deadline indent and the forty-working-day notice would at present not operate; the record states them as applying to all permit worksites of institutional verzoekers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e23"],
+          "proposedCorrection": "Add decree art. 14 (quote from passage p-693bace06edd06251c7763d4) to conditions[1] and the title: worksites exempt from programming (not subject to the coordination obligation; small and short worksites under 300/2,500 m2 and 30 working days; mobile worksites) fall under the three-working-day or day-before deadline instead; state as UNKNOWN whether, while the coordination title is not in force, art. 14, 1° exempts every worksite from programming.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "The forty-working-day advance notice of the intended start (art. 57, third paragraph) is a separate duty with its own content, deadline and scope (programmed worksites only, not the complaint channels); keeping it inside the information-content record is acceptable but makes the record carry two deadlines of different kinds.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e8"],
+          "proposedCorrection": "Consider splitting the forty-working-day notice into its own deadline record at the next revision."
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The fine range 100 to 12,500 euro of ordinance art. 81, § 3, 1° is a base amount indexed under decree art. 44 and subject to art. 81, §§ 6-7.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention indexation under decree art. 44 and the cumulation and recidivism rules of art. 81, §§ 6-7."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4badd7aecc225654b2b96b1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d6a8ce5cd4f5cb02199ae9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d06b2470ce2a867278862b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c4b405c4040499ddbc00aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0feb4e2c164e7e1facb1785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3c02aa292529715ed5aeb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22678cf9c041b49c760bdd54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-021edcfc3de4b0053de8b77e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48c52cb02a0ad50d49ef815a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf1e836742e6b8e9d9425bc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2d00bf3583fe2d48b68c72c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e30988cd35e99dc0de78b63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-164e0e36f17cf03645e38fc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c9be9591df91abc1fd930a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c79dbb1d0ed4d455bfba8596",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b432c3a4ea21e667f5db502",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d5c034c47412483c9ad0af1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cef10f737ad79ff95ee7ab64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cefe9d6c4cc1271f2fb9b163",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baf1bb067ede9ae91a286b66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85751883cfbf07f6cb100a2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2ea597fe431a8a735bf41af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b774b981fd1356c7cd9919fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-040749da36fb7d940c0050d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63bd9d1523fbc46c063470d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-693bace06edd06251c7763d4",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "decree art. 14, exemptions from programming (missing from the record)"
+        },
+        {
+          "passageId": "p-066caedfcbb9ac39e9d709ee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "ordinance art. 15, § 3, second paragraph"
+        },
+        {
+          "passageId": "p-e0c237156d1c4842af08d0c8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "ordinance art. 81, § 3, 1°"
+        },
+        {
+          "passageId": "p-5a2a07d7d8478d7442d84e68",
+          "outcome": "CONTEXT_ONLY",
+          "note": "decree art. 44"
+        }
+      ],
+      "unreadSources": [
+        "brussels-roadworks-decree-2019-gazette-annexes: annexes 1 (road classes) and 5 (display panels) are images in the Gazette PDF and were not read; French text of the ordinance of 3 May 2018 is not archived; no amending or commencement act after the archived Justel copies (decree: no consolidation shown; ordinance implementing-decree list to 1 July 2025) is archived."
+      ],
+      "attestation": {
+        "propositionSha256": "85a215747d07e8d2f2e080f117e22317d90eef4170a7167cecf17cfd341034dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies carrying out or commissioning works on the Brussels public road are verzoekers/impétrants under ordinance art. 2, 6°, so the rule applies to them where the site falls under Book III.",
+        "blind": true
+      },
+      "notes": "Art. 57 content, deadlines, forty-working-day notice and Government power verified in the archived Dutch text; art. 4/art. 2, 10° counting caveat, art. 53 versus art. 59 scope reading, arts. 54-55 and decree arts. 10, 24, 27, 28 are accurate. Blocking point: decree art. 14 programming exemptions missing. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2",
+      "inputSha256": "626ce772af4c949af907bd6cbbebe268398f677010af1248e51dff218c337d4c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdc55ee8012da0243efcc159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebb616b0a1c3e50665abd2d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ff84e32696285717241b7bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c80d4272e852ed84996a179e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0feb4e2c164e7e1facb1785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3c02aa292529715ed5aeb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b16f69443a65b86f904b37fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b4b4352cffcf2d6be29d10a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49bf503d2da41f35070c11a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-roadworks-decree-2019-gazette-annexes: annexes 1 (road classes) and 5 (display panels) are images in the Gazette PDF and were not read; French text of the ordinance of 3 May 2018 is not archived; no amending or commencement act after the archived Justel copies (decree: no consolidation shown; ordinance implementing-decree list to 1 July 2025) is archived."
+      ],
+      "attestation": {
+        "propositionSha256": "626ce772af4c949af907bd6cbbebe268398f677010af1248e51dff218c337d4c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies carrying out or commissioning works on the Brussels public road are verzoekers/impétrants under ordinance art. 2, 6°, so the rule applies to them where the site falls under Book III.",
+        "blind": true
+      },
+      "notes": "Art. 39 § 4 re-read in French and Dutch: emergency exception, 9:00-18:00 Sunday, 7:00-18:00 other days, wider hours only if the authorisation expressly allows them within the limits of the preceding paragraphs. The mayor's-exception reading is flagged as a reading. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-4417537f-e4be-4711-af21-026b962bd593",
+      "inputSha256": "c61293a026d55d567af213306f24b4941bb4a87d8df97a4281449be6c44bfc53",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The fine range 100 to 18,750 euro of ordinance art. 81, § 2 is the base amount: decree of 4 April 2019 art. 44 indexes the art. 81 amounts by the consumer price index ratio (month of imposition / month of publication), and art. 81, §§ 6, 7 add cumulation caps and recidivism multipliers. Not blocking because the limitation points to the fine record.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to limitation 3 that the amounts are indexed under decree art. 44 and that art. 81, §§ 6-7 set cumulation caps and doubling/tripling for repeat breaches."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b16f69443a65b86f904b37fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b4b4352cffcf2d6be29d10a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49bf503d2da41f35070c11a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0feb4e2c164e7e1facb1785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3c02aa292529715ed5aeb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4badd7aecc225654b2b96b1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8316f83e0704611da62bc454",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0c237156d1c4842af08d0c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-824536317db737657474fcad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdc55ee8012da0243efcc159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c4b405c4040499ddbc00aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a2a07d7d8478d7442d84e68",
+          "outcome": "CONTEXT_ONLY",
+          "note": "decree art. 44, indexation of art. 81 fines"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0": "7ccf8942fc0bf9f2ef390f83e3871e524acbf897cf72a3f86a02058b6de47729",
+        "lk-027670f8-8353-4067-81e2-4f9016623cfd": "8a8741af4472baab4d6b26bb00ba109c6d6d728054a8f79a310822b0a831dcd3",
+        "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2": "626ce772af4c949af907bd6cbbebe268398f677010af1248e51dff218c337d4c"
+      },
+      "unreadSources": [
+        "brussels-roadworks-decree-2019-gazette-annexes: annexes 1 (road classes) and 5 (display panels) are images in the Gazette PDF and were not read; French text of the ordinance of 3 May 2018 is not archived; no amending or commencement act after the archived Justel copies (decree: no consolidation shown; ordinance implementing-decree list to 1 July 2025) is archived."
+      ],
+      "attestation": {
+        "propositionSha256": "c61293a026d55d567af213306f24b4941bb4a87d8df97a4281449be6c44bfc53",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies carrying out or commissioning works on the Brussels public road are verzoekers/impétrants under ordinance art. 2, 6°, so the rule applies to them where the site falls under Book III.",
+        "blind": false
+      },
+      "notes": "Blind false: listed in knownReviewExposure. Verified independently: art. 64 § 1 wording (duration duty, widest authorised hours, justification on request, Government exemption power), art. 53 scope left open because of 'op alle werven', arts. 54-55, art. 81 § 2 4°, decree art. 49 § 1. No decree exemption under art. 64 § 1 found in the archived decree. Dependency targets f555abba, 027670f8 and 383a5e77 reviewed in this package and pass."
+    },
+    {
+      "propositionId": "lk-a6449655-17d4-4c76-9724-d23dda17df94",
+      "inputSha256": "25ea6f0b3a912013eaaab78c77508964d75b2bf95e162ba2da045090ce7a0349",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-008d2d314f2a415b4a60c865",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18c42f0ca0528422d5005130",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a5648e6224b6649a9b92e94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9de86add3eae973e51450ca2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d6ae1fdcf9f148cff21d883",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e780a9d4d86a4b540b15b7c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels transposition of Directive (EU) 2023/1791 and any amendment of the CoBrACE after the Justel update of 28 March 2025: not archived; CoBrACE Book 2, title 5, chapter 1 (recognised auditors) not read for this record."
+      ],
+      "attestation": {
+        "propositionSha256": "25ea6f0b3a912013eaaab78c77508964d75b2bf95e162ba2da045090ce7a0349",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company with at least 250 staff, or more than EUR 50 million turnover and EUR 43 million balance sheet, carries on an economic activity and is a large enterprise under art. 2.5.7 if it has buildings or activities in Brussels.",
+        "blind": true
+      },
+      "notes": "Art. 2.5.7 (§ 1 definition and audit cycle, § 2 exemptions) and annex 2.3 re-read in the Dutch Justel consolidation (update 28 March 2025) with the 2016 and 2018 amendment notes; no TOEKOMSTIG_RECHT change to art. 2.5.7. applicationUntil UNKNOWN and the Directive 2023/1791 caveat are correctly kept. No duplicate ACTIVE Brussels audit record."
+    },
+    {
+      "propositionId": "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0",
+      "inputSha256": "7ccf8942fc0bf9f2ef390f83e3871e524acbf897cf72a3f86a02058b6de47729",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdc55ee8012da0243efcc159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a96fc111150d2f862d311cd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5808ddedaacb651a390e9227",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9731d3d25c302b95cf23506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebb616b0a1c3e50665abd2d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff84e32696285717241b7bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0feb4e2c164e7e1facb1785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3c02aa292529715ed5aeb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b16f69443a65b86f904b37fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b4b4352cffcf2d6be29d10a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49bf503d2da41f35070c11a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ae87e5cc3a63808568a17ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e84ba9eb92ad5172f43d09f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a936698f6d455e41fb029113",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-roadworks-decree-2019-gazette-annexes: annexes 1 (road classes) and 5 (display panels) are images in the Gazette PDF and were not read; French text of the ordinance of 3 May 2018 is not archived; no amending or commencement act after the archived Justel copies (decree: no consolidation shown; ordinance implementing-decree list to 1 July 2025) is archived."
+      ],
+      "attestation": {
+        "propositionSha256": "7ccf8942fc0bf9f2ef390f83e3871e524acbf897cf72a3f86a02058b6de47729",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies carrying out or commissioning works on the Brussels public road are verzoekers/impétrants under ordinance art. 2, 6°, so the rule applies to them where the site falls under Book III.",
+        "blind": true
+      },
+      "notes": "Art. 39 § 1 (1° a-c, 2° a-b), § 3, art. 49 § 2 1° (deferral to 1 December 2020) and ordinance arts. 2, 8°, 53-55, 64 and 85 re-read; matches the French Justel text and the Dutch Gazette text. The level 1/2 definition and the caveat that coordination is not in force are accurate. No duplicate ACTIVE record found. Prior-review commentary in the limitations concerns an earlier digest only."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 025ad299b6203a19c0db83e39851e8e05743697e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 025ad299b6203a19c0db83e39851e8e05743697e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.6
+    }
+  ],
+  "effort": {
+    "toolCalls": 50
+  },
+  "notes": "Blind final review of changed revisions against the archived Justel texts of the Brussels ordinance of 3 May 2018 (Dutch recopy), the decree of 4 April 2019 (French) and its Gazette (bilingual), and the CoBrACE (Dutch). lk-4417537f attested non-blind (knownReviewExposure)."
+}

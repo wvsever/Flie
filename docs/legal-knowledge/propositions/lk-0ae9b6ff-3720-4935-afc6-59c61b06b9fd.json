@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-0ae9b6ff-3720-4935-afc6-59c61b06b9fd",
   "kind": "obligation",
   "title": "VLAREM II art. 5.16.4.4.10 § 1 (buried LPG tanks and underground pipes at motor-fuel refuelling stations): installed, coated and cathodically protected per a code of good practice; 5 m minimum horizontal distance from openings of dwellings and of work rooms not under the open-fire ban, public roads, neighbouring property and sewers; coating checked by a recognised environmental expert after placing and before covering with a 50 cm layer of inert, non-combustible sieved material; cathodic protection checked at least yearly; a wire-mesh fence at least 2 m high at least 1 m from the tank with no vehicles inside; the tank is removed or made gas-free (e.g. filled with sand) when finally taken out of service",
@@ -192,6 +192,7 @@
     "Points 3°, 4°, 6°, 7° and 9° (soil survey for the corrosion advice, dielectric resistance of at least 3 kV/mm, polarisation potential of -850 mV or -950 mV, electrical insulation, approval certificate contents) were read but are only summarised here; read the full passage. Subsection 5.17.3.3 (outside this batch) was not checked.",
     "The passage does not say whether a contractor removing or filling a decommissioned tank needs other permits, soil investigations or waste handling; those questions were not researched.",
     "LR5 improvement 2026-12-23: two blind Opus reviews (claude-w25-rev-a and -b) found the permit derogation for company vehicles refuelled on site with LPG (art. 5.16.4.4.10, § 2; art. 5.16.4.4.0, 6°) and the scope of section 5.16.4 (art. 5.16.4.1.1: subrubric 16.4, not the loading and unloading of tank trucks, tank wagons and loading vessels) missing; both are added, and the e4 quotation is extended to the alternative-anchoring clause. The archived Codex text gives no start date for the cited version of art. 5.16.4.1.1 (heading '(vanaf )', and '(... - ...)' in the table of contents of the Codex copy of 13 December 2026); art. 5.16.4.4.0 and 5.16.4.4.10 are listed there as '(01/10/2019 - ...)'. Points 10° and 11° of § 1 are also restated in art. 5.16.4.4.0, 2° and 3°; § 1 is kept as one record because it is one list of conditions with the same actor and trigger.",
+    "LR5 improvement 2026-12-24: split into lk-dac55956-7e3c-4dc6-b159-b7838e6bf91e (§ 1, 1° to 7°, installation and placement), lk-4222c590-2bb9-472a-aa66-9f30173b6555 (8°, yearly cathodic-protection check), lk-334c7319-5bca-4d73-b92a-bb9310350971 (10°, fence) and lk-201b104c-bba2-4e33-a2cc-dcd1ecbdf96c (11°, definitive taking out of service, with art. 5.16.4.4.0, 3°), each with the opening words of § 1, the section scope of art. 5.16.4.1.1 and the permit derogations of art. 5.16.4.4.10, § 2 and art. 5.16.4.4.0, 6°, after blind Opus final review claude-w25-rev-b (package lp-b2d6855188f44e650d6fb369). The earlier justification for keeping § 1 as one record ('same actor and trigger') is withdrawn: 8° gives the check to the recognised environmental expert and 11° has its own trigger. This record is kept unchanged as history.",
     "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company's installation is classified, which class or rubric applies, or that it complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "secondOpinions": [
@@ -202,5 +203,15 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the requirements of art. 5.16.4.4.10, § 1, which have distinct actors and triggers: installation and placement (1° to 7°), the recognised environmental expert's yearly cathodic-protection check (8°), the fence (10°) and the duty on definitive taking out of service (11°); blind Opus final review claude-w25-rev-b (package lp-b2d6855188f44e650d6fb369) asked for a split. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-dac55956-7e3c-4dc6-b159-b7838e6bf91e",
+      "lk-4222c590-2bb9-472a-aa66-9f30173b6555",
+      "lk-334c7319-5bca-4d73-b92a-bb9310350971",
+      "lk-201b104c-bba2-4e33-a2cc-dcd1ecbdf96c"
+    ]
+  }
 }

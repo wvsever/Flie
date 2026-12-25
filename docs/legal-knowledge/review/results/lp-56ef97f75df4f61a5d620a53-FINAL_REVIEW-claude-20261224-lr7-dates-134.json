@@ -1,0 +1,1478 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-56ef97f75df4f61a5d620a53",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-134"
+  },
+  "baseCommit": "4cae66be428cbbafababf25eeb485408e78a602b",
+  "startedAt": "2026-12-24T20:15:20Z",
+  "completedAt": "2026-12-24T20:28:48Z",
+  "assigned": [
+    "lk-08b87e97-1139-4707-9ede-712c2b710ef2",
+    "lk-161fca46-4a7c-40bb-9d86-c2f1d026f753",
+    "lk-180c570b-b6be-4a57-b0b5-1c8701624d8b",
+    "lk-19e0c468-dcb6-470a-b8be-14d3439adbb9",
+    "lk-1a67ff0f-5842-46ae-bf2f-b5cf120eb35d",
+    "lk-20b09f2a-34b8-42b4-8639-e3b23f530ce4",
+    "lk-2471318e-6ffd-4836-861b-96b46d9623fe",
+    "lk-31b53224-4e16-44ab-814a-8850dc38f90f",
+    "lk-3e76496f-de19-4f4b-acdc-c935174bee28",
+    "lk-4d050fd4-9b8c-4a36-8f2e-9654e47d0f76",
+    "lk-59d3fab5-c421-4b53-918b-526ed345cbde",
+    "lk-620cc963-8226-4486-8f3c-21d7ff28764e",
+    "lk-6bc0cfd3-b35e-4f77-9326-6882973de31a",
+    "lk-6ec62b8b-e485-48d7-a67c-381f7213c1a6",
+    "lk-7185aca2-ee13-4646-99b3-a0a22dd653ab",
+    "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0",
+    "lk-fd221473-003b-4b93-94df-b2f41cba2335",
+    "lk-fe69c734-cfe8-414c-8b1e-836d986c038c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-08b87e97-1139-4707-9ede-712c2b710ef2",
+      "inputSha256": "01ec4685759e6d738fb09133957ae7ecce03e789e741dcfd185524a81cb80fde",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says that the other quoted parts are not later than 1 March 2026, but e17 quotes the RVA amounts page as valid from 1 September 2026. The page is guidance and the rule stated has no amount, so the date itself stands.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e17"],
+          "proposedCorrection": "Say that the binding parts are not later and that the RVA amounts page quoted as guidance shows amounts valid from 1 September 2026.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-305e02c08e7859900753da55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03dbadce8be447883e897db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6693f2deeef8759c1b2279f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc1579940108b1871925fa79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a42cb8f40f594f94bb255e67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77a5d4c15cc277916d26ea88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a11205bdfa64dbc42859f72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d75d86872dc8a23300fe5ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00019d76a3ae26aff251f2b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7518340920dceadfa8762f88",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the amending act(s) named in the Justel footnotes that set or could change this date, where not archived; the start date was read in the consolidated text."
+      ],
+      "notes": "Programme Act of 18 July 2025 read in the archive: art. 169 makes the change and art. 207 puts sections 1 to 3 of that chapter into force on 1 March 2026. Footnote 2 gives the same day. Blind is false: a limitation of the record reports what earlier reviews found on this record.",
+      "attestation": {
+        "propositionSha256": "01ec4685759e6d738fb09133957ae7ecce03e789e741dcfd185524a81cb80fde",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope read in the unemployment decree passages: employees, employers or payment institutions named in the article, in any sector including PC 124.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-f51fb8cb-46f0-4f20-ba4f-22104c9002f2": "b694ba39048ab35dce2d3e684adb23702b06390c20035a266fb1e792068e8cee"
+      }
+    },
+    {
+      "propositionId": "lk-161fca46-4a7c-40bb-9d86-c2f1d026f753",
+      "inputSha256": "8f29e2d86faf1d40442574ca2ebf6424645219284b6fd1b90b2ce35a8da8393b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7ca8cf1784f7e5a8fdca5010",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1503d0c06c0022702c8ec161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d43c7e791ffe730992f67682",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b97e15f0e3639db444a94f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea12490a08480f257e205d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49acd28e5b9ab201e88e2401",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the amending act(s) named in the Justel footnotes that set or could change this date, where not archived; the start date was read in the consolidated text."
+      ],
+      "notes": "Mark 2 deletes words in the opening sentence of § 1, which the record states: 1 October 2022. Nothing later.",
+      "attestation": {
+        "propositionSha256": "8f29e2d86faf1d40442574ca2ebf6424645219284b6fd1b90b2ce35a8da8393b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope read in the unemployment decree passages: employees, employers or payment institutions named in the article, in any sector including PC 124.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-1e0a77f8-2b09-4a89-9c29-13ef04dbfcbd": "1c48926638805a4e713ccade6edaa0830c0420c6469571d483253fe606a1efde",
+        "lk-640a0db1-87e2-4e0e-9acc-d52f1c5a9b73": "d398a439723c36c215e4a8259c188a209c037bf0cf0c5ef81e81cdacdb8d15bd"
+      }
+    },
+    {
+      "propositionId": "lk-180c570b-b6be-4a57-b0b5-1c8701624d8b",
+      "inputSha256": "86c61dbc8086c015066b127c222f084439854b578bec56e9dd7273c8a8e9ba15",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0b9ae8025705010d443c2273",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57d9ed6000c604059b6d5265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cd4076fd47c97fcff5be809",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the amending act(s) named in the Justel footnotes that set or could change this date, where not archived; the start date was read in the consolidated text."
+      ],
+      "notes": "Art. 137 footnotes 5 and 6: 1 January 2016; later footnotes concern parts not stated. The record mentions earlier reviews only as a general remark or for its predecessor record; no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "86c61dbc8086c015066b127c222f084439854b578bec56e9dd7273c8a8e9ba15",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope read in the unemployment decree passages: employees, employers or payment institutions named in the article, in any sector including PC 124.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-19e0c468-dcb6-470a-b8be-14d3439adbb9",
+      "inputSha256": "a0b3f9589b6dfb8398505a607d5739d07baeddd96390540848043fcab596516b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date comes from an amendment of an exception in art. 61, § 1 that the record does not state, so it is later than necessary for the rule stated. The note discloses this and the rule in force today is not hidden.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Either state the exception added by the Act of 4 May 2020 or date the rule by the latest change of the parts stated.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c614232537c68e4ef81e0f82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-772b2db919a59c4b4cee8531",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e871a165442cec9e64a0c2e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c49317550afbacaef5162ff7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bee40374eae31705453c6eef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea5fb3808ad512fe6d6ee5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69c96aa6378c10ec3c0517a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01a6584d7b2c5399bc6bfdbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a7bd96d43fa2dc0e29d245f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b09894277f0b8fa787464f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the amending act(s) named in the Justel footnotes that set or could change this date, where not archived; the start date was read in the consolidated text."
+      ],
+      "notes": "Footnote 1 of art. 61 (13 March 2020) concerns an exception not stated. The date is later than the rule needs, not too early; the note says so. Blind is false: the bundle text of the record itself carries earlier reviewer commentary (listed by the Factory).",
+      "attestation": {
+        "propositionSha256": "a0b3f9589b6dfb8398505a607d5739d07baeddd96390540848043fcab596516b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope read in the unemployment decree passages: employees, employers or payment institutions named in the article, in any sector including PC 124.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-1a67ff0f-5842-46ae-bf2f-b5cf120eb35d",
+      "inputSha256": "f67d4af280e7753aabf65dc031eff2ab2861b757d94b504fbcff8fc4a336c046",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b8281d47220411e251dfea47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4dfec57fb3c5c213d79549f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-654955dfe10af3439cd8e01c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55ad432748fc3bfd6551aa3e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the amending act(s) named in the Justel footnotes that set or could change this date, where not archived; the start date was read in the consolidated text."
+      ],
+      "notes": "Art. 144 footnote 5: 1 August 2015; the 2026 change concerns cases not relied on, as the note says. Blind is false: the bundle text of the record itself carries earlier reviewer commentary (listed by the Factory).",
+      "attestation": {
+        "propositionSha256": "f67d4af280e7753aabf65dc031eff2ab2861b757d94b504fbcff8fc4a336c046",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope read in the unemployment decree passages: employees, employers or payment institutions named in the article, in any sector including PC 124.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-20b09f2a-34b8-42b4-8639-e3b23f530ce4",
+      "inputSha256": "3b3e3700deeafa9573196767feb5098bfb6ead6590733611aa461073b04eb17b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1503d0c06c0022702c8ec161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d43c7e791ffe730992f67682",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49acd28e5b9ab201e88e2401",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ca8cf1784f7e5a8fdca5010",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the amending act(s) named in the Justel footnotes that set or could change this date, where not archived; the start date was read in the consolidated text."
+      ],
+      "notes": "Last paragraph of § 3 stands between marks [1 ]1: 1 October 2016. Mark 2 (1 October 2022) concerns §§ 1 and 1bis, not § 3. Blind is false: the bundle text of the record itself carries earlier reviewer commentary (listed by the Factory).",
+      "attestation": {
+        "propositionSha256": "3b3e3700deeafa9573196767feb5098bfb6ead6590733611aa461073b04eb17b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope read in the unemployment decree passages: employees, employers or payment institutions named in the article, in any sector including PC 124.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-2471318e-6ffd-4836-861b-96b46d9623fe",
+      "inputSha256": "ded544f6a05f922511939cd45a0dc24c7fd9a9202fa0d1056beb5df7cec14dcb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-31e1a7499d1550843f44284f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e04fae496b27b975192dd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24a64b2365912b40aca3efb1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the amending act(s) named in the Justel footnotes that set or could change this date, where not archived; the start date was read in the consolidated text."
+      ],
+      "notes": "Art. 54 footnote of the Royal Decree of 18 January 2018: 19 February 2018. Nothing later. Blind is false: the bundle text of the record itself carries earlier reviewer commentary (listed by the Factory).",
+      "attestation": {
+        "propositionSha256": "ded544f6a05f922511939cd45a0dc24c7fd9a9202fa0d1056beb5df7cec14dcb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope read in the unemployment decree passages: employees, employers or payment institutions named in the article, in any sector including PC 124.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-31b53224-4e16-44ab-814a-8850dc38f90f",
+      "inputSha256": "6d600e489cec96a2e997cfccb7e0330557afe2fdb24ee5319b7aa3a97c2f1e44",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note speaks of the \"latest change\" and of an earlier wording that may have applied, while § 6 as a whole was inserted on 1 January 2018 (the record says so under timing). The date is right.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Say that § 6 was inserted by art. 3 of the Royal Decree of 14 June 2017 and starts on 1 January 2018.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57d9ed6000c604059b6d5265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cd4076fd47c97fcff5be809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba19dab183b29b6ad449355b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d9eda2380390bbf5bbf14fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5753c657a672bea6fa677c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the amending act(s) named in the Justel footnotes that set or could change this date, where not archived; the start date was read in the consolidated text."
+      ],
+      "notes": "§ 6 stands wholly between marks [8 ]8: 1 January 2018. Nothing later inside it. The record mentions earlier reviews only as a general remark or for its predecessor record; no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "6d600e489cec96a2e997cfccb7e0330557afe2fdb24ee5319b7aa3a97c2f1e44",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope read in the unemployment decree passages: employees, employers or payment institutions named in the article, in any sector including PC 124.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3e76496f-de19-4f4b-acdc-c935174bee28",
+      "inputSha256": "8cd1509a98555dc1db78b0ff000f5ab3f1f339f5c3db987ecfa2947ce7c6ef25",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bbb69e75b577cf817e218838",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4722bc9e6b2f524601f93cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d64edfa2ade53bb4e79c7b3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28bc6f05dfd707bb94454d4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f78d2c0b224c1d9e18ad40aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-757be9122a2eab342a99f905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83312a361b1e2f8ad0bd73f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f91a00b79a77682a359f6b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e883483edb6eb643587bd161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccdc2aa03a0518de161c4b2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5a23f2f5a12f32e12046dec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90ffbba0fe38bf8907e94c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea0f0eb783e909530305d0ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb94911432f8080c435524d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44dbff1e5c209965abbb82c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7e74f3d3396a58fd38e10ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4315560480c8009f60e612e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cbd76465c29c156a7cc8ea1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-896b7e4c44bf199b92deda4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b974c2a2c46cc29a7b78252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f41f154089c7bf345ae6da53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cfb67e6bb82fa35a83e2074",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65989a59939d1de13f6ad522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e873974efe8855fd120b41e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f7adcd0581e6f766e6f14a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66ab865915387b11676fb31b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d44bdc0dbcbcfecbcbc1df3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb23cd1cacfc6600a04d000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da6e4b6519e4f893e2a7c741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-058b79be5daa37c466aee68e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a936265b358b337e8dfd43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce2ef0664a868b7435acb04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc665e10ac9ddfedf6f95ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "\"opzettelijk\" in arts. 110/1 and 115/1 is mark 3; arts. 31 and 33 are listed in art. 64: 1 September 2026. Blind is false: the bundle text of the record itself carries earlier reviewer commentary (listed by the Factory).",
+      "attestation": {
+        "propositionSha256": "8cd1509a98555dc1db78b0ff000f5ab3f1f339f5c3db987ecfa2947ce7c6ef25",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope read in the Social Penal Code passages: the persons named in the article, in any sector, so also construction employers and the inspectors who check them.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-4d050fd4-9b8c-4a36-8f2e-9654e47d0f76",
+      "inputSha256": "81766d37be4abe68300e3e553ae3847907d839f2704038038a5deb6de768035f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-44faf1e9410006f5b021f06d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99cb6f76546bb550f447f382",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6181108e8766bb6c8fe7cd24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5992b3545b9b89970a0c231",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-010dd0236a64d9c09a98dfc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27b97e15f0e3639db444a94f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea12490a08480f257e205d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c32fb329a34283647e0ab8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-629c0ca711e62f962f1efa17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed711ae820276c04beac6130",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a9959fb7eb3282c9fff514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aafbe7c4992e3984758d13d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cf60ef4f2ddbcda23b67295",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9e0d9e7c15c333cbc355a35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-754a243ed6ab447205274a03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7957e4052cbcde3a8e9c21c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d3cc8d4c7d076c12e25573c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77552b50fdb7796780024d7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-547fe6500b55acaf9ba760a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the amending act(s) named in the Justel footnotes that set or could change this date, where not archived; the start date was read in the consolidated text."
+      ],
+      "notes": "Programme Act of 18 July 2025 read in the archive: art. 96 makes the change and art. 207 puts sections 1 to 3 of that chapter into force on 1 March 2026. It repeals art. 28 § 3, 3°, on which the half-day exception of art. 74 § 1 relies. Art. 99, 3° is older. Blind is false: a limitation of the record reports what earlier reviews found on this record.",
+      "attestation": {
+        "propositionSha256": "81766d37be4abe68300e3e553ae3847907d839f2704038038a5deb6de768035f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope read in the unemployment decree passages: employees, employers or payment institutions named in the article, in any sector including PC 124.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-59d3fab5-c421-4b53-918b-526ed345cbde",
+      "inputSha256": "36b40e95d0c908eb4d946eb7914d911d52d0586987fadc915a0548645407948f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-44faf1e9410006f5b021f06d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99cb6f76546bb550f447f382",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c091b778353df4861c785c80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54a7c7031e0632d9a94024d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73df3713619ef354e1a36938",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3fd2bdf70af1226cbb3f35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b411e7b8c53a3c70aa0db990",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-942c282d94827f2a223fb786",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d5cee8bc4956e08ffae49ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6181108e8766bb6c8fe7cd24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5992b3545b9b89970a0c231",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-010dd0236a64d9c09a98dfc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d3cc8d4c7d076c12e25573c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77552b50fdb7796780024d7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-547fe6500b55acaf9ba760a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc19792938b915733a37b917",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2313fb39aa34f75e83eff1de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24822126d46e3a60e76bb320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3347caa917c69a32aec35fb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe5910d068de22fade52489a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf9050e53d9e29c369e75b08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3726b7282aaaba755ea75fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec09eca6d69bc61f6eb297a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a71af94c932a92db69df341",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c37c50a1004146795235031a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad5fe6eb4244821b0ae9f4aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac9044017ecc2ce9862b614",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66f54174e6fbd204d08b33ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f96cd616974b411b96d092",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf6bda1f2492f403d40c85c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the amending act(s) named in the Justel footnotes that set or could change this date, where not archived; the start date was read in the consolidated text."
+      ],
+      "notes": "Programme Act of 18 July 2025 read in the archive: art. 96 makes the change and art. 207 puts sections 1 to 3 of that chapter into force on 1 March 2026. It repeals art. 28 § 3, 3°. Arts. 99, 106, 107 and 109 are older. Blind is false: the bundle text of the record itself carries earlier reviewer commentary (listed by the Factory).",
+      "attestation": {
+        "propositionSha256": "36b40e95d0c908eb4d946eb7914d911d52d0586987fadc915a0548645407948f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope read in the unemployment decree passages: employees, employers or payment institutions named in the article, in any sector including PC 124.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-620cc963-8226-4486-8f3c-21d7ff28764e",
+      "inputSha256": "26d051143f426c9c8ebcedd4066f340763fa1280a4de121359d25bbd81a402b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-27b97e15f0e3639db444a94f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea12490a08480f257e205d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae8779dc25c0b4adcddaad6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5440eedbdc4c04b48bc75f61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3307f104f5ebc0f2e7d7b0b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1920858742278a965f7bd775",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9e0d9e7c15c333cbc355a35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the amending act(s) named in the Justel footnotes that set or could change this date, where not archived; the start date was read in the consolidated text."
+      ],
+      "notes": "Art. 45 footnote 2: 7 February 2023; footnote 3 (made in 2024) works back to 1 October 2022, so nothing later. Art. 18 of the Ministerial Decree: 1 August 2006.",
+      "attestation": {
+        "propositionSha256": "26d051143f426c9c8ebcedd4066f340763fa1280a4de121359d25bbd81a402b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope read in the unemployment decree passages: employees, employers or payment institutions named in the article, in any sector including PC 124.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6bc0cfd3-b35e-4f77-9326-6882973de31a",
+      "inputSha256": "5cbc759b50bee82d25e40a0cbffd01641b3c710fa13fcb4ae8133df5194c0351",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-109c529bb8b4abe95b4dc4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52a91765ccd37ac7ec2641ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aab530b77954c36a0f6c1663",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022027babebce3263ebc4ae9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30cc6df5da2c53eca88191ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a48fb51e73bd2e797c703259",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4433ffbb6664d45953b28a42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ef66dabc9e8818e18945b72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-992e5d040aacb64d17a06d67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e9ff955806ecdf336802a23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec097bd1139d1a17eab492c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d16087473c60ef80c6e9091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-524144880a6043c368bc9a6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6168bb8b8fde9df59a521ba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329d1fba27b19a8ac985b972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab5e847249b6339b1561214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b4a41ba21b9a70943997d0c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the amending act(s) named in the Justel footnotes that set or could change this date, where not archived; the start date was read in the consolidated text."
+      ],
+      "notes": "Art. 133 footnote 11 and art. 92 of the Ministerial Decree footnote 3: 26 June 2024. The 2026 change of art. 92 repeals a paragraph not stated. Blind is false: the bundle text of the record itself carries earlier reviewer commentary (listed by the Factory).",
+      "attestation": {
+        "propositionSha256": "5cbc759b50bee82d25e40a0cbffd01641b3c710fa13fcb4ae8133df5194c0351",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope read in the unemployment decree passages: employees, employers or payment institutions named in the article, in any sector including PC 124.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6ec62b8b-e485-48d7-a67c-381f7213c1a6",
+      "inputSha256": "f5aaf967f3d8c37eadee325b1e3b66ec279f1c07cbebf07fc5695cc3b55cf8f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f09acb3e8a6d4055235f8985",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37d2cc2907ebd3f76f44b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83bd8bbdc1fb0bc049cb314c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1e67b290fd183d736c0c1eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c080ddadf45495fa2db3c1dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-150d33eee4dc47899d586650",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the amending act(s) named in the Justel footnotes that set or could change this date, where not archived; the start date was read in the consolidated text."
+      ],
+      "notes": "Programme Act of 18 July 2025 read in the archive: art. 186 makes the change and art. 207 puts sections 1 to 3 of that chapter into force on 1 March 2026. It changes the cross-reference in art. 154, fourth paragraph, which the record states. Blind is false: the bundle text of the record itself carries earlier reviewer commentary (listed by the Factory).",
+      "attestation": {
+        "propositionSha256": "f5aaf967f3d8c37eadee325b1e3b66ec279f1c07cbebf07fc5695cc3b55cf8f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope read in the unemployment decree passages: employees, employers or payment institutions named in the article, in any sector including PC 124.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-7185aca2-ee13-4646-99b3-a0a22dd653ab",
+      "inputSha256": "1702805081517d1b13e12685c819609271a9f133e3373b69071f59d6cfe06c7e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0b9ae8025705010d443c2273",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cd4076fd47c97fcff5be809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-557ab57ebb49a58375857ce3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba5839325e790f008a2bc06b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef02f57890546e6dcefb4705",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8aa990b25ee391b40ffc84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-109c529bb8b4abe95b4dc4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52a91765ccd37ac7ec2641ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the amending act(s) named in the Justel footnotes that set or could change this date, where not archived; the start date was read in the consolidated text."
+      ],
+      "notes": "Art. 138bis footnote 4 and art. 137 footnote 11: 1 January 2025; art. 133 is older (2024). The record mentions earlier reviews only as a general remark or for its predecessor record; no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "1702805081517d1b13e12685c819609271a9f133e3373b69071f59d6cfe06c7e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope read in the unemployment decree passages: employees, employers or payment institutions named in the article, in any sector including PC 124.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0",
+      "inputSha256": "e4cb390194613049fd23abbc88b68edf74300938a8eebc964423cffd60872640",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a71f82bd3849de776a360dda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b98241ff51f7bb12884055a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad94885eadd790de933548ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84d1dd5a1ed0dfc0fe0f572e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fafe2f78a23b33d5b92142d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d7a28815f6213382ef475ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f02a2257cbb6323fe11f64db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-295a6f0470d923c044599f68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the amending act(s) named in the Justel footnotes that set or could change this date, where not archived; the start date was read in the consolidated text."
+      ],
+      "notes": "Art. 71ter (note 4) and the Royal Decree of 9 July 2024: 1 January 2025; art. 41 of the Ministerial Decree dates from 15 December 2005.",
+      "attestation": {
+        "propositionSha256": "e4cb390194613049fd23abbc88b68edf74300938a8eebc964423cffd60872640",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope read in the unemployment decree passages: employees, employers or payment institutions named in the article, in any sector including PC 124.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fd221473-003b-4b93-94df-b2f41cba2335",
+      "inputSha256": "d236280684ed07a70215cea384cdb066e43c5db1eb55ef1ad63da46a7e6e530e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b9c7ba80daa455162db6f616",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35cc91203df1c3730eb7aa5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b712e8e9e4a96f5b9cedcbad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5b65155fefc4b90e60de39b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fba491291268853f372377d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-833bfbf2ee87a691ff9d4faf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb94f78a464022bd32754c20",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the amending act(s) named in the Justel footnotes that set or could change this date, where not archived; the start date was read in the consolidated text."
+      ],
+      "notes": "Art. 100/14 footnote 2: 22 June 2023; the retention limit is inside marks [2 ]2.",
+      "attestation": {
+        "propositionSha256": "d236280684ed07a70215cea384cdb066e43c5db1eb55ef1ad63da46a7e6e530e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope read in the Social Penal Code passages: the persons named in the article, in any sector, so also construction employers and the inspectors who check them.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fe69c734-cfe8-414c-8b1e-836d986c038c",
+      "inputSha256": "43bb9ffce52050984211200e5de7110abc5543b71ff28a1145b1135ee4c248f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-05496d590511a6486a63bd8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd5bfa3ae394f4a5c55fe2fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a71f82bd3849de776a360dda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03977fbbe2e325369a91e424",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac15830d76dc2fd49eb069c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-798648cdda0877be132ed77a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf2482d629f14c8a03f0672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdea923da86d7c383b886656",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-814327f6fc93b5436c68da56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06f6f4e7c6fcd6fcdf1585e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-982b17d48e7c0eaa396f3d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd1dc295ae6c1ddbd42b21de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7ea572abd5b675cd7f9026d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e63b912f51ab4ff9d2c1799",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028f40dfd592b6be383566e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5425b180f77fa04e981c41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) No 465/2012 itself (not archived).",
+        "Entry-into-force article of the Ministerial Decree of 26 November 1991 (1 June 1992 in the note was not checked by me; it does not affect the date)."
+      ],
+      "notes": "Art. 91 of Regulation 883/2004 links to Regulation 987/2009 (1 May 2010). Arts. 1(f) and 65(1) carry no later arrow in force today; Regulation 2026/2359 lists art. 65 among the provisions applying from 2 November 2028, as the note says. Blind is false: the bundle text of the record itself carries earlier reviewer commentary (listed by the Factory).",
+      "attestation": {
+        "propositionSha256": "43bb9ffce52050984211200e5de7110abc5543b71ff28a1145b1135ee4c248f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope read in art. 39, 3° of the Ministerial Decree and arts. 1(f) and 65(1) of Regulation 883/2004: frontier workers temporarily unemployed in Belgium, in any sector including construction.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.5,
+      "detail": "run by the remote factory executor at 4cae66be428cbbafababf25eeb485408e78a602b"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.1,
+      "detail": "run by the remote factory executor at 4cae66be428cbbafababf25eeb485408e78a602b"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29"
+    },
+    {
+      "sourceId": "criminal-code-book-2-introduction-act-2024-02-29",
+      "sourceSha256": "996f8ffcbbbb2e6903995110156dfc1d0b365a990cb624fff8e3c175273814bc"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4"
+    },
+    {
+      "sourceId": "regulation-883-2004",
+      "sourceSha256": "3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb"
+    },
+    {
+      "sourceId": "regulation-883-2004-consolidated-2026-11-01",
+      "sourceSha256": "46382adbd8a6753199935856ceb2818d619881371591caf944c60da56d87b72f"
+    },
+    {
+      "sourceId": "regulation-987-2009",
+      "sourceSha256": "92c6308bba4d9fe5c5cc65bc6d234afdbc9a5153da4a90e64ae49d066037f839"
+    },
+    {
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf"
+    },
+    {
+      "sourceId": "rva-infoblad-e29-construction-bad-weather",
+      "sourceSha256": "69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2"
+    },
+    {
+      "sourceId": "rva-infosheet-e14-c4-unemployment-certificate",
+      "sourceSha256": "a190f41deb7de116e76cda8705416e62a208ac6a2d18c213de2cefaa5dfacf12"
+    },
+    {
+      "sourceId": "rva-infosheet-e21-construction-economic-causes",
+      "sourceSha256": "36725d15eb0aca7d4cd465134150f137b728e77025e6274e8e17aca3ea5c5971"
+    },
+    {
+      "sourceId": "rva-infosheet-t66-temporary-unemployment-benefit-amount",
+      "sourceSha256": "32927fcac0e18598a1b8e298a7494034efd6bef41520bd879109f0cb83d57eb8"
+    },
+    {
+      "sourceId": "rva-temporary-unemployment-amounts",
+      "sourceSha256": "2ee23823e79dbf4d7ec1ff98f3e5b376817d0604b7d76d7ea868bf50408858ff"
+    },
+    {
+      "sourceId": "rva-temporary-unemployment-strike-lockout",
+      "sourceSha256": "143b70692ece6cdfe1b21ede781f495487a047d047c1e432dc8c419ee4a00d08"
+    },
+    {
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "sourceSha256": "371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0"
+    },
+    {
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16-gazette-nl",
+      "sourceSha256": "c8234a14b457fb85e5f96cbeb9a765a2b1ba386478533756c86d77ca326f6bfb"
+    },
+    {
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+    },
+    {
+      "sourceId": "social-penal-code-aggravation-act-2025-12-19",
+      "sourceSha256": "f2137715442320acaa071410bcb8f01643bcc4b9e0f86d43b0c8f44ecdf8c8a5"
+    },
+    {
+      "sourceId": "socialsecurity-temporary-unemployment-application-about",
+      "sourceSha256": "3fbd65c461123d6f26e05531fe52cbe2e4a4886934130a458f473fe340fe3889"
+    },
+    {
+      "sourceId": "subcontracting-act-2024-05-15",
+      "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e"
+    },
+    {
+      "sourceId": "temporary-unemployment-control-card-royal-decree-2024-07-09",
+      "sourceSha256": "9c8e2476361130158afd7b8f4873def25de72e73e21b06ff5e896141a6d09f85"
+    },
+    {
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4c1d52ba6b3ea3f64fc5ab76",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-b29-im7"
+  },
+  "baseCommit": "fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+  "startedAt": "2026-12-24T12:54:22Z",
+  "completedAt": "2026-12-24T13:02:08Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "sourceSha256": "5060502071d74e4c5d29d6c93c941d3610270c8551f9657e5fe97282ad863eab"
+    }
+  ],
+  "assigned": ["lk-7444bf85-ee22-4fc8-bee0-4b09f7f8772b"],
+  "items": [
+    {
+      "propositionId": "lk-7444bf85-ee22-4fc8-bee0-4b09f7f8772b",
+      "inputSha256": "97ded2edfb068ae8b114d1a51f3803c8429ccb26519d19406073e4b9679708e7",
+      "outputSha256": "3c4bb4e28b4f665604846a16f843c56cf1e37dd5b5443d724592cc27a9420fdf",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-3afc83cf-efd0-48fb-b999-f842d7bc87e7",
+        "lk-ef7f6c1a-c3c1-43f3-8be6-9ad087b89aa5",
+        "lk-edc3a459-8300-48cb-84e9-ea87eebfb303"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins three separately numbered rules with different triggers and consequences: 1° the conformity mark, for all extinguishers prescribed by ADR 8.1.4; 2° the final validity date, only for those with the BENOR V mark; 3° the place in the cab, only for those of ADR 8.1.4.1 a). Each can be met, breached or amended separately, and the record gives no reason for keeping them together. Each rule on its own is stated correctly.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into records for point 4.1, 1°, 2° and 3°, sharing the scope, exceptions and limitations. If 1° and 2° stay together, explain why; 3° needs its own record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: point 4.1 numbers three rules with different objects. Split into lk-3afc83cf-efd0-48fb-b999-f842d7bc87e7 (1°, conformity mark), lk-ef7f6c1a-c3c1-43f3-8be6-9ad087b89aa5 (2°, final validity date) and lk-edc3a459-8300-48cb-84e9-ea87eebfb303 (3°, place in the cab), each with the shared scope, exceptions and limitations that concern it.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e6", "e7", "e8"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2/text",
+          "explanation": "Art. 12 has two limbs: individual permits for transports that the decree prohibits, and consent to other conditions. The text gives only the second. The first matters because Art. 16 prohibits a transport that does not comply with the decree.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Add: \"or grant individual permits for transports that the decree prohibits\".",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Confirmed: Art. 12 also provides for individual permits for transports that the decree prohibits. All three successors now state both limbs and that the transports must be clearly defined and temporary.",
+          "resolutionEvidence": ["e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7dadd6773e21a31e2d23a387",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-826fa182177189b5be79d432",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56c93f79c554b915537ef928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79996dc48743b4ef480cbd57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fcaf31f04180a26cedb3ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "ADR (sections 1.2.1 and 8.1.4): not archived, not read.",
+        "Brussels government decree of 22 September 2022 and the rules that replaced the annex there: not archived, not read.",
+        "French and authentic Belgian Official Gazette texts of the royal decree of 28 June 2009: not read."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-b9151de3-b75c-4a44-b774-22bebed12bbd",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-b9151de3-b75c-4a44-b774-22bebed12bbd",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "validate.history fr-02bfb583-581c-4ee5-bdae-6a3736ddff59",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ]
+}

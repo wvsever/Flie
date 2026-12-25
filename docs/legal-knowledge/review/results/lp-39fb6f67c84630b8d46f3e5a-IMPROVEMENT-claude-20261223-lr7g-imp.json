@@ -1,0 +1,1111 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-39fb6f67c84630b8d46f3e5a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "c2c0247fd767ac507147f992166f9aa88cdb560c",
+  "startedAt": "2026-12-25T00:13:42Z",
+  "completedAt": "2026-12-25T00:13:42Z",
+  "assigned": [
+    "lk-d23e838f-5403-4cde-b3ab-0a4449565f3d",
+    "lk-d2604189-55bb-4ebc-9e04-d7a606ccf81a",
+    "lk-d59eb2d9-e95a-4e8a-8d7b-d8fb4b0d3471",
+    "lk-d5dd9c55-20af-4175-8c8e-c850b9b2d0e9",
+    "lk-d8f32e20-d3d9-42bd-af3f-99aa2b7c66be",
+    "lk-da2cbc9e-60de-49ef-b66a-17b4884915a1",
+    "lk-dac55956-7e3c-4dc6-b159-b7838e6bf91e",
+    "lk-dd1f31e0-18c8-4267-86b1-6c66f29a39c0",
+    "lk-df018c77-af11-41cb-8d6b-fc47c68560c7",
+    "lk-dfeaef05-5642-4ae3-be88-38ac3f336bb4",
+    "lk-e0d0614d-fb08-4ee8-8581-971931b7ee3b",
+    "lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385",
+    "lk-e1c76e6c-6418-4b95-a4e4-be8e5675d508",
+    "lk-e417e5d1-3fb5-4148-aefe-d66473548a05",
+    "lk-e460f98a-b51e-4912-bf86-d08ea661c13b",
+    "lk-e5b0ea76-3ab2-4daa-9d57-deed3b98920c",
+    "lk-e8b5c100-683b-446a-96e5-0cafce1af367",
+    "lk-ebaeb37e-f821-4968-9fc4-3bca52e7b2f5",
+    "lk-ebbd5fa3-d8d5-4f94-8d49-4c1e14a4137a",
+    "lk-eeb5571d-c9fe-4113-a95e-64b13acde096",
+    "lk-f1315dac-d94a-4569-abb4-36d3bcf74e9d",
+    "lk-f19501a5-8b3c-4da5-bab6-cf4581c2a784",
+    "lk-f55b626d-3033-44ed-8e1b-583cfce84d88",
+    "lk-f8382acb-d041-4379-983c-7b702441b88a",
+    "lk-fd0632b1-1b3b-4308-99ec-7aa4649a1b00"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d23e838f-5403-4cde-b3ab-0a4449565f3d",
+      "inputSha256": "a3deae271ee7f9dd298497970c2fad6619594113e04590708b5fe76c1172a092",
+      "outputSha256": "5ccee90ac053efd3e9766ba1349d4701986943c18dab69bba64b0cb2f19888f9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record relies on: the definition of an incident quoted from Art. 1.1.2 stands in its version from 12 December 2026. Art. 4.1.12.2 stands in the archived Codex Vlaanderen in its version from 3 November 2026, so for the main rule the date is later than strictly necessary. Art. 16 of the decree of 1 October 2026 replaced only the third subparagraph of § 3, so the quoted subparagraphs are older. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-97ad954ef01bfd461d07cb05",
+            "p-46bc517d024009b6d26da1ee",
+            "p-6e34a2d9e53a566f1b3c41a2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-97ad954ef01bfd461d07cb05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46bc517d024009b6d26da1ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e34a2d9e53a566f1b3c41a2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d2604189-55bb-4ebc-9e04-d7a606ccf81a",
+      "inputSha256": "a6dce1e7458d6f2874080f72608441eb0799cce92373397e542802a71c41f270",
+      "outputSha256": "57a1c9ff0d8d8f6eb25e9e9a8d91a9f64f29f128286a6169a3f26ad571844b87",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "The archived Codex Vlaanderen version of Art. 3.2.3.4 starts on 4 October 2014, but the rule only concerns derogations granted before 1 June 2015 for storage that existed on 1 June 2015 (Art. 3.2.3.1), when the adaptation to the CLP Regulation took effect. The later date is used; it may be somewhat later than strictly necessary.",
+          "resolutionEvidence": ["p-9c53f5c95fcfaf584dbafa82", "p-161658459248d49218d28d1e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c53f5c95fcfaf584dbafa82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-161658459248d49218d28d1e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d59eb2d9-e95a-4e8a-8d7b-d8fb4b0d3471",
+      "inputSha256": "70a5934bfb24ef9d6a48a4cbac5301e2c37ff9b3f3aefab94760f30608b1845f",
+      "outputSha256": "3c6844b412ea44883035f331891a10e74d74b7a1331632734b212f4292f86cd5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of VLAREM II Arts. 5.17.4.2.12 and 5.17.4.2.4. The dates by which the study was due (1 June 2016 and 1 June 2018) have passed. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-d6672cf9ac46a2a5c0f41392",
+            "p-80a4ef91bec1c10aedb66767",
+            "p-90ed657e14799e3bee4d4026",
+            "p-423e269bbe29bc276653c710"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d6672cf9ac46a2a5c0f41392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a4ef91bec1c10aedb66767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90ed657e14799e3bee4d4026",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-423e269bbe29bc276653c710",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d5dd9c55-20af-4175-8c8e-c850b9b2d0e9",
+      "inputSha256": "b459daa2272ca59d9a7837e373b3f7048689c1fe75518be254caad17abea04a4",
+      "outputSha256": "cbbe7ae184337fb75dfdfbbcc9579b221d6ae9773717318867dd3f738a8a62fd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of VLAREM II Art. 5.17.4.3.10 and of the scope articles 5.17.4.1.1 and 5.17.4.1.2. For storage that already existed on 1 June 2015, stricter rules from the adaptation to the CLP Regulation applied only from 1 June 2016 (Art. 3.2.3.3, which defers this article no further); that date has passed. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-38e747cdd88a032a0754061f",
+            "p-3b4ff4bb309230fb60244dbf",
+            "p-bed215324516fc36b4f4ceb3",
+            "p-87ff9921f54b4ffc71c6d2eb",
+            "p-256c0827eccaf30608e03f3f",
+            "p-893ab63fd4143c759914c6dc"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38e747cdd88a032a0754061f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b4ff4bb309230fb60244dbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d8f32e20-d3d9-42bd-af3f-99aa2b7c66be",
+      "inputSha256": "78c493985bc66d0b4fe3c05f5cb887900b5569aa349600b4923502c20afb6a0d",
+      "outputSha256": "bc45f5e05669abe4183b0e6fea34e519bfa37844b39ec7a136c91a45e7df79f3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of annex 1 (classification list), rubrics 10 to 15.6, shown in its own heading. When the quoted text of rubric 15.1 first applied was not determined. An earlier wording may have applied before this date.",
+          "resolutionEvidence": ["p-d5c6d60db8ebe82314cea22c", "p-e1a937e271eb4082f070f297"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d5c6d60db8ebe82314cea22c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1a937e271eb4082f070f297",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-da2cbc9e-60de-49ef-b66a-17b4884915a1",
+      "inputSha256": "c6c6af2382678b84c8ab969278e4cf5eb2d2420a16ac4bae6c65fa59e6bc7b88",
+      "outputSha256": "8ad423a4b9497a6e6404236276aec02057a76604c7b3a2ab8f2958cbf5125187",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record relies on: the classification list (annex 1, rubric 16.4), which sets the scope, is quoted in its version from 3 November 2026. The Codex Vlaanderen prints Arts. 5.16.4.2.1 and 5.16.4.1.1 as a single version without a start date, so the rule itself is older and the date is later than strictly necessary; since when it has applied is not shown. Art. 5.17.3.2.11, which extends the rule to stores of movable containers, is quoted in its version from 1 June 2015.",
+          "resolutionEvidence": [
+            "p-1da3ef29fe149a95025b832b",
+            "p-a376648d0ab0d76ba372635d",
+            "p-f3480a381e2960978446f584",
+            "p-2baa2427b24a0171c9ae06fb",
+            "p-b9250e64cd084b951f8e0775"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a376648d0ab0d76ba372635d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2baa2427b24a0171c9ae06fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9250e64cd084b951f8e0775",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-dac55956-7e3c-4dc6-b159-b7838e6bf91e",
+      "inputSha256": "041099022ee7f6a4aca484dbacbff25468ff1252060ccb6786d46d6284dbf24a",
+      "outputSha256": "75531dfd67ee572be429f61ebcdfe2a5f51163ea6c26c14fca6adb3d58dc8bc1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of VLAREM II Arts. 5.16.4.4.10 and 5.16.4.4.0. The Codex shows no start date for the scope article 5.16.4.1.1. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-e791fc1461d7638bbbc49cf2",
+            "p-a04747077dacd459c98c6ed1",
+            "p-856abbf196f87981d9073c1f",
+            "p-f3480a381e2960978446f584"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e791fc1461d7638bbbc49cf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a04747077dacd459c98c6ed1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-856abbf196f87981d9073c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-dd1f31e0-18c8-4267-86b1-6c66f29a39c0",
+      "inputSha256": "1b6ab8a3cd3f53ca592ce616fd1dcad4f1726d59e7912f2e37b8fc8a302da626",
+      "outputSha256": "a7d8b39784d30c4ac9e8387e06861595f046c38676c9b74e1ccf1163af6d026d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record relies on: the definition of flammable liquids quoted from Art. 1.1.2 stands in its version from 12 December 2026. Art. 5.6.1.2.1 stands in the archived Codex Vlaanderen in its version from 1 June 2015, so for the main rule the date is later than strictly necessary. The classification list is quoted in its version from 3 November 2026 and the rules on older tanks (Arts. 5.6.1.2.11 and 5.6.1.2.12) in their versions from 1 January 2025. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-7b65af48da4eb66b8d6bf2f2",
+            "p-da569a922f88b1773fe8e3f6",
+            "p-79f175108f9c193f6e2fa49d",
+            "p-628a88590184136c92f453f6",
+            "p-76b9ca247a2b39a0f7d2e1a3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da569a922f88b1773fe8e3f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79f175108f9c193f6e2fa49d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76b9ca247a2b39a0f7d2e1a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-df018c77-af11-41cb-8d6b-fc47c68560c7",
+      "inputSha256": "9503caa79dd3b2b0d1f350e418abcc1ac0208f0d84bd0d8f32381ccb68a6baec",
+      "outputSha256": "04df9878276b08c4fbec70c98c1f8df0068658a906bba60f80cf3f1179ce8f03",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record relies on: the classification list (annex 1, rubric 53), which sets the scope, is quoted in its version from 3 November 2026. Art. 5.53.2.1 has no version date in the Codex Vlaanderen, but its marker says that it was inserted with effect from 1 May 1999, so for the main rule the date is later than strictly necessary. The scope article 5.53.1.1 dates from 26 November 2022 and the articles on observation wells from 8 April 2025.",
+          "resolutionEvidence": [
+            "p-616080d736b9a0de54f47319",
+            "p-c71c1ef07d662b2559e980e2",
+            "p-28087a67bb3a6c2f77d3d958",
+            "p-c72543cbe603ddb9a990141e",
+            "p-add271578a63200e28dfba34",
+            "p-464746ec4d83dd7210468eb0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71c1ef07d662b2559e980e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28087a67bb3a6c2f77d3d958",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c72543cbe603ddb9a990141e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-add271578a63200e28dfba34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-464746ec4d83dd7210468eb0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-dfeaef05-5642-4ae3-be88-38ac3f336bb4",
+      "inputSha256": "f14a8b2055e4a4beafc5b83b6cbac68222e1f4a807b6ec2b810659257755fad0",
+      "outputSha256": "9f26d0c451428636c121b38d4077c570feaff6e35da56d33942d5a64480cd5c6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of VLAREM II Arts. 5.6.1.2.12 and 5.6.1.2.8. The first-control dates that the record states for older tanks have passed. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-f8b411ef5992fafcf2d2afc2",
+            "p-f246dbecdaaa85efcb04bbb9",
+            "p-4104a89df2d3248d5a143b8f",
+            "p-a212a2242eb578072d9cc995"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f8b411ef5992fafcf2d2afc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f246dbecdaaa85efcb04bbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4104a89df2d3248d5a143b8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a212a2242eb578072d9cc995",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e0d0614d-fb08-4ee8-8581-971931b7ee3b",
+      "inputSha256": "567ccb8f744e2be4757a11a1b63f88f347efff34ad4beaf039927e20a93bc8a3",
+      "outputSha256": "17fd6207aafb83bd0cba0c1fc861aab453b67a8b297240f377e2f06503c5a114",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record relies on: the classification list (annex 1, rubric 16.4), which sets the scope, is quoted in its version from 3 November 2026. The Codex Vlaanderen prints Arts. 5.16.4.3.1 and 5.16.4.1.1 as a single version without a start date, so the rule itself is older and the date is later than strictly necessary; since when it has applied is not shown.",
+          "resolutionEvidence": [
+            "p-1da3ef29fe149a95025b832b",
+            "p-34e0627868d6a6683164dae7",
+            "p-f3480a381e2960978446f584",
+            "p-12b7640fec58a742f7080d15"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34e0627868d6a6683164dae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b7640fec58a742f7080d15",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385",
+      "inputSha256": "9eef06b900caf14e818a158fc125106658191f3218a152bb3d972d274d4b9de5",
+      "outputSha256": "5aba16dc7f5fc31b73a2e816db14ee3da4a15ea4146963cf6c5ab36724453664",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record relies on: the classification list (annex 1, rubric 60), which sets the scope, is quoted in its version from 3 November 2026. Art. 5.60.2 stands in the archived Codex Vlaanderen in its version from 26 November 2022, so for the main rule the date is later than strictly necessary. The scope article 5.60.1 has no version date in the Codex, but its own marker says that it was inserted with effect from 29 June 2002. The present wording of rubric 60 itself dates from 8 April 2025 (Art. 55, 21° of the decree of 21 June 2024); the quoted VLAREBO parts date from 1 April 2019. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-ed608898a619ca194c9ecd1c",
+            "p-81b6bad31d0cf4cf49f9650f",
+            "p-190e473b2c77fe39c29bc926",
+            "p-28136c51a8ff752e516df673",
+            "p-8918b0477220c437d33bb508",
+            "p-ad42f094a977d869041f4ce8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81b6bad31d0cf4cf49f9650f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-190e473b2c77fe39c29bc926",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8918b0477220c437d33bb508",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad42f094a977d869041f4ce8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e1c76e6c-6418-4b95-a4e4-be8e5675d508",
+      "inputSha256": "e6e12621818969ff8e321ac589f6a22ef4552878bcd64395b8675aa3b3d85ae4",
+      "outputSha256": "bbc4938ea180281bf7b630449656b6f5af50b9604f53252d138ba0167a0a7a1f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of VLAREM II Art. 5.16.3.3. The scope provisions quoted with it are older or undated. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-f289fe1ffb5ee0adb958e3b1",
+            "p-96c670cf8f08b43a3ea7fe58",
+            "p-7f587e773f780f5c9fe9d66f",
+            "p-9d383e2397d2f6602ebad21a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96c670cf8f08b43a3ea7fe58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e417e5d1-3fb5-4148-aefe-d66473548a05",
+      "inputSha256": "ea1fe8f648e559244808d79671ed583790ee243781e443c3a093b359fc8cd518",
+      "outputSha256": "bf0d5b971d2ec96cf24f2b0c202dff46605906308defc42870835e738678780a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of VLAREM II Arts. 5.6.1.3.9 and 5.6.1.1.1. For storage that already existed on 1 June 2015, stricter rules from the adaptation to the CLP Regulation applied only from 1 June 2016 (Art. 3.2.3.3, which defers this article no further); that date has passed. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-2fac2781995b20d44ec1be77",
+            "p-7c1088b4d3b8eaa7979a1f8f",
+            "p-3635f90ffdd36990cb507b64",
+            "p-deeabd71f8da32adc8be24fc",
+            "p-893ab63fd4143c759914c6dc"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2fac2781995b20d44ec1be77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c1088b4d3b8eaa7979a1f8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e460f98a-b51e-4912-bf86-d08ea661c13b",
+      "inputSha256": "7ac931d40a4595996249e2e68260858b8f5403e7dc33ec3560f5a0a3e5b91258",
+      "outputSha256": "4f0d72633ee0ee1eb081385a32db2a1e783cbb9c1897eed633dfa891310df618",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record relies on: the classification list (annex 1, rubric 17 note), which sets the scope, is quoted in its version from 3 November 2026. Art. 5.6.1.1.11 stands in the archived Codex Vlaanderen in its version from 1 January 2025, so for the main rule the date is later than strictly necessary. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-628a88590184136c92f453f6",
+            "p-9c9bd04ff698539b79e9b087",
+            "p-3635f90ffdd36990cb507b64"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c9bd04ff698539b79e9b087",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e5b0ea76-3ab2-4daa-9d57-deed3b98920c",
+      "inputSha256": "6f78865f4f137deb89df7a636a2b07683a040ec611ec6f4524a47270b600d283",
+      "outputSha256": "e93bed31303c2eafeca5e9985c9409d4c607a490c0cb1d69cb750b51b358a6b0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts: Art. 5.17.3.3.2 stands in the archived Codex Vlaanderen in its version from 1 June 2015, but for storage that already existed then and had less strict conditions Art. 3.2.3.3 applies the stricter rules of this article only from 1 June 2018. For newer stores the date is later than strictly necessary. An earlier wording may have applied before 1 June 2015.",
+          "resolutionEvidence": [
+            "p-893ab63fd4143c759914c6dc",
+            "p-fe78480dc4a2bd4933e81a44",
+            "p-32516b8808a4cc800890d9b7",
+            "p-e92807ab558357bc2f583004",
+            "p-aebfeaa35e2e35ad48ad398b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32516b8808a4cc800890d9b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e92807ab558357bc2f583004",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e8b5c100-683b-446a-96e5-0cafce1af367",
+      "inputSha256": "213d38223fbda95409ec40bd8b81ec9650c0a0e8025d1b816fe8c25a13b65b57",
+      "outputSha256": "0f80d0c9e7f48cd54f103b5579f06e2699ff1eb0813b6bc8fdbbcdac327b6b73",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of VLAREM II Arts. 5.6.1.2.4 and 5.6.1.2.5 and of the exemption articles 5.6.1.2.11 and 5.6.1.2.12. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-d6eb4f121fc17f4de327100e",
+            "p-71137739682a5404e5cde1e2",
+            "p-db3c3675f6f960b55a3167a5",
+            "p-8687630e38d85738c443e568",
+            "p-49485fc9ef475d381f7fc595",
+            "p-11da2751c659d1575dd4e89d",
+            "p-76b9ca247a2b39a0f7d2e1a3",
+            "p-27cbe38b26c94a6b48b436d4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d6eb4f121fc17f4de327100e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71137739682a5404e5cde1e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db3c3675f6f960b55a3167a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8687630e38d85738c443e568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49485fc9ef475d381f7fc595",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11da2751c659d1575dd4e89d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76b9ca247a2b39a0f7d2e1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27cbe38b26c94a6b48b436d4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ebaeb37e-f821-4968-9fc4-3bca52e7b2f5",
+      "inputSha256": "38937c04316a4b343a5e1d625eba2b420dfe7a6571ceaf32523354d2f880f3b7",
+      "outputSha256": "f6ed6fd635fcccd355de0fe0601d406497927da9a129b86d8259667abc2958ef",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of VLAREM II Arts. 5.16.4.4.7 and 5.16.4.4.0. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-91bc893f83584fa577bba9d1",
+            "p-2b117a3c631a218be58e4879",
+            "p-856abbf196f87981d9073c1f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91bc893f83584fa577bba9d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b117a3c631a218be58e4879",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-856abbf196f87981d9073c1f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ebbd5fa3-d8d5-4f94-8d49-4c1e14a4137a",
+      "inputSha256": "d00f6e2887e93bf44c1bf4c3da55ca84167a1f417ce83eaa642cc483f009800b",
+      "outputSha256": "5bf802eb97e99332c422b0a7cd5cccab9ade8e30b5a8bea43343300ee245ca0c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record relies on: the definition of a competent refrigeration technician quoted from Art. 1.1.2 stands in its version from 12 December 2026. Art. 5.16.3.3 stands in the archived Codex Vlaanderen in its version from 1 January 2026, so for the main rule the date is later than strictly necessary. The scope provisions quoted with it are older or undated. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-4ca230b1b45025fe312cb2ee",
+            "p-f289fe1ffb5ee0adb958e3b1",
+            "p-96c670cf8f08b43a3ea7fe58",
+            "p-7f587e773f780f5c9fe9d66f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ca230b1b45025fe312cb2ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96c670cf8f08b43a3ea7fe58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-eeb5571d-c9fe-4113-a95e-64b13acde096",
+      "inputSha256": "51494ea40680603efbcf4dcd2b06c89911e406f19b3c8ce0bc6be3b95763eda9",
+      "outputSha256": "6eab9b0b26626b3ddb00794d4f725eb7600a18f16e062c7b64bc9bf71d021ff3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record relies on: the definition of an existing classified installation quoted from Art. 1.1.2 stands in its version from 12 December 2026. Art. 4.5.4.1, like annexes 4.5.2 and 4.5.3, stands in the archived Codex Vlaanderen in its version from 23 February 2017, so for the main rule the date is later than strictly necessary. Art. 4.5.1.1, with the exclusion for construction works, dates from 26 November 2022. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-318b775b2aa503d04fa0bc85",
+            "p-4ce6a96f227813279c4c5d42",
+            "p-21738c00dcb7662a02e1193b",
+            "p-9a9ca853e71ca12902216ac6",
+            "p-6d9444f521eefa692a5278f7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-318b775b2aa503d04fa0bc85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ce6a96f227813279c4c5d42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21738c00dcb7662a02e1193b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a9ca853e71ca12902216ac6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d9444f521eefa692a5278f7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f1315dac-d94a-4569-abb4-36d3bcf74e9d",
+      "inputSha256": "b4f6be621752253896d0a82f308dceeb82603ef587dbd09d59966409ed9a80ff",
+      "outputSha256": "ce4b68fc9ca5b0fdab127f7e2dd9bf177291e1ae25e93bdd56cf4626ed05bf12",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "VLAREM II art. 5.17.3.3.2 has its quoted wording from 1 June 2015. Art. 3.2.3.3 applies the stricter rules of that article to existing storage only from 1 June 2018; that later date is used because the record covers new and existing stores. For stores that were not existing storage the prohibition applied earlier.",
+          "resolutionEvidence": [
+            "p-893ab63fd4143c759914c6dc",
+            "p-fe78480dc4a2bd4933e81a44",
+            "p-0cd32d96f43fa77ac217e2da"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cd32d96f43fa77ac217e2da",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f19501a5-8b3c-4da5-bab6-cf4581c2a784",
+      "inputSha256": "86e8258f9e945fe2518907c9ee204e730902f576a3378c3787223bc7f38bc273",
+      "outputSha256": "9a801cab075b8a9d9b1a95e136acbde22b591d4605299a8894509376c7ab06f3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of the classification list (VLAREM II annex 1, rubrics 57 to 63), the latest version start among the quoted passages. An earlier version of the list may have contained the same words before this date. VLAREM II art. 5.60.5 itself is quoted from its version from 23 February 2017, so the filling rules applied earlier with an earlier rubric 60.",
+          "resolutionEvidence": ["p-ed608898a619ca194c9ecd1c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f55b626d-3033-44ed-8e1b-583cfce84d88",
+      "inputSha256": "5e20bb219ceaefe3fd0579e2f6d0da8ce1880d7f2c7b628a01afccf442c11a95",
+      "outputSha256": "d5db19a9f4fa31bba83083d74c4065674a0cb9a1b3e8d8227e1d7821b89e9db0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of the classification list (VLAREM II annex 1, rubrics 46 to 56), the latest version start among the quoted passages. An earlier version of the list may have contained the same words before this date. The prohibition in VLAREM II art. 5.53.2.1 itself was inserted with effect from 1 May 1999, so the rule applied earlier with an earlier scope.",
+          "resolutionEvidence": ["p-616080d736b9a0de54f47319", "p-c71c1ef07d662b2559e980e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71c1ef07d662b2559e980e2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f8382acb-d041-4379-983c-7b702441b88a",
+      "inputSha256": "8880b1b7288f16e5162a9b14960e651c0172bfd2f3ce6c8ddbeb6659c6900659",
+      "outputSha256": "255e0634958b8700a50677ffea7d1339a5bea67e92be5c7e4babd118512c6a6e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of VLAREM II arts. 5.6.1.3.9 and 5.6.1.1.1, the only articles quoted. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-2fac2781995b20d44ec1be77",
+            "p-57053eb67f9c0f2d108f3151",
+            "p-3635f90ffdd36990cb507b64",
+            "p-deeabd71f8da32adc8be24fc"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2fac2781995b20d44ec1be77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57053eb67f9c0f2d108f3151",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-fd0632b1-1b3b-4308-99ec-7aa4649a1b00",
+      "inputSha256": "c11fe93c5a918ccbba4cf760f5233dbf34b447d83dff8d92944769a760e5984f",
+      "outputSha256": "f89c9e54c1fd1a256eb333cfc59e667ac275392ba2f6194f486b058a3f19f715",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of the classification list (VLAREM II annex 1, rubrics 57 to 63), the latest version start among the quoted passages. An earlier version of the list may have contained the same words before this date. VLAREM II art. 5.60.5 itself is quoted from its version from 23 February 2017, so the filling rules applied earlier with an earlier rubric 60.",
+          "resolutionEvidence": ["p-ed608898a619ca194c9ecd1c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-bc80ed1b-375b-4ff4-84ec-79b5a538c1f8 and validate.history fr-f89c46a6-5cfe-431a-8f8c-ff4bb3aa4c36",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+}

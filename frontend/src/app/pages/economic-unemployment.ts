@@ -99,6 +99,11 @@ const ADVICE_LABEL: Readonly<Record<ChoiceAdvice, MessageKey>> = {
       body.printing-economic * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-economic:has(.economic-print)
+        :not(:has(.economic-print), .economic-print, .economic-print *) {
+        display: none;
+      }
       body.printing-economic .economic-print,
       body.printing-economic .economic-print * {
         visibility: visible;
@@ -132,6 +137,7 @@ const ADVICE_LABEL: Readonly<Record<ChoiceAdvice, MessageKey>> = {
         </p>
         <h1>{{ i18n.t('economic.title') }}</h1>
         <p class="muted">{{ i18n.t('economic.intro') }}</p>
+        <p class="small muted" data-no-agency>{{ i18n.t('agency.limits.unemployment') }}</p>
         <p class="small">
           <a routerLink="/economic-unemployment">{{ i18n.t('plan.economicDaysLink') }}</a>
         </p>

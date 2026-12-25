@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-7f952503fc9221ecd4422ba38d75d4feff9a3bafdaaa04a23094d2b9483a2aa3",
+        "assessmentSha256": "7f952503fc9221ecd4422ba38d75d4feff9a3bafdaaa04a23094d2b9483a2aa3",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-b6494cca92baa8a439809ddd-INITIAL_REVIEW-gpt62-lr7-agent19-20261217.json"
+      },
+      {
+        "assessmentId": "qa-ba6380f0b343b84e8cd156012fd91f625329ea9f7e27dc534df041d2e09a6e87",
+        "assessmentSha256": "ba6380f0b343b84e8cd156012fd91f625329ea9f7e27dc534df041d2e09a6e87",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "99491c4c2438d56992d1441ee681ccbccb3b30bf285a92decfa6c89caee85da3",
+    "propositionId": "lk-c820c7bc-dce2-48f5-8ee3-1d3ac255ed67",
+    "results": [
+      {
+        "completedAt": "2026-12-23T19:45:48Z",
+        "disposition": "REJECT",
+        "itemSha256": "dc910155975a861751eed0170681a98a01a6a19867b2e1015985aae2cdde265d",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-269b0afffed343723ea34700-INITIAL_REVIEW-claude-20261223-rev832.json",
+        "resultSha256": "6f7498d280a4c5e171e4bc12132524bd327a23fb048e01d2a3facc8350b309ce",
+        "reviewerSession": "claude-20261223-rev832"
+      },
+      {
+        "completedAt": "2026-12-17T16:04:47.087Z",
+        "disposition": "REJECT",
+        "itemSha256": "6d78ed6b879745002d8d697104c485cad5452581affc6d575c09b7de7abe427a",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-b6494cca92baa8a439809ddd-INITIAL_REVIEW-gpt62-lr7-agent19-20261217.json",
+        "resultSha256": "e00415e9f7159a4e354730270000997ac12fb3f187e3a8042f335482ff2bf5d6",
+        "reviewerSession": "gpt62-lr7-agent19-20261217"
+      },
+      {
+        "completedAt": "2026-12-24T21:36:28Z",
+        "disposition": "PASS",
+        "itemSha256": "140512df2ac94c6159cef712be09daeccfd9d9f3a39f80fee2b8226ac1e92875",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json",
+        "resultSha256": "fa8c769320c8f664dc8a9e23d268068340637adc777483aa853062d66c3cb89b",
+        "reviewerSession": "claude-20261224-rv832b"
+      }
+    ],
+    "sourceDigests": {
+      "arei-amendment-royal-decree-2026-07-20": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62"
+    }
+  },
+  "packageId": "lp-b7802192e10a96de05468f63",
+  "fence": 2495,
+  "reviewerSession": "claude-20261224-rc832d",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["MATERIALITY", "EVIDENCE_AVAILABILITY", "SCOPE"],
+  "scope": "Compared articles 22 and 27 of the royal decree of 20 July 2026 (archived Justel text, VERIFIED) and its articles 17 and 36 with points d.2, d.4 and d.9 of subsection 7.1.6.3 of AREI Book 3, version 05 of 28 October 2024 (VERIFIED), which is the text before the change. Not assessed: the replacement tables of articles 31 and 33, possible changes to Book 3 between version 05 of 28 October 2024 and the 2026 decree, later corrections, and the effect on any real line.",
+  "conclusion": "There is no dispute about the text. Article 22 changes the Dutch verb form in point d.4 and keeps 0.25 qb. Article 27 does the same for wooden poles in point d.9, where the safety factor of 3.5 stays. The archived Book 3 contains the old phrases word for word. The two REJECT labels say that a mere change of wording in design rules for network lines is of no use to a construction company. The PASS label says that the record describes that change correctly. The first review also missed the definition of qb; Book 3 now gives it in point d.2 with table 7.5. Two remarks are supported by the text: article 17 limits points d.1 to d.10 to low-voltage lines and first-category high-voltage lines, and article 36 makes the change start on 1 October 2026. The record mentions the first only as something to read and leaves the second open. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-b6494cca92baa8a439809ddd-INITIAL_REVIEW-gpt62-lr7-agent19-20261217.json": "It confirmed both substitutions and the value 0.25 qb, but could not check qb or the pole calculation. Those gaps are now closed by points d.2 and d.9 of Book 3. Its REJECT rests on relevance and not on an error.",
+    "docs/legal-knowledge/review/results/lp-269b0afffed343723ea34700-INITIAL_REVIEW-claude-20261223-rev832.json": "It compared the clauses with Book 3 and found that 0.25 qb and the pole factor of 3.5 do not change. The text confirms this. It kept the REJECT because the record states no new rule.",
+    "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json": "It found the record correct and asked for the scope of article 17 and the date of 1 October 2026. Both remarks are supported, although the record does tell the reader to consult article 17. PASS follows from judging correctness without weighing relevance."
+  },
+  "evidence": [
+    {
+      "passageId": "p-8561c9d579ec47e868d24e1e",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 22 of the royal decree of 20 July 2026",
+      "passageSha256": "43b5d03800b406cba140725c066e3729d16d67e1bfee498e472ed22bf651e0db"
+    },
+    {
+      "passageId": "p-7424b8cb0225f1f5d562c4dd",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 27 of the royal decree of 20 July 2026",
+      "passageSha256": "e9bc849b9586c6cb484116a2651d869ff406d9a17967c7f7208771f7c462e860"
+    },
+    {
+      "passageId": "p-ad0eb3901db285a83294aee8",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "sourceSha256": "5da9ae88167fe3001b5931d3ad3311ed52eb145162ef40655632686ccecf71b9",
+      "versionId": "",
+      "provision": "AREI Book 3, point d.4, text before the change",
+      "passageSha256": "40ed7e09f8cf551af3b687a7776eec84d392457b474892f53b1634b6bb03362d"
+    },
+    {
+      "passageId": "p-5cdbb51bf76a0e6569c83a70",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "sourceSha256": "5da9ae88167fe3001b5931d3ad3311ed52eb145162ef40655632686ccecf71b9",
+      "versionId": "",
+      "provision": "AREI Book 3, point d.9, wooden poles, text before the change",
+      "passageSha256": "b2195908e35ea97df74de22db5fabdd2adc1e13a1aadef04ef56aa9fd219f229"
+    },
+    {
+      "passageId": "p-22a5f98a03a3ce1da345486c",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 36 of the royal decree of 20 July 2026: entry into force",
+      "passageSha256": "06d139073342cd86ebc11859b6665692758625e4bb2838ca5082ce5375247d1d"
+    }
+  ],
+  "blockers": []
+}

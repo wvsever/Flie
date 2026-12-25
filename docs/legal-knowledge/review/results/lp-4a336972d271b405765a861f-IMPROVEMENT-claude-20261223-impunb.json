@@ -1,0 +1,1594 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4a336972d271b405765a861f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-impunb"
+  },
+  "baseCommit": "998796909882ec5698edeb161bcc020234751c1d",
+  "startedAt": "2026-12-24T00:30:00Z",
+  "completedAt": "2026-12-24T00:37:14Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "asbestos-fund-royal-decree-2007-05-11",
+      "sourceSha256": "10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256"
+    },
+    {
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349"
+    },
+    {
+      "sourceId": "labour-act-2026-05-18",
+      "sourceSha256": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303"
+    },
+    {
+      "sourceId": "programme-act-2006-12-27",
+      "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5"
+    },
+    {
+      "sourceId": "programme-act-2006-12-27-fr",
+      "sourceSha256": "4050e307e6ebfc96ad712caef5ef8ea208aec95a873ac4701c7b9310e06b1569"
+    },
+    {
+      "sourceId": "temporary-work-act-1987",
+      "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323"
+    },
+    {
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "sourceSha256": "8775b53bc31cbf315cebf626a54907b56c1e0fdb762360ed701593c7cef72f61"
+    },
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+  ],
+  "assigned": [
+    "lk-25b1f61b-ba16-4536-b91b-5ceda4f5617b",
+    "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+    "lk-37a8682d-bf59-4663-9d22-3a22a0e1c5fd",
+    "lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18",
+    "lk-44560b8a-0818-4bf2-a6ea-3587c5fb2eb2",
+    "lk-b31ac0fa-6683-4d5d-b3d8-0b4bb365d6e6",
+    "lk-c76a76de-f1ba-43c6-a357-aa779370d306"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-25b1f61b-ba16-4536-b91b-5ceda4f5617b",
+      "inputSha256": "ad1db7ef81132c59feb9a82bb2943b11cb00bb47ea0afbc9fb4c0f0da0347b4e",
+      "outputSha256": "f5de0b54679ac3f16aa5716eaa7ead9c35e94a16be2110b8d5591346f38fe9ec",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "explanation": "Art. VII.1-60 does not impose the timetable rule on every vaccination. Its trigger is that the worker was recently vaccinated, or must undergo compulsory vaccinations or revaccinations against different diseases. The title and the action state the timetable duty without that trigger, so they are wider than the text.",
+          "id": "f1",
+          "path": "/action/text",
+          "proposedCorrection": "State the two alternative triggers of art. VII.1-60 as conditions and quote them.",
+          "resolution": "RESOLVED",
+          "rootCause": "OVERGENERALISED",
+          "severity": "MAJOR",
+          "resolutionNote": "The two alternative triggers of art. VII.1-60 are a condition with a quotation of the whole article, and its purpose is stated.",
+          "resolutionEvidence": [
+            "p-46ea56786f99c24dd80e85a9",
+            "p-5a8148887b3828d1b19372f6",
+            "p-cf5ef35f1200c6b1839999de"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "evidenceIds": ["e1"],
+          "explanation": "e1 omits the requirement for a medical statement specifying type and date when recent vaccination is reported.",
+          "id": "f2",
+          "path": "/action/text",
+          "proposedCorrection": "Quote full art.VII.1-59(1) and state conditional request explicitly.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Point 1° of art. VII.1-59 is quoted in full, and the request for a medical statement is conditional on a recent vaccination.",
+          "resolutionEvidence": [
+            "p-46ea56786f99c24dd80e85a9",
+            "p-5a8148887b3828d1b19372f6",
+            "p-cf5ef35f1200c6b1839999de"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "Two separately amendable duties are combined. Art. VII.1-59 applies before every vaccination or test and requires a question, a statement and a contra-indication check. Art. VII.1-60 applies only in its two situations and governs the timing of the vaccinations.",
+          "id": "f3",
+          "path": "/title",
+          "proposedCorrection": "Make one record for art. VII.1-59 and one for art. VII.1-60.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into the checks before a vaccination or test (art. VII.1-59) and the timetable (art. VII.1-60).",
+          "resolutionEvidence": [
+            "p-46ea56786f99c24dd80e85a9",
+            "p-5a8148887b3828d1b19372f6",
+            "p-cf5ef35f1200c6b1839999de"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "explanation": "Art.VII.1-60 applies when recently vaccinated or compulsory vaccinations/revaccinations against different diseases are required. The unconditional scheduling paraphrase omits those predicates.",
+          "id": "f4",
+          "path": "/conditions",
+          "proposedCorrection": "Add the triggering conditions and purpose; keep clinician and employer duties distinct.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The two alternative triggers of art. VII.1-60 are a condition with a quotation of the whole article, and its purpose is stated.",
+          "resolutionEvidence": [
+            "p-46ea56786f99c24dd80e85a9",
+            "p-5a8148887b3828d1b19372f6",
+            "p-cf5ef35f1200c6b1839999de"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46ea56786f99c24dd80e85a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf5ef35f1200c6b1839999de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of the Codex after the archived Justel text (updated to 3 June 2026)",
+        "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version",
+        "Authentic current Codex amendments and applicable exposure regime; FOD official consolidated text VII.1-59/60 corroborates archived text.",
+        "Corpus-wide duplicate check",
+        "Corpus-wide semantic duplicate and overlap verification.",
+        "Corpus-wide semantic duplicate check.",
+        "Corpus-wide semantic equivalence comparison; no canonical duplicate established from the reviewed scope",
+        "Current version, complete chapter and applicable occupational medical procedures",
+        "Facts of a concrete scenario",
+        "Full biological-agent chapter applicability, mandatory vaccine provisions and amendments after the 3 June 2026 archive",
+        "Full occupational biological-agent scope, mandatory vaccination provisions, and current authentic amendment/commencement history.",
+        "Independent semantic duplicate search"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: wellbeing-at-work-code-2017 (p-46ea56786f99c24dd80e85a9, p-cf5ef35f1200c6b1839999de, p-5a8148887b3828d1b19372f6). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "successorIds": [
+        "lk-591b6924-8028-4eed-aa58-811b1e3a5d2c",
+        "lk-7be93a02-8e91-4210-ad0e-da3f3882fef1"
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-0629e2990db6c9af1ad3d1f0560099f25bb14ad9fd508e92bff7149de80aa7c2",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-f2a31871ff8242829ecc402d-INITIAL_REVIEW-opus-20261223-rv279b.json",
+          "originResultSha256": "d84024310c4f4bdc4e8110967820b7b48b78bbb3c963085571bd16c5b5a62b31",
+          "originFindingId": "f1",
+          "originFindingSha256": "6e4380a8eeae65e03f1fa23e40572ab626b736c038d22d3b9e1ce6d46b009548",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-99d6ee544204a97459406a7fd4025af32f63b81e54691bd6b8d67a48d04515ba",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-3e321ba3e5041976be2ed333-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+          "originResultSha256": "f8dd6183ab555c5bfff54e3f6e317a027b88ff6d3fc2a154f28b57e66c92d05b",
+          "originFindingId": "f1",
+          "originFindingSha256": "0120745d56492f7a6608ae40db156f19446b537283046bb8b10c69e9ff1d27ae",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-cb1e7d9bbb174e5be2106731d4598b4ae89c10709ad395be059cdc93a0e5dd2d",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-f2a31871ff8242829ecc402d-INITIAL_REVIEW-opus-20261223-rv279b.json",
+          "originResultSha256": "d84024310c4f4bdc4e8110967820b7b48b78bbb3c963085571bd16c5b5a62b31",
+          "originFindingId": "f2",
+          "originFindingSha256": "4e7aaf6f2b653fdbdbb171d06fa08a4e3bb8f71a1978e1cc1fb0373eaadbc49e",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-ec7cd77c76b827cd04906d21382abbd541491543367f1e1fff332cd51d2f4bf9",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-3e321ba3e5041976be2ed333-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+          "originResultSha256": "f8dd6183ab555c5bfff54e3f6e317a027b88ff6d3fc2a154f28b57e66c92d05b",
+          "originFindingId": "f2",
+          "originFindingSha256": "b0ad2e2a306811bbffe521aeac7ad0fd7a04492b3f7e1f5d9d2504c896bb87d1",
+          "improvementFindingId": "f4"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+      "inputSha256": "e4352844851e2948a950d2270f5dd30b67925902f1bc3b52a9e5a10c1b1a0839",
+      "outputSha256": "a4ecd16d9e541e58aa5c5abc8ef13822fe7c5e373f47d2e9c48ff23166b9c821",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "explanation": "Isolation wards, laboratories/animal rooms and industrial processes have different actors and operative conditions.",
+          "id": "f1",
+          "path": "/action/text",
+          "proposedCorrection": "Split by setting, preserving links to the common risk classification.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into isolation units, laboratories and animal rooms, uncertain material, industrial processes, and agents without a definitive assessment, with links between them.",
+          "resolutionEvidence": [
+            "p-5ebf4230e5610c2c0e0eaf06",
+            "p-5a8148887b3828d1b19372f6",
+            "p-0ecf1865ee92b2d5d6d85987",
+            "p-44781ddc99bef33ea9477538",
+            "p-3f3e8ac18137d616e24b1270"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "Different operator settings are combined in one action.",
+          "id": "f2",
+          "path": "/action",
+          "proposedCorrection": "Split isolation, laboratory and industrial processes; retain shared links and verify annexes.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into isolation units, laboratories and animal rooms, uncertain material, industrial processes, and agents without a definitive assessment, with links between them.",
+          "resolutionEvidence": [
+            "p-5ebf4230e5610c2c0e0eaf06",
+            "p-5a8148887b3828d1b19372f6",
+            "p-0ecf1865ee92b2d5d6d85987",
+            "p-44781ddc99bef33ea9477538",
+            "p-3f3e8ac18137d616e24b1270"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "explanation": "Art. VII.1-20 also applies when patients or animals may be infected (\"besmet zijn of zouden zijn\"). The title limits it to infected patients or animals, which leaves out the suspected cases.",
+          "id": "f3",
+          "path": "/title",
+          "proposedCorrection": "Write \"infected or possibly infected\" and quote the words.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISREAD_TEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "Suspected infection is included for isolation units. The two joint conditions of art. VII.1-23 have their own record, apart from uncertain material in laboratories. The power of the Minister for industrial processes is stated, and the annexes are named in each record.",
+          "resolutionEvidence": [
+            "p-5ebf4230e5610c2c0e0eaf06",
+            "p-5a8148887b3828d1b19372f6",
+            "p-0ecf1865ee92b2d5d6d85987",
+            "p-44781ddc99bef33ea9477538",
+            "p-3f3e8ac18137d616e24b1270"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "explanation": "Art. VII.1-20 includes patients or animals suspected of infection as well as confirmed infection. Art. VII.1-21 requires risk assessment and classification; uncertain materials trigger at least level 2, higher level 3 or 4 where known or suspected necessary, unless ministerially authorized under specified conditions. Art. VII.1-22 adds ministerial measures based on risk assessment. The simple minimum group rule omits these independent conditions and derogations.",
+          "id": "f4",
+          "path": "/conditions/0",
+          "proposedCorrection": "Include suspected infection, risk-based higher levels and ministerial exception, and split isolation, laboratory and industrial cases with their respective annexes.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Suspected infection is included for isolation units. The two joint conditions of art. VII.1-23 have their own record, apart from uncertain material in laboratories. The power of the Minister for industrial processes is stated, and the annexes are named in each record.",
+          "resolutionEvidence": [
+            "p-5ebf4230e5610c2c0e0eaf06",
+            "p-5a8148887b3828d1b19372f6",
+            "p-0ecf1865ee92b2d5d6d85987",
+            "p-44781ddc99bef33ea9477538",
+            "p-3f3e8ac18137d616e24b1270"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "explanation": "Art. VII.1-21, 3° continues after the level 2 minimum: level 3 or 4 applies where this is known or suspected to be necessary, unless the Minister, on the advice of the Directorate-General, determines the cases and conditions in which a lower level may be used. The record gives only the level 2 minimum, without the escalation and without the ministerial derogation.",
+          "id": "f5",
+          "missingSource": "Any ministerial decision under art. VII.1-21, 3°",
+          "path": "/conditions/0",
+          "proposedCorrection": "Add the escalation to level 3 or 4 and the derogation, with quotations. Keep UNKNOWN whether the Minister has used the power.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The record on uncertain material states level 3 or 4 where known or suspected to be necessary and the power of the Minister to allow a lower level, with quotations. Whether the power was used stays UNKNOWN. The risk analysis is stated as the basis in the record on laboratories.",
+          "resolutionEvidence": [
+            "p-5ebf4230e5610c2c0e0eaf06",
+            "p-5a8148887b3828d1b19372f6",
+            "p-0ecf1865ee92b2d5d6d85987",
+            "p-44781ddc99bef33ea9477538",
+            "p-3f3e8ac18137d616e24b1270"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "explanation": "Article VII.1-21, 3 includes higher containment when known or suspected necessary and the ministerial lower-level derogation; the proposition omits them.",
+          "id": "f6",
+          "path": "/conditions",
+          "proposedCorrection": "Restore both qualifications with exact evidence.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The record on uncertain material states level 3 or 4 where known or suspected to be necessary and the power of the Minister to allow a lower level, with quotations. Whether the power was used stays UNKNOWN. The risk analysis is stated as the basis in the record on laboratories.",
+          "resolutionEvidence": [
+            "p-5ebf4230e5610c2c0e0eaf06",
+            "p-5a8148887b3828d1b19372f6",
+            "p-0ecf1865ee92b2d5d6d85987",
+            "p-44781ddc99bef33ea9477538",
+            "p-3f3e8ac18137d616e24b1270"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "explanation": "Article VII.1-23 is not a blanket rule for uncertain agents: serious risk indications from proposed use must coexist with lack of definitive assessment.",
+          "id": "f7",
+          "path": "/conditions",
+          "proposedCorrection": "Add the conjunctive threshold as a linked condition or separate proposition.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Suspected infection is included for isolation units. The two joint conditions of art. VII.1-23 have their own record, apart from uncertain material in laboratories. The power of the Minister for industrial processes is stated, and the annexes are named in each record.",
+          "resolutionEvidence": [
+            "p-5ebf4230e5610c2c0e0eaf06",
+            "p-5a8148887b3828d1b19372f6",
+            "p-0ecf1865ee92b2d5d6d85987",
+            "p-44781ddc99bef33ea9477538",
+            "p-3f3e8ac18137d616e24b1270"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "Three articles with different operators, triggers and annexes are combined: isolation units (art. VII.1-20, annex VII.1-2 column A), laboratories and animal rooms (art. VII.1-21, annex VII.1-2) and industrial processes (art. VII.1-22, annex VII.1-3). Each can be amended separately.",
+          "id": "f8",
+          "path": "/title",
+          "proposedCorrection": "Make separate records for arts. VII.1-20, VII.1-21 and VII.1-22; consider a separate record for the uncertain-material rule of art. VII.1-21, 3°.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into isolation units, laboratories and animal rooms, uncertain material, industrial processes, and agents without a definitive assessment, with links between them.",
+          "resolutionEvidence": [
+            "p-5ebf4230e5610c2c0e0eaf06",
+            "p-5a8148887b3828d1b19372f6",
+            "p-0ecf1865ee92b2d5d6d85987",
+            "p-44781ddc99bef33ea9477538",
+            "p-3f3e8ac18137d616e24b1270"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "explanation": "VII.1-21 point 3 requires level 3 or 4 when known or suspected necessary, with a specific ministerial lower-level derogation. The proposition gives level 2 without these qualifications.",
+          "id": "f9",
+          "path": "/exceptions",
+          "proposedCorrection": "Bind both qualifications and the risk analysis; do not make level 2 a universal safe minimum.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The record on uncertain material states level 3 or 4 where known or suspected to be necessary and the power of the Minister to allow a lower level, with quotations. Whether the power was used stays UNKNOWN. The risk analysis is stated as the basis in the record on laboratories.",
+          "resolutionEvidence": [
+            "p-5ebf4230e5610c2c0e0eaf06",
+            "p-5a8148887b3828d1b19372f6",
+            "p-0ecf1865ee92b2d5d6d85987",
+            "p-44781ddc99bef33ea9477538",
+            "p-3f3e8ac18137d616e24b1270"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "explanation": "VII.1-23 separately requires at least level 3 only when no definitive assessment is possible AND planned use indicates serious risk. VII.1-22 also permits ministerial industrial measures. Neither general uncertainty nor mere presence is that conjunctive trigger.",
+          "id": "f10",
+          "path": "/conditions/0",
+          "proposedCorrection": "Separate VII.1-23 from laboratory uncertainty; link ministerial industrial provisions and annex dependencies.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Suspected infection is included for isolation units. The two joint conditions of art. VII.1-23 have their own record, apart from uncertain material in laboratories. The power of the Minister for industrial processes is stated, and the annexes are named in each record.",
+          "resolutionEvidence": [
+            "p-5ebf4230e5610c2c0e0eaf06",
+            "p-5a8148887b3828d1b19372f6",
+            "p-0ecf1865ee92b2d5d6d85987",
+            "p-44781ddc99bef33ea9477538",
+            "p-3f3e8ac18137d616e24b1270"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ebf4230e5610c2c0e0eaf06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecf1865ee92b2d5d6d85987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44781ddc99bef33ea9477538",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f3e8ac18137d616e24b1270",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of the Codex after the archived Justel text (updated to 3 June 2026)",
+        "Any ministerial decision under art. VII.1-21, 3°",
+        "Authentic current annex VII.1-2 and VII.1-3 tables and amendment history; complete risk-analysis/classification dependencies. The archive contains flattened annex text, not a fully verified table.",
+        "Corpus-wide duplicate check",
+        "Corpus-wide semantic duplicate and overlap review.",
+        "Corpus-wide semantic equivalence and overlap analysis.",
+        "Current consolidated book VII title 1, applicable annexes, ministerial derogations and post-archive amendments.",
+        "Current corpus semantic overlap comparison",
+        "Exhaustive current semantic duplicate comparison not completed.",
+        "Facts of a concrete scenario",
+        "Full Annex VII.1-2 and VII.1-3 and amendment history; precise distinction from incidental exposure.",
+        "Full annexes VII.1-1 to VII.1-3 and applicable risk-assessment/ministerial implementing provisions; current amendment chain.",
+        "Full annexes VII.1-2 and VII.1-3, risk assessment, applicable ministerial determinations and current consolidation",
+        "Full current Annex VII.1-2/3 and 2024 decree effective/transitional provisions; later amendments and incidental-exposure scope.",
+        "Independent semantic duplicate search",
+        "Ministerial decisions under art. VII.1-21, 3° and art. VII.1-22, 2°, if any"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: wellbeing-at-work-code-2017 (p-5ebf4230e5610c2c0e0eaf06, p-0ecf1865ee92b2d5d6d85987, p-44781ddc99bef33ea9477538, p-5a8148887b3828d1b19372f6, p-3f3e8ac18137d616e24b1270). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "successorIds": [
+        "lk-cc5a7a55-2442-45d5-8638-8fcc56b91de5",
+        "lk-463f2473-456a-4bcd-aec2-3424e28af1d4",
+        "lk-c2031a8b-c6a6-4d84-b0ae-c911db8983f5",
+        "lk-c58d2ac1-479a-48ff-8d0a-f6f76ef34750",
+        "lk-d9e0f0fd-50da-4a86-80c7-c75f1a5a9c07"
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-01a85e8ea54c5e726ad9e0a68a1dfd95187f49a70ad02ae35171868e2a2fc5e9",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+          "originResultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+          "originFindingId": "f3",
+          "originFindingSha256": "e79aa0c5d261f00b9bb4278e107acff4302eb082b79ff706846a7b1cefe4dbb3",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-2cdc41af148eb9a9102509a1aa74aa6818c95e20a3aa28d40e60ea0af5035115",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-31eb4e8a6dd468c0f1941b27-INITIAL_REVIEW-chatgpt-lr7c06-20261214.json",
+          "originResultSha256": "6a5fb3a34f509eccc1068ecbae9a839432dd370be7ab6add9bdf2b0b9bd2b05f",
+          "originFindingId": "f3",
+          "originFindingSha256": "548ac0bee6a3ef074d42117a199b215799dbb3d070c505fe619fbbb0876721e3",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-39080691342cb2e402def39de41bcef8b8b6610334383223dee789c75fc1f49a",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-f2a31871ff8242829ecc402d-INITIAL_REVIEW-opus-20261223-rv279b.json",
+          "originResultSha256": "d84024310c4f4bdc4e8110967820b7b48b78bbb3c963085571bd16c5b5a62b31",
+          "originFindingId": "f3",
+          "originFindingSha256": "0f5526cc28ccb6a667bf77158fcac53e3e602d0b014760b8971c7dd082686518",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-645144e82de8fec1db9abcccf005ab2c530051cda5e0eca325150b9449467dc3",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-64a6448b758d923e808328dc-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+          "originResultSha256": "3712735116820df4b4d8d4e63cc59705edde7a127f36ca9bd0bc928482866b79",
+          "originFindingId": "f1",
+          "originFindingSha256": "30434c5ebdbbbecccf2a3a012fbb0a0629b1735fed0d9aadeb7c7414e1786a18",
+          "improvementFindingId": "f4"
+        },
+        {
+          "observationId": "lf-7a9b1db5ab231701155ef12e9fc6f90bea1779b67cdc1cb55ef3a2b0b84256fa",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-f2a31871ff8242829ecc402d-INITIAL_REVIEW-opus-20261223-rv279b.json",
+          "originResultSha256": "d84024310c4f4bdc4e8110967820b7b48b78bbb3c963085571bd16c5b5a62b31",
+          "originFindingId": "f2",
+          "originFindingSha256": "da39eff0614c65ae0c0758d08e0cd1abf842550c486924f91f59e02813990a5f",
+          "improvementFindingId": "f5"
+        },
+        {
+          "observationId": "lf-a040260570f9efe897547c9eccb8db91e999b9eabd0b7477ade969f5c8a3d20b",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-31eb4e8a6dd468c0f1941b27-INITIAL_REVIEW-chatgpt-lr7c06-20261214.json",
+          "originResultSha256": "6a5fb3a34f509eccc1068ecbae9a839432dd370be7ab6add9bdf2b0b9bd2b05f",
+          "originFindingId": "f1",
+          "originFindingSha256": "122724c97aa35a6906372a15f0b3e643c596eacf246ecf1c58b969b3316b4ea7",
+          "improvementFindingId": "f6"
+        },
+        {
+          "observationId": "lf-c07b71e685bc06c77c20e4e8500521237be5b372a7e148504b06de722133e52b",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-31eb4e8a6dd468c0f1941b27-INITIAL_REVIEW-chatgpt-lr7c06-20261214.json",
+          "originResultSha256": "6a5fb3a34f509eccc1068ecbae9a839432dd370be7ab6add9bdf2b0b9bd2b05f",
+          "originFindingId": "f2",
+          "originFindingSha256": "d865d9dfafc867531ec26935167bca36fe53ddd74cea700cd4441feb2b220b20",
+          "improvementFindingId": "f7"
+        },
+        {
+          "observationId": "lf-c16cdddef83f63d70fd9d11adbb0e8cc1d4313af1287fc428b5fd28cad3cf094",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-f2a31871ff8242829ecc402d-INITIAL_REVIEW-opus-20261223-rv279b.json",
+          "originResultSha256": "d84024310c4f4bdc4e8110967820b7b48b78bbb3c963085571bd16c5b5a62b31",
+          "originFindingId": "f1",
+          "originFindingSha256": "e992b88c92ec3d9ef9ab2711761f59253c0d5179fa706fafd6ef72453948b997",
+          "improvementFindingId": "f8"
+        },
+        {
+          "observationId": "lf-c5a9b4f60fc2aed6daff4fd989a9c1786bb322895bfd72923017de4eb6423dc8",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+          "originResultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+          "originFindingId": "f1",
+          "originFindingSha256": "e1769e82217432bcdb84e91e897e57b7762aa0edc0c063cbd829299027d5e0aa",
+          "improvementFindingId": "f9"
+        },
+        {
+          "observationId": "lf-ec6f4c0eae677118e9a006ccd9db24c69f6167ecaa0024cb602429364a3cdd1a",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+          "originResultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+          "originFindingId": "f2",
+          "originFindingSha256": "193dd81c78b39125e57f853364985c7c8e9baa70f1f938f27aa62bb3ba3bbe04",
+          "improvementFindingId": "f10"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-37a8682d-bf59-4663-9d22-3a22a0e1c5fd",
+      "inputSha256": "6dbd1f4ac4e7356d2bc78c9304e66ea0ffe41316a5757b94c2abbcf82bd3aa24",
+      "outputSha256": "62dcda6afb8e3e57512db9d2a82285b1adb0e26910d64754aa7d170d11c2caaf",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "explanation": "Art. VII.134, § 1 adds a signing formality that the record leaves out. For a mortgage credit with a movable purpose that is subject to the right of withdrawal, the consumer puts a prescribed statement before the signature (credit amount for a credit line, total amount repayable for other agreements) and states the date and the exact address of signing. The title and action present the signature as sufficient for every mortgage credit agreement.",
+          "id": "f1",
+          "path": "/conditions",
+          "proposedCorrection": "Add the statement, date and address as a condition for that category, or limit the record expressly.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The two prescribed statements, with the date and exact address of signing, are conditions limited to credits with a movable purpose that are subject to the right of withdrawal. Each is quoted.",
+          "resolutionEvidence": ["p-4cd6bfec28816eb40214cf42", "p-b05c39d340e12e38068c6d59"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4cd6bfec28816eb40214cf42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b05c39d340e12e38068c6d59",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Advisory duplicate search skipped one bucket; exhaustive semantic uniqueness not established.",
+        "Amendments after the archived Justel text (updated to 4 August 2026)",
+        "Any royal decree with criteria for the other electronic signature (art. VII.134, § 1); none found in the archive",
+        "Authentic 2016, 2017 and 2018 amendment texts and any implementing signature criteria not independently verified; post-August 2026 consolidation not checked.",
+        "Authentic signature amendment acts, eIDAS articles 3(12) and 3(27), implementing criteria, updated credit legislation.",
+        "Corpus-wide duplicate check",
+        "Exhaustive semantic corpus comparison",
+        "Exhaustive semantic uniqueness and overlap comparison is not established by the prepared bundle.",
+        "Facts of a concrete scenario",
+        "Full current amendment history including 2018 text and implementing criteria, distinct intermediary-copy and special movable-purpose context; no extrapolation to work-order signature.",
+        "Full current mortgage-credit scope and exceptions, amendment dates and implementing criteria, eIDAS art. 3 definitions and related signature law."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: economic-law-code-2013 (p-4cd6bfec28816eb40214cf42, p-b05c39d340e12e38068c6d59). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "findingMappings": [
+        {
+          "observationId": "lf-3f1bf83d5b5084fd9a3e5dddcbeed75f65ef8f0f7f36d2f6fc87fbc9119ecee8",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-f2a31871ff8242829ecc402d-INITIAL_REVIEW-opus-20261223-rv279b.json",
+          "originResultSha256": "d84024310c4f4bdc4e8110967820b7b48b78bbb3c963085571bd16c5b5a62b31",
+          "originFindingId": "f1",
+          "originFindingSha256": "97c8ababe9760c708a014e136bdf9cbf036c76772fd371a5518d89a31d3ef146",
+          "improvementFindingId": "f1"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18",
+      "inputSha256": "ca1ec4bfc358d0fb938268cb315a47668e0d499c1bb618a425b28d92443165d8",
+      "outputSha256": "74f9e81105ec6e2b97424805fd357a2ab3bd32d24ddc5922075d4d3aaaad3b0a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "explanation": "Art. 8 §4 requires copy storage, access for the worker, free access/storage for that worker, minimum five years, registered notice three months before expiry, transfer to SIGeDIS on request, immediate access for inspectors and qualified archiving. The five-year summary omits these distinct obligations and e8 does not establish free storage.",
+          "id": "f1",
+          "path": "/timing/0",
+          "proposedCorrection": "Split the archival obligations and qualify the beneficiary; cite full §4 and binding archiving requirements.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The duties of § 4 are stated in three records with their own actor, condition and period: storage that is free for the worker with access at any time and qualified archiving, the registered question with the transfer to SIGeDIS, and immediate production to inspectors.",
+          "resolutionEvidence": [
+            "p-e2c6661cf82ab083d844f97b",
+            "p-526a541b0af27172ebb57bf7",
+            "p-f4404edfb00680ee60e748e6",
+            "p-ddac4ba095c1cfb9a5c6b7ed"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "The record combines the writing duty and its sanction (art. 8, §§ 2-3) with a separate archiving duty (art. 8, § 4). Archiving has its own trigger (a contract concluded by electronic signature), its own performer (an archiving service provider or the agency running such a service), its own period and its own follow-up duties. It can be amended on its own. The irrebuttable presumption of § 1 is a third rule.",
+          "id": "f2",
+          "path": "/title",
+          "proposedCorrection": "Keep §§ 2-3 in this record and make separate records for § 4 and for the presumption of § 1.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into the presumption (§ 1), the writing duty with its sanction (§§ 2 and 3), storage, the question before the period ends, and showing the contract to inspectors (§ 4).",
+          "resolutionEvidence": [
+            "p-e2c6661cf82ab083d844f97b",
+            "p-526a541b0af27172ebb57bf7",
+            "p-f4404edfb00680ee60e748e6",
+            "p-ddac4ba095c1cfb9a5c6b7ed"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "evidenceIds": ["e7", "e10", "e13"],
+          "explanation": "e7 quotes only the time of commencement, not the agency's Dimona declaration predicate. e10 stops before the legal presumption's object and e13 before the completed repeal wording. Full p-e04a92885deedab6ceea2b3f and p-ddac4ba095c1cfb9a5c6b7ed support the bounded propositions, but the fragments and U+FFFD extraction are inadequate for exact legal evidence.",
+          "id": "f3",
+          "path": "/exceptions/0",
+          "proposedCorrection": "Re-extract authentic Dutch text and cite complete operative predicates; preserve original evidence and its archive history.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The operative sentences are quoted in full from the readable copy of the Act, including the Dimona condition, the object of the presumption, the free storage and the qualified seal. The repeal is quoted in full from the Act of 18 May 2026.",
+          "resolutionEvidence": [
+            "p-e2c6661cf82ab083d844f97b",
+            "p-526a541b0af27172ebb57bf7",
+            "p-f4404edfb00680ee60e748e6",
+            "p-ddac4ba095c1cfb9a5c6b7ed"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "explanation": "Art 8 §4 requires free storage, worker access at any time, registered inquiry three months before expiry, transfer to SIGeDIS on request, immediate inspector access and qualified archiving. Split distinct duties.",
+          "id": "f4",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The duties of § 4 are stated in three records with their own actor, condition and period: storage that is free for the worker with access at any time and qualified archiving, the registered question with the transfer to SIGeDIS, and immediate production to inspectors.",
+          "resolutionEvidence": [
+            "p-e2c6661cf82ab083d844f97b",
+            "p-526a541b0af27172ebb57bf7",
+            "p-f4404edfb00680ee60e748e6",
+            "p-ddac4ba095c1cfb9a5c6b7ed"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "explanation": "Art. 8 §2 explicitly includes qualified electronic seals; the proposition omits this valid means of signing.",
+          "id": "f5",
+          "path": "/action/text",
+          "proposedCorrection": "Include qualified electronic seals and distinguish the alternative signature route.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The qualified electronic seal is stated, and the route with another electronic signature is a separate condition.",
+          "resolutionEvidence": [
+            "p-e2c6661cf82ab083d844f97b",
+            "p-526a541b0af27172ebb57bf7",
+            "p-f4404edfb00680ee60e748e6",
+            "p-ddac4ba095c1cfb9a5c6b7ed"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "evidenceIds": ["e2", "e7", "e8", "e10", "e13"],
+          "explanation": "e7 omits Dimona predicate, e10 truncates presumption, e13 truncates repeal, e8 omits free storage. Qualified seal is omitted from action despite e2. Replace fragments with operative clauses.",
+          "id": "f6",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The operative sentences are quoted in full from the readable copy of the Act, including the Dimona condition, the object of the presumption, the free storage and the qualified seal. The repeal is quoted in full from the Act of 18 May 2026.",
+          "resolutionEvidence": [
+            "p-e2c6661cf82ab083d844f97b",
+            "p-526a541b0af27172ebb57bf7",
+            "p-f4404edfb00680ee60e748e6",
+            "p-ddac4ba095c1cfb9a5c6b7ed"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "explanation": "The five-year retention statement does not capture worker access and subsequent handling/production duties in §4; free storage is specifically free to the worker.",
+          "id": "f7",
+          "path": "/timing/0",
+          "proposedCorrection": "Separate the distinct archive duties and bind their actor, conditions and deadlines to §4.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The duties of § 4 are stated in three records with their own actor, condition and period: storage that is free for the worker with access at any time and qualified archiving, the registered question with the transfer to SIGeDIS, and immediate production to inspectors.",
+          "resolutionEvidence": [
+            "p-e2c6661cf82ab083d844f97b",
+            "p-526a541b0af27172ebb57bf7",
+            "p-f4404edfb00680ee60e748e6",
+            "p-ddac4ba095c1cfb9a5c6b7ed"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e04a92885deedab6ceea2b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004a668fe9eaa50f9aba4cb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2c6661cf82ab083d844f97b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526a541b0af27172ebb57bf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4404edfb00680ee60e748e6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments after the archived Justel text (updated to 1 June 2026)",
+        "Authentic complete current Act 24 July 1987 including arts. 2, 3, 5 and 17 and later amendments; eIDAS and qualified e-archiving requirements, Dimona decree and relevant binding CAOs. Official Justel amending Act 18 May 2026, art. 26 checked externally (NUMAC 2026201467).",
+        "Corpus-wide duplicate check",
+        "Corpus-wide semantic duplicate comparison.",
+        "Corpus-wide semantic duplicate verification not completed.",
+        "Current amendment/commencement chain after archived consolidation; eIDAS definitions, Belgian qualified archiving rules and exact implementing provisions not fully read; pre-11 June 2026 version not verified.",
+        "Current art 8 amendment chain, authentic full 2026 art 26, earlier version, eIDAS and qualified archiving law, art 17 and binding CAOs.",
+        "Current art. 8, Act of 18 May 2026 authentic publication and commencement, eIDAS definitions, Dimona RD 5 November 2002, Economic Law Code book XII title 2, arts. 2,3,5 and implementing collective agreements.",
+        "Current corpus semantic overlap comparison",
+        "Electronic archiving rules in Economic Law Code book XII, eIDAS references, relevant agency collective agreements and post-archive amendments",
+        "Facts of a concrete scenario",
+        "Generally binding collective agreements of Joint Committee 322 and implementing royal decrees",
+        "Independent semantic duplicate search",
+        "Remaining material prepared context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: temporary-work-act-1987 (p-e04a92885deedab6ceea2b3f, p-004a668fe9eaa50f9aba4cb3); labour-act-2026-05-18 (p-ddac4ba095c1cfb9a5c6b7ed); temporary-work-act-1987-recopy-2026-12 (p-e2c6661cf82ab083d844f97b, p-526a541b0af27172ebb57bf7, p-f4404edfb00680ee60e748e6). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "successorIds": [
+        "lk-1a6ce338-ac0a-4e80-8d59-e6f71f002c7a",
+        "lk-d4ccb251-f110-495b-a5d5-2fd0277f6009",
+        "lk-fa674671-8ae8-4a73-98c9-3ae573fb28d9",
+        "lk-cd2b9dbb-d6db-4063-b8f9-0933303b8ff0",
+        "lk-a0cd5753-09ea-433c-89df-54a9c6b62233"
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-3e08f309fae596c6f3dca94b320ff0d6ac2bbf3e8b8a1855e333ab87dd07f254",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+          "originResultSha256": "e980a67c9ed91fd17af1144f6c7aa35c10400724523d53d75aed844e1132019b",
+          "originFindingId": "f2",
+          "originFindingSha256": "074c0bb10bfe0d0a9e061614957f104ad829de3886b06e055b855d6106b9d99e",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-400ff2c61ca9fbcafcacd08fb7b3f3e3c3d2929ec05d870446d6d2748b45f919",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-f2a31871ff8242829ecc402d-INITIAL_REVIEW-opus-20261223-rv279b.json",
+          "originResultSha256": "d84024310c4f4bdc4e8110967820b7b48b78bbb3c963085571bd16c5b5a62b31",
+          "originFindingId": "f1",
+          "originFindingSha256": "591803b297d180871f276f67dc8b62a290cae1ff7539cbe16bf20b3711e7b02f",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-530bbb147625fb42efb62008cddef107cb0f048dd0cedccd2dd3f81715a311e8",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+          "originResultSha256": "e980a67c9ed91fd17af1144f6c7aa35c10400724523d53d75aed844e1132019b",
+          "originFindingId": "f1",
+          "originFindingSha256": "2bb004dbb6fc3711ecf22f584eed8cd8f627f1326a7cb2b1b9505e5652864402",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-820d2af51b1ef49acd535695d1b6f89363b2ab6f05397c75bb2df1a313b41c24",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-bfbbcf93dcf2e07dfa7a0ab8-INITIAL_REVIEW-chatgpt-lr7d-restricted-20261216.json",
+          "originResultSha256": "85645be6ad8e1acacef43c622147fd780fd41808ce454e743298a1aca7ec9c63",
+          "originFindingId": "f2",
+          "originFindingSha256": "9ccc694c2f80903389fb74d8e7dbd8aafb60b01867f90d6ab7af5e6f9f0eebd9",
+          "improvementFindingId": "f4"
+        },
+        {
+          "observationId": "lf-9b158be037065fa62684a3cdb864b73e23b9281e050ecc1c1cba503aa9c90eb9",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-36e31f3add2bbc11bce362ce-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-7e4c.json",
+          "originResultSha256": "517440f7abeebf8cb38e06f3ac0767af45fc48633df44c3f13b42d9c10c4af2e",
+          "originFindingId": "f1",
+          "originFindingSha256": "cea39b66b3872f35aa620ce05a2cc1708a47e674368ee7ddb29bc3c73dfe4159",
+          "improvementFindingId": "f5"
+        },
+        {
+          "observationId": "lf-a67006c429795d7f0a9fc54a4dffae793a2c0a97e5c0c857ecb1b717a1bf5d8e",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-bfbbcf93dcf2e07dfa7a0ab8-INITIAL_REVIEW-chatgpt-lr7d-restricted-20261216.json",
+          "originResultSha256": "85645be6ad8e1acacef43c622147fd780fd41808ce454e743298a1aca7ec9c63",
+          "originFindingId": "f1",
+          "originFindingSha256": "e0ad8fe5f6d6d4916fc25d09e784cda64b59cb2d9e015ac3af4471560d69cedd",
+          "improvementFindingId": "f6"
+        },
+        {
+          "observationId": "lf-f096e6632050b1ae194d14cf0026f00aaf8607431ddc1cf19afdc8045a78c435",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-36e31f3add2bbc11bce362ce-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-7e4c.json",
+          "originResultSha256": "517440f7abeebf8cb38e06f3ac0767af45fc48633df44c3f13b42d9c10c4af2e",
+          "originFindingId": "f2",
+          "originFindingSha256": "640c92571a042792d735fa095c3e0b52555121a583b45ecdad30fa4818230273",
+          "improvementFindingId": "f7"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-44560b8a-0818-4bf2-a6ea-3587c5fb2eb2",
+      "inputSha256": "207a783dd8a3e4c9f85f4d90de1ec5570aaf0dea3fabc929c3c65934c0d13b6f",
+      "outputSha256": "cca08146a88641930f4357f074dc7c07bb7e509ac451abdfec24f9b3df3f9160",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "explanation": "Art 9bis requires user to communicate earlier agency-worker count for vacancy insertion motive and agency to include it; count under generally binding NAR CAO. Art 8ter requires mission letter under separate indefinite-duration regime; activation unverified. Keep these conditional contexts distinct from general art 9.",
+          "id": "f1",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The additional statement of art. 9bis for vacancies is a condition and the assignment letter of art. 8ter is an exception, each with its own trigger and quotation. Whether the art. 8ter regime can be applied stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-c64fa06d70d52f8315407d0a",
+            "p-97300eded36644456ea2cf6c",
+            "p-b9d68836c526187c0ac97194",
+            "p-8a7ad77b2c8fef9476fa4968"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "explanation": "Art. 8ter changes where these particulars go when the agency worker has an open-ended agency contract. For each assignment the particulars of art. 9 go into an assignment letter (zendingsbrief), delivered at the latest when the assignment starts, and in art. 9 \"arbeidsovereenkomst voor uitzendarbeid\" is read as \"zendingsbrief\" (art. 8ter, § 1, third paragraph, 2°, and § 4). The record requires the particulars in the agency contract without this variant.",
+          "id": "f2",
+          "missingSource": "Generally binding collective agreements required by art. 8ter, § 5",
+          "path": "/action/text",
+          "proposedCorrection": "Add the art. 8ter variant as an exception with quotations, and note that art. 8ter, § 5 makes it depend on generally binding collective agreements, which were not read.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The assignment letter of art. 8ter is stated as an exception with quotations of § 1 and § 4. The dependence on generally binding collective agreements (§ 5) is a limitation and stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-c64fa06d70d52f8315407d0a",
+            "p-97300eded36644456ea2cf6c",
+            "p-b9d68836c526187c0ac97194",
+            "p-8a7ad77b2c8fef9476fa4968"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c64fa06d70d52f8315407d0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97300eded36644456ea2cf6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9d68836c526187c0ac97194",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a7ad77b2c8fef9476fa4968",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments after the archived Justel text (updated to 1 June 2026)",
+        "Authentic Act 7 October 2022 art. 12 and commencement clause, later amendments; Act 24 July 1987 art. 17 and applicable binding CAOs for arts. 8ter and 9bis. Official FOD guidance is corroborative, not binding law.",
+        "Binding PC 322 agreements needed to establish article 8ter application and current implementing instruments; article 17 and later amendment chain",
+        "Corpus-wide duplicate check",
+        "Corpus-wide semantic duplicate comparison.",
+        "Corpus-wide semantic duplicate verification not completed.",
+        "Current Act 7 October 2022 art 12 and commencement, complete art 8ter activation, art 17, binding CAO 108 chain and later amendments.",
+        "Current arts. 8ter,9,9bis,17 and art. 1 §1bis; relevant generally binding CAOs and authentic amendment chain.",
+        "Current consolidated amendment history after 1 June 2026; trial-period applicability under article 5 and relevant sector agreements.",
+        "Current corpus semantic overlap comparison",
+        "Facts of a concrete scenario",
+        "Generally binding collective agreements required by art. 8ter, § 5",
+        "Independent semantic duplicate search",
+        "Remaining material prepared context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: temporary-work-act-1987-recopy-2026-12 (p-c64fa06d70d52f8315407d0a, p-97300eded36644456ea2cf6c, p-b9d68836c526187c0ac97194, p-8a7ad77b2c8fef9476fa4968). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "findingMappings": [
+        {
+          "observationId": "lf-ce07ee2cd7f5f3d80ce22b1cda620c0160af90795e155c20c167c529a8e6c7a0",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-bfbbcf93dcf2e07dfa7a0ab8-INITIAL_REVIEW-chatgpt-lr7d-restricted-20261216.json",
+          "originResultSha256": "85645be6ad8e1acacef43c622147fd780fd41808ce454e743298a1aca7ec9c63",
+          "originFindingId": "f1",
+          "originFindingSha256": "e16e3da5ea303a4fbbe43bd7f144879b6662e1b70cc880effec7cf4a3069c27d",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-f31827244b41615d2647698e9f40cef40bf0a19770a713a879eb4e71b21af9ad",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-f2a31871ff8242829ecc402d-INITIAL_REVIEW-opus-20261223-rv279b.json",
+          "originResultSha256": "d84024310c4f4bdc4e8110967820b7b48b78bbb3c963085571bd16c5b5a62b31",
+          "originFindingId": "f1",
+          "originFindingSha256": "5bff97001a55dbdd4bf5617dd3c564b57611106c5491e6858e42513b16cadf92",
+          "improvementFindingId": "f2"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b31ac0fa-6683-4d5d-b3d8-0b4bb365d6e6",
+      "inputSha256": "9a478a4024d23a1e9a70cff0d9f1ad101dae0d5984cb331b0c8d192d184750d6",
+      "outputSha256": "7902f6f5a47bfed8d8dd0a8fae011072412ce6402e371bbf357cef8604e5a218",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "explanation": "Article 120 §§2–3 restrict survivors' capital to defined dependent beneficiaries following death due to a qualifying disease, and funeral reimbursement to the actual payer where no specified occupational-disease or public-sector compensation for funeral costs was awarded. The proposition omits material eligibility restrictions.",
+          "id": "f1",
+          "path": "/conditions",
+          "proposedCorrection": "Separate survivor eligibility categories and conditions, including the funeral-cost non-duplication condition.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The conditions stand in their own records. The record on proof states exposure in Belgium and the exposure or diagnostic criteria with the exception for mesothelioma. The record on survivors states each category with its conditions. The record on funeral costs states death from the disease, payment to the person who bore the costs, and the exclusion if funeral compensation was granted under the two other schemes.",
+          "resolutionEvidence": [
+            "p-658f675f0604877cbfd5d809",
+            "p-6fdc9ccd29811a01a3e27779",
+            "p-ffd948d6158d0332701825ef",
+            "p-7eb190e7f6197759aa74b6eb",
+            "p-0da2f6f67fb7892c56a8fec4",
+            "p-268019894298f50be906d796",
+            "p-1ab5f0f7007b6d3d68729500",
+            "p-4f3d727ac83799fa19238233",
+            "p-0c660e7e7afb3466975fd4d1",
+            "p-401b595ef3b88c025d36ff32",
+            "p-270644a46b7c5996a2bad960",
+            "p-7b5f47f5aa1eeaadc206f250"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "explanation": "Article 119 section 2 requires exposure in Belgium and, except for mesothelioma, additional exposure/diagnostic criteria. Article 120 section 3 requires death due to the listed disease, actual payer and no equivalent funeral allowance under listed regimes. Survivor conditions are separately detailed in section 2.",
+          "id": "f2",
+          "path": "/conditions/1",
+          "proposedCorrection": "Add the respective conditions to distinct claims; avoid a generic entitlement.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The conditions stand in their own records. The record on proof states exposure in Belgium and the exposure or diagnostic criteria with the exception for mesothelioma. The record on survivors states each category with its conditions. The record on funeral costs states death from the disease, payment to the person who bore the costs, and the exclusion if funeral compensation was granted under the two other schemes.",
+          "resolutionEvidence": [
+            "p-658f675f0604877cbfd5d809",
+            "p-6fdc9ccd29811a01a3e27779",
+            "p-ffd948d6158d0332701825ef",
+            "p-7eb190e7f6197759aa74b6eb",
+            "p-0da2f6f67fb7892c56a8fec4",
+            "p-268019894298f50be906d796",
+            "p-1ab5f0f7007b6d3d68729500",
+            "p-4f3d727ac83799fa19238233",
+            "p-0c660e7e7afb3466975fd4d1",
+            "p-401b595ef3b88c025d36ff32",
+            "p-270644a46b7c5996a2bad960",
+            "p-7b5f47f5aa1eeaadc206f250"
+          ]
+        },
+        {
+          "code": "TIME",
+          "explanation": "The chapter begins 1 April 2007, but archived amendment notes show the mesothelioma capital and funeral costs introduced by Act 5 May 2019 art. 4 effective 1 June 2019; ovarian cancer amendments effective 19 August 2022. The chapter commencement is not the commencement of each benefit.",
+          "id": "f3",
+          "path": "/title",
+          "proposedCorrection": "Separate legal timelines for each entitlement and verify the authentic amendments.",
+          "resolution": "BOUNDED",
+          "severity": "MAJOR",
+          "resolutionNote": "Each record has its own date: 1 April 2007 for the chapter, 1 April 2014 for medical costs and help by another person, 1 June 2019 for the capital and the funeral costs, and 1 June 2019 and 19 August 2022 for the added cancers. The dates rest on the amendment notes of the archived consolidation; the Official Gazette texts of the amending acts are not archived and were not read.",
+          "resolutionEvidence": [
+            "p-658f675f0604877cbfd5d809",
+            "p-6fdc9ccd29811a01a3e27779",
+            "p-ffd948d6158d0332701825ef",
+            "p-7eb190e7f6197759aa74b6eb",
+            "p-0da2f6f67fb7892c56a8fec4",
+            "p-268019894298f50be906d796",
+            "p-1ab5f0f7007b6d3d68729500",
+            "p-4f3d727ac83799fa19238233",
+            "p-0c660e7e7afb3466975fd4d1",
+            "p-401b595ef3b88c025d36ff32",
+            "p-270644a46b7c5996a2bad960",
+            "p-7b5f47f5aa1eeaadc206f250"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "explanation": "Two proof rules are missing. For laryngeal and lung cancer, art. 118 requires exposure similar to that required for recognition as an occupational disease. Under art. 119, § 2 the proof must meet the exposure or diagnostic criteria set by Fedris, except for mesothelioma. For ovarian cancer the language versions differ: the Dutch text names 4° and 5°, the French text 4° to 6°.",
+          "id": "f4",
+          "missingSource": "Act of 14 June 2022, art. 2, Gazette text in both languages",
+          "path": "/conditions",
+          "proposedCorrection": "Add both rules, and keep it UNKNOWN whether the exposure rule covers ovarian cancer until the Gazette text of the Act of 14 June 2022 is read in both languages.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The diseases, the rule on similar exposure, the decisive cause for designated diseases, the proof criteria and the conditions for funeral costs are stated with quotations. Whether the exposure rule covers ovarian cancer stays UNKNOWN because the archived language versions differ. The criteria set by Fedris stay UNKNOWN.",
+          "resolutionEvidence": [
+            "p-658f675f0604877cbfd5d809",
+            "p-6fdc9ccd29811a01a3e27779",
+            "p-ffd948d6158d0332701825ef",
+            "p-7eb190e7f6197759aa74b6eb",
+            "p-0da2f6f67fb7892c56a8fec4",
+            "p-268019894298f50be906d796",
+            "p-1ab5f0f7007b6d3d68729500",
+            "p-4f3d727ac83799fa19238233",
+            "p-0c660e7e7afb3466975fd4d1",
+            "p-401b595ef3b88c025d36ff32",
+            "p-270644a46b7c5996a2bad960",
+            "p-7b5f47f5aa1eeaadc206f250"
+          ]
+        },
+        {
+          "code": "QUANTITY",
+          "explanation": "Art. 120, § 4 indexes the benefits of §§ 1, 2 and 3. EUR 10,000 and EUR 1,000 are therefore the amounts in the Act, not necessarily the amounts payable today. The title and quantities give them without this limit; only a limitation mentions indexation.",
+          "id": "f5",
+          "missingSource": "Official indexed amounts of the Asbestos Fund benefits",
+          "path": "/quantities/0",
+          "proposedCorrection": "Label them as the amounts stated in the Act and subject to indexation. Keep the current amounts UNKNOWN until an official indexed amount is archived.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The amounts are marked as stated in the Act or the royal decree and before indexation. The amounts payable today stay UNKNOWN. The amounts of the royal decree of 11 May 2007, which is archived, are stated. Reduction and cumulation are in separate records on art. 121.",
+          "resolutionEvidence": [
+            "p-658f675f0604877cbfd5d809",
+            "p-6fdc9ccd29811a01a3e27779",
+            "p-ffd948d6158d0332701825ef",
+            "p-7eb190e7f6197759aa74b6eb",
+            "p-0da2f6f67fb7892c56a8fec4",
+            "p-268019894298f50be906d796",
+            "p-1ab5f0f7007b6d3d68729500",
+            "p-4f3d727ac83799fa19238233",
+            "p-0c660e7e7afb3466975fd4d1",
+            "p-401b595ef3b88c025d36ff32",
+            "p-270644a46b7c5996a2bad960",
+            "p-7b5f47f5aa1eeaadc206f250"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "The record combines disease eligibility, application and evidence requirements, periodic compensation, mesothelioma capital, survivors' capital, funeral expenses and appeal. These have distinct actors, events, entitlement tests and temporal anchors.",
+          "id": "f6",
+          "path": "/action",
+          "proposedCorrection": "Split each entitlement and procedural requirement; retain explicit links to shared disease and exposure eligibility.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into diseases, proof, application and decision, monthly allowance, capital for mesothelioma, medical costs, help by another person, capital for survivors, funeral costs, and appeal.",
+          "resolutionEvidence": [
+            "p-658f675f0604877cbfd5d809",
+            "p-6fdc9ccd29811a01a3e27779",
+            "p-ffd948d6158d0332701825ef",
+            "p-7eb190e7f6197759aa74b6eb",
+            "p-0da2f6f67fb7892c56a8fec4",
+            "p-268019894298f50be906d796",
+            "p-1ab5f0f7007b6d3d68729500",
+            "p-4f3d727ac83799fa19238233",
+            "p-0c660e7e7afb3466975fd4d1",
+            "p-401b595ef3b88c025d36ff32",
+            "p-270644a46b7c5996a2bad960",
+            "p-7b5f47f5aa1eeaadc206f250"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "explanation": "Article 119 §2 requires Fedris exposure or diagnostic criteria except for mesothelioma; Article 118 points 4° and 5° include a specific occupational-disease-style exposure presumption. Other diseases designated by royal decree require proof of a decisive asbestos relationship. Generic Belgian exposure is not the complete eligibility test.",
+          "id": "f7",
+          "path": "/conditions",
+          "proposedCorrection": "Represent the disease-specific evidence criteria and presumption; verify applicable implementing criteria.",
+          "resolution": "BOUNDED",
+          "severity": "MAJOR",
+          "resolutionNote": "The diseases, the rule on similar exposure, the decisive cause for designated diseases, the proof criteria and the conditions for funeral costs are stated with quotations. Whether the exposure rule covers ovarian cancer stays UNKNOWN because the archived language versions differ. The criteria set by Fedris stay UNKNOWN. The implementing criteria could not be verified.",
+          "resolutionEvidence": [
+            "p-658f675f0604877cbfd5d809",
+            "p-6fdc9ccd29811a01a3e27779",
+            "p-ffd948d6158d0332701825ef",
+            "p-7eb190e7f6197759aa74b6eb",
+            "p-0da2f6f67fb7892c56a8fec4",
+            "p-268019894298f50be906d796",
+            "p-1ab5f0f7007b6d3d68729500",
+            "p-4f3d727ac83799fa19238233",
+            "p-0c660e7e7afb3466975fd4d1",
+            "p-401b595ef3b88c025d36ff32",
+            "p-270644a46b7c5996a2bad960",
+            "p-7b5f47f5aa1eeaadc206f250"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "explanation": "Funeral costs are paid only if the victim dies as a result of the disease, only to the person who bore them, and only if no funeral compensation was granted under the coordinated occupational diseases laws or the Act of 3 July 1967. The record states a refund up to EUR 1,000 without these conditions.",
+          "id": "f8",
+          "path": "/action/text",
+          "proposedCorrection": "Add the three conditions with quotations from art. 120, § 3.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The diseases, the rule on similar exposure, the decisive cause for designated diseases, the proof criteria and the conditions for funeral costs are stated with quotations. Whether the exposure rule covers ovarian cancer stays UNKNOWN because the archived language versions differ. The criteria set by Fedris stay UNKNOWN.",
+          "resolutionEvidence": [
+            "p-658f675f0604877cbfd5d809",
+            "p-6fdc9ccd29811a01a3e27779",
+            "p-ffd948d6158d0332701825ef",
+            "p-7eb190e7f6197759aa74b6eb",
+            "p-0da2f6f67fb7892c56a8fec4",
+            "p-268019894298f50be906d796",
+            "p-1ab5f0f7007b6d3d68729500",
+            "p-4f3d727ac83799fa19238233",
+            "p-0c660e7e7afb3466975fd4d1",
+            "p-401b595ef3b88c025d36ff32",
+            "p-270644a46b7c5996a2bad960",
+            "p-7b5f47f5aa1eeaadc206f250"
+          ]
+        },
+        {
+          "code": "QUANTITY",
+          "explanation": "Article 120 section 4 indexes benefits under sections 1-3. EUR 10000 and EUR 1000 are statutory base figures, not verified present amounts; article 121 separately distinguishes cumulation/reduction by disease.",
+          "id": "f9",
+          "path": "/quantities/0",
+          "proposedCorrection": "Separate the base figures from effective indexed amounts and link implementing and cumulation rules. Do not treat the archived limitation about a missing decree as verified without checking the archive.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The amounts are marked as stated in the Act or the royal decree and before indexation. The amounts payable today stay UNKNOWN. The amounts of the royal decree of 11 May 2007, which is archived, are stated. Reduction and cumulation are in separate records on art. 121.",
+          "resolutionEvidence": [
+            "p-658f675f0604877cbfd5d809",
+            "p-6fdc9ccd29811a01a3e27779",
+            "p-ffd948d6158d0332701825ef",
+            "p-7eb190e7f6197759aa74b6eb",
+            "p-0da2f6f67fb7892c56a8fec4",
+            "p-268019894298f50be906d796",
+            "p-1ab5f0f7007b6d3d68729500",
+            "p-4f3d727ac83799fa19238233",
+            "p-0c660e7e7afb3466975fd4d1",
+            "p-401b595ef3b88c025d36ff32",
+            "p-270644a46b7c5996a2bad960",
+            "p-7b5f47f5aa1eeaadc206f250"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "explanation": "Article 120 §4 indexes benefits under §§1–3; the 10,000 EUR capital and 1,000 EUR funeral-cost ceiling are statutory nominal amounts, not established current payable amounts. Paragraph 1 also creates qualifying medical-cost reimbursement and additional personal-assistance compensation omitted from this broad benefit summary.",
+          "id": "f10",
+          "path": "/quantities",
+          "proposedCorrection": "Distinguish nominal and indexed amounts and separately cover medical-cost and personal-assistance benefits with their conditions. Verify royal decrees and later amendments.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Medical costs and help by another person have their own records with their conditions. The amounts are marked as before indexation.",
+          "resolutionEvidence": [
+            "p-658f675f0604877cbfd5d809",
+            "p-6fdc9ccd29811a01a3e27779",
+            "p-ffd948d6158d0332701825ef",
+            "p-7eb190e7f6197759aa74b6eb",
+            "p-0da2f6f67fb7892c56a8fec4",
+            "p-268019894298f50be906d796",
+            "p-1ab5f0f7007b6d3d68729500",
+            "p-4f3d727ac83799fa19238233",
+            "p-0c660e7e7afb3466975fd4d1",
+            "p-401b595ef3b88c025d36ff32",
+            "p-270644a46b7c5996a2bad960",
+            "p-7b5f47f5aa1eeaadc206f250"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "The record combines at least five separate rules: who is entitled and what must be proved (arts. 118-119), the monthly allowance and its start (art. 120, § 1), the one-off capital for mesothelioma, the capital for survivors (art. 120, § 2), the funeral costs (art. 120, § 3) and the appeal (art. 124). They have different beneficiaries, triggers, amounts and time limits.",
+          "id": "f11",
+          "path": "/title",
+          "proposedCorrection": "Split along these rules.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into diseases, proof, application and decision, monthly allowance, capital for mesothelioma, medical costs, help by another person, capital for survivors, funeral costs, and appeal.",
+          "resolutionEvidence": [
+            "p-658f675f0604877cbfd5d809",
+            "p-6fdc9ccd29811a01a3e27779",
+            "p-ffd948d6158d0332701825ef",
+            "p-7eb190e7f6197759aa74b6eb",
+            "p-0da2f6f67fb7892c56a8fec4",
+            "p-268019894298f50be906d796",
+            "p-1ab5f0f7007b6d3d68729500",
+            "p-4f3d727ac83799fa19238233",
+            "p-0c660e7e7afb3466975fd4d1",
+            "p-401b595ef3b88c025d36ff32",
+            "p-270644a46b7c5996a2bad960",
+            "p-7b5f47f5aa1eeaadc206f250"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-39379c05d5e325b280478863",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fdc9ccd29811a01a3e27779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5b33c7758c2bc53eba3362a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03792bb698542c5cca248282",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd8e00660d3be5c3fae0beae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffd948d6158d0332701825ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-658f675f0604877cbfd5d809",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eb190e7f6197759aa74b6eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0da2f6f67fb7892c56a8fec4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-268019894298f50be906d796",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ab5f0f7007b6d3d68729500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f3d727ac83799fa19238233",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c660e7e7afb3466975fd4d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-401b595ef3b88c025d36ff32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-270644a46b7c5996a2bad960",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b5f47f5aa1eeaadc206f250",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2659566c8b1d5f888d5e6a1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e6cf0d41614a816a4acd62e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7799fb00585e1f50f43c0fec",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Act of 14 June 2022, art. 2, Gazette text in both languages",
+        "Amendments after the archived Justel text (updated to 4 June 2024)",
+        "Authentic Act 5 May 2019 arts. 3-5, 14 June 2022 and subsequent amendments; full indexed amount and implementing RD 11 May 2007 binding and current consolidated version.",
+        "Authentic post-4 June 2024 consolidation and subsequent amendments; indexed amounts and official applicability at the claim date",
+        "Corpus-wide duplicate check",
+        "Corpus-wide semantic comparison",
+        "Corpus-wide semantic duplicate and overlap review.",
+        "Facts of a concrete scenario",
+        "Full authentic Gazette amendment and commencement chain, omitted material context, current force and corpus-wide uniqueness not exhaustively independently verified.",
+        "Full corpus canonical comparison not completed.",
+        "Full source/version chain for capital, survivors and health-cost rules; no claim-specific eligibility determination",
+        "Implementing royal decrees for benefit amounts, eligibility criteria, survivors and indexation; legislative updates after archived consolidation of 4 June 2024; exact transitional applicability.",
+        "Official indexed amounts of the Asbestos Fund benefits",
+        "Royal decrees on amounts, exposure and diagnostic criteria, claims and reduction; current indexed figures; authentic amendments after the 2024 archive and current beneficiary rules."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: programme-act-2006-12-27 (p-39379c05d5e325b280478863, p-6fdc9ccd29811a01a3e27779, p-e5b33c7758c2bc53eba3362a, p-03792bb698542c5cca248282, p-dd8e00660d3be5c3fae0beae, p-ffd948d6158d0332701825ef); programme-act-2006-12-27-fr (p-658f675f0604877cbfd5d809, p-7eb190e7f6197759aa74b6eb, p-1ab5f0f7007b6d3d68729500, p-270644a46b7c5996a2bad960, p-7799fb00585e1f50f43c0fec); asbestos-fund-royal-decree-2007-05-11 (p-0da2f6f67fb7892c56a8fec4, p-268019894298f50be906d796, p-4f3d727ac83799fa19238233, p-0c660e7e7afb3466975fd4d1, p-401b595ef3b88c025d36ff32, p-7b5f47f5aa1eeaadc206f250, p-2659566c8b1d5f888d5e6a1a, p-3e6cf0d41614a816a4acd62e). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "successorIds": [
+        "lk-6b377f42-77a7-401e-ba73-9e498a9c79db",
+        "lk-262168ae-d4cf-47a8-8c10-73ed74866923",
+        "lk-c336d464-4471-42b8-a5e7-328282b44da8",
+        "lk-f18e0634-1616-4d0c-bbb7-443161b8b85e",
+        "lk-be427032-f549-424d-9f6b-2188cb090e02",
+        "lk-eb770599-e4c1-4237-a34b-3bfc9f8536b1",
+        "lk-49b60ea9-4978-46ac-987a-26d07ca4079d",
+        "lk-746483ae-48dd-404b-b05a-cfb626d20046",
+        "lk-7fe76d2f-03fd-4d29-8414-08f922582825",
+        "lk-d104bdad-d179-4729-b61e-09ba3063f39e"
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-0b606eb3b15b24cef8a0d39ee837dab9132ec9b717ae65602153f9ecefda46f6",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-362797374e596a1f6d0ce28d-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+          "originResultSha256": "79cb96c5c9a0238d826d3a099ac54fa9116e262677a88fdf7f1632a4603b51e8",
+          "originFindingId": "f3",
+          "originFindingSha256": "6a891bc88e4caa1b58fee746ee74e1e3775f9da351438fae15271c58d91100e8",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-1a1326396b1879e95e80a5fa42fc71ef2b10faa6349bccf3ac16d7c20d0c129e",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+          "originResultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+          "originFindingId": "f1",
+          "originFindingSha256": "b892add47b23f47c44f961886f001f7c0de587edaca97e78647335055699ea09",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-2856908c8a3c4b95c1ec3eeae0ac87b30cc8857a0a51835834b6d3d07e16a231",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+          "originResultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+          "originFindingId": "f3",
+          "originFindingSha256": "bc59a5153a483f9ffebe53b8aa1a9a958d2e51c912d1c6bb869dab1b2e021fba",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-6599aafb7dc2fcf0799243bb81896d630f6d0401dfd6cb744d99c572d2795e97",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-f2a31871ff8242829ecc402d-INITIAL_REVIEW-opus-20261223-rv279b.json",
+          "originResultSha256": "d84024310c4f4bdc4e8110967820b7b48b78bbb3c963085571bd16c5b5a62b31",
+          "originFindingId": "f3",
+          "originFindingSha256": "71647b377a5b9f09aebbdb5da09e9a2ee523e583c2a16d800c94889aa19198f8",
+          "improvementFindingId": "f4"
+        },
+        {
+          "observationId": "lf-67add7eed25af1d0b4f29a46aac3ddb6f530d7b0cb5d27a90ef47f10b2cb2825",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-f2a31871ff8242829ecc402d-INITIAL_REVIEW-opus-20261223-rv279b.json",
+          "originResultSha256": "d84024310c4f4bdc4e8110967820b7b48b78bbb3c963085571bd16c5b5a62b31",
+          "originFindingId": "f4",
+          "originFindingSha256": "ef2bb5af7506a38106d04ce95ed810d38b1ff5257a9477c939d49f80f9e78838",
+          "improvementFindingId": "f5"
+        },
+        {
+          "observationId": "lf-7ee54e73dc7f051abf8e5bd1c0d4eb5052f305665c29fac1b5d379b833db5f70",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-362797374e596a1f6d0ce28d-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+          "originResultSha256": "79cb96c5c9a0238d826d3a099ac54fa9116e262677a88fdf7f1632a4603b51e8",
+          "originFindingId": "f1",
+          "originFindingSha256": "7111bcfb0959019386c4cf3fb4c684397a5d365daede9ffca7fa69e0fd1b83f8",
+          "improvementFindingId": "f6"
+        },
+        {
+          "observationId": "lf-b437e9191e6d89ae93554211e1c5f31843f39539feb8bed59253be7ad88ff029",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-362797374e596a1f6d0ce28d-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+          "originResultSha256": "79cb96c5c9a0238d826d3a099ac54fa9116e262677a88fdf7f1632a4603b51e8",
+          "originFindingId": "f2",
+          "originFindingSha256": "9d7a447e1135d0dad67e47b33fc5c541f63fd4de68d33baaca8ae78478a82575",
+          "improvementFindingId": "f7"
+        },
+        {
+          "observationId": "lf-c8e5750900ef82cca0aae8c5c92824d0a7d2904d591f942e321669079a763a80",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-f2a31871ff8242829ecc402d-INITIAL_REVIEW-opus-20261223-rv279b.json",
+          "originResultSha256": "d84024310c4f4bdc4e8110967820b7b48b78bbb3c963085571bd16c5b5a62b31",
+          "originFindingId": "f2",
+          "originFindingSha256": "90b2f074ae1043f1313005e69c4858f407da1d229899e22c85056b97a81f33ba",
+          "improvementFindingId": "f8"
+        },
+        {
+          "observationId": "lf-cb7e68249aed745e72cce19eb91bb354fbf51ef56d0bb0cac1b33522231065de",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+          "originResultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+          "originFindingId": "f2",
+          "originFindingSha256": "53cb0b386b25bd74d542d435008b33d1c24c352e5834bd24584833d189b800be",
+          "improvementFindingId": "f9"
+        },
+        {
+          "observationId": "lf-cc8914a64409f7d04b96aa900bf823415e1723ec2daa2396ba14260b06474f69",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-362797374e596a1f6d0ce28d-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+          "originResultSha256": "79cb96c5c9a0238d826d3a099ac54fa9116e262677a88fdf7f1632a4603b51e8",
+          "originFindingId": "f4",
+          "originFindingSha256": "fb64d9b30eda2009771aac9f7ee26ddd5cecc2b20c305e49c38eb36a12471aad",
+          "improvementFindingId": "f10"
+        },
+        {
+          "observationId": "lf-e0f589b4f6573c63e1f87435ca77f8431693c8dffec40542381e955fbd9af3ce",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-f2a31871ff8242829ecc402d-INITIAL_REVIEW-opus-20261223-rv279b.json",
+          "originResultSha256": "d84024310c4f4bdc4e8110967820b7b48b78bbb3c963085571bd16c5b5a62b31",
+          "originFindingId": "f1",
+          "originFindingSha256": "b9714382dd9ee79d90bbe8a8fd937bc359e644a108b05cd8008ef5b664abbcd2",
+          "improvementFindingId": "f11"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c76a76de-f1ba-43c6-a357-aa779370d306",
+      "inputSha256": "cfe9045c3e1511e1a077a71b41e35441f439fc847e60f95f7b4d51011b3e28d6",
+      "outputSha256": "af05f84a41f59ee682e05297cda3fe503bce5eb8146944388b120a85a8132118",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "explanation": "Two articles with different addressees and effects are combined. Art. 121 governs what the Asbestos Fund pays when the victim also receives other compensation. Art. 122 tells institutions that grant means-tested benefits to disregard the Fund's payment.",
+          "id": "f1",
+          "path": "/title",
+          "proposedCorrection": "Make one record for art. 121 and one for art. 122.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into the full combination for mesothelioma, the reduction for the other diseases, and the disregard as income with the full range of incomes in art. 122. The calculation follows art. 11 of the royal decree.",
+          "resolutionEvidence": [
+            "p-0c5e6089e2a9b7d9eb7f2000",
+            "p-ffd948d6158d0332701825ef",
+            "p-eadff31b9fbc53e2b2e0d518",
+            "p-658f675f0604877cbfd5d809",
+            "p-3cfb19c555473f239bd16bd4",
+            "p-f75d55c62e8e2b079e2777b1"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "explanation": "Article 121 expressly excludes reimbursement of healthcare expenses from the compensation that triggers the percentage reduction for non-mesothelioma diseases. The proposition's generic same-condition compensation wording omits this exclusion. The occupational disease and work accident references are specific statutory regimes, not every possible compensation arrangement.",
+          "id": "f2",
+          "path": "/conditions",
+          "proposedCorrection": "Preserve the healthcare-expense exclusion and identify the enumerated compensation regimes; do not infer a reduction from unrelated compensation.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The exclusion of refunded health care is stated as an exception with a quotation, and the four headings of art. 121 are listed.",
+          "resolutionEvidence": [
+            "p-0c5e6089e2a9b7d9eb7f2000",
+            "p-ffd948d6158d0332701825ef",
+            "p-eadff31b9fbc53e2b2e0d518",
+            "p-658f675f0604877cbfd5d809",
+            "p-3cfb19c555473f239bd16bd4",
+            "p-f75d55c62e8e2b079e2777b1"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "explanation": "Compensation that consists of reimbursed health care does not trigger the reduction (\"uitgezonderd deze die op de terugbetaling van gezondheidszorgen betrekking hebben\"). The record leaves out this exception, so reimbursed health care under the listed schemes would wrongly appear to reduce the payment.",
+          "id": "f3",
+          "path": "/conditions/0",
+          "proposedCorrection": "Add the exception and quote it.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISREAD_TEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The exclusion of refunded health care is stated as an exception with a quotation, and the four headings of art. 121 are listed.",
+          "resolutionEvidence": [
+            "p-0c5e6089e2a9b7d9eb7f2000",
+            "p-ffd948d6158d0332701825ef",
+            "p-eadff31b9fbc53e2b2e0d518",
+            "p-658f675f0604877cbfd5d809",
+            "p-3cfb19c555473f239bd16bd4",
+            "p-f75d55c62e8e2b079e2777b1"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "Full mesothelioma cumulation, non-mesothelioma reduction and Article 122 income disregard have different legal tests and administrative actors. Article 122 covers means-tested benefits based on income of the beneficiary, partner, cohabitant, household or dependent.",
+          "id": "f4",
+          "path": "/action",
+          "proposedCorrection": "Split cumulation, reduction and income-disregard provisions; preserve the full statutory income scope and verify the delegated calculation method.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into the full combination for mesothelioma, the reduction for the other diseases, and the disregard as income with the full range of incomes in art. 122. The calculation follows art. 11 of the royal decree.",
+          "resolutionEvidence": [
+            "p-0c5e6089e2a9b7d9eb7f2000",
+            "p-ffd948d6158d0332701825ef",
+            "p-eadff31b9fbc53e2b2e0d518",
+            "p-658f675f0604877cbfd5d809",
+            "p-3cfb19c555473f239bd16bd4",
+            "p-f75d55c62e8e2b079e2777b1"
+          ]
+        },
+        {
+          "code": "QUANTITY",
+          "explanation": "The reduction rate is the main amount of this financial rule and is left open because the royal decree is \"not archived\". The decree of 11 May 2007 is archived (asbestos-fund-royal-decree-2007-05-11): art. 11 sets a flat-rate reduction of 50% of the monthly allowance of art. 10, 2° when it coincides with compensation for the same condition under art. 121, second paragraph.",
+          "id": "f5",
+          "path": "/quantities/0",
+          "proposedCorrection": "Add the 50% rate and its base, cite art. 11 and remove the limitation.",
+          "resolution": "RESOLVED",
+          "rootCause": "STALE_NOTE",
+          "severity": "MAJOR",
+          "resolutionNote": "The rate of 50% and its base are stated with a quotation of art. 11 of the royal decree of 11 May 2007.",
+          "resolutionEvidence": [
+            "p-0c5e6089e2a9b7d9eb7f2000",
+            "p-ffd948d6158d0332701825ef",
+            "p-eadff31b9fbc53e2b2e0d518",
+            "p-658f675f0604877cbfd5d809",
+            "p-3cfb19c555473f239bd16bd4",
+            "p-f75d55c62e8e2b079e2777b1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-67449a80ee99bd5ed5fc619f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f75d55c62e8e2b079e2777b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c5e6089e2a9b7d9eb7f2000",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffd948d6158d0332701825ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eadff31b9fbc53e2b2e0d518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-658f675f0604877cbfd5d809",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cfb19c555473f239bd16bd4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments after the archived Justel texts (Act updated to 4 June 2024, royal decree to 20 February 2023)",
+        "Authentic current versions and post-archive amendments of Act and RD, plus claim-specific compensation facts",
+        "Corpus-wide duplicate check",
+        "Corpus-wide semantic comparison",
+        "Current royal decree governing the flat-rate reduction, current amendment chain after June 2024, and exact statutory compensation regime scope.",
+        "Facts of a concrete scenario",
+        "Full authentic Gazette amendment and commencement chain, omitted material context, current force and corpus-wide uniqueness not exhaustively independently verified.",
+        "Full corpus canonical comparison not completed.",
+        "Royal decree governing calculation of Article 121 reduction; amendments after 4 June 2024 and applicable transition; full Article 125 cross-reference verification for civil claims."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: programme-act-2006-12-27 (p-67449a80ee99bd5ed5fc619f, p-f75d55c62e8e2b079e2777b1, p-ffd948d6158d0332701825ef); programme-act-2006-12-27-fr (p-0c5e6089e2a9b7d9eb7f2000, p-658f675f0604877cbfd5d809, p-3cfb19c555473f239bd16bd4); asbestos-fund-royal-decree-2007-05-11 (p-eadff31b9fbc53e2b2e0d518). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+      "successorIds": [
+        "lk-19248318-85b3-4c14-b4ed-e8bcdcaa0bb7",
+        "lk-aef883bd-95c8-4e84-b6d4-c111b599fec6",
+        "lk-ef18e885-c99e-4bad-906d-94cae327b590"
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-305fee6262c105633ce5939fde1728f4a1e263a7c5873fb3cf3a40b4812d24be",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-f2a31871ff8242829ecc402d-INITIAL_REVIEW-opus-20261223-rv279b.json",
+          "originResultSha256": "d84024310c4f4bdc4e8110967820b7b48b78bbb3c963085571bd16c5b5a62b31",
+          "originFindingId": "f1",
+          "originFindingSha256": "1ca7bf378c346416fc9df3e594ed5f3aea2937056b58a96ef8893fc370c88b1e",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-3d58bf5df87c9139bfcdbd3eeddae8fdc99226e76fd96f5d4846d0c15b971032",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-362797374e596a1f6d0ce28d-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+          "originResultSha256": "79cb96c5c9a0238d826d3a099ac54fa9116e262677a88fdf7f1632a4603b51e8",
+          "originFindingId": "f1",
+          "originFindingSha256": "fc83180e6b74bb4d0f6d98374e411ef4fff8b6c4514983d1061324f166c08a72",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-5ee1ac378cc70a9a2ceda94f5398ddc5baf43aabf98b3fdae5179dda67acff27",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-f2a31871ff8242829ecc402d-INITIAL_REVIEW-opus-20261223-rv279b.json",
+          "originResultSha256": "d84024310c4f4bdc4e8110967820b7b48b78bbb3c963085571bd16c5b5a62b31",
+          "originFindingId": "f2",
+          "originFindingSha256": "8e987a9a0e10b916207034359502e6c3cd2c9e7e2945887ee67cb05d5101c943",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-62bf9d5fc2161d9df3a27e5d17bce58dfd6d0adca9db5786c50c5f596ac451e2",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-362797374e596a1f6d0ce28d-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+          "originResultSha256": "79cb96c5c9a0238d826d3a099ac54fa9116e262677a88fdf7f1632a4603b51e8",
+          "originFindingId": "f2",
+          "originFindingSha256": "13c7c82ccdbbdf7e4141b64e267957d0d0d602ad5dbac914dc2d2ab83c8a1438",
+          "improvementFindingId": "f4"
+        },
+        {
+          "observationId": "lf-f41a1f6aaa7db5edb06fd22322629ab93ce3bcc9555551620b83422f54acc3b3",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-f2a31871ff8242829ecc402d-INITIAL_REVIEW-opus-20261223-rv279b.json",
+          "originResultSha256": "d84024310c4f4bdc4e8110967820b7b48b78bbb3c963085571bd16c5b5a62b31",
+          "originFindingId": "f3",
+          "originFindingSha256": "95a7f5433b3a9b456dd94f9654144d584c67fa26f5060c5dd5c0d9bb65846120",
+          "improvementFindingId": "f5"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "Factory validate.proposition (schema, evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "fr-bdaf106e-0db3-44f5-8258-119b272209c2, fr-2a7534f2-8d16-4582-9412-2f6efde6ddac; all 32 records of this package valid"
+    },
+    {
+      "command": "Factory validate.proposition (graph)",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "fr-bdaf106e-0db3-44f5-8258-119b272209c2, fr-2a7534f2-8d16-4582-9412-2f6efde6ddac; all 32 records of this package valid"
+    },
+    {
+      "command": "Factory validate.history",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-367ca2a7-61c7-4c55-b127-990ce10a3300, fr-4f668a0b-693c-4486-ada5-3b051713b37e; all 32 records of this package valid"
+    }
+  ],
+  "notes": "Corrections by a session that wrote these revisions and may not review them.",
+  "remediationClaim": {
+    "fence": 1222,
+    "findingTargetsSha256": "4f610b1fb71d13948eb4524f851cbc71a48e0827f5d34e4c123a65f683ce30f9"
+  }
+}

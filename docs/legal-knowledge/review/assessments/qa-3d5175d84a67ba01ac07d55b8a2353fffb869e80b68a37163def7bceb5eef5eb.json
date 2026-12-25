@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-e6e9eb9e-04fc-41eb-96ba-79548482bd24",
+  "propositionDigest": "0a82d2c9ac3bc3900d3be795a2f066fd65f9f4bbe802053a60ad08dc128b8ee1",
+  "digestVersion": "2",
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-24",
+  "reviewerSession": "claude-20261224-rv365b",
+  "lifecycleStage": "REASSESSMENT",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "dimensions": {
+    "correctness": {
+      "value": "CORRECT",
+      "rationale": "Categories, data subjects, controller and the power of the Government match § 2.",
+      "reviewedScope": "Energiedecreet art. 12.7.1 and decree of 17 December 2021 arts. 16 and 24",
+      "evidenceRefs": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The retention rule of § 4 is not mentioned.",
+      "reviewedScope": "Energiedecreet art. 12.7.1 and decree of 17 December 2021 arts. 16 and 24",
+      "evidenceRefs": ["p-979b9656f610f671e1ea23e7"],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The quotations are the full text of § 2.",
+      "reviewedScope": "Energiedecreet art. 12.7.1 and decree of 17 December 2021 arts. 16 and 24",
+      "evidenceRefs": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11"],
+      "missingSources": []
+    },
+    "atomicity": {
+      "value": "COMPOUND",
+      "rationale": "Four linked statements about one platform.",
+      "reviewedScope": "Energiedecreet art. 12.7.1 and decree of 17 December 2021 arts. 16 and 24",
+      "evidenceRefs": ["e1", "e5", "e6", "e11"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "All categories and groups are listed.",
+      "reviewedScope": "Energiedecreet art. 12.7.1 and decree of 17 December 2021 arts. 16 and 24",
+      "evidenceRefs": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "Art. 16 of the archived decree of 17 December 2021 inserted the article, in force since 21 March 2022, and the later archived consolidated text still has it unchanged.",
+      "reviewedScope": "Energiedecreet art. 12.7.1 and decree of 17 December 2021 arts. 16 and 24",
+      "evidenceRefs": ["e1", "p-ecf7a5733f5a81c0974f696b", "p-fff24569c72a9cdd62ed5752"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "A search of the corpus on the cited passages and articles found no other record that states this rule.",
+      "reviewedScope": "Energiedecreet art. 12.7.1 and decree of 17 December 2021 arts. 16 and 24",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "VERIFIED",
+      "rationale": "VEKA processes the data; contractors involved in the building process are named as data subjects.",
+      "reviewedScope": "Energiedecreet art. 12.7.1 and decree of 17 December 2021 arts. 16 and 24",
+      "evidenceRefs": ["e1"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "VEKA",
+        "jurisdiction": "BE-VLG",
+        "facts": ["Data on a building, dwelling or premium are in the energy data platform"]
+      }
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "INDIRECT",
+      "rationale": "Contractors and installers are named as persons whose data are processed; the article gives them no duty or access.",
+      "reviewedScope": "Belgian construction company active in Flanders",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "NON_ATOMIC"
+    },
+    {
+      "findingId": "f3",
+      "subcode": "INCORRECT_SCOPE"
+    }
+  ],
+  "resultReference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json",
+  "resultSha256": "67440c60c969f0c952b6fb260201a781814dba490d6af55e31ba7c6cb164c5e1",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+    "be-2023047706-gazette-article": "92a8dc605e9cc2fc3e5113011f6f8638b40ccfa2a9edac8abcadbd088454fb7c",
+    "flemish-energy-amending-decree-2021-12-17-codex": "dee294dd7ff6ebcaed23ba8bb5e897cf3ce4e0e10248b71c9c8c5f30cf02a499",
+    "flemish-energy-decree-2010": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+    "flemish-energy-decree-2010-codex-2027-01-07": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+    "flemish-energy-premiums-amendment-ministerial-decree-2022-06-29": "1ac80faf9713e797fb43f16fee02733aaacd5a2723763735aae372204724bbb5",
+    "flemish-single-desk-premiums-decree-2022-02-04": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+  }
+}

@@ -330,6 +330,18 @@ const REFUSALS = [
         </ul>
       </section>
 
+      <!-- Reminders, not checks (ADR 0038, amendment of 24 December 2026): Flie does not record why
+        an agency worker is asked for, nor a collective dismissal. -->
+      <section class="card" aria-labelledby="agency-limits-heading" data-agency-limits>
+        <h2 id="agency-limits-heading">{{ i18n.t('agency.limits') }}</h2>
+        <ul class="small">
+          @for (limit of limits; track limit) {
+            <li>{{ i18n.t(limit) }}</li>
+          }
+        </ul>
+        <p class="small muted">{{ i18n.t('agency.limits.source') }}</p>
+      </section>
+
       <p class="small muted">{{ i18n.t('agency.notes') }}</p>
       <!-- Guidance, not a rule (ADR 0038, amendment of 3 December 2026). -->
       <p class="small muted">
@@ -345,6 +357,17 @@ export class AgencyInvoices implements OnInit {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
+  protected readonly limits: readonly MessageKey[] = [
+    'agency.limits.cases',
+    'agency.limits.union',
+    'agency.limits.agency',
+    'agency.limits.unemployment',
+    'agency.limits.dismissal',
+    'agency.limits.former',
+    'agency.limits.length',
+    'agency.limits.user',
+    'agency.limits.sanction',
+  ];
   protected readonly chainSource = AGENCY_SUBCONTRACTOR_SOURCE;
 
   /** A link may name the week (?week=YYYY-MM-DD); any day is moved to its Monday. */

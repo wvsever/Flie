@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-66e737ce-dd61-432f-b032-524683e3a5c8",
   "kind": "obligation",
   "title": "A direct debit requires a mandate expressly agreed and signed by the payer, referring to the underlying contract, with a copy on a durable medium for the payer and prior notice of an undetermined amount or date; either party may cancel it at any time (Code of Economic Law art. VII.33)",
@@ -95,6 +95,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "in het geheel of ten dele niet van toepassing zijn"
+    },
+    {
+      "id": "e10",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-564b34bea26c0d4c84c1fc16",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<W 2018-07-19/09, art. 10, 063; Inwerkingtreding : 09-08-2018>"
     }
   ],
   "actor": {
@@ -133,14 +143,18 @@
       "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "29b8c0730adf38c59473d0ae5b262d8c031fac0231c6d57518cfc25d372ef8ee",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. VII.33 and VII.29 read in full; the mandate conditions, the copy, the prior notice and the right to cancel match, and the non-consumer derogation is quoted. It applies to a company that collects customer invoices by direct debit."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2018-08-09",
+      "evidenceIds": ["e10"],
+      "note": "Start of the wording quoted in this record: the latest start date that the cited texts show for the quoted parts of Art. VII.33, Art. VII.29. An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

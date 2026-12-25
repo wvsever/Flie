@@ -1,0 +1,234 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dcf5d1d3d62ebe29f0d8c204",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-fr217c"
+  },
+  "baseCommit": "e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+  "startedAt": "2026-12-24T20:04:35Z",
+  "completedAt": "2026-12-24T20:08:40Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "sourceSha256": "1ec05cabf3b4af950d93ccdc25b00e776f7eeb48bb448ea70ae8bff09ae3200f"
+    },
+    {
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "sourceSha256": "7aefafd78a51f7c08fdc6587316edffe953f004e4f39daf3ba52317037939d8a"
+    },
+    {
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "sourceSha256": "2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53"
+    },
+    {
+      "sourceId": "plant-protection-sustainable-use-royal-decree-2013-03-19",
+      "sourceSha256": "4ea7f5119683aabc47593766e944767f9b91450834105dabebbcc9ff6a709161"
+    }
+  ],
+  "assigned": ["lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9"],
+  "items": [
+    {
+      "propositionId": "lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9",
+      "inputSha256": "7d3131486ea0dba7c85ee0c6985622028239ca454ae965139e313d60fddf2597",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "evidenceIds": ["e2", "e3"],
+          "explanation": "The date is right: art. 26 of the ordinance leaves the commencement of arts. 13 to 16 to the Government, art. 20 of the decree ties it to the decree's own date, and Justel gives 19 May 2017, the tenth day after publication on 9 May 2017. The record states this only as text; it has no structured legalValidity start date and does not cite art. 26.",
+          "proposedCorrection": "At a next revision, record applicationFrom 2017-05-19 in legalValidity and cite ordinance art. 26 (p-4299080add5173e6187c5818, p-3ced0e3f30a1d7375d8e15a5).",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "explanation": "The note 'The French text was not compared' is true of the ordinance, but the bilingual Gazette of 9 May 2017 archived as flemish-lez-annex-gazette-2017-05-09 prints the decree. Its French arts. 3, § 1, 7 and 20 agree with the Dutch text on every point this record states. The note 'not yet independently reviewed' will also become out of date.",
+          "proposedCorrection": "At a next revision, say that the decree's French text was compared in the Gazette of 9 May 2017 and that the ordinance's was not.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9406d15d23043023038ec0c3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Ordinance art. 14, § 2: retake only after regularly following the art. 15 training."
+        },
+        {
+          "passageId": "p-c69e80e0b357dccf5427faa9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Decree art. 3, § 1: the two alternative admission routes."
+        },
+        {
+          "passageId": "p-8eb81eccb9cea10ef83fe3c7",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Decree art. 7: certificate, attendance, 3 years, two attempts."
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Decree art. 20: commencement of ordinance arts. 13 to 16."
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Published 9 May 2017, in force 19 May 2017."
+        },
+        {
+          "passageId": "p-29747dbceda005b4fced097f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Ordinance art. 15: the basic training."
+        },
+        {
+          "passageId": "p-b81bd6728fdef4afde4ea0b3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Ordinance art. 13: knowledge requirement; P2s excepted."
+        },
+        {
+          "passageId": "p-94f415f804cd415240b43158",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Ordinance art. 2: scope."
+        },
+        {
+          "passageId": "p-bf2dd94b6642619e7a4bf07d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Ordinance art. 3: definitions."
+        },
+        {
+          "passageId": "p-0a1f19539edb0305a8de14f4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Ordinance art. 3: definitions, including phytolicence (26°)."
+        },
+        {
+          "passageId": "p-74b40278815c609a3ff994c2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Ordinance art. 16: continuing training, a different rule."
+        },
+        {
+          "passageId": "p-2e55146f8688f0cda92cdeec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Ordinance art. 22: penalties; the only article Justel shows as amended."
+        },
+        {
+          "passageId": "p-4299080add5173e6187c5818",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Ordinance art. 26: arts. 13 to 16 excepted from immediate commencement."
+        },
+        {
+          "passageId": "p-3ced0e3f30a1d7375d8e15a5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Ordinance art. 26 continued: Government sets the date; Justel note 19 May 2017."
+        },
+        {
+          "passageId": "p-ddfa70f6d22737cde85587bb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel amendment list."
+        },
+        {
+          "passageId": "p-74f95e1a9f24d254921c6b0d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree art. 1: definitions of examination, training and certificate."
+        },
+        {
+          "passageId": "p-88df21327b582f3c6df7a416",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree art. 4: pass mark 70 %."
+        },
+        {
+          "passageId": "p-dbe7f72c56ae4fe7edc08d7b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree art. 6: conditions of the basic training."
+        },
+        {
+          "passageId": "p-81bd01c709688749b61ccbf2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree art. 6, last paragraph."
+        },
+        {
+          "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree art. 19: transition concerns continuing training only."
+        },
+        {
+          "passageId": "p-40450270baa224038ede532b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree art. 21 and annex 2, part B: attendance checks."
+        },
+        {
+          "passageId": "p-b8cdc3ef80e723c1b20dc955",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette, art. 3, § 1 in French and Dutch: same two routes."
+        },
+        {
+          "passageId": "p-a6ab8d4e1896a9e6a5f322a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette, art. 7 in French and Dutch: 3 years and two attempts in both."
+        },
+        {
+          "passageId": "p-8c152bc1b139cf6c7dab4fac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette, art. 20 in French and Dutch."
+        },
+        {
+          "passageId": "p-34a0f060d14d5696b9b7cb32",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Royal decree of 19 March 2013, art. 31: parallel federal rule ('slechts opnieuw')."
+        },
+        {
+          "passageId": "p-8500c178114b0084da7cbfeb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Royal decree of 19 March 2013, art. 33: federal basic training."
+        }
+      ],
+      "unreadSources": [
+        "Ordinance of 20 June 2013: French text and authentic Gazette text, not archived; only the Dutch Justel consolidation was read.",
+        "Implementing decrees of the ordinance other than those of 31 March 2017 and 6 June 2024: not archived; only their titles in the archived Justel list were read. None names the decree of 31 March 2017 as amended.",
+        "Amendments published after the archived Justel copies were not searched for; currency beyond those copies stays UNKNOWN."
+      ],
+      "notes": "Independent reading: after a failure, art. 14, § 2 opens a new attempt only after regular completion of the art. 15 training; decree art. 3, § 1 admits either a first attempt without the training or the holder of a valid certificate for the same licence type. These routes are alternatives, so after any failed attempt only the second remains, as the record says. Art. 7 gives the certificate 3 years and two attempts. The limitations rightly present the possible second attempt without new training as a reading, keep further counting of attempts UNKNOWN, and say that nobody is obliged to retake the examination; the wording 'must have followed ... before' states a precondition. The schema indeed has no kind for a permission. Non-triggering scenarios: a first-time candidate without training is admitted under art. 3, § 1, 1°; a P2s applicant is outside this examination (ordinance art. 13, § 1). A holder of a certificate for another licence type, or of an expired one, is not admitted to a retake. The two dependency records were read without their review fields.",
+      "attestation": {
+        "propositionSha256": "7d3131486ea0dba7c85ee0c6985622028239ca454ae965139e313d60fddf2597",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Actor (a natural person who failed the Brussels basic examination), trigger, region and commencement on 19 May 2017 were checked in the archived binding text of ordinance arts. 13 to 15 and 26 and decree arts. 1, 3, 7 and 20. The archived Justel copies show no amendment of these articles. This does not cover changes after those copies and does not establish that any company, site or person is covered.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-d1a9c8d4-876f-458b-b9ab-ce1bf258586d": "b15a1c85df89fec4fee6234ab59f8c19c8ecec9dddee8554b910b54f779fa734",
+        "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a": "3b9c43c3475f56286c2b5fe2e402a1a3f10d8a1457cccd51eadb5e41fa3b6788"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.4
+    }
+  ],
+  "notes": "blind is false as a precaution: the record's own limitations summarise findings an earlier session made on a previous revision. No conclusion on the current digest was seen."
+}

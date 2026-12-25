@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3d963930-5338-4934-a2a7-29c91344ad93",
   "kind": "financial",
   "title": "COBRACE arts. 2.6.2 and 2.6.2/1: for technical installations not classified under the environmental permit ordinance, Brussels Environment fines the person who must meet the EPB requirements for the installation 125 to 25,000 euro (depending on power and gap) where the maintenance or check document under art. 2.2.17 shows a breach of the art. 2.2.15 requirements other than those of art. 2.6.5, g), up to five years after the filing of the document; where the EPB declaration, certificate or check document shows breach of the art. 2.2.28 boiler obligations, the fine is 3,000 to 125,000 euro per boiler placed according to its power, up to five years after the finding",
@@ -104,6 +104,7 @@
     "Extraction anomaly: the archived copy replaces accented letters, ° and § by the replacement character U+FFFD (shown as �); the quotations keep it exactly. Justel amendment markers such as '[3 … ]3' are part of the quoted text.",
     "Who 'must comply' with art. 2.2.28 is not defined in these passages; whether an installer can be fined alongside the owner was not verified.",
     "Art. 2.6.5 (criminal penalties) is now numbered 1° to 18° in this copy, so the reference 'artikel 2.6.5, g)' no longer matches a lettered point; it appears to correspond to 7° (art. 2.2.15 requirements whose breach can cause danger or nuisance to the environment and health), but that was not verified.",
+    "LR5 improvement 2026-12-24: split into lk-8cd56516-3aef-4a13-a258-a199c6866487 (art. 2.6.2) and lk-ae9f10aa-6480-462a-b466-3ed04a0ac1a8 (art. 2.6.2/1); this record keeps its original text, evidence and history and is no longer the current statement. Its second and fourth limitations are stale: the archived file and passages carry the correct accented characters (no U+FFFD), and art. 2.6.5 is numbered 1° to 24°, not 1° to 18°; the successors state this correctly.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -114,14 +115,13 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-4819b631-7f3c-4896-8dbc-69b6f477665c",
-    "propositionSha256": "31fa9526fd7a6fd883d7cd4e75e85ce53c178e65c97a576dffaa0c3826362e7d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): main's exception that art. 2.6.2 does not cover the art. 2.2.15 requirements of art. 2.6.5, g) is quoted (e6), and the limitation on the renumbered art. 2.6.5 is accurate; fines and periods still follow."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two separate fine rules (art. 2.6.2: breach of the art. 2.2.15 requirements shown by the art. 2.2.17 document, 125 to 25,000 euro, five years after filing; art. 2.6.2/1: breach of the art. 2.2.28 boiler obligations, 3,000 to 125,000 euro per boiler, five years after the finding); two Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-e86fde27910cfe02ecc6ddc5) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-8cd56516-3aef-4a13-a258-a199c6866487",
+      "lk-ae9f10aa-6480-462a-b466-3ed04a0ac1a8"
+    ]
   }
 }

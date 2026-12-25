@@ -1,0 +1,496 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1e858cfaa01add3f935b7109",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "b9e05b99d7e3bacb348e29dbc25243de4fa3db5d",
+  "startedAt": "2026-12-24T19:31:15Z",
+  "completedAt": "2026-12-24T19:37:30Z",
+  "assigned": [
+    "lk-4ec02145-37f6-4e98-b314-e0fbd685a999",
+    "lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a",
+    "lk-56143df6-ea03-4c15-8497-a063fcaeabde",
+    "lk-58d38ec8-dd4f-4f4d-9888-b791b7134ad6",
+    "lk-59d74758-68d9-4ad3-b7bd-ac93a79e3d3a",
+    "lk-5fa4d5ba-eaeb-4bc7-a62b-204e5e2e2f9b",
+    "lk-60e6d09b-9478-4269-a4fa-f5815f5f00a9",
+    "lk-6198cbd3-00df-44c5-8244-23f09375d333",
+    "lk-627f89d2-8d75-4af6-98ee-6dcf14602124",
+    "lk-67e6ec08-178c-44ac-92be-b66c99ff6c5a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4ec02145-37f6-4e98-b314-e0fbd685a999",
+      "inputSha256": "cfcfce6bf2b20aa9368c0803475107251ffbbaeeed36bd9e0e5c5a076b25285c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-038f77b021a70c7b45a68ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d5a7db94426f6be2a769d04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b6fd0d3ae6c2299b1d87e95",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "cfcfce6bf2b20aa9368c0803475107251ffbbaeeed36bd9e0e5c5a076b25285c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company acting as EPB declarant (aangifteplichtige) for a Flemish building project is fined on protected volume when a declaration is missing, late or deficient.",
+        "blind": true
+      },
+      "notes": "Verified against Energy Decree annex deel 1 point 1.9 (version 1490045, current, no future version) and its use in art. 13.4.5 (1 euro per m3 protected volume for missing/late declarations) and the art. 1.1.3 14 deg protected-volume definition; wording, order of fallbacks and 10% reduction match."
+    },
+    {
+      "propositionId": "lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a",
+      "inputSha256": "6bc958dea6649db74d32caa76fa744c6181e4f31378871d4e6b217219f3fc018",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 1.1.3 defines the key terms: direct line 26 deg = electricity line of at most 70 kV linking a production installation with a customer; direct pipe 27 deg = gas pipe not forming part of a gas distribution network; own site 30 deg/1 = the cadastral parcel(s) of the same person as owner, emphyteutic holder, surface-right holder or concessionaire. The record leaves these to a limitation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the three definitions to the condition or a definitions note.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3438f2c8ae1829df234f740a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6013fb08782c53bab94bd319",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61e16781b0dd0f7eda93262e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6bc958dea6649db74d32caa76fa744c6181e4f31378871d4e6b217219f3fc018",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may build or operate a direct electricity line or gas pipe crossing its own-site boundary in Flanders and then needs prior VNR authorisation.",
+        "blind": true
+      },
+      "notes": "Verified against art. 4.5.1 par. 2 first sentence (version 1507375 from 2025-01-01, current, no future version). Decision period, refusal grounds and lapse are separate rules (decision period in lk-51db0f17); par. 1 (within own site always allowed) is the contrasting rule."
+    },
+    {
+      "propositionId": "lk-56143df6-ea03-4c15-8497-a063fcaeabde",
+      "inputSha256": "6e682d232649d8a24572e212a0cc5e9eedf0a720d123f15baf5774cb85b6a92d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 7.1.1 par. 1/1 requires the applicant to pay a 4,000 euro fee to the Energy Fund before submitting any extension application under par. 1; the record does not cross-refer to it (separately recorded in lk-f0c75c64).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a cross-reference to the par. 1/1 prior fee.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac7b6205303a0c239b869569",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-825cb6ff052f0bb67672f56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a7789a63506edeb9833e0b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6e682d232649d8a24572e212a0cc5e9eedf0a720d123f15baf5774cb85b6a92d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that owns (or is designated for) a non-solar renewable production installation in Flanders with a start date before 1 January 2013.",
+        "blind": true
+      },
+      "notes": "Verified against art. 7.1.1 par. 1 third and sixth paragraphs (version 1490020, current, no future version) and art. 7.1.6 (minimum support continues to the end of a par. 1 third-paragraph extension). Conditions 1-3, six-month deadline and forfeiture rule match."
+    },
+    {
+      "propositionId": "lk-58d38ec8-dd4f-4f4d-9888-b791b7134ad6",
+      "inputSha256": "92efd2af1b7e0e89a0be8d59904fe9021d9f6dea5abd57639e5ed85fe8d6c6ce",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record bundles six separate per-item fine rates (art. 13.4.7 par. 1 first paragraph 20 deg-25 deg, each with its own unit, cap and annex point), eight separate non-cumulation rules, the overall maximum and the 250 euro de minimis threshold, and is an arbitrary excerpt that starts at item 20 while items 1-19 are not recorded anywhere else.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into atomic records: the reporter fine schedule (whole of par. 1 first paragraph, items 1-25, or coherent groups), the non-cumulation rules, the maximum (10 euro per m3 protected volume, at most 20,000 euro) and the 250 euro threshold.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The operative trigger and limits are missing: VEKA imposes the fine on the verslaggever when a control shows the EPB declaration does not match reality, only up to five years after the declaration was filed; par. 2 halves the fine (minimum 250 euro) for declarations on buildings whose start declaration was filed in 2006.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State VEKA as the authority, the control-mismatch trigger, the five-year window and the par. 2 reduction in the successor records.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The archived consolidation renders the unit of the maximum as 'm(R)'; the parallel art. 13.4.6 uses 'per m3 ... beschermd volume'. Keeping the unit as unverified is correct, but the limitation should name the comparison.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep the limitation and note the art. 13.4.6 parallel; verify against the Belgian Official Gazette text."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the amending decree that produced the 2026-03-21 version of art. 13.4.7 (only the Codex consolidation was read; needed for the m(R) unit)."
+      ],
+      "attestation": {
+        "propositionSha256": "92efd2af1b7e0e89a0be8d59904fe9021d9f6dea5abd57639e5ed85fe8d6c6ce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company or engineer acting as EPB reporter (verslaggever, art. 1.1.3 127 deg) on a Flemish project is exposed to these fines.",
+        "blind": true
+      },
+      "notes": "Read the whole art. 13.4.7 (version 1540876 from 2026-03-21, current, no future version), 13.4.7/1, 13.4.6 and annex deel 2 headings 2.7.11-2.12. Quoted items 20-25 and the following paragraphs match the archive."
+    },
+    {
+      "propositionId": "lk-59d74758-68d9-4ad3-b7bd-ac93a79e3d3a",
+      "inputSha256": "5452d3d512f980e5c2b73d3a926f8b72abec570e724b7633a2a3ace370a70393",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 13.4.10 par. 3, par. 3/1 and par. 3/2 are three distinct sanctions with different actors, predicates, ranges and conditions: par. 3 owner who did not transfer or make available a valid EPC under art. 11.2.2 (500-5,000 euro, after hearing; no cumulation with par. 2); par. 3/1 advertising data missing or inconsistent (owner/user 500-5,000 euro, 'kan'; the agent instead when one was used, 750-5,000 euro, 'legt op'; no cumulation with par. 2 or 3 for the owner/user); par. 3/2 instrumenting official or third party breaching obligations under art. 11.2.2 par. 3 (250-5,000 euro, after hearing). The record merges them and only says hearing and non-cumulation 'apply as specified'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into three records (par. 3, par. 3/1, par. 3/2), each with its own actor, trigger, range, modality, hearing condition and non-cumulation rule; note par. 4 (procedure of art. 13.4.8 applies).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/5",
+          "explanation": "Evidence e6-e10 quote par. 3/1/1 (minimum-label sanction), which the record says is documented separately (lk-49c28c76) and which the action does not state; the actor cites only e1.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Remove e6-e10 and bind the actor to the evidence of each successor.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government implementing rules under art. 11.2.2 (Energiebesluit) defining the transfer, availability and third-party obligations; not read."
+      ],
+      "attestation": {
+        "propositionSha256": "5452d3d512f980e5c2b73d3a926f8b72abec570e724b7633a2a3ace370a70393",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company or developer selling, letting or advertising a Flemish building as owner, or acting as agent, is exposed to these EPC sanctions.",
+        "blind": true
+      },
+      "notes": "Read the whole art. 13.4.10 (version 1540880 from 2026-03-21, current, no future version) and art. 11.2.2 (version 1462760). Amounts and wording match; the defect is compounding."
+    },
+    {
+      "propositionId": "lk-5fa4d5ba-eaeb-4bc7-a62b-204e5e2e2f9b",
+      "inputSha256": "af945b40012af6468682646cb6094e676ecc2710057204fda3eef908e348f319",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 7.1.7 par. 5 lets the network operator suspend payment of minimum support while the installation does not meet the technical regulations (art. 4.2.1). Par. 3 sets different rules for transmission-connected and island-mode installations (transmission system operator; 18 euro for pre-2013 installations' certificates under art. 7.1.2 par. 1 from 1 July 2013). Art. 7.1.11, which the exception cites, has a future version from 2027-11-01.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the par. 5 suspension, a scope note that par. 1 covers installations connected to the operator's network or closed distribution networks linked to it (with par. 3 for the others), and a currency note on the art. 7.1.11 future version.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0004450c0e9527c825bd82c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b80aa551566400ce8ca12b07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "af945b40012af6468682646cb6094e676ecc2710057204fda3eef908e348f319",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that produces electricity in a qualifying Flemish CHP installation connected to a distribution or closed distribution network.",
+        "blind": true
+      },
+      "notes": "Verified against art. 7.1.7 par. 1 (version 1507394 from 2025-01-01, current, no future version); rates 27/31 euro, the 30 June 2006 condition, ten-year/certificate-period duration and the three exclusions match."
+    },
+    {
+      "propositionId": "lk-60e6d09b-9478-4269-a4fa-f5815f5f00a9",
+      "inputSha256": "3bb98f2c8cbdb10e904fa8d3be5c4d87cbabf5c34342f59644a3fae412c955dd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Point 1.8 is computed 'voor elke overschrijding' (for each exceedance) and is priced by art. 13.4.6 par. 1 17 deg at 1.50 euro per kWh, within the 250 euro threshold and protected-volume maximum of art. 13.4.6; the record does not say per exceedance or name the pricing article.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State 'for each exceedance' and cross-refer to art. 13.4.6 par. 1 17 deg.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-038f77b021a70c7b45a68ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d5a7db94426f6be2a769d04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b6fd0d3ae6c2299b1d87e95",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3bb98f2c8cbdb10e904fa8d3be5c4d87cbabf5c34342f59644a3fae412c955dd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company acting as EPB declarant for a Flemish building that misses an S-level requirement is fined on this deviation.",
+        "blind": true
+      },
+      "notes": "Verified against annex deel 1 point 1.8 (version 1490045, current) and art. 13.4.6 (version 1490038). Formula (S declared - S max) x A bol, declared matches; units kWh/m2 and m2. Not a duplicate of lk-4ec02145 (point 1.9) despite sharing a passage."
+    },
+    {
+      "propositionId": "lk-6198cbd3-00df-44c5-8244-23f09375d333",
+      "inputSha256": "7edbb519a22d0b4cf2530eb63dc3febf1aa569bdcd3f51fbeb64e31846384b12",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 14.3.5 is in title XIV chapter 3 and applies only to the levy that art. 14.3.1 imposes on operating an authorised direct line crossing the own-site boundary (art. 4.5.1 par. 2); the levy payer is the direct-line operator. The record calls it a generic 'energy levy' and leaves 'levy type' to verify, so it can be misapplied to other title XIV levies.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Scope the title, actor and condition to the art. 14.3.1 direct-line levy and its operator as heffingsplichtige.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The record merges the administration's roll deadline (before 1 April of the following year) with the payer's two-month payment deadline; these could be separate records with distinct actors. Par. 2 (administrative appeal to the Flemish Tax Service within three months of dispatch) and par. 3 (title III of the Flemish Tax Code applies) are related context.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider separating the payer's payment deadline; cross-refer to par. 2 and par. 3.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0752401d8da4c1c0861dd5d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8855c8981be4759d9e9996f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8c556b93934b465a332278d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7edbb519a22d0b4cf2530eb63dc3febf1aa569bdcd3f51fbeb64e31846384b12",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it operates an authorised cross-site direct line in Flanders and is therefore the levy payer.",
+        "blind": true
+      },
+      "notes": "Read the whole art. 14.3.5 (version 1355429, current) and arts. 14.3.1, 14.3.2, 14.3.4, 14.4.1. Quotes match; scope is the defect."
+    },
+    {
+      "propositionId": "lk-627f89d2-8d75-4af6-98ee-6dcf14602124",
+      "inputSha256": "9392224cbb131b9527e94855a4ab87b6d0a621b7126e9e8b0a6459370fd24a11",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record combines two separate rules of art. 4.7.2: (a) the allocation of contractual relationships (users contract only with the private-network operator; upstream operators only with that operator), and (b) the single-connection-point rule with its exception for multiple connections with the operators' consent. They have different actors, modality and exception.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into a contractual-relationship record (paragraphs 1-2) and a single-connection-point record with the consent exception (paragraph 3).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Art. 4.7.1 (version 1540846 from 2026-03-21) prohibits private distribution networks in principle and allows only networks where distribution is inherent and ancillary to other services, and vehicle charging points; this scope is needed to read art. 4.7.2.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 4.7.1 scope to the successors.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a8d224bac3db9b96f610a209",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a33c1534206bd9495eacf3e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "9392224cbb131b9527e94855a4ab87b6d0a621b7126e9e8b0a6459370fd24a11",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company operating a permitted private distribution network (for example vehicle charging points) in Flanders.",
+        "blind": true
+      },
+      "notes": "Verified against art. 4.7.2 (version 1175655, current, no future version), 4.7.1, 4.7.3 and the art. 1.1.3 101 deg/2 definition; wording matches."
+    },
+    {
+      "propositionId": "lk-67e6ec08-178c-44ac-92be-b66c99ff6c5a",
+      "inputSha256": "4deb7dcc09bfbd93f42db21619600298a63ba836ae5a4b469684ba9b243f0a48",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ac7b6205303a0c239b869569",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-825cb6ff052f0bb67672f56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a7789a63506edeb9833e0b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "4deb7dcc09bfbd93f42db21619600298a63ba836ae5a4b469684ba9b243f0a48",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that owns, or is designated for, a pre-2013 renewable production installation in Flanders.",
+        "blind": true
+      },
+      "notes": "Verified against art. 7.1.1 par. 1 first and second paragraphs (version 1490020, current) and art. 7.1.6 support periods (for example 20 years for solar commissioned 2006 to 31 July 2012, so still running). Extensions under paragraphs 3-5 are separate records (lk-56143df6, lk-ace5999d); not a duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at b9e05b99d7e3bacb348e29dbc25243de4fa3db5d",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at b9e05b99d7e3bacb348e29dbc25243de4fa3db5d",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.9
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  },
+  "notes": "Blind initial review against the archived Codex Vlaanderen consolidation of the Energy Decree (sha b3fe90b8...); all cited article versions are current with no future versions."
+}

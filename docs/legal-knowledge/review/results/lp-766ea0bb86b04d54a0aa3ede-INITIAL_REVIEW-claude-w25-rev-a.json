@@ -1,0 +1,547 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-766ea0bb86b04d54a0aa3ede",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ea13c6262a7943e897a756a37853b492066cda4e",
+  "startedAt": "2026-12-24T23:57:36Z",
+  "completedAt": "2026-12-25T00:01:24Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9"
+    }
+  ],
+  "assigned": [
+    "lk-1d874fec-32ab-4712-ba4b-7f2a0ea4ac6e",
+    "lk-20f7ec38-d913-4036-8706-0a565ddbb74e",
+    "lk-4919c629-82fb-4e6e-81f7-7f4e486ff189",
+    "lk-4eb332fc-d483-4440-82ae-7c8608bfbd43",
+    "lk-507e9ebd-e52e-4c76-bc31-36ca83890350",
+    "lk-584b9c65-7343-4db3-ac87-0a9aa4fd6207",
+    "lk-5b69c512-b07a-432c-91b6-0944c801e52c",
+    "lk-6690c8fa-1994-48f7-abd7-74be22a8134f",
+    "lk-ea6567a9-d93c-44e8-9111-2b61635fc5bf"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1d874fec-32ab-4712-ba4b-7f2a0ea4ac6e",
+      "inputSha256": "8d1381d46eb3008226a544ed2e88998e522480112d4d6811e9985a3d3bf42d98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-84186d5fbbb3dd1c8bb9820d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62f595df2caef1ad2cdd0abf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03724212f03e227ac65f67d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic) not archived; not read",
+        "Any Brussels amendment published after the Justel text update of 27 October 2026 not archived; not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "8d1381d46eb3008226a544ed2e88998e522480112d4d6811e9985a3d3bf42d98",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Permit and appeal time limits under the Code bind a Brussels construction company as applicant or permit holder.",
+        "blind": true
+      },
+      "notes": "Checked against the full art. 12/1 (and art. 12/2) in the archived consolidation: start the day after receipt unless expressly otherwise, expiry day counted and moved to the next working day on Saturday/Sunday/public holiday, sending within the period, notification counted from sending unless otherwise provided (ORD 2017-11-30/19, in force 1 September 2019). No 2026 amending marker on the article. No other active record states art. 12/1."
+    },
+    {
+      "propositionId": "lk-20f7ec38-d913-4036-8706-0a565ddbb74e",
+      "inputSha256": "d39773587b48c845a123fbce49b70362a124ca80d076a00023a3d84b5fbbf954",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The ten-year lapse period for green-space and art. 123/2 heritage management permits is art. 101 § 3, a derogation from § 1, not an exception to the §§ 4-7 suspensions; the title announces §§ 4-8 only. It is not stated by lk-794713c5 either, so it is not a duplicate, but it sits awkwardly here. The § 6 duty of the issuing authority to tell a holder who is not a party when the suspension ends is also not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Either name § 3 in the title or move the § 3 ten-year rule to its own record; optionally add the § 6 second sentence (authority informs a non-party holder of the end of the suspension) as a limitation.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3409117934461ffb4d492d91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3663205304eedc3b690c3f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8deedec846c6b5a8f2e42a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5918e3c8f40623e8bc7a8c60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic) not archived; not read",
+        "Any Brussels amendment published after the Justel text update of 27 October 2026 not archived; not checked",
+        "Brussels soil ordinance (prior remediation duties) not read; only the CoBAT suspension rule was checked"
+      ],
+      "attestation": {
+        "propositionSha256": "d39773587b48c845a123fbce49b70362a124ca80d076a00023a3d84b5fbbf954",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Lapse and suspension of an urban planning permit determine whether a contractor may still start or resume authorised works in Brussels.",
+        "blind": true
+      },
+      "notes": "Verified every quote against art. 101 §§ 3-8 as replaced by ORD 2017-11-30/19 art. 81 (in force 1 September 2019); the § 7 'definitive' definition and the extension of the suspensions to the environmental permit are correctly left as limitations. No 2026 change to art. 101. lk-794713c5 states §§ 1-2 and refers §§ 3-8 here, so no duplicate."
+    },
+    {
+      "propositionId": "lk-4919c629-82fb-4e6e-81f7-7f4e486ff189",
+      "inputSha256": "6477ffa45260f44d85d09df3f6874f1144be42b7f9738c7633336b5510c2ed13",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Art. 188/12 grants the designer an optional procedural right (a project meeting on request); it defines nothing, so kind 'definition' is mislabelled. The 'exception' (meeting and minutes are not an administrative decision) is a statement of legal effect, not an exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Use a permission/procedure kind and move the 'not an administrative decision' statement to conditions or limitations.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e38310a20cdbab045d85b897",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-391cf8f2881063a500fe91ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e48134b79cd93fc236b08a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic) not archived; not read",
+        "Any Brussels amendment published after the Justel text update of 27 October 2026 not archived; not checked",
+        "Brussels Government decree implementing art. 188/12 §§ 3 and 5 not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "6477ffa45260f44d85d09df3f6874f1144be42b7f9738c7633336b5510c2ed13",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company acting as designer or applicant for a Brussels permit can request this meeting.",
+        "blind": true
+      },
+      "notes": "Checked against art. 188/12 §§ 1-5 (inserted by ORD 2017-11-30/19 art. 164, in force 1 September 2019): request before filing, invitation within fifteen days, discussion of main lines without anticipating the decision, no administrative decision; §§ 3 and 5 delegate to the Government. No other active record states art. 188/12."
+    },
+    {
+      "propositionId": "lk-4eb332fc-d483-4440-82ae-7c8608bfbd43",
+      "inputSha256": "126d3265d5dd4fd9740326ae8363a1757aebe734c14c51b7ae88e2c5f143d3d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d65e4dc74642ced21a53caf3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf86615e2fedae7f1819bc90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a39c2911a4cd6df49c8526ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic) not archived; not read",
+        "Any Brussels amendment published after the Justel text update of 27 October 2026 not archived; not checked",
+        "Regional urban planning regulation (RRU/GSV) and municipal regulations not read; the record does not state their content"
+      ],
+      "attestation": {
+        "propositionSha256": "126d3265d5dd4fd9740326ae8363a1757aebe734c14c51b7ae88e2c5f143d3d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels regional and municipal building regulations made under this article (site hours, nuisance, building quality) govern construction works.",
+        "blind": true
+      },
+      "notes": "Checked against the full art. 87 as replaced by ORD 2017-11-30/19 art. 65 (in force 30 April 2018), amended by ORD 2022-07-06/12 (in force 18 September 2022, words 'openbare wegenis' only). Items 1°, 2°, 4° and 6° are quoted correctly; the record rightly says the article only empowers regulations and sets no site hours. No duplicate found."
+    },
+    {
+      "propositionId": "lk-507e9ebd-e52e-4c76-bc31-36ca83890350",
+      "inputSha256": "b345fa7f4b4d1b6664573d40b4c097d6dd3a2c11de0a94468d4c8af5087f75f4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The record limits the rule to property that is on the safeguard list (art. 215) or protected (art. 234). Art. 219 applies all effects of listing to property under a listing procedure, from publication in the Belgian Official Gazette of the decision to start it or its earlier notification until the end of the procedure, and art. 236 does the same for property under a protection procedure. Arts. 215 and 234 sit among those effects (Section II 'Gevolgen' of chapters III and IV), so a mayor's demolition order for a property under a pending procedure is also subject to notification, Government approval and the forty-day rule. As written, a user would wrongly treat property under a pending procedure as outside the rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add a condition (with quotes from arts. 219 and 236, passages p-22e2b95e5932f462fb6a4163 and p-3d6e5beb24a98195d5620428): the rule also applies to property under a listing or protection procedure, from publication of the decision to start the procedure in the Belgian Official Gazette or its earlier notification to the owner, until the end of the procedure; adjust the title accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60a3177a619d39426be90fbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f05172a0731e05a25c453ee5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca5780f08a00942be2ff741f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8724f9e278cf9af9395e316",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8750464401ff9ab1eec40038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4afb70eb993354e4196c162",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22e2b95e5932f462fb6a4163",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 219: effects of listing apply during the listing procedure"
+        },
+        {
+          "passageId": "p-3d6e5beb24a98195d5620428",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 236: effects of protection apply during the protection procedure"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic) not archived; not read",
+        "Any Brussels amendment published after the Justel text update of 27 October 2026 not archived; not checked",
+        "New Municipal Law arts. 133 and 135 not read; only the derogation in arts. 215/234 was checked"
+      ],
+      "attestation": {
+        "propositionSha256": "b345fa7f4b4d1b6664573d40b4c097d6dd3a2c11de0a94468d4c8af5087f75f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor asked to demolish heritage property on a mayor's order in Brussels needs to know when the order is enforceable.",
+        "blind": true
+      },
+      "notes": "Quotes and the forty-day rule match arts. 215 and 234 (ORD 2017-11-30/19 arts. 187 and 192, in force 1 September 2019), including the minister alternative only in art. 234. Only the scope extension of arts. 219/236 is missing. No duplicate active record."
+    },
+    {
+      "propositionId": "lk-584b9c65-7343-4db3-ac87-0a9aa4fd6207",
+      "inputSha256": "c7e532ed13c2207924aa2cfeffda34d0b0e26721ad518f2f08a474e917a13780",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e8deedec846c6b5a8f2e42a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5918e3c8f40623e8bc7a8c60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5bb04c112b26d30bf3c83ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic) not archived; not read",
+        "Any Brussels amendment published after the Justel text update of 27 October 2026 not archived; not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "c7e532ed13c2207924aa2cfeffda34d0b0e26721ad518f2f08a474e917a13780",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Phased permits are common in Brussels construction projects and govern when each phase must start.",
+        "blind": true
+      },
+      "notes": "Checked against art. 101/1 (inserted by ORD 2017-11-30/19 art. 82, in force 1 September 2019) read with art. 101 §§ 1-2: for phased execution under art. 192 the permit fixes the start of the lapse period for each later phase, at most three years between the starts of successive phases, each phase extendable under art. 101 § 2. The art. 192 records (lk-35c189c4, split lk-927153b1) do not state this rule; no duplicate."
+    },
+    {
+      "propositionId": "lk-5b69c512-b07a-432c-91b6-0944c801e52c",
+      "inputSha256": "813c772532eff49665f11df8ad92ed11eff565bdabdabd4332c240b0df78b0a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "For Title V, art. 206, 4° defines 'eigenaar' as the holder of ownership, usufruct, emphyteusis or a building right (opstal), and, where a safeguard zone is set, of property in that zone. The record says 'Owner' without this definition, which matters for who carries the duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the actor or a limitation that 'owner' includes the usufructuary, emphyteutic lessee and holder of a building right (art. 206, 4°, passage p-8e046f08c9b193c525444bec).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-001f77f706dfd26db0a86d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cac60fde8069c591ce81f28e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4633469cea5daead80027b96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2baaa487f193a40c8e69daf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f715a15cb8b4b740e296356",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2169fcd629dfc8fcaabb968f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5bad13d84744a72ca1310da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82c11d58acd7db29035f4311",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bff701c40e7f7740932d2a74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-883e9b0bee2d2c977385f9c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9df10246e83da3055dafc389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be592589690f944d17368e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e046f08c9b193c525444bec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 206, 4°: definition of owner for Title V"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic) not archived; not read",
+        "Any Brussels amendment published after the Justel text update of 27 October 2026 not archived; not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "813c772532eff49665f11df8ad92ed11eff565bdabdabd4332c240b0df78b0a9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor instructed to work on Brussels heritage property is among the persons who must be informed, which signals heritage restrictions on the job.",
+        "blind": true
+      },
+      "notes": "Verified arts. 210 § 4, 212 § 2, 223 § 2 and 229 § 2 (four parallel, identically structured duties; acceptable as one rule) and art. 300, 5°, f) (ORD 2017-11-30/19 art. 218, in force 1 September 2019). The differing liability references (307 'et' 310; 301 and 310; 'hoofdelijk' in 223 § 2) are correctly recorded as limitations. lk-eb9f0748 (art. 214 upkeep) is a different duty; no duplicate."
+    },
+    {
+      "propositionId": "lk-6690c8fa-1994-48f7-abd7-74be22a8134f",
+      "inputSha256": "e9f1777707efe0a3dcc38ac7bacfb10a0d5e509239c5843f192511075f5f95d4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "'At any time' is not in art. 302; the article only says the person concerned may seek the lifting of the measure in summary proceedings before the president of the court of first instance, with Judicial Code Book II Title VI applying.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Drop 'at any time'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c2065c1bcfce6a88fde53529",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-285c6a3bf0e9520ae1c7fbe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4802489ed9797f53ca9bb29e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be592589690f944d17368e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06b38a4961eb1cb911c05dfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7847750ecea0de5632fed44c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic) not archived; not read",
+        "Any Brussels amendment published after the Justel text update of 27 October 2026 not archived; not checked",
+        "Government decree designating the art. 301 officials not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "e9f1777707efe0a3dcc38ac7bacfb10a0d5e509239c5843f192511075f5f95d4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors on Brussels sites are direct addressees of on-site stop orders.",
+        "blind": true
+      },
+      "notes": "Checked against arts. 300, 16° and 17°, 301, 302 and 303 in full. Stop order, confirmation on pain of lapse, ten-day service by registered letter with acknowledgement or bailiff to client and contractor, copies to the delegated official, sanctioning official and municipality (limitation), summary proceedings and sealing are correct; no confirmation deadline is in the text, as stated. Dependency lk-ea6567a9 read in this package (digest bound). Penalties are not restated, so the Criminal Code Book I art. 78 reading does not arise. Blindness: the record's own limitations summarise earlier reviews of the split predecessor lk-56d56cdb; no conclusion on this digest was seen and knownReviewExposure is empty.",
+      "dependencyDigests": {
+        "lk-ea6567a9-d93c-44e8-9111-2b61635fc5bf": "1b445bfa16bfc63275e23f05b2cde44c0987baaf44f729c8e37a592527e0e300"
+      }
+    },
+    {
+      "propositionId": "lk-ea6567a9-d93c-44e8-9111-2b61635fc5bf",
+      "inputSha256": "1b445bfa16bfc63275e23f05b2cde44c0987baaf44f729c8e37a592527e0e300",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7847750ecea0de5632fed44c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2065c1bcfce6a88fde53529",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-285c6a3bf0e9520ae1c7fbe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be592589690f944d17368e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic) not archived; not read",
+        "Any Brussels amendment published after the Justel text update of 27 October 2026 not archived; not checked",
+        "Government decree designating the art. 301 officials not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "1b445bfa16bfc63275e23f05b2cde44c0987baaf44f729c8e37a592527e0e300",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Planning officials may enter and question people on Brussels building sites run by a construction company.",
+        "blind": true
+      },
+      "notes": "Checked against art. 301 in full (ORD 2009-05-14/09, 2014-04-03/22 and 2017-11-30/19 art. 220) and art. 300, 17°: competent officials, site and building access, information and questioning, house-search limit (indications of an offence and consent of the person present or police judge authorisation), Government power to set designation conditions (limitation). Atomic successor; no duplicate with lk-6690c8fa (art. 302) or lk-f817d258 (art. 300, 1°-4°). Blindness: the record's limitations summarise earlier reviews of the split predecessor lk-56d56cdb; no conclusion on this digest was seen and knownReviewExposure is empty."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.9
+    }
+  ],
+  "notes": "Blind initial review by claude-w25-rev-a on the prepared bundle fr-e5df3586-33bb-4f48-ba01-38332158db11. Articles read in full in the archived Justel consolidation (text updated to 27 October 2026); no 2026 amendment touches the articles concerned. Duplicate search over the local propositions checkout, which predates the base commit."
+}

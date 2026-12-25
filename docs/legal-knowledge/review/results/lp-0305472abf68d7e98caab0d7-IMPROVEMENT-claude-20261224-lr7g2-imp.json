@@ -1,0 +1,381 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0305472abf68d7e98caab0d7",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-imp"
+  },
+  "baseCommit": "937631fb930fad1edfe3cc6628e459856a8b67a7",
+  "startedAt": "2026-12-24T18:34:03Z",
+  "completedAt": "2026-12-24T18:34:03Z",
+  "assigned": [
+    "lk-00bdb5bb-4c66-4473-995d-4ae635f6144b",
+    "lk-0ffcc0dc-3590-432a-ba7c-a409b4974031",
+    "lk-17591583-30b3-45b8-9824-bdbf0c74d172",
+    "lk-9b544207-a699-4a65-aef1-e76b97525ff7",
+    "lk-e8d59948-85fa-4a49-b327-117f35ca8130",
+    "lk-ec04a31e-7bfc-435a-895a-9afa1c95cc1c",
+    "lk-f57c7b27-1a52-407c-95ed-b40401ed2c64",
+    "lk-fe4d8919-8ee5-46cf-829b-7e29a02ff86d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00bdb5bb-4c66-4473-995d-4ae635f6144b",
+      "inputSha256": "3e38174f9c19a0b6b9488280041f1151be5df85ff7e6ac2f30a5c7b0e07d6807",
+      "outputSha256": "f8323824ce21c37c26aa90bd23b66e1b0732b07eefbebf498db0403effe64ee6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1/text",
+          "explanation": "The text read as one amount of EUR 450 a month. RSZ, which calculates the advance, charges EUR 450 for each worker from the third, so an employer would reserve too little.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The RSZ calculation per worker is added, marked as guidance; the decree wording stays the law.",
+          "resolutionEvidence": ["p-b92b94c3677ea3007097cfe9"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0/text",
+          "explanation": "The text read as one amount of EUR 450 a month. RSZ, which calculates the advance, charges EUR 450 for each worker from the third, so an employer would reserve too little.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The RSZ calculation per worker is added, marked as guidance; the decree wording stays the law.",
+          "resolutionEvidence": ["p-b92b94c3677ea3007097cfe9"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The text read as one amount of EUR 450 a month. RSZ, which calculates the advance, charges EUR 450 for each worker from the third, so an employer would reserve too little.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The RSZ calculation per worker is added, marked as guidance; the decree wording stays the law.",
+          "resolutionEvidence": ["p-b92b94c3677ea3007097cfe9"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "A PC 124 employer could think that its white-collar workers are also outside the EUR 450.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The exception adds that in RSZ's instructions it covers only manual workers and points to the record on art. 34bis.",
+          "resolutionEvidence": ["p-b92b94c3677ea3007097cfe9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b92b94c3677ea3007097cfe9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-0ffcc0dc-3590-432a-ba7c-a409b4974031",
+      "inputSha256": "0985b68351e583a3ca8c1f416480870f2d31d50ed4eeee0221233dac338fee6c",
+      "outputSha256": "e7cf4a5084e159f97a4099740b542d0e485e952c3387250b066b2972da0cf836",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The lime stabilisation row left out the drivers permanently employed on such a site, who also get 25%.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The row names these drivers.",
+          "resolutionEvidence": ["p-7a5ef7877bc1f9e45de50333"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "Four other shortened rows lost a limit of the binding text: road asphalting (only four functions), loose cement, plaster scraping and industrial ovens.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The rows state these limits.",
+          "resolutionEvidence": [
+            "p-7a5ef7877bc1f9e45de50333",
+            "p-66bcf6b3bc44746783360b19",
+            "p-e2e8b457c1ae1751f7cca34f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Withdrawn and superseded notes stood next to the claims in force.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Only the legal points that still hold remain.",
+          "resolutionEvidence": ["p-6c0f9d22cc19a38477e939f5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a5ef7877bc1f9e45de50333",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66bcf6b3bc44746783360b19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2e8b457c1ae1751f7cca34f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c0f9d22cc19a38477e939f5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-17591583-30b3-45b8-9824-bdbf0c74d172",
+      "inputSha256": "bed31b87dafccfa266159b412cfef3538aaa727fa6dfcd60da9edf168205c8a2",
+      "outputSha256": "c93095968580fccc63401016166d1c7c1932970749a3d26f647c506f2778c22b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1/text",
+          "explanation": "The record gave five years' experience in the last fifteen as an exemption without saying that the statutory presumption needs five years in the last ten. A user could let an agency worker start on a site without the required basic safety training.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The exception is limited to the attest of this agreement and names arts. 50bis, § 2, and 50quinquies of the royal decree.",
+          "resolutionEvidence": ["p-919cede66e6cf5a677f21423", "p-b2a40388aa5d26d62593c74e"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title gave the same exemption without qualification.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The title names the narrower statutory presumption.",
+          "resolutionEvidence": ["p-919cede66e6cf5a677f21423"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation referred for art. 6 of the 2022 agreement to the record on art. 7 and left the interaction out.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "It refers to the record on art. 6 and states what the texts leave open.",
+          "resolutionEvidence": ["p-b2a40388aa5d26d62593c74e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-919cede66e6cf5a677f21423",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2a40388aa5d26d62593c74e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9b544207-a699-4a65-aef1-e76b97525ff7",
+      "inputSha256": "39aa4c9ce95c91c5bb8a0059d24288ab04f9c02d0b8b4a5fe29cde674ad01b90",
+      "outputSha256": "87eaa9a2fd1ddd7d066b8133f291f61b8be42a963ac8e0aea0449a94c4631aab",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 16 of agreement 80435 leaves existing, globally equivalent company agreements unchanged; the record gave the rule without this exception.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states art. 16 and what it leaves open.",
+          "resolutionEvidence": ["p-b6a8003232284f9638d4c1f6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6a8003232284f9638d4c1f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e8d59948-85fa-4a49-b327-117f35ca8130",
+      "inputSha256": "1da83d90179cd92a5facfeb4c61bb24acc224ee4c7fc55f4facf03c1fe60d23b",
+      "outputSha256": "5008cd5734a3eed9eebf6f76618961af89bf75ed8b6fc7aa50cb5ccb513dda3f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "The record gave only the 2016 thresholds and called the current ones not verified, although the archive holds the amounts for 2026. An employer could take a clause for an annual wage between the old and the new threshold as valid.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The condition gives EUR 44,447 and EUR 88,895 from 1 January 2026, marked as official information, with the indexation rule of art. 131.",
+          "resolutionEvidence": ["p-bd059509e72943d64bc8bb43", "p-64839e5c2bc0c718cd0ff6dd"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation said that the amounts for the current year were not read.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "It now explains how the amounts relate to art. 65 and mentions the unarchived 2027 amounts as reported by a secondary source.",
+          "resolutionEvidence": ["p-bd059509e72943d64bc8bb43", "p-64839e5c2bc0c718cd0ff6dd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd059509e72943d64bc8bb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ec04a31e-7bfc-435a-895a-9afa1c95cc1c",
+      "inputSha256": "0ea33b1661cbd21ed44ab608a6e3c6311ea4a42580a10200b76d4f58a5983009",
+      "outputSha256": "882c7ff4a1ed335c747495a1502091b8a686df5bb7f7a29febefefd50f91f840",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 16 of agreement 80435 leaves existing, globally equivalent company agreements unchanged; the record gave the rule without this exception.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states art. 16 and what it leaves open.",
+          "resolutionEvidence": ["p-b6a8003232284f9638d4c1f6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6a8003232284f9638d4c1f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f57c7b27-1a52-407c-95ed-b40401ed2c64",
+      "inputSha256": "9e3fc362161a7f06c943e22b71bbfb26d22df95874d123547c816f8e37d3141b",
+      "outputSha256": "f747f414260300c2006c2ac622a097e26e61f99bd9751bebf47712cefd37d322",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record gave the allowance to all PC 124 manual workers. Art. 6 of the PC 124 flexi-job agreement of 15 October 2026 excludes flexi-job workers from all sectoral subsistence-security benefits from 1 July 2026.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exception added with its period, the replaced agreement and the binding force; it marks as a reading that the allowance falls under these benefits. The title is qualified.",
+          "resolutionEvidence": [
+            "p-e14c380063eee24b2bc23893",
+            "p-aa28c3572e19e38f7dad0588",
+            "p-81adee40570179287ab541c3",
+            "p-43803c41e23c3814476710f5",
+            "p-e94e3231a2fd2049aec1685c",
+            "p-d0887930aeafcb8e61b6de9f",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e14c380063eee24b2bc23893",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa28c3572e19e38f7dad0588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81adee40570179287ab541c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43803c41e23c3814476710f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e94e3231a2fd2049aec1685c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0887930aeafcb8e61b6de9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-fe4d8919-8ee5-46cf-829b-7e29a02ff86d",
+      "inputSha256": "3fdb21a574d8eed234276b2450f5cb30b5be039320beeb988e6300bb74064f3e",
+      "outputSha256": "22cd70d48451d2c4a7dabf8fb336c69361fe131adf16d42f3b0cd72830d948ab",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 16 of agreement 80435 leaves existing, globally equivalent company agreements unchanged; the record gave the rule without this exception.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states art. 16 and what it leaves open.",
+          "resolutionEvidence": ["p-b6a8003232284f9638d4c1f6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6a8003232284f9638d4c1f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-ab18a1b2-b916-43df-a09c-bfea333802bf and validate.history fr-51a05f31-957c-42e5-b80c-c933af840a8e",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "LR7-G follow-up: mistakes found by re-reading approved P0 records against the archived texts, each confirmed by a second reading before correction. Wording that would show earlier reviewers' conclusions was removed from limitations."
+}

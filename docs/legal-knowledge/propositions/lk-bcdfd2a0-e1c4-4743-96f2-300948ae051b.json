@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-bcdfd2a0-e1c4-4743-96f2-300948ae051b",
   "kind": "deadline",
   "title": "VAT Code art. 60, §§ 3-4 (current FisconetPlus text, seven years since the Act of 18 December 2025): invoices and invoice copies are kept for seven years from 1 January of the year after their issue; VAT books for seven years from 1 January after closing and other prescribed documents from their date; Belgian taxable persons also keep contracts, order, dispatch and delivery documents, bank statements, payment documents and other books and documents of the activity; data on computer systems run from the year after the system's last use",
@@ -88,6 +88,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "gedurende zeven jaar te rekenen vanaf 1 januari van het jaar volgend op hun sluiting"
+    },
+    {
+      "id": "e9",
+      "sourceId": "act-2025-12-18-various-tax",
+      "sourceSha256": "7871157dc0688536b25b2b962e14659c9e7de23bb3071b3285a9a63f92d9b50f",
+      "passageId": "p-b252e33b81b28d78e54e75b3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 101. De artikelen 97 tot 99 zijn van toepassing op de belastingen die opeisbaar geworden zijn vanaf 1 januari 2023."
+    },
+    {
+      "id": "e10",
+      "sourceId": "vat-code-art-60",
+      "sourceSha256": "85a090d24d55868484f38f9645e0fd298d19ee8565b33e97e4caabcb70ed32d2",
+      "passageId": "p-08cfa81c821280b1f3446a76",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 60, met ingang van 01.01.2023 *retroactief (Art. 97, W 18.12.2025, B.S. 30.12.2025, Numac: 2025009647)"
     }
   ],
   "actor": {
@@ -133,14 +153,18 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
-    "propositionSha256": "eea2559c750fc0f6bfabfd40fc558006237b3859c5aef81a626a9a12e6de0827",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read VAT Code art. 60, §§ 3 and 4, in both copies of the current text; the seven years, their starting points, the documents covered and the King's powers (powers, not periods) are as stated. It applies to the retention of invoices and work documents a company keeps in Flie."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2023-01-01",
+      "evidenceIds": ["e9", "e10"],
+      "note": "Art. 101 of the Act of 18 December 2025: the seven-year period in art. 60 of the VAT Code applies to taxes that became due from 1 January 2023. This is retroactive: the Act was published on 30 December 2025, and until then the text in force said ten years. Taxes due before 2023 keep the earlier period."
+    },
+    "applicationUntil": {
+      "status": "UNKNOWN",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

@@ -27,6 +27,9 @@ MERGE_REFUSAL_LIMIT = 3
 MERGE_REFUSALS = {}
 MERGE_REFUSAL_MARKER = "<!-- flie-merge-queue:required-check-refusal:v1 -->"
 SYNC_REFUSAL_MARKER = "<!-- flie-merge-queue:branch-sync-refusal:v1 -->"
+SYNC_CONFLICT_MARKER = "<!-- flie-merge-queue:factory-sync-conflict:v1 -->"
+# Regenerated on nearly every legal merge, so a change here says nothing about a real conflict.
+GENERATED_NAVIGATION = ("docs/legal-knowledge/propositions/README.md", "docs/legal-knowledge/review/navigation/")
 STATES = {"queue:waiting", "queue:stale", "queue:blocked"}
 # Every label the queue owns. A pull request outside the queue (closed, draft, or without queue:ready) carries no
 # state label, and a closed one no queue label at all, so the labels never contradict the PR's real state.
@@ -461,6 +464,48 @@ def verified_import_merge_allowed(pr, base):
         return False
 
 
+IMPORT_CHECKS = OrderedDict()
+IMPORT_CHECK_LIMIT = 64
+
+
+def remember_import_check(key, value):
+    IMPORT_CHECKS[key] = value
+    while len(IMPORT_CHECKS) > IMPORT_CHECK_LIMIT:
+        IMPORT_CHECKS.popitem(last=False)
+    return value
+
+
+def superseded_import_paths(pr, base):
+    """Files that main changed after the import was prepared; empty when none or unknown.
+
+    Negative-only and advisory: it never admits an import, and an unavailable
+    comparison leaves the ordinary path and its proof in charge.
+    """
+    if not reviewed_import_candidate(pr):
+        return []
+    branch = pr["head"]["ref"]  # binds the preparation's base and patch
+    found = IMPORT_CHECKS.get(("superseded", branch)) or IMPORT_CHECKS.get(("current", branch, base))
+    if found is not None:
+        return found
+    try:
+        paths = reviewed_import.superseded(pr, base, REPO)
+    except Exception as error:  # noqa: BLE001 - an optional check must not stop the queue
+        notice(f"#{pr['number']}: reviewed-import freshness unavailable ({type(error).__name__})")
+        return []
+    return remember_import_check(("superseded", branch) if paths else ("current", branch, base), paths)
+
+
+def import_may_reserve(pr, base):
+    """Let an import hold the queue during CI only after its complete proof on this exact head and base.
+
+    The result is used for waiting only; the merge verifies the proof again.
+    """
+    key = ("proof", pr["number"], pr["head"]["sha"], base, pr.get("body"))
+    if key in IMPORT_CHECKS:
+        return IMPORT_CHECKS[key]
+    return remember_import_check(key, verified_import_merge_allowed(pr, base))
+
+
 def same_repo(pr):
     return ((pr["head"].get("repo") or {}).get("full_name") or "").lower() == REPO.lower()
 
@@ -544,6 +589,13 @@ def classify_failure(jobs, annotations):
         return "not-started", "no job ran (approval expired or the workflow did not start)"
     failed = [j for j in jobs if j.get("conclusion") in FAILED and j["name"] != CHECK]
     if not failed:
+        # Its runner may hang before the first step (#1436, 24 December 2026). Re-running it on the same head
+        # decides nothing by itself: the check must still turn green from the other jobs' results.
+        aggregate = [j for j in jobs if j["name"] == CHECK and j.get("conclusion") in FAILED]
+        if len(jobs) > 1 and aggregate and all(
+                j["conclusion"] == "cancelled" and not any(s.get("conclusion") for s in j.get("steps") or [])
+                for j in aggregate):
+            return "infrastructure", f"{CHECK}: cancelled before its first step"
         return "validation", "only the aggregate required check failed"
     causes = []
     for job in failed:
@@ -1073,7 +1125,12 @@ def record_sync_refusal(pr, base):
 
 
 def recover_blocked_candidate(pr, owner, base):
-    """Clear obsolete queue state only after fresh, exact current-base gates.
+    """Clear obsolete queue state only after fresh, exact-head gates.
+
+    A head on current main passes every current-base gate. A head behind main whose
+    failed CI has since passed (a re-run) only gets its place in the queue back: it is
+    synchronized and needs fresh CI like any other. While it kept the label, groups
+    passed it without counting a deferral, so it could wait for as long as groups formed.
 
     No publication sync or review refusal is overridden. Batch admission still
     independently verifies eligibility, source CI, trees and combined CI.
@@ -1085,12 +1142,18 @@ def recover_blocked_candidate(pr, owner, base):
     fresh = api("GET", f"/pulls/{number}")
     if (not candidates([fresh]) or "queue:blocked" not in labels(fresh) or not same_repo(fresh)
             or not owner_authored(fresh, owner) or fresh["mergeable"] is not True
-            or (fresh["head"]["sha"], fresh["head"]["ref"]) != (head, branch)
-            or api("GET", f"/compare/{base}...{head}?per_page=1")["behind_by"] != 0):
+            or (fresh["head"]["sha"], fresh["head"]["ref"]) != (head, branch)):
         return False
-    state, runs, _ = ci_approval_state(fresh, base, ci_runs(head))
+    behind = api("GET", f"/compare/{base}...{head}?per_page=1")["behind_by"] != 0
+    runs = ci_runs(head)
+    if behind:
+        state, ready = ci_state(runs, head, branch), required_check_on(head) is True
+    else:
+        state, runs, _ = ci_approval_state(fresh, base, runs)
+        ready = required_check_ready(fresh, base)
     run = latest_run(runs, head, branch)
-    if (state != "success" or not run or not required_check_ready(fresh, base)
+    if (state != "success" or not run or not ready
+            or (behind and durable_sync_refusal_exists(fresh, base))
             or MERGE_REFUSALS.get(refusal_key(fresh, base, run), 0) >= MERGE_REFUSAL_LIMIT
             or durable_refusal_exists(fresh, base, run) or unresolved_threads(number)
             or not owner_merge_allowed(fresh, owner, list(pages(f"/pulls/{number}/reviews")))):
@@ -1104,7 +1167,8 @@ def recover_blocked_candidate(pr, owner, base):
             or main_sha() != base):
         return False
     clear_state(confirmed, True, {"queue:blocked"})
-    notice(f"#{number}: obsolete blocker cleared after verified current-base CI and review gates")
+    notice(f"#{number}: obsolete blocker cleared; its CI is green"
+           + (" and it waits to be synchronized with main" if behind else " on current main"))
     return True
 
 
@@ -1478,6 +1542,46 @@ def factory_recently_started():
     return bool(runs) and now() - parse_time(runs[0]["created_at"]) < datetime.timedelta(minutes=FACTORY_RETRY_MINUTES)
 
 
+def recorded_sync_conflict(pr):
+    """Main's digest of each file in which the Factory found a merge conflict for this exact head, or None."""
+    prefix = SYNC_CONFLICT_MARKER + "\n"
+    for comment in pages(f"/issues/{pr['number']}/comments"):
+        raw = comment.get("body") or ""
+        if (comment.get("user") or {}).get("login") != "github-actions[bot]" or not raw.startswith(prefix):
+            continue
+        try:
+            recorded = json.loads(raw[len(prefix):])
+            if recorded["head"] == pr["head"]["sha"]:
+                return dict(recorded["files"])
+        except (ValueError, TypeError, KeyError):
+            continue
+    return None
+
+
+def main_digest(path, base):
+    content = read_file(path, base)
+    return None if content is None else hashlib.sha256(content).hexdigest()
+
+
+def record_sync_conflict(pr, base, response):
+    """Remember a content conflict, so that the same merge is not tried again after every change of main."""
+    conflicts = (response.get("result") or {}).get("conflicts")
+    if response.get("status") != "CONFLICT" or not isinstance(conflicts, list):
+        return
+    files = [path for path in conflicts if isinstance(path, str) and not path.startswith(GENERATED_NAVIGATION)]
+    if files and recorded_sync_conflict(pr) is None:
+        digests = {path: main_digest(path, base) for path in files[:20]}
+        api("POST", f"/issues/{pr['number']}/comments", {
+            "body": SYNC_CONFLICT_MARKER + "\n" + json.dumps({"head": pr["head"]["sha"], "files": digests},
+                                                             sort_keys=True)})
+
+
+def unchanged_sync_conflict(pr, base):
+    """A file that still conflicts: the head and main's version of the file are those of the refused merge."""
+    return next((path for path, digest in (recorded_sync_conflict(pr) or {}).items()
+                 if digest is not None and main_digest(path, base) == digest), None)
+
+
 def factory_sync(pr, publication, base, enabled):
     """File or follow one publish.sync request through the existing Factory request workflow.
     Returns True while the sync is in flight, False once the Factory refused it."""
@@ -1486,13 +1590,21 @@ def factory_sync(pr, publication, base, enabled):
     trace("factory_sync_observed", pr=pr["number"], head=head, base=base, requestId=rid)
     stored = read_file(f"responses/{rid}.json", FACTORY_RESPONSES)
     if stored is not None:
-        state, reason = factory_outcome(json.loads(stored))
+        response = json.loads(stored)
+        state, reason = factory_outcome(response)
+        if enabled:
+            record_sync_conflict(pr, base, response)
         trace("factory_sync_answered", pr=pr["number"], head=head, base=base, requestId=rid, state=state)
         mark(pr, state, reason, enabled)
         return state != "queue:blocked"
     path = f"factory-requests/{rid}.json"
     filed = read_file(path, FACTORY_BRANCH)
     if filed is None:
+        conflict = unchanged_sync_conflict(pr, base)
+        if conflict:
+            mark(pr, "queue:blocked", f"Factory sync refused earlier and {conflict} still conflicts with main: it "
+                 "needs a new Factory improvement and independent review", enabled)
+            return False
         mark(pr, "queue:stale", f"Filing Factory publish.sync {rid} to merge main into the publication", enabled)
         if not enabled:
             return True
@@ -1562,6 +1674,13 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
     # The fresh pre-write and pre-merge head/base checks below are unchanged.
     base = main_sha() if observed_base is None else observed_base
     trace("candidate_evaluation", pr=number, head=head, base=base)
+    overwritten = superseded_import_paths(pr, base)
+    if overwritten:
+        # Synchronizing cannot repair the proof; it would only start another full CI run after
+        # every merge, and the waiting PR would stop groups at the fairness limit.
+        mark(pr, "queue:blocked", f"Main changed {len(overwritten)} file(s) of this reviewed import after its "
+             f"preparation ({overwritten[0]}); close it so that a fresh preparation can replace it", enabled)
+        return "skip"
     # Ranking is advisory; independently resolve the exact comparison before acting.
     comparison = api("GET", f"/compare/{base}...{head}?per_page=1")
     if comparison["behind_by"] != 0:
@@ -1745,9 +1864,10 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
             mark(pr, "queue:waiting", f"CI run {run['html_url']} reservation expired "
                  f"({reservation['reason']}, {reservation['ageSeconds']}s); no longer holding the queue", enabled)
             return "skip"
-        # Reviewed-import evidence must be verified after green CI. Do not
-        # reserve main for a candidate that still needs this special proof.
-        if not queue_label_authorized(pr, owner):
+        # Never reserve main on a bot's claimed identity. An import whose complete
+        # proof already holds waits for its CI like any other PR; otherwise each
+        # merge ahead of it would restart its CI. The proof is repeated at the merge.
+        if not queue_label_authorized(pr, owner) and not import_may_reserve(pr, base):
             mark(pr, "queue:waiting", f"CI {run['status']} ({run['html_url']}); "
                  "reviewed-import evidence must be verified; not holding the queue", enabled)
             return "skip"

@@ -1,0 +1,406 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-87f75c8a4ac10d42106453b9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-im16"
+  },
+  "baseCommit": "896d75b2942f1fe46ba31d04dda29c39278e5543",
+  "startedAt": "2026-12-24T06:54:39Z",
+  "completedAt": "2026-12-24T07:12:02Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    },
+    {
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+      "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+    }
+  ],
+  "assigned": [
+    "lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b",
+    "lk-32c18857-231a-4149-8575-134ddd38cf55",
+    "lk-a00997ff-28e0-4cff-b644-b4ecff1ecf10",
+    "lk-d8333f01-10dd-4800-859e-9ecf77fd8965"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b",
+      "inputSha256": "8fc9ad29876356bf6b7368dc287484d2205803b6e3f041693910d819aa7ef082",
+      "outputSha256": "8fc9ad29876356bf6b7368dc287484d2205803b6e3f041693910d819aa7ef082",
+      "digestVersion": "2",
+      "successorIds": [
+        "lk-a68ef47a-b686-4444-8550-3d3484e6b414",
+        "lk-b397b9ff-85b6-4a1e-ac1e-5ce9c88a558f",
+        "lk-52f0c7f1-9955-4fc7-9b24-14893652ffce"
+      ],
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 6.9.1.2 contains three separately amendable rules: sealing the top, the ban on connecting aquifers, and clay plugs or cementing. One record of kind prohibition hides two obligations (open finding of the review gpt-p1019-sync2-20261213).",
+          "proposedCorrection": "Split into three records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: three sentences with their own content. Split into three successors, as was done for the parallel art. 5.53.2.1; the parent is kept unchanged as history.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The scope condition points to art. 6.9.0.1 but cites only art. 6.9.1.2, and does not say which extractions and borings are not classified (open finding of the same review).",
+          "proposedCorrection": "Quote art. 6.9.0.1 and the exceptions of rubrics 53 and 55.1 in the successors.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The successors quote art. 6.9.0.1 and the unclassified cases of rubrics 53 and 55.1, name the parallel arts. 5.53.2.1 and 5.55.1.2 for classified cases and link art. 6.9.1.1 (recognition and good practice). Two provisions of annex 5.53.1 that touch the rule were added: the filling of thermal borings and the sealing of geotechnical borings.",
+          "resolutionEvidence": [
+            "p-3891b22d79b716bd4e93370d",
+            "p-c6834de3be56f462fcd8ba52",
+            "p-616080d736b9a0de54f47319",
+            "p-af4328cab758ed4881892285",
+            "p-ca45f1679cce85ee627f1080"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6834de3be56f462fcd8ba52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71c1ef07d662b2559e980e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28087a67bb3a6c2f77d3d958",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c96cb2d17fb4f01d4038edd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c67e0db8ea46bb7d9310854e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Government decree of 20 November 2009 (inserted chapter 6.9): not archived.",
+        "Annex 5.53.1, parts 1 and 2: only the headings are in the archived text."
+      ]
+    },
+    {
+      "propositionId": "lk-32c18857-231a-4149-8575-134ddd38cf55",
+      "inputSha256": "3a838e923e80ee5a85a86f2c0b36d01220c9a00f82ce478a4fe1d3509ccd2684",
+      "outputSha256": "2112359626ce925726bfc97f28a4ecaba62e660f8af5c64c90b9607565daef72",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title places the eligibility limit in the second paragraph of Article 11.2.27. In the count of Article 71 of the decree of 2 September 2022 the derogation is the third paragraph, so the sentence starting \"Enkel onroerend erfgoed\" cannot be a separate second paragraph beside the calculation rule.",
+          "proposedCorrection": "Remove the paragraph number from the title.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Verified: the Codex source separates this sentence from the text before it by a single line break only, so it belongs to the first paragraph in that count. The number was removed instead of replaced, because the original 2020 text is not archived. The rule itself is unchanged.",
+          "resolutionEvidence": ["e1", "e2", "p-f194f58342c6316a88d3aed0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3641d4eee29f1692eb6fa4f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f194f58342c6316a88d3aed0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Government decree of 11 December 2020 (inserted Article 11.2.27): not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-a00997ff-28e0-4cff-b644-b4ecff1ecf10",
+      "inputSha256": "58eb4aa2ff4540def3b3bc03ec35f2f7e6772c9440722ba4ad5d047fb759f689",
+      "outputSha256": "f0eabb0ff200aa7770b300b582fa0198c8e61c6c2ebbe7aa6c7d8e139165b64c",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the derogation the fourth paragraph of Article 11.2.27. Article 71 of the amending decree of 2 September 2022 calls the paragraph with the words \"regelgeving\" and \"ook\" the third (\"derde lid\").",
+          "proposedCorrection": "Remove the paragraph number from the title.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Verified in the archived amending decree and in the source text of the Codex, where only a single line break separates \"Enkel onroerend erfgoed\" from the sentences before it, while the other paragraphs are separated by an empty line. The number was removed from the title and the reason recorded in the limitations; the split note now says last paragraph. The other rules of the call were named in the limitations.",
+          "resolutionEvidence": ["e1", "p-f194f58342c6316a88d3aed0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3641d4eee29f1692eb6fa4f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f194f58342c6316a88d3aed0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2177b6017a1ad215767bc56c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32fd83054b57e561b74ae892",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Government decree of 11 December 2020 (inserted Article 11.2.27): not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-d8333f01-10dd-4800-859e-9ecf77fd8965",
+      "inputSha256": "5b709cbc79615659384d2553183672f60c524277cfeac7205053249567043c9d",
+      "outputSha256": "fadb8c33c607688ad667576cdf4cf0770438a49fab0840e6cad1306bd921c4ce",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record has no conditions and does not say which buildings and units are non-residential. Energy Decree art. 1.1.3, 92°/1/0/1, and Energiebesluit art. 1.1.1, § 2, 72°/0/1, exclude among others industrial buildings, workshops, temporary buildings and stand-alone buildings below 50 m², which matters for a construction company. The parallel records on art. 9.2.8 already hold these definitions.",
+          "proposedCorrection": "Add both definitions with their exclusions, the main-use rule and the definition of a building for title IX.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9", "e10", "e11", "e12", "e14", "e21"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Definitions, exclusions and the main-use rule added with exact quotations. The definitions were compared with the archived version of art. 1.1.1 from 1 January 2027, which has the same text. Which list governs, mixed buildings and the missing definition of werkplaats stay open points.",
+          "resolutionEvidence": ["e8", "e9", "e10", "e11", "e12", "e13", "e14", "e15", "e16", "e21"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title speaks of real rights in general; art. 9.2.8/1, § 1, covers only the building right and the long lease (open minor finding of both final reviews of package lp-0e76120632e67262427c2673).",
+          "proposedCorrection": "Name the two rights.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER",
+          "resolutionNote": "Title limited to the building right and the long lease, with the timing of the second paragraph.",
+          "resolutionEvidence": ["e1", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The alternative certificate for small non-residential units (art. 9.2.7/1) and the validity period of the certificates are not in the claims.",
+          "proposedCorrection": "Add them and keep open whether the small certificate meets art. 9.2.8/1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e17", "e18"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added with the size limits and the validity periods of five and ten years. No text read says that the small certificate meets art. 9.2.8/1; this stays UNKNOWN.",
+          "resolutionEvidence": ["e17", "e18", "e19", "e20"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 9.2.8/1, § 1, names only the owner, while arts. 9.2.9 and 9.2.10 also name the holder of a real right. The record does not point this out for the transfer of an existing building right or long lease.",
+          "proposedCorrection": "Record the open point.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Recorded as UNKNOWN in the limitations; the actor text follows the article.",
+          "resolutionEvidence": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8eba2b4a4bbfa5b893cef2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33f5f7bab4c49d41e140256f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f172cd927ed50343734f4904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07e151715ad38b7d0955e0bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-974cd1eed331f1ce55f05175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89b731b7f5ceb674cb2e6088",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b543eb2f4ecf0c07a452cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e85e26cbe9427d4e410880",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Ministerial determination under art. 9.2.10/1: not found in the archive."]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-6c695597-99d6-4f9d-8604-c024bd0e4f0d (schema)",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "validate.proposition fr-6c695597-99d6-4f9d-8604-c024bd0e4f0d (evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-6c695597-99d6-4f9d-8604-c024bd0e4f0d (graph)",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "validate.history fr-0d0e13bd-4095-4d7c-8026-3964ef6bb3d0",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "notes": "Follow-up of leads from earlier work, each checked in the archived text; no single review package."
+}

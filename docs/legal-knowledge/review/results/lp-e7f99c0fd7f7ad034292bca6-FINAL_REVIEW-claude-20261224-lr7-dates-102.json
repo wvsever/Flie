@@ -1,0 +1,1070 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e7f99c0fd7f7ad034292bca6",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-102"
+  },
+  "baseCommit": "f169a6b89814efe926e0ae983d75e3502ab23c10",
+  "startedAt": "2026-12-24T12:27:26Z",
+  "completedAt": "2026-12-24T12:31:25Z",
+  "assigned": [
+    "lk-12c96671-48db-48f3-9dea-2a9b8a22c657",
+    "lk-601b8290-78dd-4edf-91fb-dfe2d60a2214",
+    "lk-65cd6283-555b-46cd-b677-de17c898981d",
+    "lk-6c89b4fe-ee19-45e0-885f-80c92b6e612e",
+    "lk-7016b71a-2f4a-42a2-af92-000000000005",
+    "lk-776ed999-ba25-43ab-b7b9-a6d778c8dcf4",
+    "lk-8f79d378-3db7-4777-a06d-3da16dfc4694",
+    "lk-94ad8a63-4a81-46ca-8477-2859624c323b",
+    "lk-97618ab3-d7b0-4d9a-b367-277e7b24ef5a",
+    "lk-a3900025-c79f-48e7-abed-dbadaf915769",
+    "lk-abdc20bd-6267-405b-8af0-0950d26bda71",
+    "lk-ba821dc2-aa20-4153-8035-0d0b9ff91999",
+    "lk-d120a2ad-1e52-490c-8ebf-fb2f7e9ca76a",
+    "lk-daf62e77-e8ca-40f6-b2dc-aba694ace59f",
+    "lk-dcd39e1f-d108-4488-87e9-2ded9f293bc5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-12c96671-48db-48f3-9dea-2a9b8a22c657",
+      "inputSha256": "5b4bb242ce24984b724c2e0497e5663b7d1cd80abfea08339d960b516f2e3bc4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e17", "e18"],
+          "explanation": "The note says that an agreement signed by the parties is the only exception to the reasoning duty, and condition 4 names only that exception. Art. 9 § 4, third paragraph, also takes contracts that cover financing, design and performance of works together out of the first and second paragraphs, so neither the justification test nor the reasoning duty applies to them. The start date of 28 April 2018 is not affected, because that paragraph dates from 30 June 2017.",
+          "proposedCorrection": "In the note, say that since 28 April 2018 an agreement signed by the parties is the only listed exception to the sanction; in condition 4, add that the first and second paragraphs do not apply to contracts covering financing, design and performance of works together (art. 9 § 4, third paragraph)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ac228f5e0746d564f9bc57d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5de9f996cbb94918fbf3c5b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-250313752ad50898308f827e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2de87bc5f4670101431b50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49911e86042b0a86f266739b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 June 2017, entry-into-force and first-application clauses (not archived; ejustice.just.fgov.be answered with a bot check)",
+        "Royal decree of 15 April 2018 and amendments after 16 September 2024 (not archived)"
+      ],
+      "notes": "Markers of arts. 2, 5, 6, 9 and 47 read. The deletion of art. 9 § 4, second exception, on 28 April 2018 is the latest change to the stated content; the 2025 change concerns other paragraphs.",
+      "attestation": {
+        "propositionSha256": "5b4bb242ce24984b724c2e0497e5663b7d1cd80abfea08339d960b516f2e3bc4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract, as contractor or subcontractor, within the decree's scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-601b8290-78dd-4edf-91fb-dfe2d60a2214",
+      "inputSha256": "201396a1328c2e65086b8d16274001fd2792748ad3d4b7167ebd15b73223d23b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f56504f89fa4a7c0178a75ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e366d033f4e95ed8afe9695",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-398fdce5bacd1ea7fa1c0560",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc1ff5df2407e0062af16ab4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6258a608658a1f10d51cb863",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8fefd182c78887cd67abab8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7923a086af1165197c53afde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ee9eca6a4e3e0c6d34032f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-914542e12ac3518b63b9c837",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cee1ee24391133d50df32770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91fca202adce2e4604458146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bc464a427ef2b2ed9074390",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the Flemish acts (Codex Vlaanderen text used)"
+      ],
+      "notes": "Art. 162 version 1507022 starts on 1 April 2026; its end date is a placeholder. The preceding version (from 9 January 2021) and the version in force in April 2019 hold the same words of §§ 6 and 9 (Codex open data). The date is later than the rule itself; the note says so and nothing is hidden today.",
+      "attestation": {
+        "propositionSha256": "201396a1328c2e65086b8d16274001fd2792748ad3d4b7167ebd15b73223d23b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it applies for a deviation under arts. 164 or 165 of the Soil Decree.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-0b160003-b110-4e16-8016-000000004aa5": "22d1c5e032c6ed7874df397f5cc6f110b1affe4a34a9cc6475001b8995f48cfb"
+      }
+    },
+    {
+      "propositionId": "lk-65cd6283-555b-46cd-b677-de17c898981d",
+      "inputSha256": "dcd687f0633c1c901ff8cc89facf51152b867e1e8b0cdb14f021ff7273312572",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6b2495e4770a37a2bfa81cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71a4e78024c2ddb7e704d21d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c42aceffc9c7a63c965f8722",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7728f4caaf9233b74c91698",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f8a6662101a1606299bc905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1d37975438d494a64903b0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc37f398313443a9e9d179f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5344b71735999c5cb7bc0646",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac228f5e0746d564f9bc57d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5de9f996cbb94918fbf3c5b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-250313752ad50898308f827e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687e9c41fa71a29389a3f9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-626479b47b613f99a8d9c3cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c267095f6bf096c5a4676eed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df08a8fb5b48dfc2a54f97dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d0dd56cba9c451936a16f36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e34f00c94cddc8257f2d8ef5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-019367955a9243a888bd8666",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 June 2017, entry-into-force and first-application clauses (not archived; ejustice.just.fgov.be answered with a bot check)",
+        "Royal decree of 15 April 2018 and amendments after 16 September 2024 (not archived)"
+      ],
+      "notes": "Arts. 44, 47, 153, 155, 161 and 161/1 read with all markers; latest marker for the quoted wording is 30 June 2017. The amendment list names art. 44 for 2018 without a marker in the Dutch article; the note says so.",
+      "attestation": {
+        "propositionSha256": "dcd687f0633c1c901ff8cc89facf51152b867e1e8b0cdb14f021ff7273312572",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public service contract, such as maintenance, within the decree's scope.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-12c96671-48db-48f3-9dea-2a9b8a22c657": "5b4bb242ce24984b724c2e0497e5663b7d1cd80abfea08339d960b516f2e3bc4",
+        "lk-daf62e77-e8ca-40f6-b2dc-aba694ace59f": "5fa755c07e87e2e78787ba2899432c9fc1ac347f2579cb7586ea6ce83c63d27c"
+      }
+    },
+    {
+      "propositionId": "lk-6c89b4fe-ee19-45e0-885f-80c92b6e612e",
+      "inputSha256": "5ee4c3a181627704277851174d0f80a2bbec7229a4588bc57c5fb612d947e95f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bb0f2125ceb07582b4e54a75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e6464ec498059f16dc1e739",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53eb6b234052217936e49e2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd1fe7aed4141ac03e98cc3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c7824a02e9ffea305e6b790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72b488607a1a6c4f8342cc4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687e9c41fa71a29389a3f9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-626479b47b613f99a8d9c3cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c267095f6bf096c5a4676eed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df08a8fb5b48dfc2a54f97dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 June 2017, entry-into-force and first-application clauses (not archived; ejustice.just.fgov.be answered with a bot check)",
+        "Royal decree of 15 April 2018 and amendments after 16 September 2024 (not archived)"
+      ],
+      "notes": "The complete article, its markers and arts. 161 and 161/1 were read; the latest marker for the stated wording is 30 June 2017. The note describes the open first-application question fairly. Not attested blind: the bundle lists this record as exposed, because a limitation mentions an earlier review; no verdict on this version was seen.",
+      "attestation": {
+        "propositionSha256": "5ee4c3a181627704277851174d0f80a2bbec7229a4588bc57c5fb612d947e95f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract, as contractor or subcontractor, within the decree's scope.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000005",
+      "inputSha256": "65d85f8390c3e87115affafe0be63674dcc7d3a5b9ba8c78b406395012d52d24",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-173acca20b88f796baccbcc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5b42a6464c57174be2f1e1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f004aeb39bfb58c61f35c55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0630d709cc90f4b2dcd70c12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c34d266a7e5381b38b2e41d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92db4e3b25536d257e3fc1bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e973e7180e48e80a4900cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-366465094661da4f7f0ee603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9f1b78f2384d2661ac935a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-375d342eac61bc2b67b183df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the Flemish acts (Codex Vlaanderen text used)"
+      ],
+      "notes": "Codex open data: the annex lists with this legend were inserted by art. 602 of the Flemish Government decree of 16 May 2014 from 4 October 2014, and the version of 1 September 2014 has no such legend. No end date is shown for the cited versions.",
+      "attestation": {
+        "propositionSha256": "65d85f8390c3e87115affafe0be63674dcc7d3a5b9ba8c78b406395012d52d24",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company in the Flemish Region that operates a listed category B installation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-776ed999-ba25-43ab-b7b9-a6d778c8dcf4",
+      "inputSha256": "aedbfffa6e276d4c69590eb2bc9e238bd310fdc5f302bcb324780c161a6450c2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f9ccf6a71aa8d888c875406b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1b6929cb1ba59b36bcc07eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce581678b0f3378542596c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-923296e35a741f9d43760a8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687e9c41fa71a29389a3f9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-626479b47b613f99a8d9c3cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c267095f6bf096c5a4676eed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df08a8fb5b48dfc2a54f97dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 June 2017, entry-into-force and first-application clauses (not archived; ejustice.just.fgov.be answered with a bot check)",
+        "Royal decree of 15 April 2018 and amendments after 16 September 2024 (not archived)"
+      ],
+      "notes": "The complete article, its markers and arts. 161 and 161/1 were read; the latest marker for the stated wording is 30 June 2017. The note describes the open first-application question fairly.",
+      "attestation": {
+        "propositionSha256": "aedbfffa6e276d4c69590eb2bc9e238bd310fdc5f302bcb324780c161a6450c2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract, as contractor or subcontractor, within the decree's scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8f79d378-3db7-4777-a06d-3da16dfc4694",
+      "inputSha256": "d0f7e6f07c63ffb18daeafda3f46ed64d4a0f9a141bd1c60d1286782491e15e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dc37f398313443a9e9d179f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5344b71735999c5cb7bc0646",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79ed2856a266ed4661965719",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ac228f5e0746d564f9bc57d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de9f996cbb94918fbf3c5b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-054f1f2822c6c3e3c25aaf26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-253c21c86a32dee3d737559c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a67d679f6949cce4d76cffbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687e9c41fa71a29389a3f9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-626479b47b613f99a8d9c3cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c267095f6bf096c5a4676eed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df08a8fb5b48dfc2a54f97dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 June 2017, entry-into-force and first-application clauses (not archived; ejustice.just.fgov.be answered with a bot check)",
+        "Royal decree of 15 April 2018 and amendments after 16 September 2024 (not archived)"
+      ],
+      "notes": "Art. 45 marker 4 (28 April 2018) covers the stated calculation base; arts. 46 and 46/1 are older.",
+      "attestation": {
+        "propositionSha256": "d0f7e6f07c63ffb18daeafda3f46ed64d4a0f9a141bd1c60d1286782491e15e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract, as contractor or subcontractor, within the decree's scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-94ad8a63-4a81-46ca-8477-2859624c323b",
+      "inputSha256": "b9721e9ca36b36dd051072c4cfdaa1f78effd8a8e7a948f8d8345b731ddef580",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-49626168acd18c7d4c043347",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-041a695ad852bd4638844e55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94cd42a1a71ea52b01e0aabf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49911e86042b0a86f266739b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687e9c41fa71a29389a3f9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-626479b47b613f99a8d9c3cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c267095f6bf096c5a4676eed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df08a8fb5b48dfc2a54f97dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 June 2017, entry-into-force and first-application clauses (not archived; ejustice.just.fgov.be answered with a bot check)",
+        "Royal decree of 15 April 2018 and amendments after 16 September 2024 (not archived)"
+      ],
+      "notes": "Art. 12/2 was inserted on 30 June 2017; marker 2 (28 April 2018) covers the stated penalty base.",
+      "attestation": {
+        "propositionSha256": "b9721e9ca36b36dd051072c4cfdaa1f78effd8a8e7a948f8d8345b731ddef580",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract, as contractor or subcontractor, within the decree's scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-97618ab3-d7b0-4d9a-b367-277e7b24ef5a",
+      "inputSha256": "b0b337033f864c87f2cdb4d95d22bbc76cd72b4406ce672f63ad8c28ea90a9d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-47508d24e8eae53c94900b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0cfb95a2a0823e42904836",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea1a58badfaa4f98e8fc4c87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-430f97f28b94b954065538c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c46604dca28804611dffb53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62457d9634bc24cb84cc34b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the Flemish acts (Codex Vlaanderen text used)"
+      ],
+      "notes": "Codex open data (read 24 December 2026): art. 137 version 1329973 runs from 1 April 2019 and was replaced by art. 47 of the decree of 8 December 2017; the version of 1 January 2027 (1555869) keeps the exclusion and only changes the title of the 1993 decree. Art. 2, 33° and 34°, had the same words on 1 April 2019. Date, open end and note are right.",
+      "attestation": {
+        "propositionSha256": "b0b337033f864c87f2cdb4d95d22bbc76cd72b4406ce672f63ad8c28ea90a9d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns excavated and natural materials that a construction company in the Flemish Region handles.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a3900025-c79f-48e7-abed-dbadaf915769",
+      "inputSha256": "d750d6f8297b43c10681c8a284d488fb35ecaea672a9e87bbd2c55841a090a9b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f9ccf6a71aa8d888c875406b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1b6929cb1ba59b36bcc07eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce581678b0f3378542596c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-923296e35a741f9d43760a8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687e9c41fa71a29389a3f9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-626479b47b613f99a8d9c3cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c267095f6bf096c5a4676eed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df08a8fb5b48dfc2a54f97dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 June 2017, entry-into-force and first-application clauses (not archived; ejustice.just.fgov.be answered with a bot check)",
+        "Royal decree of 15 April 2018 and amendments after 16 September 2024 (not archived)"
+      ],
+      "notes": "The complete article, its markers and arts. 161 and 161/1 were read; the latest marker for the stated wording is 30 June 2017. The note describes the open first-application question fairly.",
+      "attestation": {
+        "propositionSha256": "d750d6f8297b43c10681c8a284d488fb35ecaea672a9e87bbd2c55841a090a9b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract, as contractor or subcontractor, within the decree's scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-abdc20bd-6267-405b-8af0-0950d26bda71",
+      "inputSha256": "36a29188df1f55964ae7809174463ea01e1f481d5637a892706d36f7f9ae61f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-86d335975f20a00cea1ccdf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4477ef7fd71466da1de0d397",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72f858379ebd54c048069198",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687e9c41fa71a29389a3f9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-626479b47b613f99a8d9c3cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c267095f6bf096c5a4676eed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df08a8fb5b48dfc2a54f97dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 June 2017, entry-into-force and first-application clauses (not archived; ejustice.just.fgov.be answered with a bot check)",
+        "Royal decree of 15 April 2018 and amendments after 16 September 2024 (not archived)"
+      ],
+      "notes": "The complete article, its markers and arts. 161 and 161/1 were read; the latest marker for the stated wording is 30 June 2017. The note describes the open first-application question fairly.",
+      "attestation": {
+        "propositionSha256": "36a29188df1f55964ae7809174463ea01e1f481d5637a892706d36f7f9ae61f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract, as contractor or subcontractor, within the decree's scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ba821dc2-aa20-4153-8035-0d0b9ff91999",
+      "inputSha256": "52a37752528390d5ee79b8eb502bc416005f3923af17d10e2ce6108d29d06d82",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f9ccf6a71aa8d888c875406b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1b6929cb1ba59b36bcc07eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce581678b0f3378542596c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-923296e35a741f9d43760a8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687e9c41fa71a29389a3f9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-626479b47b613f99a8d9c3cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c267095f6bf096c5a4676eed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df08a8fb5b48dfc2a54f97dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 June 2017, entry-into-force and first-application clauses (not archived; ejustice.just.fgov.be answered with a bot check)",
+        "Royal decree of 15 April 2018 and amendments after 16 September 2024 (not archived)"
+      ],
+      "notes": "The complete article, its markers and arts. 161 and 161/1 were read; the latest marker for the stated wording is 30 June 2017. The note describes the open first-application question fairly.",
+      "attestation": {
+        "propositionSha256": "52a37752528390d5ee79b8eb502bc416005f3923af17d10e2ce6108d29d06d82",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract, as contractor or subcontractor, within the decree's scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d120a2ad-1e52-490c-8ebf-fb2f7e9ca76a",
+      "inputSha256": "54b42c9758c772864bb298186607cc695d4e1cc2203198a723c878b9577800dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af86fce8790174f8a89b647a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9656dc660c20914187b804f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b2002b20fb1dea971c759f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f5172e3ae390226685ef6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ad888300261b8e484c3f437",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08df42e75f1d25dcdc55350b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9ccf6a71aa8d888c875406b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687e9c41fa71a29389a3f9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-626479b47b613f99a8d9c3cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c267095f6bf096c5a4676eed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df08a8fb5b48dfc2a54f97dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 June 2017, entry-into-force and first-application clauses (not archived; ejustice.just.fgov.be answered with a bot check)",
+        "Royal decree of 15 April 2018 and amendments after 16 September 2024 (not archived)"
+      ],
+      "notes": "The complete article, its markers and arts. 161 and 161/1 were read; the latest marker for the stated wording is 30 June 2017. The note describes the open first-application question fairly. Not attested blind: the bundle lists this record as exposed, because a limitation mentions an earlier review; no verdict on this version was seen.",
+      "attestation": {
+        "propositionSha256": "54b42c9758c772864bb298186607cc695d4e1cc2203198a723c878b9577800dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract, as contractor or subcontractor, within the decree's scope.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-daf62e77-e8ca-40f6-b2dc-aba694ace59f",
+      "inputSha256": "5fa755c07e87e2e78787ba2899432c9fc1ac347f2579cb7586ea6ce83c63d27c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e1d37975438d494a64903b0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc37f398313443a9e9d179f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5344b71735999c5cb7bc0646",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687e9c41fa71a29389a3f9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-626479b47b613f99a8d9c3cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c267095f6bf096c5a4676eed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df08a8fb5b48dfc2a54f97dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d0dd56cba9c451936a16f36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e34f00c94cddc8257f2d8ef5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-019367955a9243a888bd8666",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 June 2017, entry-into-force and first-application clauses (not archived; ejustice.just.fgov.be answered with a bot check)",
+        "Royal decree of 15 April 2018 and amendments after 16 September 2024 (not archived)"
+      ],
+      "notes": "The complete article, its markers and arts. 161 and 161/1 were read; the latest marker for the stated wording is 30 June 2017. The note describes the open first-application question fairly.",
+      "attestation": {
+        "propositionSha256": "5fa755c07e87e2e78787ba2899432c9fc1ac347f2579cb7586ea6ce83c63d27c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract, as contractor or subcontractor, within the decree's scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-dcd39e1f-d108-4488-87e9-2ded9f293bc5",
+      "inputSha256": "e4ab2edcf5718ca811fe19bfeed2bf0e139e7e8c98731a1ee5eb40b0c277f75b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-02f587b72371cba856ebadbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f7eb757a5509d7280571874",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49626168acd18c7d4c043347",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27506ea65a4fbecc23218acd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-353c8434811d0f53ec748a8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d6d76be744f709a12f22b49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687e9c41fa71a29389a3f9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-626479b47b613f99a8d9c3cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c267095f6bf096c5a4676eed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df08a8fb5b48dfc2a54f97dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 June 2017, entry-into-force and first-application clauses (not archived; ejustice.just.fgov.be answered with a bot check)",
+        "Royal decree of 15 April 2018 and amendments after 16 September 2024 (not archived)"
+      ],
+      "notes": "The complete article, its markers and arts. 161 and 161/1 were read; the latest marker for the stated wording is 30 June 2017. The note describes the open first-application question fairly. Not attested blind: the bundle lists this record as exposed, because a limitation mentions an earlier review; no verdict on this version was seen.",
+      "attestation": {
+        "propositionSha256": "e4ab2edcf5718ca811fe19bfeed2bf0e139e7e8c98731a1ee5eb40b0c277f75b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that performs a public contract, as contractor or subcontractor, within the decree's scope.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.3,
+      "detail": "run by the remote factory executor at f169a6b89814efe926e0ae983d75e3502ab23c10"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.4,
+      "detail": "run by the remote factory executor at f169a6b89814efe926e0ae983d75e3502ab23c10"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd"
+    }
+  ]
+}

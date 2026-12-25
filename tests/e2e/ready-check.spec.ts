@@ -266,3 +266,57 @@ test('an administrator sees the A1 question for a site abroad, and recording the
     section.locator('.items li').filter({ hasText: 'outside Belgium (Netherlands)' }),
   ).toHaveCount(0);
 });
+
+// BC11, ADR 0032 amendment of 24 December 2026: the countdown of notices before a site starts.
+test('an administrator sees by when a start letter is due and records it in one tap', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  const day = (offset: number): string =>
+    new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
+  let sentOn: string | null = null;
+  await page.route('**/api/v1/ready-check?*', async (route) => {
+    const response = await route.fetch();
+    const answer = (await response.json()) as Record<string, unknown>;
+    const permit = {
+      id: '00000000-0000-4000-8000-00000000b011',
+      worksiteId: '00000000-0000-4000-8000-00000000b012',
+      kind: 'other',
+      label: 'Planning permit (synthetic)',
+      authority: null,
+      reference: null,
+      validFrom: day(-5),
+      validUntil: day(200),
+      conditions: null,
+      noticePostedOn: null,
+      startLetterSentOn: sentOn,
+      mustStartBy: null,
+      gipodReference: null,
+      gipodRequestedOn: null,
+      gipodEnteredOn: null,
+      version: sentOn === null ? 1 : 2,
+    };
+    const start = {
+      worksiteId: permit.worksiteId,
+      worksiteLabel: 'Barn Wavre (synthetic)',
+      region: 'wallonia',
+      firstOn: day(24),
+      permits: [permit],
+    };
+    await route.fulfill({ response, json: { ...answer, starts: [start] } });
+  });
+  await page.route('**/api/v1/site-permits/*', async (route) => {
+    sentOn = (route.request().postDataJSON() as { startLetterSentOn: string }).startLetterSentOn;
+    await route.fulfill({ json: {} });
+  });
+  await page.goto('/plan');
+  const section = page.getByRole('region', { name: 'Ready to start' });
+  await section.getByText('Ready to start').click();
+  const letter = section.locator('[data-notice="wallonia-letter"]');
+  await expect(letter).toContainText('Due by');
+  await expect(letter).toContainText('Barn Wavre (synthetic)');
+  await expectNoAxeViolations(page);
+  await letter.getByRole('button', { name: /^Done today/ }).click();
+  await expect(letter).toContainText('Done on');
+  await expect(letter.getByRole('button')).toHaveCount(0);
+});

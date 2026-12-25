@@ -9,6 +9,8 @@
  * no I/O.
  */
 import type { ChainParty, Employer, LendingNote, Worker, Worksite } from '../api/models';
+import { shiftDays } from '../shared/today';
+import { addMonths } from './economic-unemployment-rules';
 
 /** A planned shift, as the Plan page holds it. */
 export interface LendingShift {
@@ -54,6 +56,14 @@ export function notesFor<T extends Pick<LendingNote, 'workerId' | 'startsOn' | '
   return notes
     .filter((note) => note.workerId === workerId && note.startsOn <= to && note.endsOn >= from)
     .sort((a, b) => a.startsOn.localeCompare(b.startsOn));
+}
+
+/**
+ * More than three months, the most PC 124 allows: agreement of 12 June 2014, art. 6
+ * (legal-sources/pc124-staffing-cao-2014-06-12-binding-2015-04-10). A note only, never a block.
+ */
+export function longerThanAllowed(note: Pick<LendingNote, 'startsOn' | 'endsOn'>): boolean {
+  return note.endsOn > shiftDays(addMonths(note.startsOn, 3), -1);
 }
 
 /** The employer of the worker's engagement in force on the day; null when there is none. */

@@ -1,49 +1,69 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-0ee34613-8427-48ba-ae0b-81862d433e75",
   "kind": "financial",
-  "title": "Bill text splits the low-wage work bonus into parts A and B with thresholds tied to the guaranteed minimum monthly income",
+  "title": "Work bonus from 1 April 2024 to 31 December 2027 (Act of 20 December 1999, art. 2, as amended by the Programme Act of 22 December 2023, art. 179): parts A and B, with wage thresholds of 157.6814%, 131.5328% and 103% of the guaranteed average minimum monthly income; two percentages change on 1 January 2028",
   "actor": {
-    "text": "Employer applying the work bonus reduction of personal social security contributions for low-paid employees (law of 20 December 1999, article 2, as amended by the bill).",
-    "evidenceIds": ["e1"]
+    "text": "Employer applying the work bonus reduction of personal social security contributions for low-paid employees (Act of 20 December 1999, art. 2, as amended by art. 179 of the Programme Act of 22 December 2023).",
+    "evidenceIds": ["e1", "e11"]
   },
   "action": {
-    "text": "Calculate the work bonus in two parts: part A tapers from a maximum (set by royal decree, times 1.08 for manual workers) to zero between S1bis and S2; part B tapers from a maximum (times 1.08 for manual workers) to zero between S1 and S1bis; both are 0 euros above the respective upper threshold.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+    "text": "For full-time employees with full performance, calculate the work bonus in two parts: part A tapers from a maximum (set by royal decree, times 1.08 for manual workers) to zero between S1bis and S2; part B tapers from a maximum (times 1.08 for manual workers) to zero between S1 and S1bis; both are 0 euros above the respective upper threshold.",
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e11",
+      "e15",
+      "e13",
+      "e14",
+      "e16",
+      "e17",
+      "e18"
+    ]
   },
   "conditions": [
     {
-      "text": "Thresholds as proposed: S2 = guaranteed average minimum monthly income applicable on 1 April 2022 x 157.6814 %, indexed; S1bis = average minimum monthly income x 131.5328 %; S1 = average minimum monthly income x 103 %.",
-      "evidenceIds": ["e2", "e4", "e6"]
+      "text": "Thresholds until 31 December 2027: S2 = guaranteed average minimum monthly income applicable on 1 April 2022 x 157.6814%, indexed from that date; S1bis = average minimum monthly income x 131.5328%; S1 = average minimum monthly income x 103%.",
+      "evidenceIds": ["e2", "e4", "e6", "e12", "e13", "e17", "e25"]
     },
     {
       "text": "Average minimum monthly income is defined by reference to article 3 of national CAO no. 43 of 2 May 1988.",
-      "evidenceIds": ["e10"]
+      "evidenceIds": ["e10", "e19"]
     }
   ],
   "exceptions": [
     {
       "text": "The King may by deliberated royal decree change the salary ceilings and the reduction amounts, for all or certain groups of workers, and defines remuneration and monthly remuneration.",
-      "evidenceIds": ["e9"]
+      "evidenceIds": ["e9", "e20", "e21"]
     }
   ],
   "timing": [
     {
-      "text": "Bill text states the work bonus chapter enters into force on 1 April 2024.",
-      "evidenceIds": ["e8"]
+      "text": "In force from 1 April 2024 (Programme Act of 22 December 2023, art. 180).",
+      "evidenceIds": ["e8", "e22"]
+    },
+    {
+      "text": "From 1 January 2028 (Programme Act of 30 May 2026, arts. 101 and 102) S2 becomes the average minimum monthly income x 156.9662%, without the link to 1 April 2022, and S1bis x 132.1751%. Art. 101 does not change S1 or the division into parts A and B.",
+      "evidenceIds": ["e23", "e24", "e25"]
     }
   ],
   "quantities": [
     {
-      "text": "Manual-worker multiplier 1.08; rounding to two decimals with 0.005 rounded up; percentages 157.6814 %, 131.5328 % and 103 %.",
-      "evidenceIds": ["e3", "e2", "e4", "e6"]
+      "text": "Manual-worker multiplier 1.08; rounding to two decimals with 0.005 rounded up; percentages 157.6814%, 131.5328% and 103% (the first two until 31 December 2027).",
+      "evidenceIds": ["e3", "e2", "e4", "e6", "e12", "e13", "e17", "e25"]
     }
   ],
   "limitations": [
     "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
-    "Source is DOC 55 3697/016, the draft Programme Act text (2023-2024 session), i.e. preparatory works, not the act itself. Cross-check 2026-12-08: the adopted Programme Act of 22 December 2023 is archived as programme-act-2023-12-22 (Justel Dutch text, text updated to 2 July 2026); its art. 179 (p-2f60489d86e2dd052591fb51, p-8143d1ede4506f37b66e30ed) has the bill's wording (parts A and B, 157.6814, 131.5328 and 103 pct., factor 1.08), in force 1 April 2024 (art. 180, p-208acd46ffd21d473da3ab4b). Current force not certified.",
+    "Evidence e1 to e10 is DOC 55 3697/016, the draft Programme Act text (2023-2024 session), i.e. preparatory works, not the act itself; the claims now also quote the adopted text. The adopted Programme Act of 22 December 2023 is archived as programme-act-2023-12-22 (Justel Dutch text, text updated to 2 July 2026); its art. 179 (p-2f60489d86e2dd052591fb51, p-8143d1ede4506f37b66e30ed) has the bill's wording (parts A and B, 157.6814, 131.5328 and 103 pct., factor 1.08), in force 1 April 2024 (art. 180, p-208acd46ffd21d473da3ab4b). Current force not certified.",
     "Maximum amounts are left to royal decree; no implementing royal decree under the Act of 20 December 1999 and no RSZ/ONSS instruction on the work bonus was found in the archive (search for 'werkbonus'). The calculation is normally done by the payroll provider; Flie should not compute it without a validated source.",
-    "Contradiction: (later amendment) programme-act-2026 art. 101 (p-f22df4f7e7459a81c7caffbb) replaces the S2 definition by 'average minimum monthly income multiplied by 156.9662 pct.' (dropping the reference to 1 April 2022 and its indexation) and the S1bis percentage 131.5328 by 132.1751, in force 1 January 2028 (art. 102, p-827740c8739e22977acf1fae). Current force not certified."
+    "Later amendment: programme-act-2026 art. 101 (p-f22df4f7e7459a81c7caffbb) replaces the S2 definition by 'average minimum monthly income multiplied by 156.9662 pct.' (dropping the reference to 1 April 2022 and its indexation) and the S1bis percentage 131.5328 by 132.1751, in force 1 January 2028 (art. 102, p-827740c8739e22977acf1fae). Current force not certified.",
+    "Whether a royal decree has changed the wage thresholds or the reduction since 1 April 2024 is unknown: the consolidated Act of 20 December 1999 and its royal decrees are not archived."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
@@ -147,6 +167,156 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "mensuel moyen visé par l’article 3 de la convention"
+    },
+    {
+      "id": "e11",
+      "sourceId": "programme-act-2023-12-22",
+      "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6",
+      "passageId": "p-2f60489d86e2dd052591fb51",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "worden de woorden \"opgedeeld in een luik A en een luik B\" ingevoegd tussen de woorden \"een werkbonus\" en de woorden \"onder de vorm van een vermindering\""
+    },
+    {
+      "id": "e12",
+      "sourceId": "programme-act-2023-12-22",
+      "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6",
+      "passageId": "p-2f60489d86e2dd052591fb51",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "S2 is gelijk aan het gemiddeld minimum maandinkomen geldend op 1 april 2022, vermenigvuldigd met 157,6814 procent en vanaf die datum aangepast aan de evolutie van het indexcijfer overeenkomstig artikel 2, § 2, derde lid, van deze wet."
+    },
+    {
+      "id": "e13",
+      "sourceId": "programme-act-2023-12-22",
+      "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6",
+      "passageId": "p-2f60489d86e2dd052591fb51",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een maximaal door de Koning bij in Ministerraad overlegd besluit te bepalen bedrag, (maal 1,08 voor de handarbeiders), met afronding tot twee cijfers na de komma, waarbij 0,005 naar boven wordt afgerond.\nS1bis is gelijk aan het gemiddeld minimum maandinkomen, vermenigvuldigd met 131,5328 procent."
+    },
+    {
+      "id": "e14",
+      "sourceId": "programme-act-2023-12-22",
+      "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6",
+      "passageId": "p-2f60489d86e2dd052591fb51",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor de werknemers met een maandelijks loon groter dan S1bis en kleiner dan of gelijk aan S2, een bedrag dat proportioneel"
+    },
+    {
+      "id": "e15",
+      "sourceId": "programme-act-2023-12-22",
+      "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6",
+      "passageId": "p-2f60489d86e2dd052591fb51",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "a) voor de werknemers met een maandelijks loon groter dan S2: 0 euro."
+    },
+    {
+      "id": "e16",
+      "sourceId": "programme-act-2023-12-22",
+      "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6",
+      "passageId": "p-2f60489d86e2dd052591fb51",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "a) voor de werknemers met een maandelijks loon groter dan S1bis: 0 euro."
+    },
+    {
+      "id": "e17",
+      "sourceId": "programme-act-2023-12-22",
+      "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6",
+      "passageId": "p-2f60489d86e2dd052591fb51",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "met afronding tot twee cijfers na de komma, waarbij 0,005 naar boven wordt afgerond.\nS1 is gelijk aan het gemiddeld minimummaandinkomen, vermenigvuldigd met 103 procent."
+    },
+    {
+      "id": "e18",
+      "sourceId": "programme-act-2023-12-22",
+      "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6",
+      "passageId": "p-2f60489d86e2dd052591fb51",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor de werknemers met een maandelijks loon groter dan S1 en kleiner dan of gelijk aan dan S1bis, een bedrag dat proportioneel"
+    },
+    {
+      "id": "e19",
+      "sourceId": "programme-act-2023-12-22",
+      "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6",
+      "passageId": "p-8143d1ede4506f37b66e30ed",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het gemiddeld minimum maandinkomen zoals bepaald in artikel 3 van de collectieve arbeidsovereenkomst nr. 43 van 2 mei 1988"
+    },
+    {
+      "id": "e20",
+      "sourceId": "programme-act-2023-12-22",
+      "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6",
+      "passageId": "p-8143d1ede4506f37b66e30ed",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Hij kan bij een in Ministerraad overlegd besluit (voor alle of voor sommige groepen van werknemers) de bedragen van de loongrenzen en de bijdragevermindering, bedoeld in § 1, § 1/1 en § 1/2 wijzigen."
+    },
+    {
+      "id": "e21",
+      "sourceId": "programme-act-2023-12-22",
+      "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6",
+      "passageId": "p-8143d1ede4506f37b66e30ed",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De Koning bepaalt bij een in Ministerraad overlegd besluit wat men verstaat onder loon, onder maandloon"
+    },
+    {
+      "id": "e22",
+      "sourceId": "programme-act-2023-12-22",
+      "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6",
+      "passageId": "p-208acd46ffd21d473da3ab4b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit hoofdstuk treedt in werking op 1 april 2024."
+    },
+    {
+      "id": "e23",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-f22df4f7e7459a81c7caffbb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vervangen door de woorden \"vermenigvuldigd met 156,9662 procent\""
+    },
+    {
+      "id": "e24",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-f22df4f7e7459a81c7caffbb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in de bepaling onder b) wordt het getal \"131,5328\" vervangen door het getal \"132,1751\"."
+    },
+    {
+      "id": "e25",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-827740c8739e22977acf1fae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 101 treedt in werking op 1 januari 2028."
     }
   ],
   "secondOpinions": [
@@ -157,14 +327,20 @@
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-review-8-december-2026"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "4f60f9b6b052b24f92559f7994721fe2597d5cf883cd7f85a38429174727d196",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read arts. 179 and 180 of the bill text on parts A and B of the work bonus; thresholds, the 1.08 factor for manual workers and the start date are quoted, and the royal power is stated as a power. It concerns payroll of low-paid workers of any employer, construction included; the amounts are left to royal decree."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-04-01",
+      "evidenceIds": ["e22"],
+      "note": "Programme Act of 22 December 2023, art. 180: the work bonus chapter is in force from 1 April 2024."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2028-01-01",
+      "evidenceIds": ["e23", "e24", "e25"],
+      "note": "Exclusive, for the thresholds S2 and S1bis as stated here: arts. 101 and 102 of the Programme Act of 30 May 2026 replace their percentages from 1 January 2028. Parts A and B themselves continue with the new percentages."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

@@ -1,0 +1,910 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bfea0cac2c1b5b412004b4e5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-walloon-road-improver-20261224",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9b128cbf09ef85fedc92acc9e374a127f8f96709",
+  "startedAt": "2026-12-24T18:21:00Z",
+  "completedAt": "2026-12-24T18:23:14Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "walloon-road-works-decree-2009",
+      "sourceSha256": "95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b"
+    },
+    {
+      "sourceId": "walloon-site-coordination-exemptions-decree-2015-07-16-fr",
+      "sourceSha256": "b58c88782c24353c579a2abbb8ca15459e9d6c02dd35ac97ca2631d315297b3b"
+    },
+    {
+      "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-fr",
+      "sourceSha256": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070"
+    }
+  ],
+  "assigned": [
+    "lk-dc05a465-6724-43b0-99d4-26a2bf9cc5b0",
+    "lk-524b45f3-15a3-4da1-860f-6085edc46408",
+    "lk-6575fe89-dbda-4f04-809e-ef148090d9e7",
+    "lk-27e84be5-894d-41e9-85c6-da4f40ff97c2",
+    "lk-0e16b0d8-0a10-4676-b79e-52a618e60773",
+    "lk-0befad91-dfc8-4b06-85ed-204aa48f9f0d",
+    "lk-dd2de094-6e1f-4553-b95c-f8b30ba3d684",
+    "lk-01a22645-431c-489b-84c2-1437b1cba919",
+    "lk-5857f75e-244c-4f26-9899-9fb6ee8b5f8d",
+    "lk-0a178ba0-0920-48af-bbe0-d95680b21948",
+    "lk-81db6f2b-7859-4f36-82d8-28aeb7276abb",
+    "lk-642c1eb1-cbfe-4638-b01c-1e24380cc685",
+    "lk-12951811-4b51-4bff-8735-fe8073328f4f",
+    "lk-3bb86b96-e817-449d-8823-2fd076d71d2a",
+    "lk-fb2ae472-e654-42ab-ad78-a5bc28d88d8a",
+    "lk-0d6d5bdb-312d-45f4-8f7d-3abc2ed6c435",
+    "lk-feed07b9-222f-4a5b-9a26-6280f8548a25",
+    "lk-ba29539a-cf06-4ea1-b435-a36916bebf36",
+    "lk-83d73386-cea3-427f-b06d-b1e0eb4183ed"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-dc05a465-6724-43b0-99d4-26a2bf9cc5b0",
+      "inputSha256": "08474ad3b9539290677474aef00aa6854c21f722e01615062cb1f38c7cdf46eb",
+      "outputSha256": "fb890f1b4df0932f14e6ad23053bff4ebe80f525ac4e9e062b871e0e7d6bdb0e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] 'Whoever wants to carry out a site' is wider than the text, which addresses the person referred to in art. 8; a contractor who only executes is not meant.",
+          "proposedCorrection": "Title: 'a person referred to in art. 8 who wants to carry out a site'.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The title now names the persons of art. 8.",
+          "resolutionEvidence": [
+            "p-cf93237828b93d5e8c9a625e",
+            "p-1cbd260c92c66eeb64556dff",
+            "p-141e0df94b7c6c6b0fa4d4c0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf93237828b93d5e8c9a625e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cbd260c92c66eeb64556dff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-524b45f3-15a3-4da1-860f-6085edc46408",
+      "inputSha256": "4aca4858b4771c4c8ba9ed0728b70566db03d59464b0eb3b03a1c206b257384c",
+      "outputSha256": "2b8493bd69b496af55bf4eb1d6d32e83954b2946f146d24a74fdaa2bd0592a5f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] The meeting itself must be held within the fifteen days ('Elle se tient'); the title says that it is called within them. The rule that a due date on a Saturday, Sunday or public holiday moves to the next working day (§ 1, second paragraph) is left out, though the sister record on art. 14 has it.",
+          "proposedCorrection": "Say 'holds' in the title and add the due-date rule.",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Accepted after reading the archived text. The fifteen days concern the holding of the meeting, and the due-date rule of § 1, second paragraph, was added.",
+          "resolutionEvidence": ["e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d557be8766d1c3a75a0ff3be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1e0c850813dd9e7db861392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34731178fb78d8a50bd4d55c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-6575fe89-dbda-4f04-809e-ef148090d9e7",
+      "inputSha256": "af8551a14b50105b5178f28cd964e506b246d6ec0792bc1291dab78f11c9715a",
+      "outputSha256": "9fcfedbb1a700e5a34d59f32ca84edbefb8490ccc168c9776a896d851f2b45dd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] The record says that the allocation key was not looked up and records no amount. The key is archived: art. 10 of the technical regulation of 20 March 2015 on implementing rules (walloon-site-coordination-rules-decree-2015-07-16-fr) sets, without agreement, a fixed part of EUR 500 per participant and a variable part of EUR 2 per metre of trench used for each cable or pipe manager, set at 1 January 2015 and adapted each 1 January to the consumer price index. No other record holds it.",
+          "proposedCorrection": "Add these amounts, who bears them, the indexation and the evidence, or create a record for art. 10 and link it. Keep a limitation that current indexed amounts and the scale of fees of § 6 were not found.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The allocation key of art. 10 of the technical regulation (archived Wallex text) added.",
+          "resolutionEvidence": ["e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b24f8ad285c9b82eb6d25c24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-caf10d43940fcf158ebac4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59332ee99a08c0cbd2f78d72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c227cd993e19da0f7f88ef0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-27e84be5-894d-41e9-85c6-da4f40ff97c2",
+      "inputSha256": "f2a20ddbc0d476ce478dc2486a2a9a07eaef22a65dd8cfe52c7b6793721140df",
+      "outputSha256": "7029a6ee6e47afddc3ae4c739cce93169cb8d985d9f894be9b293a78a6701b3e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] Two actors have separate duties with separate triggers: the applicant sends the minutes within seven days of the meeting (§ 7); every person present or invited answers within seven days of receipt (§ 8). One actor and action field cannot assign either deadline.",
+          "proposedCorrection": "Split into a record for § 7 and a record for § 8, the second depending on the first.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-5a21c094-f348-4287-8f60-c611ea678f77 and lk-a11712b6-6f97-46e1-9927-75bd65abc510 because it combined two duties of different actors.",
+          "resolutionEvidence": [
+            "p-1a7d691934f5e41cc71f70f5",
+            "p-5ace0dbe1dc846348ebbc010",
+            "p-141e0df94b7c6c6b0fa4d4c0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a7d691934f5e41cc71f70f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ace0dbe1dc846348ebbc010",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-5a21c094-f348-4287-8f60-c611ea678f77",
+        "lk-a11712b6-6f97-46e1-9927-75bd65abc510"
+      ]
+    },
+    {
+      "propositionId": "lk-0e16b0d8-0a10-4676-b79e-52a618e60773",
+      "inputSha256": "9085e55510b6a4d995f2af28314422ebc81aa2de5173df0beba68562d6a80e23",
+      "outputSha256": "77af8d9831e2a8278d678a9b770119ce12ae8fb512b4cedbda22f4a75a4832ac",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] Two actors have separate duties with separate triggers: the pilot coordinator sends the file within thirty days of appointment (§ 1); the recipients comment within seven days of receipt (§ 2). The fifteen-day extension for school holidays applies only to the first.",
+          "proposedCorrection": "Split into a record for § 1 (with the extension) and a record for § 2; repeat § 3 (other periods by agreement) in both.",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-c6fb3598-cf5f-4ccb-8b69-67b9e880d572 and lk-aa3a4f49-2da2-46af-9afd-d73b98342ad6 because it combined two duties of different actors.",
+          "resolutionEvidence": [
+            "p-a449a3ecb89331befd74e9ee",
+            "p-c8bd88afe0af768955f986bf",
+            "p-d91b5bee9ca7c40c75163ce9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a449a3ecb89331befd74e9ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8bd88afe0af768955f986bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d91b5bee9ca7c40c75163ce9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-c6fb3598-cf5f-4ccb-8b69-67b9e880d572",
+        "lk-aa3a4f49-2da2-46af-9afd-d73b98342ad6"
+      ]
+    },
+    {
+      "propositionId": "lk-0befad91-dfc8-4b06-85ed-204aa48f9f0d",
+      "inputSha256": "01e099bff4168c7633abc9dbac58579422621f304ed4922af060a77fd5fd213a",
+      "outputSha256": "35a849994e6a1abe9b34f2d37768b1cd91f08c24ba091842119e1413127053df",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] The limitation says the regulation may require more. The archived regulation (rules decree, art. 8) does require more: among others the coordinator's details, plans at 1/500 with cross-sections at 1/100, and the minutes of the coordination meeting.",
+          "proposedCorrection": "Say that art. 8 of the regulation requires more, and name or link those items.",
+          "evidenceIds": ["e6"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The additional content of art. 8 of the regulation was looked up and added.",
+          "resolutionEvidence": ["e8", "e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a449a3ecb89331befd74e9ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c21f739dbb4955677e838be",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-dd2de094-6e1f-4553-b95c-f8b30ba3d684",
+      "inputSha256": "969fc2d3e6840f57c3e355108d62e0579e7cb5ca3df0e09fb70527444c4e98b8",
+      "outputSha256": "34742e3a3a9698c5f7d4d50d7faa2e891ada442cb8c779a8bc2544ebe6dbc5c1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] The title claims the duration and period, but no quote covers item 4° ('la durée et la période d'exécution'); it stands in the cited passage.",
+          "proposedCorrection": "Add a quote of item 4°.",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "resolutionNote": "Accepted after reading the archived text. Item 4° quoted; the additional content of art. 9 of the regulation was looked up and added.",
+          "resolutionEvidence": ["e7", "e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f2] The archived regulation (rules decree, art. 9) does require more, among others the ground for using the simplified file and plans at 1/500.",
+          "proposedCorrection": "Say so, and link the exemption record lk-66dc6d4e for sites that need no file.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. Item 4° quoted; the additional content of art. 9 of the regulation was looked up and added.",
+          "resolutionEvidence": ["e7", "e8", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43815c8fc0ebb159aa223641",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cdec41727889c356f7b3ec2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-01a22645-431c-489b-84c2-1437b1cba919",
+      "inputSha256": "56bc5a1369bc23842a150af819f1440802b5cb75d560d03e19b9998a6cdad353",
+      "outputSha256": "a04d4153225ffdd9679cfe030b56d3c691ddd52b44cbb8ee37281b20bb7165f7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d4113d48b9b397997514ccfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "No finding: the relationship now points to the successor of a split record."
+    },
+    {
+      "propositionId": "lk-5857f75e-244c-4f26-9899-9fb6ee8b5f8d",
+      "inputSha256": "f15f42750b5f02a9851269b21ac77cfa189a398c2f19bfaae02da9fbe0e6f8d1",
+      "outputSha256": "74a35d20a3c2ff972cf22162a9b920197b5956a79d248cfa542f7e7f4228647e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] The thirty days run from the sending of the acknowledgement ('de l'envoi de l'accusé de réception'), not simply from the acknowledgement.",
+          "proposedCorrection": "Write 'from the sending of the acknowledgement'.",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Accepted after reading the archived text. The period runs from the sending of the acknowledgement of receipt.",
+          "resolutionEvidence": [
+            "p-c6cad1700d1f0ebf47248893",
+            "p-1d19aa3ae462c528f8a594f6",
+            "p-141e0df94b7c6c6b0fa4d4c0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c6cad1700d1f0ebf47248893",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d19aa3ae462c528f8a594f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-0a178ba0-0920-48af-bbe0-d95680b21948",
+      "inputSha256": "96103e26f0f99acce9a76924520de44137455242c10040a838becd5f085bf9df",
+      "outputSha256": "5e428eea827de34c8b11cede886a24b9dde2c97ceb3e0ec98fee6f85aba7866a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/0",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] The title names a refused extension and a ban, but the quotes stop before those words of art. 26, § 1.",
+          "proposedCorrection": "Extend the quote with 'ou de refus de prolongation ... ou d'interdiction d'exécution de chantier'.",
+          "evidenceIds": ["e1", "e2"],
+          "resolutionNote": "Accepted after reading the archived text. The refused extension and the ban are now quoted, and the telecommunications route of § 3 added; the four cases of § 4 are not recorded in detail.",
+          "resolutionEvidence": ["e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f2] Art. 26, §§ 3 and 4, lets the Commission refer telecommunications disputes to another dispute body; this is not mentioned.",
+          "proposedCorrection": "Add a limitation or an exception.",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Accepted after reading the archived text. The refused extension and the ban are now quoted, and the telecommunications route of § 3 added; the four cases of § 4 are not recorded in detail.",
+          "resolutionEvidence": ["e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-87425f423ad5e19401b9687a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2403c56ef088d374ecd3aec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25d4c729ed8ccd3aa5c3d8d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a87e54ccd66d3c942662c86",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-81db6f2b-7859-4f36-82d8-28aeb7276abb",
+      "inputSha256": "fac8d7136a4815c21ec725f36920fa0ea5acbdf71db8703c20c96875b4b216b7",
+      "outputSha256": "54ed076c8b19dbf78549ee15ef0b3a403c61e70f910184e79cdd0b1dbd99315e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] 'Adversarial' does not convey 'contradictoire': the survey counts as drawn up with both parties.",
+          "proposedCorrection": "Write 'counts as drawn up jointly by both parties'.",
+          "evidenceIds": ["e3"],
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Accepted after reading the archived text. \"réputé contradictoire\" rendered as \"drawn up jointly by both parties\".",
+          "resolutionEvidence": [
+            "p-30824bea384fe99f6ed7d3aa",
+            "p-0e278bd318d70b3af733a231",
+            "p-141e0df94b7c6c6b0fa4d4c0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-30824bea384fe99f6ed7d3aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e278bd318d70b3af733a231",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-642c1eb1-cbfe-4638-b01c-1e24380cc685",
+      "inputSha256": "6fc7381c751fabf612daaa1ec126db22609371ea518a2b968a79822ebe5c4d12",
+      "outputSha256": "fc3dc978ba574d87ec14bb5369c72f2a57af4a763ec6cbe8abb65344790c7e94",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] Art. 5 of the archived technical regulation of 20 March 2015 on exemptions (walloon-site-coordination-exemptions-decree-2015-07-16-fr) treats persons exempt from the prior authorisation under art. 4 (urgent works, small openings and others) as beneficiaries of an authorisation for arts. 29, 32 and 34 to 42 of the decree (it lists each article; art. 38bis is not listed). The limitation says that exempt sites have their own notice rules, but not that art. 5 also treats exempt persons as beneficiaries for art. 32.",
+          "proposedCorrection": "Add art. 5 to that limitation and link lk-66dc6d4e.",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. Art. 5 of the exemptions regulation added.",
+          "resolutionEvidence": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f1a38132ea4009f5c296a5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a63abf4eb48dedac3c1ec60a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab54ff10f9ee5baae002281b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-12951811-4b51-4bff-8735-fe8073328f4f",
+      "inputSha256": "0ab61d67b97f4753cbaa06d8c1d82cc0e2bc17090cd2e8c476d03e1e739e6d4f",
+      "outputSha256": "74cf074f6daefb9f6f7a1181f482015582627d01a9c27b38c4b4460539a0a11d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] Two actors have separate duties with separate deadlines: the client contacts the person concerned within 24 hours of the report (§ 1, third paragraph); that person inspects on site by the end of the next working day and takes measures (§ 2), and only that failure is an infringement under art. 46, § 1, 6°.",
+          "proposedCorrection": "Split into a record for the client's contact duty and a record for the duty of the person concerned, with the client's right to step in and the cost rule in the second.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-f8ded47c-4969-4235-ac43-ffcbd5de95b4 and lk-8a042f9f-b6ef-45e5-95b4-5773fb24d0c8 because it combined two duties of different actors.",
+          "resolutionEvidence": [
+            "p-c430ce61c0355ce7f5ec708f",
+            "p-7205eebad560e9a8a17ffaf1",
+            "p-ef9cf3f9f0f79834370dcc43"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c430ce61c0355ce7f5ec708f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7205eebad560e9a8a17ffaf1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef9cf3f9f0f79834370dcc43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-f8ded47c-4969-4235-ac43-ffcbd5de95b4",
+        "lk-8a042f9f-b6ef-45e5-95b4-5773fb24d0c8"
+      ]
+    },
+    {
+      "propositionId": "lk-3bb86b96-e817-449d-8823-2fd076d71d2a",
+      "inputSha256": "c551ac8db00a4b592701959a1472e2e852c2f9422b2a1e8d9d024acd916e7a09",
+      "outputSha256": "0776855661d5bcbedba3f3687e0b060a1bddb3222b64df1f9cbce41faa1909b8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ba00a802e5715af0576132ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "No finding: the relationship now points to the successor of a split record."
+    },
+    {
+      "propositionId": "lk-fb2ae472-e654-42ab-ad78-a5bc28d88d8a",
+      "inputSha256": "7c8d4940a2571d39b9d1f8ca0930a3db38e371b632178630a201738ab2e389d8",
+      "outputSha256": "e4fc49d4f0263c986d0755f49d4ed2473f2cf2fc0be7f84860acc685cae773c7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] Art. 5 of the archived technical regulation of 20 March 2015 on exemptions (walloon-site-coordination-exemptions-decree-2015-07-16-fr) treats persons exempt from the prior authorisation under art. 4 (urgent works, small openings and others) as beneficiaries of an authorisation for arts. 29, 32 and 34 to 42 of the decree (it lists each article; art. 38bis is not listed). The record defines its actor as the person who applied for and obtained the authorisation, so it leaves these persons out, and it does not say so in its limitations.",
+          "proposedCorrection": "Extend the actor: 'The beneficiary of the site-execution authorisation, including persons exempt from it under art. 4 of the exemptions regulation, whom art. 5 treats as beneficiaries for this article.' Cite art. 5 of that regulation as evidence and link lk-66dc6d4e-4d98-4b7a-b664-e5788b94b358.",
+          "evidenceIds": ["e1", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The actor now includes persons exempt from the authorisation (art. 5 of the exemptions regulation). How the provisions that presuppose an authorisation work for them was not established.",
+          "resolutionEvidence": ["e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cfc78db41481906496f85bb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4147e865ef04b1c975f19dd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c48e33e9c96cfd632d53bb23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a63abf4eb48dedac3c1ec60a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab54ff10f9ee5baae002281b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-0d6d5bdb-312d-45f4-8f7d-3abc2ed6c435",
+      "inputSha256": "7ff9630f6058e02a5ae9d4b3f68988c59258bae45093a368f5e3c2180f935a62",
+      "outputSha256": "06070b8b2017a0d563755c20a21d9b8f3a59cac7a9700979093f32f6610abce3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] The text allows the manager 'a reasonable period that does not exceed 30 days'; the title says 'for more than thirty days', which drops the case of a shorter reasonable period. The timing claim is right.",
+          "proposedCorrection": "Title: 'within a reasonable period of at most 30 days from the request'.",
+          "evidenceIds": ["e2"],
+          "resolutionNote": "Accepted after reading the archived text. Title follows the wording of § 2 (a reasonable period of at most 30 days); exempt persons added to the actor; \"réputé contradictoire\" rendered as \"drawn up jointly by both parties\".",
+          "resolutionEvidence": ["e5"]
+        },
+        {
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f2] Art. 5 of the archived technical regulation of 20 March 2015 on exemptions (walloon-site-coordination-exemptions-decree-2015-07-16-fr) treats persons exempt from the prior authorisation under art. 4 (urgent works, small openings and others) as beneficiaries of an authorisation for arts. 29, 32 and 34 to 42 of the decree (it lists each article; art. 38bis is not listed). This record does not mention it.",
+          "proposedCorrection": "Add exempt persons to the actor and link lk-66dc6d4e.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. Title follows the wording of § 2 (a reasonable period of at most 30 days); exempt persons added to the actor; \"réputé contradictoire\" rendered as \"drawn up jointly by both parties\".",
+          "resolutionEvidence": ["e5"]
+        },
+        {
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f3] 'Counts as adversarial' does not convey 'réputé contradictoire'.",
+          "proposedCorrection": "Write 'counts as drawn up jointly by both parties'.",
+          "evidenceIds": ["e3"],
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Accepted after reading the archived text. Title follows the wording of § 2 (a reasonable period of at most 30 days); exempt persons added to the actor; \"réputé contradictoire\" rendered as \"drawn up jointly by both parties\".",
+          "resolutionEvidence": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3058b037444c327a57dd7fd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-963714ee4ca835a403f253a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b8d94dd1fc8d1d41aadc0b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab54ff10f9ee5baae002281b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-feed07b9-222f-4a5b-9a26-6280f8548a25",
+      "inputSha256": "e241e536258485e9a49935674ab8ea32d9620aa0c350aa152f5f9e7a2ceb2e96",
+      "outputSha256": "31ffda1045cc90b43163232eba60b6f5ac5ff87f73a5aed1bd13548f9508b9be",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] Art. 5 of the archived technical regulation of 20 March 2015 on exemptions (walloon-site-coordination-exemptions-decree-2015-07-16-fr) treats persons exempt from the prior authorisation under art. 4 (urgent works, small openings and others) as beneficiaries of an authorisation for arts. 29, 32 and 34 to 42 of the decree (it lists each article; art. 38bis is not listed). The record defines its actor as the person who applied for and obtained the authorisation, so it leaves these persons out, and it does not say so in its limitations.",
+          "proposedCorrection": "Extend the actor: 'The beneficiary of the site-execution authorisation, including persons exempt from it under art. 4 of the exemptions regulation, whom art. 5 treats as beneficiaries for this article.' Cite art. 5 of that regulation as evidence and link lk-66dc6d4e-4d98-4b7a-b664-e5788b94b358.",
+          "evidenceIds": ["e3", "e6"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The actor now includes persons exempt from the authorisation (art. 5 of the exemptions regulation). How the provisions that presuppose an authorisation work for them was not established.",
+          "resolutionEvidence": ["e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48d473dbf034ea02218732b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-359c0d35547e9ea6ac50ee23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3ad41fc45e684dd0d7f6b2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a63abf4eb48dedac3c1ec60a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab54ff10f9ee5baae002281b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-ba29539a-cf06-4ea1-b435-a36916bebf36",
+      "inputSha256": "3c199839f1b7dc1c6eb0592862bb71e36950aab85a0b5c2eb09fed97681b47a6",
+      "outputSha256": "00d37ad45c200bc79c75db533183f81426a51d5e0fb4a3694d058db669f5b79c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] Art. 5 of the archived technical regulation of 20 March 2015 on exemptions (walloon-site-coordination-exemptions-decree-2015-07-16-fr) treats persons exempt from the prior authorisation under art. 4 (urgent works, small openings and others) as beneficiaries of an authorisation for arts. 29, 32 and 34 to 42 of the decree (it lists each article; art. 38bis is not listed). The record defines its actor as the person who applied for and obtained the authorisation, so it leaves these persons out, and it does not say so in its limitations.",
+          "proposedCorrection": "Extend the actor: 'The beneficiary of the site-execution authorisation, including persons exempt from it under art. 4 of the exemptions regulation, whom art. 5 treats as beneficiaries for this article.' Cite art. 5 of that regulation as evidence and link lk-66dc6d4e-4d98-4b7a-b664-e5788b94b358.",
+          "evidenceIds": ["e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The actor now includes persons exempt from the authorisation (art. 5 of the exemptions regulation). How the provisions that presuppose an authorisation work for them was not established.",
+          "resolutionEvidence": ["e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc331668c05e68d8aad2e7f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0361a81b0f23fb9ff80777a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a63abf4eb48dedac3c1ec60a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab54ff10f9ee5baae002281b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-83d73386-cea3-427f-b06d-b1e0eb4183ed",
+      "inputSha256": "abbc8ac9791f93306e15efc2b1bef5a5414dfe1db0ffc2c6cbfc0704b25bdf8e",
+      "outputSha256": "322e7013f28445f6a2efd3173cf46a11cfe597848de23416c1c27872adc87605",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] Art. 5 of the archived technical regulation of 20 March 2015 on exemptions (walloon-site-coordination-exemptions-decree-2015-07-16-fr) treats persons exempt from the prior authorisation under art. 4 (urgent works, small openings and others) as beneficiaries of an authorisation for arts. 29, 32 and 34 to 42 of the decree (it lists each article; art. 38bis is not listed). The record defines its actor as the person who applied for and obtained the authorisation, so it leaves these persons out, and it does not say so in its limitations.",
+          "proposedCorrection": "Extend the actor: 'The beneficiary of the site-execution authorisation, including persons exempt from it under art. 4 of the exemptions regulation, whom art. 5 treats as beneficiaries for this article.' Cite art. 5 of that regulation as evidence and link lk-66dc6d4e-4d98-4b7a-b664-e5788b94b358.",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The actor now includes persons exempt from the authorisation (art. 5 of the exemptions regulation). How the provisions that presuppose an authorisation work for them was not established.",
+          "resolutionEvidence": ["e5"]
+        },
+        {
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f2] Art. 42 also lets the manager recover unpaid costs by any legal means; only the guarantee is named.",
+          "proposedCorrection": "Add 'or recovered by any legal means'.",
+          "evidenceIds": ["e2"],
+          "resolutionNote": "Accepted after reading the archived text. The actor now includes persons exempt from the authorisation (art. 5 of the exemptions regulation). How the provisions that presuppose an authorisation work for them was not established.",
+          "resolutionEvidence": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-722291ce03c9dff0d0938859",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc32524d744259a83c354bed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a63abf4eb48dedac3c1ec60a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab54ff10f9ee5baae002281b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session is also the session that authored the records; it reviewed nothing and attests nothing. The changed records need a fresh independent review. No claim was taken in the shared ledger."
+}

@@ -351,6 +351,14 @@ const KNOWN_REFUSALS = [
                         })
                       }}
                     }
+                    @if (receipt.repaidOn) {
+                      ·
+                      {{
+                        i18n.t('expenseReceipts.repaidOn', {
+                          date: i18n.formatLocalDate(receipt.repaidOn),
+                        })
+                      }}
+                    }
                     @if (receipt.submittedAt) {
                       ·
                       {{ i18n.t('expenseReceipts.sentAt', { date: sentOn(receipt.submittedAt) }) }}

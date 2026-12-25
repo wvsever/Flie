@@ -17,6 +17,8 @@ describe('YearlyHoursPage (BC22)', () => {
   afterEach(() => {
     for (const request of http.match('/api/v1/worker-categories'))
       request.flush({ error: 'forbidden' }, { status: 403, statusText: 'Forbidden' });
+    // The counters below the list (ADR 0168) have their own spec; here they get no further.
+    http.match('/api/v1/company-choices');
     http.verify();
     fixture.destroy();
   });

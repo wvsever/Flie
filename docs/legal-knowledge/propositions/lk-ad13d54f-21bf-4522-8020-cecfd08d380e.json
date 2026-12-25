@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-ad13d54f-21bf-4522-8020-cecfd08d380e",
   "kind": "obligation",
   "title": "Royal decree no. 1 art. 1: a taxable person must issue an invoice to private individuals for listed supplies located in Belgium, including immovable works and related operations of art. 20, § 2, supplies and services for the erection of a building under VAT Code art. 64, § 4, goods clearly for business use, and vehicle parts and repair work above EUR 125 including VAT",
@@ -125,6 +125,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Code, ou lorsque, avant l'opération, la taxe est exigible par application des articles 17, § 1er, alinéa 3 et 22bis,"
+    },
+    {
+      "id": "e13",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-98cbd67b3fde659582ef7fb9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(Le texte de l’AR n° 1, article 1er, alinéa 1er, phrase liminaire, est remplacé (Art. 2, AR 08.07.2025, M.B.14.07.2025, p. 59264, Numac:\n2025005169) à partir du 01.01.2026"
+    },
+    {
+      "id": "e14",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-462a347aad2c7a07d37d9e1e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(Le texte de l’AR n° 1, article 20, § 4, est remplacé (Art. 2, AR 17.12.2023, M.B. 22.12.2023, p. 120969, Numac : 2023048329) à partir du\n01.01.2024"
     }
   ],
   "actor": {
@@ -182,14 +202,18 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "34cf4555d2c85b444cc0449fad8b4d2d81535870a7017c65a872434d891be621",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 1 of royal decree no. 1 was read in full in the unofficial French FisconetPlus collection (a secondary source), with art. 20, § 2, and matches. It applies directly to a construction company running Flie that works for private customers."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e13", "e14"],
+      "note": "The opening words of art. 1 of royal decree no. 1 were replaced from 1 January 2026; art. 20, quoted for the reference to immovable works, was last amended from 1 January 2024. The date is the publisher's own note in the FisconetPlus collection (unofficial, updated to the royal decree of 14 February 2026). An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

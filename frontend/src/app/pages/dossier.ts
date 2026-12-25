@@ -32,9 +32,11 @@ import {
   adviserQuestions,
   dossierEngagement,
   EMPLOYER_KINDS,
+  longPosting,
   POSTING_STATUSES,
   reminderCounts,
   WORKER_KINDS,
+  type LongPosting,
 } from './dossier-rules';
 import {
   counterpartyLines,
@@ -57,6 +59,8 @@ interface WorkerLine {
   readonly questions: readonly DossierKind[];
   /** The day the Limosa receipt was seen; null when none, or the company's choice is off. */
   readonly limosaSeenOn: string | null;
+  /** The days a long posting brings more Belgian terms (BC36); null while not near. */
+  readonly long: LongPosting | null;
   /** Safety qualifications (BC8, ADR 0039). */
   readonly safety: readonly SafetyQualification[];
   /** Whether the company marked the worker as a PC 124 blue-collar worker, if it did. */
@@ -113,11 +117,18 @@ interface WithholdingLine {
         <p class="muted">{{ i18n.t('dossier.hint') }}</p>
         <p>
           <a routerLink="/withholding-checks">{{ i18n.t('withholding.title') }}</a>
+          · <a routerLink="/hazardous-products">{{ i18n.t('products.title') }}</a> ·
+          <a routerLink="/wage-notices">{{ i18n.t('wageNotices.title') }}</a> ·
+          <a routerLink="/company-papers">{{ i18n.t('companyPapers.title') }}</a> ·
+          <a routerLink="/damage-files">{{ i18n.t('damage.title') }}</a>
           @if (equipmentRegister()) {
             · <a routerLink="/equipment-inspections">{{ i18n.t('equipment.title') }}</a>
           }
           @if (accidentLog()) {
             · <a routerLink="/accidents">{{ i18n.t('accidents.title') }}</a>
+          }
+          @if (installerNotices()) {
+            · <a routerLink="/installer-notices">{{ i18n.t('notices.title') }}</a>
           }
         </p>
       </header>
@@ -260,6 +271,21 @@ interface WithholdingLine {
                   {{ i18n.t('dossier.askAdviser', { kinds: kindList(line.questions) }) }}
                 </p>
               }
+              @if (line.long; as long) {
+                <p class="notice small" role="note" data-long-posting>
+                  {{
+                    i18n.t(
+                      today() < long.after12 ? 'dossier.longPosting' : 'dossier.longPostingPassed',
+                      {
+                        notice: date(long.noticeUntil),
+                        from: date(long.after12),
+                        later: date(long.after18),
+                      }
+                    )
+                  }}
+                  {{ i18n.t('dossier.longPostingLimit') }}
+                </p>
+              }
               <flie-dossier-documents
                 [documents]="line.documents"
                 [kinds]="workerKinds"
@@ -375,6 +401,7 @@ export class Dossier implements OnInit {
               startsLater ? engagement.startsOn : today,
               limosaSeenOn,
             ),
+            long: longPosting(engagement, today),
             safety: this.safety().qualifications.filter((record) => record.workerId === worker.id),
             profile:
               this.safety().profiles.find((profile) => profile.workerId === worker.id) ?? null,
@@ -388,14 +415,18 @@ export class Dossier implements OnInit {
   protected readonly equipmentRegister = signal(false);
   /** Whether it keeps its log of accidents and first aid here (ADR 0112). */
   protected readonly accidentLog = signal(false);
+  protected readonly installerNotices = signal(false);
 
   ngOnInit(): void {
     void this.reload();
     void this.api
-      .get<{ equipmentRegister?: boolean; accidentLog?: boolean }>('/company-choices')
+      .get<{ equipmentRegister?: boolean; accidentLog?: boolean; installerNotices?: boolean }>(
+        '/company-choices',
+      )
       .then((choices) => {
         this.equipmentRegister.set(choices.equipmentRegister ?? false);
         this.accidentLog.set(choices.accidentLog ?? false);
+        this.installerNotices.set(choices.installerNotices ?? false);
       })
       .catch(() => undefined);
     void this.loadChecks();
@@ -488,6 +519,10 @@ export class Dossier implements OnInit {
     } catch (error: unknown) {
       this.fail(error);
     }
+  }
+
+  protected date(value: string): string {
+    return this.i18n.formatLocalDate(value);
   }
 
   protected postingKey(status: PostingStatus): MessageKey {

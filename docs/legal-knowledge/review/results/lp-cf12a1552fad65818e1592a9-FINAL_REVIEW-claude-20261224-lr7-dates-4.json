@@ -1,0 +1,1271 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cf12a1552fad65818e1592a9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-4"
+  },
+  "baseCommit": "e77274e2426cf29f49879b9ecd2681e7b545ecfb",
+  "startedAt": "2026-12-24T00:13:26Z",
+  "completedAt": "2026-12-24T00:25:19Z",
+  "assigned": [
+    "lk-02ede33f-ccb9-4c86-b1f0-e6ffc5486cd5",
+    "lk-14c2e3bf-2b90-41b0-b00a-c1c54b66c47d",
+    "lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd",
+    "lk-28388bba-2953-4dc7-b656-8c16251850da",
+    "lk-2f33f0a0-e7cb-49ff-8169-52aef548c277",
+    "lk-421fba92-f5ea-49ee-aa04-2da78dd91da1",
+    "lk-4aae1a0a-cf78-49f8-ada4-a8828b0e8906",
+    "lk-4cd8d65e-70ee-4bb4-a8fd-880504c31a21",
+    "lk-5695b1f2-346c-492b-bd4c-8e4d87e734d5",
+    "lk-5cd85a72-6485-43b9-8cb6-f289c363fc46",
+    "lk-5f917b49-347c-4195-aa2e-119a4caab27d",
+    "lk-65cd6283-555b-46cd-b677-de17c898981d",
+    "lk-735d44a9-0610-4ffe-ae6e-695ce1aef55a",
+    "lk-745b7aab-a097-4c9f-9bc5-8ec44aa3ec57",
+    "lk-abdc20bd-6267-405b-8af0-0950d26bda71",
+    "lk-db446cc7-9391-4144-9873-c8fdbe55272a",
+    "lk-dcd39e1f-d108-4488-87e9-2ded9f293bc5",
+    "lk-ddfde067-30f6-47a8-97f0-52e021e78750",
+    "lk-e071eb6f-aa48-4112-bd4a-ea72324bf43f",
+    "lk-f5e54d43-dbcb-40fd-afbd-ca420f59cb62"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-02ede33f-ccb9-4c86-b1f0-e6ffc5486cd5",
+      "inputSha256": "63cdc3501a3caca9f06dc532e7c67df9a616a8e6ff62bc55e8d1d08b86c3adbe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The report to the King of the royal decree of 15 April 2018 states that the rules as amended by the royal decree of 22 June 2017 apply only to contracts published (or, without prior publication, with an invitation to tender) from 30 June 2017. A contract from before that date keeps the older wording. The note does not say so; the start date itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the note that the wording applies to contracts published, or with an invitation to tender, from 30 June 2017.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4d1b28b2b7abce02ecdf3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25bb6a3e15f27d3a6791055e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b2495e4770a37a2bfa81cbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date checked against the complete archived article, its amendment markers and footnotes, the amendment list and the entry-into-force provision.",
+      "attestation": {
+        "propositionSha256": "63cdc3501a3caca9f06dc532e7c67df9a616a8e6ff62bc55e8d1d08b86c3adbe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as contractor, provider or subcontractor of a public contract covered by the general implementing rules.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-14c2e3bf-2b90-41b0-b00a-c1c54b66c47d",
+      "inputSha256": "5444aa2de800ed3ebe13a87ba8362f4060a37ff54d6db7536ab72fc4b7b22bcc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names \"Art. 5\", but that quoted passage is the preamble/closing part, not a provision that sets the definition. The date itself follows from art. 4 (effect on 9 April 1998).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name arts. 1 and 4 only.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9508bd872983076ffe83187",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66a0821b79e6d5ac220c1e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c2690eb3002f5dc92a6ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13b88be30af551a8bca9f190",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964bc07c133d2d6e3a366f69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24d8e2e68e4f92c2cf31922c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b898e781db5cdaf0c3d6f18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-714fd648e4145be2a77ab20b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae493a31d7f9a47cdba10281",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f808fff4d0282098e993f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b13f3efea3312362de601f3b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date checked against the complete archived article, its amendment markers and footnotes, the amendment list and the entry-into-force provision.",
+      "attestation": {
+        "propositionSha256": "5444aa2de800ed3ebe13a87ba8362f4060a37ff54d6db7536ab72fc4b7b22bcc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers that introduce night-work regimes, construction included.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd",
+      "inputSha256": "fba141dee7d836f34b7eb49dccea35709e162af3ebbfccf345306cec5ba30f32",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "Art. 5 of the royal decree of 4 September 2023 applies the new arts. 25 and 33 only to contracts published, or with an invitation to tender, from 1 November 2023. The note does not say so; the start date itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add this limit to the note.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f8a6662101a1606299bc905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da70ac94711832271e868e02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26f44fcd0365f84ef34456b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-331119b4c763d37c1ad1606e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c47c54acaac189ebdb465ee6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15d3b25029a75c6db3342d78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6d2ee892029821a5abe586c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4478b77541cf4ed08354d09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ca93f640e61b6bc56d8c66e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e69923ad6181b2140023f09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-054f1f2822c6c3e3c25aaf26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-253c21c86a32dee3d737559c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a67d679f6949cce4d76cffbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date checked against the complete archived article, its amendment markers and footnotes, the amendment list and the entry-into-force provision. Not blind: the limitations describe findings of earlier reviewers on an earlier version.",
+      "attestation": {
+        "propositionSha256": "fba141dee7d836f34b7eb49dccea35709e162af3ebbfccf345306cec5ba30f32",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as contractor, provider or subcontractor of a public contract covered by the general implementing rules.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-28388bba-2953-4dc7-b656-8c16251850da",
+      "inputSha256": "775ac72be7a7a28d49a0bbb739b3ccac3369b1df5453b863142c959a4dc63a79",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The report to the King of the royal decree of 15 April 2018 states that the rules as amended by the royal decree of 22 June 2017 apply only to contracts published (or, without prior publication, with an invitation to tender) from 30 June 2017. A contract from before that date keeps the older wording. The note does not say so; the start date itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the note that the wording applies to contracts published, or with an invitation to tender, from 30 June 2017.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71a4e78024c2ddb7e704d21d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c42aceffc9c7a63c965f8722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7728f4caaf9233b74c91698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79ed2856a266ed4661965719",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac228f5e0746d564f9bc57d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de9f996cbb94918fbf3c5b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b0d549d9254dd0a6e03fb17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74f4dacf3cbe99cea51b5afe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c637bd9a99e2b743ead9cc5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date checked against the complete archived article, its amendment markers and footnotes, the amendment list and the entry-into-force provision. Not blind: the limitations describe findings of earlier reviewers on an earlier version.",
+      "attestation": {
+        "propositionSha256": "775ac72be7a7a28d49a0bbb739b3ccac3369b1df5453b863142c959a4dc63a79",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as contractor, provider or subcontractor of a public contract covered by the general implementing rules.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-6218cd8e-aed6-48ef-94db-2efd92a59b11": "abad765a2d5c34877ee67585c62de4a85b711d13513931710a2ed93572c4e828"
+      }
+    },
+    {
+      "propositionId": "lk-2f33f0a0-e7cb-49ff-8169-52aef548c277",
+      "inputSha256": "b3fedf6347c62e0913a8182142e485847b86820571f82f31f31f9f0b56b22212",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the source shows no later amendment for art. 38, and it rests partly on the 1971 start of the Labour Act (e15). Art. 38 as archived comes from the Act of 17 February 1997 (section in force 8 April 1998) and its §§ 1 and 2 were replaced on 1 June 2026. The quoted § 3 text is unchanged and 1998-04-09 is right for this record. \"Art. 5\" is also a wrong label for the quoted preamble.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the date follows from art. 4 of the royal decree, that art. 38, § 3 dates from the 1997 Act, and that art. 38, §§ 1 and 2 were replaced from 1 June 2026.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e14", "e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66a0821b79e6d5ac220c1e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-988c2690eb3002f5dc92a6ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36f808fff4d0282098e993f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b898e781db5cdaf0c3d6f18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-714fd648e4145be2a77ab20b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae493a31d7f9a47cdba10281",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b13f3efea3312362de601f3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a588de5e5dd15054a87adbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6d7aa774c8c5d647972f888",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a5e742519652ba0b24b6d24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13b88be30af551a8bca9f190",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964bc07c133d2d6e3a366f69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24d8e2e68e4f92c2cf31922c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63a66554b15e01dd15b1e5db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba68551f3619e2bbedddbe16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f35053acdc31aa97756e2642",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date checked against the complete archived article, its amendment markers and footnotes, the amendment list and the entry-into-force provision. Not blind: the limitations mention an earlier review of this record.",
+      "attestation": {
+        "propositionSha256": "b3fedf6347c62e0913a8182142e485847b86820571f82f31f31f9f0b56b22212",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers that introduce night-work regimes, construction included.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-421fba92-f5ea-49ee-aa04-2da78dd91da1",
+      "inputSha256": "a55993e35df3fd6e74c50c24578bfa11556eb258c14ad4cfe5aa71fcf03237b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The report to the King of the royal decree of 15 April 2018 states that the rules as amended by the royal decree of 22 June 2017 apply only to contracts published (or, without prior publication, with an invitation to tender) from 30 June 2017. A contract from before that date keeps the older wording. The note does not say so; the start date itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the note that the wording applies to contracts published, or with an invitation to tender, from 30 June 2017.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f7eb757a5509d7280571874",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49626168acd18c7d4c043347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-041a695ad852bd4638844e55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49911e86042b0a86f266739b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date checked against the complete archived article, its amendment markers and footnotes, the amendment list and the entry-into-force provision. Not blind: the limitations mention an earlier review of this record.",
+      "attestation": {
+        "propositionSha256": "a55993e35df3fd6e74c50c24578bfa11556eb258c14ad4cfe5aa71fcf03237b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as contractor, provider or subcontractor of a public contract covered by the general implementing rules.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-4aae1a0a-cf78-49f8-ada4-a8828b0e8906",
+      "inputSha256": "00434fabc7ba69da201b30aff80553669422d7805cc325aa78dfe8a6f44e42ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d82efe54064af5d9954df742",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dce7d590b38522112e11886",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9cee5c8d2c750c3d3a3215f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8174f568efdd6658a75468e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1f67ce899a0c795fb0eb277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4c8bf998245631c246f1b98",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date checked against the complete archived article, its amendment markers and footnotes, the amendment list and the entry-into-force provision. Not blind: the limitations mention an earlier review of this record.",
+      "attestation": {
+        "propositionSha256": "00434fabc7ba69da201b30aff80553669422d7805cc325aa78dfe8a6f44e42ad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers posting workers to Belgium, construction included.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-4cd8d65e-70ee-4bb4-a8fd-880504c31a21",
+      "inputSha256": "be2e27002f35e541b8ab031cacc40c0794ee42ec03bbeb73205d3777f43b4af5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The report to the King of the royal decree of 15 April 2018 states that the rules as amended by the royal decree of 22 June 2017 apply only to contracts published (or, without prior publication, with an invitation to tender) from 30 June 2017. A contract from before that date keeps the older wording. The note does not say so; the start date itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the note that the wording applies to contracts published, or with an invitation to tender, from 30 June 2017.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99a72111c44daa4a54ba7bd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ea08666f7360bded75ee32b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1d37975438d494a64903b0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-225c89d741b8e0b6d291bb9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date checked against the complete archived article, its amendment markers and footnotes, the amendment list and the entry-into-force provision. Not blind: the limitations describe findings of earlier reviewers on an earlier version.",
+      "attestation": {
+        "propositionSha256": "be2e27002f35e541b8ab031cacc40c0794ee42ec03bbeb73205d3777f43b4af5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as contractor, provider or subcontractor of a public contract covered by the general implementing rules.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-5695b1f2-346c-492b-bd4c-8e4d87e734d5",
+      "inputSha256": "117780272eb4edd731fccdcacb31620d4355358f606ad9abe9760cf69126bd99",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0edf69d42f51f0d2803f1d5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e1bab590e7724cb8fa67aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c1aa5f9cdfd7bbb7db4ce61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc7862084523992b76d447dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date checked against the complete archived article, its amendment markers and footnotes, the amendment list and the entry-into-force provision.",
+      "attestation": {
+        "propositionSha256": "117780272eb4edd731fccdcacb31620d4355358f606ad9abe9760cf69126bd99",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Labour Act: applies to Belgian employers, construction included.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5cd85a72-6485-43b9-8cb6-f289c363fc46",
+      "inputSha256": "6ee8fb6e50280a45e5fb1e322aa76bb1eab0ee3505122108eaf2e2038d8f4c53",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The report to the King of the royal decree of 15 April 2018 states that the rules as amended by the royal decree of 22 June 2017 apply only to contracts published (or, without prior publication, with an invitation to tender) from 30 June 2017. A contract from before that date keeps the older wording. The note does not say so; the start date itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the note that the wording applies to contracts published, or with an invitation to tender, from 30 June 2017.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe3a368e6f1b061079d04b62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86d335975f20a00cea1ccdf0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4477ef7fd71466da1de0d397",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date checked against the complete archived article, its amendment markers and footnotes, the amendment list and the entry-into-force provision.",
+      "attestation": {
+        "propositionSha256": "6ee8fb6e50280a45e5fb1e322aa76bb1eab0ee3505122108eaf2e2038d8f4c53",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as contractor, provider or subcontractor of a public contract covered by the general implementing rules.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5f917b49-347c-4195-aa2e-119a4caab27d",
+      "inputSha256": "c9337a155c9f43975848a4eb9d2b361a3553809ddbc7f9d1bda8b1a76f775c30",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a1d3aed68ceddd1511203c79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74cb9c0b52ca19c382f9243c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cde0f181825a017783f22ac3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-054f1f2822c6c3e3c25aaf26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-253c21c86a32dee3d737559c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a67d679f6949cce4d76cffbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date checked against the complete archived article, its amendment markers and footnotes, the amendment list and the entry-into-force provision.",
+      "attestation": {
+        "propositionSha256": "c9337a155c9f43975848a4eb9d2b361a3553809ddbc7f9d1bda8b1a76f775c30",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as contractor, provider or subcontractor of a public contract covered by the general implementing rules.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-65cd6283-555b-46cd-b677-de17c898981d",
+      "inputSha256": "911f262eb1ab6afb8fbc3715c3126d21216e982718efae6417fd5da92559d197",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The amendment list of the archived consolidation shows that the royal decree of 15 April 2018 also amended art. 44, without a footnote in the article. Its art. 12 only adds \"en séjour illégal\" to the French text of § 2, third paragraph (in force 28 April 2018), to match the Dutch text. The quoted Dutch wording did not change, so 2017-06-30 stands.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention the 2018 change to the French text in the note.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The report to the King of the royal decree of 15 April 2018 states that the rules as amended by the royal decree of 22 June 2017 apply only to contracts published (or, without prior publication, with an invitation to tender) from 30 June 2017. A contract from before that date keeps the older wording. The note does not say so; the start date itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the note that the wording applies to contracts published, or with an invitation to tender, from 30 June 2017.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b2495e4770a37a2bfa81cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71a4e78024c2ddb7e704d21d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c42aceffc9c7a63c965f8722",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7728f4caaf9233b74c91698",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f8a6662101a1606299bc905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1d37975438d494a64903b0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc37f398313443a9e9d179f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5344b71735999c5cb7bc0646",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac228f5e0746d564f9bc57d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5de9f996cbb94918fbf3c5b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-250313752ad50898308f827e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date checked against the complete archived article, its amendment markers and footnotes, the amendment list and the entry-into-force provision. Not blind: the limitations describe findings of earlier reviewers on an earlier version.",
+      "attestation": {
+        "propositionSha256": "911f262eb1ab6afb8fbc3715c3126d21216e982718efae6417fd5da92559d197",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as contractor, provider or subcontractor of a public contract covered by the general implementing rules.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-12c96671-48db-48f3-9dea-2a9b8a22c657": "5d0b1e48a3b6aed53a982925e61db733ec739d89cc31452e7c2a7415044dda06",
+        "lk-daf62e77-e8ca-40f6-b2dc-aba694ace59f": "1f3eb3b4e722365e2cf62af7b9de3c2f187c59d07386963c5890b20be402bb32"
+      }
+    },
+    {
+      "propositionId": "lk-735d44a9-0610-4ffe-ae6e-695ce1aef55a",
+      "inputSha256": "7fe5df1773dbfe8dbca7a74daa812fcd4fcbe177ac1a289b383c42bc8ab9dd5e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d82efe54064af5d9954df742",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dce7d590b38522112e11886",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9cee5c8d2c750c3d3a3215f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date checked against the complete archived article, its amendment markers and footnotes, the amendment list and the entry-into-force provision. Not blind: the limitations mention an earlier review of this record.",
+      "attestation": {
+        "propositionSha256": "7fe5df1773dbfe8dbca7a74daa812fcd4fcbe177ac1a289b383c42bc8ab9dd5e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers posting workers to Belgium, construction included.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-745b7aab-a097-4c9f-9bc5-8ec44aa3ec57",
+      "inputSha256": "bc38a41171bc73585e5aae65127ea714a243999f2b6fc7e61262776451e75ad6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "OPEN_ENDED is correct for the decree, which has no end clause, but it fixes only days in 2027 and 2028; the last is 30 October 2028.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the content is used up after 30 October 2028.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb6cfbba8e82775e172e72df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c8e927e8d44c2f263a7c481",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7567f7fff5b516714df6d0d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0048867f2c5b98303ed8e078",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-827331443ac378eeec1ae4e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-145d096e0144318fa6bec905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8c2dd6136c5b4474ae5be2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bb84bbb7e549e934f60179a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7adbcee6995b6d9e21951c54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a1e9859aebb5ac68ef1f9ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cb61fb4cb8322cd1ec056c1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date checked against the complete archived article, its amendment markers and footnotes, the amendment list and the entry-into-force provision. Not blind: the limitations mention an earlier review of this record.",
+      "attestation": {
+        "propositionSha256": "bc38a41171bc73585e5aae65127ea714a243999f2b6fc7e61262776451e75ad6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1: employers and workers under Joint Committee 124 (construction).",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-abdc20bd-6267-405b-8af0-0950d26bda71",
+      "inputSha256": "361ae85d475d9bfb904d6d54a7035efe68902e8a8e8b68b74dbac15396230d20",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The report to the King of the royal decree of 15 April 2018 states that the rules as amended by the royal decree of 22 June 2017 apply only to contracts published (or, without prior publication, with an invitation to tender) from 30 June 2017. A contract from before that date keeps the older wording. The note does not say so; the start date itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the note that the wording applies to contracts published, or with an invitation to tender, from 30 June 2017.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-86d335975f20a00cea1ccdf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4477ef7fd71466da1de0d397",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72f858379ebd54c048069198",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date checked against the complete archived article, its amendment markers and footnotes, the amendment list and the entry-into-force provision.",
+      "attestation": {
+        "propositionSha256": "361ae85d475d9bfb904d6d54a7035efe68902e8a8e8b68b74dbac15396230d20",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as contractor, provider or subcontractor of a public contract covered by the general implementing rules.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-db446cc7-9391-4144-9873-c8fdbe55272a",
+      "inputSha256": "027ca96eb55ac9c7a9baae9815248fd6acef6739062eef6b0a4630e6d95c243d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "2010-05-20 comes only from arts. 8 and 10, side provisions here. The ban of art. 9 has no amendment since 9 April 1971 and the quoted definition of young worker (art. 2) runs from 1 February 1993, so the main rule is older than the date suggests. The rule in force today is not hidden.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say in the note that 2010-05-20 is the start of the quoted wording of arts. 8 and 10 and that the art. 9 ban with the art. 2 definition runs from 1993-02-01, or drop arts. 8 and 10 and use 1993-02-01.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b67f18852dfb00ca8b013dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b2d06475906bdde298fe879",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c41018141022578d322ead46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e91eee8a8c761096426c99ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a456173ae86363327de67984",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-436105e921b38c5a30d79880",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63a66554b15e01dd15b1e5db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba68551f3619e2bbedddbe16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f35053acdc31aa97756e2642",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date checked against the complete archived article, its amendment markers and footnotes, the amendment list and the entry-into-force provision.",
+      "attestation": {
+        "propositionSha256": "027ca96eb55ac9c7a9baae9815248fd6acef6739062eef6b0a4630e6d95c243d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Labour Act: applies to Belgian employers, construction included.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-dcd39e1f-d108-4488-87e9-2ded9f293bc5",
+      "inputSha256": "55b5c62f7b176fedf3058f95d07cb7a2280243157782fc88275e37fed8dbe0b6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The report to the King of the royal decree of 15 April 2018 states that the rules as amended by the royal decree of 22 June 2017 apply only to contracts published (or, without prior publication, with an invitation to tender) from 30 June 2017. A contract from before that date keeps the older wording. The note does not say so; the start date itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the note that the wording applies to contracts published, or with an invitation to tender, from 30 June 2017.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-02f587b72371cba856ebadbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f7eb757a5509d7280571874",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49626168acd18c7d4c043347",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27506ea65a4fbecc23218acd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-353c8434811d0f53ec748a8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d6d76be744f709a12f22b49",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date checked against the complete archived article, its amendment markers and footnotes, the amendment list and the entry-into-force provision. Not blind: the limitations mention an earlier review of this record.",
+      "attestation": {
+        "propositionSha256": "55b5c62f7b176fedf3058f95d07cb7a2280243157782fc88275e37fed8dbe0b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as contractor, provider or subcontractor of a public contract covered by the general implementing rules.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ddfde067-30f6-47a8-97f0-52e021e78750",
+      "inputSha256": "e57c4a609098737da5bc0004813527cc8e2022e7c93537742dbdb627abbbe7fe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The report to the King of the royal decree of 15 April 2018 states that the rules as amended by the royal decree of 22 June 2017 apply only to contracts published (or, without prior publication, with an invitation to tender) from 30 June 2017. A contract from before that date keeps the older wording. The note does not say so; the start date itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the note that the wording applies to contracts published, or with an invitation to tender, from 30 June 2017.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d01e2ec2d3a5e6ade5bffef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe3a368e6f1b061079d04b62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86d335975f20a00cea1ccdf0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date checked against the complete archived article, its amendment markers and footnotes, the amendment list and the entry-into-force provision.",
+      "attestation": {
+        "propositionSha256": "e57c4a609098737da5bc0004813527cc8e2022e7c93537742dbdb627abbbe7fe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as contractor, provider or subcontractor of a public contract covered by the general implementing rules.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e071eb6f-aa48-4112-bd4a-ea72324bf43f",
+      "inputSha256": "dda69e920f65c417a1b9d9fdcf9ad34444e6d6213771592cf113d285f1df62ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The report to the King of the royal decree of 15 April 2018 states that the rules as amended by the royal decree of 22 June 2017 apply only to contracts published (or, without prior publication, with an invitation to tender) from 30 June 2017. A contract from before that date keeps the older wording. The note does not say so; the start date itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the note that the wording applies to contracts published, or with an invitation to tender, from 30 June 2017.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c0c73a3fc3b838cfec5c04fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2321aedffdbf42a43692c929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-303342de4410c2021ee7d6a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf0dde166c587516efb2c62b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-081bf695a782c16c38659bec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7080302f5b36cc869bd9aa0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-054f1f2822c6c3e3c25aaf26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-253c21c86a32dee3d737559c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a67d679f6949cce4d76cffbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date checked against the complete archived article, its amendment markers and footnotes, the amendment list and the entry-into-force provision.",
+      "attestation": {
+        "propositionSha256": "dda69e920f65c417a1b9d9fdcf9ad34444e6d6213771592cf113d285f1df62ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as contractor, provider or subcontractor of a public contract covered by the general implementing rules.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f5e54d43-dbcb-40fd-afbd-ca420f59cb62",
+      "inputSha256": "eec790ba05a0a0f9934cd56b2a09a8fec01a77118af1e5755f95f15d6d55930e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "According to published commentary (legalnews.be, cms.law) the payment rules of the royal decree of 12 August 2024 apply only to contracts published from 1 January 2025; older contracts keep the separate verification and payment periods. The transitional article itself was not read. The note does not say so; the start date itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Check the transitional article of the royal decree of 12 August 2024 and add the limit to the note.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-331119b4c763d37c1ad1606e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687e9c41fa71a29389a3f9d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-626479b47b613f99a8d9c3cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b07fee028369b1d79dd3ff01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8d94b8db659348fe40e5df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09f377fdc4b252bf4071ff07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 12 August 2024, transitional article: only commentary read."
+      ],
+      "notes": "Start date checked against the complete archived article, its amendment markers and footnotes, the amendment list and the entry-into-force provision. Not blind: the limitations mention an earlier review of this record.",
+      "attestation": {
+        "propositionSha256": "eec790ba05a0a0f9934cd56b2a09a8fec01a77118af1e5755f95f15d6d55930e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as contractor, provider or subcontractor of a public contract covered by the general implementing rules.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 9.2,
+      "detail": "run by the remote factory executor at e77274e2426cf29f49879b9ecd2681e7b545ecfb"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run by the remote factory executor at e77274e2426cf29f49879b9ecd2681e7b545ecfb"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    },
+    {
+      "sourceId": "labour-act-2026-05-18",
+      "sourceSha256": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303"
+    },
+    {
+      "sourceId": "night-work-royal-decree-1998-04-16",
+      "sourceSha256": "664efc96e4d3c1aa58d2f4790a030eab19528d21d3782be06c7a0e9bb2b4fbf1"
+    },
+    {
+      "sourceId": "pc124-rest-days-royal-decree-2026-10-04",
+      "sourceSha256": "d78841559e653285ce420d21cbb02240f8c6393e346f4b47746fbf248c309864"
+    },
+    {
+      "sourceId": "posting-act-2002",
+      "sourceSha256": "9666986e4942dc6b37413d7a2aa4fd0564f64fe41406fd324f300218125840f5"
+    },
+    {
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd"
+    }
+  ]
+}

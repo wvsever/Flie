@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-abe73fcf-c7f6-4544-bdef-a820e5bf0de0",
+  "kind": "deadline",
+  "title": "VLAREMA arts. 5.5.3.5 and 5.5.4.3 (versions from 1 September 2021): a waste producer for which a non-conformity has been drawn up at the visual check of its business residual waste is informed by the collector, dealer or broker at the latest on the next working day, with all the elements of the register entry and the statement that it has probably breached the legal sorting duty",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-20bf80a7d81f9007a355e5a7",
+      "versionId": "1431681",
+      "versionStart": "2021-09-01",
+      "versionEnd": "",
+      "quote": "De afvalstoffenproducent waarbij een non-conformiteit is vastgesteld, wordt door de inzamelaar, afvalstoffenhandelaar of -makelaar uiterlijk de volgende werkdag op de hoogte gebracht van de opgemaakte non-conformiteit. Alle elementen, vermeld in artikel 5.5.3.4, worden daarbij aan de afvalstoffenproducent meegedeeld, alsook de melding dat hij vermoedelijk de wettelijke sorteerplicht heeft overtreden."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-f8b55085cb1296314994b909",
+      "versionId": "1431688",
+      "versionStart": "2021-09-01",
+      "versionEnd": "",
+      "quote": "De afvalstoffenproducent waarbij de non-conformiteit is vastgesteld, wordt uiterlijk de volgende werkdag op de hoogte gebracht van de opgemaakte non-conformiteit door de inzamelaar, afvalstoffenhandelaar of -makelaar. Alle elementen, vermeld in artikel 5.5.4.2, worden daarbij aan de afvalstoffenproducent meegedeeld, alsook de melding dat hij vermoedelijk de wettelijke sorteerplicht heeft overtreden."
+    }
+  ],
+  "actor": {
+    "text": "The collector, dealer or broker that drew up the non-conformity; the waste producer is the party informed.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Informs the waste producer of the non-conformity, communicating all its elements and the statement that the producer has probably breached the legal sorting duty.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Applies to a non-conformity drawn up under subsection 5.5.3 (art. 5.5.3.5, elements of art. 5.5.3.4) or subsection 5.5.4 (art. 5.5.4.3, elements of art. 5.5.4.2).",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "At the latest on the next working day.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6…ab20b5a); the articles are shown in the versions named in the title, without an end date in the archive. Later amendments were not verified.",
+    "The register and its elements are in lk-fce8ee9a-2183-40f1-987d-baacb275bedd (subsection 5.5.3) and lk-f7911266-c211-4ef2-b246-36f2bcba1472 (subsection 5.5.4). The two articles have the same wording; they are kept in one record because the duty, actor and deadline are the same under both regimes.",
+    "For a construction company this is the notice it receives as waste producer; the statement that it probably breached the sorting duty is the collector's, not a finding of an authority.",
+    "For Flie: a site lead could record a refused container or a received non-conformity notice as an event on the site, for the office's follow-up; Flie does not record non-conformities for collectors.",
+    "LR5 improvement 2026-12-24: split from lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3, which two blind Opus reviews (claude-w25-rev-a and -b) found joined the rules of subsections 5.5.3, 5.5.4 and 5.5.5 with different actors and triggers, presented the check at the producer as the general rule and gave refusal as optional also for hazardous waste; this record states the notice to the producer under arts. 5.5.3.5 and 5.5.4.3.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3",
+      "evidenceIds": ["e2"],
+      "note": "Atomic successor (notice to the producer, arts. 5.5.3.5 and 5.5.4.3) of the compound original, from the same archived text."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2021-09-01",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Start of the archived Codex Vlaanderen version of VLAREMA arts. 5.5.3.5 and 5.5.4.3. An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-27c6ea930962e69e8bd48c2d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-imp"
+  },
+  "baseCommit": "b9e05b99d7e3bacb348e29dbc25243de4fa3db5d",
+  "startedAt": "2026-12-24T19:07:05Z",
+  "completedAt": "2026-12-24T19:07:05Z",
+  "assigned": ["lk-577ae462-a20c-410c-817e-be20f4f4774e"],
+  "items": [
+    {
+      "propositionId": "lk-577ae462-a20c-410c-817e-be20f4f4774e",
+      "inputSha256": "d960344d13e56ac198ae19f4d3830f0d1a5d13350dd4304815f36d6cb5255dac",
+      "outputSha256": "9ed0f57a6376faba246e5792e19ea5a0bae2fd9018ad4827dafe2926639c21a9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record presented every collective rest day of 2027 and 2028 as suspended and not worked and did not name the three cases of art. 7 in which work is allowed, nor the compensatory rest of art. 8.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states the three cases, the periods, the C4 statement and what art. 9 leaves open; title, action and the Flie limitation now speak of rest days that are not worked.",
+          "resolutionEvidence": [
+            "p-dbaf41ad8bc31479443fefae",
+            "p-a94bf975356e4547e441caec",
+            "p-4b8091147951353753ffdd62",
+            "p-ee08ed2f68b95b4bcaf935f1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/4",
+          "explanation": "The exclusion of flexi-job workers from sectoral benefits until 30 June 2027 was missing, although rest days fall in March or May 2027.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added as an exception, with its open binding effect.",
+          "resolutionEvidence": [
+            "p-e14c380063eee24b2bc23893",
+            "p-aa28c3572e19e38f7dad0588",
+            "p-81adee40570179287ab541c3",
+            "p-43803c41e23c3814476710f5",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dbaf41ad8bc31479443fefae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a94bf975356e4547e441caec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b8091147951353753ffdd62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee08ed2f68b95b4bcaf935f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e14c380063eee24b2bc23893",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa28c3572e19e38f7dad0588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81adee40570179287ab541c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43803c41e23c3814476710f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-468a03f8-dbf6-4f51-baa8-0d32cc883c5f and validate.history fr-78c7f0f8-8e65-4960-8488-ead2df19a059",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "LR7-G follow-up: mistakes found by re-reading approved P0 records against the archived texts, each confirmed by a second reading before correction. Wording that would show earlier reviewers' conclusions was removed from limitations."
+}

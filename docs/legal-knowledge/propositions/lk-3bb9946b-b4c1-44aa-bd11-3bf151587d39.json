@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-3bb9946b-b4c1-44aa-bd11-3bf151587d39",
+  "kind": "financial",
+  "title": "ORES gas connection regulation (2014), section IV.k (operator term approved by CWaPE, not law; connections below 250 m³(n)/h): if, for any reason, the distribution system operator (GRD) cannot access an installation to carry out an intervention, it invoices the network user (URD) or the owner of the building concerned directly for all costs of covering the resulting prejudice; no amount is set",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-30601f05a5444b8100abacbe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Si, pour une raison quelconque, le GRD ne peut accéder à une installation afin d’y exécuter une\nintervention, il facturera directement à l’URD ou au propriétaire de l’immeuble concerné tous les coûts\nrelatifs à la couverture du préjudice qui en découle."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-afcd98fd8fa896f903c85aaa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "l’URD est le seul tenu et bénéficiaire des obligations et droits le concernant issus du\nprésent Règlement"
+    },
+    {
+      "id": "e3",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-afcd98fd8fa896f903c85aaa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "En cas de contradiction entre le présent document et le R.T. Gaz,\nles dispositions de ce dernier primeront."
+    }
+  ],
+  "actor": {
+    "text": "The URD or the owner of the building concerned, as the party invoiced; the GRD invoices. Under ORES section II the URD is the only party bound by and entitled to the obligations and rights of the regulation concerning it.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Is invoiced directly by the GRD for all costs of covering the prejudice resulting from the GRD being unable to access an installation to carry out an intervention.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The GRD cannot, for any reason, access an installation in order to carry out an intervention there.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The ORES regulation is subordinate to the R.T. Gaz, whose provisions prevail in case of contradiction (ORES section II).",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "No amount or calculation method is set: 'all costs relating to covering the resulting prejudice'.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007, archived as walloon-gas-distribution-technical-regulation-2007), which prevails in case of conflict.",
+    "In-force status: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it. The archived CWaPE register of regulations and model contracts (cwape-regulations-and-contracts-register; agency page, not law, which refers to events of November 2026) lists for all GRDs the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' with approved version 24 April 2014, and states that the Walloon Government decree of 12 July 2007 (R.T. Gaz) entered into force on its publication in the Moniteur belge on 21 August 2007; the archived Wallex text of the R.T. Gaz (walloon-gas-distribution-technical-regulation-2007) shows 'En vigueur du 21/08/2007 au ...', with no end date. Whether a newer ORES version has been published on the ORES website, and whether the Wallex text includes every later amendment of the R.T. Gaz, was not checked.",
+    "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+    "ORES section II makes the URD the only party bound by and entitled to the obligations and rights of the regulation concerning it (e2); how a building owner who is not the URD becomes liable for this invoice is not stated in the passages read and is not determined here.",
+    "The separate IV.k rule where the GRD cannot reach the meter to carry out a cut-off (costs including energy unduly taken and any compensation for damage to the meter or connection, p-d8a7e5958731ad1f466a1df2) was read and is not claimed here. The access term itself is stated in lk-1c703d03-9b08-45f0-bb44-bc5104feba1c.",
+    "LR5 improvement 2026-12-24 (claude-w25-imp): created as an atomic successor of lk-79adeec6-10f4-49f1-a575-19782ab48daa, which the blind Opus initial review claude-w25-rev-b (package lp-8dae762669005d3d9f29992a) found joined the access rules with this independently amendable financial consequence; the in-force limitation uses the archived CWaPE register (final review claude-w25-rev-b, package lp-3aa73c15845aeade736cf917). Quotations re-checked against the archived text.",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-79adeec6-10f4-49f1-a575-19782ab48daa",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: ORES IV.k cost recovery for a failed access."
+    }
+  ]
+}

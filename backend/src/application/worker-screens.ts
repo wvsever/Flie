@@ -34,6 +34,11 @@ export interface MyDayWithScreens extends MyDay {
    * is off or the card says nothing.
    */
   readonly firstAidCard: FirstAidCardContent | null;
+  /**
+   * Today's sites where a work order asks for a photo of the insulation before it is covered (BC62,
+   * ADR 0117): both choices are on and the project's energy evidence names insulation.
+   */
+  readonly energyPhotoSites: readonly string[];
 }
 
 export interface WorkerScreenDeps extends SiteDeps {
@@ -47,6 +52,7 @@ export async function myDayWithScreens(
   actor: Actor | null,
   choices: CompanyChoicesStore,
   firstAid: Pick<FirstAidCardStore, 'get'>,
+  energy: { insulationSites(worksiteIds: readonly string[]): Promise<string[]> },
 ): Promise<Result<MyDayWithScreens>> {
   const day = await myDay(deps, actor);
   if (!day.ok) return day;
@@ -54,10 +60,18 @@ export async function myDayWithScreens(
   const screens = workerScreens(values);
   const userId = actor?.userId ?? '';
   const siteIds = [...new Set(day.value.assignments.map((a) => a.worksite.id))];
-  const [receiptsToFollow, openSnags, firstAidCard] = await Promise.all([
+  const [receiptsToFollow, openSnags, firstAidCard, energyPhotoSites] = await Promise.all([
     day.value.worker === null ? 0 : deps.expenseReceipts.countToFollow(userId),
     screens.snags && siteIds.length > 0 ? deps.snags.countOpenForSites(siteIds) : [],
     values.workerFirstAid && day.value.worker !== null ? phoneFirstAidCard(firstAid) : null,
+    values.energyEvidence && values.workerEnergyPhoto ? energy.insulationSites(siteIds) : [],
   ]);
-  return ok({ ...day.value, workerScreens: screens, receiptsToFollow, openSnags, firstAidCard });
+  return ok({
+    ...day.value,
+    workerScreens: screens,
+    receiptsToFollow,
+    openSnags,
+    firstAidCard,
+    energyPhotoSites,
+  });
 }

@@ -9,6 +9,7 @@
  * evidence list and says what is not recorded. Nothing is sent to an authority.
  */
 import { isLocalDate, type LocalDate } from '../domain/dates';
+import type { Diisocyanates } from '../domain/hazardous-products';
 import type { DocumentKind } from '../domain/dossier';
 import type { EquipmentInspection } from '../domain/equipment-inspections';
 import { hasPermission } from '../domain/roles';
@@ -17,6 +18,7 @@ import type { SafetyKind } from '../domain/safety';
 import type { SiteSafetyRecord } from '../domain/site-safety-records';
 import { addDays } from '../domain/timesheets';
 import type { DossierDeps } from './dossier';
+import type { HazardousProductStore } from './hazardous-products';
 import type { Actor } from './identity-ports';
 import type { DeclarationDeps } from './declarations';
 import { listEquipmentInspections, type EquipmentInspectionDeps } from './equipment-inspections';
@@ -80,6 +82,14 @@ export interface InspectionDossier {
   readonly riskAssessments: readonly SiteSafetyRecord[];
   /** Inspections of equipment at this site up to the last day; null while the register is off. */
   readonly equipment: readonly EquipmentInspection[] | null;
+  /** The hazardous products recorded for the site now (BC49, ADR 0114), with what each sheet says. */
+  readonly products: readonly {
+    readonly name: string;
+    readonly diisocyanates: Diisocyanates;
+    readonly sheetOn: LocalDate | null;
+    /** Whether a link or a file of the safety data sheet is recorded. */
+    readonly hasSheet: boolean;
+  }[];
   readonly social: {
     readonly sessions: readonly {
       readonly workerId: string;
@@ -134,6 +144,7 @@ export type InspectionDossierDeps = TimeDeps &
   SiteSafetyRecordDeps &
   EquipmentInspectionDeps &
   Pick<DeclarationDeps, 'declarations'> & {
+    readonly products: Pick<HazardousProductStore, 'forSites'>;
     readonly dossiers: InspectionDossierLog;
     readonly prevention: Pick<PreventionDocumentStore, 'list'>;
   };
@@ -196,6 +207,7 @@ export async function makeInspectionDossier(
     required,
     coordination,
     prevention,
+    products,
   ] = await Promise.all([
     deps.safety.listForWorkers(workerIds),
     social ? deps.dossier.listCurrentFor({ workerIds, employerIds }) : [],
@@ -204,6 +216,7 @@ export async function makeInspectionDossier(
     social ? null : deps.safety.getRequirements(worksiteId),
     social ? null : deps.coordination.get(worksiteId),
     social ? [] : deps.prevention.list(),
+    deps.products.forSites([worksiteId]),
   ]);
 
   const register = await listEquipmentInspections(deps, actor);
@@ -241,7 +254,13 @@ export async function makeInspectionDossier(
         active: employer.state === 'active',
       })),
     qualifications: qualifications
-      .filter((record) => !social || record.kind === 'basic-safety')
+      .filter(
+        (record) =>
+          !social ||
+          record.kind === 'basic-safety' ||
+          (record.kind === 'diisocyanate-training' &&
+            products.some((product) => product.diisocyanates === 'yes')),
+      )
       .map((record) => ({
         workerId: record.workerId,
         kind: record.kind,
@@ -258,6 +277,12 @@ export async function makeInspectionDossier(
           (inspection) => inspection.worksiteId === worksiteId && inspection.inspectedOn <= to,
         )
       : null,
+    products: products.map((product) => ({
+      name: product.name,
+      diisocyanates: product.diisocyanates,
+      sheetOn: product.sheetOn,
+      hasSheet: product.sheetUrl !== null || product.hasFile,
+    })),
     social: social
       ? {
           sessions: sessions.map((session) => ({

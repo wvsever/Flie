@@ -1,6 +1,6 @@
 /**
  * The Catena `enterpriseWorkContractChain` contract, as far as Flie reads it (BC33, ADR 0043):
- * building the searches and reading the answers. Pure functions, no network. From the published
+ * building the requests and reading the answers. Pure functions, no network. From the published
  * OpenAPI 1.2.0 (`catena-openapi.zip`, SHA-256 d70c72e2…fcde, see docs/belgium-sources.md) and the
  * enterprise manual (SHA-256 ebc6bb93…7983).
  *
@@ -8,11 +8,14 @@
  * unreadable; Flie never fills in what is missing.
  */
 import type {
+  CatenaCode,
   CatenaCompany,
   CatenaContract,
   CatenaDeclaration,
+  CatenaHiring,
   CatenaPage,
   CatenaRelationship,
+  SubcontractorFacts,
 } from '../../application/catena-ports';
 import { isLocalDate, type LocalDate } from '../../domain/dates';
 
@@ -30,31 +33,53 @@ export const CATENA_SCOPE = 'scope:rsz-onss:management:catena:enterprise';
 export const CATENA_PAGE_SIZE = 50;
 
 export const DECLARATION_REFERENCE = /^[A-HJ-NP-Z0-9]{13}$/;
-const CONTRACT_REFERENCE = /^[A-HJ-NP-Z0-9]{13}\/\d+$/;
-const RELATIONSHIP_REFERENCE = /^[a-z0-9]+(\.[a-z0-9]+)*$/;
+export const CONTRACT_REFERENCE = /^[A-HJ-NP-Z0-9]{13}\/\d+$/;
+export const RELATIONSHIP_REFERENCE = /^[a-z0-9]+(\.[a-z0-9]+)*$/;
 const ENTERPRISE_NUMBER = /^[01]\d{9}$/;
-const CODE = /^[A-Za-z0-9_]{1,50}$/;
+/** The form of every code in the reference data. */
+export const CODE = /^[A-Za-z0-9_]{1,50}$/;
 
 /** Every declaration a company takes part in, whatever its role. */
 export function declarationsOfBody(companyNumber: string): unknown {
   return {
     criteria: {
-      actor: [
-        {
-          type: 'organization',
-          identifier: { type: 'enterpriseNumber', value: companyNumber },
-          role: 'any',
-        },
-      ],
+      actor: [{ ...enterprise(companyNumber), role: 'any' }],
     },
   };
 }
 
-export const declarationBody = (reference: string): unknown => ({ criteria: { id: reference } });
-
 /** The same criterion finds a declaration's contracts and its subcontracting relationships. */
 export const underDeclarationBody = (reference: string): unknown => ({
   criteria: { declaration: { id: reference } },
+});
+
+export const byIdBody = (id: string): unknown => ({ criteria: { id } });
+
+const enterprise = (companyNumber: string): Fields => ({
+  type: 'organization',
+  identifier: { type: 'enterpriseNumber', value: companyNumber },
+});
+
+export const hiredBody = (hiring: CatenaHiring): unknown => ({
+  criteria: {
+    contract: { id: hiring.contractReference },
+    parent: { id: hiring.parentId },
+    actor: [{ ...enterprise(hiring.companyNumber), role: 'subcontractor' }],
+  },
+});
+
+/** Where a subcontractor is declared. The contract's reference holds a slash, so it is encoded. */
+export const relationshipsPath = (contractReference: string): string =>
+  `/contracts/${encodeURIComponent(contractReference)}/subcontractingRelationships`;
+
+/** `SubcontractingRelationshipCreation`; an end or risks that nobody gave are left out. */
+export const subcontractorBody = (facts: SubcontractorFacts): unknown => ({
+  parent: { id: facts.parentId },
+  subContractor: enterprise(facts.companyNumber),
+  startDate: facts.startsOn,
+  ...(facts.endsOn === null ? {} : { endDate: facts.endsOn }),
+  subcontractorActivities: facts.activities,
+  ...(facts.risks.length === 0 ? {} : { workRisks: facts.risks }),
 });
 
 type Fields = Readonly<Record<string, unknown>>;
@@ -111,6 +136,10 @@ export function readDeclaration(value: unknown): CatenaDeclaration | null {
     reference,
     status: code(value['status']),
     sector: code(value['activitySector']),
+    purpose:
+      value['purpose'] === 'specific' || value['purpose'] === 'continuous'
+        ? value['purpose']
+        : null,
     place: place(value['mainPlaceOfWork']),
     client: company(value['orderer']),
     startsOn: day(value['startDate']),
@@ -149,6 +178,22 @@ export function readRelationship(value: unknown): CatenaRelationship | null {
     startsOn: day(value['startDate']),
     endsOn: day(value['endDate']),
   };
+}
+
+const LABELS = ['nl', 'fr', 'de', 'en'] as const;
+
+/** A list of the reference data. Null, for unreadable, when one entry has no code. */
+export function readCodes(body: unknown): readonly CatenaCode[] | null {
+  if (!isRecord(body) || !Array.isArray(body['items'])) return null;
+  const items: CatenaCode[] = [];
+  for (const raw of body['items'] as readonly unknown[]) {
+    const found = isRecord(raw) ? code(raw['code']) : null;
+    if (!isRecord(raw) || found === null) return null;
+    const label = isRecord(raw['label']) ? raw['label'] : {};
+    const [nl = null, fr = null, de = null, en = null] = LABELS.map((key) => text(label[key], 200));
+    items.push({ code: found, labels: { nl, fr, de, en } });
+  }
+  return items;
 }
 
 /** A search page. Null, for unreadable, when one item has no reference in the contract's form. */

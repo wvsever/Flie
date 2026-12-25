@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-eb8f2cff-4df6-4256-9f87-057195cd35bc",
+  "propositionDigest": "a8b1910b1cc10216810362d8481bf22499330d3d631abae8dbfbdb854ee89c04",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+    "flemish-energy-amending-decree-2021-12-17-codex": "dee294dd7ff6ebcaed23ba8bb5e897cf3ce4e0e10248b71c9c8c5f30cf02a499"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-25",
+  "reviewerSession": "claude-20261225-fp1a",
+  "resultReference": "docs/legal-knowledge/review/results/lp-78adfffb9507a1d8efa6b1b2-FINAL_REVIEW-claude-20261225-fp1a.json",
+  "resultSha256": "529271f4134a2479bc369bd0c7909e92f717a4dbb13ed98abe02c195dbfd8653",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "CORRECT",
+      "rationale": "Article 13.1.5 §2, third paragraph sets the retention of the data until five years after the file is closed and at most ten years. The record gives both limits and VEKA as controller.",
+      "reviewedScope": "The wording of the archived text on the stated subject. Matters that the record itself leaves UNKNOWN are outside this judgement.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The neighbouring paragraphs, the definitions and the articles referred to were read and leave no material condition out.",
+      "reviewedScope": "The statement, conditions, exceptions, figures and dates of this record, against the archived text.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Each part of the statement has a quotation from the official text that supports it.",
+      "reviewedScope": "The statement, conditions, exceptions, figures and dates of this record, against the archived text.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "The archived version applies from 2022-03-21 and shows no end date. The later amending acts in the archive do not change this rule.",
+      "reviewedScope": "Legal force on 25 December 2026, as far as the archived sources show.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "VERIFIED",
+      "rationale": "The text names the actor and the situation. With these facts the rule applies.",
+      "reviewedScope": "The scenario given here only.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "VEKA as controller of the data",
+        "jurisdiction": "BE-VLG",
+        "facts": ["the data are the numbers requested to identify a building owner"]
+      }
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "The record holds one rule with its own conditions and limits. Parts with another actor or effect are in other records.",
+      "reviewedScope": "The statement, conditions, exceptions, figures and dates of this record, against the archived text.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "No other active record found that states the same rule. Only the parent record lk-ac85b269-8095-40f4-909a-5b347702a908, from which this one was split, covers the same text.",
+      "reviewedScope": "Records that cite the same articles in the pinned repository version.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The trigger, the actor, the effect and the exceptions fit together without a gap in the stated rule.",
+      "reviewedScope": "The statement, conditions, exceptions, figures and dates of this record, against the archived text.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "It governs how VEKA inspectors handle data on building owners. It gives a construction company no duty; it is background for a company that owns buildings with a certificate.",
+      "reviewedScope": "Relevance for a Belgian construction company that uses the application.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": []
+}

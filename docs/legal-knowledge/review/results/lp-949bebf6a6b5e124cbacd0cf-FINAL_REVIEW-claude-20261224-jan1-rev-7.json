@@ -1,0 +1,547 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-949bebf6a6b5e124cbacd0cf",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-jan1-rev-7"
+  },
+  "baseCommit": "fa1ed9cfdd8ba2a019fcd0cd42dd7d4be4582d07",
+  "startedAt": "2026-12-24T12:13:50Z",
+  "completedAt": "2026-12-24T15:01:47Z",
+  "assigned": [
+    "lk-56be0c83-9f39-4059-aade-7a589afc5cd3",
+    "lk-62996b94-4c9f-461c-a367-00d3fc7e51f0",
+    "lk-a0570e9c-dbc8-4c55-b5b0-115f012b3328",
+    "lk-c3fd8239-c8e4-43b1-b5d5-3de19b071c29",
+    "lk-c63e3540-ddac-463f-87d4-ca23ead585c0",
+    "lk-d746e7e0-b03e-4b82-9678-7737b85b8ef0",
+    "lk-fe4cb416-2d88-43ce-8909-a44bf828749b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-56be0c83-9f39-4059-aade-7a589afc5cd3",
+      "inputSha256": "47d209b77cd882af31a248373767adb9b08972a3ee513afdacbb77185d851131",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/6",
+          "explanation": "Art. 5.5.4.4, second list, point 2° also limits shredding before the sorting line to pieces that the line cannot process without shredding, and requires the very largest pieces and hazardous waste to be sorted out first as far as possible by crane or by hand. The record leaves out both sentences, although its LR7 limitation says that the conditions on shredding are quoted in full.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote and state both sentences ('In ieder geval moet de verkleining voorafgaand aan de sorteerlijn beperkt worden ...' and 'De allergrootste stukken afval en gevaarlijk afval ...'), or correct the limitation.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b89f15a35ffbb4a6597f2f42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8456abaa8336fc05973f24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d333ff0fb01c53658f39aed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926a3ee84e32955fd3f9e56c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bb47cb7147d59dea3836b96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a304bfa8860d8b819899652",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6da8c91f95933fd5e8979b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02e9ea97f5d2d17760d511ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-924f69bc071cf068795c0e01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f74ac3fa10fe68fa7a898b7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46b672e302a16e7e2c2770cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 22 December 2023 amending VLAREMA (introduces points s) and t)): not archived; only the report to the Flemish Government was read online.",
+        "Heading of subsection 5.5.4: not indexed as a passage; read only as quoted in the limitations of lk-f7911266-c211-4ef2-b246-36f2bcba1472."
+      ],
+      "notes": "Compared both archived versions of art. 5.5.4.4 in full: the only differences are the added points s) and t). The date also matches the Flemish Government's report of 22 December 2023 (VR 2023 2212 DOC.1978/3, comments on arts. 157-162 and 164), read online.",
+      "attestation": {
+        "propositionSha256": "47d209b77cd882af31a248373767adb9b08972a3ee513afdacbb77185d851131",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The limits bind the collector, dealer, broker or processor; they concern a construction company through the handling, refusal or post-sorting of its business residual waste.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-62996b94-4c9f-461c-a367-00d3fc7e51f0",
+      "inputSha256": "977e61168abc21e4a9c027c421163166f34de0118c65c403fa5988cc41b1405b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Art. 5.2.16.6 § 3 also allows shredding before post-sorting only if an automated sorting line follows, only where it demonstrably improves the sorting, only for pieces the line cannot otherwise process, and after the largest pieces and hazardous waste are taken out. The record states only the ban on shredding to meet piece sizes and the rule on shredding after sorting.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add these conditions with a quotation from p-7125f33977b803594565b016, or say in the limitations that they are not covered.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a5881f2e17e4a7d9c0933def",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd83bb0af7f26cb4a7eeff6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02cf5a0514e5295d6c906d16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7125f33977b803594565b016",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be8bca91ed8e8c64858a9c1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9461182c19a8252caa10c25d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2549d6075cdae8ad857a3e75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e7e1a3efaa1d73af59f0fbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 22 December 2023 amending VLAREMA (introduces points s) and t)): not archived; only the report to the Flemish Government was read online."
+      ],
+      "notes": "Compared both archived versions of art. 5.2.16.7 in full: the only differences are the added points s) and t). The date also matches the Flemish Government's report of 22 December 2023 (VR 2023 2212 DOC.1978/3, comments on arts. 157-162 and 164), read online.",
+      "attestation": {
+        "propositionSha256": "977e61168abc21e4a9c027c421163166f34de0118c65c403fa5988cc41b1405b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor's mixed construction container is subject to these limits once it is offered for incineration, landfill or cleaning; the duty falls mainly on the collector or processor, and the contractor meets it through refusal or post-sorting.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a0570e9c-dbc8-4c55-b5b0-115f012b3328",
+      "inputSha256": "1241dda24d66899c364efa9f41e470d4db6283eb80f82faf8f0b4d20de1bdec1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/6",
+          "explanation": "Art. 5.5.4.4, second list, point 2° also limits shredding before the sorting line to pieces that the line cannot process without shredding, and requires the very largest pieces and hazardous waste to be sorted out first as far as possible by crane or by hand. The record leaves out both sentences, although its LR7 limitation says that the conditions on shredding are quoted in full.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote and state both sentences ('In ieder geval moet de verkleining voorafgaand aan de sorteerlijn beperkt worden ...' and 'De allergrootste stukken afval en gevaarlijk afval ...'), or correct the limitation.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-02e9ea97f5d2d17760d511ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924f69bc071cf068795c0e01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8456abaa8336fc05973f24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926a3ee84e32955fd3f9e56c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bb47cb7147d59dea3836b96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a304bfa8860d8b819899652",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6da8c91f95933fd5e8979b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b89f15a35ffbb4a6597f2f42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d333ff0fb01c53658f39aed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 22 December 2023 amending VLAREMA (introduces points s) and t)): not archived; only the report to the Flemish Government was read online.",
+        "Heading of subsection 5.5.4: not indexed as a passage; read only as quoted in the limitations of lk-f7911266-c211-4ef2-b246-36f2bcba1472."
+      ],
+      "notes": "Compared both archived versions of art. 5.5.4.4 in full: the only differences are the added points s) and t). The date also matches the Flemish Government's report of 22 December 2023 (VR 2023 2212 DOC.1978/3, comments on arts. 157-162 and 164), read online.",
+      "attestation": {
+        "propositionSha256": "1241dda24d66899c364efa9f41e470d4db6283eb80f82faf8f0b4d20de1bdec1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The limits bind the collector, dealer, broker or processor; they concern a construction company through the handling, refusal or post-sorting of its business residual waste.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c3fd8239-c8e4-43b1-b5d5-3de19b071c29",
+      "inputSha256": "c31d30aca7658cb0925e2dc4f4ee44a6f4a94d1a11ac67fc3680d3fe1a910ac9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e1406dde12a32d3cbca01427",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c4d49dc9b4d69836b47340a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b4f7ba364d27fa1d279f986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7685f8ebbf3187a63e1f3dda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1779a164b4b47395d7c3a512",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e2de0c4f4ada9c52ea3ef6d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "§ 4 compared word for word in the versions to 31 December 2026, from 1 January 2027 and in the undated later version: identical. Start date follows the version of art. 6.1.1.4, as the note explains. The Factory marks the passages of flemish-vlarema-art-4-3-2-2027-01-01 as PASSAGE_UNVERIFIED (source status FUTURE_EFFECTIVE); their text was checked and equals the 1 January 2027 version in flemish-vlarema-2012.",
+      "attestation": {
+        "propositionSha256": "c31d30aca7658cb0925e2dc4f4ee44a6f4a94d1a11ac67fc3680d3fe1a910ac9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor is a producer of business waste and may use this container option for waste that is not construction and demolition waste, such as at its yard or workshop.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c63e3540-ddac-463f-87d4-ca23ead585c0",
+      "inputSha256": "b2555080c9dcf9a31c07cda2efc73e3722e54eac4f48fde1ae610b49058b65e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Art. 5.2.16.6 § 3 also allows shredding before post-sorting only if an automated sorting line follows, only where it demonstrably improves the sorting, only for pieces the line cannot otherwise process, and after the largest pieces and hazardous waste are taken out. The record states only the ban on shredding to meet piece sizes and the rule on shredding after sorting.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add these conditions with a quotation from p-7125f33977b803594565b016, or say in the limitations that they are not covered.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be8bca91ed8e8c64858a9c1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5881f2e17e4a7d9c0933def",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd83bb0af7f26cb4a7eeff6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02cf5a0514e5295d6c906d16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7125f33977b803594565b016",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9461182c19a8252caa10c25d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2549d6075cdae8ad857a3e75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e7e1a3efaa1d73af59f0fbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 22 December 2023 amending VLAREMA (introduces points s) and t)): not archived; only the report to the Flemish Government was read online."
+      ],
+      "notes": "Compared both archived versions of art. 5.2.16.7 in full: the only differences are the added points s) and t). The date also matches the Flemish Government's report of 22 December 2023 (VR 2023 2212 DOC.1978/3, comments on arts. 157-162 and 164), read online.",
+      "attestation": {
+        "propositionSha256": "b2555080c9dcf9a31c07cda2efc73e3722e54eac4f48fde1ae610b49058b65e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor's mixed construction container is subject to these limits once it is offered for incineration, landfill or cleaning; the duty falls mainly on the collector or processor, and the contractor meets it through refusal or post-sorting.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d746e7e0-b03e-4b82-9678-7737b85b8ef0",
+      "inputSha256": "ba79cf84fa2621d311c11a934705d5c049c7c0fa2ff8c1d2a17b20bb88d0d090",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "§ 5, 1°, a) measures the contiguous free space ('de aaneengesloten beschikbare ruimte'). The title, exception and quantity speak of 'free space' of at most 40 m2, so a site with two separate spaces that together exceed 40 m2 seems excluded although neither contiguous space does.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'the contiguous free space for placing and loading containers is at most 40 m2' in the title, exception and quantity.",
+          "rootCause": "TRANSLATION",
+          "evidenceIds": ["e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34cef835fc8f57119ac4066a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d71eaf0e6fc2536612fa8da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e2de0c4f4ada9c52ea3ef6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f488e816cd02e7ebaea103e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60a4ceec91ce32caefc18b07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-171eac31bf5a12470a1c798d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a75c8e164a124d9a0140ff2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1779a164b4b47395d7c3a512",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff99c095caa90ca6ea0a3c90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b60a9bede5f7acf8f8692bee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25671b7be07839f285fc56ea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Compared the versions of art. 4.3.2 in full: only points 30° to 32° are added on 1 January 2027; art. 35, 3° of the decree of 7 June 2024 confirms the date. Exclusive end date correct. Not blind: a limitation of the record recounts an earlier LR5 review finding. The Factory marks the passages of flemish-vlarema-art-4-3-2-2027-01-01 as PASSAGE_UNVERIFIED (source status FUTURE_EFFECTIVE); their text was checked and equals the 1 January 2027 version in flemish-vlarema-2012.",
+      "attestation": {
+        "propositionSha256": "ba79cf84fa2621d311c11a934705d5c049c7c0fa2ff8c1d2a17b20bb88d0d090",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor producing construction and demolition waste in Flanders is a waste producer under art. 4.3.2 §§ 1 and 5.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-fe4cb416-2d88-43ce-8909-a44bf828749b",
+      "inputSha256": "50b9f9ffe665f9bac5eff6917dea1e8c7aa0c97195926a168cb775fab90a83b3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "The record says that the text does not say whether contracts concluded before 1 January 2027 must be adapted by a given date. Art. 6.1.1.4, first paragraph, 1°/1 (version from 23 July 2026, p-8c4d49dc9b4d69836b47340a) does: when the fractions of art. 4.3.2 § 1 change, each collector, dealer or broker of business residual waste adapts its customer contracts step by step from the entry into force of the new provisions, at least 50% after one year, at least 75% after two years and 100% after three years. Points 30° to 32° enter into force on 1 January 2027, so on the text these steps end on 1 January 2028, 2029 and 2030. The record says it read 1°/1 as context, yet denies the rule, and its timing says without this transition that the contract must list the new fractions from 1 January 2027. This misstates a deadline that bears directly on a contractor's existing waste contract.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Remove the sentence from the limitations. Quote art. 6.1.1.4, 1°/1 ('Bij een aanpassing van de fracties ... 100% na drie jaar') and add the 50%, 75% and 100% steps to timing and quantities as a duty of the collector, dealer or broker over its customer contracts. Say that these steps concern contract adaptation and do not postpone the producer's own duty of separate collection under art. 4.3.2 § 1.",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e1", "e7", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82269a31f96e0840b7a98f19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71169da0a13a160cd8fd9d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30639d5980fe62756e87e7b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-252103293b09c6628950e610",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a9d505770b5c8e9218ce5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ba4de92bbc8481ebffeec65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f488e816cd02e7ebaea103e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b09ec64af4d49bd93c70749d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-171eac31bf5a12470a1c798d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c4d49dc9b4d69836b47340a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60a4ceec91ce32caefc18b07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "§ 2 is identical in both versions and points 30° to 32° are dated correctly. The transitional rule for contracts in art. 6.1.1.4, 1°/1 is denied by the record. The Factory marks the passages of flemish-vlarema-art-4-3-2-2027-01-01 as PASSAGE_UNVERIFIED (source status FUTURE_EFFECTIVE); their text was checked and equals the 1 January 2027 version in flemish-vlarema-2012.",
+      "attestation": {
+        "propositionSha256": "50b9f9ffe665f9bac5eff6917dea1e8c7aa0c97195926a168cb775fab90a83b3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor with a business residual-waste container collected by a collector, dealer or broker needs this contract.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fa1ed9cfdd8ba2a019fcd0cd42dd7d4be4582d07",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fa1ed9cfdd8ba2a019fcd0cd42dd7d4be4582d07",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.3
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-materials-regulation-amendment-decree-2024-06-07",
+      "sourceSha256": "d265b970c9094952caa0376d84743cc3b9621c5d7c0cc0f435f28f15f6af3af2"
+    },
+    {
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+    },
+    {
+      "sourceId": "flemish-vlarema-art-4-3-2-2027-01-01",
+      "sourceSha256": "55b1e3c5e225763a13203c287293ec4dddad38c8b889f323ace800d8e246b4ff"
+    }
+  ]
+}

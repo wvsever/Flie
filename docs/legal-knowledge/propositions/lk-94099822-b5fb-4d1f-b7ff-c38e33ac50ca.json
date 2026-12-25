@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-94099822-b5fb-4d1f-b7ff-c38e33ac50ca",
   "kind": "obligation",
   "title": "Ministerial decree of 7 May 1999 on signalling works, art. 5 (category 4: works off the carriageway that endanger pedestrians, cyclists and moped riders; Gazette 21 May 1999): A31 with additional panel 50 m before the works, an annex 4 barrier with at least one amber flashing light, a corridor of 1.50 m or 2 m (exceptionally 1 m), a solid device or protective net where the level difference exceeds 0.20 m, otherwise cones at most 5 m apart and at least 0.40 m high; works shorter than about 20 m fenced over their whole length; a 1.00 m corridor on verges used by pedestrians",
@@ -236,6 +236,7 @@
     "Annexes 1 to 4 (additional panels, beacons, signalling devices and the barrier) are drawings that the text extraction does not capture; the types they define (for example type I or II of annex 2) must be read in the original images.",
     "The archived PDF is a whole Gazette issue that also holds individual appointments and company notices with personal data (an earlier copy pinned in the risk register); nothing from those pages is used here.",
     "For Flie: a site record could carry, as the company's own entries, the works category, the signalling authorisation and the name and telephone number shown on the signalling panel; Flie should not decide the category, the distances or whether the signalling is sufficient, and the authorisation of the mayor or road authority may require more.",
+    "LR5 improvement 2026-12-24: split into lk-452e9784-44b3-46c1-b228-00a94cebaa3a (art. 5.1), lk-f74d15f1-dd26-485a-b540-f56eba0b8d07 (art. 5.2 with 5.2.1 and 5.2.2) and lk-9e8f9663-f660-440e-8e85-dfc5b3e7546c (art. 5.3) after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-da3b7a633a032ff694971f8c) found the record compound. The original text is kept for history.",
     "Research proposition reviewed by Opus against the saved texts, not validated; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."
   ],
   "secondOpinions": [
@@ -246,14 +247,14 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "b020e174f42b3a2152ed35d15588ddf41ecc42e4fa2be17e4944ca24e0caf2a5",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read art. 5 of the ministerial decree of 7 May 1999 in full in the Gazette copy; the corridor widths, level-difference rule, cone spacing and the 20 m split match arts. 5.1 to 5.3. It applies to a company doing pavement or verge works where the decree is in force."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the three category 4 regimes of art. 5 (5.1 users must leave the pavement, 5.2 they need not, with 5.2.1 and 5.2.2 by length, 5.3 works on verges), each with its own trigger; two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-da3b7a633a032ff694971f8c) asked for a split or for completing the regimes. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-452e9784-44b3-46c1-b228-00a94cebaa3a",
+      "lk-f74d15f1-dd26-485a-b540-f56eba0b8d07",
+      "lk-9e8f9663-f660-440e-8e85-dfc5b3e7546c"
+    ]
   }
 }

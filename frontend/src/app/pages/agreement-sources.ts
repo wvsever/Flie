@@ -4,34 +4,32 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
+import { agreementDay, agreementLines } from './agreement-lines';
 import {
   AGREEMENTS,
   AGREEMENTS_VERSION,
   type Agreement,
   type AgreementUse,
 } from './agreement-sources-data';
-import {
-  agreementState,
-  bindsByNoticeFrom,
-  bindsGenerallyFrom,
-  type AgreementState,
-} from './agreement-sources-rules';
+import { agreementState, type AgreementState } from './agreement-sources-rules';
+import { OwnAgreements } from './own-agreements';
 
 const USES: Record<AgreementUse, { path: string; title: MessageKey }> = {
   safety: { path: '/workers', title: 'safety.title' },
   calendar: { path: '/plan/calendar', title: 'calendar.title' },
+  travel: { path: '/payroll/travel-days', title: 'travelDays.title' },
   allowances: { path: '/settings/agreements/allowances', title: 'allowances.title' },
   economic: { path: '/economic-unemployment', title: 'econDays.title' },
 };
 
 /**
  * The collective agreements behind Flie's figures and dates (BC30, ADR 0074): what each one is,
- * from when it binds and when it ends. The list ships with the release, so the page makes no
- * request and stores nothing. It judges no contract, computes no pay and blocks nothing.
+ * from when it binds and when it ends. That list ships with the release; below it, the company
+ * keeps the agreements it adds itself. It judges no contract, computes no pay and blocks nothing.
  */
 @Component({
   selector: 'flie-agreement-sources',
-  imports: [RouterLink],
+  imports: [RouterLink, OwnAgreements],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .badge[data-state='in-force'] {
@@ -65,7 +63,7 @@ const USES: Record<AgreementUse, { path: string; title: MessageKey }> = {
           <h2>{{ i18n.t(group.title) }}</h2>
           <ul class="rows">
             @for (one of group.agreements; track one.number) {
-              <li class="row" [attr.data-agreement]="one.number">
+              <li class="row" [id]="'agreement-' + one.number" [attr.data-agreement]="one.number">
                 <div class="row-main">
                   <span class="row-title">{{ one.title[i18n.language()] }}</span>
                   <span class="badge" [attr.data-state]="state(one)">{{
@@ -91,6 +89,7 @@ const USES: Record<AgreementUse, { path: string; title: MessageKey }> = {
           </ul>
         </section>
       }
+      <flie-own-agreements />
       <p class="small muted">{{ i18n.t('agreements.law') }}</p>
       <p class="small muted">
         {{ i18n.t('agreements.version', { number: version.number, date: day(version.date) }) }}
@@ -116,54 +115,11 @@ export class AgreementSources {
     return `agreements.state.${this.state(agreement)}`;
   }
 
-  /** What a reader needs beside the title: whom it binds from when, and when it ends. */
   protected lines(agreement: Agreement): string[] {
-    const { changes, decree, end, notice, start, successor } = agreement;
-    const lines: string[] = [];
-    if (changes !== null) lines.push(this.i18n.t('agreements.changes', { number: changes }));
-    lines.push(
-      end === null
-        ? this.i18n.t('agreements.runsOpen', { from: this.day(start) })
-        : this.i18n.t('agreements.runs', { from: this.day(start), until: this.day(end) }),
-    );
-    if (end !== null) {
-      if (successor !== null) {
-        lines.push(this.i18n.t('agreements.followed', { number: successor }));
-      } else if (['ending', 'ended'].includes(this.state(agreement))) {
-        lines.push(this.i18n.t('agreements.successorUnknown'));
-      }
-    }
-    const generally = bindsGenerallyFrom(agreement);
-    if (generally !== null && decree !== null) {
-      lines.push(
-        this.i18n.t('agreements.binds.decree', {
-          from: this.day(generally),
-          signed: this.day(decree.signed),
-          published: this.day(decree.published),
-        }),
-      );
-      return lines;
-    }
-    lines.push(this.i18n.t('agreements.binds.noDecree'));
-    const byNotice = bindsByNoticeFrom(agreement);
-    lines.push(
-      byNotice === null || notice === null
-        ? this.i18n.t('agreements.binds.noNotice')
-        : this.i18n.t('agreements.binds.notice', {
-            from: this.day(byNotice),
-            published: this.day(notice.published),
-          }),
-    );
-    return lines;
+    return agreementLines(this.i18n, agreement, localToday(this.profile.timeZone()));
   }
 
-  /** A calendar day, the same in every time zone. */
   protected day(value: string): string {
-    return new Intl.DateTimeFormat(this.i18n.locale(), {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-      timeZone: 'UTC',
-    }).format(new Date(`${value}T00:00:00Z`));
+    return agreementDay(this.i18n, value);
   }
 }

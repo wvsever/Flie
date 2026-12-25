@@ -8,6 +8,18 @@ test.describe.configure({ mode: 'serial' });
 
 const card = (page: Page) => page.getByRole('region', { name: 'Working time' });
 
+/** How many files of the app the service worker has still to cache; runs in the page. */
+async function filesToCache(): Promise<number> {
+  const manifest = (await (await fetch('/ngsw.json')).json()) as {
+    assetGroups: { installMode: string; urls: string[] }[];
+  };
+  const files = manifest.assetGroups
+    .filter((group) => group.installMode === 'prefetch')
+    .flatMap((group) => group.urls);
+  const found = await Promise.all(files.map((url) => caches.match(url)));
+  return files.length === 0 ? -1 : found.filter((response) => response === undefined).length;
+}
+
 async function serverEvents(page: Page): Promise<number> {
   return page.evaluate(async () => {
     const response = await fetch('/api/v1/me/time');
@@ -20,11 +32,14 @@ test('airplane mode: open the app offline, start work, survive a restart and syn
   page,
   context,
 }) => {
+  test.setTimeout(120_000);
   await signInAs(page, /Sam Supervisor/);
   await expect(card(page).getByRole('button', { name: 'Start work' })).toBeVisible();
   await page.evaluate(async () => navigator.serviceWorker.ready);
+  // On localhost the worker answers nothing until it has cached every file of the app, about 300,
+  // so wait for that before the reload. Elsewhere it caches in the background.
+  await expect.poll(() => page.evaluate(filesToCache), { timeout: 60_000 }).toBe(0);
   await page.reload(); // now controlled by the service worker, with the day cached
-  // The first render under the service worker can wait for it to finish caching the page messages.
   await expect(card(page).getByRole('button', { name: 'Start work' })).toBeVisible({
     timeout: 15_000,
   });

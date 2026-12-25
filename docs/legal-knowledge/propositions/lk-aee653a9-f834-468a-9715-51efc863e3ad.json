@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-aee653a9-f834-468a-9715-51efc863e3ad",
   "kind": "obligation",
   "title": "Ghent public-domain works occupation tax 2026, art. 3: the tax is computed from the duration and area of the occupation, the parking strip taken and traffic-flow hindrance; successive overlapping occupations at the same location count as one site; start, end and area are presumed to be those in the site permit unless proven otherwise; a later start counts only from a request to change the permit start made before the permitted start, an earlier end only from a request to stop the permit made after the occupation fully ended, and the permit's number of calendar days counts only if the start and end were notified in writing to the Dienst Wegen, Bruggen en Waterlopen, Afdeling Innames Publieke Ruimte",
@@ -125,7 +125,8 @@
   "limitations": [
     "Source: City of Ghent, tax regulation 'Belasting op de inname van het openbaar domein voor het uitvoeren van werken' (council 17 December 2025, amended 27 January 2026, published 18 December 2025 and 29 January 2026), PDF archived with SHA-256 0d537877…1885a, no version IDs. The copy's header says it is valid from 1 February 2026 to 31 December 2026 and 'niet meer geldig vanaf 1 januari 2027', while art. 1 still levies the tax for the assessment years 2026 to 2031 and art. 4 lists rates to 2031; the header and the 2027-2031 regulation (`ghent-public-domain-works-tax-2027-2031`, art. 9) indicate that this text governs only 2026. Follow-up 10 December 2026: settled without an open question: the same council's later regulation levies the same tax for the assessment years 2027 to 2031 and its art. 9 treats occupations running past 31 December 2026 as starting on 1 January 2027, so from 1 January 2027 the later regulation governs those years; the city's regulation page (`ghent-public-domain-works-tax-page`, guidance, quoted in lk-d965db7c-0945-4d40-b518-c5db7d3d450e) lists this regulation as valid from 1 February to 31 December 2026. Neither copy has an express repeal clause, and the council decision of 27 October 2026 itself was not archived.",
     "The taxpayer in 2026 is the 'bouwheer' (art. 5, not in this batch's passages); a contractor applying as 'bouwheer' is irrefutably the taxpayer, and all listed persons are jointly liable. Whether the contractor or the client sends the start and end notices is not stated in art. 3; the permit conditions govern the notice.",
-    "Research only, not legal advice. Flie computes no tax and shows no amount; office-typed dates stay the company's own records."
+    "Research only, not legal advice. Flie computes no tax and shows no amount; office-typed dates stay the company's own records.",
+    "LR5 improvement 2026-12-24: split into lk-56288edb-65e4-4c4a-948f-8244ef2620bf (basis and one-site rule), lk-8dac96a9-24fa-4d5d-b5cb-0af8e33c027d (presumption and official-report area, including occupations without a valid permit), lk-b1190254-123a-41c3-8971-97d0eed7b8d9 (rounding), lk-1c1d822f-af86-4c6a-9c0c-8e56911aca2d (later-start and earlier-end requests) and lk-314f8d31-a053-4599-8b8d-ff6dac47de10 (written start and end notification) after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-2dd140a354661d36fff441e5) found this record compound (ATOMICITY, MAJOR). This record is kept unchanged as history; its successors carry the corrections."
   ],
   "secondOpinions": [
     {
@@ -135,5 +136,16 @@
       "report": "docs/legal-knowledge/research-results/p1-123-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound calculation article joining independently amendable rules with different actors (tax basis and one-site rule; presumption from the permit and official-report area; rounding; later-start and earlier-end requests; written start and end notification), filed as one obligation of the city. Two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-2dd140a354661d36fff441e5) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-56288edb-65e4-4c4a-948f-8244ef2620bf",
+      "lk-8dac96a9-24fa-4d5d-b5cb-0af8e33c027d",
+      "lk-b1190254-123a-41c3-8971-97d0eed7b8d9",
+      "lk-1c1d822f-af86-4c6a-9c0c-8e56911aca2d",
+      "lk-314f8d31-a053-4599-8b8d-ff6dac47de10"
+    ]
+  }
 }

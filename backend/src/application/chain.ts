@@ -121,3 +121,44 @@ export async function updateChainParty(
     return fail({ kind: 'conflict', reason: 'stale-version' });
   return ok(party);
 }
+
+/** A declaration of works recorded for a main contractor's own contract; no value is given. */
+export interface SiteWorksDeclaration {
+  readonly declaredBy: string;
+  readonly ownCompany: boolean;
+  readonly reference: string | null;
+  readonly declaredOn: LocalDate | null;
+}
+
+/**
+ * Which declarations of works should lie on a site as a copy (agreement of 4 December 2014 of joint
+ * committee 124, art. 4), for administrators and the site's supervisors today; another site is
+ * "not found".
+ */
+export async function getSiteWorksDeclarations(
+  deps: ChainDeps,
+  actor: Actor | null,
+  worksiteId: string,
+): Promise<Result<{ readonly declarations: readonly SiteWorksDeclaration[] }>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const admin = hasPermission(actor.role, 'sites:manage');
+  if (!admin && !hasPermission(actor.role, 'sites:read-supervised'))
+    return fail({ kind: 'forbidden' });
+  const site = UUID.test(worksiteId) ? await deps.store.getWorksite(worksiteId) : null;
+  if (site === null) return fail({ kind: 'not-found' });
+  if (!admin) {
+    const supervised = await deps.store.worksiteIdsForUser(actor.userId, today(deps), 'supervisor');
+    if (!supervised.includes(worksiteId)) return fail({ kind: 'not-found' });
+  }
+  const parties = site.projectId === null ? [] : await deps.chain.list(site.projectId);
+  return ok({
+    declarations: parties
+      .filter((one) => one.role === 'main-contractor' && one.declarationStatus === 'declared')
+      .map(({ name, ownCompany, declarationReference, declaredOn }) => ({
+        declaredBy: name,
+        ownCompany,
+        reference: declarationReference,
+        declaredOn,
+      })),
+  });
+}

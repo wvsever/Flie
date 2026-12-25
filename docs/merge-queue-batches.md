@@ -12,7 +12,8 @@ The queue may combine up to eight existing ready, owner-authored source PRs (con
   twelve incompatible PRs (12 and three before 23 December 2026, when four application PRs at the front kept later legal
   PRs out of every group). Before creating a group, the bot records each overtaking in a durable comment on the skipped
   PR. Batches may overtake a PR at most three times (once before 23 December 2026), even after worker restart or
-  source-head change; `queue:priority` PRs are never overtaken.
+  source-head change; `queue:priority` PRs are never overtaken. This includes older PRs still behind main that a group
+  passes after its own members were synchronized; the group goes ahead, and the count applies to the next preparation.
 - Normal added/modified Markdown, authored legal records, and application files are eligible. Application files are
   frontend/backend source, backend and end-to-end tests, the API contract, new migrations, the demo seeds and the demo
   data scripts. Application changes require full combined CI.
@@ -53,6 +54,11 @@ against the older base commit in the pull request's metadata. A timeout
 (10 minutes per pending preparation request), red CI or an exhausted fairness fence returns control to the ordinary queue. This is
 not an atomic multi-branch push: partially prepared source branches remain independently valid and queued.
 
+A PR that no group can take goes first when it is already up to date with main and its CI is green, or still running
+with the queue waiting for it. Otherwise a new worker, which does not know the PR its predecessor had reserved, would
+prepare a group for minutes, move main and discard that CI. Each head and base goes first at most once per worker, and
+never ahead of a waiting `queue:priority` PR.
+
 ## Execution
 
 The queue constructs the exact union tree on the current main tree (including the independently recomputed
@@ -75,6 +81,9 @@ source PRs manually. No candidate code executes in the privileged queue worker.
 
 If main advances, a member changes, CI fails or a conflict is found, the integration PR is closed and the source
 PRs remain in the ordinary queue. The deterministic closed group prevents retrying an identical failed batch.
+Until 24 December 2026, the worker's local Git fetch of record contents could fail because GitHub omitted files that the
+already fetched commits reach; ready PRs then merged singly. That fetch no longer announces commits, and the log
+states why the creation of a group was refused.
 A refused or unavailable group cannot authorize a merge. Existing in-flight groups should be resolved before
 disabling the feature. Start conservatively and measure combined CI, actual source PR closures and throughput
 before broadening the eligibility rules.

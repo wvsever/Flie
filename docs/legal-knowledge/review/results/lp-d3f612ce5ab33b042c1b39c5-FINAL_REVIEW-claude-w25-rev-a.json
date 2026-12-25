@@ -1,0 +1,912 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d3f612ce5ab33b042c1b39c5",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "d976310aa6116eaa5b5d0bd24376dcecb4aea5f9",
+  "startedAt": "2026-12-23T20:13:53Z",
+  "completedAt": "2026-12-23T20:20:34Z",
+  "assigned": [
+    "lk-1605dee7-c12a-4e0d-bc1b-b7da7389de2d",
+    "lk-23148df0-7bd1-44a4-8920-78446336e1f4",
+    "lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b",
+    "lk-47fc96ea-0150-4f88-8cbd-c20a50ea08c0",
+    "lk-4cc88f44-1e63-4c0c-b51a-a86728784161",
+    "lk-4f7cfb1f-13ec-4bc0-82b9-b2f64f9e3c14",
+    "lk-5023e19c-639d-49f0-9051-89ff3c3ce65b",
+    "lk-520fbb18-1918-4184-bf77-6ad9652188d7",
+    "lk-52a2bd62-f1d5-4e81-936a-6d323361d5db",
+    "lk-5f0224b1-74cd-40f7-9e91-be89ad6376f2",
+    "lk-6730e5c5-2edd-4a33-a6f4-4cde93fe18f7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1605dee7-c12a-4e0d-bc1b-b7da7389de2d",
+      "inputSha256": "1f8541383296226e9cb7553a2fabaf5acba0f219105463e5d2c477f46f32d336",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b5bbc4e943873d6c76e9e1a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f82b7ec03008fe1cb3602f35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1399ee7fdb06c2a3860a0c1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-047e7d135d255598b84e83cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de5c51e0c0605746399fec02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6f5412354b98af84ee298fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c24e8cfd3e6689c33a18ab4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c8daa3ac5f3a6f4ad658112",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da246554e884a341863f179d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2b0b9764399c6c94effe22f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca4f905921452ab2c51a4dc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed25387492a0db7a5762c33f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree of 27 November 2015 and of its amendment giving art. 35 its version from 1 December 2025: only the Codex consolidation was read",
+        "Classification of individual unnavigable watercourses (second/third category): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "1f8541383296226e9cb7553a2fabaf5acba0f219105463e5d2c477f46f32d336",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company applying for an environmental permit for urban-development works near a second- or third-category unnavigable watercourse in Flanders meets this advice case.",
+        "blind": false
+      },
+      "notes": "Checked art. 35, §§ 1, 8-10 (version 1533853 from 1 December 2025, open-ended in the archive) and arts. 12, § 1-2 and 14 of the 1967 law in the Codex copy. Scope (§ 1), condition, exception and the outdated reference to arts. 12 and 14 are stated correctly. No ACTIVE duplicate: lk-76bd7e3a states the art. 12 authorisation duty, lk-e1e73c04 and lk-0a464e13 other advice cases."
+    },
+    {
+      "propositionId": "lk-23148df0-7bd1-44a4-8920-78446336e1f4",
+      "inputSha256": "a92804601f0bf60869ec320365fad9b8317f1962e25d3be5691ed5aa506261aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Annex 5.28, chapter I ends (after § 4) with 'In geval van andere materialen en uitvoeringen dient de degelijkheid van de voorgestelde uitvoering door een deskundige studie aangetoond' (p-d2886907eabd4cafa052d4e6). The record names this only in a limitation ('the annex's own expert-study clauses') and does not state it as an exception with evidence; whether it reaches the base slab of § 1 is not settled by the text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception bound to a quote of the chapter I closing sentence, stating that the text does not say whether it covers the base-slab rules of § 1.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The protection-zone restriction of art. 5.28.4.3, § 2, 1° (reinforced-concrete floor and walls or manure silos; expert study for other materials, exceptions/1) concerns floor and walls together and is already stated in lk-c6d9215f-896b-4fa2-8f0d-9fe5d9aabe99's subject (annex 5.28 chapter I protection zones). Keeping it here overlaps that record and widens this base-slab record beyond its rule; it is not a true duplicate because the base-slab specifications are stated only here.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Either drop conditions/3 and exceptions/1 and cross-refer to the protection-zone record, or keep them explicitly as context for the base slab.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e9d07d7d5fcb08f12e22c0db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b67e08f980da06907f2109f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9cffd465bfceeb4e3e3db94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cfc8b8dba7fcb98c24337a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4ee10c1565793dd75f466db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-120de6f30151304b06751eb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcc5abfed1870279cd6c866b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c073a1522e039932ae74d02a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-807547792634a26c2587b41d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a76736d960b205d6fccc71ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1a32f77de84946d0b901a41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0edc39d8a4e5a0572b2626ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08f2b25721432773b2510f40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9046add945185ef6c345ae03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4be754619e4d6dc77cb3d6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2503894e3898e48b4f663c7d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex 5.28 chapter I, end of § 2 (protection zones, slab-wall joint)"
+        },
+        {
+          "passageId": "p-d2886907eabd4cafa052d4e6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex 5.28 chapter I § 4 and closing expert-study sentence"
+        }
+      ],
+      "unreadSources": [
+        "NBN N 15-001, NBN B 15-103, NBN B 15-104, NBN B 15-001 and ENV 1992: standards not archived",
+        "VLAREM II classification list rubrics 9 and 28: not read for this review"
+      ],
+      "attestation": {
+        "propositionSha256": "a92804601f0bf60869ec320365fad9b8317f1962e25d3be5691ed5aa506261aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rules bind the operator of a slurry or liquid-fertiliser store; a contractor building such a cellar in Flanders carries them out through the operator's order.",
+        "blind": false
+      },
+      "notes": "Checked annex 5.28 chapter I § 1 and the rest of chapter I in flemish-vlarem-ii-1995 and in the Codex copy of 13 December 2026 (same wording, version from 1 October 2019 without end date), arts. 5.28.2.1, § 1, 5.28.2.3, §§ 2 and 9 and 5.28.4.3, § 2. Base-slab specifications, binding route, scope exception and transitions are correct. Two MINOR points only. Not a duplicate of lk-c6d9215f or lk-af021c3a (other parts of chapter I)."
+    },
+    {
+      "propositionId": "lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b",
+      "inputSha256": "07fd35db964a394f53ca99b41d801971477742c35d17b99ff37a88d939305b89",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "In art. 6, 7°, a) the words 'voor zover die niet vergunningsplichtig zijn' may qualify only horizontal borings or the whole list of excluded borings. The limitation records this ambiguity, but the title and exceptions/0 state only the narrow reading ('horizontal borings in so far as they need no permit').",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Word the exception and the title neutrally (for example 'borings under the Soil Decree, foundation borings, drainages, hand borings and horizontal borings, in so far as they need no permit (scope of that qualifier unsettled)').",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The competent entity comes from a different article (art. 4, § 1, 43°, f)) and is a separate rule from the definition of the discipline list; it fits better in a record on the competent authority or as context.",
+          "evidenceIds": ["e8"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep it as a clearly marked context condition or move it to a separate record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-418a79f396dce43d026840f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14aee1e494f1d917ca142080",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9fe6adf8511efc897f52738",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68ecd8b3f86c39cf703d3649",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ac68192c4242feb91982df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f74e9e4c95cd430f64135d4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc6019a34d12a819c34a36c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II classification list rubrics 53.1, 55.1, 55.2 and 55.3: not read for this review",
+        "Belgian Official Gazette text of VLAREL amendments: only the Codex consolidation was read"
+      ],
+      "attestation": {
+        "propositionSha256": "07fd35db964a394f53ca99b41d801971477742c35d17b99ff37a88d939305b89",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies in Flanders that carry out dewatering, geotechnical or other borings need, or hire, a drilling company recognised for the relevant discipline.",
+        "blind": false
+      },
+      "notes": "Checked art. 6, 7°, a) and second subparagraph in the versions from 1 January 2026, 11 December 2026 and 1 January 2027 (identical wording) and art. 4, § 1, 43°, f) in the versions to 31 December 2026 and from 1 January 2027. Discipline list, exclusions, piezometer extension and competent entity are correct. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-47fc96ea-0150-4f88-8cbd-c20a50ea08c0",
+      "inputSha256": "11233ebdb28925454160ae5e8ab298021579c5529acac2bf079c48004b852d14",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5c55f993247e4c3872de6dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba0b0de9b2f5ff9755e3678c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1feb00f985dafda0c2b9a34d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-319024e51a70d8bfa3b292e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70c0024b3babbd976ae52dc5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7994c675b60f28b2be8bcd8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-880f808d7ad283d5f0e9d0ad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the Flemish government decree of 18 March 2016 inserting chapter 6.12: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "11233ebdb28925454160ae5e8ab298021579c5529acac2bf079c48004b852d14",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The chapter applies directly to outdoor building, demolition and infrastructure works carried out by a contractor in Flanders.",
+        "blind": false
+      },
+      "notes": "Checked arts. 6.12.1-6.12.8 (versions from 5 September 2016; art. 6.12.5 without content) in both Codex copies. Scope, executor's general duty and the 1 January 2017 start are correct; the specific measures are in separate records (lk-656bcec1, lk-2e357e8a, lk-c28ed0a5, lk-1ec33937). No duplicate."
+    },
+    {
+      "propositionId": "lk-4cc88f44-1e63-4c0c-b51a-a86728784161",
+      "inputSha256": "731518b5676e82d1f986e6d7e464dd2b892e3b8c00ee47f89c4334f061872d5c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4411380cae45dd9afbe2dacc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7731d5b223eff5621f830f7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7342487f745b6fe9297611e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dd52f5af161c5e386c953b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c6590ee880f7a94eb9e9b61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89e4683ae3557a04d5534fc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6989e4aff26ab555d3b2a62b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa3cdc80bb33c92285de2833",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cea91233db06dd29c3064a5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a35ec4dea494716b8d145bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f86736cd593167aa248f475",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-499c57cce53305d51c239173",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4880f4c17af41a37506e2ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4140b83a8ad20e7b1d9dadf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d112a522461e64f6d17efe1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5a378b2a2061b2b0f0841c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full per-substance table of VLAREM II annex 2.3.1, art. 3: read only in part",
+        "VLAREM II art. 1.1.2 definition of industrial wastewater: not re-read for this review"
+      ],
+      "attestation": {
+        "propositionSha256": "731518b5676e82d1f986e6d7e464dd2b892e3b8c00ee47f89c4334f061872d5c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company with a classified wastewater discharge in Flanders (for example a depot wash bay) is bound as operator.",
+        "blind": false
+      },
+      "notes": "Checked art. 4.2.2.1 (from 23 February 2017) in the Codex copy of 13 December 2026, section 4.2.2 headings, annex 2C, the annex 2.3.1 art. 3 legend and § 3, and art. 4.2.3.1, 3°. Prohibition, eutrophication clause, permit exception and the unresolved equality case are correctly stated. No duplicate (lk-b90a71b4 sets the sewer limits)."
+    },
+    {
+      "propositionId": "lk-4f7cfb1f-13ec-4bc0-82b9-b2f64f9e3c14",
+      "inputSha256": "dad06b9ac6904a1e495284d2bfb7212dd4a6aac3ce82b8cc12775626bab9da96",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c39c298723d08d9be2fb5b34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ab328d4b08fb733dae4bd93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04b9574253140d50a1312347",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a3f2bbbb5eb8d9759824ae6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44e9973dcf21be4c7b1a2020",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38541cd67662003d455be2d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c010b21e46f8964f1d336461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751baa7d49015bbe83d08cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b329b7f66f0dbfae1c07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II arts. 3.2.3.1 to 3.2.3.4 (transitional rules after the CLP adaptation): not read for this review"
+      ],
+      "attestation": {
+        "propositionSha256": "dad06b9ac6904a1e495284d2bfb7212dd4a6aac3ce82b8cc12775626bab9da96",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a classified above-ground store of flammable liquids (rubric 6.4) at a depot or site in Flanders is bound as operator.",
+        "blind": false
+      },
+      "notes": "Checked art. 5.6.1.3.8 with arts. 5.6.1.1.1, 5.6.1.3.17 (all §§, including § 4) and 5.6.1.3.18, rubric 6.4 and the rubric 17 GHS02 note. Distances, both exceptions and the transitional rules are correctly and cautiously stated. No duplicate (lk-ee62cb3a is the parallel chapter 5.17 rule)."
+    },
+    {
+      "propositionId": "lk-5023e19c-639d-49f0-9051-89ff3c3ce65b",
+      "inputSha256": "494b09c405039be0e2b535088c8b29148e275b07aa234c18a4ba8ce22f6be1cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-88ac6cdbf5634a15a1417559",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7031adb5640329e6c78901f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c67e0db8ea46bb7d9310854e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3b915f8b49a954309af79ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26aca010dd1b4f3d13163a56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71769b721271d454f9ad3a02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28087a67bb3a6c2f77d3d958",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II classification list rubric 53 (classification thresholds for groundwater extraction and dewatering): not read for this review"
+      ],
+      "attestation": {
+        "propositionSha256": "494b09c405039be0e2b535088c8b29148e275b07aa234c18a4ba8ce22f6be1cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company using a non-classified groundwater extraction, such as some site dewatering in Flanders, is the user bound by this duty.",
+        "blind": false
+      },
+      "notes": "Checked art. 6.9.1.1bis (from 1 October 2019), art. 6.9.0.1 and art. 5.53.1.3 (undated in both Codex copies; the record says so). Actor, duty and scope are correct. No duplicate."
+    },
+    {
+      "propositionId": "lk-520fbb18-1918-4184-bf77-6ad9652188d7",
+      "inputSha256": "f33411f0f173f5e508ca1c34bcc9100862ef527befcd344dad08000140699c31",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-807c9b4f2b37d04fbf5e4f9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e40ba8319afc6f0d3790d8be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32d1b431df1f0da22c14111f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II section 4.1.12 and the waste and soil rules referred to ('van toepassing zijnde reglementering'): not read for this review"
+      ],
+      "attestation": {
+        "propositionSha256": "f33411f0f173f5e508ca1c34bcc9100862ef527befcd344dad08000140699c31",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a classified installation in Flanders (depot, workshop, fuel store) is within part 4 of VLAREM II.",
+        "blind": false
+      },
+      "notes": "Checked art. 4.1.7.3 (from 20 September 2013) in the Codex copy of 13 December 2026; art. 4.1.7.4 is without content. The record correctly marks the actor as a reading and leaves the referred rules unread. No duplicate."
+    },
+    {
+      "propositionId": "lk-52a2bd62-f1d5-4e81-936a-6d323361d5db",
+      "inputSha256": "fa51ab6076d32e26ccc570d02d836ac6cfa3e669bf14c2390995ebfb39d2eba4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The same sentence of annex 4.2.5.1, C), 1°, b) that sets the minimum check every two years requires, during a sampling campaign for the wastewater levy, a yearly check and sealing ('Bij een monsternamecampagne in het kader van een afvalwaterheffing zijn een jaarlijkse controle en verzegeling vereist'). The record notes it only as not analysed, so timing/1 reads as the only frequency.",
+          "evidenceIds": ["e2"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the yearly check and sealing during a levy sampling campaign to timing, with its own quote, and the corrective action / recalibration or replacement rule of c) to conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-05b7d89811a3d764e95024c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e2fb30f90c3006e2632bb96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a70006077381400491dd36a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2073d57f1d0056cee6f823c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bf070b6c2e1ac38e76325c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-654eebffec521060ae1db62e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8337f0e2d46dbcbea100eb05",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Code of good practice for installation, maintenance and control of electromagnetic flow measurement of wastewater: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "fa51ab6076d32e26ccc570d02d836ac6cfa3e669bf14c2390995ebfb39d2eba4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a classified installation in Flanders with an industrial-wastewater discharge above the art. 4.2.5.1.1 thresholds through a closed discharge is bound as operator.",
+        "blind": false
+      },
+      "notes": "Checked annex 4.2.5.1, part C (version from 1 October 2019) and art. 4.2.5.1.1, §§ 1-2. Flow meter, calibration, logbook, 5% error, plate, sampling point and the conditional sampling equipment are correct; one MINOR timing omission. Not a duplicate of lk-435c7d3f (parts A-B) or lk-413fa5a9 (article thresholds)."
+    },
+    {
+      "propositionId": "lk-5f0224b1-74cd-40f7-9e91-be89ad6376f2",
+      "inputSha256": "fa081ecbb26af9bc1e8c8374069a65b33c6d2b90b98a48026e2d8a6862e46d27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record joins the discipline definition (VLAREL art. 6, 1°, c)), a recognition condition (art. 11, 1°), a transitional recognition by right (art. 91, § 2) and a VLAREM II interpretation rule (art. 1.3.1.1, § 2). Each was checked against the text and is correct, but the title is long and carries several rules.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider keeping the definition here and splitting art. 91, § 2 and art. 1.3.1.1, § 2 into their own records, or shortening the title to the definition with the others as conditions/exceptions.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eeeb36bf7260f9a9679f5e85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c1c256e6620333a0ccd02fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-841d56a1f20c4cf7b72c1a7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f4d0be9119fdb71d977fa93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78a9dbd97cd93248c61dad91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37ed6edf26a1bee103b19837",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa8179b1028bdebef5ca8ad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6801b64f63f57aeeec3b6f4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83e16c23e7ac83f2788a7f4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-210680f2eccc32b92194e441",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c46f0930d183e4fce62e0d72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbde868f384bd1aa340a49c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9560cc6c4357d024c490cfce",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 2 April 1974 on recognition of noise-testing laboratories and bodies: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "fa081ecbb26af9bc1e8c8374069a65b33c6d2b90b98a48026e2d8a6862e46d27",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders that must have acoustic investigations, remediation plans or vibration measurements made under VLAREM II or its permit hires an expert recognised in this discipline.",
+        "blind": false
+      },
+      "notes": "Checked VLAREL art. 6, 1°, c) in the versions from 1 January 2026, 11 December 2026 and 1 January 2027, arts. 11 and 91 (from 3 May 2013) and VLAREM II art. 1.3.1.1, §§ 1-3 (from 1 April 2019). Subdomains, natural-person condition, art. 91, § 2 limits and the VLAREM II meaning are correct. No duplicate (lk-c9826de5 covers art. 1.3.1.1, §§ 1 and 3)."
+    },
+    {
+      "propositionId": "lk-6730e5c5-2edd-4a33-a6f4-4cde93fe18f7",
+      "inputSha256": "9f9f0072432e7291057afc818e022a1bcde27bfb14f13f892a5c0a2006ea38e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e2bbb6811dbf33a7c42fe427",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a3ffd3cfd288f888e55db54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85e18185c3a0ba600d89bf96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5f39022c3539bebdd0f242a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da66ec27b48244ef0bde6917",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5266f9d7f33372debb099edc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50ca62741d7cd66cc20924e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2afff791fdb8f0231bc4a29d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4b8549961f39363b14fa27b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c12b76eeef1db2c3541c1135",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6668cd77f0620334ac99112c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-744580074a94b9e2d2a27771",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef7342bb6ef4a67ffe9c3007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12aea6a5af80fb8c9fb45508",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3f1947af061f67c2e1e7d7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e76976572aeebbd8240d5fb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11487f03f7ac0f1d22812b56",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the decrees of 19 July 2024 and 26 June 2026: only the Justel and Codex consolidations were read",
+        "Royal decree of 3 June 2024 on the Code of the public road: not part of this source"
+      ],
+      "attestation": {
+        "propositionSha256": "9f9f0072432e7291057afc818e022a1bcde27bfb14f13f892a5c0a2006ea38e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies' drivers, vehicles and road works on the public road in the Flemish Region are subject to the traffic regulation from its entry into force.",
+        "blind": false
+      },
+      "notes": "Checked arts. 1, 2, 60-63, the header and the preamble of the Justel copy and arts. 1-2 of the decree of 26 June 2026. Scope, rail-vehicle exclusion, repeal, definitions rule and the 1 June 2027 start are correct; the preamble is now stated as context, not law. Blind is false because the record's limitations describe earlier reviewers' findings. No duplicate among the other traffic-regulation records."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at d976310aa6116eaa5b5d0bd24376dcecb4aea5f9",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at d976310aa6116eaa5b5d0bd24376dcecb4aea5f9",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.0
+    }
+  ],
+  "notes": "Final review of the changed revisions. All eleven records PASS; only MINOR findings. blind is false for all: ten members are listed in knownReviewExposure and the limitations of lk-6730e5c5 describe earlier review findings. Currency checked against flemish-vlarem-ii-1995-codex-2026-12-13 and the VLAREL version sequence; duplicate search run on propositions at origin/main 15f85b3c (member files identical to the base commit)."
+}

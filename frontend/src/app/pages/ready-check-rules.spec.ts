@@ -11,12 +11,14 @@ import {
 } from '../testing/ready-check';
 import { shiftDays } from '../shared/today';
 import { confirmStartBy } from './ground-works-notes';
+import { addYears } from './safety-rules';
 import {
   A1_POSTING_MONTHS,
   NEW_ENGAGEMENT_DAYS,
   readyCheck,
   readyCounts,
   type PipelineWorks,
+  type PlannedFireWork,
   type ReadyChainCheck,
   type ReadyGroundWorks,
   type ReadyInputs,
@@ -706,10 +708,19 @@ describe('readyCheck and prior notice and coordination', () => {
       [{ ...roof, riskActivities: null, contractors: null }],
       [{ ...roof, riskActivities: [], contractors: 1 }],
       [{ ...roof, worksiteId: 's2' }],
-      // A recorded start after the day: the site page shows the days still ahead.
-      [{ ...roof, startsOn: '2026-12-05' }],
+      // Too far ahead for either; the site page shows the days still ahead.
+      [{ ...roof, startsOn: shiftDays(DAY, 31) }],
     ])
       expect(readyCheck(inputs({ coordination })).items).toEqual([]);
+  });
+
+  // Royal decree of 25 January 2001, art. 46: the notice is due 15 calendar days before the start.
+  it('lists the missing prior notice before the start, and the coordinator only from it', () => {
+    const codes = (startsOn: string): string[] =>
+      readyCheck(inputs({ coordination: [{ ...roof, startsOn }] })).items.map(({ code }) => code);
+    expect(codes(shiftDays(DAY, 30))).toEqual(['prior-notice-missing']);
+    expect(codes(shiftDays(DAY, 1))).toEqual(['prior-notice-missing']);
+    expect(codes(DAY)).toEqual(['prior-notice-missing', 'coordinator-missing']);
   });
 
   it('says nothing for a site outside Belgium', () => {
@@ -894,6 +905,46 @@ describe('readyCheck, ground works without plans', () => {
 });
 
 // BC27, ADR 0090: royal decree of 21 September 1988, arts. 4 and 5, in every region.
+// BC61, ADR 0121: the acceptance example, a flue in a bakery that stays open on 9 February 2027.
+describe('readyCheck, fire permission in a customer’s business', () => {
+  const flue = (over: Partial<PlannedFireWork> = {}): PlannedFireWork => ({
+    workOrderId: 'o1',
+    title: 'Replace a flue',
+    worksiteId: 's1',
+    worksiteLabel: 'Bakery',
+    country: 'BE',
+    customerEmploys: 'yes',
+    signed: false,
+    validFrom: null,
+    validUntil: null,
+    ...over,
+  });
+  const found = (over: Partial<PlannedFireWork> = {}) => {
+    const { items } = readyCheck(inputs({ fireWorks: [flue(over)] }));
+    return items.filter((item) => item.id === 'o1').map((item) => [item.kind, item.code]);
+  };
+  const day = inputs({}).date;
+
+  it('asks while no signed copy is recorded, and stops once it is', () => {
+    expect(found()).toEqual([['unknown', 'fire-permission-missing']]);
+    expect(found({ signed: true })).toEqual([]);
+    expect(found({ signed: true, validFrom: day, validUntil: day })).toEqual([]);
+  });
+  it('asks again when the paper ended the day before or starts later', () => {
+    expect(found({ signed: true, validUntil: '2020-01-01' })).toEqual([
+      ['unknown', 'fire-permission-ended'],
+    ]);
+    expect(found({ signed: true, validFrom: '2099-01-01' })).toEqual([
+      ['unknown', 'fire-permission-early'],
+    ]);
+  });
+  it('asks first whether the customer employs people, and leaves the rest alone', () => {
+    expect(found({ customerEmploys: 'unknown' })).toEqual([['unknown', 'fire-employer-unknown']]);
+    expect(found({ customerEmploys: 'no' })).toEqual([]);
+    expect(found({ country: 'NL' })).toEqual([]);
+  });
+});
+
 describe('readyCheck, near a transport pipeline', () => {
   const works = (over: Partial<PipelineWorks> = {}): PipelineWorks => ({
     workOrderId: 'p1',
@@ -1002,5 +1053,252 @@ describe('readyCheck, a direct subcontractor in Flanders (BC36)', () => {
 
   it('gives nothing without the list, as while switched off', () => {
     expect(items({ compliance: compliance([declared('required')]) })).toEqual([]);
+  });
+});
+
+describe('readyCheck, the asbestos question (BC48)', () => {
+  const order = { workOrderId: 'w1', title: 'Roof', worksiteId: 's1', worksiteLabel: 'Harbour' };
+
+  it('is open while nobody answered, and stays open in doubt; never a gap', () => {
+    const check = readyCheck(
+      inputs({
+        asbestos: [
+          { ...order, doubt: false },
+          { ...order, workOrderId: 'w2', doubt: true },
+        ],
+      }),
+    );
+    expect(check.items.filter((item) => item.code.startsWith('asbestos'))).toMatchObject([
+      { subject: 'order', id: 'w1', site: 'Harbour', kind: 'unknown', code: 'asbestos-open' },
+      { subject: 'order', id: 'w2', kind: 'unknown', code: 'asbestos-doubt' },
+    ]);
+    expect(check.readySites).toEqual([]);
+  });
+});
+
+describe('readyCheck, the network operator in Brussels (BC56)', () => {
+  const order = {
+    workOrderId: 'w1',
+    title: 'Roof',
+    worksiteId: 's1',
+    worksiteLabel: 'Harbour',
+    region: 'brussels',
+    devices: ['heat-pump', 'solar'],
+  } as const;
+
+  it('asks before the placing for panels and before the service for the rest', () => {
+    const check = readyCheck(inputs({ untoldDevices: [order] }));
+    expect(check.items).toMatchObject([
+      { kind: 'unknown', id: 'w1', code: 'operator-before-placing', devices: ['solar'] },
+      { kind: 'unknown', id: 'w1', code: 'operator-before-service', devices: ['heat-pump'] },
+    ]);
+    expect(check.readySites).toEqual([]);
+  });
+
+  it('says that it does not know on a site without a region', () => {
+    expect(readyCheck(inputs({ untoldDevices: [{ ...order, region: null }] })).items).toMatchObject(
+      [{ code: 'operator-region-unknown', devices: ['heat-pump', 'solar'] }],
+    );
+  });
+});
+
+// BC49, ADR 0114: products with diisocyanates on a planned site, against the recorded trainings.
+describe('readyCheck for diisocyanates', () => {
+  const training = (validUntil: string | null) => ({
+    requirements: [],
+    qualifications: [
+      {
+        id: 'q1',
+        workerId: 'w1',
+        kind: 'diisocyanate-training' as const,
+        label: null,
+        issuer: null,
+        reference: null,
+        obtainedOn: '2022-01-10',
+        validUntil,
+        exemptionReason: null,
+        exemptionGround: null,
+        trainingLevel: 'general' as const,
+        withdrawnOn: null,
+        version: 1,
+      },
+    ],
+  });
+  const product = (name: string, diisocyanates: 'yes' | 'unknown', worksiteId = 's1') => ({
+    worksiteId,
+    name,
+    diisocyanates,
+  });
+
+  it('is an open note per worker without a training valid that day, never a gap', () => {
+    const products = [product('Foam', 'yes'), product('Glue', 'yes')];
+    const lacking = readyCheck(inputs({ products, safety: training('2026-01-09') }));
+    expect(lacking.items).toMatchObject([
+      {
+        code: 'diisocyanate-training',
+        kind: 'unknown',
+        subject: 'worker',
+        site: 'Harbour Lane',
+        label: 'Foam, Glue',
+      },
+    ]);
+    expect(readyCheck(inputs({ products, safety: training(null) })).items).toEqual([]);
+  });
+
+  it('says nothing for another site’s products, or without the safety records', () => {
+    const elsewhere = [product('Foam', 'yes', 's2')];
+    expect(
+      readyCheck(inputs({ products: elsewhere, safety: training('2026-01-09') })).items,
+    ).toEqual([]);
+    expect(readyCheck(inputs({ products: [product('Foam', 'yes')] })).items).toEqual([]);
+  });
+
+  it('names the products nobody answered the question for, once per site', () => {
+    const check = readyCheck(inputs({ products: [product('Glue', 'unknown')] }));
+    expect(check.items).toMatchObject([
+      { code: 'diisocyanates-unknown', kind: 'unknown', subject: 'site', label: 'Glue' },
+    ]);
+  });
+});
+
+describe('work planned while the customer can still withdraw (BC79)', () => {
+  const contract = {
+    quotationId: 'q1',
+    projectLabel: 'Bathroom (synthetic)',
+    worksiteIds: ['s1'],
+    signedOn: DAY,
+    withdrawalInfoOn: DAY,
+    earlyStartAskedOn: null,
+  };
+
+  it('is one line for the site until the request is recorded', () => {
+    const check = readyCheck(inputs({ withdrawals: [contract] }));
+    expect(check.items).toEqual([
+      expect.objectContaining({ code: 'early-start', id: 's1', quotationId: 'q1' }),
+    ]);
+    expect(check.readySites).toEqual([]);
+    expect(
+      readyCheck(inputs({ withdrawals: [{ ...contract, earlyStartAskedOn: DAY }] })).items,
+    ).toEqual([]);
+    const uninformed = { ...contract, earlyStartAskedOn: DAY, withdrawalInfoOn: null };
+    expect(readyCheck(inputs({ withdrawals: [uninformed] })).items).toMatchObject([
+      { code: 'early-start-uninformed', quotationId: 'q1' },
+    ]);
+    const long = { ...uninformed, signedOn: shiftDays(DAY, -60) };
+    expect(readyCheck(inputs({ withdrawals: [long] })).items).toMatchObject([
+      { code: 'early-start-never-informed', quotationId: 'q1' },
+    ]);
+  });
+});
+// BC80, ADR 0149: who gives first aid on a temporary or mobile site.
+describe('readyCheck for first aid', () => {
+  const record = (over: object = {}) => ({
+    id: 'q1',
+    workerId: 'w1',
+    kind: 'first-aid' as const,
+    label: null,
+    issuer: null,
+    reference: null,
+    obtainedOn: '2026-01-10',
+    validUntil: null,
+    exemptionReason: null,
+    exemptionGround: null,
+    withdrawnOn: null,
+    version: 1,
+    ...over,
+  });
+  const safety = (qualifications: ReturnType<typeof record>[] = []) => ({
+    requirements: [],
+    qualifications,
+    temporaryMobile: [{ worksiteId: 's1', answer: 'yes' as const }],
+  });
+  const codes = (over: Partial<ReadyInputs>): string[] =>
+    readyCheck(inputs({ firstAid: [], safety: safety(), ...over })).items.map(({ code }) => code);
+
+  it('asks when nobody planned holds a valid record, and never as a gap', () => {
+    expect(codes({})).toEqual(['first-aid-open']);
+    expect(codes({ safety: safety([record({ validUntil: shiftDays(DAY, -1) })]) })).toEqual([
+      'first-aid-open',
+    ]);
+    expect(codes({ safety: safety([record()]) })).toEqual([]);
+  });
+
+  // Codex, art. I.5-9: a refresher every year, or every two years after a risk assessment.
+  it('lets a record without an end date answer for one year only', () => {
+    const on = (obtainedOn: string, validUntil: string | null = null) =>
+      codes({ safety: safety([record({ obtainedOn, validUntil })]) });
+    expect(on(addYears(DAY, -1))).toEqual([]);
+    expect(on(shiftDays(addYears(DAY, -1), -1))).toEqual(['first-aid-open']);
+    expect(on(addYears(DAY, -2), DAY)).toEqual([]);
+  });
+
+  it('is answered by somebody else’s first-aider from that day on, not by “our company”', () => {
+    const by = (provider: string, from: string | null = null) => ({
+      firstAid: [{ worksiteId: 's1', by: provider, from }],
+    });
+    expect(codes(by('main-contractor'))).toEqual([]);
+    expect(codes(by('main-contractor', shiftDays(DAY, 1)))).toEqual(['first-aid-open']);
+    expect(codes(by('own'))).toEqual(['first-aid-open']);
+  });
+
+  it('is silent where the site is not recorded as temporary or mobile', () => {
+    expect(codes({ safety: { requirements: [], qualifications: [] } })).toEqual([]);
+  });
+});
+
+describe('readyCheck, own asbestos removal (BC48, ADR 0198)', () => {
+  const order = {
+    workOrderId: 'w1',
+    title: 'Roof',
+    worksiteId: 's1',
+    worksiteLabel: 'Harbour',
+    method: 'simple',
+    noticeSentOn: null,
+    noticeStartOn: null,
+    agreedOn: null,
+  } as const;
+  const codes = (over: Partial<ReadyInputs>): string[] =>
+    readyCheck(inputs(over))
+      .items.filter((item) => item.code.startsWith('asbestos'))
+      .map((item) => `${item.kind} ${item.subject} ${item.code}`);
+
+  it('asks for the notice, a written agreement and news of another start', () => {
+    expect(codes({ removals: [order] })).toEqual(['unknown order asbestos-notice']);
+    const { date } = inputs({});
+    const sent = { ...order, noticeSentOn: shiftDays(date, -14), noticeStartOn: date };
+    expect(codes({ removals: [sent] })).toEqual(['unknown order asbestos-notice-short']);
+    expect(codes({ removals: [{ ...sent, agreedOn: date }] })).toEqual([]);
+    const moved = { ...sent, noticeStartOn: shiftDays(date, 1) };
+    expect(codes({ removals: [moved] })).toEqual(['unknown order asbestos-notice-moved']);
+    expect(readyCheck(inputs({ removals: [moved] })).readySites).toEqual([]);
+  });
+
+  it('asks for the training that the strictest work of the day needs', () => {
+    const { date, shifts } = inputs({});
+    const [workerId] = shifts.map((shift) => shift.workerId);
+    const told = { ...order, noticeSentOn: shiftDays(date, -15), noticeStartOn: date };
+    const record = (kind: 'asbestos-simple-training' | 'asbestos-training', ago: number) => ({
+      workerId: workerId ?? '',
+      kind,
+      obtainedOn: shiftDays(date, -ago),
+      validUntil: null,
+    });
+    const with_ = (
+      qualifications: ReturnType<typeof record>[],
+      method: 'simple' | 'other' = 'simple',
+    ): string[] =>
+      codes({
+        shifts: shifts.slice(0, 1).map((shift) => ({ ...shift, worksiteId: 's1' })),
+        removals: [told, { ...told, workOrderId: 'w2', method }],
+        safety: { qualifications, requirements: [] },
+      });
+    expect(with_([])).toEqual(['unknown worker asbestos-training']);
+    expect(with_([record('asbestos-simple-training', 10)])).toEqual([]);
+    expect(with_([record('asbestos-simple-training', 10)], 'other')).toEqual([
+      'unknown worker asbestos-training',
+    ]);
+    expect(with_([record('asbestos-training', 400)], 'other')).toEqual([
+      'unknown worker asbestos-refresher',
+    ]);
   });
 });
