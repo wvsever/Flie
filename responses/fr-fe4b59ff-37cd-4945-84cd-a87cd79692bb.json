@@ -1,0 +1,72 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T02:52:43Z",
+  "executorCommit": "684b9cb4c91efdb5796a8a50e1e8b9128d15709d",
+  "requestCommit": "1a8754b616430514c2032da3f86b6a5e68a6c35a",
+  "resourceUsage": {
+   "processCpuNanoseconds": 15018572568,
+   "processPeakRssBytes": 1042903040,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 15018572299,
+   "waitedChildCpuNanoseconds": 1559245000,
+   "waitedChildPeakRssBytes": 1042903040
+  },
+  "runAttempt": "1",
+  "runId": "51712401295",
+  "startedAt": "2026-12-25T02:52:24Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 1125,
+   "path": "responses/fr-fe4b59ff-37cd-4945-84cd-a87cd79692bb/plan.json",
+   "sha256": "946a62065d5d147cfe08112c1bc6951f7dae9b7d3b97dc0fef21b0724ea8a9ad"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-fe4b59ff-37cd-4945-84cd-a87cd79692bb",
+ "requestSha256": "d6f7a3ed7ea71956e29456fc39a704bff07b9f3fe6cb633bc1fb2b77e59745eb",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 1,
+   "NO_EDIT": 0,
+   "RECHECK": 0,
+   "REMARKS": 0
+  },
+  "items": [
+   {
+    "currentDigest": "c1022608a8317a352a4c536084765c1d0deb86c630b6d98f2ecd88a62dd1aefa",
+    "id": "lk-372be03f-e5c3-4e21-ae38-c7298ab860b0",
+    "pinnedDigest": "c1022608a8317a352a4c536084765c1d0deb86c630b6d98f2ecd88a62dd1aefa",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-dc75e30752c7c48338831ae2-FINAL_REVIEW-claude-20261224-lr7-dates-13.json"
+     }
+    ],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "c1022608a8317a352a4c536084765c1d0deb86c630b6d98f2ecd88a62dd1aefa",
+      "id": "lk-372be03f-e5c3-4e21-ae38-c7298ab860b0"
+     }
+    ],
+    "packageId": "lp-9bfebbc722fba02752afd0ce",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-296d8b0a6f5789b60d8f7093"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-lr7g2-imp",
+ "status": "OK"
+}
