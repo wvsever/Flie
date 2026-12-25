@@ -1,0 +1,1972 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T03:13:40Z",
+  "executorCommit": "5fff1f372648ce6c8311aa493b4b9b17868e54d1",
+  "requestCommit": "e5988f2a8620b67f7c5472b2f108107fc6064c07",
+  "resourceUsage": {
+   "processCpuNanoseconds": 327361010,
+   "processPeakRssBytes": 1046155264,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 327360699,
+   "waitedChildCpuNanoseconds": 4836000,
+   "waitedChildPeakRssBytes": 1046155264
+  },
+  "runAttempt": "1",
+  "runId": "51714720632",
+  "startedAt": "2026-12-25T03:13:40Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-6939f113-19cf-4b82-8dd6-0a4dacf40c06",
+ "requestSha256": "f019092ec6899888a50260df0099184b4239893480efc8e802f4c53b039455a4",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "429c3843dc482848351a76bc4e892895830c757105bd0635c9d57c49390e73bc",
+   "digestVersion": "2",
+   "executorCommit": "5fff1f372648ce6c8311aa493b4b9b17868e54d1",
+   "mainCommit": "5fff1f372648ce6c8311aa493b4b9b17868e54d1",
+   "propositionDigests": {
+    "lk-1d1ce5e9-7f4d-4128-810d-30c019a9da7e": "5a15215aa82495214cc2d24a7357762f830995fb5b8b568a709fceb03778e986",
+    "lk-25e0b00a-01a3-4001-b60d-e2f51e5399d4": "46c408933399dbf6f4c307a7f854d3ee88e82adffeed7ff1e587645d79fc1b34",
+    "lk-25faa330-b355-4bd4-ba1d-5d5eaacee39b": "f97af0d0ec0e58cb8cffbebd340519280b89efe1fc1663175c2c3dfdbfac77ee",
+    "lk-316fbc7e-33b7-4c54-9d2e-791bcb27f7be": "959eef6fd49664cc41ff17096be5a900102e9adbfcb2167bf95d433557222670",
+    "lk-4f602d18-9019-42d6-aaf0-ff30bf4d5248": "9355f7383a51b3f425bf180df6cadfa2214a014e2af0eed8298e10ffef7dafe6",
+    "lk-9d5518bd-6606-4cc6-afa6-7e339410cca4": "2e58baba4724252517bbf52bb46ba852d87168fe72bf705dceac8fea718e9515",
+    "lk-c13ab6a3-eac4-4942-99e8-43e50b82dcfc": "7b10871aea343f305953193ec7dd33541087dd7ca54ba2f06d5248cf61665b43",
+    "lk-f5ff5f6a-ae1c-4d32-b66b-272c8d9f0fde": "9c09f82fcf9679218051f256859686a088d8eadb82852bc64f332ce5eab7c409"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "8b97d2aa0816fb31342ea814223d51ac6feae89e6a73829148be29da4d4f4fa3",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "a10ec900551e3036163238cd1cacbc61ec59f70bf10aaa1de0c63a4592c4f156",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a10ec900551e; this record has 46c408933399",
+      "propositionId": "lk-25e0b00a-01a3-4001-b60d-e2f51e5399d4",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "46c408933399dbf6f4c307a7f854d3ee88e82adffeed7ff1e587645d79fc1b34",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-20e05e9cb495fc4d3db1dc71",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-20e05e9cb495fc4d3db1dc71",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-20e05e9cb495fc4d3db1dc71",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-20e05e9cb495fc4d3db1dc71",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-20e05e9cb495fc4d3db1dc71",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-20e05e9cb495fc4d3db1dc71",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-20e05e9cb495fc4d3db1dc71",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-20e05e9cb495fc4d3db1dc71",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-20e05e9cb495fc4d3db1dc71",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-20e05e9cb495fc4d3db1dc71",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-ab0b838a214a797928c31556",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-1f8a014c2760647168a0b9fe",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-1f8a014c2760647168a0b9fe",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-1f8a014c2760647168a0b9fe",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-063297d32076a83f64240b35",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-8f3919dd0a8e22e4fa039d3a",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-8f3919dd0a8e22e4fa039d3a",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-47bbd3a7c17c287176b6a4df",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-47bbd3a7c17c287176b6a4df",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-a24bb84b648cc0942eee5680",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-56c6a4dc6f2e490119210b0b",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-56c6a4dc6f2e490119210b0b",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-56c6a4dc6f2e490119210b0b",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-56c6a4dc6f2e490119210b0b",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-212644ae86c257db1a758f26",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-212644ae86c257db1a758f26",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-d39e9c653779cc2fff0a7bfd",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-d39e9c653779cc2fff0a7bfd",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-047a6285a04879ef815737bd",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-047a6285a04879ef815737bd",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-b23f22a64757d705221c3f0e",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-b23f22a64757d705221c3f0e",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-b2f3aba0e4c280fbb706c47a",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-b2f3aba0e4c280fbb706c47a",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-db508fe915b8d15a1d889412",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-53df2c7a5c3642992b1c948f",
+      "sourceId": "pc200-pension-binding-royal-decree-2025-08-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-e889901ee4ad9db77bd74f92",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-e889901ee4ad9db77bd74f92",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-a669585a5e9f571a842fd73e",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-a669585a5e9f571a842fd73e",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-62ab2042dfe3d3da7bd415ef",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-a38172373ca3ebed19c52cd7",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-a38172373ca3ebed19c52cd7",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e44",
+      "passageId": "p-a24bb84b648cc0942eee5680",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e45",
+      "passageId": "p-a24bb84b648cc0942eee5680",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e46",
+      "passageId": "p-250a0f1c8211629ea5f626e8",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e47",
+      "passageId": "p-0bef9524b6c170a8af0c5ea1",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e48",
+      "passageId": "p-62ab2042dfe3d3da7bd415ef",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e49",
+      "passageId": "p-62ab2042dfe3d3da7bd415ef",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e50",
+      "passageId": "p-62ab2042dfe3d3da7bd415ef",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e51",
+      "passageId": "p-cf5f51c4ce5d4262bd1f9d27",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e52",
+      "passageId": "p-9c98af5a9ebec5a6a72b540e",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e53",
+      "passageId": "p-eefaf5dffe36716782f5ac8f",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e54",
+      "passageId": "p-eefaf5dffe36716782f5ac8f",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e55",
+      "passageId": "p-5bf217861ff6c319cdc5c581",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e56",
+      "passageId": "p-5bf217861ff6c319cdc5c581",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e57",
+      "passageId": "p-86221c310e2c0b28f74ef348",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e58",
+      "passageId": "p-8149afe93b56b3e1586bb292",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e59",
+      "passageId": "p-8149afe93b56b3e1586bb292",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e60",
+      "passageId": "p-8149afe93b56b3e1586bb292",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e61",
+      "passageId": "p-8149afe93b56b3e1586bb292",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e62",
+      "passageId": "p-ab0b838a214a797928c31556",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e63",
+      "passageId": "p-65e0358fb916c5177d95d412",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e64",
+      "passageId": "p-65e0358fb916c5177d95d412",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e65",
+      "passageId": "p-65e0358fb916c5177d95d412",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     },
+     {
+      "evidenceId": "e66",
+      "passageId": "p-9221864127ca7a4f748319b0",
+      "sourceId": "pc200-cao-2026-10-08-construction-white-collar-pension",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-25e0b00a-01a3-4001-b60d-e2f51e5399d4",
+    "valid": true
+   },
+   {
+    "currentDigest": "3b69cd6d353843b3f21666314616cd2ef4a6963b26de5bd15619ca8fe9ad2882",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 3b69cd6d3538; this record has 5a15215aa824",
+      "propositionId": "lk-1d1ce5e9-7f4d-4128-810d-30c019a9da7e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "5a15215aa82495214cc2d24a7357762f830995fb5b8b568a709fceb03778e986",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f3f853a046224e55715f4d22",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f3f853a046224e55715f4d22",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c296d8562e725d52906fce08",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c296d8562e725d52906fce08",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c296d8562e725d52906fce08",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c296d8562e725d52906fce08",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c296d8562e725d52906fce08",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-42094ae3fe9bbe765188d735",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-42094ae3fe9bbe765188d735",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-42094ae3fe9bbe765188d735",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-f3f853a046224e55715f4d22",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-c296d8562e725d52906fce08",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-48c21a68a699fcd695096989",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-c296d8562e725d52906fce08",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-200fefb1ebc12c6d3d9d39a0",
+      "sourceId": "contribution-reductions-royal-decree-2003-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-48c21a68a699fcd695096989",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-200fefb1ebc12c6d3d9d39a0",
+      "sourceId": "contribution-reductions-royal-decree-2003-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-200fefb1ebc12c6d3d9d39a0",
+      "sourceId": "contribution-reductions-royal-decree-2003-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-200fefb1ebc12c6d3d9d39a0",
+      "sourceId": "contribution-reductions-royal-decree-2003-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-48c21a68a699fcd695096989",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-c8581a6b2f190570fb5abe80",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-c8581a6b2f190570fb5abe80",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-200fefb1ebc12c6d3d9d39a0",
+      "sourceId": "contribution-reductions-royal-decree-2003-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-c296d8562e725d52906fce08",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-f3f853a046224e55715f4d22",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-d730f26018bd398a596fa90a",
+      "sourceId": "contribution-reductions-royal-decree-2003-05-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1d1ce5e9-7f4d-4128-810d-30c019a9da7e",
+    "valid": true
+   },
+   {
+    "currentDigest": "88000368e8e81c61b47b18647c23471206c8baaae937101a997afb5b51d3880e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 88000368e8e8; this record has 2e58baba4724",
+      "propositionId": "lk-9d5518bd-6606-4cc6-afa6-7e339410cca4",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2e58baba4724252517bbf52bb46ba852d87168fe72bf705dceac8fea718e9515",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0189465e4133c72be59aba2c",
+      "sourceId": "rsz-royal-decree-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0189465e4133c72be59aba2c",
+      "sourceId": "rsz-royal-decree-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0189465e4133c72be59aba2c",
+      "sourceId": "rsz-royal-decree-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0189465e4133c72be59aba2c",
+      "sourceId": "rsz-royal-decree-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0189465e4133c72be59aba2c",
+      "sourceId": "rsz-royal-decree-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-0189465e4133c72be59aba2c",
+      "sourceId": "rsz-royal-decree-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-cee52ea1793b1cc34be5cfd7",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-105cdcc27d1557d8fa0ea296",
+      "sourceId": "rsz-royal-decree-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-105cdcc27d1557d8fa0ea296",
+      "sourceId": "rsz-royal-decree-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-105cdcc27d1557d8fa0ea296",
+      "sourceId": "rsz-royal-decree-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-105cdcc27d1557d8fa0ea296",
+      "sourceId": "rsz-royal-decree-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-a038692009c04d63cc8e40c1",
+      "sourceId": "rsz-royal-decree-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-105cdcc27d1557d8fa0ea296",
+      "sourceId": "rsz-royal-decree-1969",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9d5518bd-6606-4cc6-afa6-7e339410cca4",
+    "valid": true
+   },
+   {
+    "currentDigest": "2494e170d77603b5c452b93bcce8e9a3efc3894e1b5c7ebc292db15fb0737242",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2494e170d776; this record has 9355f7383a51",
+      "propositionId": "lk-4f602d18-9019-42d6-aaf0-ff30bf4d5248",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "9355f7383a51b3f425bf180df6cadfa2214a014e2af0eed8298e10ffef7dafe6",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-39724ffff6e0abd8e3c59e11",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-39724ffff6e0abd8e3c59e11",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bd351af719a370b01b85c3c9",
+      "sourceId": "rsz-withholding-overview",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b2539731b4a7b85ab392e8a0",
+      "sourceId": "rsz-withholding-overview",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-842ff44eb86faa0df38fb5f9",
+      "sourceId": "rsz-withholding-contractors-clients-notice",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-842ff44eb86faa0df38fb5f9",
+      "sourceId": "rsz-withholding-contractors-clients-notice",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-842ff44eb86faa0df38fb5f9",
+      "sourceId": "rsz-withholding-contractors-clients-notice",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-6fed2588a6f6b5177ef4b467",
+      "sourceId": "rsz-withholding-billretainment-test-scenarios-v2-1",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-6fed2588a6f6b5177ef4b467",
+      "sourceId": "rsz-withholding-billretainment-test-scenarios-v2-1",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-6fed2588a6f6b5177ef4b467",
+      "sourceId": "rsz-withholding-billretainment-test-scenarios-v2-1",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d8a6a5ee0f7fb3907eebd075",
+      "sourceId": "rsz-withholding-billretainment-test-scenarios-v2-1",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-0092b24d6492a5a0f04cfbbd",
+      "sourceId": "recovery-code-art-55",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-b318df032fa7a5a808cf9e5c",
+      "sourceId": "royal-decree-38-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-ca666b97bb201a4a20e8cb9b",
+      "sourceId": "recovery-code-art-55",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-2568cc1f49a6be9966f4b97e",
+      "sourceId": "royal-decree-38-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "sourceId": "royal-decree-38-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "sourceId": "royal-decree-38-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-8bce7cf4f3abf43d13f95723",
+      "sourceId": "recovery-code-art-53",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-62f5b1b07e136da829f175aa",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-62f5b1b07e136da829f175aa",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "sourceId": "royal-decree-38-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "sourceId": "royal-decree-38-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "sourceId": "royal-decree-38-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "sourceId": "royal-decree-38-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-9821f76d7f3ab432c9559aba",
+      "sourceId": "rsvz-withholding-press-release-2026-09-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-81cb17e8ca081ab0a73e28b2",
+      "sourceId": "rsvz-index-royal-decree-2025-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-cb7f929800f8beb7018a62ca",
+      "sourceId": "rsvz-index-royal-decree-2025-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-54dfe4105857b24085801843",
+      "sourceId": "recovery-code-art-58",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-424476065e5497d5fae724d0",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-d12402609870d65fa559f543",
+      "sourceId": "royal-decree-38-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+      "sourceId": "recovery-code-art-55",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+      "sourceId": "recovery-code-art-55",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-c965d1374b1549b8d5246d64",
+      "sourceId": "royal-decree-2007-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-dbdfa269947dca0a504f4077",
+      "sourceId": "royal-decree-2019-12-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-d1fd1bc5f33efbce48d7361d",
+      "sourceId": "royal-decree-38-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-9821f76d7f3ab432c9559aba",
+      "sourceId": "rsvz-withholding-press-release-2026-09-28",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4f602d18-9019-42d6-aaf0-ff30bf4d5248",
+    "valid": true
+   },
+   {
+    "currentDigest": "152253d380b870b02e2df0c45ed63d87df225574db77b9febd22ca44fc5b5739",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 152253d380b8; this record has 7b10871aea34",
+      "propositionId": "lk-c13ab6a3-eac4-4942-99e8-43e50b82dcfc",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7b10871aea343f305953193ec7dd33541087dd7ca54ba2f06d5248cf61665b43",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b9d68836c526187c0ac97194",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b9d68836c526187c0ac97194",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b9d68836c526187c0ac97194",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b9d68836c526187c0ac97194",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b9d68836c526187c0ac97194",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b9d68836c526187c0ac97194",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b9d68836c526187c0ac97194",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b9d68836c526187c0ac97194",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b9d68836c526187c0ac97194",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b9d68836c526187c0ac97194",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b9d68836c526187c0ac97194",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-b9d68836c526187c0ac97194",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-724010f7078cfeb44b4529a0",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-5375cf025f5b74b0a17111d1",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-5375cf025f5b74b0a17111d1",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-b9d68836c526187c0ac97194",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-b9d68836c526187c0ac97194",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-48b47c72d8c8851a90e278bb",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-f436b8c4d08253bf2248289e",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-83e7bb4183404f362af8d978",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-0bb63667885595a02d36714a",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-48b47c72d8c8851a90e278bb",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-07745834d80db2585e6e447c",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-f9fa110eac293f01ec202c67",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-5a58a8742ae155237802955a",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-0bb63667885595a02d36714a",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-502fe3da9537254ce449a857",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-eddb7dfe007bab49258fe4d4",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-e699a9bfa05b207e91682a74",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-19d98034bd3bfb7678527945",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-f5954f81477001ba9dd045d4",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-3dc95ee99b1598d91ac941d2",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-724010f7078cfeb44b4529a0",
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c13ab6a3-eac4-4942-99e8-43e50b82dcfc",
+    "valid": true
+   },
+   {
+    "currentDigest": "f50f0c5a141e374e8decf2348b53a1e0d86795d63a401e06de4b61e3cbb389da",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f50f0c5a141e; this record has 959eef6fd496",
+      "propositionId": "lk-316fbc7e-33b7-4c54-9d2e-791bcb27f7be",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "959eef6fd49664cc41ff17096be5a900102e9adbfcb2167bf95d433557222670",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3f69170cd77c1eb8dee69627",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3f69170cd77c1eb8dee69627",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3f69170cd77c1eb8dee69627",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3f69170cd77c1eb8dee69627",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3f69170cd77c1eb8dee69627",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-3f69170cd77c1eb8dee69627",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-3f69170cd77c1eb8dee69627",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-3f69170cd77c1eb8dee69627",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-3f69170cd77c1eb8dee69627",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-3f69170cd77c1eb8dee69627",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-3f69170cd77c1eb8dee69627",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-3f69170cd77c1eb8dee69627",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-3f69170cd77c1eb8dee69627",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-3f69170cd77c1eb8dee69627",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-d259e16e615a1422b00fd75e",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-15646291b41d4a0fc3a6de8c",
+      "sourceId": "rva-infosheet-e21-construction-economic-causes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-9bbe38192263c541a949bcf6",
+      "sourceId": "pc124-cao-2014-06-12-board-lodging",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-cf93a8d426df4a629ab9b45f",
+      "sourceId": "pc124-cao-2014-06-12-board-lodging",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-c2885f53596d5e439543c582",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-98757d8e8c1759f5d686f794",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-e1d9374d5a02c4b78b0c6158",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-4911d46653085f38af8a1eb3",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-909881aa5c4c86e7ca8eabb9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-909881aa5c4c86e7ca8eabb9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-c2d1848bb1cfd535734573e9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-c2d1848bb1cfd535734573e9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-6599dbc135a0302c7ae14e29",
+      "sourceId": "wage-protection-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-a6f2804a015898004e0124fe",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-a6f2804a015898004e0124fe",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-968afc9bcc06a47fb3e40ceb",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-2b5a10c4824fcdd6bcf8c73b",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-eb7fcbc704b29d2f528c793a",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-f2fc1327a56c258ea13bdc39",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-f2fc1327a56c258ea13bdc39",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-f2fc1327a56c258ea13bdc39",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-f0e12d2f86d0b78adbeaa24c",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-968afc9bcc06a47fb3e40ceb",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-e4eeb2ebe7d9cf77f0f8af24",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-316fbc7e-33b7-4c54-9d2e-791bcb27f7be",
+    "valid": true
+   },
+   {
+    "currentDigest": "57853ef73026bb59a78a9500e516a897ca4ff785619e0f99d3fe6f6dcae4e796",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 57853ef73026; this record has 9c09f82fcf96",
+      "propositionId": "lk-f5ff5f6a-ae1c-4d32-b66b-272c8d9f0fde",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "9c09f82fcf9679218051f256859686a088d8eadb82852bc64f332ce5eab7c409",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-83fbcc521b5b16f817cf2bb6",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-83fbcc521b5b16f817cf2bb6",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-83fbcc521b5b16f817cf2bb6",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-83fbcc521b5b16f817cf2bb6",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-83fbcc521b5b16f817cf2bb6",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-7fd53ed5abc9ae7491e10405",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-3187d811727ce7eb439c21fa",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-3187d811727ce7eb439c21fa",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-3187d811727ce7eb439c21fa",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-7d86ce5d023ec0adfa04ea80",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-7d86ce5d023ec0adfa04ea80",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-7d86ce5d023ec0adfa04ea80",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-3187d811727ce7eb439c21fa",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-3187d811727ce7eb439c21fa",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-486dd6ab912ed2a5e57e6811",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-a4d828ee38eeebc38b66f114",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-a4d828ee38eeebc38b66f114",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-a4d828ee38eeebc38b66f114",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-a4d828ee38eeebc38b66f114",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-652c3ddbd48a1e971a078a4a",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-f7e82da32a5c0b51abd959f6",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-f1b8c62efd02123abf4c32cf",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-a4d828ee38eeebc38b66f114",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-a4d828ee38eeebc38b66f114",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-652c3ddbd48a1e971a078a4a",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-f1b8c62efd02123abf4c32cf",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-86bb215dad2be0dd37caae26",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-5159e3ed5a47f964ed97d39d",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-5159e3ed5a47f964ed97d39d",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-5159e3ed5a47f964ed97d39d",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-4c6755daf3ddabd1c4e30fa6",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-95efa71ecbf6996162f5d611",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-95efa71ecbf6996162f5d611",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-6ba13dbf3f90aa4f3e23ad1e",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e44",
+      "passageId": "p-badb52f22fad658b3165838c",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e45",
+      "passageId": "p-9d7b8f1f72cfec6d4f68f80c",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e46",
+      "passageId": "p-f4ba973c8d0872ff68229ba0",
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e47",
+      "passageId": "p-3187d811727ce7eb439c21fa",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f5ff5f6a-ae1c-4d32-b66b-272c8d9f0fde",
+    "valid": true
+   },
+   {
+    "currentDigest": "9753f79bfc70c0fbaf49f00746c209d57c56a64f9614cd4281e30465b8458b6f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9753f79bfc70; this record has f97af0d0ec0e",
+      "propositionId": "lk-25faa330-b355-4bd4-ba1d-5d5eaacee39b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f97af0d0ec0e58cb8cffbebd340519280b89efe1fc1663175c2c3dfdbfac77ee",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-552098d552bba887c88bed4a",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-552098d552bba887c88bed4a",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-552098d552bba887c88bed4a",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-58507b0d92d4972d5cb7cae8",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-dbe47cd5b70a99de4907cc79",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-eaa5a941b4d0181223921aff",
+      "sourceId": "royal-decree-1974-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-eaa5a941b4d0181223921aff",
+      "sourceId": "royal-decree-1974-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-eaa5a941b4d0181223921aff",
+      "sourceId": "royal-decree-1974-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-eaa5a941b4d0181223921aff",
+      "sourceId": "royal-decree-1974-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-eaa5a941b4d0181223921aff",
+      "sourceId": "royal-decree-1974-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-eaa5a941b4d0181223921aff",
+      "sourceId": "royal-decree-1974-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-58507b0d92d4972d5cb7cae8",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-552098d552bba887c88bed4a",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-b060974586b762e32d80d022",
+      "sourceId": "pc124-cao-2008-04-10-new-year-christmas-pay-binding-royal-decree-2008-10-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-b060974586b762e32d80d022",
+      "sourceId": "pc124-cao-2008-04-10-new-year-christmas-pay-binding-royal-decree-2008-10-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-83181012a7fff3f224768663",
+      "sourceId": "pc124-cao-2008-04-10-new-year-christmas-pay-binding-royal-decree-2008-10-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-83181012a7fff3f224768663",
+      "sourceId": "pc124-cao-2008-04-10-new-year-christmas-pay-binding-royal-decree-2008-10-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-1fe24f168e6365ff68bd7a4c",
+      "sourceId": "pc124-cao-2008-04-10-new-year-christmas-pay-binding-royal-decree-2008-10-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-1fe24f168e6365ff68bd7a4c",
+      "sourceId": "pc124-cao-2008-04-10-new-year-christmas-pay-binding-royal-decree-2008-10-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-1fe24f168e6365ff68bd7a4c",
+      "sourceId": "pc124-cao-2008-04-10-new-year-christmas-pay-binding-royal-decree-2008-10-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-59fc50737c7e2bce64c8bf48",
+      "sourceId": "pc124-cao-2008-04-10-new-year-christmas-pay-binding-royal-decree-2008-10-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-8a5e4cfb121c67da9d3099f1",
+      "sourceId": "pc124-cao-2008-04-10-new-year-christmas-pay-binding-royal-decree-2008-10-24",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-8f8c9cd6ff9171d075425776",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-25faa330-b355-4bd4-ba1d-5d5eaacee39b",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 8
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 8,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 8,
+   "valid": 8
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
