@@ -3733,7 +3733,7 @@ class PublicationLaneTest(Fixture):
         ex.now.return_value = now
         args = argparse.Namespace(lane="publication", remote="origin", main="main")
 
-        def run(mains, tips):
+        def run(mains, tips, code_changed=False):
             commits = iter(mains)
             current = {"main": next(commits)}
             def fake_git(*command, **_):
@@ -3752,6 +3752,7 @@ class PublicationLaneTest(Fixture):
                     mock.patch.object(cli, "fetch_request_tip", side_effect=tips), \
                     mock.patch.object(cli.remote, "remote_branch_tip", side_effect=branch_tip), \
                     mock.patch.object(cli, "persist_bulk_requests", return_value="d" * 40) as persist, \
+                    mock.patch.object(cli, "planner_code_changed", return_value=code_changed), \
                     mock.patch.object(cli, "step_summary", side_effect=lambda _, r: summaries.append(r)), \
                     mock.patch.object(health, "prefetch_blobs"), \
                     mock.patch.object(health, "staged_report", return_value=report) as staged, \
@@ -3778,12 +3779,29 @@ class PublicationLaneTest(Fixture):
         persist.assert_not_called()
         self.assertEqual(staged.call_count, 1 + cli.BULK_REPLAN_ATTEMPTS)
         self.assertEqual(summaries[-1]["trigger"], "SUPERSEDED_WHILE_PLANNING")
+        # A new main that changed the Factory code is left to a fresh run with that code.
+        persist, staged, summaries = run([old_main, new_main, new_main], lambda *_: None, code_changed=True)
+        persist.assert_not_called()
+        self.assertEqual((staged.call_count, summaries[-1]["trigger"]), (1, "MAIN_ADVANCED"))
         # A publication marker that appears meanwhile is superseding too.
         markers = iter([True])
         store.exists.side_effect = lambda _: next(markers, False)
         persist, staged, summaries = run([old_main], lambda *_: None)
         self.assertEqual(staged.call_count, 2)
         persist.assert_called_once()
+
+    def test_bulk_continuation_also_follows_a_ready_residual_batch(self):
+        cli = self.load_cli()
+        with tempfile.TemporaryDirectory() as folder:
+            output = pathlib.Path(folder) / "out"
+            output.touch()
+            with mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+                cli.request_bulk_continuation({"trigger": "WAIT", "submissionRequestIds": ["x"]})
+                self.assertEqual(output.read_text(), "")
+                # The run stopped at its batch limit with a complete batch left: continue.
+                cli.request_bulk_continuation({"trigger": "TARGET_REACHED", "submissionRequestIds": ["x"],
+                                               "deferredSubmissions": [], "overlappingSubmissions": []})
+                self.assertEqual(output.read_text(), "bulk_more=1\n")
 
     def test_only_disjoint_fenced_queue_syncs_can_overlap(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")

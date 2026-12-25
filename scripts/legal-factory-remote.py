@@ -1603,7 +1603,11 @@ def request_bulk_continuation(plan):
     Only called after progress: an admitted batch, an unanswered request that this run's sweep answers, or a new main.
     The follow-up plans again from scratch, so a chain ends as soon as nothing more can be admitted.
     """
-    if (plan.get("deferredSubmissions") or plan.get("overlappingSubmissions")) and os.environ.get("GITHUB_OUTPUT"):
+    # A residual plan that would itself trigger (the run stopped at its batch limit) is admissible work too.
+    ready = plan.get("trigger") in {"TARGET_REACHED", "SUBMISSION_LIMIT", "AGE_LIMIT", "SPLIT_RETRY"} and bool(
+        plan.get("submissionRequestIds"))
+    if (ready or plan.get("deferredSubmissions") or plan.get("overlappingSubmissions")) and os.environ.get(
+            "GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
             out.write("bulk_more=1\n")
 
@@ -1620,6 +1624,13 @@ def load_publication_health():
     health = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(health)
     return health
+
+
+def planner_code_changed(main_ref):
+    """Whether main changed the Factory code that this checkout runs (scripts/ or the workflows)."""
+    done = subprocess.run(["git", "diff", "--quiet", "HEAD", main_ref, "--", "scripts", ".github"],
+                          cwd=ROOT, env=git_env(), capture_output=True)
+    return done.returncode != 0
 
 
 def cmd_bulk_plan(args):
@@ -1699,8 +1710,14 @@ def cmd_bulk_plan(args):
                                                          "attempts": attempts})
             request_bulk_continuation({"deferredSubmissions": ["not planned"]})
             return 0
-        print(f"Bulk publication plan superseded while planning; planning again ({attempts})", flush=True)
         main_ref = fetch_main(args)
+        if current != main and planner_code_changed(main_ref):
+            # This run's checked-out planner must not judge a main whose Factory code differs from it;
+            # a fresh run with the new code plans instead.
+            step_summary("Bulk publication admission", {"trigger": "MAIN_ADVANCED", "attempts": attempts})
+            request_bulk_continuation({"deferredSubmissions": ["not planned"]})
+            return 0
+        print(f"Bulk publication plan superseded while planning; planning again ({attempts})", flush=True)
         main = git("rev-parse", main_ref).strip()
     requests = []
     for plan in plans:

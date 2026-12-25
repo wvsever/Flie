@@ -205,7 +205,8 @@ class RecoveryTest(unittest.TestCase):
         health = types.SimpleNamespace(
             BULK_SESSION="flie-bulk-publication", valid_ids=set, prefetch_blobs=lambda *_: None,
             staged_report=lambda *_: {"classified": 1}, bulk_publication_settings=dict,
-            review_publication_plan=lambda *_, **__: dict(plan))
+            review_publication_plans=lambda *_, **__: (
+                [dict(plan)], {"trigger": "WAIT", "submissionRequestIds": [], "deferredSubmissions": []}))
         for now_main, published, admitted in ((HEAD, False, 0), (MAIN, True, 0), (MAIN, False, 1)):
             store = mock.Mock()
             store.names.side_effect = lambda kind: [RID] if kind == "submissions" else []
@@ -225,11 +226,12 @@ class RecoveryTest(unittest.TestCase):
                         mock.patch.object(cli, "fetch_request_tip", return_value=None), \
                         mock.patch.object(cli, "step_summary"), \
                         mock.patch.object(cli.remote, "remote_branch_tip", return_value=now_main), \
-                        mock.patch.object(cli, "persist_bulk_request", return_value=BASE) as persist:
+                        mock.patch.object(cli, "persist_bulk_requests", return_value=BASE) as persist:
                     self.assertEqual(cli.cmd_bulk_plan(
                         types.SimpleNamespace(lane="publication", remote="origin", main="main")), 0)
                 self.assertEqual(persist.call_count, admitted)
-                # Nothing is left after the admitted batch, so only a superseded plan asks for another run.
+                # Nothing is left after the admitted batch, so only a plan still superseded after its
+                # re-planning attempts asks for another run.
                 self.assertEqual(output.read_text(), "" if admitted else "bulk_more=1\n")
 
     def test_recovery_window_always_holds_the_newest_requests(self):
