@@ -1,0 +1,993 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-556ba65291aef5c858e55734",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "be6efde4e6906af6590863556d500dfc65443519",
+  "startedAt": "2026-12-25T08:10:04Z",
+  "completedAt": "2026-12-25T08:18:10Z",
+  "assigned": [
+    "lk-03bbe6b1-d72a-4846-b4b6-4680ee5cbe68",
+    "lk-0cce0a49-c283-4ca2-a531-f519994e9b70",
+    "lk-248bae32-d392-497a-93cd-dc58f5b93b01",
+    "lk-2de4929c-60ee-41dc-b2c1-3f96533ea18c",
+    "lk-3989c52d-23c4-4ca1-8f24-144058b80566",
+    "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9",
+    "lk-adc709ec-f8de-4d08-825a-a480efe9a538",
+    "lk-b363661d-bd82-4215-b972-0c7b7747185f",
+    "lk-c7b46d43-baac-4a29-9bef-f7a722902702",
+    "lk-c984fa50-667c-4e0b-946f-f8813a9f7a06",
+    "lk-d6de5849-8dac-4042-9d74-47eef3aa6c59",
+    "lk-d88df858-7265-44d8-bf92-d9a2af248217"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-03bbe6b1-d72a-4846-b4b6-4680ee5cbe68",
+      "inputSha256": "cfe5215f8b308200d2aec7661a1237654eaf96f6d922f0a61091b627a5f823bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3e79ad7243c52a2bbc1ad26",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-388e2baf-ac41-4b8d-bd31-200a54d19de3": "a7255864b0d06c201b4290afbec958ebd7f8794a75754ad28418d110296319a2",
+        "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9": "6188d7dbe533f1b39e479341b59c80c7fbb8f01ff0e77c73d8a3d400f3c225c0"
+      },
+      "attestation": {
+        "propositionSha256": "cfe5215f8b308200d2aec7661a1237654eaf96f6d922f0a61091b627a5f823bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Roof building-right or long-lease exemption from the Flemish residential renovation obligation, relevant context for renovation and roof (e.g. solar) projects.",
+        "blind": true
+      },
+      "notes": "Third paragraph of art. 9.3.5 matches the archived text and the 7 January 2027 Codex text. The guidance page indeed does not mention this exemption. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-0cce0a49-c283-4ca2-a531-f519994e9b70",
+      "inputSha256": "eb5467e127f622e38ebe15f10f557ad5d993dd5be77d675b391c61f39de617f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The record says the exemption made under this power is ministerial decree art. 93/1 (lk-425dea07-2cdc-4e37-bb59-b524f500fe57) but names it only in title and limitations; no relationship edge links the power to its implementing rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Optionally add a relationship (e.g. REFERENCES or the project's edge for an implementing rule) to lk-425dea07-2cdc-4e37-bb59-b524f500fe57."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3e79ad7243c52a2bbc1ad26",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "eb5467e127f622e38ebe15f10f557ad5d993dd5be77d675b391c61f39de617f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Ministerial power behind the exemption for temporary movable constructions from the Flemish residential renovation obligation, relevant to construction companies supplying such constructions or renovations.",
+        "blind": true
+      },
+      "notes": "Fourth paragraph of art. 9.3.5 matches the archived text; ministerial decree of 28 December 2018 art. 93/1 (version from 18 November 2024) read: no duration condition and no distinction by type; Energiebesluit art. 1.1.1, § 2, 87° and 72°/0/1 (version 1545945) read and support the record's analysis of the guidance page's two-year wording."
+    },
+    {
+      "propositionId": "lk-248bae32-d392-497a-93cd-dc58f5b93b01",
+      "inputSha256": "e1d4aa716518517fd6180bc149cade2b9088dcd9161d01b371420fa07b441b4f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ac06c04c5e6d20a8f4c55e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a9de43adb7ae662175dc82e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a736bdfcb1d95dad4cb74267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b72802621e5c71832fbe30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f207a6a863ab948fe1dcd86f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0701346fbc2d0336d4f08d08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77222a28c81c9cf7420abd61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99c7033e1d61918d21fdaeac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bce90d1d83e76fdcab6ad29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e872d6c02bd59a51b7e71d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-935d6ecb506116c88a83fd09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4c3a4f87020307858e646a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9aeaad294d0285faeac63b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da2df13f6fb33d3ddcd407e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e1d4aa716518517fd6180bc149cade2b9088dcd9161d01b371420fa07b441b4f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish renovation premium and loan criteria for floor insulation that construction contractors apply when quoting and invoicing works for customers.",
+        "blind": true
+      },
+      "notes": "Sheet passages read against the archived PDF; Energiebesluit art. 6.4.1/1 (version 1536065, Rd 2 m2K/W for 5°), art. 7.9.2/0/12 (version 1535839, only archived version; first paragraph 1° and 5°, building-age paragraph, last paragraph 4°) and Besluit Vlaamse Codex Wonen art. 5.189 (version 1535853, only archived version; § 2, 4° and § 3, fourth paragraph) read in full. The record keeps the sheet as guidance and lets the instrument lead for MVL. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-2de4929c-60ee-41dc-b2c1-3f96533ea18c",
+      "inputSha256": "a0b84823461ad6b27bc67c2386cc9499911dcbdcf6d0c745ae018b82ef5281f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "In the archived PDF (page 5/9) the '3' after 'Ug ≤ 1,0 W/m²K' is printed at the body font size (10 pt), whereas every footnote marker in the sheet (e.g. the '3' after 'isolatie' on page 2/9 and the '5' after 'm²K/W' on pages 5/9 and 6/9) is a 6 pt superscript; and footnote 3's text appears only on page 2/9. It is therefore not certain that the sheet attaches footnote 3 ('Enkel vereist bij een aanvraag MVP, niet bij een aanvraag MVL') to the Ug value. The binding conclusion (art. 5.189, § 2, 1°, f) applies to MVP and MVL alike) is unaffected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e90"],
+          "proposedCorrection": "State that the '3' after the Ug value is printed at body size, so whether it is a reference to footnote 3 is uncertain; soften 'the sheet's footnote says MVP only' in the title and quantities accordingly.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-80f5a5893488f50f5bd450a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2357d544a5344ba4f15db658",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3152aadb08aa2a25ed353ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c948d8513502838dffde146",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-617bd647639864e56b3e205a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a9de43adb7ae662175dc82e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a736bdfcb1d95dad4cb74267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e6b034a182ec8b5277bc78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3b72802621e5c71832fbe30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f207a6a863ab948fe1dcd86f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0701346fbc2d0336d4f08d08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77222a28c81c9cf7420abd61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99c7033e1d61918d21fdaeac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bce90d1d83e76fdcab6ad29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e872d6c02bd59a51b7e71d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4c3a4f87020307858e646a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9aeaad294d0285faeac63b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da2df13f6fb33d3ddcd407e3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a0b84823461ad6b27bc67c2386cc9499911dcbdcf6d0c745ae018b82ef5281f9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish renovation premium and loan criteria for roof insulation and roof works that construction contractors apply when quoting and invoicing.",
+        "blind": true
+      },
+      "notes": "Sheet passages read against the archived PDF (font sizes checked with pdfplumber); Energiebesluit art. 6.4.1/1 (Rd 4.5 m2K/W for 1°), art. 7.9.2/0/12 (first paragraph 1° and 5°, building-age paragraph, last paragraph 1°) and Besluit Vlaamse Codex Wonen art. 5.189 § 2, 1° and § 3 read in full. Statements otherwise accurate and guidance kept separate from law. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-3989c52d-23c4-4ca1-8f24-144058b80566",
+      "inputSha256": "38c3b7aed7a66a60534200c0df7fd0c047fcf6d641dbffac0d8d090de30eb176",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3e79ad7243c52a2bbc1ad26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b8a2485a6d51d8c7ff8fb74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7884f8d4b744c3eb03756b57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa5513ed399734a7878dad1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6c9fb9c84451909f2ffbd1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b151dc99fd85a1b9b88c7b0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ef0c185302b71c5bf0b43fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-388e2baf-ac41-4b8d-bd31-200a54d19de3": "a7255864b0d06c201b4290afbec958ebd7f8794a75754ad28418d110296319a2",
+        "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9": "6188d7dbe533f1b39e479341b59c80c7fbb8f01ff0e77c73d8a3d400f3c225c0"
+      },
+      "attestation": {
+        "propositionSha256": "38c3b7aed7a66a60534200c0df7fd0c047fcf6d641dbffac0d8d090de30eb176",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish residential renovation obligation exemption relevant to construction companies quoting renovation works on recently acquired residential buildings.",
+        "blind": true
+      },
+      "notes": "First paragraph of art. 9.3.5 matches the archived text in force from 1 September 2026 and the 7 January 2027 Codex text; six-year term from art. 77 of the decision of 12 December 2025 (in force 1 January 2026 under art. 95, checked) and wording from art. 46 of the decision of 29 May 2026 (checked); actor per art. 9.3.6. No other ACTIVE record states this rule."
+    },
+    {
+      "propositionId": "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9",
+      "inputSha256": "6188d7dbe533f1b39e479341b59c80c7fbb8f01ff0e77c73d8a3d400f3c225c0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation points to lk-adc709ec-f8de-4d08-825a-a480efe9a538 for the exemptions; that record now has lifecycle SPLIT, and the exemptions are held in its successors lk-3989c52d, lk-d6de5849, lk-03bbe6b1, lk-0cce0a49 and lk-b363661d.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Point the exemptions pointer to the art. 9.3.5 successor records instead of the split original.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2286f920123cdf9e84c80d17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97b8ed07513f240381bd16ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4fb9bcddce4c29428722c59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bba655b0097d1c45c42cadb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0839ea832fcea1d7cb933ae0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b72bf2cd0ac65920ce121f8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59037c7db77b41b2e0fd59ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f10201bb899e21e460807169",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3e79ad7243c52a2bbc1ad26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb4d0d876dfbd7e6d42cfe18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f79db36c11c7a696c8c14ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bae090a35dc943258bc7743",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a69bdaebba6ef48e2f39dffd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f84eb84a-d1ce-454f-93b0-032a3184e8b3": "1e9deb0703a6219af6225796d68ea491dcf531cc88de56f18e1083a0320f7388"
+      },
+      "attestation": {
+        "propositionSha256": "6188d7dbe533f1b39e479341b59c80c7fbb8f01ff0e77c73d8a3d400f3c225c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish residential renovation-obligation label path, relevant to construction companies planning and quoting renovations for buyers of residential buildings.",
+        "blind": true
+      },
+      "notes": "Art. 9.3.4 (version 1546005, the only archived version) and the 7 January 2027 Codex text read: the 2028, 2035, 2040 and 2045 steps are still in the instrument; no archived amending act removes them (archived sources mentioning art. 9.3.4 searched). Art. 9.3.7 (version 1546007) and art. 9.3.6 read; the change-of-destination and merger/split statements match. Guidance announcement correctly kept as not law. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-adc709ec-f8de-4d08-825a-a480efe9a538",
+      "inputSha256": "2bfb292ab11b530b2896c8664639f4199cb9e0337220f5a198a880d9720c9720",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3e79ad7243c52a2bbc1ad26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b8a2485a6d51d8c7ff8fb74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7884f8d4b744c3eb03756b57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa5513ed399734a7878dad1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6c9fb9c84451909f2ffbd1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b151dc99fd85a1b9b88c7b0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ef0c185302b71c5bf0b43fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-388e2baf-ac41-4b8d-bd31-200a54d19de3": "a7255864b0d06c201b4290afbec958ebd7f8794a75754ad28418d110296319a2",
+        "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9": "6188d7dbe533f1b39e479341b59c80c7fbb8f01ff0e77c73d8a3d400f3c225c0"
+      },
+      "attestation": {
+        "propositionSha256": "2bfb292ab11b530b2896c8664639f4199cb9e0337220f5a198a880d9720c9720",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical composite of the Flemish residential renovation-obligation exemptions, relevant to construction companies quoting renovation works.",
+        "blind": true
+      },
+      "notes": "Retained compound record with lifecycle SPLIT and successor edges to lk-3989c52d, lk-d6de5849, lk-03bbe6b1, lk-0cce0a49 and lk-b363661d, as the protocol requires for a split composite. Its five quotations and the stated content match the archived art. 9.3.5 (version 1546006, the only archived version), art. 77 and art. 95 of the decision of 12 December 2025 and art. 46 of the decision of 29 May 2026. Reviewed as historical record; successors carry the atomic rules."
+    },
+    {
+      "propositionId": "lk-b363661d-bd82-4215-b972-0c7b7747185f",
+      "inputSha256": "737be99b6eb7f6fdbd5fbec67275b18d7967210298c08b32ba82f672cea123b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3e79ad7243c52a2bbc1ad26",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-03bbe6b1-d72a-4846-b4b6-4680ee5cbe68": "cfe5215f8b308200d2aec7661a1237654eaf96f6d922f0a61091b627a5f823bd",
+        "lk-0cce0a49-c283-4ca2-a531-f519994e9b70": "eb5467e127f622e38ebe15f10f557ad5d993dd5be77d675b391c61f39de617f1",
+        "lk-3989c52d-23c4-4ca1-8f24-144058b80566": "38c3b7aed7a66a60534200c0df7fd0c047fcf6d641dbffac0d8d090de30eb176",
+        "lk-d6de5849-8dac-4042-9d74-47eef3aa6c59": "d72b70b1fa771b51fd7a3db60ebc74726a1cbd159e30db2860a6d7a4209ee864"
+      },
+      "unreadSources": [
+        "Other ministerial instruments that might regulate proof of the art. 9.3.5 exemptions were not identified in the archive; their absence is not established."
+      ],
+      "attestation": {
+        "propositionSha256": "737be99b6eb7f6fdbd5fbec67275b18d7967210298c08b32ba82f672cea123b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Ministerial power on proof of the Flemish residential renovation-obligation exemptions; relevant context for construction companies advising clients.",
+        "blind": true
+      },
+      "notes": "Fifth paragraph of art. 9.3.5 matches the archived text; the archived ministerial decree of 28 December 2018, title 7/1, holds only art. 93/1 with no rule of proof (checked). The four DEPENDS_ON targets are this package's successors, reviewed here."
+    },
+    {
+      "propositionId": "lk-c7b46d43-baac-4a29-9bef-f7a722902702",
+      "inputSha256": "c2bbf941f7eb7a5a11bc38d044734e96bcefc535e40158ffc8b513f30e72cb3a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title states that art. 3.88 applies to 'every building in forced co-ownership in Belgium'. The scope article of the chapter, Civil Code art. 3.84 (same archived Justel consolidation), applies the chapter to buildings or groups of buildings whose ownership is divided into lots, but its second sentence allows derogation from the chapter ('Van dit hoofdstuk kan worden afgeweken') where the nature of the common parts justifies it, all co-owners agree and the basic deed sets up separate private parts; art. 3.100 makes the chapter mandatory otherwise. The record states neither the scope condition nor this derogation, so its universal applicability claim is overgeneralised.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "missingSource": "civil-code-book-3-property-2020 art. 3.84 (scope and derogation) and art. 3.100",
+          "proposedCorrection": "Replace 'every building in forced co-ownership in Belgium' by the art. 3.84 scope (buildings or groups of buildings divided into lots, each with a private part and a share in common parts) and add an exception: the chapter does not apply where, under art. 3.84, second sentence, all co-owners validly derogated from it because the nature of the common parts justifies it, by a basic deed establishing separate private parts; cite art. 3.84 and art. 3.100.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-93109edfe96d7077624a8f81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4987256e73d842b06d14cf0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feaada7044df419c8b3beb24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35d1243f066e3dcfd751ce15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b134a154a60949b85135934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd6f01cf80e41036f8b8a44a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9937f8888016e9f47f88983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43bc9406c331d55f670c2edd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c88a0063499de0557225768",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 3.88, § 1, 1°, b), art. 3.87, § 8 and art. 3.89, § 5, 2° read in the archived Justel text (updated to 16 February 2026; no amendment note on art. 3.88); quotations and majorities are correct and the VEKA reading is kept as guidance. Disposition CORRECT for the scope finding only."
+    },
+    {
+      "propositionId": "lk-c984fa50-667c-4e0b-946f-f8813a9f7a06",
+      "inputSha256": "602887185a95b0b408d039fc4602fb30492d2187db2f6c14af3003c913fcbd76",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3cf81c80075861fa8b37649b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dec4f426eea355038b59452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dda06e328736e0f20ec97cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7789b74068464c27b073368",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4392e24cce9dc9abb9732827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-557acfb0c41390f261f225fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f36d55dfde4a6ae2872574a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd23119c211f2b63494b31fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4577b1a19432b7e0c57f1fbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ede9f1f7c2dd305722d99ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30158154461be38e14223f34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac55ea6b76eaaa0d60342e72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dee4fb58c51edc71683b352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc021088388a47010cf84a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3d9a55f22243775d9f06ad2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7dbdbb58b2a29136d983994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-886b53ddda773f4987b49279",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29d8f0eac7c9b368da6b28cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-276c9d92dfb5324d130d20cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b0d27c44800991c99f9c18b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Art. 112 of the Flemish Government decree of 16 June 2023 and art. 6.4.1/1/4 as in force on 31 December 2024 were not read (as the record states)."
+      ],
+      "attestation": {
+        "propositionSha256": "602887185a95b0b408d039fc4602fb30492d2187db2f6c14af3003c913fcbd76",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish EPC-label renovation premium payment deadline, relevant to construction companies advising renovation customers.",
+        "blind": true
+      },
+      "notes": "Single-desk decree of 4 February 2022 art. 14 and art. 50 read in the archived Justel text; Energiebesluit art. 6.4.1/1/4 (version 1536094, only archived version) and art. 12.3.39 (version 1536101) read in full and compared with the 7 January 2027 Codex text (same). The record states the amendment, the current rule and the transitional window accurately and leaves the § 5 question open. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-d6de5849-8dac-4042-9d74-47eef3aa6c59",
+      "inputSha256": "d72b70b1fa771b51fd7a3db60ebc74726a1cbd159e30db2860a6d7a4209ee864",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3e79ad7243c52a2bbc1ad26",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-388e2baf-ac41-4b8d-bd31-200a54d19de3": "a7255864b0d06c201b4290afbec958ebd7f8794a75754ad28418d110296319a2",
+        "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9": "6188d7dbe533f1b39e479341b59c80c7fbb8f01ff0e77c73d8a3d400f3c225c0"
+      },
+      "attestation": {
+        "propositionSha256": "d72b70b1fa771b51fd7a3db60ebc74726a1cbd159e30db2860a6d7a4209ee864",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heritage exemption from the Flemish residential renovation obligation, relevant when a construction company quotes renovation works.",
+        "blind": true
+      },
+      "notes": "Second paragraph of art. 9.3.5 matches the archived text and the 7 January 2027 Codex text; scope limited to the art. 9.3.4 obligations is correct. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-d88df858-7265-44d8-bf92-d9a2af248217",
+      "inputSha256": "babec8932df15c6f8e5c89375ef4d8186efb63b9810a6f204cc755107d51a465",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says it is not clear from the extraction which application rows of the art. 6.4.1/1 tables the architect/certificate condition (4°) and the STS condition (2°) cover. The archived Codex JSON (version 1536065) gives both cells rowspan=\"2\", so each condition spans the row for applications filed before 1 July 2025 and the row for applications filed from 1 July 2025 to 28 February 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e15"],
+          "proposedCorrection": "Replace the uncertainty with: in the archived table the STS and architect/certificate conditions span both application rows (rowspan 2).",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2357d544a5344ba4f15db658",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3152aadb08aa2a25ed353ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c948d8513502838dffde146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ac06c04c5e6d20a8f4c55e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a9de43adb7ae662175dc82e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a736bdfcb1d95dad4cb74267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e6b034a182ec8b5277bc78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3b72802621e5c71832fbe30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f207a6a863ab948fe1dcd86f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0701346fbc2d0336d4f08d08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77222a28c81c9cf7420abd61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99c7033e1d61918d21fdaeac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bce90d1d83e76fdcab6ad29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e872d6c02bd59a51b7e71d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-935d6ecb506116c88a83fd09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4c3a4f87020307858e646a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9aeaad294d0285faeac63b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da2df13f6fb33d3ddcd407e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit art. 8.5.1, § 1, 8° (competence certificate) and STS 71-1 were not read for this review."
+      ],
+      "attestation": {
+        "propositionSha256": "babec8932df15c6f8e5c89375ef4d8186efb63b9810a6f204cc755107d51a465",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish renovation premium and loan criteria for outer-wall insulation that construction contractors apply when quoting and invoicing.",
+        "blind": true
+      },
+      "notes": "Sheet passages read; Energiebesluit art. 6.4.1/1 2° to 4° (including the table markup), art. 7.9.2/0/12 (first paragraph 1° and 5°, which omits 2°, building-age paragraph, last paragraph 2°) and Besluit Vlaamse Codex Wonen art. 5.189 § 2, 2° and § 3, second paragraph read in full; statements match. No duplicate ACTIVE record found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at be6efde4e6906af6590863556d500dfc65443519",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at be6efde4e6906af6590863556d500dfc65443519",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.5
+    }
+  ],
+  "effort": {
+    "toolCalls": 75
+  },
+  "notes": "Blind final review of changed revisions; prepared bundle fr-e95486dd-0f3e-4604-aa1d-44ab5338502c, knownReviewExposure empty; binding texts read in the archived sources at the base commit."
+}

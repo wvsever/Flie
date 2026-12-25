@@ -1,0 +1,1301 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0e4f343857ba3f027d596e82",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-179"
+  },
+  "baseCommit": "726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+  "startedAt": "2026-12-25T01:59:55Z",
+  "completedAt": "2026-12-25T02:11:12Z",
+  "assigned": [
+    "lk-2ad6b17c-5804-448a-9e69-3363f7b84e33",
+    "lk-2b8c7c4c-8983-426f-b094-423c93dd9a61",
+    "lk-4715eb9e-85de-4b88-b8b4-b65a408a056c",
+    "lk-54ab6d69-f281-4ab9-8331-72315fd5a5f4",
+    "lk-59b78cb2-e3dc-435a-b53e-6259366f6c2f",
+    "lk-5faa884e-44fa-46be-b28c-98c3108fdf51",
+    "lk-6142f52c-9acf-487e-9a35-3f3a34b086ee",
+    "lk-689dbf5e-1db4-4953-bec8-ad4d5f257c41",
+    "lk-78a2daf9-fe94-4cc2-a977-91b88fc2759d",
+    "lk-7cc670dd-4345-4c12-a648-dbfe6bfbdaf0",
+    "lk-985eb8df-b990-45f4-bae2-3115fb103f81",
+    "lk-9eb3f3e0-7489-40fe-ab2b-99a7ba09eb12",
+    "lk-a0ce1f03-a664-4254-b8e1-29f54c81d0d7",
+    "lk-ad211fc2-a6b4-4f4b-b70a-0a309448f87d",
+    "lk-b15bcd95-535b-48bd-ac98-e3e40787157f",
+    "lk-c5cdf1b8-5037-4f59-9128-a905f3ce4f18"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2ad6b17c-5804-448a-9e69-3363f7b84e33",
+      "inputSha256": "fd56623465f3021ebbf6c479c6d24d89d098956677214536d2436a838a81ef9f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN",
+          "explanation": "The note says that art. 3 makes the decree apply to a body of Flemish rules only once another decree says so. Art. 3, third paragraph, has a separate rule for arts. 4, 6 and 77 to 83: they apply to Flemish rules where the Flemish Government so decides. For this article the note therefore names the wrong instrument; the record's own limitations state it correctly. The date itself is right. In addition, 'para. 1 was last changed on 21 June 2024' is imprecise: Justel note 2 (27 June 2024) also marks a cross-reference in para. 1.",
+          "proposedCorrection": "Replace the last sentence of the note by: 'Under art. 3, third paragraph, arts. 4, 6 and 77 to 83 apply to a body of Flemish rules where the Flemish Government so decides; this is therefore the start of the provision in the framework decree itself, not the start for each policy field.'"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af3af8cefeba3c8616d7a09f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48c37b7c8906787ad52ca9e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-125774abeb7cfdeca1bb28ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-585e991e39697220a145d5a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e45cb423305cf1d3df3359",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d27a25587bbb863199c3194",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees of 26 April 2024, 17 May 2024, 12 December 2025 and 19 December 2025: only the Justel notes and Codex versions were read for their dates.",
+        "Decisions that make the framework decree applicable to each policy field (art. 3) were not checked."
+      ],
+      "notes": "Start 2024-06-27 checked against the article's Justel notes, the Codex version, the decree header and, where relevant, art. 87 of the decree of 5 June 2026.",
+      "attestation": {
+        "propositionSha256": "fd56623465f3021ebbf6c479c6d24d89d098956677214536d2436a838a81ef9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The provision addresses authorities that keep enforcement data, not a construction company; the company is at most a person recorded.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2b8c7c4c-8983-426f-b094-423c93dd9a61",
+      "inputSha256": "2646329cdd30fed607cea9c6a1a1dd634b1b1d5b17f95c9563d092b7d67e9028",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a836f2c096ebf9638cc463da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bca34df6a96a785e34e38c10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1d1d4f14b00235bdabca020",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d625ce3f9b0ea9628688c485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85fe6779ec4eab71a7ce8efb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-297fe2d7dfc1f90862758571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72e2441a98688c01e8876e34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb1acf103baa3cf87667c9b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdef2a04ab2743a284ee9f14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da1192dab0d81ad56152db10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec75f05636b43eee48a97838",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d7b4e61063f752f86e214b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f9fff56f7ca029bfb6bca34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88397e6bff2ecebfddbbea12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c38f424da73938e9e06beb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees of 26 April 2024, 17 May 2024, 12 December 2025 and 19 December 2025: only the Justel notes and Codex versions were read for their dates.",
+        "Decisions that make the framework decree applicable to each policy field (art. 3) were not checked."
+      ],
+      "notes": "Start 2023-09-08 checked against the article's Justel notes, the Codex version, the decree header and, where relevant, art. 87 of the decree of 5 June 2026.",
+      "attestation": {
+        "propositionSha256": "2646329cdd30fed607cea9c6a1a1dd634b1b1d5b17f95c9563d092b7d67e9028",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish framework decree on enforcement: it can concern a construction company as a supervised or prosecuted party once the decree is made applicable to the Flemish rules concerned (art. 3); that step was not checked per policy field.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4715eb9e-85de-4b88-b8b4-b65a408a056c",
+      "inputSha256": "b3334cb0c7f229a37857b214a4e18ab1911e4b52b51545ac5cd25d852179a417",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-125774abeb7cfdeca1bb28ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32192f1329247c675410b099",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0e7f24eaade442c69c988b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc6d2cac015e49d8c66f8916",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72d1eeb8271abf9d816fd414",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-029c56e8731586f500746db5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4aa3e015af35e1dcbe51ce26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29a0dd9b9116508caa961527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb2b191c47812d7059e5047f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75636d087e62fe55d9bdc559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df4e6a0d241bf603e0a566a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees of 26 April 2024, 17 May 2024, 12 December 2025 and 19 December 2025: only the Justel notes and Codex versions were read for their dates.",
+        "Decisions that make the framework decree applicable to each policy field (art. 3) were not checked."
+      ],
+      "notes": "Start 2026-09-08 checked against the article's Justel notes, the Codex version, the decree header and, where relevant, art. 87 of the decree of 5 June 2026.",
+      "attestation": {
+        "propositionSha256": "b3334cb0c7f229a37857b214a4e18ab1911e4b52b51545ac5cd25d852179a417",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The provision governs the enforcing authorities (appointment and powers, or allocation of proceeds) and puts no duty on a construction company.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-54ab6d69-f281-4ab9-8331-72315fd5a5f4",
+      "inputSha256": "0e5d1ede8302da9a678256915b83d991a39eb5649581bd263ef050f010e416d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4f79939bab7d166ff71186b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ac3cf3c3723131a2eda1e85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c476aae80dcb85c88572f2ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-829448815102074a98a2a3ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61c3090acf82c22be62c1dc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892428a01b6d0f81f41718f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-511e1011c504d3e4dd3375f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67c936193bfd5283d4f28352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae30707fc1d340844903a841",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6794a5cadc971e56993b40bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32f067781d4f04504195b81b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4dfd1465f519b5e97970351",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb2b191c47812d7059e5047f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75636d087e62fe55d9bdc559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df4e6a0d241bf603e0a566a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees of 26 April 2024, 17 May 2024, 12 December 2025 and 19 December 2025: only the Justel notes and Codex versions were read for their dates.",
+        "Decisions that make the framework decree applicable to each policy field (art. 3) were not checked."
+      ],
+      "notes": "Start 2026-09-08 checked against the article's Justel notes, the Codex version, the decree header and, where relevant, art. 87 of the decree of 5 June 2026.",
+      "attestation": {
+        "propositionSha256": "0e5d1ede8302da9a678256915b83d991a39eb5649581bd263ef050f010e416d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish framework decree on enforcement: it can concern a construction company as a supervised or prosecuted party once the decree is made applicable to the Flemish rules concerned (art. 3); that step was not checked per policy field.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-59b78cb2-e3dc-435a-b53e-6259366f6c2f",
+      "inputSha256": "5038646d6e65c6e927913e3e4682b470ac54570841ab7a5dd3973ce5631c2763",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f4d9457d81f9371dd9f591a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26598eca525caf61f413d5d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7432cb134f24354c686c4277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8035c7a0c613d43de474c11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b5f1c28ee6c54ada61db43e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7476566b494b75eea4d0a9f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0974e224fec88c0b4852769d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc8b8d496ea158e47c1ab033",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf6e9af1e8ed514dacfd30c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1de62c97b0c9aced89b8ee8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f9fff56f7ca029bfb6bca34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88397e6bff2ecebfddbbea12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c38f424da73938e9e06beb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees of 26 April 2024, 17 May 2024, 12 December 2025 and 19 December 2025: only the Justel notes and Codex versions were read for their dates.",
+        "Decisions that make the framework decree applicable to each policy field (art. 3) were not checked."
+      ],
+      "notes": "Start 2023-09-08 checked against the article's Justel notes, the Codex version, the decree header and, where relevant, art. 87 of the decree of 5 June 2026.",
+      "attestation": {
+        "propositionSha256": "5038646d6e65c6e927913e3e4682b470ac54570841ab7a5dd3973ce5631c2763",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish framework decree on enforcement: it can concern a construction company as a supervised or prosecuted party once the decree is made applicable to the Flemish rules concerned (art. 3); that step was not checked per policy field.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5faa884e-44fa-46be-b28c-98c3108fdf51",
+      "inputSha256": "b5cc40034674ba8ceb7e219f4f6591406af99cfdd4dc101a2ebe6bec521ea63e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a3fa625b5adaa7e367f7bc7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c476aae80dcb85c88572f2ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f79939bab7d166ff71186b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfc0b2670b5c819439c0e348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41cdbbf4542114e70cf6eb23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-511e1011c504d3e4dd3375f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67c936193bfd5283d4f28352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae30707fc1d340844903a841",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f9fff56f7ca029bfb6bca34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88397e6bff2ecebfddbbea12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c38f424da73938e9e06beb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees of 26 April 2024, 17 May 2024, 12 December 2025 and 19 December 2025: only the Justel notes and Codex versions were read for their dates.",
+        "Decisions that make the framework decree applicable to each policy field (art. 3) were not checked."
+      ],
+      "notes": "Start 2023-09-08 checked against the article's Justel notes, the Codex version, the decree header and, where relevant, art. 87 of the decree of 5 June 2026.",
+      "attestation": {
+        "propositionSha256": "b5cc40034674ba8ceb7e219f4f6591406af99cfdd4dc101a2ebe6bec521ea63e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish framework decree on enforcement: it can concern a construction company as a supervised or prosecuted party once the decree is made applicable to the Flemish rules concerned (art. 3); that step was not checked per policy field.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6142f52c-9acf-487e-9a35-3f3a34b086ee",
+      "inputSha256": "46b1a774935e35fda6120cd6e92c1fba723e994dc835d6fa26b0812bf82ef94c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dec71f1242d7485d1a35855b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-125400aaff108ac588310d42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bec001bd0351034ff2d3ed40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa7723ef1ea9db8565432c76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb2b191c47812d7059e5047f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75636d087e62fe55d9bdc559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df4e6a0d241bf603e0a566a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees of 26 April 2024, 17 May 2024, 12 December 2025 and 19 December 2025: only the Justel notes and Codex versions were read for their dates.",
+        "Decisions that make the framework decree applicable to each policy field (art. 3) were not checked."
+      ],
+      "notes": "Start 2026-09-08 checked against the article's Justel notes, the Codex version, the decree header and, where relevant, art. 87 of the decree of 5 June 2026.",
+      "attestation": {
+        "propositionSha256": "46b1a774935e35fda6120cd6e92c1fba723e994dc835d6fa26b0812bf82ef94c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The confidentiality duty rests on persons who obtain information through powers under the decree, not on a construction company as such.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-689dbf5e-1db4-4953-bec8-ad4d5f257c41",
+      "inputSha256": "a67cf7a88e284c7f4772599234b80fe81806ce5d41d9b0d3476733fa2276a984",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a16c32852eed0d0c7bb4d2af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa2b8a9d6214ac207c3e5925",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf61e08737ea5f6689dd2cbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02aec9e7e2ea257c2fdd7422",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac48b72c1e4f465ab5f1dd4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a408ffa0ab2c7b1f8309b3e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebb9373f791752ee191b1ecd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ce741cc68e0330fbc0e610b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19273ba75e908ab8f13d4061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfa4e1cfa8bb4ea0dd321576",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf4f62768b9fd35662cb40c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2becedc61ed08890bfcf6186",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f9fff56f7ca029bfb6bca34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88397e6bff2ecebfddbbea12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c38f424da73938e9e06beb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees of 26 April 2024, 17 May 2024, 12 December 2025 and 19 December 2025: only the Justel notes and Codex versions were read for their dates.",
+        "Decisions that make the framework decree applicable to each policy field (art. 3) were not checked."
+      ],
+      "notes": "Start 2023-09-08 checked against the article's Justel notes, the Codex version, the decree header and, where relevant, art. 87 of the decree of 5 June 2026.",
+      "attestation": {
+        "propositionSha256": "a67cf7a88e284c7f4772599234b80fe81806ce5d41d9b0d3476733fa2276a984",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish framework decree on enforcement: it can concern a construction company as a supervised or prosecuted party once the decree is made applicable to the Flemish rules concerned (art. 3); that step was not checked per policy field.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-78a2daf9-fe94-4cc2-a977-91b88fc2759d",
+      "inputSha256": "98e3df608cc8c5dfa7b5f6b9830ca4c0f7111e12a303f1084968c9239d667f6e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b27c16bd5de80890e64b7e0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-829448815102074a98a2a3ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61c3090acf82c22be62c1dc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6794a5cadc971e56993b40bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32f067781d4f04504195b81b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4dfd1465f519b5e97970351",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb2b191c47812d7059e5047f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75636d087e62fe55d9bdc559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df4e6a0d241bf603e0a566a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees of 26 April 2024, 17 May 2024, 12 December 2025 and 19 December 2025: only the Justel notes and Codex versions were read for their dates.",
+        "Decisions that make the framework decree applicable to each policy field (art. 3) were not checked."
+      ],
+      "notes": "Start 2026-09-08 checked against the article's Justel notes, the Codex version, the decree header and, where relevant, art. 87 of the decree of 5 June 2026.",
+      "attestation": {
+        "propositionSha256": "98e3df608cc8c5dfa7b5f6b9830ca4c0f7111e12a303f1084968c9239d667f6e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish framework decree on enforcement: it can concern a construction company as a supervised or prosecuted party once the decree is made applicable to the Flemish rules concerned (art. 3); that step was not checked per policy field.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7cc670dd-4345-4c12-a648-dbfe6bfbdaf0",
+      "inputSha256": "83940687b9ffaf9209ee9c9482d3e9ff900c06cd18529e14c7f3519be9b73452",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1d3f4089f3b7895d549a4867",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a16c32852eed0d0c7bb4d2af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa2b8a9d6214ac207c3e5925",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f9fff56f7ca029bfb6bca34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88397e6bff2ecebfddbbea12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c38f424da73938e9e06beb6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees of 26 April 2024, 17 May 2024, 12 December 2025 and 19 December 2025: only the Justel notes and Codex versions were read for their dates.",
+        "Decisions that make the framework decree applicable to each policy field (art. 3) were not checked."
+      ],
+      "notes": "Start 2023-09-08 checked against the article's Justel notes, the Codex version, the decree header and, where relevant, art. 87 of the decree of 5 June 2026.",
+      "attestation": {
+        "propositionSha256": "83940687b9ffaf9209ee9c9482d3e9ff900c06cd18529e14c7f3519be9b73452",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish framework decree on enforcement: it can concern a construction company as a supervised or prosecuted party once the decree is made applicable to the Flemish rules concerned (art. 3); that step was not checked per policy field.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-985eb8df-b990-45f4-bae2-3115fb103f81",
+      "inputSha256": "1c8f89fec7d93b04031ba97c904f177e155c0ea9aa7bb2cbae7e9a1d92e0bdb1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8177cbe351a6b0cab8c83731",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f5fd08263a1f812d70d86de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6400eb41d6cf35c269faad15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81342879e078b8137a15584a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4293a9e3aeb07f72be7cf8c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b8cab897f9ec45136294d95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f9fff56f7ca029bfb6bca34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88397e6bff2ecebfddbbea12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c38f424da73938e9e06beb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees of 26 April 2024, 17 May 2024, 12 December 2025 and 19 December 2025: only the Justel notes and Codex versions were read for their dates.",
+        "Decisions that make the framework decree applicable to each policy field (art. 3) were not checked."
+      ],
+      "notes": "Start 2023-09-08 checked against the article's Justel notes, the Codex version, the decree header and, where relevant, art. 87 of the decree of 5 June 2026.",
+      "attestation": {
+        "propositionSha256": "1c8f89fec7d93b04031ba97c904f177e155c0ea9aa7bb2cbae7e9a1d92e0bdb1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish framework decree on enforcement: it can concern a construction company as a supervised or prosecuted party once the decree is made applicable to the Flemish rules concerned (art. 3); that step was not checked per policy field.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9eb3f3e0-7489-40fe-ab2b-99a7ba09eb12",
+      "inputSha256": "251973717c53184099cde787dc24e43576069329590b49abba89f8ffff9b782a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1d3f4089f3b7895d549a4867",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a16c32852eed0d0c7bb4d2af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa2b8a9d6214ac207c3e5925",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01f5ed32816bd788b6dd5a5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4c9967f12bc5cbefc9dedc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf4f62768b9fd35662cb40c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f9fff56f7ca029bfb6bca34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88397e6bff2ecebfddbbea12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c38f424da73938e9e06beb6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees of 26 April 2024, 17 May 2024, 12 December 2025 and 19 December 2025: only the Justel notes and Codex versions were read for their dates.",
+        "Decisions that make the framework decree applicable to each policy field (art. 3) were not checked."
+      ],
+      "notes": "Start 2023-09-08 checked against the article's Justel notes, the Codex version, the decree header and, where relevant, art. 87 of the decree of 5 June 2026.",
+      "attestation": {
+        "propositionSha256": "251973717c53184099cde787dc24e43576069329590b49abba89f8ffff9b782a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish framework decree on enforcement: it can concern a construction company as a supervised or prosecuted party once the decree is made applicable to the Flemish rules concerned (art. 3); that step was not checked per policy field.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a0ce1f03-a664-4254-b8e1-29f54c81d0d7",
+      "inputSha256": "92d817b136f40c977f0c479379614bbd3a9d0270748ae7e103da93e852058343",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0aff648ac2c4bed28fdecf55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0402eee0215c1255f73822b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feaccd121728408e497a0aa1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49ff99ce6ff8c0efbebc38a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c160b3715e5b1a2bed8bbfde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4baffc1566149deceb798452",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f9fff56f7ca029bfb6bca34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88397e6bff2ecebfddbbea12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c38f424da73938e9e06beb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees of 26 April 2024, 17 May 2024, 12 December 2025 and 19 December 2025: only the Justel notes and Codex versions were read for their dates.",
+        "Decisions that make the framework decree applicable to each policy field (art. 3) were not checked."
+      ],
+      "notes": "Start 2023-09-08 checked against the article's Justel notes, the Codex version, the decree header and, where relevant, art. 87 of the decree of 5 June 2026.",
+      "attestation": {
+        "propositionSha256": "92d817b136f40c977f0c479379614bbd3a9d0270748ae7e103da93e852058343",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish framework decree on enforcement: it can concern a construction company as a supervised or prosecuted party once the decree is made applicable to the Flemish rules concerned (art. 3); that step was not checked per policy field.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ad211fc2-a6b4-4f4b-b70a-0a309448f87d",
+      "inputSha256": "ea92524a1e17ac31e0eac3d9b3ae4f7e8698aeb5a8b877bbb14ccacbb14a0f3a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-34014c8c6d0b77ce56373867",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34e9f9ee02e213695d446180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9b494fad29ea6464730c396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06bd1ad32cf94f8da1b7434",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e0cdaa2bb9a12989b7a963e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0374be5bd48a5816c57af81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cfa7de4e7136903cae61863",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f461b40c0505cbabec57fd5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f9fff56f7ca029bfb6bca34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88397e6bff2ecebfddbbea12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c38f424da73938e9e06beb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees of 26 April 2024, 17 May 2024, 12 December 2025 and 19 December 2025: only the Justel notes and Codex versions were read for their dates.",
+        "Decisions that make the framework decree applicable to each policy field (art. 3) were not checked."
+      ],
+      "notes": "Start 2023-09-08 checked against the article's Justel notes, the Codex version, the decree header and, where relevant, art. 87 of the decree of 5 June 2026.",
+      "attestation": {
+        "propositionSha256": "ea92524a1e17ac31e0eac3d9b3ae4f7e8698aeb5a8b877bbb14ccacbb14a0f3a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish framework decree on enforcement: it can concern a construction company as a supervised or prosecuted party once the decree is made applicable to the Flemish rules concerned (art. 3); that step was not checked per policy field.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b15bcd95-535b-48bd-ac98-e3e40787157f",
+      "inputSha256": "1954389d4ea58b315f9a1426ead88985f27e30afa05b5cdc4e53a4cdb26d67b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-071af930883186021b691e8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9489bb6cd8d0c765abaf18f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ad028c2358a19d2bf23bbd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5de12d4d3637dd78f7be3d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-312d253755cc6238d8305d57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1460e0416ba8b3f8fc8df6c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e146d2c0b39da5dd3c4bf19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-472dcd8922df03d2271ab223",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7be479cfd700c6b8340abbb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4a3d6d6e0f57389e397ebd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f9fff56f7ca029bfb6bca34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88397e6bff2ecebfddbbea12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c38f424da73938e9e06beb6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees of 26 April 2024, 17 May 2024, 12 December 2025 and 19 December 2025: only the Justel notes and Codex versions were read for their dates.",
+        "Decisions that make the framework decree applicable to each policy field (art. 3) were not checked."
+      ],
+      "notes": "Start 2023-09-08 checked against the article's Justel notes, the Codex version, the decree header and, where relevant, art. 87 of the decree of 5 June 2026.",
+      "attestation": {
+        "propositionSha256": "1954389d4ea58b315f9a1426ead88985f27e30afa05b5cdc4e53a4cdb26d67b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish framework decree on enforcement: it can concern a construction company as a supervised or prosecuted party once the decree is made applicable to the Flemish rules concerned (art. 3); that step was not checked per policy field.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c5cdf1b8-5037-4f59-9128-a905f3ce4f18",
+      "inputSha256": "ab3a0ed979f9d0aef76fbf4ea5ba1dd9bdfb311e943f7de0c28f28a11352d974",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bec001bd0351034ff2d3ed40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa7723ef1ea9db8565432c76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1417ddfc7bfa27768abb48a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf42ff51af49705fb805ac38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb2b191c47812d7059e5047f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75636d087e62fe55d9bdc559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df4e6a0d241bf603e0a566a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees of 26 April 2024, 17 May 2024, 12 December 2025 and 19 December 2025: only the Justel notes and Codex versions were read for their dates.",
+        "Decisions that make the framework decree applicable to each policy field (art. 3) were not checked."
+      ],
+      "notes": "Start 2026-09-08 checked against the article's Justel notes, the Codex version, the decree header and, where relevant, art. 87 of the decree of 5 June 2026.",
+      "attestation": {
+        "propositionSha256": "ab3a0ed979f9d0aef76fbf4ea5ba1dd9bdfb311e943f7de0c28f28a11352d974",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish framework decree on enforcement: it can concern a construction company as a supervised or prosecuted party once the decree is made applicable to the Flemish rules concerned (art. 3); that step was not checked per policy field.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.6,
+      "detail": "run by the remote factory executor at 726c20695c3f1d61bc45541da464e5dbe41ed2e1"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.6,
+      "detail": "run by the remote factory executor at 726c20695c3f1d61bc45541da464e5dbe41ed2e1"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-enforcement-framework-decree-2023",
+      "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e"
+    },
+    {
+      "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+      "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+    },
+    {
+      "sourceId": "flemish-enforcement-second-implementation-decree-2026",
+      "sourceSha256": "0ae68595297a6fa1dffd3d73503339af7b7668e5eccaf899d02e7ffa5330176f"
+    }
+  ]
+}
