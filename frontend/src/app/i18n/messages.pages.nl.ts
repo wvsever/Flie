@@ -2154,6 +2154,8 @@ export const pagesNl: PageMessages = {
   'publicEvents.intro':
     'Noteer wat tijd of geld kost, of wat de overheid je verwijt. Flie toont tot wanneer je het moet melden en maakt een ontwerp van brief. Je kijkt die zelf na en verstuurt ze zelf. Noem geen personen.',
   'publicEvents.none': 'Niets genoteerd.',
+  'publicEvents.exemptBuyer':
+    'Voor deze opdrachtgever geldt het koninklijk besluit van 14 januari 2013 niet vanzelf (art. 6, § 1, 7°): de termijnen hieronder gelden alleen als je opdrachtdocumenten dat zeggen.',
   'publicEvents.belowDecree':
     'De geraamde waarde ligt onder € 30.000. Het koninklijk besluit van 14 januari 2013 geldt dan niet vanzelf: de termijnen hieronder gelden alleen als je opdrachtdocumenten dat zeggen.',
   'publicEvents.add': 'Gebeurtenis noteren',
@@ -2338,6 +2340,20 @@ export const pagesNl: PageMessages = {
     'De overheid kijkt de schuldvordering na uiterlijk op {day}; daarna beginnen haar 60 dagen om te betalen.',
   'publicContract.badCheck':
     'Een aparte termijn voor het nazicht kan alleen bij een betalingstermijn van 60 dagen.',
+  'publicContract.field.buyer': 'Soort opdrachtgever',
+  'publicContract.buyer.unknown': 'Niet vastgelegd',
+  'publicContract.buyer.authority': 'Overheid, zoals een gemeente of de Staat',
+  'publicContract.buyer.undertaking': 'Overheidsbedrijf in water, energie, vervoer of postdiensten',
+  'publicContract.buyer.exempt':
+    'Bedrijf met bijzondere of exclusieve rechten in die sectoren, of een overheidsbedrijf buiten zijn openbare dienst',
+  'publicContract.buyerMissing':
+    'Kies de soort opdrachtgever: voor sommige opdrachtgevers in water, energie, vervoer en postdiensten geldt een deel van het koninklijk besluit van 14 januari 2013 niet (art. 6).',
+  'publicContract.undertaking':
+    'Voor een overheidsbedrijf in water, energie, vervoer of postdiensten gelden de regels van het koninklijk besluit van 14 januari 2013 over vorderingen, betaling en rente niet (art. 6, § 4). De betaaldagen hieronder tellen alleen als je opdrachtdocumenten ze bepalen. Zonder afspraak moet er betaald worden binnen 30 dagen na ontvangst van de factuur; daarna zijn rente en € 40 verschuldigd (wet van 2 augustus 2002, art. 4 tot 6).',
+  'publicContract.exemptBuyer':
+    'Voor deze opdrachtgever geldt het koninklijk besluit van 14 januari 2013 niet vanzelf, behalve enkele regels over wijzigingen, onderaannemers en het verbreken van de opdracht (art. 6, § 1, 7°, en § 2). De termijnen hieronder tellen alleen als je opdrachtdocumenten ze bepalen. Zonder afspraak moet er betaald worden binnen 30 dagen na ontvangst van de factuur; daarna zijn rente en € 40 verschuldigd (wet van 2 augustus 2002, art. 4 tot 6).',
+  'publicContract.siteUndertaking':
+    'Voor deze opdrachtgever tellen de betaaldagen hier alleen als de opdrachtdocumenten ze bepalen; vraag het aan het kantoor.',
   'publicContract.siteNoDecree':
     'Het koninklijk besluit van 14 januari 2013 geldt niet vanzelf voor deze opdracht. De termijnen hier tellen alleen als de opdrachtdocumenten ze bepalen; vraag het aan het kantoor.',
   'publicContract.postBy':

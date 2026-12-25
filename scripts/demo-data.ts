@@ -1458,6 +1458,7 @@ async function schoolOrder(): Promise<void> {
   await api('admin', 'PUT', `/projects/${projectIds.school}/public-contract`, {
     version: 0,
     authority: text.town,
+    buyer: 'authority',
     guaranteeBasisPoints: 500,
     warrantyMonths: 12,
     processingDays: 30,
@@ -1547,6 +1548,7 @@ async function publicContract(): Promise<void> {
     version: 0,
     authority: text.town,
     reference: 'SYNTH-PUB-2026-01',
+    buyer: 'authority',
     guaranteeBasisPoints: 500,
     warrantyMonths: 12,
     processingDays: 30,

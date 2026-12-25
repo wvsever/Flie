@@ -17,6 +17,7 @@ const FOUND: SitePublicContract = {
     provisionalOn: null,
     finalOn: null,
     verificationDays: null,
+    buyer: 'authority',
     decree: 'yes',
   },
   claims: [
@@ -54,6 +55,16 @@ describe('SitePublicContractCard (BC25)', () => {
   afterEach(() => {
     http.verify();
     fixture.destroy();
+  });
+
+  it('says when the payment days are not the decree’s own', async () => {
+    fixture.componentRef.setInput('projectId', 'p1');
+    fixture.detectChanges();
+    const { contract } = FOUND;
+    http.expectOne(PATH).flush({ ...FOUND, contract: { ...contract, buyer: 'undertaking' } });
+    await settle(fixture);
+    expect(text()).toContain('the payment days here count only if the contract documents set them');
+    expect(text()).not.toContain('art. 69');
   });
 
   it('shows the acceptance and claim days', async () => {

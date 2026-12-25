@@ -49,4 +49,4 @@ Accepted by the agent within the ticket. Migration `0272_tender_sector.sql`. A s
 - **Own debts and recognition:** outside a public authority the exclusion for debts is a choice of the buyer (art. 151, § 1), and the article on recognition does not cover private companies with special or exclusive rights (decree of 18 June 2017, art. 71, § 5).
 - The letters name the decree that applies.
 
-Not built: defence, whose texts are not saved; a warning on the public works contract that most execution rules do not cover those same buyers. For all sectors: from €5,404,000 the authority sends its reasons whatever the award, but how that works for a small lot is not settled, so Flie still shows a day to ask by.
+Not built: defence, whose texts are not saved. The public works contract says since the same day which execution rules do not cover such a buyer ([ADR 0082, amendment](0082-public-works-contracts.md#amendment-25-december-2026-the-kind-of-buyer)). For all sectors: from €5,404,000 the authority sends its reasons whatever the award, but how that works for a small lot is not settled, so Flie still shows a day to ask by.

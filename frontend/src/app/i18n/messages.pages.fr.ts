@@ -2174,6 +2174,8 @@ export const pagesFr: PageMessages = {
   'publicEvents.intro':
     'Notez ce qui coûte du temps ou de l’argent, ou ce que l’autorité vous reproche. Flie indique jusqu’à quand le signaler et prépare la lettre. Vous la vérifiez et l’envoyez vous-même. Ne nommez personne.',
   'publicEvents.none': 'Rien de noté.',
+  'publicEvents.exemptBuyer':
+    'Pour cet acheteur, l’arrêté royal du 14 janvier 2013 ne s’applique pas d’office (art. 6, § 1er, 7°) : les délais ci-dessous ne valent que si vos documents du marché le prévoient.',
   'publicEvents.belowDecree':
     'La valeur estimée est inférieure à 30 000 €. L’arrêté royal du 14 janvier 2013 ne s’applique alors pas d’office : les délais ci-dessous ne valent que si vos documents du marché le prévoient.',
   'publicEvents.add': 'Noter un événement',
@@ -2358,6 +2360,21 @@ export const pagesFr: PageMessages = {
     'L’autorité vérifie la déclaration de créance au plus tard le {day} ; ensuite commencent ses 60 jours de paiement.',
   'publicContract.badCheck':
     'Un délai de vérification distinct n’est possible qu’avec un délai de paiement de 60 jours.',
+  'publicContract.field.buyer': 'Type d’acheteur',
+  'publicContract.buyer.unknown': 'Non enregistré',
+  'publicContract.buyer.authority': 'Autorité publique, comme une commune ou l’État',
+  'publicContract.buyer.undertaking':
+    'Entreprise publique dans l’eau, l’énergie, les transports ou les services postaux',
+  'publicContract.buyer.exempt':
+    'Entreprise avec des droits spéciaux ou exclusifs dans ces secteurs, ou entreprise publique hors de son service public',
+  'publicContract.buyerMissing':
+    'Choisissez le type d’acheteur : pour certains acheteurs de l’eau, de l’énergie, des transports et des services postaux, une partie de l’arrêté royal du 14 janvier 2013 ne s’applique pas (art. 6).',
+  'publicContract.undertaking':
+    'Pour une entreprise publique dans l’eau, l’énergie, les transports ou les services postaux, les règles de l’arrêté royal du 14 janvier 2013 sur les créances, le paiement et les intérêts ne s’appliquent pas (art. 6, § 4). Les jours de paiement ci-dessous ne comptent que si vos documents du marché les prévoient. Sans accord, le paiement est dû dans les 30 jours de la réception de la facture ; ensuite, des intérêts et 40 € sont dus (loi du 2 août 2002, art. 4 à 6).',
+  'publicContract.exemptBuyer':
+    'Pour cet acheteur, l’arrêté royal du 14 janvier 2013 ne s’applique pas d’office, sauf quelques règles sur les modifications, les sous-traitants et la résiliation du marché (art. 6, § 1er, 7°, et § 2). Les délais ci-dessous ne comptent que si vos documents du marché les prévoient. Sans accord, le paiement est dû dans les 30 jours de la réception de la facture ; ensuite, des intérêts et 40 € sont dus (loi du 2 août 2002, art. 4 à 6).',
+  'publicContract.siteUndertaking':
+    'Pour cet acheteur, les jours de paiement ici ne comptent que si les documents du marché les prévoient ; demandez au bureau.',
   'publicContract.siteNoDecree':
     'L’arrêté royal du 14 janvier 2013 ne s’applique pas d’office à ce marché. Les délais ici ne comptent que si les documents du marché les prévoient ; demandez au bureau.',
   'publicContract.postBy':

@@ -2110,6 +2110,8 @@ export const pagesEn = {
   'publicEvents.intro':
     'Record what costs time or money, or what the authority holds against you. Flie shows until when to report it and drafts the letter. You check and send it yourself. Don’t name people.',
   'publicEvents.none': 'Nothing recorded.',
+  'publicEvents.exemptBuyer':
+    'For this buyer the royal decree of 14 January 2013 does not apply by itself (art. 6, § 1, 7°): the periods below hold only if your contract documents say so.',
   'publicEvents.belowDecree':
     'The estimated value is below €30,000. The royal decree of 14 January 2013 then does not apply by itself: the periods below hold only if your contract documents say so.',
   'publicEvents.add': 'Record an event',
@@ -2289,6 +2291,21 @@ export const pagesEn = {
     'The authority checks the claim by {day}; then its 60 days to pay begin.',
   'publicContract.badCheck':
     'A separate checking period only goes with a payment period of 60 days.',
+  'publicContract.field.buyer': 'Kind of buyer',
+  'publicContract.buyer.unknown': 'Not recorded',
+  'publicContract.buyer.authority': 'Public authority, such as a municipality or the State',
+  'publicContract.buyer.undertaking':
+    'Public undertaking in water, energy, transport or postal services',
+  'publicContract.buyer.exempt':
+    'Company with special or exclusive rights in those sectors, or a public undertaking outside its public service',
+  'publicContract.buyerMissing':
+    'Choose the kind of buyer: for some buyers in water, energy, transport and postal services, part of the royal decree of 14 January 2013 does not apply (art. 6).',
+  'publicContract.undertaking':
+    'For a public undertaking in water, energy, transport or postal services, the rules of the royal decree of 14 January 2013 on claims, payment and interest do not apply (art. 6, § 4). The payment days below count only if your contract documents set them. Without an agreement, payment is due within 30 days of receiving the invoice; after that interest and €40 are due (Act of 2 August 2002, arts. 4 to 6).',
+  'publicContract.exemptBuyer':
+    'For this buyer the royal decree of 14 January 2013 does not apply by itself, except for some rules on changes, subcontractors and ending the contract (art. 6, § 1, 7°, and § 2). The periods below count only if your contract documents set them. Without an agreement, payment is due within 30 days of receiving the invoice; after that interest and €40 are due (Act of 2 August 2002, arts. 4 to 6).',
+  'publicContract.siteUndertaking':
+    'For this buyer the payment days here count only if the contract documents set them; ask the office.',
   'publicContract.siteNoDecree':
     'The royal decree of 14 January 2013 does not apply to this contract by itself. The periods here count only if the contract documents set them; ask the office.',
   'publicContract.postBy':

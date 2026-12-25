@@ -39,6 +39,7 @@ const CONTRACT: PublicContract = {
   concludedOn: null,
   guaranteePostedOn: null,
   verificationDays: null,
+  buyer: 'authority',
   version: 3,
 };
 const today = localToday('Europe/Brussels');
@@ -176,6 +177,7 @@ describe('ProjectPublicContract (BC25)', () => {
       concludedOn: null,
       guaranteePostedOn: null,
       verificationDays: null,
+      buyer: 'unknown',
     });
     put.flush({});
     await settle(fixture);
@@ -201,6 +203,39 @@ describe('ProjectPublicContract (BC25)', () => {
     expect(text('[data-terms]')).not.toContain('(art. 27)');
     expect(text('[data-claim]')).toContain('Late by (days): 1.');
     expect(text('[data-claim]')).not.toContain('art. 69');
+  });
+
+  it('leaves out the rules that do not cover a buyer in the special sectors', async () => {
+    await open({ ...CONTRACT, buyer: 'undertaking' }, [PAID_LATE]);
+    expect(text('[data-terms]')).toContain('on claims, payment and interest do not apply');
+    expect(text('[data-terms]')).toContain('within 30 days after the contract is concluded');
+    expect(text('[data-claim]')).toContain('Late by (days): ');
+    expect(text('[data-claim]')).not.toContain('art. 69');
+  });
+
+  it('names the separate checking period only where art. 9 applies', async () => {
+    await open({ ...CONTRACT, buyer: 'undertaking', processingDays: 60 });
+    expect(text('[data-terms]')).not.toContain('recognised for health care');
+  });
+
+  it('says when nearly the whole decree does not apply, and asks for the kind of buyer', async () => {
+    await open({ ...CONTRACT, buyer: 'exempt' }, [PAID_LATE]);
+    expect(text('[data-terms]')).toContain('does not apply by itself, except for some rules');
+    expect(text('[data-terms]')).not.toContain('within 30 days after the contract is concluded');
+    expect(text('[data-claim]')).not.toContain('art. 69');
+    button('Change the terms').click();
+    await settle(fixture);
+    const select = root().querySelector<HTMLSelectElement>('[name="buyer"]');
+    if (select === null) throw new Error('no field');
+    select.value = 'unknown';
+    select.dispatchEvent(new Event('change'));
+    await submit();
+    const put = http.expectOne({ method: 'PUT', url: PATH });
+    expect(put.request.body).toMatchObject({ buyer: 'unknown' });
+    put.flush({});
+    await settle(fixture);
+    await answer({ ...CONTRACT, buyer: 'unknown' }, []);
+    expect(text('[data-terms]')).toContain('Choose the kind of buyer');
   });
 
   it('names the days to post the guarantee and to release it', async () => {

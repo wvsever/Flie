@@ -39,7 +39,7 @@ export function claimLines(
   term: PaymentTerm,
   today: string,
   i18n: I18n,
-  /** False when the estimate says that the decree, and so its art. 69, does not apply. */
+  /** False when the estimate or the buyer says that the decree's art. 69 does not apply. */
   decree = true,
 ): { readonly lines: readonly string[]; readonly late: boolean } {
   const day = (date: string): string => i18n.formatLocalDate(date);

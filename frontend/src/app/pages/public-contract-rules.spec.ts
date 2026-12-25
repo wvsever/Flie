@@ -3,6 +3,7 @@ import {
   addMonths,
   claimPeriods,
   decreeApplies,
+  type Buyer,
   eInvoice,
   guaranteeOf,
   postBy,
@@ -96,9 +97,15 @@ describe('claimPeriods', () => {
 
 describe('decreeApplies', () => {
   it('needs an estimate of €30,000 (art. 5)', () => {
-    expect(decreeApplies(2_999_999)).toBe('no');
-    expect(decreeApplies(3_000_000)).toBe('yes');
-    expect(decreeApplies(null)).toBe('unknown');
+    const of = (estimatedValueCents: number | null, buyer: Buyer = 'authority') =>
+      decreeApplies({ estimatedValueCents, buyer });
+    expect(of(2_999_999)).toBe('no');
+    expect(of(3_000_000)).toBe('yes');
+    expect(of(null)).toBe('unknown');
+    // Art. 6: a public undertaking keeps the decree but its payment rules; an exempt buyer does not.
+    expect(of(3_000_000, 'undertaking')).toBe('yes');
+    expect(of(3_000_000, 'exempt')).toBe('no');
+    expect(of(null, 'exempt')).toBe('no');
   });
 });
 
