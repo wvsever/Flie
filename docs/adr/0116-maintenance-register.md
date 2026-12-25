@@ -26,7 +26,7 @@ A customer address of its own, which would duplicate sites; an official certific
 
 ## Consequences
 
-A worker who did a visit is kept while the visit is, like a worker with other kept records. Not built: reminders by e-mail or on the Overview, attached certificates, the relative leak loss, and the Brussels and Walloon boiler rules. For a specialist: who the operator of a private home's heat pump is, how VLAREL, which still cites Regulation (EU) 517/2014, reads beside 2024/573, and the keeping period. The Dutch and French texts need a native speaker's review.
+A worker who did a visit is kept while the visit is, like a worker with other kept records. Not built: reminders by e-mail, attached certificates, the relative leak loss, and the Brussels and Walloon boiler rules. For a specialist: who the operator of a private home's heat pump is, how VLAREL, which still cites Regulation (EU) 517/2014, reads beside 2024/573, and the keeping period. The Dutch and French texts need a native speaker's review.
 
 *24 December 2026:* the technician's page is a company choice of its own ([ADR 0176](0176-technicians-job-page.md)). An order made from an appliance is linked to it.
 
@@ -42,3 +42,7 @@ Accepted by the agent for [BC57](../belgian-construction/bc57.md). No migration.
 - **Wallonia stays unknown,** for boilers and for cooling: its texts could not be read.
 
 Evidence: [EV-7b0e2c41-5d3f-4a86-9c1e-28f6d7a4b935](../evidence/ev-7b0e2c41-5d3f-4a86-9c1e-28f6d7a4b935.md).
+
+## Amendment, 25 December 2026: maintenance on the Overview
+
+While `maintenanceRegister` is on and holds appliances, the Overview says how many jobs have a last day within 30 days or passed, and the first of those days. The server returns only the number of appliances; the browser then reads the register and the sites and works the days out with the same rules as the Maintenance page. Appliances whose next day is unknown are left out of the line; the page lists them. The thirty days are a choice, not a legal period. Not built: a reminder by e-mail, because the server doesn't know the regional rules.

@@ -461,6 +461,70 @@ describe('OfficeReminder', () => {
     expect(page.text()).toContain('Inspection: something is due by');
   });
 
+  it('names the last day to answer a claim, and the maintenance to plan (BC82, BC57)', async () => {
+    const none = { lateInvoices: 0, quotationsToAsk: 0, supplierInvoicesDue: 0, claimDays: [] };
+    const boiler = (id: string, buildYear: number) => ({
+      id,
+      worksiteId: 'site-1',
+      kind: 'boiler',
+      label: id,
+      fuel: 'gas',
+      powerWatts: 24_000,
+      buildYear,
+      endedOn: null,
+      visits: [{ id: `${id}-v`, kind: 'full-service', doneOn: shiftDays(TODAY, -900) }],
+    });
+    const page = await render(
+      OfficeReminder,
+      [
+        '/office-reminders',
+        {
+          ...none,
+          inspectionDay: null,
+          undeclaredHolds: [shiftDays(TODAY, -40)],
+          maintainedAppliances: 2,
+        },
+      ],
+      [
+        '/maintained-appliances',
+        { enabled: true, appliances: [boiler('a', 2020), boiler('b', 2020)] },
+      ],
+      ['/worksites', { worksites: [{ id: 'site-1', region: 'flanders' }] }],
+    );
+    expect(page.text()).toContain('declare what you owe after a creditor’s claim was');
+    expect(page.root.querySelector('a[href="/payment-holds"]')).not.toBeNull();
+    expect(page.text()).toContain('Maintenance: 2 jobs to do, the first by');
+    expect(page.root.querySelector('a[href="/maintenance"]')).not.toBeNull();
+  });
+
+  it('says when the plan asks for more toilets on a site (BC80)', async () => {
+    const site = (id: string, workers: number) => ({
+      worksiteId: id,
+      worksiteLabel: `Site ${id}`,
+      others: 6,
+      planned: [
+        { date: TODAY, workers: 4 },
+        { date: shiftDays(TODAY, 3), workers },
+      ],
+    });
+    const page = await render(OfficeReminder, [
+      '/office-reminders',
+      {
+        lateInvoices: 0,
+        quotationsToAsk: 0,
+        supplierInvoicesDue: 0,
+        claimDays: [],
+        inspectionDay: null,
+        // 10 people today: 1 toilet and 1 urinal; 11 need a second urinal.
+        plannedSites: [site('a', 5), site('b', 4)],
+      },
+    ]);
+    expect(page.text()).toContain('Site a: 11 people planned together on');
+    expect(page.text()).toContain('toilets 1, urinals 2');
+    expect(page.root.querySelector('a[href="/sites/a/facilities"]')).not.toBeNull();
+    expect(page.text()).not.toContain('Site b');
+  });
+
   it('asks who files the return for pumped water (BC88)', async () => {
     const page = await render(OfficeReminder, [
       '/office-reminders',
@@ -507,6 +571,7 @@ describe('OfficeReminder', () => {
         productsToComplete: 2,
         trainingsEnding: 1,
         certificatesEnding: 2,
+        assessmentsToReview: [{ worksiteId: 's8', worksiteLabel: 'Site 8', count: 1 }],
         pollution: [{ worksiteId: 's9', worksiteLabel: 'Site 9', happenedOn: '2026-01-31' }],
         invoicesNotSent: 1,
         asbestosNotices: [
@@ -537,6 +602,7 @@ describe('OfficeReminder', () => {
       '/dossier',
       '/dossier',
       '/hazardous-products',
+      '/sites/s8',
       ...[0, 1, 2, 3, 4].map((index) => `/sites/s${String(index)}`),
       '/sites',
       '/sites/s0',
@@ -557,6 +623,7 @@ describe('OfficeReminder', () => {
     expect(text).toContain('1 worker whose diisocyanate training ends soon');
     expect(text).toContain('Site 9: pollution we caused on 31 Jan 2026');
     expect(text).toContain('1 invoice was refused by the Peppol provider');
+    expect(text).toContain('Site 8: 1 risk assessment to look at again');
     expect(text).toContain('2 other safety certificates of workers end soon');
     expect(text).toContain('2 hazardous products in use without a safety data sheet');
     expect(text).toContain('Site 0: 2 waste removals without a receipt');

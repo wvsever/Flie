@@ -1,0 +1,897 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6bc764f59b4e9498cc04f9cd",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "1ebbec2eb146c8b1edb066d7ae1bc61ed90dad44",
+  "startedAt": "2026-12-25T08:44:27Z",
+  "completedAt": "2026-12-25T08:44:27Z",
+  "assigned": [
+    "lk-09ea4aa7-ed48-443a-baf9-a782fb419b48",
+    "lk-18dc1643-adc0-430d-93fb-4587b50b8433",
+    "lk-1cc7208b-0c66-46c5-bc27-59950387edfb",
+    "lk-2f057a14-ad03-4f80-b323-e5e89264c686",
+    "lk-2fb046b9-1a83-4e02-8d54-e3c86deda756",
+    "lk-3459d0d1-d124-4857-805d-04dd4a606238",
+    "lk-3950e698-c1ff-4ffe-a7b8-105a0e7dbee4",
+    "lk-47e281fc-b2e5-4348-9642-409303d20271",
+    "lk-7acab53e-2b8d-4824-9529-89c8ae6429cc",
+    "lk-7fc5e6aa-a5bf-4925-9560-022e08ed2b41",
+    "lk-8141dc2e-5450-4b7b-8cd9-d7a557e5002e",
+    "lk-9357d3ca-2b90-4708-91bf-53b088598a04",
+    "lk-97593bd2-9af9-49e3-bf11-6beece4b87f2",
+    "lk-9e7a2713-91dc-49d1-9ddb-e3ac19d1d7f6",
+    "lk-ab684187-6a0b-48b5-92cd-5d4a9dcb9706",
+    "lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a",
+    "lk-b7e9922c-5de7-4561-9b7e-e2c4971e4e7e",
+    "lk-b901365a-3103-4107-96ce-9992eaeef073",
+    "lk-bafa4bb9-15fd-487e-9d5b-351d96a5b223",
+    "lk-cd79b01a-eebc-4ca1-b72f-0ef742478cc3",
+    "lk-cec2af33-1c11-45e4-83af-264f20578303",
+    "lk-d006e1f0-21d3-4a9e-bbf7-74e72565deb3",
+    "lk-d1e6c969-e8e8-4461-8b9c-0a19970c4f5c",
+    "lk-f92d8b83-3c98-41ee-936f-969d4a4e7028",
+    "lk-fa344047-8c42-4ad1-bc48-c5dbccc83ae7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-09ea4aa7-ed48-443a-baf9-a782fb419b48",
+      "inputSha256": "a6011b52952f3e1fc49cc424f798ce169a99e4e4a7ea57102e2a8ad8c45ce0fb",
+      "outputSha256": "9fbb330d04b1e4c25c620048db0c364198a07f2028e796c3fe2b71f3df262a8b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2025-12-01. Art. 7 § 2 applies since 2 October 2023, but two statements rest on the form version of 1 December 2025, so the later date is taken.",
+          "resolutionEvidence": ["p-3ed50eab1dbd29b558e4d7ac", "p-79831a29e6baba146fb84b03"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ed50eab1dbd29b558e4d7ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-18dc1643-adc0-430d-93fb-4587b50b8433",
+      "inputSha256": "cd4cea20ab3947426e5b6b66e032a2707058b5e2f96f6faed6914164cc649fc6",
+      "outputSha256": "0d9ad0cf3463eac2994f184803377a6ad5479161dcb9725c3dbd80674ea82f8f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2025-01-07. Art. 6 has two starts under Art. 22: 2 October 2023 in general and 7 January 2025 for public domain; the later one is taken.",
+          "resolutionEvidence": ["p-79831a29e6baba146fb84b03", "p-4d314f3b8558fb42708b064a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1cc7208b-0c66-46c5-bc27-59950387edfb",
+      "inputSha256": "0a763d6ab7b9e30c0c982794799c3817193f348f06b834b11fc66f1c2e811c8e",
+      "outputSha256": "3310046bc6acfe0880e0774482cb20e6d507e2462f3b94987129211ebf7d3e65",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2026-11-03. Addenda R53A and R53B stand in the version of annex 2 of 3 November 2026.",
+          "resolutionEvidence": ["p-cd3b0dc342eb58dc77ccffc2", "p-9866069a63e559d5b7a456a5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cd3b0dc342eb58dc77ccffc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9866069a63e559d5b7a456a5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2f057a14-ad03-4f80-b323-e5e89264c686",
+      "inputSha256": "38477f2c8a11f307405b2c948485b9361cb03058fa9b007a29a8ed7940812d52",
+      "outputSha256": "65377072795e4437e74be162f5b586e67d1e769dcfd331ec0a9c3994ecde2fc4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2026-11-03. Question 12 of addendum R53B stands in the version of annex 2 of 3 November 2026; the rubric it repeats is dated separately.",
+          "resolutionEvidence": ["p-bf41269b50a6c999837ff4ac"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bf41269b50a6c999837ff4ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2fb046b9-1a83-4e02-8d54-e3c86deda756",
+      "inputSha256": "cdadeea6b66f71b7728bf65059c9c41e242cb0870a0a610442b96278ff895d6c",
+      "outputSha256": "e7e8d7a75f74d00e0d67f702d54e4f5debad27caf8cd1ef81d1a6a81cded0eee",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2016-03-01. Entry into force of the LEZ Decree is set by Art. 9 of the Government Decree of 26 February 2016; Arts. 3 and 4 are unchanged since.",
+          "resolutionEvidence": [
+            "p-73690381e41ae8e949c5f69c",
+            "p-c325ce9e30cd4611c43da583",
+            "p-223bde785245491726227446",
+            "p-d3541c15746e7eaee55773c6",
+            "p-59f85e62fc8bb49fa3f0fa66"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73690381e41ae8e949c5f69c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c325ce9e30cd4611c43da583",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223bde785245491726227446",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3541c15746e7eaee55773c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59f85e62fc8bb49fa3f0fa66",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3459d0d1-d124-4857-805d-04dd4a606238",
+      "inputSha256": "a9ad8e4b19d954164f4921856d49bbba38ca598d6542e1abd40f1dc01c41e136",
+      "outputSha256": "2a1f9f0c2dde4d698f8064e8285823cd9402b6fd38fb78a29c718b0e36da6ec4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2026-11-03. The filling-in definitions of addendum R53B stand in the version of annex 2 of 3 November 2026.",
+          "resolutionEvidence": ["p-ad48a4af4c997e9ac0b3dca8", "p-4c1f84f6cbdfd12e5ce64fdd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c1f84f6cbdfd12e5ce64fdd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3950e698-c1ff-4ffe-a7b8-105a0e7dbee4",
+      "inputSha256": "10d5207f00ea547bc6d56c13ab26865577e8815a75266fbab1f03b51d1e5f220",
+      "outputSha256": "baf52425bc81795452fe83c4fa383b6dfaf54e54917ee229d223edf0f0e1db0a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2024-05-16. In force on publication (Art. 3); the Codex starts the articles on 16 May 2024.",
+          "resolutionEvidence": [
+            "p-47047d7638a6f757253f78fa",
+            "p-ac52739bd3a3f411b4e55eb5",
+            "p-69a8bec4e52f5a1823927523"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47047d7638a6f757253f78fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac52739bd3a3f411b4e55eb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69a8bec4e52f5a1823927523",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-47e281fc-b2e5-4348-9642-409303d20271",
+      "inputSha256": "4c91391264142293720aa613e9f51150b5d9a05c7a47de65da8505c84d3f1607",
+      "outputSha256": "a3746e4a1702f6c784337c6f244f1639ce4c257a237d4781c94a1ae30e6522bb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2025-12-15. Art. 2 is archived only in the version of 15 December 2025; §§ 3 to 6 are probably older, so the date is on the late side.",
+          "resolutionEvidence": [
+            "p-cbb1937937a4eed606065065",
+            "p-d767e9a6244b9658522eeb43",
+            "p-b399e5b695586432182a0f88",
+            "p-761ac3c954463815e1dbd353"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cbb1937937a4eed606065065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d767e9a6244b9658522eeb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b399e5b695586432182a0f88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-761ac3c954463815e1dbd353",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7acab53e-2b8d-4824-9529-89c8ae6429cc",
+      "inputSha256": "2254e9379c828287ffa9c088df2d6eb22ce2003cc6c262d9ce917ffe5a5017a6",
+      "outputSha256": "2a80b13e5c06be75217a8b3162d286397901e4998fa8b335b511631e1057a344",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2026-11-03. Question 6 of addendum R53B and its question list stand in the version of annex 2 of 3 November 2026.",
+          "resolutionEvidence": ["p-4c1f84f6cbdfd12e5ce64fdd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c1f84f6cbdfd12e5ce64fdd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7fc5e6aa-a5bf-4925-9560-022e08ed2b41",
+      "inputSha256": "2fc976ff29e06ada8621ce27d79957aad1a900301864b60022aef94ff128c602",
+      "outputSha256": "6106b42b4691af71dc43c7ceb208ccdb68175cf40dd5858ab7d5b77ec61bb0f1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2025-12-15. Art. 3 on permits and day passes was replaced from 15 December 2025; the day-pass definition dates from 27 April 2024.",
+          "resolutionEvidence": ["p-e47db4874232a40449dc291f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e47db4874232a40449dc291f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8141dc2e-5450-4b7b-8cd9-d7a557e5002e",
+      "inputSha256": "ebc49e34e3b68f102f76f8f1aa750bc6142375e4c79fc247a6aa775e73f87d7b",
+      "outputSha256": "edca7107ca7bfd91e5da51e75180dbfc7324b320c75d6c17302d508d3ca7acd0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2026-11-03. Question 15 of addendum R53B with its flow limits stands in the version of annex 2 of 3 November 2026.",
+          "resolutionEvidence": ["p-1f971b702be55614b33177a4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f971b702be55614b33177a4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9357d3ca-2b90-4708-91bf-53b088598a04",
+      "inputSha256": "6b763c0917f54ae43905402fcf51b131ad317c57f2915f8ed45093c72790d2c9",
+      "outputSha256": "850eeafa373a49d92ca2460911fc5095d826549433e71d3b6d2a7358ab548f2d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2025-12-01. Addendum B25a in the version of annex 2 of 1 December 2025; Art. 8 of the Ministerial Decree of 21 November 2025 keeps earlier applications under the old forms.",
+          "resolutionEvidence": [
+            "p-9f4c4da3c6656edeb33363b6",
+            "p-740e8953309035019e1cdb5e",
+            "p-ae27f9f84c4f58008ac03cef"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f4c4da3c6656edeb33363b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-740e8953309035019e1cdb5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae27f9f84c4f58008ac03cef",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-97593bd2-9af9-49e3-bf11-6beece4b87f2",
+      "inputSha256": "8dd489a61ecc00388541d0fb2d180bb0d6f4e11ba3f8a798c507546efc0f2cb8",
+      "outputSha256": "0f77d6486342c4740e7246d8877748f68456c58c5ba33a17bd61815f1c59090c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2026-11-03. Questions 9 and 10 of addendum R53B stand in the version of annex 2 of 3 November 2026.",
+          "resolutionEvidence": ["p-bf41269b50a6c999837ff4ac"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bf41269b50a6c999837ff4ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9e7a2713-91dc-49d1-9ddb-e3ac19d1d7f6",
+      "inputSha256": "d644279d8831f1e67e59eeb9a2bf0f2404047f0422073c53f63450338fccd881",
+      "outputSha256": "d06bddf3f0d9b54ef8f2f4cdbdf52c577c03021c8343db366568c5477925e461",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2025-12-15. Art. 4 dates from 16 May 2024, but the record also relies on the vehicle list of Art. 2 § 1 in its wording of 15 December 2025.",
+          "resolutionEvidence": [
+            "p-15e4740546e5c1f9ca6237d2",
+            "p-b6f2c08f8db2b3ab8b7bdbf2",
+            "p-8ba5cb54f1aefbb5994d439f",
+            "p-b2f13618310c782b7103aa1e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15e4740546e5c1f9ca6237d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ba5cb54f1aefbb5994d439f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2f13618310c782b7103aa1e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ab684187-6a0b-48b5-92cd-5d4a9dcb9706",
+      "inputSha256": "b32019bedee6321c4857da6945934085a09a29fa7caa5aa7a56a623cb21440b5",
+      "outputSha256": "4135d95587df2ccf199cd191b8747222f4e73ed5f1afffc24b4c8b9f66891177",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2026-07-01. Rules in versions of 1 January 2026, but the quoted definition of apartment building in Art. 1.2 is only archived from 1 July 2026.",
+          "resolutionEvidence": [
+            "p-e39156c5bd160310b87cdaa9",
+            "p-35edb1bf69889c5331b2f853",
+            "p-73cea6099c65273d8e6d19a3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e39156c5bd160310b87cdaa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35edb1bf69889c5331b2f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73cea6099c65273d8e6d19a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a",
+      "inputSha256": "2317450d5c0f100c8e952edc14fa4395ef09f8602a87981c7fd35dda3a1f3cf1",
+      "outputSha256": "374d42dc55fe900496ef12f1af93aab557c3e6317d600db72e35da5cdaade5a7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2025-12-15. The access stages without an end date stand in Art. 2 § 1 as replaced from 15 December 2025; the 1 January 2020 in the text is the stage, not this wording.",
+          "resolutionEvidence": [
+            "p-875dde69904fed4a8a2a2d9b",
+            "p-15e4740546e5c1f9ca6237d2",
+            "p-3e56d708183beb457290c35a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-875dde69904fed4a8a2a2d9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e4740546e5c1f9ca6237d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e56d708183beb457290c35a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b7e9922c-5de7-4561-9b7e-e2c4971e4e7e",
+      "inputSha256": "5df86d8c8e5c2ff05a569a4298202b18707c19958dfc71fc5da1088f3cd3eba5",
+      "outputSha256": "861a133493317a233a07d59f6975eb0433da8073dd646e11f6d22af4ea9b971a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2024-07-20. Art. 10 §§ 9 and 10 in the Codex version of 20 July 2024; Art. 7 of the implementing decree is older (1 November 2019).",
+          "resolutionEvidence": ["p-2c1b230953c6cefdba5517cf", "p-061acbff686547b88f981c82"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c1b230953c6cefdba5517cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-061acbff686547b88f981c82",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b901365a-3103-4107-96ce-9992eaeef073",
+      "inputSha256": "8e71feed330332107ec235b512d204f061edb2b31a015ead6c5e505029bc0233",
+      "outputSha256": "3102926b0778a0e4b9218f87701f8a80f2cd2b2cc32fd4b3c55b40a948ba6743",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2026-10-10. Arts. 5.49, 5.51 and 5.52 in the versions of 10 October 2026, confirmed by the transitional Art. 20 of the Decree of 4 September 2026.",
+          "resolutionEvidence": [
+            "p-9d637a185824b0143cf0c75f",
+            "p-acb582ff4037c2ca3df403d2",
+            "p-429e2602aec6ba7f0bd51c67"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d637a185824b0143cf0c75f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acb582ff4037c2ca3df403d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-429e2602aec6ba7f0bd51c67",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-bafa4bb9-15fd-487e-9d5b-351d96a5b223",
+      "inputSha256": "94d3675b956df31de168e80110674d93b0a1ffdf2ed04b73d35d5b83ec8dfb25",
+      "outputSha256": "2696057b874cb6c77fad7119701389052411bf2627678020452a2b43d05b05b0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2025-12-15. The amending decree sets its own start in Art. 4: 15 December 2025.",
+          "resolutionEvidence": ["p-b310428ff76e687f962ed399"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b310428ff76e687f962ed399",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-cd79b01a-eebc-4ca1-b72f-0ef742478cc3",
+      "inputSha256": "38a4b17c4adc448fde14e2fd7971eb201b97d1ee6e848a182c4385aca59a51bb",
+      "outputSha256": "6406f21d4dbd1f431d092f6d177e6eb34e1e1f83be58354136d00c06111a52ab",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2025-12-15. The list of always-admitted vehicles stands in Art. 2 § 1, 4° as replaced from 15 December 2025.",
+          "resolutionEvidence": ["p-875dde69904fed4a8a2a2d9b", "p-15e4740546e5c1f9ca6237d2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-875dde69904fed4a8a2a2d9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e4740546e5c1f9ca6237d2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-cec2af33-1c11-45e4-83af-264f20578303",
+      "inputSha256": "e15a23d2997883116db029de836d23df40dee226da5e6c1d8e7e3582d6c2e1f7",
+      "outputSha256": "850e63d0a311ad9e491fc34717228e0d7c364f8fa377ea979eed5148acdb17fb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2019-11-01. Powers in Art. 8 date from 27 June 2019, the card rule in Art. 6 of the implementing decree from 1 November 2019; the later one is taken.",
+          "resolutionEvidence": [
+            "p-2d58f7b3e01a088992f86914",
+            "p-b95ba53ffddbffee49e0f5ba",
+            "p-b6a81cc7f5e079a56dabae4d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d58f7b3e01a088992f86914",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b95ba53ffddbffee49e0f5ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6a81cc7f5e079a56dabae4d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d006e1f0-21d3-4a9e-bbf7-74e72565deb3",
+      "inputSha256": "ea972f8fc0a894f7b4dc4d2f7d2cfd1749c42bd38cc110274b83cb62a3bf8b4f",
+      "outputSha256": "772fbddafe59b55789987f3d043dd8dad27ba9427ce15eaccc30c344ea96fdcc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2026-10-10. Art. 5.53 with the 12-month limit starts on 10 October 2026; Art. 20 of the amending decree keeps earlier applications under the old text.",
+          "resolutionEvidence": [
+            "p-89594eb7f6b7aa1a980a9fe8",
+            "p-1141bf3c0f7f27933d212429",
+            "p-acb582ff4037c2ca3df403d2",
+            "p-1d3d18feaef619b73658aef0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89594eb7f6b7aa1a980a9fe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1141bf3c0f7f27933d212429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acb582ff4037c2ca3df403d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d3d18feaef619b73658aef0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d1e6c969-e8e8-4461-8b9c-0a19970c4f5c",
+      "inputSha256": "e2e6345641043376f01c9fa1777b4381cbebed25873278c9f3f52f504ba81be1",
+      "outputSha256": "3453b9bb2d2a2b73ee67fba40b10772091525c17dad29d1643ea8f4b6c1433ab",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2026-11-03. Questions 13 and 14 of addendum R53B stand in the version of annex 2 of 3 November 2026.",
+          "resolutionEvidence": ["p-8ceb41955f3238539e2dced1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ceb41955f3238539e2dced1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f92d8b83-3c98-41ee-936f-969d4a4e7028",
+      "inputSha256": "9d1e1bdb19da9f2dbe2c451c7495e9d5eec30fb6b727097592c26eb488d9a674",
+      "outputSha256": "9926ede31e08d033d055461ddb37570789fbcc3fc58e2ad4a01aa036c58f66e0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2024-07-20. Art. 10 §§ 1, 2 and 7 stand in the Codex version of 20 July 2024; the act behind it is not archived.",
+          "resolutionEvidence": [
+            "p-6b9489f112a8dde2b7b1ee41",
+            "p-7d833016bfc686fb4829d0dd",
+            "p-3bd8258fc3e2556193a935c2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b9489f112a8dde2b7b1ee41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d833016bfc686fb4829d0dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3bd8258fc3e2556193a935c2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-fa344047-8c42-4ad1-bc48-c5dbccc83ae7",
+      "inputSha256": "d62fab0ff439cd92331708be2e08bdf134c3aa3abbf75b30aa56a61d1d6f00f3",
+      "outputSha256": "1f2a4c36aa0841bf3e7246a2777b77433ef214bad686ffe2e553cd1135184a53",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2024-07-20. Time limits of Art. 10 §§ 3 to 5 in the version of 20 July 2024; the presumption of Art. 8/1 dates from 27 June 2019.",
+          "resolutionEvidence": [
+            "p-5dcf20cb18fda82669261b15",
+            "p-d6142988315a3538cabfc89f",
+            "p-c96fa48ecd6e415249b1e167"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5dcf20cb18fda82669261b15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6142988315a3538cabfc89f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c96fa48ecd6e415249b1e167",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-7bf7c5b5-a0e9-4496-87a0-d0e45b53c9eb and validate.history fr-340a098d-5450-4da6-82bb-755385671cf8",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+}

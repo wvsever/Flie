@@ -1,0 +1,739 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-07ca18ba3fc0ef8496c19286",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "be6efde4e6906af6590863556d500dfc65443519",
+  "startedAt": "2026-12-25T08:30:38Z",
+  "completedAt": "2026-12-25T08:38:02Z",
+  "assigned": [
+    "lk-543c2d7f-43ca-46a1-9eb7-2d0abeafbb82",
+    "lk-594059e4-3e46-4f47-a442-169ed56ec68f",
+    "lk-65b5844b-7e18-45c1-96d5-7c91dc3fe2c1",
+    "lk-a20e0bcc-f28f-4382-961a-133198557bbd",
+    "lk-a89dab3c-4541-4595-8624-7d51518c6f44",
+    "lk-c31d4114-cce0-466c-b7dd-a759c315cf58",
+    "lk-d2a01470-0c92-4018-870b-32f6f757d15f",
+    "lk-d747507c-9bd9-4515-9ff9-ae5ab367f32f",
+    "lk-f51d4aae-173d-469a-9f58-68b2b561dcc1",
+    "lk-f614f379-7ba4-4fec-a9f3-a280855a309d",
+    "lk-f6491bee-c879-4e17-a4c8-298de71c1978",
+    "lk-f765182f-6f7b-4930-b588-161199192f4a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-543c2d7f-43ca-46a1-9eb7-2d0abeafbb82",
+      "inputSha256": "5e4a35a3f2e4bfbcf7b7db741fac8a42b238104dae4b1faecbb2497d4509d5c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 6.5.7.1 of the same chapter provides that for existing tanks (first filled before 1 August 1995) the chapter's prohibition/distance rules and construction and installation methods do not apply. That narrows what the certificate of art. 6.5.5.4 must show as 'voldoen aan de voorschriften van dit hoofdstuk' for such tanks. The record's statement stays literally correct but does not mention this transitional limit (stated separately in lk-48513488-4).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add a limitation: for existing tanks within art. 6.5.7.1 the chapter's prohibition/distance and construction/installation rules do not apply, which bounds the conformity the certificate must show; see lk-48513488.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf269740a315d1ba46418cc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f16aefaeada2b9395b98f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a430c144d87dbdee2cd50dd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78498d83e9de3a3fd789bb48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48ead7d927e1c88ddc1ddafc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a783767d004529cb8cfae335",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications of the amending decrees (only the Codex consolidation and the archived decree of 6 September 2024 were read)",
+        "VLAREL rules on recognition of technicians (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "5e4a35a3f2e4bfbcf7b7db741fac8a42b238104dae4b1faecbb2497d4509d5c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter 6.5 binds the operator of a private heating-oil installation serving a dwelling; for a construction company it is relevant context for heating and renovation work on clients' tanks, and binds the company itself only where it operates such an installation.",
+        "blind": false
+      },
+      "notes": "Verified against the archived Codex Vlaanderen text flemish-vlarem-ii-1995 and the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents: no later or future version) of art. 6.5.5.4 (third and fourth paragraphs as renumbered by art. 63 of the decree of 6 September 2024, also read: old third paragraph repealed, reference changed to art. 6.5.5.1, § 2, 8°), arts. 6.5.1.1, 6.5.5.1 and 6.5.7.1. Atomic, actor/trigger/timing correct; the leak-detection question is properly left unknown. Attested non-blind: the record's own limitations/lifecycle text names earlier initial reviews by sessions claude-w25-rev-a (this session name) and claude-w25-rev-b of package lp-5fed78d81b16cb4a460c9bd2 and states their SPLIT conclusion."
+    },
+    {
+      "propositionId": "lk-594059e4-3e46-4f47-a442-169ed56ec68f",
+      "inputSha256": "92604f2a057f4db0688d6ab8d55f0289342a7452ca683c769c4bfd4cb57e01ed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6518232bcec7a36ed158dfcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0690100b031bffcc5725bad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-613c0deed116cd01a5462207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c073426029fb4a785714986b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0029e68bef9e4282fe1655f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I classification list and sectoral chapters 5.6/5.17 (not read for these records)",
+        "Belgian Official Gazette publications of the amending decrees (only the Codex consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "92604f2a057f4db0688d6ab8d55f0289342a7452ca683c769c4bfd4cb57e01ed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a classified installation (for example a depot storing CLP-hazardous liquids above ground in tanks or drums) is the operator bound by art. 4.1.7.2; whether a given depot is classified was not checked.",
+        "blind": false
+      },
+      "notes": "Verified against the archived Codex Vlaanderen text flemish-vlarem-ii-1995 and the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents: no later or future version) of art. 4.1.7.2 § 2 and art. 3.2.3.3. Quantities, the 3° reduction and the 1°/2° combination uncertainty are stated faithfully; DEPENDS_ON lk-a89dab3c bound at its current digest. Attested non-blind: the record's own limitations/lifecycle text names earlier initial reviews by sessions claude-w25-rev-a (this session name) and claude-w25-rev-b of package lp-5fed78d81b16cb4a460c9bd2 and states their SPLIT conclusion.",
+      "dependencyDigests": {
+        "lk-a89dab3c-4541-4595-8624-7d51518c6f44": "c3691029d4cbf29ee8c76d53aca8f9ac8385f059af2b18941944436eb7720efd"
+      }
+    },
+    {
+      "propositionId": "lk-65b5844b-7e18-45c1-96d5-7c91dc3fe2c1",
+      "inputSha256": "102b5bbf19877194295a1a0e2bf9f79b838714690c82e8b187cbc29948a03250",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6518232bcec7a36ed158dfcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0690100b031bffcc5725bad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-613c0deed116cd01a5462207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0029e68bef9e4282fe1655f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57b59c5a77873b7803c82c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2a950ba16ae24629b769fde",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I classification list and sectoral chapters 5.6/5.17 (not read for these records)",
+        "Belgian Official Gazette publications of the amending decrees (only the Codex consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "102b5bbf19877194295a1a0e2bf9f79b838714690c82e8b187cbc29948a03250",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a classified installation (for example a depot storing CLP-hazardous liquids above ground in tanks or drums) is the operator bound by art. 4.1.7.2; whether a given depot is classified was not checked.",
+        "blind": false
+      },
+      "notes": "Verified against the archived Codex Vlaanderen text flemish-vlarem-ii-1995 and the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents: no later or future version) of art. 4.1.7.2 § 4. The compatibility rule is stated correctly; scope of the § 1 reservation and of art. 3.2.3.3 is properly left open. Attested non-blind: the record's own limitations/lifecycle text names earlier initial reviews by sessions claude-w25-rev-a (this session name) and claude-w25-rev-b of package lp-5fed78d81b16cb4a460c9bd2 and states their SPLIT conclusion."
+    },
+    {
+      "propositionId": "lk-a20e0bcc-f28f-4382-961a-133198557bbd",
+      "inputSha256": "46119af1b8cd2452b346ac8d4115b56bffe6fbeabec263d35eb2145442b6ab35",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-331b2274535fbb4520fc2a3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42346bc451cc6d84066dafe1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b8d94daf02c3fa770fadd97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98f4cfe41fe103718b5d4037",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e34df77c3fc8ae915b09fe24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddf0de2f9790279597933031",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9ff6bea8141a2cec9e1897e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25899327a8da70b915a15994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ac84703a9f7f2fadcf00d22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7223c8d77071559d2b125a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-604229024e4224915f19692b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee501086fc19440841a13c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0f51fcce82edca127be4d14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 26 March 2003 on explosive atmospheres (not archived)",
+        "AREI and Code of Well-being at Work content referred to (not read for this record)",
+        "Belgian Official Gazette publications of the amending decrees (only the Codex consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "46119af1b8cd2452b346ac8d4115b56bffe6fbeabec263d35eb2145442b6ab35",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a gas installation of rubric 16 or a store of dangerous gases of rubric 17.1.2 (for example a propane store at a depot) is the operator bound; whether a given installation is classified was not checked.",
+        "blind": false
+      },
+      "notes": "Verified against the archived Codex Vlaanderen text flemish-vlarem-ii-1995 and the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents: no later or future version) of arts. 5.16.1.5 § 2, 5.17.3.1.5 § 2, 5.16.1.1 § 1 and 5.17.3.1.1 § 1. Identical wording in both articles; the royal decree of 26 March 2003 is not archived and its current status is properly left unknown (the archived Code of Well-being at Work text was searched and does not itself name that decree). Attested non-blind: the record's own limitations/lifecycle text names earlier initial reviews by sessions claude-w25-rev-a (this session name) and claude-w25-rev-b of package lp-5fed78d81b16cb4a460c9bd2 and states their SPLIT conclusion."
+    },
+    {
+      "propositionId": "lk-a89dab3c-4541-4595-8624-7d51518c6f44",
+      "inputSha256": "c3691029d4cbf29ee8c76d53aca8f9ac8385f059af2b18941944436eb7720efd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6518232bcec7a36ed158dfcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0690100b031bffcc5725bad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-613c0deed116cd01a5462207",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c073426029fb4a785714986b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I classification list and sectoral chapters 5.6/5.17 (not read for these records)",
+        "Belgian Official Gazette publications of the amending decrees (only the Codex consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "c3691029d4cbf29ee8c76d53aca8f9ac8385f059af2b18941944436eb7720efd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a classified installation (for example a depot storing CLP-hazardous liquids above ground in tanks or drums) is the operator bound by art. 4.1.7.2; whether a given depot is classified was not checked.",
+        "blind": false
+      },
+      "notes": "Verified against the archived Codex Vlaanderen text flemish-vlarem-ii-1995 and the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents: no later or future version) of art. 4.1.7.2 § 1, art. 4.1.0.1 and art. 3.2.3.3. All § 1 conditions, the >220 l spacing rules, the regulation/permit reservation and the 1 June 2018 transition are correct. Attested non-blind: the record's own limitations/lifecycle text names earlier initial reviews by sessions claude-w25-rev-a (this session name) and claude-w25-rev-b of package lp-5fed78d81b16cb4a460c9bd2 and states their SPLIT conclusion."
+    },
+    {
+      "propositionId": "lk-c31d4114-cce0-466c-b7dd-a759c315cf58",
+      "inputSha256": "93219c23b074465b5cbe3b44bf70bc6038aae693a1e60422f793bdb125a88a65",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6518232bcec7a36ed158dfcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0690100b031bffcc5725bad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-613c0deed116cd01a5462207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c073426029fb4a785714986b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0029e68bef9e4282fe1655f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57b59c5a77873b7803c82c72",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I classification list and sectoral chapters 5.6/5.17 (not read for these records)",
+        "Belgian Official Gazette publications of the amending decrees (only the Codex consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "93219c23b074465b5cbe3b44bf70bc6038aae693a1e60422f793bdb125a88a65",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a classified installation (for example a depot storing CLP-hazardous liquids above ground in tanks or drums) is the operator bound by art. 4.1.7.2; whether a given depot is classified was not checked.",
+        "blind": false
+      },
+      "notes": "Verified against the archived Codex Vlaanderen text flemish-vlarem-ii-1995 and the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents: no later or future version) of art. 4.1.7.2 § 3. Trigger, action and timing match; the operator reading and the § 1 reservation question are flagged as limitations. Attested non-blind: the record's own limitations/lifecycle text names earlier initial reviews by sessions claude-w25-rev-a (this session name) and claude-w25-rev-b of package lp-5fed78d81b16cb4a460c9bd2 and states their SPLIT conclusion."
+    },
+    {
+      "propositionId": "lk-d2a01470-0c92-4018-870b-32f6f757d15f",
+      "inputSha256": "05fe6f831951d6dd441ca2860524fd54abf1ed35f61124842c071f3432b7c358",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cf269740a315d1ba46418cc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f16aefaeada2b9395b98f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a430c144d87dbdee2cd50dd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications of the amending decrees (only the Codex consolidation and the archived decree of 6 September 2024 were read)",
+        "VLAREL rules on recognition of technicians (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "05fe6f831951d6dd441ca2860524fd54abf1ed35f61124842c071f3432b7c358",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter 6.5 binds the operator of a private heating-oil installation serving a dwelling; for a construction company it is relevant context for heating and renovation work on clients' tanks, and binds the company itself only where it operates such an installation.",
+        "blind": false
+      },
+      "notes": "Verified against the archived Codex Vlaanderen text flemish-vlarem-ii-1995 and the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents: no later or future version) of art. 6.5.5.4, first paragraph, and art. 6.5.1.1 scope; the decree of 6 September 2024 art. 63 did not change this paragraph. Continuing operator duty stated correctly. Attested non-blind: the record's own limitations/lifecycle text names earlier initial reviews by sessions claude-w25-rev-a (this session name) and claude-w25-rev-b of package lp-5fed78d81b16cb4a460c9bd2 and states their SPLIT conclusion."
+    },
+    {
+      "propositionId": "lk-d747507c-9bd9-4515-9ff9-ae5ab367f32f",
+      "inputSha256": "d01503890b8e233cb07b59b29c156804b1ac0229c5dc00da8e67a193a56a2a57",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cf269740a315d1ba46418cc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f16aefaeada2b9395b98f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a430c144d87dbdee2cd50dd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications of the amending decrees (only the Codex consolidation and the archived decree of 6 September 2024 were read)",
+        "VLAREL rules on recognition of technicians (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "d01503890b8e233cb07b59b29c156804b1ac0229c5dc00da8e67a193a56a2a57",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter 6.5 binds the operator of a private heating-oil installation serving a dwelling; for a construction company it is relevant context for heating and renovation work on clients' tanks, and binds the company itself only where it operates such an installation.",
+        "blind": false
+      },
+      "notes": "Verified against the archived Codex Vlaanderen text flemish-vlarem-ii-1995 and the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents: no later or future version) of art. 6.5.5.4, second paragraph, including the 'gereinigd en' and public-water-supply qualifier inserted by art. 63, 1° of the decree of 6 September 2024 (in force 1 January 2025). Conditions and timing match the text; passive-voice actor reading is flagged. Attested non-blind: the record's own limitations/lifecycle text names earlier initial reviews by sessions claude-w25-rev-a (this session name) and claude-w25-rev-b of package lp-5fed78d81b16cb4a460c9bd2 and states their SPLIT conclusion."
+    },
+    {
+      "propositionId": "lk-f51d4aae-173d-469a-9f58-68b2b561dcc1",
+      "inputSha256": "87da56776e9f65eac3c5e6e9804c7050d8d04643f477340dfe231f6299006bb0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-331b2274535fbb4520fc2a3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42346bc451cc6d84066dafe1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b8d94daf02c3fa770fadd97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98f4cfe41fe103718b5d4037",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e34df77c3fc8ae915b09fe24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddf0de2f9790279597933031",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ff6bea8141a2cec9e1897e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25899327a8da70b915a15994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ac84703a9f7f2fadcf00d22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7223c8d77071559d2b125a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee501086fc19440841a13c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 26 March 2003 on explosive atmospheres (not archived)",
+        "AREI and Code of Well-being at Work content referred to (not read for this record)",
+        "Belgian Official Gazette publications of the amending decrees (only the Codex consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "87da56776e9f65eac3c5e6e9804c7050d8d04643f477340dfe231f6299006bb0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a gas installation of rubric 16 or a store of dangerous gases of rubric 17.1.2 (for example a propane store at a depot) is the operator bound; whether a given installation is classified was not checked.",
+        "blind": false
+      },
+      "notes": "Verified against the archived Codex Vlaanderen text flemish-vlarem-ii-1995 and the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents: no later or future version) of arts. 5.16.1.5 § 1, 5.17.3.1.5 § 1 and the two scope articles. Wording, actor and scope correct; the referenced Code and AREI content is not restated. Attested non-blind: the record's own limitations/lifecycle text names earlier initial reviews by sessions claude-w25-rev-a (this session name) and claude-w25-rev-b of package lp-5fed78d81b16cb4a460c9bd2 and states their SPLIT conclusion."
+    },
+    {
+      "propositionId": "lk-f614f379-7ba4-4fec-a9f3-a280855a309d",
+      "inputSha256": "536971f2920d3bcff0e25e50446d3bc45e7b37b710467275ebe7b610c79c9f12",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6518232bcec7a36ed158dfcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0690100b031bffcc5725bad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-613c0deed116cd01a5462207",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c073426029fb4a785714986b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0029e68bef9e4282fe1655f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57b59c5a77873b7803c82c72",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I classification list and sectoral chapters 5.6/5.17 (not read for these records)",
+        "Belgian Official Gazette publications of the amending decrees (only the Codex consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "536971f2920d3bcff0e25e50446d3bc45e7b37b710467275ebe7b610c79c9f12",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a classified installation (for example a depot storing CLP-hazardous liquids above ground in tanks or drums) is the operator bound by art. 4.1.7.2; whether a given depot is classified was not checked.",
+        "blind": false
+      },
+      "notes": "Historical SPLIT original kept for history. Verified against the archived Codex Vlaanderen text flemish-vlarem-ii-1995 and the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents: no later or future version) of art. 4.1.7.2 §§ 1-4. Its successors lk-a89dab3c, lk-594059e4, lk-c31d4114 and lk-65b5844b together cover §§ 1-4 (including § 4 the original omitted); lifecycle state, reason and successor IDs are correct; no edit needed to the retained history. Attested non-blind: the record's own limitations/lifecycle text names earlier initial reviews by sessions claude-w25-rev-a (this session name) and claude-w25-rev-b of package lp-5fed78d81b16cb4a460c9bd2 and states their SPLIT conclusion."
+    },
+    {
+      "propositionId": "lk-f6491bee-c879-4e17-a4c8-298de71c1978",
+      "inputSha256": "fa0b97291aed9fffa50d134e9961b60ef05cc2a951ba3f026d8e02be9ba98bba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cf269740a315d1ba46418cc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f16aefaeada2b9395b98f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a430c144d87dbdee2cd50dd1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications of the amending decrees (only the Codex consolidation and the archived decree of 6 September 2024 were read)",
+        "VLAREL rules on recognition of technicians (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "fa0b97291aed9fffa50d134e9961b60ef05cc2a951ba3f026d8e02be9ba98bba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter 6.5 binds the operator of a private heating-oil installation serving a dwelling; for a construction company it is relevant context for heating and renovation work on clients' tanks, and binds the company itself only where it operates such an installation.",
+        "blind": false
+      },
+      "notes": "Historical SPLIT original kept for history. Verified against the archived Codex Vlaanderen text flemish-vlarem-ii-1995 and the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents: no later or future version) of art. 6.5.5.4. Successors lk-d2a01470, lk-d747507c and lk-543c2d7f together cover all four paragraphs; lifecycle state, reason and successor IDs are correct; no edit needed to the retained history. Attested non-blind: the record's own limitations/lifecycle text names earlier initial reviews by sessions claude-w25-rev-a (this session name) and claude-w25-rev-b of package lp-5fed78d81b16cb4a460c9bd2 and states their SPLIT conclusion."
+    },
+    {
+      "propositionId": "lk-f765182f-6f7b-4930-b588-161199192f4a",
+      "inputSha256": "e88fdeac3fc0561a873750e43694e4988eece1c8c7c28b889b29da1067ef8be3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-331b2274535fbb4520fc2a3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42346bc451cc6d84066dafe1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b8d94daf02c3fa770fadd97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7223c8d77071559d2b125a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-604229024e4224915f19692b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a732b6a0e8dee6ec7d6c2189",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a9c05863872fd03c8cd9894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98f4cfe41fe103718b5d4037",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e34df77c3fc8ae915b09fe24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddf0de2f9790279597933031",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee501086fc19440841a13c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0f51fcce82edca127be4d14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 26 March 2003 on explosive atmospheres (not archived)",
+        "AREI and Code of Well-being at Work content referred to (not read for this record)",
+        "Belgian Official Gazette publications of the amending decrees (only the Codex consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "e88fdeac3fc0561a873750e43694e4988eece1c8c7c28b889b29da1067ef8be3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a gas installation of rubric 16 or a store of dangerous gases of rubric 17.1.2 (for example a propane store at a depot) is the operator bound; whether a given installation is classified was not checked.",
+        "blind": false
+      },
+      "notes": "Historical SPLIT original kept for history. Verified against the archived Codex Vlaanderen text flemish-vlarem-ii-1995 and the archived consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents: no later or future version) of arts. 5.16.1.5 §§ 1-4 and 5.17.3.1.5 §§ 1-4. Successors lk-f51d4aae, lk-a20e0bcc (in this package) and lk-fe61ccf5, lk-968f587f (exist, ACTIVE, on §§ 3 and 4) cover all four paragraphs; lifecycle state and successor IDs are correct; no edit needed to the retained history. Attested non-blind: the record's own limitations/lifecycle text names earlier initial reviews by sessions claude-w25-rev-a (this session name) and claude-w25-rev-b of package lp-5fed78d81b16cb4a460c9bd2 and states their SPLIT conclusion."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.5,
+      "detail": "run by the remote factory executor at be6efde4e6906af6590863556d500dfc65443519"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 9.5,
+      "detail": "run by the remote factory executor at be6efde4e6906af6590863556d500dfc65443519"
+    }
+  ],
+  "notes": "Fresh blind-false final review under fence 2761; every record's own text shows earlier review conclusions, so no item is attested blind. Records verified on origin/main 1ebbec2eb146 (digests recomputed, unchanged)."
+}

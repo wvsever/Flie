@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-4e293942-a344-4fc3-8da4-5407d342dde9",
+  "propositionDigest": "b147f8f6fb309b417b6092cd3ddb3268b77f79dfaac2f0b4f8e6c9a0259db41b",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-energy-decree-2010": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-25",
+  "reviewerSession": "claude-20261225-fp1a",
+  "resultReference": "docs/legal-knowledge/review/results/lp-0f88668fedb5320d6768382b-FINAL_REVIEW-claude-20261225-fp1a.json",
+  "resultSha256": "c1f70698f303fc1d34905384e8600e47ec367a5e72979d8eb9caf352ac86eb92",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "CORRECT",
+      "rationale": "Article 7.1.1 §2, fourth paragraph allows 15 percentage points more for a cut of at least 40% in primary energy demand, with one exception. The record states the option, the threshold and the exception.",
+      "reviewedScope": "The wording of the archived text on the stated subject. Matters that the record itself leaves UNKNOWN are outside this judgement.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The neighbouring articles were read. The text also depends on material that is not archived; the record names this gap.",
+      "reviewedScope": "The statement, conditions, exceptions, figures and dates of this record, against the archived text.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": [
+        "European Commission guidelines on State aid for climate, environmental protection and energy 2022 (2022/C 80/01): not archived",
+        "Directive 2010/31/EU: not archived"
+      ]
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The quotations support every part of the statement. The external texts to which the article refers are not archived.",
+      "reviewedScope": "The statement, conditions, exceptions, figures and dates of this record, against the archived text.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": [
+        "European Commission guidelines on State aid for climate, environmental protection and energy 2022 (2022/C 80/01): not archived",
+        "Directive 2010/31/EU: not archived"
+      ]
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "The archived version applies from 2024-07-05 and shows no end date. The later amending acts in the archive do not change this rule.",
+      "reviewedScope": "Legal force on 25 December 2026, as far as the archived sources show.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "The text names the actor and the situation. Whether it applies in a given case also depends on material that is not archived.",
+      "reviewedScope": "The scenario given here only.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": [
+        "European Commission guidelines on State aid for climate, environmental protection and energy 2022 (2022/C 80/01): not archived",
+        "Directive 2010/31/EU: not archived"
+      ],
+      "scenario": {
+        "actor": "authority granting support under title VIII",
+        "jurisdiction": "BE-VLG",
+        "facts": [
+          "the works improve the energy performance of an existing building",
+          "primary energy demand falls by at least 40%"
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "The record holds one rule with its own conditions and limits. Parts with another actor or effect are in other records.",
+      "reviewedScope": "The statement, conditions, exceptions, figures and dates of this record, against the archived text.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "No other active record found that states the same rule. Only the parent record lk-5047a878-bea0-4798-b485-61fed7cef489, from which this one was split, covers the same text.",
+      "reviewedScope": "Records that cite the same articles in the pinned repository version.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The article does not say whether this increase adds to the other increases or to the lower limits; the record keeps this open.",
+      "reviewedScope": "The statement, conditions, exceptions, figures and dates of this record, against the archived text.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "INDIRECT",
+      "rationale": "It sets a limit on what an authority may pay for energy investments. It does not bind a contractor, but it affects the financing of building works for customers and of the contractor's own premises.",
+      "reviewedScope": "Relevance for a Belgian construction company that uses the application.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": []
+}
