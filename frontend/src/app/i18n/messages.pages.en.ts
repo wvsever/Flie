@@ -9064,6 +9064,7 @@ export const pagesEn = {
   'maintenance.visit.gasSource':
     'Name, address and certificate number of who recycled or reclaimed it',
   'maintenance.visit.findings': 'What was checked, found or done',
+  'maintenance.visit.parts': 'Parts used',
   'maintenance.visit.reportBy':
     'Whoever did this visit reports it to the Flemish energy agency by {date}, in its own web application. Flie does not send it.',
   'maintenance.visit.reportByBrussels':

@@ -9226,6 +9226,7 @@ export const pagesNl: PageMessages = {
   'maintenance.visit.gasSource':
     'Naam, adres en certificaatnummer van wie het recycleerde of regenereerde',
   'maintenance.visit.findings': 'Wat er gecontroleerd, vastgesteld of gedaan is',
+  'maintenance.visit.parts': 'Gebruikte onderdelen',
   'maintenance.visit.reportBy':
     'Wie deze beurt deed, meldt ze uiterlijk op {date} aan het Vlaams Energie- en Klimaatagentschap, in de webtoepassing daarvan. Flie verstuurt ze niet.',
   'maintenance.visit.reportByBrussels':

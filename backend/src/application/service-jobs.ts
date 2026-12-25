@@ -35,7 +35,7 @@ export interface AfterSalesRepair extends RepairFields {
 /** What the technician reads of an earlier visit: never who did it, nor their number. */
 export type JobVisit = Pick<
   ApplianceVisit,
-  'id' | 'doneOn' | 'kind' | 'refrigerant' | 'quantityGrams' | 'reason' | 'findings'
+  'id' | 'doneOn' | 'kind' | 'refrigerant' | 'quantityGrams' | 'reason' | 'findings' | 'parts'
 >;
 
 export interface ServiceJobStore {
@@ -213,9 +213,10 @@ export async function addJobVisit(
     return fail({ kind: 'conflict', reason: 'switched-off' });
   const added = await recordVisit(deps, by, applianceId, { ...asBody(raw), workerId });
   if (!added.ok) return added;
-  const { id, doneOn, kind, refrigerant, quantityGrams, reason, findings } = added.value.visit;
+  const { id, doneOn, kind, refrigerant, quantityGrams, reason, findings, parts } =
+    added.value.visit;
   return ok({
-    visit: { id, doneOn, kind, refrigerant, quantityGrams, reason, findings },
+    visit: { id, doneOn, kind, refrigerant, quantityGrams, reason, findings, parts },
     replayed: added.value.replayed,
   });
 }

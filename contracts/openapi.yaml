@@ -22443,7 +22443,7 @@ components:
     JobVisit:
       type: object
       description: An earlier visit as the technician reads it; never who did it, nor their number.
-      required: [id, doneOn, kind, refrigerant, quantityGrams, reason, findings]
+      required: [id, doneOn, kind, refrigerant, quantityGrams, reason, findings, parts]
       properties:
         id: { type: string, format: uuid }
         doneOn: { type: string, format: date }
@@ -22452,6 +22452,7 @@ components:
         quantityGrams: { type: [integer, 'null'] }
         reason: { type: [string, 'null'] }
         findings: { type: [string, 'null'] }
+        parts: { type: [string, 'null'] }
     ServiceJob:
       type: object
       required: [enabled, siteLabel, address, region, country, today, title, appliance, complaint]
@@ -22673,6 +22674,7 @@ components:
         gasOrigin: { type: [string, 'null'], enum: [new, recycled, reclaimed, null] }
         gasSource: { type: [string, 'null'], maxLength: 200 }
         findings: { type: [string, 'null'], maxLength: 500 }
+        parts: { type: [string, 'null'], maxLength: 500, description: Parts used. }
     ApplianceVisit:
       allOf:
         - $ref: '#/components/schemas/ApplianceVisitFields'

@@ -9306,6 +9306,7 @@ export const pagesFr: PageMessages = {
   'maintenance.visit.gasSource':
     'Nom, adresse et numéro de certificat de qui l’a recyclé ou régénéré',
   'maintenance.visit.findings': 'Ce qui a été contrôlé, constaté ou fait',
+  'maintenance.visit.parts': 'Pièces utilisées',
   'maintenance.visit.reportBy':
     'Qui a fait cette visite la déclare au plus tard le {date} à l’agence flamande de l’énergie, dans son application web. Flie ne l’envoie pas.',
   'maintenance.visit.reportByBrussels':

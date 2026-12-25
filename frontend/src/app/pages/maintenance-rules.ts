@@ -60,6 +60,7 @@ export interface ApplianceVisit {
   readonly gasOrigin: GasOrigin | null;
   readonly gasSource: string | null;
   readonly findings: string | null;
+  readonly parts: string | null;
   readonly reportedOn: string | null;
   readonly recordedAt: string;
 }
