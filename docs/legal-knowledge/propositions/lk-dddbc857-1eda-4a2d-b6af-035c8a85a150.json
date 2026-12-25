@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-dddbc857-1eda-4a2d-b6af-035c8a85a150",
   "kind": "reference",
-  "title": "RSZ guidance (not law): the Limosa-1 receipt carries a QR code usable to register construction workers in Checkinatwork",
+  "title": "RSZ guidance (not law), for Checkinatwork as it works until 31 December 2026 (legal date; RSZ guidance: until 31 March 2027): the Limosa-1 receipt carries a QR code usable to register construction workers in Checkinatwork",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-780d9ef1-f339-41fe-8732-1c158757b304"],
   "evidence": [
@@ -35,6 +35,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Vanaf 14 april 2015 bevat de QR-code ook de belangrijkste gegevens uit de Limosamelding."
+    },
+    {
+      "id": "e4",
+      "sourceId": "royal-decree-2026-09-16",
+      "sourceSha256": "50d69f906692890b935be92c04091761c3d97246d4ca56ba362dd00727b2cc35",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Treden in werking op 1 januari 2027:"
+    },
+    {
+      "id": "e5",
+      "sourceId": "royal-decree-2026-09-16",
+      "sourceSha256": "50d69f906692890b935be92c04091761c3d97246d4ca56ba362dd00727b2cc35",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Hoofdstuk 1 van Titel 6 van de programmawet van 30 mei 2026;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "rsz-checkinatwork-portal",
+      "sourceSha256": "02f190d403ca9a68fb8c722f79599d10db2fcfd2eae31a6267765321f77b386c",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zal de registratieverplichting pas in werking treden op 1 april 2027."
     }
   ],
   "actor": {
@@ -51,13 +81,17 @@
     {
       "text": "Per RSZ guidance: the L1 receipt contains a QR code since 1 March 2014; since 14 April 2015 the QR code also contains the main data of the Limosa declaration.",
       "evidenceIds": ["e1", "e3"]
+    },
+    {
+      "text": "This use of the QR code belongs to the registration rules that apply until 31 December 2026: the new rules on arrival and departure registration (Programme Act of 30 May 2026, title 6, chapter 1) start on 1 January 2027 under art. 8 of the royal decree of 16 September 2026. The RSZ portal (guidance) says that the new duty starts only on 1 April 2027. Whether the QR code can still be used after the change is unknown.",
+      "evidenceIds": ["e4", "e5", "e6"]
     }
   ],
   "quantities": [],
   "limitations": [
-    "RSZ web guidance (INSTRUCTION, not law). The registration means accepted in Checkinatwork are set by royal decree (11 February 2014, as amended in 2026) and the Programme Act 2026; verify that the L1 QR code remains an accepted means under the new IN/OUT regime.",
+    "RSZ web guidance (INSTRUCTION, not law). The accepted means of registration are set by the royal decree of 11 February 2014, as amended in 2026, and by the Programme Act of 30 May 2026. No archived text says whether the L1 QR code is accepted for arrival and departure registration from 2027.",
     "The QR code's data format and how to read it are not documented in this source; Flie must not parse or rely on it without the official specification.",
-    "Research proposition only, not legal advice and not an executable rule; review is pending."
+    "Research proposition only, not legal advice and not an executable rule."
   ],
   "secondOpinions": [
     {
@@ -67,14 +101,20 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-checkinatwork-and-check-in-and-out-at-work"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-780d9ef1-f339-41fe-8732-1c158757b304",
-    "propositionSha256": "dff0af090eb303a3af3c32096d3c0c74ade6dbe8834d2867c505cde503428f61",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: it matches the RSZ Limosa client-report guidance."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2015-04-14",
+      "evidenceIds": ["e3", "e1"],
+      "note": "Latest start among the parts stated: since this date the QR code also contains the main data of the Limosa declaration. The QR code itself has been on the receipt since 1 March 2014. Both dates come from the RSZ page (guidance)."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e4", "e5", "e6"],
+      "note": "Exclusive. Legal date on which the new registration rules start. RSZ guidance gives 1 April 2027 instead; the company decides which date it follows."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

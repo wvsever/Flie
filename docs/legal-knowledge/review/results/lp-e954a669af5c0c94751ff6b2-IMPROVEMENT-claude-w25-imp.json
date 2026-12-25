@@ -1,0 +1,1500 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e954a669af5c0c94751ff6b2",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ea13c6262a7943e897a756a37853b492066cda4e",
+  "startedAt": "2026-12-24T23:00:18Z",
+  "completedAt": "2026-12-24T23:36:07Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "civil-code-book-3-property-2020",
+      "sourceSha256": "c813505f343a5e768caa47e5ff1be5221118047cd4aa0664d2d4d7f42c1cf732"
+    },
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "flemish-energy-climate-various-provisions-2025-12-12",
+      "sourceSha256": "6f1dedd32998682e49b4c0d5895cce7843d943bbb465ed3bd376732bb61dc01a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    },
+    {
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+    },
+    {
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+    },
+    {
+      "sourceId": "flemish-housing-codex-decree-2020-07-17",
+      "sourceSha256": "a3643875e10cbe56d973c420885d2429673f37b10875a6eda0eb36cf8e830a96"
+    },
+    {
+      "sourceId": "flemish-nonresidential-renovation-obligation",
+      "sourceSha256": "0a3d9dbb026f62887f7e9abd369e3acc381bbca8f4809bafe35cb903f51a2ac0"
+    },
+    {
+      "sourceId": "flemish-renovation-obligation-circular-omg-veka-2022-1",
+      "sourceSha256": "10be3f3d18c2fd2030ddcb1e102a6459ac88a7e87713c603ce41406cae9c06ae"
+    },
+    {
+      "sourceId": "flemish-residential-renovation-obligation",
+      "sourceSha256": "49aa405d457ae94413a40f5a959456608bf5f8a341ee4759234c17184374998b"
+    },
+    {
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    },
+    {
+      "sourceId": "mvp-contractor-information-sheet",
+      "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0"
+    }
+  ],
+  "assigned": [
+    "lk-1d897d7e-b2bf-4d66-9b14-70064b7985dd",
+    "lk-2d802860-702a-4e76-97a7-696803d08197",
+    "lk-388e2baf-ac41-4b8d-bd31-200a54d19de3",
+    "lk-4160b06e-7988-43dd-a4b5-86e905631c13",
+    "lk-489c04b5-e517-4cd7-a846-e29697b65566",
+    "lk-539fb210-c6d8-4956-a3f0-921d3d10f745",
+    "lk-969239e1-8e6c-4c6d-b8e3-3c53999f33ae",
+    "lk-ebb0a008-8d96-4223-866c-79e67f86cb91",
+    "lk-f5315db3-619f-4536-af95-9863d78ce906",
+    "lk-fe2d9d1b-a9d5-4750-acbf-cb08b78df714"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9870 propositions, worktree at main ea13c6262a79 with ten corrections and twenty-four new records; EMPTY version-span warnings only for lk-9d89f00d, lk-d0f5f39c and lk-b1317e6b, which quote two consecutive versions of art. 1.1.1"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9870 records, 4149 edges: 0 errors, 60 warnings, 0 dependency cycles; no warning names a changed or new record"
+    },
+    {
+      "command": "Factory validate.proposition fr-ce4c8f0e-7c6c-43f7-b191-a819fbbebeb8 and fr-0d781bac-993f-46c8-8edb-c239f3788336; validate.history fr-6c31482c-a859-46f1-b140-6bf7beabb74d and fr-97f42048-1fa7-419c-aa2f-5bef8a771943",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 34 records at main fc7a1c3f5c84 (25 + 9; history 17 + 17); only DIFFERS_FROM_MAIN/NEW_RECORD info and IMPROVEMENT_CHAIN_REQUIRED; expectedDigests matched"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1d897d7e-b2bf-4d66-9b14-70064b7985dd",
+      "inputSha256": "39448effff9c9259d64b261a349b74e6b3b682f09dbd2f299a1696e71b6a96a6",
+      "outputSha256": "07217eaca139e57ad3b263d1cf68cd1f80afb2aa21b4703a24bc568564663148",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] One record joins the qualifying-transfer list with at least nine exclusions and a continuity rule of different authority: some are statutory (Energiedecreet art. 11.2/2.1, § 1: divorce or cohabitation end between existing co-owners, part transfer between existing co-owners keeping the main residence, merger/split/takeover with the legal successor taking over a running obligation, inheritance passing a running obligation), one is in the circular OMG/VEKA 2022/1 (lease extension between the same parties, partial demerger) and some appear only on the web page (share deal, contribution of a branch of activity, usufruct or bare ownership alone). These are independently amendable rules. Overlaps the decree-based record lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8.",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e9", "e10", "e11", "e13"],
+          "proposedCorrection": "Split into (a) qualifying residential transfers under Energiebesluit art. 9.3.4 (sale, exchange, gift or contribution in full ownership, establishing or transferring a building lease or long lease); (b) the statutory exclusions of art. 11.2/2.1, § 1, linked to lk-37c6c3a9; (c) separate guidance-only records for share deal, branch of activity, usufruct/bare ownership alone, lease extension and partial demerger, each marked as the administration's reading.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Split: the binding trigger of Energiebesluit art. 9.3.4, first paragraph (version 1546005 from 1 September 2026) is now lk-f84eb84a-d1ce-454f-93b0-032a3184e8b3; each page or circular reading is its own record labelled as guidance (lk-63f5bee0-c125-4b4d-b117-cc85dde07549, lk-2f745f2c-a366-4144-b4f2-6d6b7b03a721, lk-8fdbf2ea-c553-4192-a898-931dd5a69f8a, lk-c4294ced-f022-4061-a427-399d68f06bed, lk-c4aabd5a-70fe-443d-aced-170b6f44c04c and lk-25f2682e-c6a2-4bea-b9ec-75eff4c366fd). The statutory no-obligation cases of Energiedecreet art. 11.2/2.1, § 1 and the continuity rule are not restated: they are the ACTIVE successors of lk-37c6c3a9 (lk-12614894-70fe-418c-9987-c4ed10580a42, lk-601a2da3-a732-4ab4-a241-11732c6c6eda, lk-7812c760-17a2-479d-919d-3921be09d27c, lk-2a3ab99c-441c-4158-81d6-2bc7789fba9f and lk-751591f6-c194-4360-91d9-d0f6760f6706, lk-c5e3b566 and lk-bd27c8b2), cross-referenced in lk-f84eb84a-d1ce-454f-93b0-032a3184e8b3.",
+          "resolutionEvidence": [
+            "p-63ce7e93b188b2bc53636011",
+            "p-1efe61c28f2d8c5a7b11cbe0",
+            "p-dd45628cdc4da693260935df",
+            "p-f7f1919a72f37e78fd552c6f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f2] The operative fields cite only the guidance page and present guidance-only exclusions (share deal, lease extension, partial division, branch contribution, usufruct only) in the same way as statutory ones, while the binding text is archived. They also leave out statutory exclusions that only appear in a limitation: a sale, exchange or gift between spouses or legal cohabitants of part of a residential building where both have and keep their main residence, and an expropriation handled by the federal acquisition committee or the Flemish tax service (art. 11.2/2.1, § 1, sixth and seventh paragraphs), and the exemption of a building lease or long lease on the roof (Energiebesluit art. 9.3.5, third paragraph). The title also says merger, absorption and division 'do not apply' without the decree's rule that a running obligation passes to the legal successor.",
+          "evidenceIds": ["e7", "e8", "e9", "e10", "e11"],
+          "proposedCorrection": "Base the operative statements on art. 11.2/2.1, § 1 and arts. 9.3.4-9.3.5, list all statutory exclusions there, and label every page-only item as guidance.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The operative trigger now rests on art. 9.3.4 only (lk-f84eb84a-d1ce-454f-93b0-032a3184e8b3); the page-only items (any share, usufruct or bare ownership alone, lease extension, branch of activity, inheritance, partial demerger, share deal) are separate records whose title starts with the guidance label and says not law. The omitted statutory cases (spouses or legal cohabitants who both keep their main residence; expropriation via the federal purchase committee or the Vlaamse Belastingdienst) are held in lk-2a3ab99c and lk-751591f6 and referenced from lk-f84eb84a-d1ce-454f-93b0-032a3184e8b3.",
+          "resolutionEvidence": [
+            "p-63ce7e93b188b2bc53636011",
+            "p-1efe61c28f2d8c5a7b11cbe0",
+            "p-e5d0a6be45e5193416b10c54"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a f3] The circular OMG/VEKA 2022/1 is now archived and was read: it covers new leases between different parties, transfer of a lease to a third party, extension between the same parties and partial demerger (non-residential context) and does not mention a branch of activity. The limitation saying the circular was not read is stale.",
+          "proposedCorrection": "Update the limitation to what the archived circular says.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived circular OMG/VEKA 2022/1 was read: point 3.1 (lk-2f745f2c) covers creation between different parties and transfer to a third party and excludes extension between the same parties, point 3.2 (lk-25f2682e) partial demerger; lk-8fdbf2ea records that neither the circular nor the Energiebesluit names a branch of activity. The stale limitation is not carried into any successor.",
+          "resolutionEvidence": ["p-e5d0a6be45e5193416b10c54", "p-8631ffa049d7bd30de2feea5"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] One record combines the trigger scope of the residential obligation, several statutory exceptions (Energiedecreet art. 11.2/2.1 para 1), several guidance-only exclusions (usufruct or bare ownership alone, share deals, lease extension, branch of activity) and the continuity of a running obligation after inheritance; these are separate rules with different authority, and continuity, merger and the co-owner exceptions are already stated from the binding text in lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8.",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e8", "e11", "e12", "e13"],
+          "proposedCorrection": "Split into (a) the binding residential trigger from Energiebesluit art. 9.3.4 first paragraph and Energiedecreet art. 11.2/2.1 para 1 (sale, exchange, gift or contribution to a legal person in full ownership; establishing or transferring a building lease or long lease); (b) one record per guidance-only exclusion, labelled as VEKA guidance; drop the continuity and statutory co-owner exceptions here and rely on lk-37c6c3a9.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Same split as rev-a f1: lk-f84eb84a-d1ce-454f-93b0-032a3184e8b3 holds the binding trigger (sale, exchange, gift or contribution to a legal person in full ownership; creation or transfer of a building right or long lease), the guidance readings are separate guidance records, and the continuity, merger and other statutory cases stay in the successors of lk-37c6c3a9 (lk-12614894-70fe-418c-9987-c4ed10580a42, lk-601a2da3-a732-4ab4-a241-11732c6c6eda, lk-7812c760-17a2-479d-919d-3921be09d27c, lk-2a3ab99c-441c-4158-81d6-2bc7789fba9f and lk-751591f6-c194-4360-91d9-d0f6760f6706).",
+          "resolutionEvidence": [
+            "p-63ce7e93b188b2bc53636011",
+            "p-1efe61c28f2d8c5a7b11cbe0",
+            "p-5bada4b7a72658ea28c8fb03"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f2] The structured exceptions follow the guidance page and omit binding exceptions that apply to residential buildings: sale, exchange or gift between spouses or legal cohabitants of part of a building where both keep their main residence, expropriation via the federal acquisition committee or the VLABEL property service (art. 11.2/2.1 para 1), and in Energiebesluit art. 9.3.5 (from 1 September 2026) demolition within six years, protected heritage and a building lease or long lease on the roof. Guidance-only exclusions sit in the same array as statutory ones without marking which is law; the limitation alone does not fix the structured fields.",
+          "evidenceIds": ["e2", "e3", "e6", "e11"],
+          "proposedCorrection": "Add the omitted statutory exceptions with evidence from p-1efe61c28f2d8c5a7b11cbe0 and p-3d78a705446151c2c4ea14da (or link the records stating them) and mark each guidance-only exclusion as the agency reading, not law.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The binding exceptions are linked instead of restated: art. 11.2/2.1, § 1 cases in lk-12614894-70fe-418c-9987-c4ed10580a42, lk-601a2da3-a732-4ab4-a241-11732c6c6eda, lk-7812c760-17a2-479d-919d-3921be09d27c, lk-2a3ab99c-441c-4158-81d6-2bc7789fba9f and lk-751591f6-c194-4360-91d9-d0f6760f6706; art. 9.3.5 exemptions (demolition, heritage, roof right) in the new lk-adc709ec-f8de-4d08-825a-a480efe9a538; temporary movable constructions in lk-425dea07. Each guidance exclusion is its own record marked as the agency reading.",
+          "resolutionEvidence": ["p-1efe61c28f2d8c5a7b11cbe0", "p-63ce7e93b188b2bc53636011"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f3] \"Every notarial transfer of full ownership\" is wider than the closed statutory list; from 1 September 2026 the Energiebesluit (arts. 43-47 of the decree of 29 May 2026) replaced \"notariele overdracht\" with \"verkoop, ruil, schenking of inbreng in een rechtspersoon\".",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Word the trigger as the closed list of the instrument.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. lk-f84eb84a-d1ce-454f-93b0-032a3184e8b3 words the trigger as the closed list of art. 9.3.4 in the version from 1 September 2026 and notes that art. 45 of the Government decree of 29 May 2026 replaced 'notariële overdracht' with that list from 1 September 2026 (art. 69).",
+          "resolutionEvidence": ["p-63ce7e93b188b2bc53636011"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-35d1243f066e3dcfd751ce15",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-59037c7db77b41b2e0fd59ba",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-5bada4b7a72658ea28c8fb03",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-82c80741054aeee05e0c5438",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-8631ffa049d7bd30de2feea5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-c2f308e27cda6bcac8716eac",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-dd45628cdc4da693260935df",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-e5d0a6be45e5193416b10c54",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-f7f1919a72f37e78fd552c6f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-f84eb84a-d1ce-454f-93b0-032a3184e8b3",
+        "lk-63f5bee0-c125-4b4d-b117-cc85dde07549",
+        "lk-2f745f2c-a366-4144-b4f2-6d6b7b03a721",
+        "lk-8fdbf2ea-c553-4192-a898-931dd5a69f8a",
+        "lk-c4294ced-f022-4061-a427-399d68f06bed",
+        "lk-c4aabd5a-70fe-443d-aced-170b6f44c04c",
+        "lk-25f2682e-c6a2-4bea-b9ec-75eff4c366fd"
+      ],
+      "unreadSources": ["Earlier versions of Energiebesluit art. 9.3.4 are not archived."],
+      "notes": "LR5 improvement 2026-12-24: SPLIT into lk-f84eb84a (binding trigger, art. 9.3.4) and six guidance records shared with lk-4160b06e; original keeps text and history."
+    },
+    {
+      "propositionId": "lk-2d802860-702a-4e76-97a7-696803d08197",
+      "inputSha256": "3ce2d81a2c6e76e94da8663ad5366b8188cc959adfaaf30630236a0ab1ca8706",
+      "outputSha256": "d37a4d72c82708e2f0959a9d3c7c2265ab6671df33d8e73a17a664d41af0cdbe",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Duplicate rule: the ACTIVE record lk-c5af2f61-6be1-4376-878e-21772141d5a0 already states, from the binding Energiedecreet art. 13.4.9/1, § 1 (version from 13 June 2024), that VEKA may fine the person on whom the obligation rests per non-compliant unit and sets a new term. This record restates that rule from the guidance page and adds only the amounts and the repeat maximum, which are in the same article. Checked against the article: 500 to 200,000 euro for a non-residential unit, 500 to 5000 euro for a residential unit, a new fine possible after each new term with a residential maximum of 10,000 euro on repetition, the art. 13.4.8 procedure applying. It is an administrative fine, so no criminal-fine surcharge applies.",
+          "evidenceIds": ["e2", "e5", "e6", "e7"],
+          "proposedCorrection": "Keep lk-c5af2f61-6be1-4376-878e-21772141d5a0 and carry the amounts, the repetition rule and the art. 13.4.8 procedure into it from art. 13.4.9/1; keep the page's 'six years without an EPC' enforcement wording only as a guidance limitation; retire this record as merged.",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Accepted in substance; MERGE not possible: the survivor lk-c5af2f61 is not assigned and cannot receive the MERGED_FROM back-edge, so this record was narrowed to what lk-c5af2f61 does not hold: the amounts per building unit, the new fine with the residential maximum of 10,000 euro and the repetition until the obligation is met, all quoted from Energiedecreet art. 13.4.9/1, §§ 1-2 (version from 13 June 2024), with DEPENDS_ON lk-c5af2f61. The page wording is now only a limitation. Carrying the amounts into lk-c5af2f61 and retiring this record is left to an assigned package.",
+          "resolutionEvidence": ["p-ff5763e6b81d210559a1a562", "p-6aa9115e9b0b8acc9f73d64f"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "[Opus claude-w25-rev-a f2] The last limitation repeats the first limitation almost word for word.",
+          "proposedCorrection": "Drop the duplicated limitation.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The duplicated limitation was removed.",
+          "resolutionEvidence": ["p-ff5763e6b81d210559a1a562"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: the fine power and the new term of Energiedecreet art. 13.4.9/1 para 1 (version from 13 June 2024) are already stated from the binding text in the ACTIVE record lk-c5af2f61-6be1-4376-878e-21772141d5a0; this record restates the same rule from the residential guidance page.",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "MERGE into lk-c5af2f61-6be1-4376-878e-21772141d5a0 (keep it), carrying over to it the binding amounts per building unit (500 to 200,000 euro non-residential, 500 to 5000 euro residential, repeat maximum 10,000 euro residential, repetition until compliance) with evidence from p-ff5763e6b81d210559a1a562.",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "resolutionNote": "As rev-a f1: the survivor lk-c5af2f61 is unassigned, so no MERGED edge was written; the record now states only the binding amounts, the new fine and its repetition from art. 13.4.9/1 and depends on lk-c5af2f61 for the fine power and the new term.",
+          "resolutionEvidence": ["p-ff5763e6b81d210559a1a562", "p-6aa9115e9b0b8acc9f73d64f"]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The six-years-without-EPC trigger is the page's wording; the article ties the fine to VEKA finding that the requirements under art. 11.2/2.1 were not respected, with the procedure of art. 13.4.8 (para 2). These are administrative fines, so the Criminal Code Book I art. 78 multiplier does not apply.",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "State the binding condition and keep the page wording as guidance.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The condition is now VEKA's finding that the art. 11.2/2.1 requirements were not met, with the art. 13.4.8 procedure; the page's six-years-without-EPC wording is a guidance limitation, and the record states that these administrative fines carry no Criminal Code Book I art. 78 multiplication.",
+          "resolutionEvidence": ["p-ff5763e6b81d210559a1a562", "p-6aa9115e9b0b8acc9f73d64f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35d1243f066e3dcfd751ce15",
+          "outcome": "CONTEXT_ONLY",
+          "note": "cited by the original revision only; read, no claim kept from it"
+        },
+        {
+          "passageId": "p-6aa9115e9b0b8acc9f73d64f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-b134a154a60949b85135934a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "cited by the original revision only; read, no claim kept from it"
+        },
+        {
+          "passageId": "p-ff5763e6b81d210559a1a562",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c5af2f61-6be1-4376-878e-21772141d5a0": "3dc72c7352964a59c11153ae5bf4a8d286efa8ee0bc6dbfd3d8c0381e42949b4"
+      },
+      "notes": "LR5 improvement 2026-12-24: narrowed instead of MERGED (survivor lk-c5af2f61 unassigned); DEPENDS_ON lk-c5af2f61."
+    },
+    {
+      "propositionId": "lk-388e2baf-ac41-4b8d-bd31-200a54d19de3",
+      "inputSha256": "72892085cd1fd3f66f4e9efd605f4c72bd21f8c0526153613f7705d488deec14",
+      "outputSha256": "a7255864b0d06c201b4290afbec958ebd7f8794a75754ad28418d110296319a2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The title and action state label D as the target for every transfer since 1 January 2023 without a deed-date limit. The binding Energiebesluit art. 9.3.4 (version from 1 September 2026, unchanged in the archived Codex version valid on 7 January 2027) requires label D for deeds from 1 January 2023 but label C for deeds from 1 January 2028, with B or A later. The coalition-agreement abolition of that path is only an announcement on the page. Without the cohort limit the record misstates the level required for deeds from 2028.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Limit the label D statement to authentic deeds from 1 January 2023 to 31 December 2027 and state that, under the instrument in force, deeds from 1 January 2028 need label C (houses and apartments), with the later steps, linking lk-969239e1-8e6c-4c6d-b8e3-3c53999f33ae.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The record now rests on Energiebesluit art. 9.3.4 (version 1546005; same text in the Codex version valid on 7 January 2027) and states label D for authentic deeds from 1 January 2023, with label C for deeds from 1 January 2028 under 2°; the later steps are in the new lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9 and the coalition-agreement abolition stays an announcement there. DEPENDS_ON lk-f84eb84a-d1ce-454f-93b0-032a3184e8b3.",
+          "resolutionEvidence": ["p-63ce7e93b188b2bc53636011", "p-97b8ed07513f240381bd16ba"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation says that only the page states from when six years replaced five and that running terms are covered. The archived decision of the Flemish Government of 12 December 2025 (flemish-energy-climate-various-provisions-2025-12-12) replaces 'vijf' by 'zes' in arts. 9.3.4 and 9.3.5 (arts. 76-77) with effect from 1 January 2026 (art. 95, third paragraph) and has no transitional rule limiting it to new deeds; since art. 9.3.4 counts from the deed date for deeds from 1 January 2023, running terms are covered.",
+          "proposedCorrection": "Cite the 12 December 2025 decision arts. 76 and 95 for the six-year term from 1 January 2026.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The six-year term is cited from the decision of 12 December 2025, art. 76 (vijf replaced by zes in art. 9.3.4) and art. 95 (in force 1 January 2026); no transitional limit was found in the passages read.",
+          "resolutionEvidence": ["p-5b8a2485a6d51d8c7ff8fb74", "p-b151dc99fd85a1b9b88c7b0a"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f3] The title names only the establishment of a building lease or long lease; art. 9.3.4 also covers transferring one. The exemptions of art. 9.3.5 (demolition within six years, heritage, roof lease, ministerial exemption for temporary movable constructions) are not referred to.",
+          "proposedCorrection": "Add 'or transfer' of a building lease or long lease and refer to the art. 9.3.5 exemptions record.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The title names the creation or transfer of a building right or long lease, and the exemptions of art. 9.3.5 are linked through the new lk-adc709ec (EXCEPTION_TO this record) and lk-425dea07.",
+          "resolutionEvidence": ["p-63ce7e93b188b2bc53636011"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-a f4] The rule that a later acquirer or heir must meet the requirement within the remaining term is a separate trigger under Energiedecreet art. 11.2/2.1, § 1, second paragraph, already covered by lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8.",
+          "proposedCorrection": "Link that record instead of restating the succession rule here.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The succession condition was removed; the limitation points to the successors of lk-37c6c3a9 for the passing of a running obligation.",
+          "resolutionEvidence": ["p-63ce7e93b188b2bc53636011"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The target label D is stated for every new owner since 1 January 2023 with no deed-date boundary. Energiebesluit art. 9.3.4 in force (version from 1 September 2026; the archive holds no future version) sets label D only for deeds from 1 January 2023 and label C for deeds from 1 January 2028 (then B/A for houses and C/B/A for apartments from 2035, 2040 and 2045); the abolition of that path is only announced. Read as is, the record gives the wrong target for deeds from 2028.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Limit the label D statement to authentic deeds from 1 January 2023 to 31 December 2027 and state that, under the instrument in force, deeds from 1 January 2028 have target label C (link lk-969239e1 for the announcement).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same correction as rev-a f1: label D limited by deed date, label C for deeds from 1 January 2028 under the instrument in force, later steps in lk-523a2ad6.",
+          "resolutionEvidence": ["p-63ce7e93b188b2bc53636011", "p-97b8ed07513f240381bd16ba"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f2] That six years also applies to running transfers and the approval date of 12 December 2025 come only from the guidance page; the amending decree is not archived, so the transitional application to terms that began under five years remains UNKNOWN in binding text.",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Mark the running-terms statement as guidance and the transitional rule as not verified.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Reviewers disagree; the text supports rev-a f2. The amending decision of 12 December 2025 is archived (flemish-energy-climate-various-provisions-2025-12-12): art. 76 replaces five by six years in art. 9.3.4 and art. 95 dates it from 1 January 2026. The record cites it; the guidance statement on running terms is kept only as the page's wording.",
+          "resolutionEvidence": ["p-5b8a2485a6d51d8c7ff8fb74", "p-b151dc99fd85a1b9b88c7b0a"]
+        },
+        {
+          "id": "f7",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f3] The binding exceptions to the new-EPC duty (valid EPC at the deed already meeting the label, art. 9.3.4 last paragraph) and the duty on each of several owners (art. 9.3.6) are only in the limitations.",
+          "proposedCorrection": "Add them as structured conditions with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The valid-EPC exception of art. 9.3.4 and the duty on each of several owners or holders of art. 9.3.6 are structured conditions with their own evidence.",
+          "resolutionEvidence": ["p-63ce7e93b188b2bc53636011", "p-59037c7db77b41b2e0fd59ba"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2bba655b0097d1c45c42cadb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-59037c7db77b41b2e0fd59ba",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-5b8a2485a6d51d8c7ff8fb74",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-97b8ed07513f240381bd16ba",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-b151dc99fd85a1b9b88c7b0a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-b72bf2cd0ac65920ce121f8f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-dd6f01cf80e41036f8b8a44a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "cited by the original revision only; read, no claim kept from it"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f84eb84a-d1ce-454f-93b0-032a3184e8b3": "1e9deb0703a6219af6225796d68ea491dcf531cc88de56f18e1083a0320f7388"
+      },
+      "unreadSources": [
+        "Earlier versions of art. 9.3.4 (the 'tweede lid' reference) are not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-24: rebased on Energiebesluit arts. 9.3.4 and 9.3.6; DEPENDS_ON lk-f84eb84a; lk-adc709ec is EXCEPTION_TO this record."
+    },
+    {
+      "propositionId": "lk-4160b06e-7988-43dd-a4b5-86e905631c13",
+      "inputSha256": "aabe8be9bdfdc0eece146af9bd2a7a7e00e4eee81f51341a58584f963c28352a",
+      "outputSha256": "37f3504c765caa52e54abeb2a20e07551aaec6af6c593e1aa8d598f67c727660",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] A record of kind 'definition' joins the non-residential qualifying-transfer scope, guidance-only readings, continuity for heirs and acquirers, the corporate-reorganisation rule, the expropriation exclusion, and the demolition, heritage, roof-lease and temporary-construction exemptions. These rules have different actors, authorities and amendment paths. Several are already ACTIVE records of their own: lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4 (art. 9.3.1 § 1 with the art. 9.3.2 exemptions), lk-425dea07-2cdc-4e37-bb59-b524f500fe57 (ministerial art. 93/1) and lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8 (art. 11.2/2.1 § 1 continuity, reorganisation, expropriation).",
+          "evidenceIds": ["e16", "e17", "e21", "e22", "e23", "e24", "e27", "e28"],
+          "proposedCorrection": "Keep in this record only the qualifying non-residential transfers under art. 9.3.1 § 1 (marking the guidance-only readings as such) and link the existing records for the exemptions and the continuity rules; change kind from 'definition'.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Split: the definitional scope of a non-residential unit is the new lk-9d89f00d (kind definition, DEFINES lk-0e7f7f50); every guidance reading is its own guidance record (lk-63f5bee0, lk-2f745f2c, lk-8fdbf2ea, lk-c4294ced, lk-c4aabd5a, lk-25f2682e, lk-569426d0). The trigger, the art. 9.3.2 exemptions and art. 93/1 are not repeated because lk-0e7f7f50 and lk-425dea07 hold them; continuity, legal-person and expropriation rules stay in the successors of lk-37c6c3a9.",
+          "resolutionEvidence": [
+            "p-5eb3bef47bdb76d4e93dd815",
+            "p-bdb3ba48f2d6c801703815bc",
+            "p-1ef7dd0038f80793a0e3108f",
+            "p-1efe61c28f2d8c5a7b11cbe0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f2] The record says it lists the statutory exemptions but leaves out the scope exclusions in the definition of a non-residential unit, Energiebesluit art. 1.1.1, § 2, 72°/0/1 (same wording in the version from 1 January 2027): units in temporary buildings normally used for no more than two years, units used for worship, workshops (werkplaatsen), industrial units, agricultural units not used as dwellings and electricity cabins are not non-residential units. The main-purpose rule of 47°/2/1 (industry above 70% of usable floor area) is also missing. Workshops and site buildings matter directly to construction companies. Because of the two-year temporary-building exclusion in the definition, the page's 'used for less than two years' is supported for non-residential units, contrary to what exceptions/4 implies.",
+          "evidenceIds": ["e20", "e24", "e28"],
+          "proposedCorrection": "Add the definitional exclusions of 72°/0/1 and the main-purpose rule of 47°/2/1 as scope limits with their article versions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. lk-9d89f00d quotes Energiebesluit art. 1.1.1, § 2, 72°/0/1 in both archived versions (20 July 2026 and 1 January 2027) with its exclusions (temporary buildings normally used for no more than two years, worship, workshops, industrial units, agricultural units not for habitation, electricity cabins) and depends on lk-d0f5f39c for the 47°/2/1 main-purpose rule.",
+          "resolutionEvidence": ["p-529d425bbe28251596643a74", "p-1a8b2c57a3c1e353525051f7"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-a f3] 'Earlier deed cohorts and any transitional application require the applicable amending provisions': the amending decision of 12 December 2025 is archived. It replaced five by six years in arts. 9.3.1 and 9.3.2 from 1 January 2026 (arts. 74-75 and 95) without a transitional limit, which matches the page's statement that six years applies to all running transfers since 1 January 2022.",
+          "proposedCorrection": "Cite the 12 December 2025 decision for the five-to-six-year change.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The timing statement is not carried into any successor; the non-residential trigger and its term are held by the unassigned lk-0e7f7f50 and were not edited. In this package the decision of 12 December 2025 is cited for the residential term (art. 9.3.4; arts. 76 and 95) in lk-388e2baf; the non-residential term is not restated here.",
+          "resolutionEvidence": ["p-5eb3bef47bdb76d4e93dd815"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] One record combines the non-residential trigger (Energiebesluit art. 9.3.1 para 1), the duty holders (art. 9.3.3), four separate exemptions in art. 9.3.2 (demolition, heritage, roof lease, ministerial power), the ministerial exemption (MD art. 93/1), the continuity, merger and expropriation rules of Energiedecreet art. 11.2/2.1 para 1, and several guidance-only exclusions. These are distinct rules from three instruments and overlap ACTIVE records lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4 (art. 9.3.1 para 1), lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8 (art. 11.2/2.1 para 1) and lk-425dea07-2cdc-4e37-bb59-b524f500fe57 (MD art. 93/1).",
+          "evidenceIds": ["e16", "e20", "e21", "e22", "e23", "e24", "e27", "e28"],
+          "proposedCorrection": "Split into: the art. 9.3.2 exemptions (one record, or one per paragraph); the guidance-only exclusions labelled as VEKA guidance or the circular; and drop the parts already covered by lk-0e7f7f50, lk-37c6c3a9 and lk-425dea07, linking them instead.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same split as rev-a f1. The parts already in lk-0e7f7f50, lk-425dea07 and the lk-37c6c3a9 successors are linked in the original's lifecycle reason and the successors' limitations, not restated.",
+          "resolutionEvidence": [
+            "p-5eb3bef47bdb76d4e93dd815",
+            "p-bdb3ba48f2d6c801703815bc",
+            "p-d16733db86b5d91cd6bb3562"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus claude-w25-rev-b f2] Kind \"definition\" does not fit a record of triggers and exemptions.",
+          "proposedCorrection": "Use exception for the exemption successors.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. No successor has kind definition except lk-9d89f00d, which is a definition; guidance exclusions use kind exception.",
+          "resolutionEvidence": ["p-529d425bbe28251596643a74"]
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] Art. 9.3.3 expressly places the duty on each owner, superficies holder or emphyteutic lessee when there are several. The actor statement omits this materially relevant allocation. Guidance-only exclusions should be distinguished within the structured exception itself.",
+          "proposedCorrection": "Add the each-holder rule with the complete art. 9.3.3 quote; separate statutory exemptions from nonbinding guidance interpretations. Keep historical transfer cohorts unresolved.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e25", "e20", "e16"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The each-holder rule of Energiebesluit art. 9.3.3 is held in lk-0e7f7f50 and quoted in the new lk-c975acd9 (shell-lease tenant reading, which contrasts it); statutory exemptions and guidance readings are now separate records; historical transfer cohorts are not stated.",
+          "resolutionEvidence": ["p-d16733db86b5d91cd6bb3562", "p-5eb3bef47bdb76d4e93dd815"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-1a8b2c57a3c1e353525051f7",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-1ef7dd0038f80793a0e3108f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-35d1243f066e3dcfd751ce15",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-449b15b4d242690870e003f8",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-5bada4b7a72658ea28c8fb03",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-8631ffa049d7bd30de2feea5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-c2f308e27cda6bcac8716eac",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-dd45628cdc4da693260935df",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-e5d0a6be45e5193416b10c54",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-f7f1919a72f37e78fd552c6f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-9d89f00d-ec0b-467a-8b86-fcef4c3470f1",
+        "lk-63f5bee0-c125-4b4d-b117-cc85dde07549",
+        "lk-2f745f2c-a366-4144-b4f2-6d6b7b03a721",
+        "lk-8fdbf2ea-c553-4192-a898-931dd5a69f8a",
+        "lk-c4294ced-f022-4061-a427-399d68f06bed",
+        "lk-c4aabd5a-70fe-443d-aced-170b6f44c04c",
+        "lk-25f2682e-c6a2-4bea-b9ec-75eff4c366fd",
+        "lk-569426d0-fbf2-41a5-bfa5-f1666a09e5e7"
+      ],
+      "notes": "LR5 improvement 2026-12-24: SPLIT into lk-9d89f00d and seven guidance records (six shared with lk-1d897d7e)."
+    },
+    {
+      "propositionId": "lk-489c04b5-e517-4cd7-a846-e29697b65566",
+      "inputSha256": "78ea416dd9e32867700fbdcc11b69945a5b8916b2e29c551eb2be79190290f09",
+      "outputSha256": "65985fd50754f41137fe8bd557d7be94248630b6205f8cd938d3362adac57493",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Duplicate rule: the three mention duties of Energiedecreet art. 11.2/2.1, § 2 are already ACTIVE binding-law records, the successors of the split lk-0b4e14e1: lk-d8bb8f66-057f-4f1a-a67f-f0c4cd3e5171 (advertising), lk-4c18fbe1-300a-40b7-a59f-87df4672f489 (private agreement) and lk-d22ccca8-cf49-43d4-b073-6b73af54f764 (authentic deed). This record restates them from the guidance page only.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Keep lk-d8bb8f66-057f-4f1a-a67f-f0c4cd3e5171, lk-4c18fbe1-300a-40b7-a59f-87df4672f489 and lk-d22ccca8-cf49-43d4-b073-6b73af54f764; carry the page's label-E/F wording and the tenant remark there as guidance limitations; retire this record as merged.",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Accepted in substance; MERGE not possible: the survivors lk-d8bb8f66, lk-4c18fbe1 and lk-d22ccca8 are unassigned and cannot receive MERGED_FROM back-edges. The record was narrowed to the page's label-E/F reading and its difference from the binding Energiedecreet art. 11.2/2.1, § 2 (version from 1 September 2026), which it quotes; the binding duties are cross-referenced. Carrying the page wording into the survivors is left to an assigned package.",
+          "resolutionEvidence": ["p-f28ad64ee1298d5f55e8ca7d", "p-35d1243f066e3dcfd751ce15"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f2] The title and actor limit the advertising duty to residential buildings with label E or F and the deed mention to cases where the obligation applies. Art. 11.2/2.1, § 2 applies to every sale, exchange, gift, contribution in full ownership or creation or transfer of a building lease or long lease of a residential or non-residential building, with no label condition, and requires the instrumenting official to state which obligations apply. The page's narrower reading is given as the rule.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State the duty as the decree words it and keep the E/F restriction only as the administration's reading.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The title states the label limit as the page's wording and says that § 2 words the duties without any label condition; the actor follows § 2.",
+          "resolutionEvidence": ["p-f28ad64ee1298d5f55e8ca7d"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f3] The remark that tenants generally have no duties is a different actor and not an exception to the mention duty.",
+          "proposedCorrection": "Drop it or move it to a guidance record about tenants.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The tenant remark moved to a limitation and is no longer an exception.",
+          "resolutionEvidence": ["p-35d1243f066e3dcfd751ce15"]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: the advertising, private-agreement and authentic-deed mentions are stated from the binding text of Energiedecreet art. 11.2/2.1 para 2 (version from 1 September 2026) in the ACTIVE record lk-0b4e14e1-ef31-46cd-97ee-aae52ab7ae90; this record restates them from the guidance page.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "MERGE into lk-0b4e14e1-ef31-46cd-97ee-aae52ab7ae90 (keep it).",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The proposed survivor lk-0b4e14e1 is itself SPLIT; its ACTIVE successors lk-d8bb8f66, lk-4c18fbe1 and lk-d22ccca8 are unassigned, so no merge edge was written; the record was narrowed as for rev-a f1.",
+          "resolutionEvidence": ["p-f28ad64ee1298d5f55e8ca7d"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus claude-w25-rev-b f2] The actor and title limit the advertising duty to residential buildings with label E or F, following the page; art. 11.2/2.1 para 2 is not limited by label and applies to every sale, exchange, gift, contribution in full ownership or building/long lease of a residential or non-residential building. The structured fields therefore narrow the binding duty.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Do not carry the label limit into the kept record; if kept at all, state it as the agency's reading.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; as rev-a f2: the label limit is only the agency reading.",
+          "resolutionEvidence": ["p-f28ad64ee1298d5f55e8ca7d"]
+        },
+        {
+          "id": "f6",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f3] The tenant remark is a non-normative explanation, not an exception to the disclosure duty.",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Drop it or move it to a limitation.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; moved to a limitation.",
+          "resolutionEvidence": ["p-35d1243f066e3dcfd751ce15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35d1243f066e3dcfd751ce15",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-24: narrowed instead of MERGED (survivors lk-d8bb8f66, lk-4c18fbe1, lk-d22ccca8 unassigned); twin of lk-20c9476e."
+    },
+    {
+      "propositionId": "lk-539fb210-c6d8-4956-a3f0-921d3d10f745",
+      "inputSha256": "09f8c27eb920dd3f0b8fc7a66a77d25009aa90c3250d6541fc2bacf9c3380276",
+      "outputSha256": "829ce0332936987922e806fdd5ec98ff211ae3981eb940960ab55f7a5da70386",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The sheet's footnote 5, attached to 'een (bijkomende) isolatielaag met een Rd-waarde van minder dan ...' for roof, outer wall and floor, says 'Komt niet in aanmerking voor MVP, komt wel in aanmerking voor MVL'. Footnote 3, attached to the Ug <= 1.0 W/m2K requirement for roof windows and domes, says 'Enkel vereist bij een aanvraag MVP, niet bij een aanvraag MVL'. The title says such a layer 'never counts', and the record gives the Rd and Ug minima as conditions for both Mijn VerbouwPremie and Mijn VerbouwLening. For the loan that is wrong.",
+          "evidenceIds": ["e3", "e5", "e14", "e17"],
+          "proposedCorrection": "Limit the minimum Rd and Ug values and the below-minimum exclusion to Mijn VerbouwPremie; state that the sheet counts a below-minimum layer for Mijn VerbouwLening and does not require Ug <= 1.0 there.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Footnotes 5 and 3 were read in the sheet: each successor limits the below-minimum exclusion to MVP and says such a layer counts for MVL, and lk-2de4929c requires Ug ≤ 1.0 W/m²K for an MVP application only.",
+          "resolutionEvidence": [
+            "p-2357d544a5344ba4f15db658",
+            "p-fd6bf2aa795b4c80d94a7264",
+            "p-6d43f853bcb9d9c7fe0c44c9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f2] One record joins separate eligibility rules for roof or attic floor, three outer-wall techniques (cavity filling to STS 71-1, inside insulation with a certified or architect-supervised contractor, outside insulation), floor insulation, the related-works rule, exclusion lists and documentation advice. Each has its own threshold and binding basis (Energiebesluit art. 6.4.1/1, § 1, 1° to 5°; Besluit Vlaamse Codex Wonen art. 5.189, § 2, 1° f) and is covered per category by the ministerial-decree records lk-6f77973c-2efe-4c90-be0d-a0bf3676c999 (roof), lk-0f5b23f0-24a4-4c08-944e-728af591c98f (walls) and lk-012b15f9-cddc-447a-9c40-0af7eb26eb04 (floor).",
+          "evidenceIds": ["e1", "e9", "e10", "e12", "e15", "e21", "e22", "e23", "e24"],
+          "proposedCorrection": "Split per work category (roof, outer wall, floor) and link the matching binding records.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Split per work category: roof or attic floor lk-2de4929c, outer walls lk-d88df858, floors lk-248bae32, each citing Energiebesluit art. 6.4.1/1, § 1 and Besluit Vlaamse Codex Wonen art. 5.189, § 2.",
+          "resolutionEvidence": [
+            "p-893a202e173824c08b9cbd68",
+            "p-bb91f6ed55f4cdc5f47e27bb",
+            "p-8570c1348485bbb5715fb9ec"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-a f3] The art. 6.4.1/1, § 1, 4° condition read in the 1 January 2026 version requires supervision by an architect or a contractor whose manager or an employee holds the inside-wall-insulation competence certificate, or validation by a certificate holder; 'certified contractor' compresses this. The quoted 6.4.1/1 rows cover applications up to 28 February 2026 only.",
+          "proposedCorrection": "Quote the competence-certificate condition and say which application dates the cited rows cover.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. lk-d88df858 quotes the inside-wall condition (architect supervision, or a contractor whose manager or employee holds the competence certificate, or validation by a certificate holder) and the successors say the cited 6.4.1/1 rows cover applications up to 28 February 2026, art. 5.189 governing MVP from 1 March 2026.",
+          "resolutionEvidence": ["p-893a202e173824c08b9cbd68", "p-bb91f6ed55f4cdc5f47e27bb"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] One record states the separate criteria of four premium categories (roof or attic floor, cavity wall, inner and outer wall, floor; Energiebesluit art. 6.4.1/1 para 1, 1-5, and Besluit Vlaamse Codex Wonen art. 5.189 para 2), the related-works condition of art. 5.189 para 3 and a list of excluded works. The detailed MVP rules per category are already in separate records from the ministerial decree of 25 February 2026 (lk-6f77973c-2efe-4c90-be0d-a0bf3676c999, lk-0f5b23f0-24a4-4c08-944e-728af591c98f, lk-012b15f9-cddc-447a-9c40-0af7eb26eb04).",
+          "evidenceIds": ["e1", "e9", "e10", "e12", "e15", "e21", "e22", "e23", "e24"],
+          "proposedCorrection": "Split per category of work, citing the binding criterion first (art. 6.4.1/1 para 1 and art. 5.189 paras 2-3) and the sheet as guidance, and link the ministerial-decree records.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same split as rev-a f2, binding criterion first and the sheet as guidance.",
+          "resolutionEvidence": ["p-893a202e173824c08b9cbd68", "p-bb91f6ed55f4cdc5f47e27bb"]
+        },
+        {
+          "id": "f5",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f2] The action presents stating the technical data (area, brand and type, lambda and Rd values, cavity width) on the quote or invoice as part of what the contractor does; the sheet heads that list \"TECHNISCHE INFO STERK AANGERADEN OM TE VERMELDEN OP DE OFFERTE/FACTUUR\", a recommendation, not a requirement.",
+          "evidenceIds": ["e8", "e20"],
+          "proposedCorrection": "State the technical data as recommended by the agency sheet, not as a duty.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Each successor states the technical data as the sheet's recommendation ('TECHNISCHE INFO STERK AANGERADEN OM TE VERMELDEN OP DE OFFERTE/FACTUUR'), not a duty.",
+          "resolutionEvidence": ["p-1a9de43adb7ae662175dc82e", "p-3152aadb08aa2a25ed353ea0"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus claude-w25-rev-b f3] In the version from 1 January 2026 the premium rows of art. 6.4.1/1 cover applications up to 28 February 2026; for MVP applications from 1 March 2026 the binding link is art. 5.189 para 2 (criteria \"door of krachtens\" art. 6.4.1/1). The limitation says so but the quantity reads as if art. 6.4.1/1 itself governs MVP.",
+          "evidenceIds": ["e21", "e26"],
+          "proposedCorrection": "Cite art. 5.189 para 2 as the operative provision for MVP.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 5.189, § 2 is cited as the operative MVP provision for applications from 1 March 2026.",
+          "resolutionEvidence": ["p-bb91f6ed55f4cdc5f47e27bb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a9de43adb7ae662175dc82e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-2357d544a5344ba4f15db658",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-3152aadb08aa2a25ed353ea0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-4ac06c04c5e6d20a8f4c55e3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-8c948d8513502838dffde146",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-2de4929c-60ee-41dc-b2c1-3f96533ea18c",
+        "lk-d88df858-7265-44d8-bf92-d9a2af248217",
+        "lk-248bae32-d392-497a-93cd-dc58f5b93b01"
+      ],
+      "notes": "LR5 improvement 2026-12-24: SPLIT into roof, wall and floor records."
+    },
+    {
+      "propositionId": "lk-969239e1-8e6c-4c6d-b8e3-3c53999f33ae",
+      "inputSha256": "689c843078607c4ab3efac9c54bc694e38ac5bb48588250368e6201cbb0c6318",
+      "outputSha256": "5a85f7e9d79843af924dd804dfa156d97f746e1fc603ba273b64e74379db4b8f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two unrelated rules with different actors and instruments: the sale-triggered residential label path of Energiebesluit art. 9.3.4 (new owners; label C from 2028 and later steps still in the archived versions of 1 September 2026 and 7 January 2027, with abolition only announced) and the minimum EPC label for rented homes from 1 January 2030 (landlords; housing-quality standards of the Vlaamse Codex Wonen, not found in the archived housing texts).",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into a record on the art. 9.3.4 label path (binding text first; the coalition-agreement announcement as a guidance limitation) and a separate record on the 2030 rental standard, kept UNKNOWN until the housing-quality instrument is archived.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Split into lk-523a2ad6 (art. 9.3.4, first paragraph, 2° to 5°, binding text first, abolition only announced; DEPENDS_ON lk-f84eb84a) and lk-b3e10850 (2030 rental standard: Vlaamse Codex Wonen art. 3.1, § 1, 9° quoted, the Government standard UNKNOWN because it is not archived).",
+          "resolutionEvidence": [
+            "p-63ce7e93b188b2bc53636011",
+            "p-97b8ed07513f240381bd16ba",
+            "p-168c7aad89765149216a2979",
+            "p-b72bf2cd0ac65920ce121f8f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Two unrelated statements are joined: the coalition-agreement announcement on the label path of the renovation obligation (Energiebesluit art. 9.3.4) and the separate minimum energy standard for rented homes from 1 January 2030 in housing-quality law, with a different actor (landlord) and instrument.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into a record on the art. 9.3.4 label path (binding text first: C from 2028, then B/A; abolition only announced) and a record on the 2030 rental standard limited to UNKNOWN until the Vlaamse Codex Wonen provision is archived and read.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same split as rev-a f1.",
+          "resolutionEvidence": ["p-63ce7e93b188b2bc53636011", "p-1b64f0318bac36632bc802ff"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f2] The title leads with the announcement; under D-047877e9 the instrument in force (art. 9.3.4, version from 1 September 2026, no future version archived) is the default and should lead.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Lead with the binding label path and state the abolition as an announcement.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. lk-523a2ad6 leads with the label path of the instrument in force; the coalition-agreement abolition is stated as an announcement from the guidance page.",
+          "resolutionEvidence": ["p-63ce7e93b188b2bc53636011", "p-0839ea832fcea1d7cb933ae0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0839ea832fcea1d7cb933ae0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-168c7aad89765149216a2979",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-1b64f0318bac36632bc802ff",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-2bba655b0097d1c45c42cadb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-59037c7db77b41b2e0fd59ba",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-97b8ed07513f240381bd16ba",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-b72bf2cd0ac65920ce121f8f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9",
+        "lk-b3e10850-1e86-4507-9592-ef5c529acf85"
+      ],
+      "unreadSources": [
+        "The Flemish Government implementing text of the 2030 minimum energy standard for dwellings was not found in the archive."
+      ],
+      "notes": "LR5 improvement 2026-12-24: SPLIT into lk-523a2ad6 and lk-b3e10850."
+    },
+    {
+      "propositionId": "lk-ebb0a008-8d96-4223-866c-79e67f86cb91",
+      "inputSha256": "6894916f91536c40a91973adb9cbf8a7503333fffe794958faa519fdd971b003",
+      "outputSha256": "cf9ee19024e03e0f96a13e67e74ea7d60552e4a2236d4744354d254149982a0e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Four independently amendable deadlines for three different premiums and a transitional rule (arts. 14, 15, 17 and 33 of the 4 February 2022 decision, each inserting a rule in a different Energiebesluit article) are joined in one record.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into one record per inserted rule (6.4.1/1/4, 6.4.1/1/5, 6.4.1/3, 12.3.8).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. One successor per inserted rule: art. 14, 1° lk-c984fa50 (6.4.1/1/4), art. 15 lk-7bfcc303 (6.4.1/1/5), art. 17 lk-3205b8e3 (6.4.1/3), art. 33 lk-8cc55382 (12.3.8).",
+          "resolutionEvidence": [
+            "p-1dec4f426eea355038b59452",
+            "p-dda06e328736e0f20ec97cec",
+            "p-e2c4b16bdbb1d0b19149b207",
+            "p-98d317152e7839fe62291aa9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f2] The title states all four rules in the present tense, but two are no longer in force: art. 6.4.1/3 was repealed from 1 January 2026 by the decision of 12 December 2025 (art. 39, with art. 95 keeping the old text for applications filed before 1 January 2026), and art. 12.3.8 shows no text from 1 July 2025 in both archived Codex versions. Art. 6.4.1/1/5 (version from 10 September 2022) still has the 24-month window but only for investments invoiced from 1 January 2021 to 31 December 2024. Only the art. 6.4.1/1/4 rule (payment request within twelve months after the five-year term, version from 1 January 2026) is current.",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Mark the 6.4.1/3 and 12.3.8 rules as historical with their end dates, bound the 6.4.1/1/5 rule to its investment period, and keep the 6.4.1/1/4 rule current, citing the consolidated Energiebesluit.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. lk-3205b8e3 is marked historical: art. 6.4.1/3 repealed from 1 January 2026 by art. 39 of the decision of 12 December 2025, old text kept for applications before that date; lk-8cc55382 is historical (art. 12.3.8 without text from 1 July 2025 in both archived Codex versions); lk-7bfcc303 is bounded to investments invoiced 1 January 2021 to 31 December 2024; lk-c984fa50 cites the current art. 6.4.1/1/4.",
+          "resolutionEvidence": [
+            "p-ced61f41d11da736d8c134f2",
+            "p-b151dc99fd85a1b9b88c7b0a",
+            "p-b5346c4a2ca5b12fada143bb",
+            "p-c8c22825c5901228700013bb",
+            "p-4392e24cce9dc9abb9732827"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Four separate deadlines inserted into four different Energiebesluit articles for different premiums (art. 6.4.1/1/4 payment request, art. 6.4.1/1/5 invoice window, art. 6.4.1/3 request deadline, art. 12.3.8 transitional 27-month window) are joined in one record.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into one record per amended article.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same split as rev-a f1.",
+          "resolutionEvidence": ["p-1dec4f426eea355038b59452", "p-e8e046a2d64c8cee7989f67d"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f2] The title states all four rules as if current. In the archived Energiebesluit art. 12.3.8 (from 1 July 2025) and art. 6.4.1/3 (from 1 January 2026) have no text, art. 6.4.1/1/5 covers only investments invoiced to 31 December 2024, and art. 6.4.1/1/4 (version from 1 January 2026) now requires an EPC dated by 31 December 2025 and adds para 5: premiums under the application procedure as in force on 1 January 2025 can be applied for until 30 June 2026. The record does not mention that cut-off and frames the rules as current only in a limitation.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Mark each successor as the 2022 wording with its end or repeal date; for art. 6.4.1/1/4 add the 30 June 2026 cut-off from para 5 of the version in force.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Each successor states the 2022 wording with its end or repeal date; lk-c984fa50 adds the § 5 cut-off of the version from 1 January 2026 (premiums under the procedure as in force on 1 January 2025 only for applications up to 30 June 2026), same in the Codex text valid on 7 January 2027.",
+          "resolutionEvidence": [
+            "p-dd23119c211f2b63494b31fe",
+            "p-30158154461be38e14223f34",
+            "p-b5346c4a2ca5b12fada143bb",
+            "p-ced61f41d11da736d8c134f2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1dec4f426eea355038b59452",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-30158154461be38e14223f34",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-4392e24cce9dc9abb9732827",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-98d317152e7839fe62291aa9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-b151dc99fd85a1b9b88c7b0a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-b5346c4a2ca5b12fada143bb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-c6146a625fbc8f95b7f3276e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-c8c22825c5901228700013bb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-ced61f41d11da736d8c134f2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-dd23119c211f2b63494b31fe",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-dda06e328736e0f20ec97cec",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-e2c4b16bdbb1d0b19149b207",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-c984fa50-667c-4e0b-946f-f8813a9f7a06",
+        "lk-7bfcc303-f178-4180-a70f-15952a771642",
+        "lk-3205b8e3-ba93-4481-8f71-c3b66795f4b1",
+        "lk-8cc55382-ed46-4bc0-a5b5-aef4c7a79f65"
+      ],
+      "notes": "LR5 improvement 2026-12-24: SPLIT into one record per inserted rule."
+    },
+    {
+      "propositionId": "lk-f5315db3-619f-4536-af95-9863d78ce906",
+      "inputSha256": "c133c1786ed37ba86ff26ac356771d879fcf0dbd11a2d3f259e6525269633bbc",
+      "outputSha256": "6631bc0dfc780608f0219ac24766ea68bc3d4a039b6e6ce9a68312377c4cd9f0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Three rules with different actors are joined: the administrative fine (the person on whom the obligation rests; duplicates the binding record lk-c5af2f61-6be1-4376-878e-21772141d5a0 on Energiedecreet art. 13.4.9/1), the mention duties of the transferor and in the deeds (the binding art. 11.2/2.1, § 2 rules are ACTIVE as lk-d8bb8f66-057f-4f1a-a67f-f0c4cd3e5171, lk-4c18fbe1-300a-40b7-a59f-87df4672f489 and lk-d22ccca8-cf49-43d4-b073-6b73af54f764) and a shell-lease tenant's cooling measure.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e7"],
+          "proposedCorrection": "Merge the fine statement into lk-c5af2f61 and the mention duties into the three art. 11.2/2.1 § 2 records (with the page's wording as guidance limitations); keep at most a guidance-only record on the shell-lease tenant.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted as far as assigned records allow. Split into lk-c975acd9 (shell-lease tenant reading, guidance) and lk-20c9476e (page label-F reading of the mention duties with the binding § 2 wording). The fine is not restated (held in lk-c5af2f61 and, for amounts, lk-2d802860); the unassigned binding mention-duty records were not edited.",
+          "resolutionEvidence": [
+            "p-ed14a6eac1d42ff9215f7963",
+            "p-9e9906b1789bf3262c1b895f",
+            "p-f28ad64ee1298d5f55e8ca7d",
+            "p-ff5763e6b81d210559a1a562"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f2] The actor and action make a shell-lease tenant carry out the cooling measure, and limit the publicity duty to buildings with label F or worse. No binding text read supports either: Energiebesluit art. 9.3.3 puts the art. 9.3.1 duties on the owner, building-lease holder or long leaseholder, each of them if there are several, and art. 11.2/2.1, § 2 sets the mention duties with no label condition. Guidance is given as the rule.",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Keep the actor as art. 9.3.3 defines it; label the tenant and label-F statements as the administration's reading with no binding basis found.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. lk-c975acd9 states the tenant duty as the administration's reading and quotes art. 9.3.3 (owner, building-right holder or long leaseholder, each of several); lk-20c9476e states the label-F limit as the page's reading and that § 2 has no label condition.",
+          "resolutionEvidence": ["p-d16733db86b5d91cd6bb3562", "p-f28ad64ee1298d5f55e8ca7d"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f3] The limitation says Energiedecreet art. 11.2/2.1 was not read; it is archived (version from 1 September 2026).",
+          "proposedCorrection": "Update the limitation.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The successors cite art. 11.2/2.1 as archived (version from 1 September 2026); the stale limitation is not carried over.",
+          "resolutionEvidence": ["p-f28ad64ee1298d5f55e8ca7d"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Three separate rules are joined: enforcement and the fine of Energiedecreet art. 13.4.9/1 (already stated from the binding text in lk-c5af2f61-6be1-4376-878e-21772141d5a0), the publicity and deed mentions of art. 11.2/2.1 para 2 (already in lk-0b4e14e1-ef31-46cd-97ee-aae52ab7ae90), and a guidance-only shell-lease rule for tenants who install cooling.",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e7"],
+          "proposedCorrection": "Merge the fine part into lk-c5af2f61 and the disclosure part into lk-0b4e14e1; keep only the shell-lease tenant statement as a separate guidance-only record, limited as the agency reading.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same split as rev-a f1. The proposed target lk-0b4e14e1 is itself SPLIT; its successors lk-d8bb8f66, lk-4c18fbe1 and lk-d22ccca8 are referenced.",
+          "resolutionEvidence": ["p-ed14a6eac1d42ff9215f7963", "p-f28ad64ee1298d5f55e8ca7d"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f2] The publicity duty is limited to buildings with label F or worse, following the page; art. 11.2/2.1 para 2 (version from 1 September 2026) is not limited by label.",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Do not carry the label limit as law.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the label limit is only the page's reading in lk-20c9476e.",
+          "resolutionEvidence": ["p-f28ad64ee1298d5f55e8ca7d", "p-9e9906b1789bf3262c1b895f"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f3] The limitation says art. 11.2/2.1 was not read; it is archived (flemish-energy-decree-2009, version from 1 September 2026) and holds the disclosure duties.",
+          "proposedCorrection": "Update the limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; as rev-a f3.",
+          "resolutionEvidence": ["p-f28ad64ee1298d5f55e8ca7d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-9e9906b1789bf3262c1b895f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-ed14a6eac1d42ff9215f7963",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-ff5763e6b81d210559a1a562",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-c975acd9-e5a8-4eb9-bc08-8e7c77f9c30a",
+        "lk-20c9476e-bd3d-40b9-8627-4f6a1febc80c"
+      ],
+      "notes": "LR5 improvement 2026-12-24: SPLIT into lk-c975acd9 and lk-20c9476e; formal review set to null."
+    },
+    {
+      "propositionId": "lk-fe2d9d1b-a9d5-4750-acbf-cb08b78df714",
+      "inputSha256": "5d0c721734f2e2efc9c8a191a8888c8ee4c8cd309ab2da931b5451d536b68efc",
+      "outputSha256": "6881bb66c466808ace2236f939a16031a6664f99ca02e53ecb655c908c4ccfff",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Six unrelated rules are joined: the demolition, heritage and temporary-construction exemptions (Energiebesluit art. 9.3.5 and ministerial art. 93/1), holiday homes, a co-ownership majority (Civil Code), and residential or non-residential classification by main purpose (Energiebesluit art. 1.1.1, § 2, 47°/2/1). They have different authorities, actors and amendment paths.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) the art. 9.3.5 exemptions, (b) the temporary-construction exemption linked to lk-425dea07-2cdc-4e37-bb59-b524f500fe57, (c) main-purpose classification from 47°/2/1, (d) guidance-only notes on holiday homes and the co-ownership majority.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Split into lk-adc709ec (art. 9.3.5 exemptions), lk-d0f5f39c (47°/2/1 main purpose), lk-b1317e6b (holiday homes, guidance) and lk-c7b46d43 (Civil Code art. 3.88). The temporary-construction exemption is not repeated: lk-425dea07 holds it.",
+          "resolutionEvidence": [
+            "p-3d78a705446151c2c4ea14da",
+            "p-13a618f326bae84e2b8c23e0",
+            "p-d4987256e73d842b06d14cf0",
+            "p-b134a154a60949b85135934a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The title and exceptions exempt 'temporary movable constructions used for less than two years'. The binding text differs: art. 9.3.5, fourth paragraph only lets the minister exempt residential temporary movable constructions not permanently anchored to the ground, and ministerial decree art. 93/1 (from 18 November 2024) exempts those constructions with no duration condition. The definition of a residential building (art. 1.1.1, § 2, 87°) has no two-year exclusion. The operative exemptions also leave out the roof-lease exemption of art. 9.3.5, third paragraph, which appears only in a limitation. The page's narrower wording is given as the rule.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State the exemptions as art. 9.3.5 and art. 93/1 word them (not permanently anchored, no duration), add the roof-lease exemption, and keep 'less than two years' as the page's reading only.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. lk-adc709ec words the exemptions as art. 9.3.5 does (demolition within six years, protected heritage or inventory, building right or long lease on the roof; minister may exempt residential temporary movable constructions not permanently anchored to the ground), with no duration; 'less than two years' remains only in the original.",
+          "resolutionEvidence": ["p-3d78a705446151c2c4ea14da", "p-7884f8d4b744c3eb03756b57"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-a f3] The simple-majority statement can now be checked: Civil Code art. 3.88, § 1, 1°, b) lets the general meeting decide legally imposed works by an absolute majority of the votes of the co-owners present or represented. Whether renovation-obligation works on common parts count as legally imposed works is the page's reading.",
+          "proposedCorrection": "Cite art. 3.88, § 1, 1°, b) and state the majority as 'of the votes of co-owners present or represented'.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 3.88 was read; lk-c7b46d43 states the two-thirds rule and the absolute majority of the votes of co-owners present or represented for legally imposed works, and keeps as guidance the page's view that renovation-obligation works are such works.",
+          "resolutionEvidence": ["p-d4987256e73d842b06d14cf0"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Unrelated rules are joined: exemptions under Energiebesluit art. 9.3.5 and MD art. 93/1, inclusion of holiday homes, a co-ownership voting rule from civil law, and the main-purpose classification of the definition in Energiebesluit art. 1.1.1 para 2, 47/2/1.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into: art. 9.3.5 exemptions; the main-purpose and 70 % industry rule from the definition (binding, version from 20 July 2026 and the same in the future version from 1 January 2027); and the holiday-home and co-ownership statements as guidance-only records. The temporary-construction exemption is already in lk-425dea07-2cdc-4e37-bb59-b524f500fe57.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same split as rev-a f1. lk-d0f5f39c quotes the 70 % industry rule in both archived versions of 47°/2/1.",
+          "resolutionEvidence": ["p-13a618f326bae84e2b8c23e0", "p-468516ec0598161f706a8331"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The structured exception \"temporary movable constructions used under two years\" follows the page; the binding MD art. 93/1 (from 18 November 2024) exempts temporary movable constructions that are not permanently anchored to the ground, with no two-year criterion. The roof building-lease or long-lease exemption of art. 9.3.5, third paragraph, is missing from the structured exceptions.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the exemption as in MD art. 93/1 and add the roof-lease exemption with evidence from p-3d78a705446151c2c4ea14da.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; as rev-a f2, with the roof exemption of the third paragraph.",
+          "resolutionEvidence": ["p-3d78a705446151c2c4ea14da"]
+        },
+        {
+          "id": "f6",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-b f3] The simple-majority statement for works on common parts is the page's reading of co-ownership law; the civil-law provision was not read.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Keep it as guidance or verify it against the Civil Code.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified against Civil Code art. 3.88, § 1, 1°, b) in lk-c7b46d43.",
+          "resolutionEvidence": ["p-d4987256e73d842b06d14cf0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-468516ec0598161f706a8331",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-7884f8d4b744c3eb03756b57",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-7f474f39f87c56e8e5237458",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-b134a154a60949b85135934a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-b151dc99fd85a1b9b88c7b0a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-d4987256e73d842b06d14cf0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        },
+        {
+          "passageId": "p-f50004e7d9f57bc9a33c9785",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record or its successors"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-adc709ec-f8de-4d08-825a-a480efe9a538",
+        "lk-d0f5f39c-e254-47e7-8348-151b36b490dd",
+        "lk-b1317e6b-b709-428b-9228-e8179d23d1ef",
+        "lk-c7b46d43-baac-4a29-9bef-f7a722902702"
+      ],
+      "notes": "LR5 improvement 2026-12-24: SPLIT into lk-adc709ec, lk-d0f5f39c, lk-b1317e6b and lk-c7b46d43."
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-e954a669af5c0c94751ff6b2, fence 2394 (scope improvement:lp-b6a0d47c28327a18351ee108), routed by improvement.plan fr-5b3cdba6-1167-4b54-923d-cd8a1da49ab4. Findings handled: published blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b of lp-b6a0d47c28327a18351ee108 and GPT-6.2 chatgpt-p1-011-20261214-review f1 of lp-8c2642b5dfbeffa2bbfd0cad (for lk-4160b06e); no unpublished review. All MAJOR findings resolved or bounded, none dismissed. Seven records SPLIT, three corrected; the two MERGE proposals (lk-2d802860, lk-489c04b5) were narrowed because the survivors are unassigned. Typed edges to split originals: only SPLIT_FROM from their own successors. Not edited (unassigned): lk-c5af2f61 could take the amounts now in lk-2d802860; lk-d8bb8f66, lk-4c18fbe1 and lk-d22ccca8 could take the page label readings of lk-489c04b5 and lk-20c9476e (twins: residential label E/F and non-residential label F readings of the same § 2 duties)."
+}

@@ -198,6 +198,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "blijven van toepassing op de premie-aanvragen die zijn aangevraagd voor 1 juli 2025."
+    },
+    {
+      "id": "e20",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+      "passageId": "p-46afd83410b5a3d2fc87313c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 8. Dit besluit treedt in werking op 1 juli 2025."
     }
   ],
   "actor": {
@@ -205,7 +215,7 @@
     "evidenceIds": ["e8"]
   },
   "action": {
-    "text": "The new glazing meets the technical requirements and the application form, the contractor's certificate, the invoices and other evidence together contain the listed data and declarations.",
+    "text": "For applications made before 1 July 2025: the new glazing had to meet the technical requirements, and the application form, the contractor's certificate, the invoices and other evidence together had to contain the listed data and declarations.",
     "evidenceIds": ["e1", "e2", "e3", "e8", "e9", "e10", "e11", "e12", "e13", "e14", "e15", "e16"]
   },
   "conditions": [
@@ -231,7 +241,7 @@
   "timing": [
     {
       "text": "In force 1 July 2022 (art. 5); repealed by the decree of 26 June 2025 (art. 6) and kept only for premium applications filed before 1 July 2025 (art. 7).",
-      "evidenceIds": ["e17", "e18", "e19"]
+      "evidenceIds": ["e17", "e18", "e19", "e20"]
     }
   ],
   "quantities": [
@@ -245,7 +255,7 @@
     "Historical rule: the decree is repealed by art. 6 of the ministerial decree of 26 June 2025, and art. 7 of that decree keeps it only for premium applications filed before 1 July 2025. Which applications filed before 1 July 2022 it governed, and the underlying premium conditions of the Energiebesluit (amounts, applicants, deadlines), were not established here.",
     "A premium file is the client's application; Flie could help the contractor keep the data its signed attestation must contain (dates, product, quantities, values, photos), but it must not file applications, decide eligibility or claim that a premium will be granted.",
     "The maximum Ug or U values themselves are set in the Energiebesluit, not in this article, and were not verified here.",
-    "LR5 improvement 2026-12-15: split from lk-507778ca-42e4-4900-b1de-a0cce6384acb, which two blind Opus reviews (run-lr5-opus-w6-fefa-a and -b) found joined the glazing and asbestos-removal rules and summarised the glazing part only as 'as in 2025'; this record states art. 2, 6° in full from the archived text.",
+    "Split on 15 December 2026 from lk-507778ca-42e4-4900-b1de-a0cce6384acb, which joined the glazing and asbestos-removal rules; this record states art. 2, 6°.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
     "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from flemish-energy-premiums-ministerial-decree-2022-05-20 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed."
   ],
@@ -257,5 +267,32 @@
       "note": "Atomic successor (art. 2, 6°, glazing) of the compound original, from the same archived text."
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2022-07-01",
+      "evidenceIds": ["e17"],
+      "note": "Entry into force of the ministerial decree of 20 May 2022 (art. 5)."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2025-07-01",
+      "evidenceIds": ["e18", "e19", "e20"],
+      "note": "Exclusive, for new applications: repeal by art. 6 of the ministerial decree of 26 June 2025, in force on 1 July 2025 (art. 8)."
+    },
+    "repeal": {
+      "status": "KNOWN",
+      "value": "2025-07-01",
+      "evidenceIds": ["e18", "e20"],
+      "note": "Arts. 6 and 8 of the ministerial decree of 26 June 2025."
+    },
+    "transitional": [
+      {
+        "text": "The 2022 rules stay applicable to premium applications made before 1 July 2025 (art. 7 of the decree of 26 June 2025).",
+        "evidenceIds": ["e19"]
+      }
+    ],
+    "verifiedOn": "2026-12-24"
+  }
 }

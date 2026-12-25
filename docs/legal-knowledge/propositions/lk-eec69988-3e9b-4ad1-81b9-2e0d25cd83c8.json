@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-eec69988-3e9b-4ad1-81b9-2e0d25cd83c8",
   "kind": "obligation",
   "title": "Ministerial decree of 28 December 2018 on energy performance, arts. 84-86: the EPB reporter files the start declaration electronically in the declarant's name with the most recent 'EPB-Software 3 Gewesten'; the declarant, the reporter and the architect sign it, the reporter keeps the paper version for the administration, and the municipality may consult the start date of the works",
@@ -108,7 +108,8 @@
     "Archived Codex Vlaanderen consolidation of the ministerial decree of 28 December 2018 on energy performance (SHA-256 c6b1c52a…); linked annex files were not acquired. Article start dates are those shown in the archive; whether the version is still in force on 9 December 2026 was not verified.",
     "When the start declaration must be filed (before the start of works) follows from the Energy Decree and was not checked; the contractor is not the person filing it.",
     "Flie may show the planned start date of a site to the office as context; it must not treat it as the official start date in the EPB database.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-24: split into lk-4f07c0a3-6d08-48ec-ab37-77bd0b395380 (arts. 84-85: filing, software, paper version, signatures and keeping, with the 2012-2013 software choice and the alternative procedure for reporters without an eID or federal token that this record omitted) and lk-49324934-92cf-4fdf-8be2-054ec2a3570b (art. 86: the municipality may consult the start date, a separate rule wrongly listed here as a condition), after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-064b84e099103c11a888727f). This record keeps its text and history and should not be used on its own."
   ],
   "secondOpinions": [
     {
@@ -118,5 +119,13 @@
       "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the filing duty of arts. 84-85 with the municipality's consultation right of art. 86; two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, 24 December 2026) found them separate. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-4f07c0a3-6d08-48ec-ab37-77bd0b395380",
+      "lk-49324934-92cf-4fdf-8be2-054ec2a3570b"
+    ]
+  }
 }
