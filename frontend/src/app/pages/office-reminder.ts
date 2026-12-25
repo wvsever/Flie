@@ -44,9 +44,17 @@ interface OfficeReminders {
   readonly productsToComplete?: number;
   readonly trainingsEnding?: number;
   readonly certificatesEnding?: number;
+  /** Absent in an answer from before them (BC84, BC38). */
+  readonly pollution?: readonly OpenPollution[];
+  readonly invoicesNotSent?: number;
   /** Own asbestos removal and its trainings, absent in an answer from before it (BC48). */
   readonly asbestosNotices?: readonly OpenNotice[];
   readonly asbestosTrainings?: number;
+}
+interface OpenPollution {
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly happenedOn: string;
 }
 interface OpenNotice {
   readonly workOrderId: string;
@@ -133,8 +141,16 @@ export class OfficeReminder implements OnInit {
               ),
             },
           ]),
+      ...(found.pollution ?? []).map(({ worksiteId, worksiteLabel, happenedOn }) => ({
+        link: `/sites/${worksiteId}/pollution`,
+        text: this.i18n.t('officeReminder.pollution', {
+          site: worksiteLabel,
+          day: this.i18n.formatLocalDate(happenedOn),
+        }),
+      })),
       ...counted('officeReminder.publicLetters', found.publicLetters ?? 0, '/sites'),
       ...counted('officeReminder.late', found.lateInvoices, '/invoices/payments'),
+      ...counted('officeReminder.notSent', found.invoicesNotSent ?? 0, '/invoices'),
       ...counted(
         'officeReminder.supplier',
         found.supplierInvoicesDue,

@@ -12551,6 +12551,12 @@ export const pagesFr: PageMessages = {
   'officeReminder.contract.one':
     '1 contrat avec un client particulier a un dernier jour à respecter',
   'officeReminder.receipts': '{site} : {count} évacuations de déchets sans reçu enregistré',
+  'officeReminder.pollution':
+    '{site} : pollution causée par nous le {day}, sans signalement noté à l’autorité ou au client. Signalez-la tout de suite ; cette page dit à qui.',
+  'officeReminder.notSent':
+    '{count} factures ont été refusées par le prestataire Peppol ou ne sont pas encore confirmées',
+  'officeReminder.notSent.one':
+    '1 facture a été refusée par le prestataire Peppol ou n’est pas encore confirmée',
   'officeReminder.certificate':
     '{count} autres attestations de sécurité de travailleurs se terminent bientôt ou viennent d’expirer',
   'officeReminder.certificate.one':

@@ -14724,6 +14724,8 @@ paths:
                     productsToComplete,
                     trainingsEnding,
                     certificatesEnding,
+                    pollution,
+                    invoicesNotSent,
                     asbestosNotices,
                     asbestosTrainings,
                   ]
@@ -14820,6 +14822,21 @@ paths:
                     type: integer
                     minimum: 0
                     description: Other safety qualifications of active workers that end within 30 days or ended less than 90 days ago, one per worker and kind.
+                  pollution:
+                    type: array
+                    maxItems: 20
+                    description: Pollution we caused in the last 90 days without a notice to the authority, or in Wallonia to the client or operator; empty while the pollution log is off.
+                    items:
+                      type: object
+                      required: [worksiteId, worksiteLabel, happenedOn]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        happenedOn: { type: string, format: date }
+                  invoicesNotSent:
+                    type: integer
+                    minimum: 0
+                    description: Invoices whose last sending over Peppol was refused or has no answer, in the last 30 days.
                   asbestosTrainings:
                     type: integer
                     minimum: 0

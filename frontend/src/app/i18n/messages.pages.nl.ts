@@ -12433,6 +12433,12 @@ export const pagesNl: PageMessages = {
   'officeReminder.contract': '{count} contracten met particuliere klanten hebben een uiterste dag',
   'officeReminder.contract.one': '1 contract met een particuliere klant heeft een uiterste dag',
   'officeReminder.receipts': '{site}: {count} afvalafvoeren zonder geregistreerd ontvangstbewijs',
+  'officeReminder.pollution':
+    '{site}: verontreiniging door ons op {day}, en er is nog geen melding aan de overheid of de klant genoteerd. Meld meteen; deze pagina zegt aan wie.',
+  'officeReminder.notSent':
+    '{count} facturen zijn geweigerd door de Peppol-provider of nog niet bevestigd',
+  'officeReminder.notSent.one':
+    '1 factuur is geweigerd door de Peppol-provider of nog niet bevestigd',
   'officeReminder.certificate':
     '{count} andere veiligheidsattesten van werknemers lopen binnenkort af of zijn pas afgelopen',
   'officeReminder.certificate.one':

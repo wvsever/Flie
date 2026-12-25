@@ -12222,6 +12222,12 @@ export const pagesEn = {
   'officeReminder.contract': '{count} contracts with private customers have a last day to meet',
   'officeReminder.contract.one': '1 contract with a private customer has a last day to meet',
   'officeReminder.receipts': '{site}: {count} waste removals without a receipt recorded',
+  'officeReminder.pollution':
+    '{site}: pollution we caused on {day}, and telling the authority or the client isn’t noted yet. Report at once; this page says whom to tell.',
+  'officeReminder.notSent':
+    '{count} invoices were refused by the Peppol provider or aren’t confirmed yet',
+  'officeReminder.notSent.one':
+    '1 invoice was refused by the Peppol provider or isn’t confirmed yet',
   'officeReminder.certificate':
     '{count} other safety certificates of workers end soon or ended lately',
   'officeReminder.certificate.one':

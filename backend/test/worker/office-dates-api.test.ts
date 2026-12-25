@@ -50,6 +50,8 @@ const reminders = async () =>
     productsToComplete: number;
     trainingsEnding: number;
     certificatesEnding: number;
+    pollution: { worksiteId: string; happenedOn: string }[];
+    invoicesNotSent: number;
     asbestosNotices: { title: string; moved: boolean }[];
     asbestosTrainings: number;
   }>(await call('/api/v1/office-reminders', { cookie: admin }));
@@ -157,6 +159,50 @@ describe('other safety qualifications on the Overview (ADR 0171)', () => {
     await record(an, 700, { kind: 'first-aid' });
     await record(bo, 700, { kind: 'other', label: ' rope work (DEMO)' });
     expect((await reminders()).certificatesEnding).toBe(2);
+  });
+});
+
+describe('pollution without a report noted (BC84, ADR 0171)', () => {
+  const event = async (ago: number, cause = 'caused'): Promise<string> => {
+    const id = crypto.randomUUID();
+    const at = new Date().toISOString();
+    await env.DB.prepare(
+      `INSERT INTO pollution_events (id, worksite_id, cause, happened_on, place, recorded_by, created_at, updated_at)
+       SELECT ?1, ?2, ?3, ?4, 'Behind the shed (demo)', MIN(id), ?5, ?5 FROM users`,
+    )
+      .bind(id, HARBOUR, cause, addDays(today, -ago), at)
+      .run();
+    return id;
+  };
+  const tell = async (id: string, party: string): Promise<void> => {
+    const at = new Date().toISOString();
+    await env.DB.prepare(
+      `INSERT INTO pollution_notices (id, worksite_id, event_id, party, told_on, how, recorded_by, created_at, updated_at)
+       SELECT ?1, ?2, ?3, ?4, ?5, 'phone', MIN(id), ?6, ?6 FROM users`,
+    )
+      .bind(crypto.randomUUID(), HARBOUR, id, party, today, at)
+      .run();
+  };
+  const region = (name: string) =>
+    env.DB.prepare('UPDATE worksites SET region = ?1 WHERE id = ?2').bind(name, HARBOUR).run();
+
+  it('names what we caused until the party to tell in that region is noted', async () => {
+    await region('flanders');
+    const spill = await event(3);
+    await event(91);
+    await event(2, 'found');
+    expect((await reminders()).pollution).toEqual([]);
+    await choose({ pollutionLog: true });
+    expect((await reminders()).pollution).toMatchObject([
+      { worksiteId: HARBOUR, happenedOn: addDays(today, -3) },
+    ]);
+    await tell(spill, 'client');
+    expect((await reminders()).pollution).toHaveLength(1);
+    await region('wallonia');
+    expect((await reminders()).pollution).toEqual([]);
+    await region('flanders');
+    await tell(spill, 'authority');
+    expect((await reminders()).pollution).toEqual([]);
   });
 });
 

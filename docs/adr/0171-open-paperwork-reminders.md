@@ -71,3 +71,12 @@ Accepted by the agent. No migration, no new record and no new legal reading.
 - **Where:** a number with a link to the dossier on the Overview, for administrators, and a number in the weekly e-mail.
 - **Flie does not say that a renewal is required.** It repeats the last day the office typed.
 - **No extra database call:** the count joins the statement that already reads the open paperwork.
+
+## Amendment, 25 December 2026: pollution and invoices that did not go out
+
+Accepted by the agent, for the reminders that [ADR 0150](0150-pollution-log.md) and [ADR 0184](0184-handing-invoices-to-a-peppol-provider.md) left open. No migration, no new record and no new legal reading.
+
+- **Pollution we caused** ([BC84](../belgian-construction/bc84.md)), while that log is on: each event of the last 90 days in Belgium without a notice to the authority, or in Wallonia to the authority, client or operator. The line names the site and day and says to report at once; the site's page says whom to tell. Pollution that was found is not counted: who reports it is often not the contractor.
+- **Invoices over Peppol** ([BC38](../belgian-construction/bc38.md)): how many had their last sending refused, or have no answer from the provider, in the last 30 days. After that the office has dealt with them another way. An installation without a provider has none.
+- **Where:** the Overview, for administrators, and a number in the weekly e-mail. The e-mail never names a site.
+- **No extra database call:** both join the statement that already reads the open paperwork.
