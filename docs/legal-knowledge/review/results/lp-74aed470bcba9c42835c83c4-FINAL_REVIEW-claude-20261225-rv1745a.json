@@ -1,0 +1,1224 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-74aed470bcba9c42835c83c4",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-rv1745a"
+  },
+  "baseCommit": "c2a0ccbd60db76be01f440c7fedd492bd38a1353",
+  "startedAt": "2026-12-25T10:58:20Z",
+  "completedAt": "2026-12-25T11:02:46Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    },
+    {
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "sourceSha256": "2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882"
+    },
+    {
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba"
+    },
+    {
+      "sourceId": "brussels-permit-architect-exemption-decree-2008-11-13",
+      "sourceSha256": "a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b"
+    },
+    {
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9"
+    },
+    {
+      "sourceId": "brussels-planning-code-cobat-2004-recopy-2026-12",
+      "sourceSha256": "bb50f23a0706d3a07651971bbcb1d0b7a3967b8473395dba05d260aac688ba7d"
+    }
+  ],
+  "assigned": [
+    "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f",
+    "lk-795a4740-e72d-4e6d-9140-d53c55624b16",
+    "lk-9d18b865-dd40-4f00-9250-88f7a78b68e0",
+    "lk-be573282-3935-44a6-9303-99645a289248",
+    "lk-cfe26579-a09c-42a8-9621-a45ddd3f75b3",
+    "lk-d10a5c87-8c07-4a60-9b74-d1321434d7e8",
+    "lk-d1debbad-1d85-4564-8893-8d95e5736f30",
+    "lk-0e109133-60be-467e-acc4-311aaf612c7a",
+    "lk-29bdf983-193c-40df-b0f2-19f0f3b24cde",
+    "lk-516a2659-947d-49de-aeef-3ba7c7f3cbff",
+    "lk-6693ce8b-7e54-42a5-a7f9-6f165045c211",
+    "lk-912f07ab-631d-4408-8d1a-902465e68cd0",
+    "lk-ae5f6931-0240-4db8-8bf0-18fe14c0db1e",
+    "lk-d4dc3699-a4ab-494a-83d1-1365660dd1fd",
+    "lk-bbfa0f92-4dcf-410b-92bd-001784cbc984"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f",
+      "inputSha256": "8c5fe61edec25b2b5a80aacfa0c1b476393de463a097d1752d08f70babec4c79",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "For the 450-day case the record omits art. 175/12 § 1, third paragraph (in force since 1 September 2019, passage p-197bb3f6cd0b9fa0383cb3a4): when, after the impact study is closed, the applicant announces under art. 175/11, 2° that the application will be amended, the period for issuing the permit is suspended from that announcement until the amendments are filed, which may take up to six months. The timing entry says that the periods are subject to the extensions and suspensions listed in the exceptions and dates the deemed refusal from there. For an impact-study project it therefore gives a deemed refusal, and a start of the thirty-day appeal of art. 188/1, that can be months too early. The art. 177/1 suspension that is listed is a different rule with its own trigger and end. No other record in the corpus mentions art. 175/12.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception with a quotation of art. 175/12 § 1, third paragraph, and name it in the timing entry.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/3/text",
+          "explanation": "The text says only that the period is suspended on an amendment. Under arts. 177/1 § 6 and 191 § 5 a more than minor amendment ends the suspension and the whole decision period starts anew from the new acknowledgement. The linked record on art. 177/1 says so; the linked record on art. 191 does not.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say in one sentence that a full new period runs after a more than minor amendment.",
+          "evidenceIds": ["e9", "e10"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title sentence is broken: \"the period may be extended by thirty days around the summer holidays is extended by the days of delay when the fire service sends its opinion late\". The meaning can only be recovered from the exceptions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Put a comma and \"it\" between the two rules: \"… around the summer holidays, it is extended by the days of delay …\".",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The limitation names the SHA-256 35ad18cc… of the earlier copy, while the evidence binds the new copy bb50f23a…. The last limitation explains this, so nobody is misled about the text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the hash of the copy that is now quoted.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d1f60b36542066ff13f4f900",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cae5599ca4090f82e80d280",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-197bb3f6cd0b9fa0383cb3a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f9d456059d4071b5f9daebd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d0b3e9d4f25844c48c4934",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0eba18ae3ff0f073948c471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29201f2b12cd9975d529ee4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-005e7a01954ee91d154b0028",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdbf8898f370633049a6a5f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-575aaf4277002fbabb4d47c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dc573ce51b71ec29ed9e547",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88193af7aefeb47a68f4c0d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0af0be2fc6ab2962ec83cd44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adf311887b9df8e4eff39f38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e30bc7d353ac0c5c8c47970d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db9c6b5ae3836e0926f7c10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392d59bfce48ec35df9dbe03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-959439758e86bbbca794651b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64f96c328452505fd58f69a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9749a58b754ce73a6f3aaa39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87e2dd8f98c214a041c34b22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed8679f4b90e192ed02150e1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the cited provisions: not archived or not compared."
+      ],
+      "notes": "Read against arts. 175/12, 176 to 178/2, 188/1, 191, 194/1 and chapters IIIbis and IIIter. The 75, 160 and 450 days, the thirty-day and sixty-day extensions, the fire-service delay, the art. 194/1 suspensions and the art. 197/22 deemed grant are right. Negative scenario: a solar-only application of 100 kW or less follows art. 197/21, not the 75 days."
+    },
+    {
+      "propositionId": "lk-795a4740-e72d-4e6d-9140-d53c55624b16",
+      "inputSha256": "88433e5e012cf15d9a82849576dec02d45fb51a4da14e9bd3e340887d8e02c84",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The limitation names the SHA-256 35ad18cc… of the earlier copy, while the evidence binds the new copy bb50f23a…. The last limitation explains this, so nobody is misled about the text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the hash of the copy that is now quoted.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0bcf817923ee73e712d3411",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c67cbe411a37c5072b3b8784",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11d433fa985feb906a92b875",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the cited provisions: not archived or not compared."
+      ],
+      "notes": "Every claim follows from art. 305 § 2. Both triggering periods (§ 1 and art. 313/5 § 1, first paragraph, 2°) are stated as alternatives, and the power (may) is kept apart from the duty to repay. The doubt on the art. 312 mortgage is rightly UNKNOWN: that paragraph speaks of executing a judgment. Negative scenario: works done within the period set give no power to act ex officio.",
+      "dependencyDigests": {
+        "lk-67c6cd40-fa67-4f18-96ce-bde1be3473f1": "cc8a75ac4b97b6a0c6bf9b175c2b9c5c2a56562fc9e03c774feab51cc8085879",
+        "lk-fe8d191a-c7a9-4b84-8dc0-a61d20e0956e": "42d7049e976b225f6fb4ac066576e8652929b5f2412c7b01275b9dca8e7779b7"
+      },
+      "attestation": {
+        "propositionSha256": "88433e5e012cf15d9a82849576dec02d45fb51a4da14e9bd3e340887d8e02c84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived Justel consolidation shows the provision in force in the Brussels-Capital Region with the start dates and scope that the record states; changes after the archived copy were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9d18b865-dd40-4f00-9250-88f7a78b68e0",
+      "inputSha256": "5b4c4afee5c5ad4ece8bf9be4f4674e154730c7cbe054a8da00e79f136c67934",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "2010-01-01 is the start of the archaeological exception only; the prohibitions are older. The note says so, but a reader who sees only the date could think that the prohibitions began in 2010.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep the note next to the date wherever it is shown.",
+          "evidenceIds": ["e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38223a1c23b207c85e0f4e2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b1a3573193e2633d8bdc4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5449e72d52f920338614885a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50df5124090cfdcdbfbd5abc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33dc4297ba43871e95dd36e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68571c3fc4b449190e3fe0d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f2671b592ad7309822524c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0af9477a16e33c68affd5b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2a17a4ac5bd5316e3089bcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afdba3a48c441200adee0db9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the cited provisions: not archived or not compared."
+      ],
+      "notes": "The four prohibitions, the two exceptions and the extension by art. 236 to property under a protection procedure match the text, also the start of the art. 236 effects. Art. 300, 5°, a) confirms the offence named in the limitations. Negative scenario: moving a protected property for convenience is forbidden even with guarantees.",
+      "attestation": {
+        "propositionSha256": "5b4c4afee5c5ad4ece8bf9be4f4674e154730c7cbe054a8da00e79f136c67934",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived Justel consolidation shows the provision in force in the Brussels-Capital Region with the start dates and scope that the record states; changes after the archived copy were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-be573282-3935-44a6-9303-99645a289248",
+      "inputSha256": "293958c064fd885e67977a9dceb8a1834b66b7a5a74d884dff1089c6789a75f4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/4/text",
+          "explanation": "The annex F information is required depending on the features of the project and the environmental elements that may be affected, and the authorities may ask for it if it is directly useful. The summary and the title list it without that qualification; the quotation holds it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write \"the additional information of annex F, depending on the project\".",
+          "evidenceIds": ["e5"],
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The limitation names the SHA-256 35ad18cc… of the earlier copy, while the evidence binds the new copy bb50f23a…. The last limitation explains this, so nobody is misled about the text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the hash of the copy that is now quoted.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a59fa71a30f6cc7bd864e4d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e695e24fd2478a02ea3febe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbaeeaca16c05c02ff9b8fd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b30b4a2b7a457310c52c1338",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fa9ca006f8b4ddc3a1c3ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6dada2869b25d7df4ba84df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cf84f0e196c86d1cb10fcee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2935b3554a9df53d7a722a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a6ac01a69d6f69ae2216960",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the cited provisions: not archived or not compared."
+      ],
+      "notes": "All eight elements of art. 175/8, the Government power, the annex B route of art. 175/21, the art. 205 § 2 exemption and the art. 175/1 § 6 limit match the text. Negative scenario: an annex B project for which the Government orders no study needs a report, not this study.",
+      "attestation": {
+        "propositionSha256": "293958c064fd885e67977a9dceb8a1834b66b7a5a74d884dff1089c6789a75f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived Justel consolidation shows the provision in force in the Brussels-Capital Region with the start dates and scope that the record states; changes after the archived copy were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-cfe26579-a09c-42a8-9621-a45ddd3f75b3",
+      "inputSha256": "a28014c4b7a9966d5a2c54cf68ea4c0b8366210274053d4ec3b28f5c0ca6e64f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says that a late opinion \"is disregarded\". Art. 177 § 3 says that the procedure continues without a late opinion having to be taken into account. The timing entries state this correctly.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write \"need not be taken into account\".",
+          "evidenceIds": ["e3"],
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "A text search of the archived decree of 13 November 2008 finds Brussels Mobility only in its title and in road-class conditions, not in a section heading that exempts from its opinion. The limitation that the exempt works were not established stays right.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The limitation names the SHA-256 35ad18cc… of the earlier copy, while the evidence binds the new copy bb50f23a…. The last limitation explains this, so nobody is misled about the text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the hash of the copy that is now quoted.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9e9678ea956102302ea351b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60c95ec1024bc3a8e8a55730",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29201f2b12cd9975d529ee4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-005e7a01954ee91d154b0028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-575aaf4277002fbabb4d47c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-206eac87fb4b6b567e7647c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69532c0e39f9bebfd9376464",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64f96c328452505fd58f69a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9749a58b754ce73a6f3aaa39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76af17ec996967a6b2fbbbb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed8679f4b90e192ed02150e1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the cited provisions: not archived or not compared."
+      ],
+      "notes": "The duty to consult, its object, the thirty and sixty days, the § 4 list and the chapter IIIter derogation with its limit for protected property match the text. Art. 126 § 2 indeed does not list Brussels Mobility. Negative scenario: an application with no works on roads or public space does not trigger the consultation.",
+      "dependencyDigests": {
+        "lk-8271c641-bf03-4391-a216-6d2b2ff2c02c": "bed2270246632dd9af3e52d9bb824b29d089bb8ef93d02f17f5f5ad8818cf6e4"
+      },
+      "attestation": {
+        "propositionSha256": "a28014c4b7a9966d5a2c54cf68ea4c0b8366210274053d4ec3b28f5c0ca6e64f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived Justel consolidation shows the provision in force in the Brussels-Capital Region with the start dates and scope that the record states; changes after the archived copy were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d10a5c87-8c07-4a60-9b74-d1321434d7e8",
+      "inputSha256": "53f654149126b005cf376cd1ae330582ba035c30b3cfaa341c53a24b95026694",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 175/1 § 6 limits the prior assessment to aspects not yet considered where a recent plan, regulation or subdivision permit was itself assessed. That can narrow what the committee sets. The sister record on art. 175/8 (lk-be573282) states it; this one does not.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the same exception as in lk-be573282 or a reference to it.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The limitation names the SHA-256 35ad18cc… of the earlier copy, while the evidence binds the new copy bb50f23a…. The last limitation explains this, so nobody is misled about the text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the hash of the copy that is now quoted.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a59fa71a30f6cc7bd864e4d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e695e24fd2478a02ea3febe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bbaeeaca16c05c02ff9b8fd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b30b4a2b7a457310c52c1338",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d0658cf287a25b0f33b3d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9b204cb3c09fdd9f26fc2e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fa9ca006f8b4ddc3a1c3ce9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f00488dae282b22f62f09f76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2935b3554a9df53d7a722a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f9d456059d4071b5f9daebd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d0b3e9d4f25844c48c4934",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a6ac01a69d6f69ae2216960",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the cited provisions: not archived or not compared."
+      ],
+      "notes": "The fifteen days, the four points to decide, the six-month maximum with its exception, the new proposals, the approval of consultants and the referral with its two conditions match arts. 175/5 and 175/6. How the fifteen days run after a Government order under art. 175/21 is rightly UNKNOWN. Negative scenario: a project with only an impact report has no steering-committee decision.",
+      "attestation": {
+        "propositionSha256": "53f654149126b005cf376cd1ae330582ba035c30b3cfaa341c53a24b95026694",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived Justel consolidation shows the provision in force in the Brussels-Capital Region with the start dates and scope that the record states; changes after the archived copy were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d1debbad-1d85-4564-8893-8d95e5736f30",
+      "inputSha256": "95b631c43cbee8c3864fb3e30bc3f34ac23e15215f1148b3f67383ec70f910f4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The limitation names the SHA-256 35ad18cc… of the earlier copy, while the evidence binds the new copy bb50f23a…. The last limitation explains this, so nobody is misled about the text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the hash of the copy that is now quoted.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38223a1c23b207c85e0f4e2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1bd254ea3209e9ccec96720",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2a17a4ac5bd5316e3089bcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afdba3a48c441200adee0db9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64f96c328452505fd58f69a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9749a58b754ce73a6f3aaa39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76af17ec996967a6b2fbbbb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed8679f4b90e192ed02150e1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the cited provisions: not archived or not compared."
+      ],
+      "notes": "Both opinions, the test (change of the view of or from the property), the Government list and its knock-on exemption, and the chapter IIIter derogation with its limit for protected property match the text. The start date is rightly UNKNOWN. Negative scenario: works in the zone that cannot change the view do not trigger art. 237.",
+      "attestation": {
+        "propositionSha256": "95b631c43cbee8c3864fb3e30bc3f34ac23e15215f1148b3f67383ec70f910f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived Justel consolidation shows the provision in force in the Brussels-Capital Region with the start dates and scope that the record states; changes after the archived copy were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0e109133-60be-467e-acc4-311aaf612c7a",
+      "inputSha256": "6fdc77d002c5ad5999bd6688204ef59b5da63be15c1165756b17f1425f59e2b8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions/0",
+          "explanation": "Code art. 3.2.16 § 6 admits, until 31 December 2026, among others all vehicles of categories N2 and N3 to the zone. Until then a vehicle in those categories, such as many mobile cranes, may need no derogation. The record only states how a derogation is requested, so it is not wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider a limitation that points to art. 3.2.16 § 6."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3929148ea663350266c4f04d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2990ba9189feb9dae10cdd1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2870a172cbab2cf97a27f60d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61ad6382c8ce2c216485d577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94baebafd2c2700b70257f14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eab78c71211a6557868d0995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cd7c4fe494b046fb665204e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the cited provisions: not archived or not compared."
+      ],
+      "notes": "The listed points, the electronic form with the paper fallback, the supporting documents, the art. 5 § 5 route and the dates 11 July 2022, 5 April 2024 and 1 January 2025 match the text and its Justel notes. The new name of the authority and its date match arts. 29 and 48 of the decree of 17 September 2026. Negative scenario: an agricultural vehicle (17°) needs no request.",
+      "attestation": {
+        "propositionSha256": "6fdc77d002c5ad5999bd6688204ef59b5da63be15c1165756b17f1425f59e2b8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived Justel consolidation shows the provision in force in the Brussels-Capital Region with the start dates and scope that the record states; changes after the archived copy were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-29bdf983-193c-40df-b0f2-19f0f3b24cde",
+      "inputSha256": "c3c59e0599ac719eecee5823994fc284a7cbbcf185277bc7f3594a54a8420d6a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "UNKNOWN is kept rightly. Art. 22 puts the decree in force on its publication day (2 February 2018), but Justel note (1) on art. 8 records an amendment in force on 28 May 2020 whose place in the text is not marked, so an earlier wording of this paragraph cannot be excluded.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention art. 22 and the unplaced amendment (1) in the note."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61ad6382c8ce2c216485d577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-115fc7da915a56f6c7954bad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08b48fca1c29a01c1fee4e64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fa82446d7246fa19a251258",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eab78c71211a6557868d0995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec80f3dd519626048657ef42",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the cited provisions: not archived or not compared."
+      ],
+      "notes": "The 62 days, their start on the seventh day after receipt, the refusal by silence and the eBox rule match the text; art. 3.2.23 § 1 of the Code agrees. The part of art. 14/2 on registered post has no start date yet and is rightly not stated. Negative scenario: a decision taken but not notified within the period still counts as a refusal.",
+      "attestation": {
+        "propositionSha256": "c3c59e0599ac719eecee5823994fc284a7cbbcf185277bc7f3594a54a8420d6a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived Justel consolidation shows the provision in force in the Brussels-Capital Region with the start dates and scope that the record states; changes after the archived copy were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-516a2659-947d-49de-aeef-3ba7c7f3cbff",
+      "inputSha256": "d64da4177ea44005b9544c95ea7699bc7fc8b354dded1c54de2ca1993548cf06",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "UNKNOWN is kept rightly. Art. 22 puts the decree in force on its publication day (2 February 2018), but Justel note (1) on art. 8 records an amendment in force on 28 May 2020 whose place in the text is not marked, so an earlier wording of this paragraph cannot be excluded.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention art. 22 and the unplaced amendment (1) in the note."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eab78c71211a6557868d0995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the cited provisions: not archived or not compared."
+      ],
+      "notes": "One duty, one actor, no invented number of days. The text matches art. 8, ninth paragraph. That no form and no separate sanction are named there is right. Negative scenario: a holder who still meets the conditions has nothing to report.",
+      "attestation": {
+        "propositionSha256": "d64da4177ea44005b9544c95ea7699bc7fc8b354dded1c54de2ca1993548cf06",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived Justel consolidation shows the provision in force in the Brussels-Capital Region with the start dates and scope that the record states; changes after the archived copy were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6693ce8b-7e54-42a5-a7f9-6f165045c211",
+      "inputSha256": "2bf9509ba15cf675b513d60490c803772afbca21d040ad472574f48f83c3e877",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation leaves UNKNOWN which periods count as a transition period. The archived texts answer this: Code art. 3.4.1/1 § 3 defines transition periods and art. 20 of the same decree sets them (nine months from 1 January 2018; three months for the 2019, 2020 and 2022 steps; for 2025 and later, until the first day on which an infringement is established for the vehicle).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote art. 20 of the decree and drop this UNKNOWN; keep the UNKNOWN on the decision on appeal.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "During a transition period, and during the three-month tolerance period after an earlier fine or warning (art. 19), no fine is imposed. The record says that a fine can be incurred, not that it always is, so the statement holds, but the two cases are not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add both cases as exceptions or refer to the record that states them.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "UNKNOWN is kept rightly. Art. 22 puts the decree in force on its publication day (2 February 2018), but Justel note (1) on art. 8 records an amendment in force on 28 May 2020 whose place in the text is not marked, so an earlier wording of this paragraph cannot be excluded.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention art. 22 and the unplaced amendment (1) in the note."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6824bbe639d1df3c541d2474",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-550b20685396844a876f436d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eab78c71211a6557868d0995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6afc8fd670db5e6fa3bd5283",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec80f3dd519626048657ef42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81a1b3e07d000963097c155b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the cited provisions: not archived or not compared."
+      ],
+      "notes": "The fine that can be incurred until the final decision and the narrow retroactive derogation match the texts. Negative scenario: a request made after the transition period gets no retroactive derogation under this sentence.",
+      "attestation": {
+        "propositionSha256": "2bf9509ba15cf675b513d60490c803772afbca21d040ad472574f48f83c3e877",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived Justel consolidation shows the provision in force in the Brussels-Capital Region with the start dates and scope that the record states; changes after the archived copy were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-912f07ab-631d-4408-8d1a-902465e68cd0",
+      "inputSha256": "2f62fa1f9a110e5ad86059d3bfabfad08cc655234b813a502d4b71c0a8505468",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eab78c71211a6557868d0995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the cited provisions: not archived or not compared."
+      ],
+      "notes": "Five years after the date of grant, only while the conditions are met, and renewal at least three months before expiry by the same procedure: all match. The date 8 January 2021 is the one of the word \"vijf\". What follows a late request is rightly UNKNOWN. Negative scenario: a derogation whose conditions lapse in year two is no longer valid.",
+      "attestation": {
+        "propositionSha256": "2f62fa1f9a110e5ad86059d3bfabfad08cc655234b813a502d4b71c0a8505468",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived Justel consolidation shows the provision in force in the Brussels-Capital Region with the start dates and scope that the record states; changes after the archived copy were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ae5f6931-0240-4db8-8bf0-18fe14c0db1e",
+      "inputSha256": "66b7f8696bf28d547037d63aba217d5b3f496364f6857af213dd7d5aa5883ced",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "The title names points 15° to 18°, as art. 8 does, but point 18° ended on 31 December 2024. The timing entry says so.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add \"(18° until 31 December 2024)\" to the title.",
+          "evidenceIds": ["e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3929148ea663350266c4f04d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2990ba9189feb9dae10cdd1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2870a172cbab2cf97a27f60d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-376702a5e35ed2a1a0106489",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94baebafd2c2700b70257f14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cd7c4fe494b046fb665204e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the cited provisions: not archived or not compared."
+      ],
+      "notes": "The vehicle points, the two data sources of art. 17, the publication and the start on 11 July 2022 match the text. Negative scenario: a motor caravan registered abroad needs a prior request.",
+      "attestation": {
+        "propositionSha256": "66b7f8696bf28d547037d63aba217d5b3f496364f6857af213dd7d5aa5883ced",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived Justel consolidation shows the provision in force in the Brussels-Capital Region with the start dates and scope that the record states; changes after the archived copy were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d4dc3699-a4ab-494a-83d1-1365660dd1fd",
+      "inputSha256": "2373cec45795bc8bdb7ba67abdf8d9e728feedb660e512574be772e5586c220d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 14 of the decree names the deputy director-general, and then other officials, when the director-general is absent or the post is vacant. The record names only the director-general, as art. 8 does. The addressee for the applicant does not change.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention art. 14 in a limitation.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "UNKNOWN is kept rightly. Art. 22 puts the decree in force on its publication day (2 February 2018), but Justel note (1) on art. 8 records an amendment in force on 28 May 2020 whose place in the text is not marked, so an earlier wording of this paragraph cannot be excluded.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention art. 22 and the unplaced amendment (1) in the note."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2a209fa64f2aa88915e76c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eab78c71211a6557868d0995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec80f3dd519626048657ef42",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the cited provisions: not archived or not compared."
+      ],
+      "notes": "The appeal against an express or silent refusal, its written and reasoned form, the 30 days from the seventh day after the refusal and the loss of the right match both texts. The start for a silent refusal is rightly UNKNOWN. Negative scenario: new grounds after the 30 days are allowed only if a timely appeal is pending.",
+      "attestation": {
+        "propositionSha256": "2373cec45795bc8bdb7ba67abdf8d9e728feedb660e512574be772e5586c220d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived Justel consolidation shows the provision in force in the Brussels-Capital Region with the start dates and scope that the record states; changes after the archived copy were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bbfa0f92-4dcf-410b-92bd-001784cbc984",
+      "inputSha256": "8ae49b199ededb3c1557ba0919d38cd477b5dd82d14753fcce25dc5382430ab9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "The record limits the duty to annex A projects. Under art. 175/21 § 2, second paragraph (passage p-e2935b3554a9df53d7a722a2 of the new copy), when the Government orders a study for an annex B project the procedure continues under arts. 175/5 and following, and that includes art. 175/7. The applicant of such a project therefore also bears the cost and is bound in the contract. The title and the condition leave that applicant out, although the cost falls on that applicant. The sister records on arts. 175/5 (lk-d10a5c87) and 175/8 (lk-be573282) already state both cases.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use the condition of lk-d10a5c87 with quotations of art. 175/21 §§ 1 and 2, and adapt the title and the actor.",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 205 § 2 exempts a permit application from the impact assessment formalities after an assessed planning certificate. Without a study there is no cost. The sister records state this exception; this record has no exception.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 205 § 2 exception as in lk-d10a5c87.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The quotations still cite the earlier copy, which has lost characters; the four quoted passages themselves are intact and equal the new copy. The limitation that the quotations keep U+FFFD characters is not true for these four.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite brussels-planning-code-cobat-2004-recopy-2026-12 and drop the limitation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-754fb07bdfe30a1d30ba2061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e07b33c220173fa0da141b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd21d0f870a35125a2327abb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbaeeaca16c05c02ff9b8fd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b30b4a2b7a457310c52c1338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fa9ca006f8b4ddc3a1c3ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f00488dae282b22f62f09f76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6dada2869b25d7df4ba84df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2935b3554a9df53d7a722a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a6ac01a69d6f69ae2216960",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the cited provisions: not archived or not compared."
+      ],
+      "notes": "Judged after lk-d10a5c87. The cost rule and the contract rule themselves match art. 175/7 and the start date is right; the scope is not. Negative scenario: an annex B project with only an impact report has no study cost under this article.",
+      "dependencyDigests": {
+        "lk-d10a5c87-8c07-4a60-9b74-d1321434d7e8": "53f654149126b005cf376cd1ae330582ba035c30b3cfaa341c53a24b95026694"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c2a0ccbd60db76be01f440c7fedd492bd38a1353",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c2a0ccbd60db76be01f440c7fedd492bd38a1353",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.5
+    }
+  ],
+  "notes": "Final review of 15 records on the Brussels planning code and the low-emission-zone decree."
+}

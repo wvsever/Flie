@@ -1,0 +1,820 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f8497562e41d06597d2d6518",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+  "startedAt": "2026-12-25T10:20:41Z",
+  "completedAt": "2026-12-25T10:27:16Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "sourceSha256": "00b046d361889269e48e7089b6c2d0f25717029a7bb9e4b82a7c174ddddf9b70"
+    },
+    {
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29"
+    }
+  ],
+  "assigned": [
+    "lk-47e281fc-b2e5-4348-9642-409303d20271",
+    "lk-7fc5e6aa-a5bf-4925-9560-022e08ed2b41",
+    "lk-9e7a2713-91dc-49d1-9ddb-e3ac19d1d7f6",
+    "lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a",
+    "lk-b7e9922c-5de7-4561-9b7e-e2c4971e4e7e",
+    "lk-bafa4bb9-15fd-487e-9d5b-351d96a5b223",
+    "lk-cd79b01a-eebc-4ca1-b72f-0ef742478cc3",
+    "lk-cec2af33-1c11-45e4-83af-264f20578303",
+    "lk-f92d8b83-3c98-41ee-936f-969d4a4e7028",
+    "lk-fa344047-8c42-4ad1-bc48-c5dbccc83ae7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-47e281fc-b2e5-4348-9642-409303d20271",
+      "inputSha256": "a3746e4a1702f6c784337c6f244f1639ce4c257a237d4781c94a1ae30e6522bb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 2 § 5, last sentence (version 1535122) adds that on late registration the municipalities may impose additional conditions for regularisation; the record states only the deadline, so a late correction reads as excluded.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add: late registration remains possible; the municipality may then impose additional regularisation conditions (art. 2 § 5, last sentence).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e8"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The table rows quoted here are also stated, in full, by lk-67011b2d-b791-44e3-a830-19af9a184999 (light vehicles) and lk-b47bf89e-3148-443d-9649-c3d6d95daf08 (heavy vehicles). Not a true duplicate (this record carries the general test, the database entry and the § 5 correction right), but the overlapping sample rows can drift.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep the general rule here and refer to those two records for the tables instead of repeating sample rows, or add explicit relationships.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e56d708183beb457290c35a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbb1937937a4eed606065065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d767e9a6244b9658522eeb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b399e5b695586432182a0f88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf8d891e07476c5bd28d61e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-761ac3c954463815e1dbd353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-204aa6b2137addf802d32781",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cfb456566786e9647008033",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Council of State file G/A 247.278/XIV-40.059 on the decree of 28 November 2025: outcome not archived, not read",
+        "Municipal LEZ regulations other than those cited are outside the archived sources"
+      ],
+      "attestation": {
+        "propositionSha256": "a3746e4a1702f6c784337c6f244f1639ce4c257a237d4781c94a1ae30e6522bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company drives vans, trucks and tractors into Flemish LEZs, so the regional LEZ rule bears on its fleet.",
+        "blind": false
+      },
+      "notes": "Checked against art. 2 §§ 3-6 of the archived Codex consolidation (version 1535122, from 15 December 2025, no future version in the file): unknown-norm test, tables 1° to 6°, § 4 entry in the LEZ database and § 5 correction by the holder match. Derivation and correction are kept together because the correction right operates on the derived value; non-split justified. Attested non-blind: the member is listed in knownReviewExposure and its own limitations state an earlier review by another session."
+    },
+    {
+      "propositionId": "lk-7fc5e6aa-a5bf-4925-9560-022e08ed2b41",
+      "inputSha256": "6106b42b4691af71dc43c7ceb208ccdb68175cf40dd5858ab7d5b77ec61bb0f1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines two different permissions with different conditions and an independent amendment history: the LEZ day pass (art. 1, 13° and art. 3, 3°: paid, one vehicle, one calendar day until 6.00, at most twelve days a year, no emission differentiation) and the individual permit (art. 3, 2° and 4°: at most one year, renewable, the municipality takes account of limited financial means, regularisation after entry without a prior permit). The 2023 decree changed the permit (listed vehicle groups) without changing the day pass, and the 2025 decree changed it again, which shows they are independently amendable.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into (a) the day-pass rule (art. 1, 13° and art. 3, 3° and 4° first sentence) and (b) the individual-permit rule (art. 3, 2°, 4° second and third sentences and last paragraph), each with its own version dates; retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-329b50e8da5ec978ff6ba984",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5046af1d31356406d45c642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ba5cb54f1aefbb5994d439f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cfb456566786e9647008033",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e47db4874232a40449dc291f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Council of State file G/A 247.278/XIV-40.059 on the decree of 28 November 2025: outcome not archived, not read",
+        "Municipal LEZ regulations other than those cited are outside the archived sources"
+      ],
+      "attestation": {
+        "propositionSha256": "6106b42b4691af71dc43c7ceb208ccdb68175cf40dd5858ab7d5b77ec61bb0f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company drives vans, trucks and tractors into Flemish LEZs, so the regional LEZ rule bears on its fleet.",
+        "blind": false
+      },
+      "notes": "Wording verified against art. 1 (version 1485924) and art. 3 (version 1535123) of the archived consolidation and art. 2 of the decree of 28 November 2025; content is correct, only granularity blocks. Attested non-blind: the member is listed in knownReviewExposure and its own limitations state an earlier review by another session."
+    },
+    {
+      "propositionId": "lk-9e7a2713-91dc-49d1-9ddb-e3ac19d1d7f6",
+      "inputSha256": "d06bddf3f0d9b54ef8f2f4cdbdf52c577c03021c8343db366568c5477925e461",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "Art. 4 § 2 of the ministerial decree of 23 July 2001 covers both plates with index letter \"O\" and, for reserved plates, the red \"Oldtimer\" vignette (second paragraph); point n) of the LEZ decree refers to \"een van de kentekenplaten\" of that paragraph. The condition mentions only the O plate.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that § 2 covers O plates and reserved plates carrying the Oldtimer vignette for vehicles in use for more than thirty years.",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e10"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The decree of 22 September 2023 did not replace the first paragraph of art. 4 § 1; it amended points 2° and 3° (adding g) and j) and moving 31 December 2028 to 31 December 2030). Only the decree of 26 April 2024 replaced the first paragraph.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Correct the amendment history: 2023 amended points 2° and 3°; 2024 replaced the first paragraph.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5046af1d31356406d45c642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ba5cb54f1aefbb5994d439f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2f13618310c782b7103aa1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-875dde69904fed4a8a2a2d9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15e4740546e5c1f9ca6237d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e56d708183beb457290c35a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b393dce7e28eb2b98af31678",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3541c15746e7eaee55773c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59f85e62fc8bb49fa3f0fa66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-458f0fd5ef659b473d39ce57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9d7bbacd636fb4df66f7147",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4ed3d947f606081100234e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1a447448efb2f95f1208a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66cedbf30007429a51cd0639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892dacde8be074035ca6b403",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a354e8a9fef68c3e5fc882bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dfa82c00d0e936199344b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f146ac63c46300bb4265477",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Council of State file G/A 247.278/XIV-40.059 on the decree of 28 November 2025: outcome not archived, not read",
+        "Municipal LEZ regulations other than those cited are outside the archived sources",
+        "List of foreign registers reachable through the national contact point: not in the archived sources"
+      ],
+      "attestation": {
+        "propositionSha256": "d06bddf3f0d9b54ef8f2f4cdbdf52c577c03021c8343db366568c5477925e461",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company drives vans, trucks and tractors into Flemish LEZs, so the regional LEZ rule bears on its fleet.",
+        "blind": false
+      },
+      "notes": "Checked against art. 4 (version 1503844, from 16 May 2024), art. 2 § 1 (version 1535122), the 2015 decree art. 4 § 1, and the amending decrees of 2019, 2023 and 2024. Registration groups, the two exemptions and the next-day deadline with regularisation match. The literal b)-to-d) reference is correctly left unresolved. Attested non-blind: the member is listed in knownReviewExposure and its own limitations state an earlier review by another session."
+    },
+    {
+      "propositionId": "lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a",
+      "inputSha256": "374d42dc55fe900496ef12f1af93aab557c3e6317d600db72e35da5cdaade5a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b2f13618310c782b7103aa1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-875dde69904fed4a8a2a2d9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e4740546e5c1f9ca6237d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e56d708183beb457290c35a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbb1937937a4eed606065065",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Council of State file G/A 247.278/XIV-40.059 on the decree of 28 November 2025: outcome not archived, not read",
+        "Municipal LEZ regulations other than those cited are outside the archived sources"
+      ],
+      "attestation": {
+        "propositionSha256": "374d42dc55fe900496ef12f1af93aab557c3e6317d600db72e35da5cdaade5a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company drives vans, trucks and tractors into Flemish LEZs, so the regional LEZ rule bears on its fleet.",
+        "blind": false
+      },
+      "notes": "Checked against art. 2 §§ 1-2 (version 1535122) and art. 1 of the decree of 28 November 2025: categories outside M/N/T admitted; M/N from 1 January 2020 diesel Euro 5/V, petrol or gas Euro 2/II; T stage IIIb; LPG/natural gas/bio-ethanol as petrol, hybrids by combustion engine; EEV = Euro V. No later stage in the archived text and no future version. The always-admitted list sits in lk-cd79b01a, as the record says. A negative scenario: a Euro 4 diesel van is not admitted without more. Attested non-blind: the member is listed in knownReviewExposure and its own limitations state an earlier review by another session."
+    },
+    {
+      "propositionId": "lk-b7e9922c-5de7-4561-9b7e-e2c4971e4e7e",
+      "inputSha256": "861a133493317a233a07d59f6975eb0433da8073dd646e11f6d22af4ea9b971a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The 15 euro is \"vermeerderd met de opdeciemen die van toepassing zijn voor de strafrechtelijke geldboeten\". The archived Act of 5 March 1952, art. 1, was amended from 1 September 2026: it now sets 2,5 opdecimes for Criminal Code fines and sends special laws without a penalty level to Criminal Code art. 78 § 1, second paragraph (multiplication by 8, as open question 49 settles for such laws). The record does not mention this change, and which multiplier the LEZ reference to criminal-fine surcharges now imports for an administrative fine is not settled by any text read.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite the Act of 5 March 1952 art. 1 (version from 1 September 2026) and Criminal Code art. 78 § 1; state that for facts before 1 September 2026 the surcharge in force at that time applies (not read here), and that from that date the multiplier for this administrative fine is unresolved (UNKNOWN) between the art. 78 reading (x8, which would give 120 euro) and the 2,5-decime wording; do not compute an amount.",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "Omitted: immediate collection ends the possibility of the ordinary fine procedure (§ 9, fourth paragraph); consigned sums are also returned when no fine is imposed in time or the defences are upheld, the officer offsets the consigned amount, and perishable loads may be sold or destroyed (§ 10).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add those consequences or state that they are left out.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d092ebe291609ffdc4e5759b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c1b230953c6cefdba5517cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-061acbff686547b88f981c82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d58f7b3e01a088992f86914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43a1ae339eddf8c55bc28f8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-329b50e8da5ec978ff6ba984",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Act of 5 March 1952 art. 1 as in force from 1 September 2026 (2,5 opdecimes; third paragraph sends special laws without penalty level to Criminal Code art. 78 § 1, second paragraph)"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Criminal Code of 29 February 2024 art. 78 § 1 (fine amounts of special laws multiplied by 8)"
+        }
+      ],
+      "unreadSources": [
+        "Council of State file G/A 247.278/XIV-40.059 on the decree of 28 November 2025: outcome not archived, not read",
+        "Municipal LEZ regulations other than those cited are outside the archived sources"
+      ],
+      "attestation": {
+        "propositionSha256": "861a133493317a233a07d59f6975eb0433da8073dd646e11f6d22af4ea9b971a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company drives vans, trucks and tractors into Flemish LEZs, so the regional LEZ rule bears on its fleet.",
+        "blind": false
+      },
+      "notes": "Checked against art. 10 §§ 9-10 of the 2015 decree (version 1510799) and art. 7 of the 2016 decree (version 1387139). Immediate collection, consignation and impoundment form one escalation chain with a single trigger (non-resident offender), so the non-split is justified; the 15-day notice to the fining officer is ancillary. Attested non-blind: the member is listed in knownReviewExposure and its own limitations state an earlier review by another session."
+    },
+    {
+      "propositionId": "lk-bafa4bb9-15fd-487e-9d5b-351d96a5b223",
+      "inputSha256": "2696057b874cb6c77fad7119701389052411bf2627678020452a2b43d05b05b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 3 of the 2025 decree \"adds a sixth paragraph\" although art. 2 already had a § 6 (definitions, as replaced in 2023); the consolidation now shows two §§ 6. The record does not mention the duplicate numbering, which matters for citations.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Note that art. 2 now contains two paragraphs numbered § 6 (definitions and evaluation).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "\"The M and N stages from 1 January 2026\" should make clear that all later stages were removed (2026, 2027, 2028-2030, 2031-2034 and from 2035), as well as the end date 31 December 2025 of the 2020 stage.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say: all M and N stages from 1 January 2026 onward (up to the 2035 stage) and the T stages IV and V are removed.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e8", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-892dacde8be074035ca6b403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a354e8a9fef68c3e5fc882bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfa4006431711e90e86b8cf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5eb532cb5c7e17e243841078",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310428ff76e687f962ed399",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b76479122165e8deabba71e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d91f2a45902e61af10c23c9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77edff6124651ccc0d87333c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0aae65fc568aab35e5e7188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bbc98139f770ebf4aef1ca9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f2a730ac4abe21fe8f43196",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6683353b441e3e9125e7149",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e617b78d7d23bcba0e9f679",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Council of State file G/A 247.278/XIV-40.059 on the decree of 28 November 2025: outcome not archived, not read",
+        "Municipal LEZ regulations other than those cited are outside the archived sources"
+      ],
+      "attestation": {
+        "propositionSha256": "2696057b874cb6c77fad7119701389052411bf2627678020452a2b43d05b05b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company drives vans, trucks and tractors into Flemish LEZs, so the regional LEZ rule bears on its fleet.",
+        "blind": false
+      },
+      "notes": "Checked against arts. 1-5 of the archived decree of 28 November 2025 and the replaced wording of the decree of 22 September 2023 (arts. 2-3). Motives are labelled as motives, not law. Attested non-blind: the member is listed in knownReviewExposure and its own limitations state an earlier review by another session."
+    },
+    {
+      "propositionId": "lk-cd79b01a-eebc-4ca1-b72f-0ef742478cc3",
+      "inputSha256": "6406f21d4dbd1f431d092f6d177e6eb34e1e1f83be58354136d00c06111a52ab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "Point n) refers to \"een van de kentekenplaten\" of art. 4 § 2 of the ministerial decree of 23 July 2001, which covers O plates and also reserved plates with the red Oldtimer vignette (second paragraph). The record equates § 2 with O plates only.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that n) covers Belgian vehicles in use for more than thirty years registered under an O plate or under a reserved plate with the Oldtimer vignette.",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2f13618310c782b7103aa1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-875dde69904fed4a8a2a2d9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e4740546e5c1f9ca6237d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e56d708183beb457290c35a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dfa82c00d0e936199344b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f146ac63c46300bb4265477",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Council of State file G/A 247.278/XIV-40.059 on the decree of 28 November 2025: outcome not archived, not read",
+        "Municipal LEZ regulations other than those cited are outside the archived sources"
+      ],
+      "attestation": {
+        "propositionSha256": "6406f21d4dbd1f431d092f6d177e6eb34e1e1f83be58354136d00c06111a52ab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company drives vans, trucks and tractors into Flemish LEZs, so the regional LEZ rule bears on its fleet.",
+        "blind": false
+      },
+      "notes": "Checked against art. 2 § 1, 4° a) to n) (version 1535122) and art. 1 of the decree of 28 November 2025; five-year access for e)-h), j) and m) and the T-under-130-kW end date match. A negative scenario: a crane truck that is not a mobile crane under art. 1 § 2, 74 of the royal decree of 15 March 1968 must meet the Euro criteria. Attested non-blind: the member is listed in knownReviewExposure and its own limitations state an earlier review by another session."
+    },
+    {
+      "propositionId": "lk-cec2af33-1c11-45e4-83af-264f20578303",
+      "inputSha256": "850e63d0a311ad9e491fc34717228e0d7c364f8fa377ea979eed5148acdb17fb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 8 § 2 (supervisors are sworn) is not mentioned, although the title covers the definition of who the supervisors are.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that LEZ supervisors are sworn (art. 8 § 2), or list § 2 as left out.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2faec35d739463f8a2864afc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b95ba53ffddbffee49e0f5ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2bdee548e109a7cccd781ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba26f3906397e4469f26f16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6a81cc7f5e079a56dabae4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fd46cc0655e93b789af9ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d58f7b3e01a088992f86914",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43a1ae339eddf8c55bc28f8f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Council of State file G/A 247.278/XIV-40.059 on the decree of 28 November 2025: outcome not archived, not read",
+        "Municipal LEZ regulations other than those cited are outside the archived sources"
+      ],
+      "attestation": {
+        "propositionSha256": "850e63d0a311ad9e491fc34717228e0d7c364f8fa377ea979eed5148acdb17fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company drives vans, trucks and tractors into Flemish LEZs, so the regional LEZ rule bears on its fleet.",
+        "blind": false
+      },
+      "notes": "Checked against art. 8 §§ 1-4 of the 2015 decree (version 1376173) and art. 6 of the 2016 decree (version 1387136). One actor (the supervisor); designation, powers and identification card kept together, non-split justified. Attested non-blind: the member is listed in knownReviewExposure and its own limitations state an earlier review by another session."
+    },
+    {
+      "propositionId": "lk-f92d8b83-3c98-41ee-936f-969d4a4e7028",
+      "inputSha256": "9926ede31e08d033d055461ddb37570789fbcc3fc58e2ad4a01aa036c58f66e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The archived Act of 5 March 1952, art. 1, which defines the surcharge decimes on criminal fines, changed on 1 September 2026 (2,5 opdecimes for Criminal Code fines; special laws without penalty level read under Criminal Code art. 78 § 1, second paragraph, multiplication by 8, as settled in open question 49). The limitation says only that the multiplier was not verified, although the text is archived. The UNKNOWN is kept correctly, but the reason for it is now the unresolved application of the 2026 regime to a regional administrative fine.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite the 1952 Act (version from 1 September 2026) and art. 78 § 1; state that from 1 September 2026 the multiplier for this administrative fine is unresolved between the art. 78 reading (x8, which would give 120 to 480 euro) and the 2,5-decime wording; keep the city notice as the amount Flie shows.",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2736390f61e9295050d367f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b9489f112a8dde2b7b1ee41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d833016bfc686fb4829d0dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5dcf20cb18fda82669261b15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e3142ca4772c404f018428d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bd8258fc3e2556193a935c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092ebe291609ffdc4e5759b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Act of 5 March 1952 art. 1 as in force from 1 September 2026 (2,5 opdecimes; third paragraph sends special laws without penalty level to Criminal Code art. 78 § 1, second paragraph)"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Criminal Code of 29 February 2024 art. 78 § 1 (fine amounts of special laws multiplied by 8)"
+        }
+      ],
+      "unreadSources": [
+        "Council of State file G/A 247.278/XIV-40.059 on the decree of 28 November 2025: outcome not archived, not read",
+        "Municipal LEZ regulations other than those cited are outside the archived sources"
+      ],
+      "attestation": {
+        "propositionSha256": "9926ede31e08d033d055461ddb37570789fbcc3fc58e2ad4a01aa036c58f66e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company drives vans, trucks and tractors into Flemish LEZs, so the regional LEZ rule bears on its fleet.",
+        "blind": false
+      },
+      "notes": "Checked against art. 10 §§ 1, 2 and 7 of the 2015 decree (version 1510799). One subject (the municipal administrative fine); non-split justified. Attested non-blind: the member is listed in knownReviewExposure and its own limitations state an earlier review by another session."
+    },
+    {
+      "propositionId": "lk-fa344047-8c42-4ad1-bc48-c5dbccc83ae7",
+      "inputSha256": "1f2a4c36aa0841bf3e7246a2777b77433ef214bad686ffe2e553cd1135184a53",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins rules with different actors, triggers and consequences: (1) the presumption against the plate holder and the legal person's duty to name the driver or keeper (art. 8/1, plate holder); (2) the fining officer's 15-day notice and the 30-day payment or defence period (art. 10 § 3); (3) the officer's handling of defences, notice to a named driver within 15 days and lapse after 90 days (art. 10 § 4); (4) the 30-day appeal to the police court (art. 10 § 5). These are independently amendable provisions in two articles with different version dates.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into at least: the presumption and identification duty (art. 8/1 §§ 1-2); the notice and payment/defence deadlines (art. 10 § 3); the defence decision, named-driver notice and 90-day lapse (art. 10 § 4); the police-court appeal (art. 10 § 5). Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The 90-day lapse is a consequence of the officer's inaction, not an exception to the plate holder's duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to the consequences of the defence procedure.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6a81cc7f5e079a56dabae4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fd46cc0655e93b789af9ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fa3481456d24e5def462c39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8cb0a5a8276127101012edf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d833016bfc686fb4829d0dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dcf20cb18fda82669261b15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6142988315a3538cabfc89f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c96fa48ecd6e415249b1e167",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3142ca4772c404f018428d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Council of State file G/A 247.278/XIV-40.059 on the decree of 28 November 2025: outcome not archived, not read",
+        "Municipal LEZ regulations other than those cited are outside the archived sources",
+        "Flemish Spatial Planning Code art. 1.1.2, 3° (definition of beveiligde zending): not read"
+      ],
+      "attestation": {
+        "propositionSha256": "1f2a4c36aa0841bf3e7246a2777b77433ef214bad686ffe2e553cd1135184a53",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company drives vans, trucks and tractors into Flemish LEZs, so the regional LEZ rule bears on its fleet.",
+        "blind": false
+      },
+      "notes": "Wording verified against arts. 8/1 (version 1376174) and 10 §§ 3-5 (version 1510799) of the 2015 decree; quotations and time limits are correct. Attested non-blind: the member is listed in knownReviewExposure and its own limitations state an earlier review by another session."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.1
+    }
+  ],
+  "effort": {
+    "toolCalls": 54
+  },
+  "notes": "Blind INITIAL_REVIEW against the archived Codex Vlaanderen texts (2015 decree, 2016 government decree, amending decrees of 2019, 2023, 2024 and 2025), the Justel ministerial decree of 23 July 2001 art. 4 and, for the surcharge point, the Act of 5 March 1952 and Criminal Code art. 78. No active duplicate found; overlap with lk-67011b2d and lk-b47bf89e noted. All members attested non-blind (knownReviewExposure)."
+}
