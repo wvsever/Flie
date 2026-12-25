@@ -12240,6 +12240,13 @@ export const pagesFr: PageMessages = {
   'visitsBy.finishNamed': 'Fait : {text}',
   'visitsBy.addPhotoNamed': 'Ajouter une photo : {text}',
   'records.error.notLifted': 'Notez d’abord quand l’arrêt des travaux a été levé.',
+  'officeReminder.declaration':
+    'Saisie entre vos mains : le dernier jour pour votre déclaration est le {day}',
+  'officeReminder.declarationPassed':
+    'Saisie entre vos mains : le dernier jour pour votre déclaration était le {day}',
+  'officeReminder.maintenance':
+    'Entretien : {count} tâches à faire, la première au plus tard le {day}',
+  'officeReminder.maintenance.one': 'Entretien : 1 tâche à faire au plus tard le {day}',
   'officeReminder.inspection': 'Inspection : une échéance le {day}',
   'officeReminder.inspectionPassed': 'Inspection : une échéance est passée le {day}',
   'visitsBy.confirmOpen':

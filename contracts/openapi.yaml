@@ -14711,6 +14711,8 @@ paths:
                     quotationsToAsk,
                     supplierInvoicesDue,
                     claimDays,
+                    undeclaredHolds,
+                    maintainedAppliances,
                     inspectionDay,
                     pumpingReturns,
                     publicLetters,
@@ -14739,6 +14741,14 @@ paths:
                     type: [string, 'null']
                     format: date
                     description: The first last day of what an inspectorate asked and is still open.
+                  undeclaredHolds:
+                    type: array
+                    items: { type: string, format: date }
+                    description: The days that letters came by which a creditor claims what the company owes, while the declaration is open (ADR 0158).
+                  maintainedAppliances:
+                    type: integer
+                    minimum: 0
+                    description: Appliances in the maintenance register, 0 while the company keeps none (ADR 0116).
                   pumpingReturns:
                     type: integer
                     minimum: 0

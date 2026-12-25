@@ -8,12 +8,16 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
+import type { Worksite } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { answerBy, notifyBy } from '../shared/privacy-log';
-import { localToday } from '../shared/today';
+import { localToday, shiftDays } from '../shared/today';
 import { lastNoticeDay } from './asbestos-removal-rules';
+import type { MaintenanceRegister } from './maintenance';
+import { maintenanceTasks } from './maintenance-rules';
+import { declareBy } from './payment-hold-rules';
 
 interface SiteRemovals {
   readonly worksiteId: string;
@@ -27,6 +31,9 @@ interface OfficeReminders {
   readonly supplierInvoicesDue: number;
   readonly claimDays: readonly string[];
   readonly inspectionDay: string | null;
+  /** The days claim letters came, and the size of the register; absent before them (BC82, BC57). */
+  readonly undeclaredHolds?: readonly string[];
+  readonly maintainedAppliances?: number;
   /** Absent in an answer from before BC88. */
   readonly pumpingReturns?: number;
   /** Absent in an answer from before its count was added (BC43). */
@@ -65,6 +72,9 @@ interface OpenNotice {
   readonly moved: boolean;
 }
 
+/** Maintenance is announced as long before its last day as the bankruptcy claims. */
+const MAINTENANCE_DAYS = 30;
+
 /** Sites, or work orders, named one by one; the others are counted. */
 const SITES_NAMED = 5;
 
@@ -77,7 +87,8 @@ interface Line {
  * The Overview's lines about money in and out (BC66, BC69, BC70 and BC77; ADRs 0133 to 0136) and
  * the yearly return for pumped groundwater (BC88, ADR 0152), and letters on public works (BC43,
  * ADR 0097), for administrators: counts and the first day to enter a claim, never a customer, a
- * supplier or an amount. Below them the paperwork that is still open (BC48, BC49, BC52, BC63, BC86, ADR
+ * supplier or an amount; so also the last day to answer a creditor's claim (BC82, ADR 0158) and the
+ * maintenance to plan (BC57, ADR 0116), both worked out here. Below them the paperwork that is still open (BC48, BC49, BC52, BC63, BC86, ADR
  * 0171), with the first day or moment to answer. Shown only when there is something to do; a failure
  * leaves them out.
  */
@@ -103,6 +114,9 @@ export class OfficeReminder implements OnInit {
   private readonly company = inject(CompanyProfile);
   private readonly found = signal<OfficeReminders | null>(null);
 
+  /** Days of maintenance to plan, earliest first; read only when the register holds appliances. */
+  private readonly maintenance = signal<readonly string[]>([]);
+
   protected readonly lines = computed(() => {
     const found = this.found();
     if (found === null) return [];
@@ -119,6 +133,11 @@ export class OfficeReminder implements OnInit {
     const today = localToday(this.company.timeZone());
     const passed = first !== undefined && first < today;
     const inspection = found.inspectionDay;
+    const [declaration] = (found.undeclaredHolds ?? [])
+      .flatMap((receivedOn) => declareBy({ kind: 'hold', receivedOn }) ?? [])
+      .sort();
+    const maintenance = this.maintenance();
+    const [service] = maintenance;
     return [
       ...(first === undefined
         ? []
@@ -140,6 +159,32 @@ export class OfficeReminder implements OnInit {
                   ? 'officeReminder.inspectionPassed'
                   : 'officeReminder.inspection',
                 { day: this.i18n.formatLocalDate(inspection) },
+              ),
+            },
+          ]),
+      ...(declaration === undefined
+        ? []
+        : [
+            {
+              link: '/payment-holds',
+              text: this.i18n.t(
+                declaration < today
+                  ? 'officeReminder.declarationPassed'
+                  : 'officeReminder.declaration',
+                { day: this.i18n.formatLocalDate(declaration) },
+              ),
+            },
+          ]),
+      ...(service === undefined
+        ? []
+        : [
+            {
+              link: '/maintenance',
+              text: this.i18n.t(
+                maintenance.length === 1
+                  ? 'officeReminder.maintenance.one'
+                  : 'officeReminder.maintenance',
+                { count: maintenance.length, day: this.i18n.formatLocalDate(service) },
               ),
             },
           ]),
@@ -259,10 +304,29 @@ export class OfficeReminder implements OnInit {
     }).format(new Date(iso));
   }
 
+  private async readMaintenance(): Promise<void> {
+    try {
+      const [{ appliances }, { worksites }] = await Promise.all([
+        this.api.get<MaintenanceRegister>('/maintained-appliances'),
+        this.api.get<{ worksites: readonly Worksite[] }>('/worksites'),
+      ]);
+      const regions = new Map(worksites.map(({ id, region }) => [id, region]));
+      const until = shiftDays(localToday(this.company.timeZone()), MAINTENANCE_DAYS);
+      this.maintenance.set(
+        maintenanceTasks(appliances, (id) => regions.get(id) ?? null).flatMap(({ by }) =>
+          by !== null && by <= until ? [by] : [],
+        ),
+      );
+    } catch {
+      // Left out, like the other lines when they cannot be read.
+    }
+  }
+
   ngOnInit(): void {
     void this.api.get<OfficeReminders>('/office-reminders').then(
       (found) => {
         this.found.set(found);
+        if ((found.maintainedAppliances ?? 0) > 0) void this.readMaintenance();
       },
       () => undefined,
     );

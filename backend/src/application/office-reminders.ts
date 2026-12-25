@@ -17,6 +17,7 @@ import {
   type PaperworkFound,
   type PaperworkSources,
 } from './open-paperwork';
+import { undeclaredSince } from './payment-holds';
 import { fail, ok, type Result } from './result';
 import { today, type SiteDeps } from './sites';
 
@@ -39,6 +40,13 @@ export interface OfficeReminders extends OpenPaperwork {
    */
   readonly inspectionDay: LocalDate | null;
   /**
+   * The days that letters came by which a creditor claims what the company owes, while the
+   * declaration is still open (BC82, ADR 0158); none while that is off or without a key.
+   */
+  readonly undeclaredHolds: readonly LocalDate[];
+  /** Appliances in the maintenance register (BC57, ADR 0116); 0 while that is off. */
+  readonly maintainedAppliances: number;
+  /**
    * Pumping jobs of last year a return may be due for before 15 March and nobody checked yet (BC88,
    * ADR 0152); 0 from that day on, and while that is off.
    */
@@ -55,7 +63,7 @@ export interface OfficeReminderStore {
     readonly dueUntil: LocalDate;
     readonly claimsUntil: LocalDate;
   }): Promise<
-    Omit<OfficeReminders, 'inspectionDay' | keyof OpenPaperwork> & {
+    Omit<OfficeReminders, 'inspectionDay' | 'undeclaredHolds' | keyof OpenPaperwork> & {
       readonly paperwork: PaperworkFound;
     }
   >;
@@ -65,6 +73,7 @@ export interface OfficeReminderDeps extends SiteDeps, Pick<CompanyChoicesDeps, '
   readonly officeReminders: OfficeReminderStore;
   readonly paperworkSources: PaperworkSources;
   readonly inspectionVisits: Parameters<typeof firstOpenDay>[0];
+  readonly paymentHolds: Parameters<typeof undeclaredSince>[0];
 }
 
 export async function readOfficeReminders(
@@ -88,6 +97,8 @@ export async function readOfficeReminders(
       inspectionDay !== null && inspectionDay <= addDays(day, CLAIM_WITHIN_DAYS)
         ? inspectionDay
         : null,
+    undeclaredHolds: choices.paymentHolds ? await undeclaredSince(deps.paymentHolds) : [],
+    maintainedAppliances: choices.maintenanceRegister ? found.maintainedAppliances : 0,
     lateInvoices: choices.customerPayments ? found.lateInvoices : 0,
     claimDays: choices.bankruptcyFiles ? found.claimDays : [],
     pumpingReturns: choices.pumpingLog && day.slice(5) < '03-15' ? found.pumpingReturns : 0,

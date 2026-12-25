@@ -35,6 +35,7 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
               AND j.litres_per_hour > 10000 AND j.started_on < substr(?1, 1, 4) || '-01-01'
               AND (j.stopped_on IS NULL OR substr(j.stopped_on, 1, 4) >= substr(?1, 1, 4) - 1)
               AND COALESCE(j.return_checked_year, 0) < substr(?1, 1, 4) - 1) AS pumpingReturns,
+           (SELECT count(*) FROM maintained_appliances) AS maintainedAppliances,
            ${PUBLIC_LETTERS_DUE} AS publicLetters`,
         )
         .bind(days.today, days.invoicesSince, days.dueUntil, days.claimsUntil),
@@ -47,6 +48,7 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
       supplierInvoicesDue: row?.['supplierInvoicesDue'] ?? 0,
       claimDays: JSON.parse(row?.claimDays ?? '[]') as string[],
       pumpingReturns: row?.['pumpingReturns'] ?? 0,
+      maintainedAppliances: row?.['maintainedAppliances'] ?? 0,
       publicLetters: row?.['publicLetters'] ?? 0,
       paperwork: readPaperwork(open, holds),
     };

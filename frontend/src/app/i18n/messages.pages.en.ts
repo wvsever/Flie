@@ -11925,6 +11925,12 @@ export const pagesEn = {
   'visitsBy.finishNamed': 'Done: {text}',
   'visitsBy.addPhotoNamed': 'Add a photo: {text}',
   'records.error.notLifted': 'First note when the order to stop the work was lifted.',
+  'officeReminder.declaration':
+    'The last day to declare what you owe after a creditor’s claim is {day}',
+  'officeReminder.declarationPassed':
+    'The last day to declare what you owe after a creditor’s claim was {day}',
+  'officeReminder.maintenance': 'Maintenance: {count} jobs to do, the first by {day}',
+  'officeReminder.maintenance.one': 'Maintenance: 1 job to do by {day}',
   'officeReminder.inspection': 'Inspection: something is due by {day}',
   'officeReminder.inspectionPassed': 'Inspection: something was due by {day}',
   'visitsBy.confirmOpen':

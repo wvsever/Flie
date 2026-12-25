@@ -12130,6 +12130,12 @@ export const pagesNl: PageMessages = {
   'visitsBy.finishNamed': 'Gedaan: {text}',
   'visitsBy.addPhotoNamed': 'Foto toevoegen: {text}',
   'records.error.notLifted': 'Noteer eerst wanneer de stopzetting is opgeheven.',
+  'officeReminder.declaration':
+    'Beslag bij jou als derde: de laatste dag voor je verklaring is {day}',
+  'officeReminder.declarationPassed':
+    'Beslag bij jou als derde: de laatste dag voor je verklaring was {day}',
+  'officeReminder.maintenance': 'Onderhoud: {count} taken te doen, de eerste tegen {day}',
+  'officeReminder.maintenance.one': 'Onderhoud: 1 taak te doen tegen {day}',
   'officeReminder.inspection': 'Inspectie: iets moet klaar zijn tegen {day}',
   'officeReminder.inspectionPassed': 'Inspectie: iets moest klaar zijn tegen {day}',
   'visitsBy.confirmOpen':
