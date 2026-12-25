@@ -1,0 +1,554 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-69a57033d0a806231eacf9ae",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-rv1732c"
+  },
+  "baseCommit": "b52a12575c4cbe4143df14732ad8348bc4f14f62",
+  "startedAt": "2026-12-25T08:47:00Z",
+  "completedAt": "2026-12-25T08:56:33Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-cobat-194-2-notice-decree-2011-09-08",
+      "sourceSha256": "ce3156dd2d1c9c1601b9dddff9bf6c5603d12548d9fd6310da222d9b040ea801"
+    },
+    {
+      "sourceId": "brussels-planning-code-cobat-2004-recopy-2026-12",
+      "sourceSha256": "bb50f23a0706d3a07651971bbcb1d0b7a3967b8473395dba05d260aac688ba7d"
+    },
+    {
+      "sourceId": "economic-law-code-2013-recopy-2026-12",
+      "sourceSha256": "6844be59ba3f345f350f409604ddee0bd827b25046963be128ccca1990f21cc1"
+    }
+  ],
+  "assigned": [
+    "lk-20d86327-ecf3-4026-9d57-e1dcf3c36118",
+    "lk-61ecc235-7088-42b1-831c-436f5138a34f",
+    "lk-ec53492b-3e83-4a90-ab4c-c4ff77db4858",
+    "lk-f05a9841-9a3f-4582-b02b-e2929113c545",
+    "lk-f158739d-2da4-4bc4-95fe-e4a0080eadf6",
+    "lk-f550e5ce-2796-4d99-9713-ff0d51bb645e",
+    "lk-f817d258-3f2e-4c61-96de-3c9f27a84dec",
+    "lk-f917b531-6442-4c6f-a007-c8a25908ba22",
+    "lk-fdf0866c-436c-4682-9bdc-b639e0d7b4ef"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-20d86327-ecf3-4026-9d57-e1dcf3c36118",
+      "inputSha256": "d6f4453f5c6ab4ebb5427f419d9425e0f0c260826b25198e9563ff830bb211ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The limitation that describes the evidence still says the archived copy is updated to 4 August 2026; the quotations now come from a copy updated to 3 December 2026, as the last limitation says. Read together they are not misleading.",
+          "proposedCorrection": "Update the older limitation to the new copy.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-691d383836241627855e41eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ee52b016ac5121dceac459",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86b29c39fdd398f40c836e56",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the cited provisions: not archived, not compared",
+        "Transitional rules of the Acts of 4 April 2019 and 9 February 2024: not archived"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d6f4453f5c6ab4ebb5427f419d9425e0f0c260826b25198e9563ff830bb211ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived text (Justel, Dutch, updated to 3 December 2026) read in full for the cited articles; actor and scope in the record match it. Federal rule.",
+        "blind": false
+      },
+      "notes": "No other session's review was opened. The record's own limitations mention findings of earlier reviews of its predecessor text, so this review is not attested as blind."
+    },
+    {
+      "propositionId": "lk-61ecc235-7088-42b1-831c-436f5138a34f",
+      "inputSha256": "aeac6c2db8858286653a6cb14f6a938b40e53d72d55d199ac693f2b2f663974e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The archived marker on art. I.1 (e10) gives 1 May 2018; e11 dates a different article (I.2). The value 1 November 2018 rests on art. 260 of the Act of 15 April 2018, which is not archived, as the note says. A published legal commentary confirms both dates (1 May 2018 for insolvency law, 1 November 2018 in general), so the value is not contradicted, but the cited evidence does not prove it alone. The record also states the exclusion of Book XI, which dates from 1 December 2020 (e13), later than the start date given.",
+          "proposedCorrection": "Archive the Act of 15 April 2018 and cite its art. 260. Either set the start at 1 December 2020 as the latest start among the parts stated, or keep the exclusion's separate date in a timing entry.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11", "e13"],
+          "missingSource": "Act of 15 April 2018 reforming enterprise law, art. 260 (entry into force)"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The limitation that describes the evidence still says the archived copy is updated to 4 August 2026; the quotations now come from a copy updated to 3 December 2026, as the last limitation says. Read together they are not misleading.",
+          "proposedCorrection": "Update the older limitation to the new copy.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42aeb9938a3f2a5927dbe7db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6de46b3b8ef24e21c2199255",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a38e5aa571d586c7b7575c13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e369c7497be958af27107c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the cited provisions: not archived, not compared",
+        "Act of 15 April 2018, art. 260: not archived"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "aeac6c2db8858286653a6cb14f6a938b40e53d72d55d199ac693f2b2f663974e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived text (Justel, Dutch, updated to 3 December 2026) read in full for the cited articles; actor and scope in the record match it. Federal rule.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ec53492b-3e83-4a90-ab4c-c4ff77db4858",
+      "inputSha256": "9fb2d99f63bcdd59e3f0d6788d3e93881dc9a61868a6523217bec72120c429be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception states a deemed grant for solar-only applications within the existing grid-connection capacity, but the only quotation (e11) covers the second half: that art. 178/1 then remains applicable. The deemed grant itself stands in the first sentence of art. 197/22 (same passage) and is correct.",
+          "proposedCorrection": "Add a quotation of the first sentence of art. 197/22, which states the deemed grant and its capacity condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-64f96c328452505fd58f69a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9749a58b754ce73a6f3aaa39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed8679f4b90e192ed02150e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5d0b3e9d4f25844c48c4934",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87e2dd8f98c214a041c34b22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-575aaf4277002fbabb4d47c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1f60b36542066ff13f4f900",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dc573ce51b71ec29ed9e547",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the cited provisions: not archived, not compared",
+        "Transitional rules of the Brussels Government decree of 9 July 2026: not archived"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9fb2d99f63bcdd59e3f0d6788d3e93881dc9a61868a6523217bec72120c429be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived text (Justel, Dutch, updated to 27 October 2026) read in full for the cited articles; the scope, authority and applicant in the record match it. Brussels-Capital Region only.",
+        "blind": false
+      },
+      "notes": "No other session's review was opened. The record's own limitations mention findings of earlier reviews of its predecessor text, so this review is not attested as blind."
+    },
+    {
+      "propositionId": "lk-f05a9841-9a3f-4582-b02b-e2929113c545",
+      "inputSha256": "47b2e396c8069397c2189e76b31dba6f6d52f4d171b2d9c2993bd3fcb6679410",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "The title says that art. 156 §§ 1-2 was 'replaced' with effect from 1 September 2019. The archived text shows amendments inside § 2 by the ordinance of 30 November 2017 and no marker on § 1, so 'amended' is the accurate word. The periods themselves are right.",
+          "proposedCorrection": "Write 'as amended with effect from 1 September 2019'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94194c3545c158a4e8fba9ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bf63c2bbf4c54f22eeb4534",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88193af7aefeb47a68f4c0d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d765758c316f3d56e3dcbf3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e30bc7d353ac0c5c8c47970d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db9c6b5ae3836e0926f7c10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2cb4fd7b06dbd801faa0006",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1f60b36542066ff13f4f900",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the cited provisions: not archived, not compared"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "47b2e396c8069397c2189e76b31dba6f6d52f4d171b2d9c2993bd3fcb6679410",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived text (Justel, Dutch, updated to 27 October 2026) read in full for the cited articles; the scope, authority and applicant in the record match it. Brussels-Capital Region only.",
+        "blind": false
+      },
+      "notes": "No other session's review was opened. The record's own limitations mention findings of earlier reviews of its predecessor text, so this review is not attested as blind."
+    },
+    {
+      "propositionId": "lk-f158739d-2da4-4bc4-95fe-e4a0080eadf6",
+      "inputSha256": "783b5e2d914ae42228a54aa47a2522ae3a665ceefb922ea8f2092b74e6fe0d98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-94a9105c87b7c77cfb1a4db6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2a17a4ac5bd5316e3089bcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afdba3a48c441200adee0db9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the cited provisions: not archived, not compared"
+      ],
+      "dependencyDigests": {
+        "lk-74ac8214-e3b5-4b52-a928-19a66cf1a2cb": "e29ea87f0cb898c6ac735bf405064e104a307e309e7af49120aba70be2b49d1d"
+      },
+      "attestation": {
+        "propositionSha256": "783b5e2d914ae42228a54aa47a2522ae3a665ceefb922ea8f2092b74e6fe0d98",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived text (Justel, Dutch, updated to 27 October 2026) read in full for the cited articles; the scope, authority and applicant in the record match it. Brussels-Capital Region only.",
+        "blind": false
+      },
+      "notes": "No other session's review was opened. The record's own limitations mention findings of earlier reviews of its predecessor text, so this review is not attested as blind."
+    },
+    {
+      "propositionId": "lk-f550e5ce-2796-4d99-9713-ff0d51bb645e",
+      "inputSha256": "9d788e7e6257faca633c4da84df741ee4dacac99a2f0e91590041987c90e5314",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e656cd7159e9f1de6127cefb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b200dcb18c0eac9bc6e38f6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbf7f5ceecd0dc9aff7a8ae6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f10391c172b243652dedd857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39a571f7a095f377980efdff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7f0c280009a80baafd09103",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49678d35ee23b79afe85ad55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bcf474ee53daf30302e1a53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel text of the decree of 8 September 2011 after 2024: not archived, later changes not checked"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9d788e7e6257faca633c4da84df741ee4dacac99a2f0e91590041987c90e5314",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived text (Justel, Dutch, updated to 27 October 2026) read in full for the cited articles; the scope, authority and applicant in the record match it. Brussels-Capital Region only.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f817d258-3f2e-4c61-96de-3c9f27a84dec",
+      "inputSha256": "44db1603635de41ee0dab9a2dba75655f8fcdaecc203828971aa328cd43fb475",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "This condition (acts and works that need a permit under arts. 98 and 103) is stated for the whole record, but in the text it belongs to offence 1° and, through the missing permit, to 2° and 2°/1. Offence 3° (breach of plans, building regulations or permits) and offence 4° (art. 194/2) do not require it: building regulations can be breached by works exempt from a permit.",
+          "proposedCorrection": "Limit the condition to offences 1°, 2° and 2°/1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action leaves out offence 2° (continuing acts or maintaining works carried out without a permit, after its expiry or after its annulment), which the title and e2 contain; the title in turn does not mention annulment.",
+          "proposedCorrection": "Add continuing or maintaining such works to the action and add annulment to the title.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitations list offences of art. 300 that are not restated, but leave out 14° to 18° (second passage of the article). 15° to 17° can concern a contractor: maintaining works after the period set for restoration, continuing in breach of a stop order, and obstructing searches or breaking seals.",
+          "proposedCorrection": "Name 14° to 18° among the offences that are not restated.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2a17a4ac5bd5316e3089bcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cf8c0e021c3afb25fdd270d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3350181c8fb114a8f8ec1c70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afdba3a48c441200adee0db9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f10391c172b243652dedd857",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the cited provisions: not archived, not compared"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "44db1603635de41ee0dab9a2dba75655f8fcdaecc203828971aa328cd43fb475",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived text (Justel, Dutch, updated to 27 October 2026) read in full for the cited articles; the scope, authority and applicant in the record match it. Brussels-Capital Region only.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f917b531-6442-4c6f-a007-c8a25908ba22",
+      "inputSha256": "ec84e712173b53aed1708df8b772df77b3f0fffddaf6e96d962b5c1c52fa151e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fb315d43a5e8faecf09c0c46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2a17a4ac5bd5316e3089bcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afdba3a48c441200adee0db9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c5890565f28d0e208021f5d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the cited provisions: not archived, not compared"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ec84e712173b53aed1708df8b772df77b3f0fffddaf6e96d962b5c1c52fa151e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived text (Justel, Dutch, updated to 27 October 2026) read in full for the cited articles; the scope, authority and applicant in the record match it. Brussels-Capital Region only.",
+        "blind": false
+      },
+      "notes": "No other session's review was opened. The record's own limitations mention findings of earlier reviews of its predecessor text, so this review is not attested as blind."
+    },
+    {
+      "propositionId": "lk-fdf0866c-436c-4682-9bdc-b639e0d7b4ef",
+      "inputSha256": "746338e2f8038f2cfd61f3e206e52e5bc692289315bf6c63c0af611e09101dc8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d765758c316f3d56e3dcbf3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdbf8898f370633049a6a5f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-056ea7a136ce8bfd6ff8d916",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9749a58b754ce73a6f3aaa39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64f96c328452505fd58f69a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e59ae999bf025106b943a913",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-392d59bfce48ec35df9dbe03",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the cited provisions: not archived, not compared"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "746338e2f8038f2cfd61f3e206e52e5bc692289315bf6c63c0af611e09101dc8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived text (Justel, Dutch, updated to 27 October 2026) read in full for the cited articles; the scope, authority and applicant in the record match it. Brussels-Capital Region only.",
+        "blind": false
+      },
+      "notes": "No other session's review was opened. The record's own limitations mention findings of earlier reviews of its predecessor text, so this review is not attested as blind."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at b52a12575c4cbe4143df14732ad8348bc4f14f62",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at b52a12575c4cbe4143df14732ad8348bc4f14f62",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.0
+    }
+  ]
+}
