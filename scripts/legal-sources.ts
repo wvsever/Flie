@@ -13459,6 +13459,98 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: '1ab038afe28f51967d3880bb4f9d60a347e0f0c40e0f358f15cc9d083718ac21',
   },
+  {
+    id: 'ovam-vlarem-i-annex1-2015-05-31',
+    title:
+      'VLAREM I, annex 1: list of installations considered a nuisance, unofficial EMIS consolidation of 31 May 2015 published by OVAM, historical',
+    url: 'https://ovam.vlaanderen.be/documents/177281/310282/Bijlage%2B1%2Bvan%2BVLAREM_versie%2B31mei2015.pdf/006cc23d-b3a3-a794-c0aa-a41b4b3b3a5c?download=true',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: '56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8',
+  },
+  {
+    id: 'flemish-expropriation-decree-2017-codex',
+    title:
+      'Flemish Expropriation Decree of 24 February 2017, NUMAC 2017040219, Codex document 1028180, not annotated: arts. 1 to 125',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1028180',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '758ece2ed276adaf253b754fe592577fc395ff56fd5cfda5d26f7ba1dbccb456',
+  },
+  {
+    id: 'be-2025004846-gazette-article',
+    title:
+      'Brussels ministerial decree of 18 June 2025 delegating powers and signatures under arts. 84 to 86 of the ordinance of 3 May 2018 on works on the public road, NUMAC 2025004846, Gazette text',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2025-07-01&numac=2025004846',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'd7189ba7d0ccd7f3718c632bc1df189b6e3d54fad1caf3b11e746641ce4d0075',
+  },
+  {
+    id: 'be-2024011752-gazette-article',
+    title:
+      'Flemish Government decree of 6 December 2024 amending VLAREBO, the decree of 12 December 2008 on title XVI of the decree of 5 April 1995, and VLAREL, NUMAC 2024011752, Gazette text',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2025-01-13&numac=2024011752',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'f58c4c90c0d2662f10b8e5e69de02fb0504d0504f9ca942b59150fab2ccc1aa8',
+  },
+  {
+    id: 'brussels-planning-code-cobat-2004-recopy-2026-12',
+    title:
+      'Brussels Planning Code (BWRO/CoBAT) of 9 April 2004, Justel consolidated text, new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2004/04/09/2004A31182/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'bb50f23a0706d3a07651971bbcb1d0b7a3967b8473395dba05d260aac688ba7d',
+    recopyOf: 'brussels-planning-code-cobat-2004',
+  },
+  {
+    id: 'breyne-act-1971-recopy-2026-12',
+    title:
+      'Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act), Justel consolidated text, new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1971/07/09/1971070904/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4ef78c9ae5dfc66e6e98cf50336c49ec829e285962455d012be1996bbc1dfa9d',
+    recopyOf: 'breyne-act-1971',
+  },
+  {
+    id: 'economic-law-code-2013-recopy-2026-12',
+    title:
+      'Code of Economic Law of 28 February 2013, Justel consolidated text, new copy with readable characters, without the annex to book XIV and four images',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2013/02/28/2013A11134/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '6844be59ba3f345f350f409604ddee0bd827b25046963be128ccca1990f21cc1',
+    recopyOf: 'economic-law-code-2013',
+  },
+  {
+    id: 'royal-decree-2023-04-07-recopy-2026-12',
+    title:
+      'Royal decree of 7 April 2023 on basic safety training for temporary or mobile construction sites, Justel text, new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2023/04/07/2023201732/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '2f4e2c7f1a12624803609a5849b369b0f793da084910afe389d6ce9e25d67a72',
+    recopyOf: 'royal-decree-2023-04-07',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',
