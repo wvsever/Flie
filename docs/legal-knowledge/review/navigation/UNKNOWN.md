@@ -54,7 +54,7 @@
 | [lk-eb446b64-9760-4257-aea3-5a998dd7a91b](../../propositions/lk-eb446b64-9760-4257-aea3-5a998dd7a91b.json) | Del credere clause making a commercial representative liable for customer insolvency is… | PROPOSED | ACTIVE |
 | [lk-9a68aefe-e048-42bf-aa5e-fae00d8a2602](../../propositions/lk-9a68aefe-e048-42bf-aa5e-fae00d8a2602.json) | Employer duties towards domestic workers: work clothing, hygiene and comfort, storage… | PROPOSED | ACTIVE |
 | [lk-532714ad-a2fb-407a-8b4a-855cb509dbc3](../../propositions/lk-532714ad-a2fb-407a-8b4a-855cb509dbc3.json) | Employer is civilly liable for fines imposed on its agents or appointees under the… | PROPOSED | ACTIVE |
-| [lk-57e1a3a2-5525-411d-97b4-b0a0b9bcf89c](../../propositions/lk-57e1a3a2-5525-411d-97b4-b0a0b9bcf89c.json) | Employer must notify the Flemish authority within 15 calendar days of ending the contract… | PROPOSED | ACTIVE |
+| [lk-57e1a3a2-5525-411d-97b4-b0a0b9bcf89c](../../propositions/lk-57e1a3a2-5525-411d-97b4-b0a0b9bcf89c.json) | Employer must notify the Flemish authority within 15 calendar days when the contract of a… | PROPOSED | ACTIVE |
 | [lk-0bea9f61-feeb-4b9b-9993-56e926693db3](../../propositions/lk-0bea9f61-feeb-4b9b-9993-56e926693db3.json) | Enforcement decisions executed only after service of the enforceable title; terms run… | PROPOSED | SPLIT |
 | [lk-e20dc300-d250-4af5-a823-ba43df539275](../../propositions/lk-e20dc300-d250-4af5-a823-ba43df539275.json) | Enforcement proceeds go to the collecting authority and are earmarked for enforcement or… | PROPOSED | ACTIVE |
 | [lk-e02ecdab-4e06-4f26-92eb-dcc458767edc](../../propositions/lk-e02ecdab-4e06-4f26-92eb-dcc458767edc.json) | Everyone must tolerate execution of restoration and security measures; legal mortgage… | PROPOSED | SPLIT |
@@ -102,8 +102,9 @@
 | [lk-3bee567f-d9da-48e5-9662-4a802f68d611](../../propositions/lk-3bee567f-d9da-48e5-9662-4a802f68d611.json) | Flemish Housing Code arts. 3.34 to 3.36: housing offences move to level 2/level 1 (EUR… | PROPOSED | ACTIVE |
 | [lk-664bb649-300d-499a-9685-fa9caaaa95c4](../../propositions/lk-664bb649-300d-499a-9685-fa9caaaa95c4.json) | Flemish inspection staff may use the decree's powers to assist OLAF | PROPOSED | ACTIVE |
 | [lk-6b20fd77-5549-41d7-9344-2cfa2aa9e855](../../propositions/lk-6b20fd77-5549-41d7-9344-2cfa2aa9e855.json) | Flemish penalties (art. 12/3) for bringing in foreign nationals for work, charging fees… | PROPOSED | ACTIVE |
-| [lk-78833604-b92c-4bea-bb04-d39e7627f509](../../propositions/lk-78833604-b92c-4bea-bb04-d39e7627f509.json) | Flemish penalties for employing a foreign national without permit or card or outside its… | PROPOSED | ACTIVE |
+| [lk-78833604-b92c-4bea-bb04-d39e7627f509](../../propositions/lk-78833604-b92c-4bea-bb04-d39e7627f509.json) | Flemish penalties for employing a foreign national without the required work permit or… | PROPOSED | ACTIVE |
 | [lk-4507ce66-a324-4708-b30a-779fc487d6cf](../../propositions/lk-4507ce66-a324-4708-b30a-779fc487d6cf.json) | Flemish work authorisation reform of 28 November 2025: in force 1 January 2026… | PROPOSED | ACTIVE |
+| [lk-43fdf21d-0971-4868-960e-8caff789bbee](../../propositions/lk-43fdf21d-0971-4868-960e-8caff789bbee.json) | For taxpayers to whom ITC art. 198bis does not apply (read as: not companies under… | PROPOSED | ACTIVE |
 | [lk-e5d49643-38d4-4629-a05e-38c0e92e45bb](../../propositions/lk-e5d49643-38d4-4629-a05e-38c0e92e45bb.json) | For up to five years, officials previously competent keep or obtain supervisor, fining or… | PROPOSED | ACTIVE |
 | [lk-c92d2df9-666f-4952-84e5-181f4fa8ddb3](../../propositions/lk-c92d2df9-666f-4952-84e5-181f4fa8ddb3.json) | Foreign Workers Act (Flemish variant): employer needs a prior work permit and the worker… | PROPOSED | SPLIT |
 | [lk-85725166-d918-4cf5-b130-1879661daa97](../../propositions/lk-85725166-d918-4cf5-b130-1879661daa97.json) | Foreign Workers Act art. 4 (Flemish variant): an employer who wants to employ a foreign… | PROPOSED | ACTIVE |
@@ -139,7 +140,6 @@
 | [lk-59b78cb2-e3dc-435a-b53e-6259366f6c2f](../../propositions/lk-59b78cb2-e3dc-435a-b53e-6259366f6c2f.json) | Offenders jointly and severally liable to restore public damage in full, in kind or by… | PROPOSED | ACTIVE |
 | [lk-4f64fcb9-614f-4765-abc3-cad3037673c0](../../propositions/lk-4f64fcb9-614f-4765-abc3-cad3037673c0.json) | Onroerenderfgoedbesluit art. 12.6.3 and annex, chapter 1 (version from 6 February 2026)… | PROPOSED | ACTIVE |
 | [lk-47e99d3d-f61d-4b59-adf3-4bcdb2745214](../../propositions/lk-47e99d3d-f61d-4b59-adf3-4bcdb2745214.json) | Pharmacist working in a public pharmacy presumed employed under a white-collar contract | PROPOSED | ACTIVE |
-| [lk-43fdf21d-0971-4868-960e-8caff789bbee](../../propositions/lk-43fdf21d-0971-4868-960e-8caff789bbee.json) | Plug-in hybrid car costs other than fuel and electricity deductible at 120 pct. minus 0.5… | PROPOSED | ACTIVE |
 | [lk-cebcfded-25c4-464e-8bdf-4bd2c3d85d62](../../propositions/lk-cebcfded-25c4-464e-8bdf-4bd2c3d85d62.json) | Plug-in hybrid emission threshold of 50 g CO2/km becomes 75 g where emissions are… | PROPOSED | ACTIVE |
 | [lk-5ec1c671-8922-4bec-9df4-bf85c939563b](../../propositions/lk-5ec1c671-8922-4bec-9df4-bf85c939563b.json) | Professional costs of home-to-work travel with a vehicle covered by ITC art. 66, §§ 1 and… | PROPOSED | ACTIVE |
 | [lk-4887b147-4692-44f2-8131-fd393bd7062e](../../propositions/lk-4887b147-4692-44f2-8131-fd393bd7062e.json) | Providers of in-scope consumer services must keep them accessible, correct… | PROPOSED | ACTIVE |
