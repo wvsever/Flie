@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-0d7638cf-46a8-4963-8bd3-efc28064f58a",
+  "kind": "financial",
+  "title": "Antwerp LEZ day pass fee 2026-2027 (price regulation art. 5): EUR 45 per issued day pass, excluding VAT",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+      "passageId": "p-8cc0195d918f2709bf13580e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor alle motorvoertuigen 45 euro per afgeleverde LEZ-dagpas."
+    },
+    {
+      "id": "e2",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+      "passageId": "p-48b447cdbbf192925474d73d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Met ingang van 1 januari 2026 en voor een periode eindigend op 31 december 2027 wordt een\nretributie geheven op de diensten verleend aan voertuigen die overeenkomstig het besluit van de\nVlaamse Regering betreffende lage-emissiezones geen toegang hebben tot de lage-emissiezone\nAntwerpen"
+    },
+    {
+      "id": "e3",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+      "passageId": "p-48b447cdbbf192925474d73d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De tarieven in dit reglement zijn exclusief btw"
+    },
+    {
+      "id": "e4",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+      "passageId": "p-352af652db8dc45425ac221d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De retributies bedoeld in dit reglement zijn verschuldigd door de titularis van de nummerplaat,\nde bestuurder van het betrokken voertuig of in voorkomende geval de aanvrager van de toegang\ntot de lage-emissiezone. Zij zijn hoofdelijk gehouden tot betaling van de verschuldigde retributie."
+    },
+    {
+      "id": "e5",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+      "passageId": "p-8cc0195d918f2709bf13580e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De retributie voor de LEZ-dagpas, zoals bedoeld in hoofdstuk 5 van het LEZ-reglement, bedraagt"
+    }
+  ],
+  "actor": {
+    "text": "The holder of the number plate, the driver of the vehicle concerned or, where applicable, the applicant for access to the low-emission zone; they are jointly and severally liable for the fee (art. 9).",
+    "evidenceIds": ["e4"]
+  },
+  "action": {
+    "text": "Pay the fee of EUR 45 per issued LEZ day pass, for all motor vehicles. The rate excludes VAT and follows the applicable VAT rules (art. 1).",
+    "evidenceIds": ["e1", "e3", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "A LEZ day pass as referred to in chapter 5 of the Antwerp LEZ regulation is issued for the vehicle.",
+      "evidenceIds": ["e5", "e1"]
+    },
+    {
+      "text": "The fee is levied on the services provided to vehicles that, under the Flemish Government decree on low-emission zones, have no access to the Antwerp low-emission zone (art. 1).",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The price regulation applies from 1 January 2026 for a period ending on 31 December 2027 (art. 1).",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "EUR 45 per issued LEZ day pass, excluding VAT.",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-edf0ec0c88b752d0b8626eefd8c175e0. Municipal decision 2025_GR_01030 of 15 December 2025. Only Antwerp LEZ, 2026–2027. Official five-page PDF visually cross-checked against the archived extraction.",
+    "The eligibility, purchase limits and validity of the day pass are set in chapter 5 of the LEZ regulation, which this record does not state. Refund of a day pass is in art. 8 of the price regulation (lk-441c3765-7ee3-4612-8430-c707b0b82b43).",
+    "Split on 25 December 2026 from lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31; this record states only the art. 5 day-pass fee. The late-registration fee of art. 6 is in lk-b43240ac-5d39-4fab-9abe-19606bedc483.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: the art. 5 day-pass fee."
+    }
+  ],
+  "review": null
+}

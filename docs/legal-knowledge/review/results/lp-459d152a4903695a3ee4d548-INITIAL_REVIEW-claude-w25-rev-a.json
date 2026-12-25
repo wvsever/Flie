@@ -1,0 +1,623 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-459d152a4903695a3ee4d548",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "a96b335ee1285e5d052a61a11f638d280db6aaae",
+  "startedAt": "2026-12-25T04:45:46Z",
+  "completedAt": "2026-12-25T04:52:06Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "be-2023047706-gazette-article",
+      "sourceSha256": "92a8dc605e9cc2fc3e5113011f6f8638b40ccfa2a9edac8abcadbd088454fb7c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-12614894-70fe-418c-9987-c4ed10580a42",
+    "lk-25f2682e-c6a2-4bea-b9ec-75eff4c366fd",
+    "lk-2a3ab99c-441c-4158-81d6-2bc7789fba9f",
+    "lk-2b4bb183-43c5-43ae-b09e-b1f41c41499b",
+    "lk-601a2da3-a732-4ab4-a241-11732c6c6eda",
+    "lk-751591f6-c194-4360-91d9-d0f6760f6706",
+    "lk-7812c760-17a2-479d-919d-3921be09d27c",
+    "lk-bd27c8b2-1b96-46c3-abb4-65bbd8950c1d",
+    "lk-c5e3b566-26f9-47e7-bc26-42472b19ecb2",
+    "lk-e8fb37cd-8e9a-4021-97b0-ea2dc891754f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-12614894-70fe-418c-9987-c4ed10580a42",
+      "inputSha256": "f9a92d68459baadfee38610f43fa0a5840be5700397984a71a10a7115094afbe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiedecreet art. 11.2/2.1, § 1, Codex version 1540861 from 2026-09-01 (no end date); quotations checked against legal-sources/flemish-energy-decree-2009.json"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2 mention duties; no change to § 1"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "§ 4 of another article (EAN reporting duty); unrelated"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-bd27c8b2-1b96-46c3-abb4-65bbd8950c1d": "5b7f6c8c846cece78d5952a7d09aacb65fafbb1b1d2b91c7674dc43aa3a92f03"
+      },
+      "unreadSources": [
+        "Amending act that produced Codex version 1540861 of Energiedecreet art. 11.2/2.1 (in force 2026-09-01): not archived; earlier article versions and the Belgian Official Gazette text of § 1 as amended were not read",
+        "Wetboek van vennootschappen en verenigingen (definitions of splitsing, fusie, overneming; partial demerger): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "f9a92d68459baadfee38610f43fa0a5840be5700397984a71a10a7115094afbe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A Belgian construction company that owns, acquires or transfers a Flemish residential or non-residential building, or takes part in a restructuring, can bear the renovation obligation this rule governs."
+      },
+      "notes": "§ 1, third paragraph, matches the text: there is no new obligation on a split, merger or takeover, and the legal successor carries a running obligation for the remaining term. Leaving company-law scope UNKNOWN is justified."
+    },
+    {
+      "propositionId": "lk-25f2682e-c6a2-4bea-b9ec-75eff4c366fd",
+      "inputSha256": "7bf6c5983fdea582c8a99e84886839fc1b2f2519e6614542f6ac1142c164ec89",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiedecreet art. 11.2/2.1, § 1, Codex version 1540861 from 2026-09-01 (no end date); quotations checked against legal-sources/flemish-energy-decree-2009.json"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2 mention duties; no change to § 1"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "§ 4 of another article (EAN reporting duty); unrelated"
+        },
+        {
+          "passageId": "p-e5d0a6be45e5193416b10c54",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Circular OMG/VEKA 2022/1, points 3 and 3.2, effect from 2023-01-01"
+        },
+        {
+          "passageId": "p-883972d4fd90e42815fdae35",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Circular points 1-2; general scope and repeal of circular 2021/1"
+        },
+        {
+          "passageId": "p-dd45628cdc4da693260935df",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "VEKA residential page: (partial) split"
+        },
+        {
+          "passageId": "p-f7f1919a72f37e78fd552c6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35d1243f066e3dcfd751ce15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "VEKA non-residential page: (partial) split"
+        },
+        {
+          "passageId": "p-8631ffa049d7bd30de2feea5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8925d7d1da59dd9e835164c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-12614894-70fe-418c-9987-c4ed10580a42": "f9a92d68459baadfee38610f43fa0a5840be5700397984a71a10a7115094afbe"
+      },
+      "unreadSources": [
+        "Wetboek van vennootschappen en verenigingen (equivalence of partial demerger and split): not archived, so the reading rests on the circular"
+      ],
+      "attestation": {
+        "propositionSha256": "7bf6c5983fdea582c8a99e84886839fc1b2f2519e6614542f6ac1142c164ec89",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company that takes part in a partial demerger and holds Flemish buildings is the party the administration's reading addresses."
+      },
+      "notes": "The record is correctly framed as administrative guidance (authority INSTRUCTION) resting on the statutory split exclusion, and it does not state the guidance as law. Quotations match. No active duplicate: the originals lk-1d897d7e and lk-4160b06e are SPLIT."
+    },
+    {
+      "propositionId": "lk-2a3ab99c-441c-4158-81d6-2bc7789fba9f",
+      "inputSha256": "01fa635aaf83dbd94a411b8895d336ee6d222f169336a7c574d0b4712d2f3575",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "The pinpoint '§ 1, eighth paragraph' (also in the SPLIT_FROM note) counts the 1° and 2° items as separate paragraphs. Under Belgian drafting practice an enumeration belongs to the paragraph that introduces it; the decree of 10 November 2023, art. 32, confirms this by calling the paragraph it added after the co-owner case the 'zesde lid'. In the current version this case is the sixth paragraph of § 1. The sibling records lk-12614894 ('third paragraph') and lk-2b4bb183/lk-c5e3b566 ('second paragraph, 1°/2°') already use the correct count, so the set is internally inconsistent.",
+          "proposedCorrection": "Cite this case as art. 11.2/2.1, § 1, sixth paragraph, in /limitations/2 and in /relationships/0/note.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiedecreet art. 11.2/2.1, § 1, Codex version 1540861 from 2026-09-01 (no end date); quotations checked against legal-sources/flemish-energy-decree-2009.json"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2 mention duties; no change to § 1"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "§ 4 of another article (EAN reporting duty); unrelated"
+        },
+        {
+          "passageId": "p-20bb2e45b61cacb3318118d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree of 10 November 2023, art. 32: adds a 'zesde lid' to art. 11.2/2.1, § 1 (excludes authentic deeds with declaratory effect); its count shows the 1° and 2° items belong to the second lid"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-bd27c8b2-1b96-46c3-abb4-65bbd8950c1d": "5b7f6c8c846cece78d5952a7d09aacb65fafbb1b1d2b91c7674dc43aa3a92f03"
+      },
+      "unreadSources": [
+        "Amending act that produced Codex version 1540861 of Energiedecreet art. 11.2/2.1 (in force 2026-09-01): not archived; earlier article versions and the Belgian Official Gazette text of § 1 as amended were not read"
+      ],
+      "attestation": {
+        "propositionSha256": "01fa635aaf83dbd94a411b8895d336ee6d222f169336a7c574d0b4712d2f3575",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "The rule applies only to transfers between natural persons (spouses, cohabitants or co-owners), so a construction company is not the actor; it is context for renovation work it may carry out."
+      },
+      "notes": "The spouses or legal cohabitants case matches the text in force; de facto cohabitants are correctly not included."
+    },
+    {
+      "propositionId": "lk-2b4bb183-43c5-43ae-b09e-b1f41c41499b",
+      "inputSha256": "225f2c2dbe4b59a609cf5a673937c3593280f949bd22e87515f2d4b3f102b572",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiedecreet art. 11.2/2.1, § 1, Codex version 1540861 from 2026-09-01 (no end date); quotations checked against legal-sources/flemish-energy-decree-2009.json"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2 mention duties; no change to § 1"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "§ 4 of another article (EAN reporting duty); unrelated"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-bd27c8b2-1b96-46c3-abb4-65bbd8950c1d": "5b7f6c8c846cece78d5952a7d09aacb65fafbb1b1d2b91c7674dc43aa3a92f03"
+      },
+      "unreadSources": [
+        "Amending act that produced Codex version 1540861 of Energiedecreet art. 11.2/2.1 (in force 2026-09-01): not archived; earlier article versions and the Belgian Official Gazette text of § 1 as amended were not read"
+      ],
+      "attestation": {
+        "propositionSha256": "225f2c2dbe4b59a609cf5a673937c3593280f949bd22e87515f2d4b3f102b572",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A Belgian construction company that owns, acquires or transfers a Flemish residential or non-residential building, or takes part in a restructuring, can bear the renovation obligation this rule governs."
+      },
+      "notes": "§ 1, second paragraph, 1° matches the text: the obligation passes to the heir or legatee within the remaining term, with no tightened-level duty. Guidance record lk-c4294ced has different authority and is not a duplicate."
+    },
+    {
+      "propositionId": "lk-601a2da3-a732-4ab4-a241-11732c6c6eda",
+      "inputSha256": "9a4305645043c73a652bc8ab45dc899ffcc92b5f4203b223be20129cc8bf3c98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "The pinpoint '§ 1, sixth paragraph' (also in the SPLIT_FROM note) counts the 1° and 2° items as separate paragraphs. Under Belgian drafting practice an enumeration belongs to the paragraph that introduces it; the decree of 10 November 2023, art. 32, confirms this by calling the paragraph it added after the co-owner case the 'zesde lid'. In the current version this case is the fourth paragraph of § 1. The sibling records lk-12614894 ('third paragraph') and lk-2b4bb183/lk-c5e3b566 ('second paragraph, 1°/2°') already use the correct count, so the set is internally inconsistent.",
+          "proposedCorrection": "Cite this case as art. 11.2/2.1, § 1, fourth paragraph, in /limitations/2 and in /relationships/0/note.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiedecreet art. 11.2/2.1, § 1, Codex version 1540861 from 2026-09-01 (no end date); quotations checked against legal-sources/flemish-energy-decree-2009.json"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2 mention duties; no change to § 1"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "§ 4 of another article (EAN reporting duty); unrelated"
+        },
+        {
+          "passageId": "p-20bb2e45b61cacb3318118d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree of 10 November 2023, art. 32: adds a 'zesde lid' to art. 11.2/2.1, § 1 (excludes authentic deeds with declaratory effect); its count shows the 1° and 2° items belong to the second lid"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-bd27c8b2-1b96-46c3-abb4-65bbd8950c1d": "5b7f6c8c846cece78d5952a7d09aacb65fafbb1b1d2b91c7674dc43aa3a92f03"
+      },
+      "unreadSources": [
+        "Amending act that produced Codex version 1540861 of Energiedecreet art. 11.2/2.1 (in force 2026-09-01): not archived; earlier article versions and the Belgian Official Gazette text of § 1 as amended were not read"
+      ],
+      "attestation": {
+        "propositionSha256": "9a4305645043c73a652bc8ab45dc899ffcc92b5f4203b223be20129cc8bf3c98",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "The rule applies only to transfers between natural persons (spouses, cohabitants or co-owners), so a construction company is not the actor; it is context for renovation work it may carry out."
+      },
+      "notes": "The text and conditions (divorce or end of cohabitation, existing co-owners who are natural persons, one keeps the main residence, residential only) match the text in force."
+    },
+    {
+      "propositionId": "lk-751591f6-c194-4360-91d9-d0f6760f6706",
+      "inputSha256": "693e7e36f8c7007fed3d465cdf7d060a5bef5d5dc891b7dce3e92045a293820f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "The pinpoint '§ 1, ninth paragraph' (also in the SPLIT_FROM note) counts the 1° and 2° items as separate paragraphs. Under Belgian drafting practice an enumeration belongs to the paragraph that introduces it; the decree of 10 November 2023, art. 32, confirms this by calling the paragraph it added after the co-owner case the 'zesde lid'. In the current version this case is the seventh paragraph of § 1. The sibling records lk-12614894 ('third paragraph') and lk-2b4bb183/lk-c5e3b566 ('second paragraph, 1°/2°') already use the correct count, so the set is internally inconsistent.",
+          "proposedCorrection": "Cite this case as art. 11.2/2.1, § 1, seventh paragraph, in /limitations/2 and in /relationships/0/note.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiedecreet art. 11.2/2.1, § 1, Codex version 1540861 from 2026-09-01 (no end date); quotations checked against legal-sources/flemish-energy-decree-2009.json"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2 mention duties; no change to § 1"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "§ 4 of another article (EAN reporting duty); unrelated"
+        },
+        {
+          "passageId": "p-20bb2e45b61cacb3318118d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree of 10 November 2023, art. 32: adds a 'zesde lid' to art. 11.2/2.1, § 1 (excludes authentic deeds with declaratory effect); its count shows the 1° and 2° items belong to the second lid"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-bd27c8b2-1b96-46c3-abb4-65bbd8950c1d": "5b7f6c8c846cece78d5952a7d09aacb65fafbb1b1d2b91c7674dc43aa3a92f03"
+      },
+      "unreadSources": [
+        "Amending act that produced Codex version 1540861 of Energiedecreet art. 11.2/2.1 (in force 2026-09-01): not archived; earlier article versions and the Belgian Official Gazette text of § 1 as amended were not read"
+      ],
+      "attestation": {
+        "propositionSha256": "693e7e36f8c7007fed3d465cdf7d060a5bef5d5dc891b7dce3e92045a293820f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company whose Flemish building is expropriated through the named services falls within this no-obligation case."
+      },
+      "notes": "The expropriation case matches the text in force and is correctly not limited to residential buildings."
+    },
+    {
+      "propositionId": "lk-7812c760-17a2-479d-919d-3921be09d27c",
+      "inputSha256": "43d0228c40b08419d4da69897e3f992be341c013d93d7047137ed6a779badde3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "The pinpoint '§ 1, seventh paragraph' (also in the SPLIT_FROM note) counts the 1° and 2° items as separate paragraphs. Under Belgian drafting practice an enumeration belongs to the paragraph that introduces it; the decree of 10 November 2023, art. 32, confirms this by calling the paragraph it added after the co-owner case the 'zesde lid'. In the current version this case is the fifth paragraph of § 1. The sibling records lk-12614894 ('third paragraph') and lk-2b4bb183/lk-c5e3b566 ('second paragraph, 1°/2°') already use the correct count, so the set is internally inconsistent.",
+          "proposedCorrection": "Cite this case as art. 11.2/2.1, § 1, fifth paragraph, in /limitations/2 and in /relationships/0/note.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiedecreet art. 11.2/2.1, § 1, Codex version 1540861 from 2026-09-01 (no end date); quotations checked against legal-sources/flemish-energy-decree-2009.json"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2 mention duties; no change to § 1"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "§ 4 of another article (EAN reporting duty); unrelated"
+        },
+        {
+          "passageId": "p-20bb2e45b61cacb3318118d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree of 10 November 2023, art. 32: adds a 'zesde lid' to art. 11.2/2.1, § 1 (excludes authentic deeds with declaratory effect); its count shows the 1° and 2° items belong to the second lid"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-bd27c8b2-1b96-46c3-abb4-65bbd8950c1d": "5b7f6c8c846cece78d5952a7d09aacb65fafbb1b1d2b91c7674dc43aa3a92f03"
+      },
+      "unreadSources": [
+        "Amending act that produced Codex version 1540861 of Energiedecreet art. 11.2/2.1 (in force 2026-09-01): not archived; earlier article versions and the Belgian Official Gazette text of § 1 as amended were not read"
+      ],
+      "attestation": {
+        "propositionSha256": "43d0228c40b08419d4da69897e3f992be341c013d93d7047137ed6a779badde3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "The rule applies only to transfers between natural persons (spouses, cohabitants or co-owners), so a construction company is not the actor; it is context for renovation work it may carry out."
+      },
+      "notes": "The co-owner case matches the text in force."
+    },
+    {
+      "propositionId": "lk-bd27c8b2-1b96-46c3-abb4-65bbd8950c1d",
+      "inputSha256": "5b7f6c8c846cece78d5952a7d09aacb65fafbb1b1d2b91c7674dc43aa3a92f03",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "The archived decree of 10 November 2023 (BS 7 December 2023, numac 2023047706), art. 32, added to art. 11.2/2.1, § 1 a paragraph stating that the obligation of the first paragraph does not apply to authentic deeds with declaratory effect. That sentence is absent from the archived Codex version 1540861 (from 1 September 2026), and the amending act that produced that version is not archived. Whether the declaratory-deed exclusion was repealed, moved or dropped by the consolidator is therefore UNKNOWN. The record states the power correctly for the version it cites, but its list of no-obligation cases does not flag this gap.",
+          "proposedCorrection": "Add a limitation: the 10 November 2023 decree, art. 32, inserted a declaratory-deed exclusion into § 1 that the archived 2026-09-01 Codex version does not contain; the amending act for that version is not archived, so the current status of that exclusion stays UNKNOWN. Acquire the act that produced version 1540861.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiedecreet art. 11.2/2.1, § 1, Codex version 1540861 from 2026-09-01 (no end date); quotations checked against legal-sources/flemish-energy-decree-2009.json"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2 mention duties; no change to § 1"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "§ 4 of another article (EAN reporting duty); unrelated"
+        },
+        {
+          "passageId": "p-20bb2e45b61cacb3318118d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree of 10 November 2023, art. 32: adds a 'zesde lid' to art. 11.2/2.1, § 1 (excludes authentic deeds with declaratory effect); its count shows the 1° and 2° items belong to the second lid"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.1, § 1, version 1546003 from 2026-09-01: six years, confirms the limitation"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.4, version 1546005 from 2026-09-01: label D from 2023 to label A from 2045, six years; same text in the Codex consolidation of 2027-01-07"
+        }
+      ],
+      "unreadSources": [
+        "Amending act that produced Codex version 1540861 of Energiedecreet art. 11.2/2.1 (in force 2026-09-01): not archived; earlier article versions and the Belgian Official Gazette text of § 1 as amended were not read"
+      ],
+      "attestation": {
+        "propositionSha256": "5b7f6c8c846cece78d5952a7d09aacb65fafbb1b1d2b91c7674dc43aa3a92f03",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A Belgian construction company that owns, acquires or transfers a Flemish residential or non-residential building, or takes part in a restructuring, can bear the renovation obligation this rule governs."
+      },
+      "notes": "Power of § 1, first paragraph, matches the archived text in force; the Energiebesluit figures in the limitations were checked. Energiedecreet art. 13.4.9/1 (version from 2024-06-13) gives administrative fines, so no Criminal Code art. 78 point arises. No other active record states this power; the original lk-37c6c3a9 is SPLIT."
+    },
+    {
+      "propositionId": "lk-c5e3b566-26f9-47e7-bc26-42472b19ecb2",
+      "inputSha256": "bf6ead8813e737a984050b33bd268e47d457e1f9ccfac6217df70629bec1f415",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiedecreet art. 11.2/2.1, § 1, Codex version 1540861 from 2026-09-01 (no end date); quotations checked against legal-sources/flemish-energy-decree-2009.json"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2 mention duties; no change to § 1"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "§ 4 of another article (EAN reporting duty); unrelated"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-bd27c8b2-1b96-46c3-abb4-65bbd8950c1d": "5b7f6c8c846cece78d5952a7d09aacb65fafbb1b1d2b91c7674dc43aa3a92f03"
+      },
+      "unreadSources": [
+        "Amending act that produced Codex version 1540861 of Energiedecreet art. 11.2/2.1 (in force 2026-09-01): not archived; earlier article versions and the Belgian Official Gazette text of § 1 as amended were not read"
+      ],
+      "attestation": {
+        "propositionSha256": "bf6ead8813e737a984050b33bd268e47d457e1f9ccfac6217df70629bec1f415",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A Belgian construction company that owns, acquires or transfers a Flemish residential or non-residential building, or takes part in a restructuring, can bear the renovation obligation this rule governs."
+      },
+      "notes": "§ 1, second paragraph, 2° matches the text, including the binding additional duty after a tightened level. The UNKNOWN on the transfer of an existing building right or long lease as the later transaction (2° names only 'gevestigd') is justified."
+    },
+    {
+      "propositionId": "lk-e8fb37cd-8e9a-4021-97b0-ea2dc891754f",
+      "inputSha256": "abad4fe06ab6d67027c9e829962502c75aea8f58be5de44f8c16c4ff2c233756",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "explanation": "The action adds Energiebesluit art. 9.3.3, second sentence (several owners, building-right holders or long leaseholders are each bound), to the decree allocation. That rule comes from a different instrument and is narrower (non-residential, art. 9.3.1 only). It is clearly attributed, so the record does not mislead, but it is a separate rule.",
+          "proposedCorrection": "Keep the record to Energiedecreet art. 11.2/2.1, § 1, second paragraph, first sentence, and state the Energiebesluit art. 9.3.3 and 9.3.6 several-holders rules in their own records, or as limitations only."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "explanation": "The limitation says a corresponding residential rule was not checked. The archived Energiebesluit art. 9.3.6 (version 1454301 from 2022-09-01, unchanged in the Codex consolidation of 2027-01-07) places the art. 9.3.4 residential obligations on the owner, building-right holder or long leaseholder respectively and, where there are several, on each of them.",
+          "proposedCorrection": "Replace 'a corresponding residential rule was not checked' with a reference to Energiebesluit art. 9.3.6 (passage p-59037c7db77b41b2e0fd59ba), which states the same several-holders rule for art. 9.3.4.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiedecreet art. 11.2/2.1, § 1, Codex version 1540861 from 2026-09-01 (no end date); quotations checked against legal-sources/flemish-energy-decree-2009.json"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2 mention duties; no change to § 1"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "§ 4 of another article (EAN reporting duty); unrelated"
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiebesluit art. 9.3.3, version 1431031 from 2022-01-01, unchanged in the Codex consolidation of 2027-01-07"
+        },
+        {
+          "passageId": "p-59037c7db77b41b2e0fd59ba",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.6: residential counterpart of art. 9.3.3"
+        },
+        {
+          "passageId": "p-2df7698c0dd533daccfc6c6a",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Energiebesluit art. 12.3.23 public-building EPC transition; unrelated"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-bd27c8b2-1b96-46c3-abb4-65bbd8950c1d": "5b7f6c8c846cece78d5952a7d09aacb65fafbb1b1d2b91c7674dc43aa3a92f03"
+      },
+      "unreadSources": [
+        "Amending act that produced Codex version 1540861 of Energiedecreet art. 11.2/2.1 (in force 2026-09-01): not archived; earlier article versions and the Belgian Official Gazette text of § 1 as amended were not read"
+      ],
+      "attestation": {
+        "propositionSha256": "abad4fe06ab6d67027c9e829962502c75aea8f58be5de44f8c16c4ff2c233756",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A Belgian construction company that owns, acquires or transfers a Flemish residential or non-residential building, or takes part in a restructuring, can bear the renovation obligation this rule governs."
+      },
+      "notes": "The decree allocation of the obligation 'respectievelijk' to the owner, opstalhouder or erfpachter matches the text in force. Context passage p-cd898b843bd279c5965ecddd showed only an ellipsis."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a96b335ee1285e5d052a61a11f638d280db6aaae",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a96b335ee1285e5d052a61a11f638d280db6aaae",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.9
+    }
+  ],
+  "notes": "Blind initial review. Every member was checked against the archived Codex JSON of the Energiedecreet (art. 11.2/2.1, version 1540861), the Energiebesluit (arts. 9.3.1-9.3.7, plus the 2027-01-07 Codex consolidation), the decree of 10 November 2023 and the circular and pages. No active duplicates were found."
+}

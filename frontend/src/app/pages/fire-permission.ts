@@ -12,6 +12,8 @@ import { Api, ApiError } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
+import type { CrewMessageDraft } from '../shared/crew-message-draft';
+import { shiftDays } from '../shared/today';
 import { PhotoQueue } from '../offline/photo-queue';
 import { sendOwnedPhotos } from '../offline/send-owned-photos';
 import {
@@ -195,6 +197,17 @@ const DONE_DAYS = [
                   </div>
                 }
               </div>
+              @if (crewMessage(); as draft) {
+                <p>
+                  <a
+                    class="btn btn-secondary"
+                    [routerLink]="['/sites', p.workOrder.worksiteId]"
+                    [state]="{ crewMessage: draft }"
+                    >{{ i18n.t('fire.tellCrew') }}</a
+                  >
+                </p>
+                <p class="small muted">{{ i18n.t('fire.tellCrewHint') }}</p>
+              }
               <div class="form-row">
                 <div class="field grow">
                   <label class="field-label" for="fire-signedOn">{{
@@ -315,6 +328,14 @@ export default class FirePermissionPageComponent implements OnInit {
   protected readonly advice = computed(() => {
     const p = this.page();
     return p === null ? [] : fireAdvice(this.fields(), p.workOrder.country, p.otherContractors);
+  });
+
+  /** The start of a crew message; one can only be sent for today or tomorrow. */
+  protected readonly crewMessage = computed<CrewMessageDraft | null>(() => {
+    const order = this.page()?.workOrder;
+    const tomorrow = order?.plannedOn === shiftDays(this.today(), 1);
+    if (order === undefined || (!tomorrow && order.plannedOn !== this.today())) return null;
+    return { body: this.i18n.t('fire.crewMessage', { work: order.title }), tomorrow };
   });
 
   ngOnInit(): void {
