@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-3205b8e3-ba93-4481-8f71-c3b66795f4b1",
   "kind": "amendment",
-  "title": "Flemish single-desk premiums decree of 4 February 2022, art. 17 (in force from 1 July 2022): added to Energiebesluit art. 6.4.1/3 that its premium is requested within twelve months after the date of the EPC at construction and only once per dwelling or housing unit; art. 6.4.1/3 was repealed from 1 January 2026 by art. 39 of the decision of 12 December 2025, which keeps the article as in force on 31 December 2025 for applications filed before 1 January 2026 (historical rule)",
+  "title": "Historical rule until 31 December 2025, Energiebesluit art. 6.4.1/3 (sentence added by art. 17 of the Flemish single-desk premiums decree of 4 February 2022, in force from 1 July 2022): the premium of that article was requested within twelve months after the date of the EPC at construction and only once per dwelling or housing unit; art. 6.4.1/3 was repealed from 1 January 2026 and still applies, as in force on 31 December 2025, to applications filed before 1 January 2026",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
@@ -85,7 +85,6 @@
   "limitations": [
     "Source: Flemish Government decree of 4 February 2022 establishing a single desk for certain housing and energy premiums (flemish-single-desk-premiums-decree-2022-02-04, Justel consolidated text, LEGISLATION; SHA-256 45e5fcbe…); the passages carry no version dates. Under its art. 50, 2° the decree entered into force on 1 July 2022 except arts. 11, 21, 37 to 42 and 49, which do not include this article. The current Energiebesluit text was read in flemish-energy-decree-2010 (Codex Vlaanderen) and the Codex text valid on 7 January 2027.",
     "The archived Energiebesluit shows art. 6.4.1/3 without text ('...') from 1 January 2026, and the Codex text valid on 7 January 2027 also shows no text for it. The content of the premium itself was not read.",
-    "LR5 improvement 2026-12-24: split from the compound record lk-ebb0a008-8d96-4223-866c-79e67f86cb91 after the blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b6a0d47c28327a18351ee108) found four independently amendable rules, two no longer in force, stated as current in one record; this record states the art. 6.4.1/3 request deadline inserted by art. 17, now historical. Quotations re-checked against the archived text. The original keeps its text and history.",
     "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "review": null,
@@ -96,5 +95,26 @@
       "evidenceIds": ["e1"],
       "note": "Atomic successor: art. 17 (Energiebesluit art. 6.4.1/3, repealed from 1 January 2026)"
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2022-07-01",
+      "evidenceIds": ["e8", "e1"],
+      "note": "Art. 50, 2°, of the decree of 4 February 2022, which does not list art. 17 among the exceptions."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e2", "e4", "e3"],
+      "note": "Exclusive, by date of the application. Art. 39 of the decision of 12 December 2025 repeals art. 6.4.1/3 from 1 January 2026 (art. 95)."
+    },
+    "transitional": [
+      {
+        "text": "For applications filed before 1 January 2026 art. 6.4.1/3 as in force on 31 December 2025 stays applicable.",
+        "evidenceIds": ["e3"]
+      }
+    ],
+    "verifiedOn": "2026-12-25"
+  }
 }
