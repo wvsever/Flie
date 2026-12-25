@@ -1,0 +1,534 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-48f6684b6263931445a4db44",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-232"
+  },
+  "baseCommit": "bbe91f609843cf56ecab9ebfa6c9a6d595a749e4",
+  "startedAt": "2026-12-25T18:48:29Z",
+  "completedAt": "2026-12-25T18:52:56Z",
+  "assigned": [
+    "lk-33c871f6-53f9-4d7a-9acf-0db1e10da82c",
+    "lk-d5af63bf-0091-4659-aa09-bda8925bdead",
+    "lk-dc72be72-8b17-4b38-a5d2-b9d9a7c49b1d",
+    "lk-e5f6f53b-9989-48b8-b06f-8122b8d51c0c",
+    "lk-e8b14ca5-8aef-462d-a002-d201a7c49b18"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-33c871f6-53f9-4d7a-9acf-0db1e10da82c",
+      "inputSha256": "28371d6f223b21cdf9c0a8bb5f27ddffb701974d0fa203e577a93b2449ae773f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "VLAREM II art. 1.1.2 (groundwater definitions, 5°; passage p-1e27b5c67791a2c1933079ee) defines drainage as capturing and discharging groundwater or soil water by gravity through an underground construction. The record mentions gravity but not the underground construction, so a reader could apply the rule to, for example, an open ditch.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the definition of art. 1.1.2 as a condition: gravity capture and discharge of groundwater or soil water through an underground construction.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e7710e3981b3572eca59ec52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4026e9f42b4fc21cec648144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea4f02aaa79d9a12b535ce6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64c0d467e1dd4c0c24f6dcdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c16efa622a21cc35d4efaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e81a5ebb6b77c37ef6410193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d162f367b04abe444413af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb774e36514c37f40fcb221f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8f37c4ff8928518442c92f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6588a4e5aded8638b697c12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55e06e3adb101c18dde711cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adf02303995314f3cfe5c9de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bff798f73c8b1e262f9909a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5967124b1d41b550b774c5f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29bbad36c11baa6c20d044f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2668b2eb6182126b0dd95070",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37f9dc2f47b859f328695fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad42f094a977d869041f4ce8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f39a341ae24ee37e217d2396",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d83190e145aa5bb85c4c22a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f871f57bf09321d7177a45b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7867cec44c7439a47994d69c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6ce3226f9fa938ac4d45fbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e63e1827be74abdd95594e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e27b5c67791a2c1933079ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1449a5a51a8fef57992746",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the amending decree of 21 June 2024 (read in the archived Codex text)",
+        "A map of the designated areas at parcel scale; later changes to the designation"
+      ],
+      "notes": "Read arts. 5.53.6.1/2.1 to 2.3, the definitions, rubric 53 with its introduction and subrubric 53.3 (versions from 3 November 2026 and 26 September 2027), arts. 26, 55 and 61 to 70 of the amending decree, the commencement decree, the explanatory report on rubric 53, the designation decree and its map page. Start 1 July 2025 follows the article; the exemption started on 8 April 2025 and the designation on 13 June 2025, both earlier. The map shows the two classes that the record names.",
+      "attestation": {
+        "propositionSha256": "28371d6f223b21cdf9c0a8bb5f27ddffb701974d0fa203e577a93b2449ae773f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that builds or operates a classified gravity drainage in a designated area of the Flemish Region can fall under this rule; areas and exemptions are stated.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d5af63bf-0091-4659-aa09-bda8925bdead",
+      "inputSha256": "87068f7bceb4201000c69ac10dc38bd7b62efdf695448290d67a43d0c5be445d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "The record gives the exempt flows (150 m³ a year; less than 1,000 m³ a day and 10,000 m³ a year) as if each extraction is counted alone. The introduction to rubric 53, in the cited passage p-616080d736b9a0de54f47319, says that the flows mentioned below it are the total capacity of all groundwater extractions that must be considered as a whole with other installations under the definition of environmental-technical unit in art. 1.1.2. The record neither states nor quotes this. A contractor with several dewaterings on one site, each below a limit but together above it, would wrongly conclude that chapter 5.53, with the measurability duty and the observation tube, does not apply.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the exception and quote: \"De hierna vermelde debieten betreffen de totale capaciteit van alle grondwaterwinningen die samen met andere inrichtingen als een geheel moet worden beschouwd overeenkomstig de definitie van milieutechnische eenheid, vermeld in artikel 1.1.2\".",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e5", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The start of 3 November 2026 is the start of the archived list version, not of the duty (6 October 2024), as the note says. The amending decree of 21 June 2024 (art. 55, 6°) and the ministerial decree of 30 September 2024 show that the quoted exclusions b, c and d and the drainage exclusion started on 8 April 2025, so an earlier start could be supported.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally cite the amending and commencement decrees and use 8 April 2025.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0fbf5a8f1bee3c6137112da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b0742966925110d35627a22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e134a9e5c214bd1d237095e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-428476a844aaeede9f702335",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c72543cbe603ddb9a990141e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68bbf34722ac16e9d3759fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fc0aeceae4d5d3fa56e8cda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71c1ef07d662b2559e980e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dbddf4eef21b1827f6c1d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e517171b6597abbe70e9f07e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e4f56dd6ed9dc32ddd5fed9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e4eac6cc492cb1f3e53d3bb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 5.53.1 (code of good practice), whose rules on placing the tube were not compared",
+        "Belgian Official Gazette text of the amending decree of 21 June 2024"
+      ],
+      "notes": "The duty, vacuum pump exception, 600 mm and 18 mm limits and the permit proviso match art. 5.53.2.2. Art. 62 of the amending decree is a transitional rule for its art. 16 (VLAREM II art. 5.9.7.1), not for art. 18, which replaced art. 5.53.2.2, so the statement that no transitional rule exists holds for the texts read. The version of rubric 53 from 26 September 2027 repeats the quoted parts.",
+      "attestation": {
+        "propositionSha256": "87068f7bceb4201000c69ac10dc38bd7b62efdf695448290d67a43d0c5be445d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction dewatering of rubric 53.2 with boreholes and submersible pumps falls under chapter 5.53, so a construction company in the Flemish Region can be the operator.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-dc72be72-8b17-4b38-a5d2-b9d9a7c49b1d",
+      "inputSha256": "ccb2eb07962da0d07cd64bceb658c0c24d36db24d9d4c61a2955b1aad3f14686",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Rubric 2.3.7, a) of annex 1 (version from 3 November 2026, passage p-cce8b40abf008f8f3e1456a2) reads \"monostortplaatsen voor bagger- of ruimingsspecie\", for spoil that does not meet the rules for use as soil material. The record names only dredging spoil and does not quote the rubric, so an operator of a landfill for clearing spoil from watercourses could think it is outside.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote rubric 2.3.7, a) with its introduction and mention clearing spoil (ruimingsspecie).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The first paragraph of art. 5.2.5.1.1 (\"tenzij anders bepaald\") speaks of the conditions of \"deze subafdeling\" (5.2.5.1), while the duty stands in subsection 5.2.5.6. Only the second paragraph covers the whole section, and it requires compliance with Directive 1999/31/EC. The first sentence of the exception drops that difference and reads as an unlimited exception to the duty; the next sentence partly corrects it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the first paragraph refers to subsection 5.2.5.1 and that a permit derogation from this duty rests on the second paragraph, with the Directive as limit.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0b831da3c4246752330e22c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc72be728b176b3805d2b9d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f53fd27eec3fbe90b761429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c608d367eeaccc16ad48542e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b74376fdcf3c78108c966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb424741a9f3027c662b231",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a46850660d3fb5606a479aa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a141c62ce520c22f5603ea60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4bb227662c871635a9bdb4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9c6df1e21c104e36d899267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e50cef0a6e66de6549382e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a6cb9a1435e28069e6c1553",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cce8b40abf008f8f3e1456a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree of 19 September 2008 that inserted section 5.2.5"
+      ],
+      "notes": "Read art. 5.2.5.6.3 in full, arts. 5.2.5.1.1, 5.2.5.1.2, 5.2.1.1 and 3.2.1.2, and rubrics 2, 2.3 and 2.3.7. Notice, approval split, costs and substitute execution by OVAM match § 6. The start of 23 February 2017 is cautious and the note explains the earlier article version of 1 March 2009.",
+      "attestation": {
+        "propositionSha256": "ccb2eb07962da0d07cd64bceb658c0c24d36db24d9d4c61a2955b1aad3f14686",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to a company that operates a monolandfill of rubric 2.3.7, a), such as a dredging contractor in the Flemish Region; the record states that scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e5f6f53b-9989-48b8-b06f-8122b8d51c0c",
+      "inputSha256": "15552df71f279453ad559cfcdffa53a8c120659b72960b2bcd85f9c75f4cfeb8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9f25b060a2ff10d0a28390bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5f6f53b998938b8706f8122",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e581bf262950539f4b08be0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93f6a434e3a851ccb4f8290c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34606cdbb1116e1d5e493f07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc0c5469cbe9103666b05df8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6837b4da4b736badd0bb5f2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["The 2015 decision that set the bathing season"],
+      "notes": "Read arts. 2.3.7.1.1 to 2.3.7.3.3, the bathing water definitions and annex 2.3.3 part II as far as it mentions the season. The text gives the deadline without an actor; the record says that the agency is inferred from art. 2.3.7.3.1. The record presents the deadline as passed. The exclusive end of 1 January 2016 is a calculated latest date and is labelled so.",
+      "attestation": {
+        "propositionSha256": "15552df71f279453ad559cfcdffa53a8c120659b72960b2bcd85f9c75f4cfeb8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A passed deadline for the classification of bathing waters by the Flemish Environment Agency; it puts no duty on a construction company.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e8b14ca5-8aef-462d-a002-d201a7c49b18",
+      "inputSha256": "4d3be4af710293c6306dcd134066b6d7837457921be56d1c4f5ac477eed69030",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The record says that facilities for other waste streams are under b) to e) of rubric 2.2.3. The list runs to g): f) covers other biological treatment of non-hazardous waste and g) biological treatment of hazardous waste.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write \"b) to g)\".",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The start of 3 November 2026 is the start of the archived list version. The restriction itself is in the article version from 1 March 2009, as the note says; a reader who uses only the date field would miss the earlier period.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77429acdab900d1a1e5f00cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b14ca58aef362d6002d201",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad4420b8574e9971c7577416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d962927103e28698ba772ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e0fb7c6da089eb59498de1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2813122220ef653add589ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e6d832e1b3f19f7fdf3c6c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e1c682c8990f7900eb87d01",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Versions of rubric 2.2.3 before 3 November 2026"],
+      "notes": "Read arts. 5.2.2.3.1 to 5.2.2.3.6, art. 5.2.1.1 and rubrics 2, 2.2 and 2.2.3 with their introductions. The general exceptions of rubric 2 concern storage, sorting and mechanical treatment before collection, not composting. The article has no permit proviso.",
+      "attestation": {
+        "propositionSha256": "4d3be4af710293c6306dcd134066b6d7837457921be56d1c4f5ac477eed69030",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to a company that operates a composting facility of rubric 2.2.3, a), for example for green waste from landscaping in the Flemish Region; the record states that scope.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.3,
+      "detail": "run by the remote factory executor at bbe91f609843cf56ecab9ebfa6c9a6d595a749e4"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.0,
+      "detail": "run by the remote factory executor at bbe91f609843cf56ecab9ebfa6c9a6d595a749e4"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-dewatering-areas-ministerial-decree-2025-05-19",
+      "sourceSha256": "fffce2f03e4b2eb54b49a4d9dd73b5454127f50467e986f7415ea3c03289f503"
+    },
+    {
+      "sourceId": "flemish-dewatering-areas-ministerial-decree-2025-05-19-map-gazette",
+      "sourceSha256": "b043eab89958791de0fbccc55c6673a095d1e00bf1a1543d8237c4f78a8b9bee"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03",
+      "sourceSha256": "988ce636c537e4d2d5dd9065a40a85efeadbfc4b13317898ed4511da024d47fd"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03",
+      "sourceSha256": "5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+      "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26",
+      "sourceSha256": "d2ce204830db6c30b638ba103436b8a9201d4a8b958864c1bb125f3665033a9b"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-water-amendment-commencement-ministerial-decree-2024-09-30",
+      "sourceSha256": "74b178232b90b0c1c03ab8fef2dd96b3105cf7677ab20380e5fbd5ba9480e34f"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-water-amendment-decree-2024-06-21",
+      "sourceSha256": "3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5"
+    }
+  ]
+}
