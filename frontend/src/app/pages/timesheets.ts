@@ -20,6 +20,7 @@ import { WeekCorrections } from './week-corrections';
 import { WorkingTimeNotes } from './working-time-notes';
 import { belgianPublicHolidays } from '../shared/belgian-holidays';
 import { arrangementsFor, totalsNotes, type Arrangement } from '../shared/working-time';
+import { absenceDays, type AbsenceDay, type WeatherStop } from '../shared/weather-stops';
 import { arrangementsWithWorkRules } from '../shared/work-rules';
 
 /** Weekly review for supervisors (their sites) and administrators (everyone). */
@@ -323,6 +324,11 @@ import { arrangementsWithWorkRules } from '../shared/work-rules';
               @if (blocker(row); as reason) {
                 <p class="small muted sheet-blocker">{{ reason }}</p>
               }
+              @if (weatherDays(row); as days) {
+                <p class="small sheet-blocker" data-testid="weather-day-hint">
+                  {{ i18n.t('timesheets.weatherDay', { days }) }}
+                </p>
+              }
               @if (noteCount(row); as count) {
                 <p class="small muted" data-testid="working-time-hint">
                   {{ i18n.t('workingTime.hint', { count }) }}
@@ -507,6 +513,26 @@ export class Timesheets implements OnInit {
     ).length;
   }
 
+  /** Whole days recorded as not worked because of the weather on which time was recorded too. */
+  private readonly weather = signal<readonly AbsenceDay[]>([]);
+
+  /** Those days of one person, named, or nothing: a contradiction to look at, never a refusal. */
+  protected weatherDays(row: TimesheetRow): string {
+    const dates = this.weather().filter(({ workerId }) => workerId === row.workerId);
+    return [...new Set(dates.map(({ date }) => this.i18n.formatLocalDate(date)))].join(', ');
+  }
+
+  /** Beside the rows and never instead of them: without an answer the note is only missing. */
+  private async loadWeather(): Promise<void> {
+    const week = this.week();
+    const path = `/weather-stops?from=${week}&to=${shiftDays(week, 6)}`;
+    const days = await this.api
+      .get<{ stops: WeatherStop[] }>(path)
+      .then(({ stops }) => absenceDays(stops).filter(({ worked }) => worked))
+      .catch(() => []);
+    if (week === this.week()) this.weather.set(days);
+  }
+
   protected toggle(workerId: string): void {
     this.open.set(this.open() === workerId ? null : workerId);
   }
@@ -519,11 +545,13 @@ export class Timesheets implements OnInit {
     this.open.set(null);
     this.notice.set(null);
     this.week.set(shiftDays(this.week(), days));
+    this.weather.set([]);
     await this.load();
   }
 
   private async load(): Promise<void> {
     this.error.set(null);
+    void this.loadWeather();
     try {
       this.rows.set(
         (await this.api.get<{ timesheets: TimesheetRow[] }>(`/timesheets?week=${this.week()}`))

@@ -117,6 +117,7 @@ const DEFAULTS = {
   publicSiteEvents: false,
   workerCatchUp: false,
   weatherReturn: false,
+  apprenticeSiteNotes: false,
   recoveryYearJuly: false,
 };
 
@@ -197,6 +198,7 @@ describe('company choices (ADR 0045)', () => {
         publicSiteEvents: null,
         workerCatchUp: null,
         weatherReturn: null,
+        apprenticeSiteNotes: null,
         recoveryYear: null,
         wasteRegister: null,
       },
@@ -436,6 +438,7 @@ describe('company choices (ADR 0045)', () => {
         publicSiteEvents: 0,
         workerCatchUp: 0,
         weatherReturn: 0,
+        apprenticeSiteNotes: 0,
         recoveryYearJuly: 0,
       },
       {
@@ -548,6 +551,7 @@ describe('company choices (ADR 0045)', () => {
         publicSiteEvents: 0,
         workerCatchUp: 0,
         weatherReturn: 0,
+        apprenticeSiteNotes: 0,
         recoveryYearJuly: 0,
       },
     ]);

@@ -22,6 +22,7 @@ interface Stop {
   weather: string;
   stoppedAt: string;
   resumedAt: string | null;
+  worksiteId: string;
   keptAvailable: boolean;
   withdrawn: boolean;
   version: number;
@@ -219,15 +220,21 @@ describe('changing a weather stop', () => {
 });
 
 describe('what the office reads', () => {
-  it('lists a month for administrators only, with time at another site unnamed', async () => {
+  it('lists a month, with time at another site unnamed for the office only', async () => {
     await record(sam, input());
     await event(WORKER.robin, 'start', `${DAY}T10:00:00.000Z`, SITE.yard);
     await event(WORKER.robin, 'stop', `${DAY}T11:00:00.000Z`, null);
     const path = `/api/v1/weather-stops?from=${DAY}&to=${DAY}`;
-    expect((await call(path, { cookie: sam })).status).toBe(403);
+    expect((await call(path, { cookie: robin })).status).toBe(403);
     const { stops } = await json<{ stops: Stop[] }>(await call(path, { cookie: admin }));
     expect(stops[0]?.workers[0]?.recorded).toEqual([
       { startedAt: `${DAY}T10:00:00.000Z`, endedAt: `${DAY}T11:00:00.000Z`, here: false },
+    ]);
+    // A supervisor gets the sites they supervise, with the time there only.
+    expect((await record(admin, input(), SITE.yard)).status).toBe(201);
+    const own = await json<{ stops: Stop[] }>(await call(path, { cookie: sam }));
+    expect(own.stops.map((stop) => [stop.worksiteId, stop.workers[0]?.recorded])).toEqual([
+      [SITE.harbour, []],
     ]);
     // The supervisor sees time at this site only, as in the diary.
     expect((await json<Day>(await read(sam))).stops[0]?.workers[0]?.recorded).toEqual([]);

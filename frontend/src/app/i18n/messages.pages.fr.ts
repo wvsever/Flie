@@ -1642,6 +1642,15 @@ export const pagesFr: PageMessages = {
   'claimStatement.kind.item': 'Poste du métré',
   'claimStatement.kind.order': 'Travaux supplémentaires sur ordre écrit',
   'claimStatement.kind.proposed': 'Travaux à un prix proposé, pas encore accepté',
+  'claimStatement.kind.revision': 'Révision des prix',
+  'claimStatement.revisionHint':
+    'Uniquement si votre marché contient une clause de révision. Indiquez le coefficient p que donne sa formule ; Flie n’a pas d’indices et ne vérifie pas si une révision est due.',
+  'claimStatement.revisionFactor': 'Coefficient de révision (par exemple 1,0345)',
+  'claimStatement.revisionBase':
+    'Montant concerné (€), si ce n’est pas le total des lignes ci-dessus',
+  'claimStatement.revisionCalculator':
+    'Ouvrir le calculateur de révision des prix dans un nouvel onglet',
+  'claimStatement.revisionLine': 'Révision des prix de {base} au coefficient {factor}',
   'claimStatement.description': 'Description',
   'claimStatement.unit': 'Unité',
   'claimStatement.price': 'Prix unitaire hors TVA (€)',
@@ -7768,6 +7777,8 @@ export const pagesFr: PageMessages = {
   'weatherStop.crewAbsent': 'Qui n’a pas travaillé',
   'weatherStop.recordAbsent': 'Enregistrer la journée',
   'weatherStop.absentWorked': 'du temps a été enregistré ce jour-là, à vérifier',
+  'timesheets.weatherDay':
+    'Enregistré comme non travaillé à cause des intempéries : {days}. Du temps est aussi enregistré ce jour-là. Vérifiez avant d’approuver.',
   'weatherStop.absentHint':
     'Un jour où quelqu’un a été prévenu de ne pas venir ou n’a pas pu commencer est enregistré comme journée entière, sans heures perdues. Flie ne décide pas si ce jour est payé ou relève du chômage temporaire, et n’envoie aucune communication à l’ONEM.',
   'weatherStop.error.choiceOff':
@@ -10750,6 +10761,14 @@ export const pagesFr: PageMessages = {
   'companyPapers.noticeShown': 'résilier au plus tard le {date}',
   'companyPapers.keptShown': 'se trouve : {place}',
   'companyPapers.sentShown': 'Copie envoyée à {to} le {date}',
+  'companyPapers.sentToHint': 'L’entreprise ou le bureau suffit ; pas d’adresse privée.',
+  'companyPapers.sentNoDay': 'Copie envoyée à {to}',
+  'companyPapers.hadOld':
+    'Avait le document précédent : {to}. Aucune copie de celui-ci n’est encore notée.',
+  'companyPapers.sentToday': 'Envoyée aujourd’hui',
+  'companyPapers.sentTodayTo': 'Copie envoyée aujourd’hui à {to}',
+  'companyPapers.addCopy': 'Noter une copie',
+  'companyPapers.removeCopy': 'Supprimer la copie envoyée à {to}',
   'companyPapers.copies': 'Qui demande une copie de votre assurance',
   'companyPapers.copies.tenYear':
     'Logements avec responsabilité décennale : l’attestation va au client et à l’architecte avant le début des travaux.',
@@ -13154,4 +13173,15 @@ export const pagesFr: PageMessages = {
     'Aucune loi ne le demande. Le premier rappel à un consommateur peut partir par e-mail : les quatorze jours commencent alors le lendemain de l’envoi (art. XIX.2 CDE). Lu par une IA ; aucun juriste ne l’a vérifié.',
   'choices.letterMails.link': 'Ouvrir les devis sans réponse',
   'followUps.mailSubject': 'Notre devis : {title}',
+  'apprentices.siteNote':
+    'Ceci est une aide basée sur le planning publié, pour vos chantiers uniquement. Convenez avec le bureau de ce qu’il faut changer.',
+  'choices.apprenticeSiteNotes.title': 'Remarques sur les apprentis pour les chefs de chantier',
+  'choices.apprenticeSiteNotes.question':
+    'Les chefs de chantier peuvent-ils voir les remarques sur les apprentis et les jeunes travailleurs de leurs propres chantiers ?',
+  'choices.apprenticeSiteNotes.on': 'Oui, pour aujourd’hui et demain',
+  'choices.apprenticeSiteNotes.what':
+    'Rien de nouveau. Dans le contrôle Prêt à commencer, un chef de chantier voit uniquement la remarque, par exemple un jour d’école, pas de tuteur sur le chantier ou des heures trop longues pour un mineur. Une remarque peut révéler qu’une personne est mineure. L’anniversaire, les jours d’école, le tuteur et le contrat restent au bureau. Cela ne fonctionne que si vous notez les apprentis.',
+  'choices.apprenticeSiteNotes.law':
+    'La loi sur le travail protège les travailleurs de moins de 18 ans par des journées plus courtes et plus de repos (art. 31 à 34ter). Dites aux personnes concernées qui voit ces remarques. Flie avertit seulement et ne bloque rien. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'choices.apprenticeSiteNotes.link': 'Ouvrir les apprentis et jeunes travailleurs',
 };
