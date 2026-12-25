@@ -1,0 +1,287 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T03:14:07Z",
+  "executorCommit": "5fff1f372648ce6c8311aa493b4b9b17868e54d1",
+  "requestCommit": "5a1664821701a8c6c01551c9d25171aee4a58ee4",
+  "resourceUsage": {
+   "processCpuNanoseconds": 197321920,
+   "processPeakRssBytes": 930807808,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 197321619,
+   "waitedChildCpuNanoseconds": 5130000,
+   "waitedChildPeakRssBytes": 930807808
+  },
+  "runAttempt": "1",
+  "runId": "51715026135",
+  "startedAt": "2026-12-25T03:14:06Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-3d6f2973-1fb2-4955-87a1-74cfa48347df",
+ "requestSha256": "1587cb6d9a0e5f2aee44dab751cab35fbe75475c31e6f80e3ba88266d5b4db99",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "8f027c85e22071c0c01e2fc3e4a6255ea5cd78578ed472784d47358708b9e142",
+   "digestVersion": "2",
+   "executorCommit": "5fff1f372648ce6c8311aa493b4b9b17868e54d1",
+   "mainCommit": "5fff1f372648ce6c8311aa493b4b9b17868e54d1",
+   "propositionDigests": {
+    "lk-702735d2-b750-4d73-9d41-eddc3d656850": "c106269beb21d4055dfeef8784ee0a57864824b3560d3e991bf8bf9ff593e14e",
+    "lk-9d974b1f-41fe-4f7c-8cb7-070d4c9f90fd": "ad47387bde3777ec720e20f1827c308b6e79655ebf79598bc00eb9b5e677aa10",
+    "lk-c1b779b8-8bc2-41a0-859b-4d054b46736c": "3cc56599697342867a8a7ab3ca2b31c5b45f18e55645fa85aefcba904d9bc3c3",
+    "lk-dd05f7d5-5633-4607-8d56-c9313b0b2e82": "88d79252f38bb80f4ca7d3a3bfed328f7901aaaacffd44d9658ac73b3ed2fbbb"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "e189d09f2360d784eaa6d6472ee4abd5970dc79026cc5b0aad10c961485cf7fa",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 0a134e19173c; main is 5fff1f372648",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "264e5cf06bd23357be12699a90c85ffb7485440afa5be4ae4bdf01583ad3185b",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 264e5cf06bd2; this record has 3cc565996973",
+      "propositionId": "lk-c1b779b8-8bc2-41a0-859b-4d054b46736c",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "3cc56599697342867a8a7ab3ca2b31c5b45f18e55645fa85aefcba904d9bc3c3",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8e907d820578e7b925178f6c",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8e907d820578e7b925178f6c",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a51994d0af8062373c35767f",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a51994d0af8062373c35767f",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8e907d820578e7b925178f6c",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-2d53381212edcff5113b3b4d",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-854df7ed0e3b3575aea4aa98",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-854df7ed0e3b3575aea4aa98",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-854df7ed0e3b3575aea4aa98",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-854df7ed0e3b3575aea4aa98",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-2d53381212edcff5113b3b4d",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-e89b27fae240e9dcd9310bea",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-854df7ed0e3b3575aea4aa98",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-e89b27fae240e9dcd9310bea",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c1b779b8-8bc2-41a0-859b-4d054b46736c",
+    "valid": true
+   },
+   {
+    "currentDigest": "32e0340ad7d00e798daced0ece7eee254663689af7100521a6043cec00d9e620",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 32e0340ad7d0; this record has 88d79252f38b",
+      "propositionId": "lk-dd05f7d5-5633-4607-8d56-c9313b0b2e82",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "88d79252f38bb80f4ca7d3a3bfed328f7901aaaacffd44d9658ac73b3ed2fbbb",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4eb6a2c67b298a1830db9b7a",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4eb6a2c67b298a1830db9b7a",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4eb6a2c67b298a1830db9b7a",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-4eb6a2c67b298a1830db9b7a",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-4eb6a2c67b298a1830db9b7a",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-dd05f7d5-5633-4607-8d56-c9313b0b2e82",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "c106269beb21d4055dfeef8784ee0a57864824b3560d3e991bf8bf9ff593e14e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4eb6a2c67b298a1830db9b7a",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4eb6a2c67b298a1830db9b7a",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-4eb6a2c67b298a1830db9b7a",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-702735d2-b750-4d73-9d41-eddc3d656850",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "ad47387bde3777ec720e20f1827c308b6e79655ebf79598bc00eb9b5e677aa10",
+    "evidence": [
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4eb6a2c67b298a1830db9b7a",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-4eb6a2c67b298a1830db9b7a",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-4eb6a2c67b298a1830db9b7a",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9d974b1f-41fe-4f7c-8cb7-070d4c9f90fd",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 3,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
