@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-7016b71a-2f4a-42a2-af92-000000000074",
   "kind": "prohibition",
-  "title": "VLAREM archived Rubrics 26.1 and 26.3 location restrictions",
+  "title": "VLAREM II art. 5.26.0.2: location ban for installations of subrubrics 26.1 and 26.3",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,6 +15,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "§ 1. Het is verboden een inrichting als bedoeld in de subrubrieken 26.1 en 26.3 van de inde-lingslijst te exploiteren:\n1° die geheel of gedeeltelijk gelegen is in een woongebied en/of een waterwingebied en/of beschermingszone I, II en III;\n2° waarvan de bedrijfsgebouwen en/of opslagruimten gelegen zijn op minder dan 100 m afstand van een woongebied."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-be8d9f5099498df8c33c10a9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 2. De verbodsbepalingen van § 1 gelden niet voor bestaande inrichtingen of gedeelten ervan."
     }
   ],
   "actor": {
@@ -22,25 +32,27 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Observe protected-zone and residential separation siting restrictions.",
+    "text": "Must not operate an installation of subrubric 26.1 or 26.3 that lies wholly or partly in a residential area, a water extraction area or a protection zone I, II or III, or whose company buildings or storage rooms are less than 100 m from a residential area.",
     "evidenceIds": ["e1"]
   },
   "conditions": [],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "The bans do not apply to existing installations or parts of them.",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "timing": [],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "Distance from a residential area: at least 100 m.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "limitations": [
     "Archived VLAREM II plain-text provision only; source includes historical versions with missing effective dates. Verify current consolidated provision, applicable classification, exemptions, permit conditions and authentic publication before use.",
+    "LR5 improvement 2026-12-26: the zones, the distance and the exception for existing installations added.",
     "Research proposition only; empty arrays do not establish absence of conditions. No executable rule."
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "2d98b6d64534fbc802c4914bd98c2f56b3f5709f4212a6e487036708f51b1f74",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 5.26.0.2 and rows 26.1 and 26.3 of the classification list were read; the siting ban binds plants that make glues or produce gelatine, which a construction or field-service company never runs. Rejected as of no use to a company running Flie."
-  }
+  "review": null
 }

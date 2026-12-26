@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-7016b71a-2f4a-42a2-af92-000000000009",
   "kind": "obligation",
-  "title": "VLAREM archived smog emission mitigation",
+  "title": "VLAREM II art. 4.4.5.2: emission measures of certain class 1 installations during smog",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,6 +15,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Maatregelen bij smog\nGedurende de periodes van wegens ongunstige meteorologische omstandigheden tijdelijk verhoogde luchtverontreiniging dient de exploitant van een in artikel 4.4.5.1. bedoelde inrichting alle mogelijke maatregelen te treffen om de emissies van verontreinigende stoffen maximaal te beperken. Deze maatregelen zullen inzonderheid betrekking hebben op:\n1° de tijdelijke beperking van produktieprocessen alsook van verbrandingsprocessen die aanleiding geven tot bedoelde emissies;\n2° de tijdelijke overschakeling naar zwavelarme brandstof en zo mogelijk naar aardgas als brandstof;\n3° de tijdelijke opschorting van uitstelbare luchtverontreinigende activiteiten;\n4° het uitstellen van het opstarten van bepaalde processen wanneer dit met een extra emissie zou gepaard gaan."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-4f413e0598b86dc694f12ed4",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "De bepalingen van deze afdeling zijn van toe­pas­sing op de in de eerste klasse inge­deelde inrichtingen waarvan de totaal door de inrich­ting geloosde emis­sies voor één of meer para­me­ters meer bedragen dan de volgende emis­sie­waarden:\nparameter | emissiewaarde in kg/uur\nstikstofoxyden (uitgedrukt in NO2) | 40\nzwaveldioxyde | 60\nzwevende deeltjes (stof) | 15\nchloor en zijn gasvormige anorganische verbindingen, uitgedrukt als Cl | 20\nfluor en zijn gasvormige anorganische verbindingen, uitgedrukt als F | 1\nkoolmonoxyde | 1.000"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-0ca45d75c7dbd3f9efcfa7d3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1° ofwel het gemeten glijdend 24-uurgemiddelde (over een periode van 24 opeenvolgende uren) van zwaveldioxyde in de omgevingslucht hoger is dan 250 µg/m3;\n2° ofwel het gemeten glijdend uurgemiddelde van stikstofdioxyde in de omgevingslucht hoger is dan 200 µg/m3."
     }
   ],
   "actor": {
@@ -22,13 +42,21 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Take all possible measures to minimise pollution emissions during temporary elevated pollution.",
+    "text": "Takes all possible measures to limit emissions as far as possible, in particular: temporarily limiting production and combustion processes that cause the emissions, switching to low-sulphur fuel and if possible natural gas, suspending polluting activities that can wait, and postponing the start of processes that cause extra emissions.",
     "evidenceIds": ["e1"]
   },
   "conditions": [
     {
       "text": "Unfavourable meteorological conditions and elevated air pollution.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Class 1 installations whose total emissions exceed a value of art. 4.4.5.1 for one or more parameters, for example 40 kg/hour of nitrogen oxides, 60 kg/hour of sulphur dioxide or 15 kg/hour of dust.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "The measures are taken when the rolling 24-hour average of sulphur dioxide exceeds 250 µg/m³ or the rolling hourly average of nitrogen dioxide exceeds 200 µg/m³ (art. 4.4.5.4, § 1).",
+      "evidenceIds": ["e3"]
     }
   ],
   "exceptions": [],
@@ -36,16 +64,16 @@
   "quantities": [],
   "limitations": [
     "Archived VLAREM II plain-text provision only; source includes historical versions with missing effective dates. Verify current consolidated provision, applicable classification, exemptions, permit conditions and authentic publication before use.",
+    "LR5 improvement 2026-12-26: the class 1 scope, the alarm values and the named measures added.",
     "Research proposition only; empty arrays do not establish absence of conditions. No executable rule."
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "78fe89e3cef3260a8e3c0db6ff06904bc55d0ce283429f4c74c3a6aebafc182d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: The smog measures apply only to class 1 installations above the emission thresholds in 4.4.5.1, such as 40 kg/h of NOx."
-  }
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-7016b71a-2f4a-42a2-af92-000000000060",
+      "evidenceIds": ["e3"],
+      "note": "Art. 4.4.5.4 sets when the measures start and end."
+    }
+  ]
 }

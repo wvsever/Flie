@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-7016b71a-2f4a-42a2-af92-000000000018",
   "kind": "obligation",
-  "title": "VLAREM archived permanent manure storage closure",
+  "title": "VLAREM II art. 5.9.9.3: emptying a manure storage that is permanently taken out of use",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,20 +15,34 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Bij definitieve buitengebruikstelling van een mestopslagplaats dient deze volledig leeggemaakt. Hierbij worden de nodige maatregelen getroffen inzake explosiebeveiliging en voorkoming van bodem-, oppervlakte- en grondwaterverontreiniging."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e441ea997c66d07e30e989d8",
+      "versionId": "",
+      "versionStart": "2022-11-26",
+      "versionEnd": "",
+      "quote": "De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in de sub-rubrieken 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8 en 9.9 van de indelingslijst alsmede op de opslagplaatsen van dierlijke mest bedoeld in subrubriek 28.2 van de indelingslijst die zijn gehecht aan voormelde inrichtingen."
     }
   ],
   "actor": {
-    "text": "Party permanently decommissioning manure storage.",
+    "text": "Operator of an installation under chapter 5.9. Art. 5.9.9.3 itself is passive and names no actor.",
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Empty the storage completely and take explosion and pollution prevention measures.",
+    "text": "Empties the storage completely and takes the necessary measures against explosion and against pollution of soil, surface water and groundwater.",
     "evidenceIds": ["e1"]
   },
   "conditions": [
     {
       "text": "Permanent decommissioning.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Chapter 5.9 covers installations of subrubrics 9.1 to 9.9 and the manure storage of subrubric 28.2 attached to them.",
+      "evidenceIds": ["e2"]
     }
   ],
   "exceptions": [],
@@ -36,16 +50,8 @@
   "quantities": [],
   "limitations": [
     "Archived VLAREM II plain-text provision only; source includes historical versions with missing effective dates. Verify current consolidated provision, applicable classification, exemptions, permit conditions and authentic publication before use.",
+    "LR5 improvement 2026-12-26: the scope of chapter 5.9, the actor and the three kinds of pollution stated.",
     "Research proposition only; empty arrays do not establish absence of conditions. No executable rule."
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "091db5990e9f066b16a3b17b6d2f3f1257b636421482e147da804ea0d29d4036",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Closing a manure store is the livestock operator's duty."
-  }
+  "review": null
 }

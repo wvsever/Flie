@@ -1,0 +1,1798 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-59e74c6d921738cab92c7ebb",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round10-improver-20261226-2",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2ae514640d00ef05fa9c34dd81ec9a62f106a9aa",
+  "startedAt": "2026-12-26T07:43:30Z",
+  "completedAt": "2026-12-26T07:45:13Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    }
+  ],
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000018",
+    "lk-7016b71a-2f4a-42a2-af92-000000000041",
+    "lk-7016b71a-2f4a-42a2-af92-000000000043",
+    "lk-7016b71a-2f4a-42a2-af92-000000000049",
+    "lk-7016b71a-2f4a-42a2-af92-000000000055",
+    "lk-7016b71a-2f4a-42a2-af92-000000000058",
+    "lk-7016b71a-2f4a-42a2-af92-000000000060",
+    "lk-7016b71a-2f4a-42a2-af92-000000000009",
+    "lk-7016b71a-2f4a-42a2-af92-000000000064",
+    "lk-7016b71a-2f4a-42a2-af92-000000000067",
+    "lk-7016b71a-2f4a-42a2-af92-000000000068",
+    "lk-7016b71a-2f4a-42a2-af92-000000000074",
+    "lk-7016b71a-2f4a-42a2-af92-000000000079",
+    "lk-7016b71a-2f4a-42a2-af92-000000000082",
+    "lk-7016b71a-2f4a-42a2-af92-000000000084",
+    "lk-7016b71a-2f4a-42a2-af92-000000000087",
+    "lk-7016b71a-2f4a-42a2-af92-000000000088",
+    "lk-7016b71a-2f4a-42a2-af92-000000000089",
+    "lk-7016b71a-2f4a-42a2-af92-000000000090",
+    "lk-7016b71a-2f4a-42a2-af92-000000000092",
+    "lk-7016b71a-2f4a-42a2-af92-000000000030",
+    "lk-d359aa45-26ac-4f72-84e7-35261fb68f09",
+    "lk-fd2b359a-f113-4616-be83-035238484fcc",
+    "lk-3b8f2802-b851-4e55-ae2e-dfe10ca5996e",
+    "lk-490aa784-1895-4359-9150-e388e165644e",
+    "lk-56addd26-6b01-4c80-818b-7189f8a63b81"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000018",
+      "inputSha256": "091db5990e9f066b16a3b17b6d2f3f1257b636421482e147da804ea0d29d4036",
+      "outputSha256": "db0e97bb9e99b0cdc8669ea94e90677d5c4cbbb8db3907aa2beb747cb800aabf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] The passage is passive and names no actor; \"party permanently decommissioning\" could be read as the demolition contractor. Art. 5.9.9.1 in the same section and the parallel rule in chapter 5.28 address the operator (exploitant).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: \"Operator of an installation under chapter 5.9 (rubrics 9.1 to 9.9, and attached manure storage of rubric 28.2)\"; say in the limitations that art. 5.9.9.3 itself is passive.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The scope of chapter 5.9, the actor and the three kinds of pollution stated.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f2] The chapter scope of art. 5.9.1.1 (rubrics 9.1 to 9.9 and attached rubric 28.2 storage) is not stated, and the pollution to be prevented (soil, surface water, groundwater) is reduced to \"pollution\".",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the chapter scope as a condition and name soil, surface water and groundwater. Separate storage of rubric 28.2 has a parallel rule in chapter 5.28.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The scope of chapter 5.9, the actor and the three kinds of pollution stated.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.9.9.3.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The scope of chapter 5.9, the actor and the three kinds of pollution stated.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Emptying and explosion and pollution prevention can be tested independently.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The scope of chapter 5.9, the actor and the three kinds of pollution stated.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e13b3a949dc3ca8a10e5c902",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e441ea997c66d07e30e989d8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000041",
+      "inputSha256": "73fb39190f1094ff7799ea77c97ebdf5c172bd9a659fba4e99b63e9dee072225",
+      "outputSha256": "1b577fbd98d78b4ca92590e548f942bd1e0d7382b61f97c91492d9779d3b3cbb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] The quote is art. 5.13.0.3 § 1. Chapter 5.13 applies only to installations of rubric 13 of the classification list, \"Farmaceutische stoffen\" (art. 5.13.0.1 § 1). Title, actor (\"covered machinery\") and conditions do not say so, so the record reads as a general duty for machinery with hazardous substances.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: \"VLAREM II art. 5.13.0.3 § 1: leak and emission prevention for machinery in pharmaceutical installations (rubric 13)\". Actor: operator of a rubric 13 installation. Add art. 5.13.0.1 § 1 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to rubric 13 and the rules for the separate room added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f2] The second paragraph of the quote (machinery in which hazardous substances undergo a physical or chemical change stands in a room separated from storage by fireproof walls, with a collecting gutter and pit in impermeable, inert material) is not claimed. The claimed first paragraph applies to all machinery, not only hazardous substances. \"Maximaal voorkomen\" is prevention as far as possible, not merely minimising.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say \"designed and kept in good repair so that leaks and air emissions are prevented as far as possible\", and put the separate-room and floor duty in its own record or trim the quote.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. The limit to rubric 13 and the rules for the separate room added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.13.0.3 §1.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to rubric 13 and the rules for the separate room added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Preserve maximum prevention and identify the distinct design and maintenance duties and scope; ordinary machines are not automatically covered.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to rubric 13 and the rules for the separate room added.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6359ceca6bc6a3cef09e6921",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a629975f54bd86fda811d7b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000043",
+      "inputSha256": "a4fd114554f63e2597849525b0b3c2a3731a97ab20b180192127522c9468d80b",
+      "outputSha256": "917c8a9b16f813a008ce057af6d808723093502884e346d4efaa82bf5fdeb203",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] The quote is art. 5.13.0.3 § 4, which applies only to rubric 13 installations, \"Farmaceutische stoffen\" (art. 5.13.0.1 § 1). \"Covered installation\" hides this and the title suggests a general staff-instruction duty for hazardous substances.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: \"VLAREM II art. 5.13.0.3 § 4: staff instructions in pharmaceutical installations (rubric 13)\". Actor: operator of a rubric 13 installation. Add art. 5.13.0.1 § 1 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to rubric 13 and the purpose of the instructions added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f2] The result required by the first sentence is missing: persons and staff working in the installation must know the nature and hazards of the stored or produced substances and the measures to take in irregularities.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that the instructions serve to ensure this knowledge of persons and staff employed in the installation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to rubric 13 and the purpose of the instructions added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.13.0.3 §4.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to rubric 13 and the purpose of the instructions added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Separate providing instructions and annual evaluation; each can fail independently.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to rubric 13 and the purpose of the instructions added.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ef173b0a81be784b12918ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a629975f54bd86fda811d7b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000049",
+      "inputSha256": "c45cb84a360416340df7aa0d5f0920b09c402aa2d8a6f7ba77cda6fac231a9e4",
+      "outputSha256": "1e26cfa8b9f348f05870a8191a888ba678787991d4f21eb1aa77d57f64b1488e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] The quote is art. 5.16.4.3.7 § 4, under the heading \"Vuloperaties\". Section 5.16.4 applies to rubric 16.4 (non-domestic filling of movable receptacles with gas) and not to loading and unloading tank vehicles (art. 5.16.4.1.1). Title and actor (\"party handling covered receptacles\") show neither gas nor filling, so the record reads as a general duty for any container.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: \"VLAREM II art. 5.16.4.3.7 § 4: preventing gas receptacles from tipping during filling operations (rubric 16.4)\". Actor: operator of the filling installation. Condition: filling operations in a rubric 16.4 installation; exception: loading and unloading of tank vehicles, tank wagons and boilers.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to filling operations under subrubric 16.4 added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.16.4.3.7 §4.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to filling operations under subrubric 16.4 added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b77dd987ded557b1e8e7b5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d21f5c966161a61a523646b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000055",
+      "inputSha256": "d936f61a7bdcb9165c1182858691798a830aeca9f438922ab876365592f1472f",
+      "outputSha256": "0fd84c392293f9e4e6296d333a7dcf24da919115334a6499c60d594e06b12cf1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] Art. 2.1.1 § 2 is descriptive: the policy tasks included in part 2 relate to some of the tasks the government must perform to maintain or achieve the standards, to data inventory, to information and to communication with the EU Commission or Member States. It does not itself order authorities to \"take measures required to implement and observe\" the standards.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Kind \"reference\". Action: \"The policy tasks in part 2 of VLAREM II concern some of the government tasks to maintain or achieve the quality standards (such as permit policy), data inventory, provision of information, and communication to the EU Commission or other Member States.\" § 3 assigns the last three groups to the minister.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. The paragraph is descriptive, so the record is now a reference and no longer an obligation.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 2.1.1 §§2–3.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The paragraph is descriptive, so the record is now a reference and no longer an obligation.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Preserve the distinct government functions and the minister/administration allocation in §3.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The paragraph is descriptive, so the record is now a reference and no longer an obligation.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b9f36719eadb8d0b2521d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f12d5f00fd07f12777c6498",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000058",
+      "inputSha256": "42f28e28fe8d59665b4a6999b368a3ed24e237a7b1047e3e5506f81446fe1a11",
+      "outputSha256": "829092a43e630f802eb5f0230c8aef99c5a1a77eb5db565a6321818aeb444c4c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] Shellfish waters are the object of the standard, not an actor, and only waters designated as such (\"als dusdanig aangeduide wateren\") are covered.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: none named in the text (water quality standard). Condition: surface waters designated as shellfish water by the Flemish Government.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. The actor and the limit to designated waters corrected.",
+          "resolutionEvidence": ["p-7484ce193177c35f8f6172a4"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 2.3.5.1.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The actor and the limit to designated waters corrected.",
+          "resolutionEvidence": ["p-7484ce193177c35f8f6172a4"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Retain designation condition and verify Annex 2.3.5 rather than treating all water as covered.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The actor and the limit to designated waters corrected.",
+          "resolutionEvidence": ["p-7484ce193177c35f8f6172a4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7484ce193177c35f8f6172a4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000060",
+      "inputSha256": "26461cf9576d6469db2fc77341e94db470115fb79eb45fe96f19ec05c73f9647",
+      "outputSha256": "30460eb86e533fe1329ebf2afa5c17829aebf54ae8264201b4bc57ef162bc645",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] Art. 4.4.5.4 § 1 addresses the operator referred to in art. 4.4.5.2, who must take the smog measures at these values. It gives the competent authority no duty; the authority only announces the phases (art. 4.4.5.5).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: operator of a class 1 installation above the emission values of art. 4.4.5.1.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. The values, the operator as actor and the end of the measures added; the unsupported label \"historical\" removed. The archived text gives no start date for this article.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f2] The passage does not say that the thresholds are historical or must not be used. The Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists art. 4.4.5.4 as current, without end date, and the archived amending decrees of 2025 and 2026 do not touch it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Remove the condition and \"Historical\" from the title; state that Codex shows the article as current without a start date.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. The values, the operator as actor and the end of the measures added; the unsupported label \"historical\" removed. The archived text gives no start date for this article.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus run-opus-round10-20261226-c f3] A threshold record without its values: neither the limits nor their alternative relation is claimed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quantities: sulphur dioxide rolling 24-hour average above 250 µg/m³, or nitrogen dioxide rolling hourly average above 200 µg/m³ (either is enough). Add from § 2 the end of the measures at 190 and 150 µg/m³ or lower.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The values, the operator as actor and the end of the measures added; the unsupported label \"historical\" removed. The archived text gives no start date for this article.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 4.4.5.4 §1.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The values, the operator as actor and the end of the measures added; the unsupported label \"historical\" removed. The archived text gives no start date for this article.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Do not assign operator action to government; retain numerical trigger and alternative logic; do not activate historical thresholds.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The values, the operator as actor and the end of the measures added; the unsupported label \"historical\" removed. The archived text gives no start date for this article.",
+          "resolutionEvidence": ["e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ca45d75c7dbd3f9efcfa7d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-780a2d2725e3ae3d1efa2a7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f413e0598b86dc694f12ed4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000009",
+      "inputSha256": "78fe89e3cef3260a8e3c0db6ff06904bc55d0ce283429f4c74c3a6aebafc182d",
+      "outputSha256": "d13ce4658619b71f79bc8dbdc24c6593f507aaa333aa002a5b524a3b88d2a2b6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 4.4.5.2.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The class 1 scope, the alarm values and the named measures added.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Preserve the four categories and scope cross-reference; verify current smog rules before any operational use.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The class 1 scope, the alarm values and the named measures added.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] The scope and the trigger are left as bare references: art. 4.4.5.1 covers class 1 installations above listed emissions (for example 40 kg/h NOx, 60 kg/h SO2, 15 kg/h dust), and art. 4.4.5.4 says when the measures must be taken (SO2 above 250 or NO2 above 200 µg/m³) and when they end.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the class 1 scope and the alarm trigger, with arts. 4.4.5.1 and 4.4.5.4 as evidence, and list the four named types of measure as examples (\"inzonderheid\").",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The class 1 scope, the alarm values and the named measures added.",
+          "resolutionEvidence": ["e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c462901c78f480a5c0c5d1bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f413e0598b86dc694f12ed4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ca45d75c7dbd3f9efcfa7d3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000064",
+      "inputSha256": "ddcee3194b20f1b28ec334740e9f9359ad22e98cce7f344138fa7c9a659f2be2",
+      "outputSha256": "e91e56c89d342b47740322a16d146a3606555aa9607b9a939805e35357baaacb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] § 2 of the same article lets category 2 landfills replace the end-of-day cover on an incomplete layer by intensive lime spreading or other measures in the working plan. The record has no exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add this exception with the § 2 passage as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The thickness, the deadlines and the exception for category 2 added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f2] \"Within the stated deadlines\" gives no deadline and no thickness, although these are the content of the rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add: every layer covered with at least 0.2 m; all deposited waste covered with at least 0.2 m at the end of the working day; malodorous substances covered immediately; subsidence, cracks, slides, pits and uncovered spots filled with intermediate cover on the day they are found.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The thickness, the deadlines and the exception for category 2 added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.2.4.4.4 §§1–2.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The thickness, the deadlines and the exception for category 2 added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Retain category 2 incomplete-layer end-of-day alternative in work plan and distinguish each deadline and 0.2 m requirement.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The thickness, the deadlines and the exception for category 2 added.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7cc76e02d5b73026624dc449",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c38bc42a09da41dfc309cefa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000067",
+      "inputSha256": "65603547426cbbee4c933df03ad5bf98d9ef3b12627daea1be24806f2bd68174",
+      "outputSha256": "f15a163cbaff178587ff61b30eda5335d1ddd14782adb89ada32aa011c1e839d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] The threshold record does not state its value; \"the stated ceiling\" cannot be used without the quote.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quantity: at most 15 kg NOx per ton of caprolactam produced.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The limit value stated.",
+          "resolutionEvidence": ["p-cc95a647959058a795fa7200"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Caprolactam Raschig process §2.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit value stated.",
+          "resolutionEvidence": ["p-cc95a647959058a795fa7200"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Retain 15 kg NOx/ton produced caprolactam exactly and resolve NO2/NOx measurement convention; no current threshold established.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit value stated.",
+          "resolutionEvidence": ["p-cc95a647959058a795fa7200"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cc95a647959058a795fa7200",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000068",
+      "inputSha256": "e05223e188b6eeecd964885bbad0a093e19c7ba0e06c322cdabb0ce2c143c933",
+      "outputSha256": "7b1d5e85c2416314a5fe90bcd1285956622e57cbec06098dcee59651ccf8dd64",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] Art. 5.9.11.3 (from 26 November 2022) derogates from art. 5.9.11.2: for use of the farm's own poultry manure as fuel that meets Regulation 592/2014 and whose energy is always usefully applied, art. 5.28.3.5.1 does not have to be met. The record states no exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception with art. 5.9.11.3 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The referenced articles named and the exception of art. 5.9.11.3 added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f2] The referenced provisions are not named in the claim, nor that section 5.9.11 concerns processing at livestock housing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name arts. 5.28.3.4.2, 5.28.3.5.1, 5.28.3.5.2 and 5.28.3.5.3 and the section scope.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The referenced articles named and the exception of art. 5.9.11.3 added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.9.11.2.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The referenced articles named and the exception of art. 5.9.11.3 added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Preserve both installation types and the four references; no executable obligations can be inferred from unreviewed references.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The referenced articles named and the exception of art. 5.9.11.3 added.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-28cbb781a82f7a0a7fb645b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bbafd93063866bf37a58586",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000074",
+      "inputSha256": "2d98b6d64534fbc802c4914bd98c2f56b3f5709f4212a6e487036708f51b1f74",
+      "outputSha256": "b6892fe7b6dd878ff58829535acdd1b0d20b5899b6621e17b693e64dfc398800",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] § 2 of the same article says the prohibitions of § 1 do not apply to existing installations or parts of them. The record omits this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception of art. 5.26.0.2 § 2 with that passage as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The zones, the distance and the exception for existing installations added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f2] \"Observe siting restrictions\" hides the prohibition, the zones, the 100 m distance and the subject of the rubrics.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Action: must not operate an installation wholly or partly in a residential area, water extraction area or protection zone I, II or III, nor one whose company buildings or storage rooms are less than 100 m from a residential area. Name the rubrics: glue preparation (26.1), gelatine and ossein production (26.3).",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The zones, the distance and the exception for existing installations added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.26.0.2 §§1–2.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The zones, the distance and the exception for existing installations added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Preserve grandfathering and exact 100 m criterion for business buildings/storage; verify rubric scope.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The zones, the distance and the exception for existing installations added.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-00d611262e6e4fba59e36b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be8d9f5099498df8c33c10a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000079",
+      "inputSha256": "a2bc5e1d6c95a45e7b8bcda67d4812af942ee8a2403386e814740749a01568bb",
+      "outputSha256": "96c0dc041aededac598cc9441e90faf4474ee783833cdeb35031f5caaf913921",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] The transition dates are the whole content, but no claim states them; the reference date of 1 January 2004 that defines the covered installations and machines is also missing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Condition: installation (or machine) lawfully in operation before 1 January 2004. Timing: section applies from 31 October 2007; active carbon filter (art. 5.41.2.2) and availability of the report (art. 5.41.2.2 § 4) for such machines from 1 January 2010.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The dates stated and separated from the limit that continues.",
+          "resolutionEvidence": ["p-1b2d37d393b8de04c7874c2b"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f2] \"Historical transition\" is not right for point 3°: the floor rule of art. 5.41.2.4 § 4 applies, for these existing installations, only to rooms fully renovated after 1 January 2004. That limitation has no end date and the article is still current in Codex.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Separate the expired dates from the continuing limitation of point 3° and state the latter in full.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The dates stated and separated from the limit that continues.",
+          "resolutionEvidence": ["p-1b2d37d393b8de04c7874c2b"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.41.2.6.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The dates stated and separated from the limit that continues.",
+          "resolutionEvidence": ["p-1b2d37d393b8de04c7874c2b"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Separate dated transitional obligations and renovation condition; do not infer present applicability from past dates.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The dates stated and separated from the limit that continues.",
+          "resolutionEvidence": ["p-1b2d37d393b8de04c7874c2b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1b2d37d393b8de04c7874c2b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000082",
+      "inputSha256": "16db555ecb879ba1a84ea66846fdb4e9ce74d064a5b22372e3f8d852b56fc4e8",
+      "outputSha256": "0861212821581f0fe510f1094ad5497f0a5e1c621f6dbd12992f680291971d52",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] Art. 5.48.0.1 § 2 excludes transit storage places with short-term storage on the front quays, and § 1 limits the chapter to rubric 48. The record applies the duty to every seaport transit storage operator.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the condition \"installation of rubric 48\" and the exception for short-term transit storage on the front quays, with art. 5.48.0.1 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The rubric and the exception for the front quays added.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.48.0.2.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The rubric and the exception for the front quays added.",
+          "resolutionEvidence": ["e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b61364d94b736b7b252beccc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aaee197392f98573ff44a29c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44ea2aa5927b1650aaaecdd8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000084",
+      "inputSha256": "0c1f623aaff08e7b23e9454393847dec19971442220d04ccfcf4948c01a961a6",
+      "outputSha256": "047fbab8a114c933d30d35db869a7bc1734d7b5b3c0a170505e5f478accfefa7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] Art. 5.49.0.3 stands in chapter 5.49, which applies only to the institutions of rubric 49, \"Verzorgingsinstellingen\" (art. 5.49.0.1). The title suggests all laundries, and \"within the specified scope\" specifies nothing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: \"VLAREM II art. 5.49.0.3: laundry disinfection in care institutions (rubric 49)\". Actor: operator of a rubric 49 institution. Add art. 5.49.0.1 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to care institutions and the object of the duty added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f2] The object (the washing process used must ensure complete disinfection of the linen and laundry) and the reservation for other regulations are missing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the washing process must guarantee complete disinfection of linen and laundry, without prejudice to other rules for the laundry.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to care institutions and the object of the duty added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.49.0.3.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to care institutions and the object of the duty added.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48dca84373f809b9a8933643",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea504ba43b00e53f523f5ce",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000087",
+      "inputSha256": "29277124f3024d0433255a28b24cc0bf1ee80f0f3656912387c7528024b8a215",
+      "outputSha256": "9cdab84da00c64327351fff3f122affbe0a2682c832bada7a4e5864e7bfd1075",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] Art. 5.2.3bis.1.6 lets the permit allow derogations from art. 5.2.3bis.1.4 for industrial installations and undertakings that only burn waste they produced themselves at the place of production, if the section is otherwise met. The record states no exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add this permit derogation with art. 5.2.3bis.1.6 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The permit derogation, the link to § 1 and the basis for acceptance added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f2] \"Daarenboven\" makes the description additional to the reception procedure of § 1 (document check, conformity check, sampling where relevant), and acceptance takes place on the basis of the documents.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add \"in addition to the reception procedure of § 1\" and that acceptance is based on those documents.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The permit derogation, the link to § 1 and the basis for acceptance added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Hazardous waste incineration acceptance §2.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The permit derogation, the link to § 1 and the basis for acceptance added.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94f61686d4dae4c281f89ecd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f6f7a5c20fb22dd18b2511f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000088",
+      "inputSha256": "55beb71bcab86ff6d7be5ca45add93196bfd5687d1e7b73bbadeef9967242542",
+      "outputSha256": "de73cf99136414c425fa9618b57db54e319530e50b91d89b69330f3e44ec01fd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] The text covers preparing (\"bereiden\") lead oxides (massicot, litharge, red lead), in installations of rubrics 4.1, 21.1 and 21.2 (art. 5.4.2.1), not every processing. The rule that closed equipment may be opened only after the powder has fully settled is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use \"preparing lead oxides (massicot, litharge, red lead)\", add the rubric scope and the settling condition.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Accepted after reading the archived text. The kinds of lead oxide, the rubrics and the settling condition added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.4.2.5 §1.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The kinds of lead oxide, the rubrics and the settling condition added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Encode the specific capture/filter, closed equipment and full settling conditions and preserve prohibition cross-reference.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The kinds of lead oxide, the rubrics and the settling condition added.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-59c025d5b03b4115b6cf39d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37da27c42558ac9d7799be28",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000089",
+      "inputSha256": "adf86a8517071739b508436f0489d68494d284ae441f20700d2652f067359d8a",
+      "outputSha256": "5c8d723fb4f75e298f92ef0053d15ea856f9b6b8914c6ff6f6a38b54966c2ad9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] \"Specified paint\" is not specified: the text covers paints containing lead chromate. The operations (pulverising, sieving, compressing and packing) are not named.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: operator preparing lead chromate or paints containing lead chromate. Name the four operations and the rubrics 4.1, 21.1 and 21.2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The operations, the paints and the rubrics named.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.4.2.5 §2.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The operations, the paints and the rubrics named.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Retain airtight requirement and complete settling prerequisite; manufacturing of lead chromate paint is not generic painting.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The operations, the paints and the rubrics named.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-19835a056330cca2a27aee83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37da27c42558ac9d7799be28",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000090",
+      "inputSha256": "46b96f7457c0b8450232c24e13588cd12e8bbc81ab6989b3795d7ac11e227aef",
+      "outputSha256": "2d3baac9a28be25ab3902014d4ba5d0079d400e01e712d2aa510954bb08caa83",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] The reservation \"without prejudice to the prohibitions of art. 5.4.1.3 § 2\" is not carried over, and the mechanical handling concerns the corrosive liquids.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the reservation and say that corrosive liquids are transported and decanted mechanically.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The reservation for art. 5.4.1.3, § 2 and the corrosive liquids named.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.4.2.5 §3.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The reservation for art. 5.4.1.3, § 2 and the corrosive liquids named.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Preserve prohibition cross-reference and separate the three process-specific controls.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The reservation for art. 5.4.1.3, § 2 and the corrosive liquids named.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ed81980f55101319972df19a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37da27c42558ac9d7799be28",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000092",
+      "inputSha256": "3ad0805cf8b5fdf9601e3a759b32ddf6c03cde966dbe72926185dc9bf31bf9a2",
+      "outputSha256": "db2d20f956dea5614511a86aac40c4e60315114f37c966f7ffd494ff47a631c0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] The quoted calculation also covers storage of solid and mixed manure (Wm), and the rating of the installation is the sum of the housing and manure storage points (point 3°). The record mentions only housing and ventilation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the manure storage part and the sum of point 3°, and cite the following passage p-3ad6c0adbda763d2b1611cb6.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The manure storage points and the sum for the installation added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.9.4.2.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The manure storage points and the sum for the installation added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Recover authentic formula and definitions; do not calculate from ambiguous extraction. Distinguish stable and storage calculations.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The manure storage points and the sum for the installation added.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8feabe27c0ae47842754295d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ad6c0adbda763d2b1611cb6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000030",
+      "inputSha256": "ce6ccaef0c3615bf218e4ac185ee8e89186720f330825c8c06ec1e95cf2fccf4",
+      "outputSha256": "d3962bb68a84932c52de5e5bcebfdd3ad72895538e2fabf203fab9a51d98dd6e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.41.2.4 §2.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to textile dry-cleaning added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] The quote is art. 5.41.2.4 § 2. Section 5.41.2 applies only to installations for dry-cleaning textiles (rubrics 41.4 and 59.8, art. 5.41.2.1 § 1). Title (\"solvent vapour pipe construction\") and actor (\"party responsible for pipes\") suggest a general construction duty for any such pipe and party.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: \"VLAREM II art. 5.41.2.4 § 2: tetrachloroethylene vapour pipes in textile dry-cleaning installations\". Actor: operator of a dry-cleaning installation (the paragraph itself is passive). Condition: rubric 41.4 or 59.8. Add art. 5.41.2.1 § 1 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to textile dry-cleaning added.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f8f7015df33a2b48f3c79199",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42583e6cc342859f1ef64dd2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d359aa45-26ac-4f72-84e7-35261fb68f09",
+      "inputSha256": "fb5c19220f625810afe89207ab931afe82d948e836b62a78deceadfc4e686e95",
+      "outputSha256": "eda0602c65eb5e3f9aee521c6e2f270cbc5cc5377c68501eea2eb7d44e5b7f1f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] Art. 4.2.5.2.1 § 3, second paragraph, allows an installation-specific method in derogation from the methods of annex 4.2.5.2, once the reference laboratory of the Flemish Region has approved it. The record presents the method as having no derogation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add this exception with art. 4.2.5.2.1 § 3 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The approved installation-specific method and part A of annex 4.4.5 added.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-opus-round10-20261226-c f2] Annex 4.4.5 part A is in the same archived source and can be read: total suspended matter in mg/l by filtration over a 0.45 µm membrane, drying at 105 °C and weighing; samples representative of a 24-hour discharge; precision ±5 % and accuracy ±10 %.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the \"not read\" limitation and summarise part A with that passage as evidence.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The approved installation-specific method and part A of annex 4.4.5 added.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Annex 4.2.5.2 §4 as asserted.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The approved installation-specific method and part A of annex 4.4.5 added.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Retrieve authentic parent annex and Annex 4.4.5 A and relevant scope; the method is not independently verified.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The approved installation-specific method and part A of annex 4.4.5 added.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eb3674e9a2e9dd39a810282d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb94d277ed7b4cc130c785f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56c3bdc57df0cc3b765c7968",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-356339e7db841da8fc21be10",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-fd2b359a-f113-4616-be83-035238484fcc",
+      "inputSha256": "ed5f44ff46871bf562ff65d279ef6d3697b507fdba6c86f8a23a001db95a43da",
+      "outputSha256": "de8b88c52dc676a88bb1598d4d9856b76087b4ce0bdd9c81434646810b060b5d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] \"Paddling pools\" is wider than \"plonsbaden\". Art. 1.1.2 defines plonsbaden as unheated open-air baths at most 35 cm deep through which fresh make-up water continuously flows. Shallow children's pools with circulation and treatment are not covered by the prohibition. The limitation says the definition was not read, but it is in the archived source.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title and action: \"plonsbaden (unheated open-air baths at most 35 cm deep with a continuous flow of fresh make-up water)\". Add the definition of art. 1.1.2 as evidence and remove the \"not read\" limitation.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Accepted after reading the archived text. The legal definition and the scope of the section added.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round10-20261226-c f2] Art. 5.32.8.1.1 (version from 9 March 2024) sets the scope of section 5.32.8: rubric 32.8, but installations connected to hotels or apartment buildings that are not opened to the public only have to meet the provisions on the water treatment system, water quality requirements and storage of chemicals. A prohibition of a type of bath is not one of those three subjects. The record states no such exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception of art. 5.32.8.1.1 (hotels and apartment buildings not opened to the public) with that passage as evidence, and state the rubric 32.8.1 scope; baths at private homes not opened to the public are outside the rubric.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The legal definition and the scope of the section added.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.32.8.3.3.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The legal definition and the scope of the section added.",
+          "resolutionEvidence": ["e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0e00acda7a19ae6878c25b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a0b3587f3621a8078962b9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-324cd789d45b6f698ef64d1a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-3b8f2802-b851-4e55-ae2e-dfe10ca5996e",
+      "inputSha256": "8186e3bd9490d3202e8b9fff93aceb34ffb20f447865cf0c5673e32fecec17d7",
+      "outputSha256": "c9bbd825e101c2660160d415196f05adf8d000543dd54b021022a1c56c0eaba8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.32.8.2.1.3 §§1,4,5.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-b3f3c7f2-21ee-4f37-bd4b-c6a428f1f09f, lk-97534f78-1236-470a-ad96-0d4185bc4797, lk-5c51dcc7-23e7-4186-a490-2e4a9c988a40. Split into lk-b3f3c7f2-21ee-4f37-bd4b-c6a428f1f09f, lk-97534f78-1236-470a-ad96-0d4185bc4797, lk-5c51dcc7-23e7-4186-a490-2e4a9c988a40 because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-289d867657cab1272989c706",
+            "p-f67b1b72466299ee76c7dfcf",
+            "p-e244beb9f3fef8b905e11fde"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Separate §1 and §5 derogations; do not extend the notification acknowledgement to barefoot floors. Preserve accredited laboratory and scope of turbidity limit.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-b3f3c7f2-21ee-4f37-bd4b-c6a428f1f09f, lk-97534f78-1236-470a-ad96-0d4185bc4797, lk-5c51dcc7-23e7-4186-a490-2e4a9c988a40. Split into lk-b3f3c7f2-21ee-4f37-bd4b-c6a428f1f09f, lk-97534f78-1236-470a-ad96-0d4185bc4797, lk-5c51dcc7-23e7-4186-a490-2e4a9c988a40 because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-289d867657cab1272989c706",
+            "p-f67b1b72466299ee76c7dfcf",
+            "p-e244beb9f3fef8b905e11fde"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] Art. 5.32.8.1.1 (version from 9 March 2024) sets the scope of section 5.32.8: rubric 32.8, but installations connected to hotels or apartment buildings that are not opened to the public only have to meet the provisions on the water treatment system, water quality requirements and storage of chemicals. Quays and floors are not among those subjects. The record states no such exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception of art. 5.32.8.1.1 (hotels and apartment buildings not opened to the public) with that passage as evidence, and state the rubric 32.8.1 scope; baths at private homes not opened to the public are outside the rubric.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-b3f3c7f2-21ee-4f37-bd4b-c6a428f1f09f, lk-97534f78-1236-470a-ad96-0d4185bc4797, lk-5c51dcc7-23e7-4186-a490-2e4a9c988a40. Split into lk-b3f3c7f2-21ee-4f37-bd4b-c6a428f1f09f, lk-97534f78-1236-470a-ad96-0d4185bc4797, lk-5c51dcc7-23e7-4186-a490-2e4a9c988a40 because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-289d867657cab1272989c706",
+            "p-f67b1b72466299ee76c7dfcf",
+            "p-e244beb9f3fef8b905e11fde"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f2] Three independently amendable duties with different derogations are combined: quay width (§ 1), quay drainage with its own fallback (§ 4) and barefoot floors (§ 5).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5"],
+          "proposedCorrection": "Split into quay width; quay drainage with the three-way valve and turbidity fallback; barefoot floors.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-b3f3c7f2-21ee-4f37-bd4b-c6a428f1f09f, lk-97534f78-1236-470a-ad96-0d4185bc4797, lk-5c51dcc7-23e7-4186-a490-2e4a9c988a40. Split into lk-b3f3c7f2-21ee-4f37-bd4b-c6a428f1f09f, lk-97534f78-1236-470a-ad96-0d4185bc4797, lk-5c51dcc7-23e7-4186-a490-2e4a9c988a40 because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-289d867657cab1272989c706",
+            "p-f67b1b72466299ee76c7dfcf",
+            "p-e244beb9f3fef8b905e11fde"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f3] The derogation differs: for the quay width it may stand in the permit or the acknowledgement of notification (§ 1); for the floors § 5 names only the permit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "State the two derogations separately.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-b3f3c7f2-21ee-4f37-bd4b-c6a428f1f09f, lk-97534f78-1236-470a-ad96-0d4185bc4797, lk-5c51dcc7-23e7-4186-a490-2e4a9c988a40. Split into lk-b3f3c7f2-21ee-4f37-bd4b-c6a428f1f09f, lk-97534f78-1236-470a-ad96-0d4185bc4797, lk-5c51dcc7-23e7-4186-a490-2e4a9c988a40 because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-289d867657cab1272989c706",
+            "p-f67b1b72466299ee76c7dfcf",
+            "p-e244beb9f3fef8b905e11fde"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-opus-round10-20261226-c f4] The three-way valve and the monthly analysis are not in quote e4, which holds only the 0.5 NTU limit; that limit applies to swimming pools and therapy baths.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Quote the sentence \"Als de kaden niet voldoen aan de voorwaarden …\" and limit the 0.5 NTU to swimming pools and therapy baths.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-b3f3c7f2-21ee-4f37-bd4b-c6a428f1f09f, lk-97534f78-1236-470a-ad96-0d4185bc4797, lk-5c51dcc7-23e7-4186-a490-2e4a9c988a40. Split into lk-b3f3c7f2-21ee-4f37-bd4b-c6a428f1f09f, lk-97534f78-1236-470a-ad96-0d4185bc4797, lk-5c51dcc7-23e7-4186-a490-2e4a9c988a40 because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-289d867657cab1272989c706",
+            "p-f67b1b72466299ee76c7dfcf",
+            "p-e244beb9f3fef8b905e11fde"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-289d867657cab1272989c706",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f67b1b72466299ee76c7dfcf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e244beb9f3fef8b905e11fde",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-b3f3c7f2-21ee-4f37-bd4b-c6a428f1f09f",
+        "lk-97534f78-1236-470a-ad96-0d4185bc4797",
+        "lk-5c51dcc7-23e7-4186-a490-2e4a9c988a40"
+      ]
+    },
+    {
+      "propositionId": "lk-490aa784-1895-4359-9150-e388e165644e",
+      "inputSha256": "f93e7102755afd866b5ee0f40b3f9653f8beb87ee2168f97d3184f803149bd4a",
+      "outputSha256": "a0639dcb26b68355d2bd693b7734c0d61b968aba7bcfccd1fcad9e460313619d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Arts. 5.32.8.2.1.4–5.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-6fad30b3-bbef-4b0c-95ba-575f983c72eb, lk-21bdc102-7444-4635-bed1-d61a643354cd, lk-46eae944-ee3a-422a-8827-6c5cf28e5137. Split into lk-6fad30b3-bbef-4b0c-95ba-575f983c72eb, lk-21bdc102-7444-4635-bed1-d61a643354cd, lk-46eae944-ee3a-422a-8827-6c5cf28e5137 because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-3b6eb2091abb4b9ad952583e",
+            "p-0d75b3798626c10899097735",
+            "p-65331f9174ea15c27d701534"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Preserve the cabin exception, shower transitional condition and distinction between installation and shower delivery temperature; separate design requirements.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-6fad30b3-bbef-4b0c-95ba-575f983c72eb, lk-21bdc102-7444-4635-bed1-d61a643354cd, lk-46eae944-ee3a-422a-8827-6c5cf28e5137. Split into lk-6fad30b3-bbef-4b0c-95ba-575f983c72eb, lk-21bdc102-7444-4635-bed1-d61a643354cd, lk-46eae944-ee3a-422a-8827-6c5cf28e5137 because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-3b6eb2091abb4b9ad952583e",
+            "p-0d75b3798626c10899097735",
+            "p-65331f9174ea15c27d701534"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] Art. 5.32.8.1.1 (version from 9 March 2024) sets the scope of section 5.32.8: rubric 32.8, but installations connected to hotels or apartment buildings that are not opened to the public only have to meet the provisions on the water treatment system, water quality requirements and storage of chemicals. Cabins, toilets and showers are not among those subjects. The record states no such exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception of art. 5.32.8.1.1 (hotels and apartment buildings not opened to the public) with that passage as evidence, and state the rubric 32.8.1 scope; baths at private homes not opened to the public are outside the rubric.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-6fad30b3-bbef-4b0c-95ba-575f983c72eb, lk-21bdc102-7444-4635-bed1-d61a643354cd, lk-46eae944-ee3a-422a-8827-6c5cf28e5137. Split into lk-6fad30b3-bbef-4b0c-95ba-575f983c72eb, lk-21bdc102-7444-4635-bed1-d61a643354cd, lk-46eae944-ee3a-422a-8827-6c5cf28e5137 because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-3b6eb2091abb4b9ad952583e",
+            "p-0d75b3798626c10899097735",
+            "p-65331f9174ea15c27d701534"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round10-20261226-c f2] The derogation from pass-through cabins (indoor pools permitted or notified before 1 October 2014, and therapy baths, if an approved clearly separated zone exists) stands only in a limitation, so the action states the cabin duty as unconditional for indoor pools.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Move it to the exceptions with the third paragraph of art. 5.32.8.2.1.4 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-6fad30b3-bbef-4b0c-95ba-575f983c72eb, lk-21bdc102-7444-4635-bed1-d61a643354cd, lk-46eae944-ee3a-422a-8827-6c5cf28e5137. Split into lk-6fad30b3-bbef-4b0c-95ba-575f983c72eb, lk-21bdc102-7444-4635-bed1-d61a643354cd, lk-46eae944-ee3a-422a-8827-6c5cf28e5137 because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-3b6eb2091abb4b9ad952583e",
+            "p-0d75b3798626c10899097735",
+            "p-65331f9174ea15c27d701534"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f3] Duties from two articles with different triggers, dates and exceptions are combined: cabin material, pass-through cabins, wall-hung toilets, sanitary floor slope, shower water.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into cabins (art. 5.32.8.2.1.4), sanitary facilities (art. 5.32.8.2.1.5 § 1) and showers (§ 2).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-6fad30b3-bbef-4b0c-95ba-575f983c72eb, lk-21bdc102-7444-4635-bed1-d61a643354cd, lk-46eae944-ee3a-422a-8827-6c5cf28e5137. Split into lk-6fad30b3-bbef-4b0c-95ba-575f983c72eb, lk-21bdc102-7444-4635-bed1-d61a643354cd, lk-46eae944-ee3a-422a-8827-6c5cf28e5137 because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-3b6eb2091abb4b9ad952583e",
+            "p-0d75b3798626c10899097735",
+            "p-65331f9174ea15c27d701534"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-opus-round10-20261226-c f4] The hygiene plan exception is point 5° of § 1, which is not quoted; e4 quotes only point 4°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the quote of point 5° (and of point 3° on separate toilets).",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-6fad30b3-bbef-4b0c-95ba-575f983c72eb, lk-21bdc102-7444-4635-bed1-d61a643354cd, lk-46eae944-ee3a-422a-8827-6c5cf28e5137. Split into lk-6fad30b3-bbef-4b0c-95ba-575f983c72eb, lk-21bdc102-7444-4635-bed1-d61a643354cd, lk-46eae944-ee3a-422a-8827-6c5cf28e5137 because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-3b6eb2091abb4b9ad952583e",
+            "p-0d75b3798626c10899097735",
+            "p-65331f9174ea15c27d701534"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b6eb2091abb4b9ad952583e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d75b3798626c10899097735",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65331f9174ea15c27d701534",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-6fad30b3-bbef-4b0c-95ba-575f983c72eb",
+        "lk-21bdc102-7444-4635-bed1-d61a643354cd",
+        "lk-46eae944-ee3a-422a-8827-6c5cf28e5137"
+      ]
+    },
+    {
+      "propositionId": "lk-56addd26-6b01-4c80-818b-7189f8a63b81",
+      "inputSha256": "9895e0fa1f3b883b4ad1b31a214ec0c85a8e1c1cc105e7c75a5575ddd0bebb63",
+      "outputSha256": "e15191d31daab9bd431895a8fca414d310ab7184ecfac3cd220400cfe16cd871",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.32.8.1.4.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-f8ab658a-14a1-46e5-90d4-fd1058b4ecaf, lk-b3c4ef60-8ba1-4c05-a851-e43a5d372523. Split into lk-f8ab658a-14a1-46e5-90d4-fd1058b4ecaf, lk-b3c4ef60-8ba1-4c05-a851-e43a5d372523 because it combined separate articles.",
+          "resolutionEvidence": ["p-75035c62b8fc103f302833cb"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Include discussion with the public-health department and preserve separate environmental permit process; do not assign operator responsibility to contractor.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-f8ab658a-14a1-46e5-90d4-fd1058b4ecaf, lk-b3c4ef60-8ba1-4c05-a851-e43a5d372523. Split into lk-f8ab658a-14a1-46e5-90d4-fd1058b4ecaf, lk-b3c4ef60-8ba1-4c05-a851-e43a5d372523 because it combined separate articles.",
+          "resolutionEvidence": ["p-75035c62b8fc103f302833cb"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round10-20261226-c f1] Art. 5.32.8.1.1 (version from 9 March 2024) sets the scope of section 5.32.8: rubric 32.8, but installations connected to hotels or apartment buildings that are not opened to the public only have to meet the provisions on the water treatment system, water quality requirements and storage of chemicals. Notifications and prior approval of changes are not among those subjects. The record states no such exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception of art. 5.32.8.1.1 (hotels and apartment buildings not opened to the public) with that passage as evidence, and state the rubric 32.8.1 scope; baths at private homes not opened to the public are outside the rubric.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-f8ab658a-14a1-46e5-90d4-fd1058b4ecaf, lk-b3c4ef60-8ba1-4c05-a851-e43a5d372523. Split into lk-f8ab658a-14a1-46e5-90d4-fd1058b4ecaf, lk-b3c4ef60-8ba1-4c05-a851-e43a5d372523 because it combined separate articles.",
+          "resolutionEvidence": ["p-75035c62b8fc103f302833cb"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-c f2] Two duties with different consequences are combined: a notification of building-technical changes, for which the article gives no time limit, and submission of every change of the installation for approval and discussion three months in advance. The title mentions only reporting, and the timing entry reads as if it applied to both.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split: (1) notification duty with the four items, time limit not stated; (2) prior approval and discussion three months before every change. Tie the timing to (2) only.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-f8ab658a-14a1-46e5-90d4-fd1058b4ecaf, lk-b3c4ef60-8ba1-4c05-a851-e43a5d372523. Split into lk-f8ab658a-14a1-46e5-90d4-fd1058b4ecaf, lk-b3c4ef60-8ba1-4c05-a851-e43a5d372523 because it combined separate articles.",
+          "resolutionEvidence": ["p-75035c62b8fc103f302833cb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75035c62b8fc103f302833cb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-f8ab658a-14a1-46e5-90d4-fd1058b4ecaf",
+        "lk-b3c4ef60-8ba1-4c05-a851-e43a5d372523"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 6225 all earlier claims on these records were complete and none was active. Findings raised against the current text by earlier reviewers of other sessions are answered here too."
+}

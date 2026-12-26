@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-d359aa45-26ac-4f72-84e7-35261fb68f09",
   "kind": "reference",
-  "title": "VLAREM archived measuring method for asbestos discharges",
+  "title": "VLAREM II annex 4.2.5.2: measuring method for asbestos in waste water discharges",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,6 +15,46 @@
       "versionStart": "2019-10-01",
       "versionEnd": "",
       "quote": "§ 4. Met betrekking tot de lozingen van asbest geldt de meetmethode, vermeld in sub A van bijlage 4.4.5 bij titel II van het VLAREM."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-cb94d277ed7b4cc130c785f1",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "In afwijking van de methode, vermeld in bijlage 4.2.5.2, kan een inrichtingspecifieke methode gebruikt worden nadat de goedkeuring, vermeld in het eerste lid, is bekomen van het referentielaboratorium van het Vlaamse Gewest"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-56c3bdc57df0cc3b765c7968",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "droging bij 105° C en weging (1).\nDe monsters moeten op zodanige wijze worden genomen dat ze representatief zijn voor de lozingen tijdens een periode van 24 uur."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-56c3bdc57df0cc3b765c7968",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De referentie-analysemethode voor de bepaling van de totale hoeveelheid gesuspendeerde materie (filtreerbare materie uit het niet-neergeslagen monster), uitgedrukt in mg/l, is de filtratie over een filtreermembraan van 0,45"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-356339e7db841da8fc21be10",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze bepaling dient te geschieden met een precisie (2) van ± 5% en een nauwkeurigheid (2) van ± 10%."
     }
   ],
   "actor": {
@@ -29,14 +69,25 @@
     {
       "text": "Applies to discharges of asbestos.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Part A of annex 4.4.5: total suspended matter in mg/l is determined by filtration through a 0.45 µm membrane, drying at 105 °C and weighing; samples are representative of the discharges over 24 hours; precision ±5% and accuracy ±10%.",
+      "evidenceIds": ["e4", "e3", "e5"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "An installation-specific method may be used after the reference laboratory of the Flemish Region has approved it (art. 4.2.5.2.1, § 3).",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Annex 4.4.5 part A was not read in this batch. Whether wastewater from asbestos removal on a construction site counts as a 'lozing van asbest' under this annex is not established.",
+    "The unit sign of the 0.45 µm membrane is damaged in the archived text and is read here as µm.",
+    "Whether wastewater from asbestos removal on a construction site counts as a 'lozing van asbest' under this annex is not established.",
     "Archived VLAREM II consolidation only (source SHA-256 1acee144…); the passage carries the marker 'vanaf 2019-10-01' but no verified end date, and VLAREM II has been amended many times since. Verify the current consolidated text, authentic publication in the Belgisch Staatsblad, the classification rubric and any permit-specific conditions before use.",
+    "LR5 improvement 2026-12-26: the approved installation-specific method and part A of annex 4.4.5 added.",
     "Research proposition rejected by Fable against the saved texts; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
   "secondOpinions": [
@@ -47,14 +98,5 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "fb5c19220f625810afe89207ab931afe82d948e836b62a78deceadfc4e686e95",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: the quote of annex 4.2.5.2, § 4 is exact, but it only names the measuring method for asbestos in waste-water discharges, which is not read and is applied by the laboratory; it gives a construction company nothing to act on and does not fit the groundwater entry it cites."
-  }
+  "review": null
 }

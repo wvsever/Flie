@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-fd2b359a-f113-4616-be83-035238484fcc",
   "kind": "prohibition",
-  "title": "VLAREM archived paddling pools no longer allowed",
+  "title": "VLAREM II art. 5.32.8.3.3: \"plonsbaden\" (shallow unheated open-air baths with a continuous flow of fresh water) no longer allowed from 1 October 2022",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,6 +15,26 @@
       "versionStart": "2019-10-01",
       "versionEnd": "",
       "quote": "Vanaf 1 oktober 2022 zijn plonsbaden niet meer toegelaten."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-3a0b3587f3621a8078962b9f",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "2026-12-10",
+      "quote": "d) plonsbaden: de onverwarmde openlucht baden met een diepte van maximaal 35 cm, waar continu vers suppletiewater doorstroomt;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-324cd789d45b6f698ef64d1a",
+      "versionId": "",
+      "versionStart": "2024-03-09",
+      "versionEnd": "",
+      "quote": "Deze afdeling is van toepassing op de inrichtingen, vermeld in rubriek 32.8 van de indelingslijst, met uitzondering van de inrichtingen die verbonden zijn aan hotels of appartementsgebouwen die niet voor het publiek worden opengesteld. De voormelde inrichtingen die verbonden zijn aan hotels of appartementsgebouwen die niet voor het publiek worden opengesteld, moeten wel voldoen aan de bepalingen van deze afdeling die betrekking hebben op het waterbehandelingssysteem alsook op de kwaliteitsvereisten van het water en de opslag van chemicaliën."
     }
   ],
   "actor": {
@@ -22,11 +42,25 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Paddling pools (plonsbaden) are no longer allowed.",
+    "text": "Must not operate \"plonsbaden\".",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "Installations of rubric 32.8 of the classification list.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "\"Plonsbaden\" are unheated open-air baths at most 35 cm deep through which fresh make-up water flows continuously (art. 1.1.2). Shallow children's pools with circulation and treatment of the water are a different type of bath.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Not for installations connected to hotels or apartment buildings that are not opened to the public. They only have to meet the provisions of the section on the water treatment system, water quality and the storage of chemicals.",
+      "evidenceIds": ["e3"]
+    }
+  ],
   "timing": [
     {
       "text": "From 1 October 2022.",
@@ -36,8 +70,8 @@
   "quantities": [],
   "limitations": [
     "Section 5.32.8 applies to classified fixed baths and swimming facilities; the obligations fall on the operator. A builder or renovator of a pool is named here only as the party likely to execute the design, which the text does not state.",
-    "The definition of 'plonsbad' in VLAREM was not read in this batch.",
     "Archived VLAREM II consolidation only (source SHA-256 1acee144…); the passage carries the marker 'vanaf 2019-10-01' but no verified end date, and VLAREM II has been amended many times since. Verify the current consolidated text, authentic publication in the Belgisch Staatsblad, the classification rubric and any permit-specific conditions before use.",
+    "LR5 improvement 2026-12-26: the legal definition and the scope of the section added.",
     "Research proposition rejected by Fable against the saved texts; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
   "secondOpinions": [
@@ -48,14 +82,5 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "ed5f44ff46871bf562ff65d279ef6d3697b507fdba6c86f8a23a001db95a43da",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: the quote of art. 5.32.8.3.3 of VLAREM II is exact, but the ban on paddling pools binds the operator of a classified bath facility, not a construction or field-service company, the definition was not read and the groundwater entry it cites does not fit."
-  }
+  "review": null
 }

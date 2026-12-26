@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-7016b71a-2f4a-42a2-af92-000000000060",
   "kind": "threshold",
-  "title": "VLAREM archived Historical smog alarm thresholds",
+  "title": "VLAREM II art. 4.4.5.4: smog alarm values at which certain class 1 installations must limit their emissions",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,37 +15,63 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "§ 1. De in artikel 4.4.5.2. bedoelde exploitant dient over te gaan tot het treffen van de in artikel 4.4.5.2. bedoelde maat-regelen telkens wanneer:\n1° ofwel het gemeten glijdend 24-uurgemiddelde (over een periode van 24 opeenvolgende uren) van zwaveldioxyde in de omgevingslucht hoger is dan 250 µg/m3;\n2° ofwel het gemeten glijdend uurgemiddelde van stikstofdioxyde in de omgevingslucht hoger is dan 200 µg/m3."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-780a2d2725e3ae3d1efa2a7c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 2. De in § 1 bedoelde maatregelen nemen een einde zodra de gemeten glijdend 24-uurgemiddelde immissiewaarde van zwaveldioxyde over een periode van 24 opeenvolgende uren lager is dan of gelijk aan 190 µg/m3, respectievelijk de gemeten glijdend uurgemiddelde immissiewaarde van stikstofdioxyde over een periode van 24 opeenvolgende uren lager is dan of gelijk aan 150 µg/m3."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-4f413e0598b86dc694f12ed4",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "De bepalingen van deze afdeling zijn van toe­pas­sing op de in de eerste klasse inge­deelde inrichtingen waarvan de totaal door de inrich­ting geloosde emis­sies voor één of meer para­me­ters meer bedragen dan de volgende emis­sie­waarden:\nparameter | emissiewaarde in kg/uur\nstikstofoxyden (uitgedrukt in NO2) | 40\nzwaveldioxyde | 60\nzwevende deeltjes (stof) | 15\nchloor en zijn gasvormige anorganische verbindingen, uitgedrukt als Cl | 20\nfluor en zijn gasvormige anorganische verbindingen, uitgedrukt als F | 1\nkoolmonoxyde | 1.000"
     }
   ],
   "actor": {
-    "text": "Competent authority",
-    "evidenceIds": ["e1"]
+    "text": "Operator of a class 1 installation with emissions above the values of art. 4.4.5.1.",
+    "evidenceIds": ["e1", "e3"]
   },
   "action": {
-    "text": "Archived alarm thresholds use rolling 24-hour sulfur dioxide and rolling hourly nitrogen dioxide concentrations.",
+    "text": "Takes the measures of art. 4.4.5.2 whenever one of the two alarm values is exceeded.",
     "evidenceIds": ["e1"]
   },
   "conditions": [
     {
-      "text": "Historical thresholds only; do not use as current alarm criteria.",
-      "evidenceIds": ["e1"]
+      "text": "Class 1 installations whose total emissions exceed a value of art. 4.4.5.1 for one or more parameters, for example 40 kg/hour of nitrogen oxides, 60 kg/hour of sulphur dioxide or 15 kg/hour of dust.",
+      "evidenceIds": ["e3"]
     }
   ],
   "exceptions": [],
-  "timing": [],
-  "quantities": [],
+  "timing": [
+    {
+      "text": "The measures end once the measured average is at or below 190 µg/m³ (sulphur dioxide) or 150 µg/m³ (nitrogen dioxide), respectively.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Sulphur dioxide: measured rolling 24-hour average above 250 µg/m³; or",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "nitrogen dioxide: measured rolling hourly average above 200 µg/m³.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "limitations": [
     "Archived VLAREM II plain-text provision only; source includes historical versions with missing effective dates. Verify current consolidated provision, applicable classification, exemptions, permit conditions and authentic publication before use.",
+    "LR5 improvement 2026-12-26: the values, the operator as actor and the end of the measures added; the unsupported label \"historical\" removed. The archived text gives no start date for this article.",
     "Research proposition only; empty arrays do not establish absence of conditions. No executable rule."
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "26461cf9576d6469db2fc77341e94db470115fb79eb45fe96f19ec05c73f9647",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 4.4.5.4 binds the operator of class 1 installations emitting over 40 kg/h NOx or 60 kg/h SO2 (art. 4.4.5.1), not an authority as claimed; never such a company. Rejected as of no use to a company running Flie."
-  }
+  "review": null
 }

@@ -1,0 +1,667 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-823743121817f42f966d452d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round10-20261226-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d05d59a98ded23ab3c39b108a4d87c505305d8d9",
+  "startedAt": "2026-12-26T07:42:03Z",
+  "completedAt": "2026-12-26T07:44:24Z",
+  "assigned": [
+    "lk-0d7638cf-46a8-4963-8bd3-efc28064f58a",
+    "lk-125e3268-f612-4694-9b06-826db98c575c",
+    "lk-129f8d3c-3bd3-4fcb-ade3-d2ae21a339a5",
+    "lk-255f4b65-121b-48fc-9ac5-c722e33e6f15",
+    "lk-4ae65d86-a4ce-4a43-91f9-5b7d6c6d18b1",
+    "lk-9336c0d9-fcfd-4f71-8ea8-73ad0c73d090",
+    "lk-a0e931a9-797c-4080-8aa1-289a836b9dc2",
+    "lk-dd1b76a7-b0d7-4937-8cb9-224e17d95a27",
+    "lk-472c2d62-7207-4e5c-ad77-4c55ff919c13",
+    "lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074",
+    "lk-f07b7ae9-ea5e-4081-af38-57023baa9704",
+    "lk-f6373069-0c05-4f15-85f8-70adb2eac8a0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0d7638cf-46a8-4963-8bd3-efc28064f58a",
+      "inputSha256": "b107e0a2ff0fc8a11cca9999d50dd6a863d001f9905518e1453fc66161a4d972",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-86854c5b78ba029076c088af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cc0195d918f2709bf13580e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08548d3c7884c36666f3d063",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afd5fcfe543068f7a61d82b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22d4a76358daa1a6d0cbf04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a022cc548459e00d17749a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-352af652db8dc45425ac221d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6154b78493be8af4fc34c5d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b107e0a2ff0fc8a11cca9999d50dd6a863d001f9905518e1453fc66161a4d972",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company whose van or lorry has no access to the Antwerp low-emission zone can buy a day pass at this fee; a vehicle that is already admitted does not need one.",
+        "blind": true
+      },
+      "notes": "Whole price regulation read (arts. 1 to 11) and chapter 5 of the archived LEZ regulation of 18 December 2023. The fee is the same for all tariff classes; the classes of art. 3 matter only for the art. 4 permits."
+    },
+    {
+      "propositionId": "lk-125e3268-f612-4694-9b06-826db98c575c",
+      "inputSha256": "218314711a64720afdd85110425c0a5cb0338b47ec2a065237c39b6d874c98bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 50(2) itself excludes systems that perform an assistive function for standard editing or do not substantially alter the input data, and uses authorised by law to detect, prevent, investigate or prosecute criminal offences. The record only tells the reader to read that scope, and the action does not say what art. 50(2) requires.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the art. 50(2) duty (machine-readable marking and detectability of synthetic output) in the action, add its two exceptions with a quote, and note that systems placed on the market from 2 August 2026 do not have this transition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-832a64cb73d3a07d36f3c601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d74437c90f0ce84590a81d82",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 as published (the amending act marked M1); only the consolidated text is archived"
+      ],
+      "attestation": {
+        "propositionSha256": "218314711a64720afdd85110425c0a5cb0338b47ec2a065237c39b6d874c98bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty rests on providers of generative AI systems; a construction company that only uses such a system is a deployer and is not addressed by art. 111(4).",
+        "blind": true
+      },
+      "notes": "Arts. 50, 111 and 113 read in the archived consolidation of 27 July 2026. Actor, cut-off date and deadline match."
+    },
+    {
+      "propositionId": "lk-129f8d3c-3bd3-4fcb-ade3-d2ae21a339a5",
+      "inputSha256": "765cceb994c50d111a2bc67c04c2740dd2d11cde93e326ec9ca518fee24712ee",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record has no conditions and nowhere says that the duty concerns high-risk AI systems only. Art. 11(1) requires this documentation for a high-risk AI system, before it is placed on the market or put into service, and the opening words of Annex IV limit the listed items to what applies to the AI system concerned (\"zoals van toepassing op het betreffende AI-systeem\"). Title and actor therefore read as a duty of every AI provider.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Actor: \"Provider of a high-risk AI system\". Conditions: the system is high-risk under art. 6; the documentation is drawn up before it is placed on the market or put into service and kept up to date; the Annex IV items apply as applicable to the system. Quote art. 11(1) and the opening words of Annex IV, and put \"high-risk\" in the title.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 11 is in Chapter III, section 2. Under art. 113(c) of the same archived text that section applies only from 2 December 2027 (Annex III systems) or 2 August 2028 (Annex I systems). The record states a present obligation without this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the two application dates with a quote of art. 113(c), or link lk-a0e931a9-797c-4080-8aa1-289a836b9dc2.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c22ea4e81264bdd1b658ec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f0e0d41ab3f9df350ba1d6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f6e358da9727b6542d06099",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 as published (the amending act marked M1); only the consolidated text is archived"
+      ],
+      "attestation": {
+        "propositionSha256": "765cceb994c50d111a2bc67c04c2740dd2d11cde93e326ec9ca518fee24712ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Addresses providers of high-risk AI systems; a construction company that only buys and uses software is not such a provider unless it becomes one by developing or rebranding a high-risk system.",
+        "blind": true
+      },
+      "notes": "Art. 11(1) also lets SMEs and small mid-caps use a simplified form; worth a limitation."
+    },
+    {
+      "propositionId": "lk-255f4b65-121b-48fc-9ac5-c722e33e6f15",
+      "inputSha256": "4506628fff5627d1f73a1fce6c30bc3283ee803dc521736804d1ceb5dad3e40b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition only repeats the article number. Art. 49(2) concerns a provider that considers its Annex III system not to be high-risk under art. 6(3); registration comes before placing on the market or putting into service. The quoted heading of section B says \"high-risk\", so without this the reader can conclude the opposite.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Condition: \"The provider considers, under Article 6(3), that its Annex III system is not high-risk (Article 49(2)).\" Quote art. 49(2) and add that the authorised representative registers where applicable.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4503db820b44041184bcc409",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f317df9ab9c2a829dd3bb3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95a20ac8d1bf378c82a952e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 as published (the amending act marked M1); only the consolidated text is archived"
+      ],
+      "attestation": {
+        "propositionSha256": "4506628fff5627d1f73a1fce6c30bc3283ee803dc521736804d1ceb5dad3e40b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Addresses providers of Annex III systems that they assess as not high-risk; a construction company using such a system has no registration duty under section B.",
+        "blind": true
+      },
+      "notes": "Arts. 6(3), 6(4), 49 and 71 read. The current list omits points 7 and 9 (deleted by M1); the record does not claim them."
+    },
+    {
+      "propositionId": "lk-4ae65d86-a4ce-4a43-91f9-5b7d6c6d18b1",
+      "inputSha256": "00364b625733f575dc4f38a0cdc728e35359d05f88247f56457defdb8878a4be",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "\"Persons responsible for Article 60 registration\" does not say who bears the duty, although the archived text does: art. 60(4)(c) puts the registration on the provider or prospective provider. Deployers only appear in the registered data (Annex IX, point 2) and as test partners, so the open wording can be read to include a company that merely takes part in a test. Title, action and conditions also do not say that this concerns high-risk AI systems.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: \"The provider or prospective provider that tests a high-risk AI system in real-world conditions under Article 60.\" Quote art. 60(4)(c) and put \"high-risk AI systems\" in the title and condition.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 60(4)(c) and art. 49(4)(d) and (5) set other registration routes: systems of Annex III points 1, 6 and 7 (law enforcement, migration, asylum, border control) go in a non-public section with only Annex IX points 1, 2, 3 and 5, and critical-infrastructure systems (point 2) are registered nationally.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both deviations as exceptions with quotes.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-95a20ac8d1bf378c82a952e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-673468fe55f099a96234de16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-645a0626c7abaa6d20d095c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 as published (the amending act marked M1); only the consolidated text is archived"
+      ],
+      "attestation": {
+        "propositionSha256": "00364b625733f575dc4f38a0cdc728e35359d05f88247f56457defdb8878a4be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Addresses providers and prospective providers that test high-risk AI in the field; a construction company taking part as deployer supplies its contact details but does not bear the registration duty.",
+        "blind": true
+      },
+      "notes": "Art. 60 (including the M1 text), art. 60 bis, art. 49(4) and (5), art. 71 and Annex IX read."
+    },
+    {
+      "propositionId": "lk-9336c0d9-fcfd-4f71-8ea8-73ad0c73d090",
+      "inputSha256": "096bba4fc2bd6edfa2208fc9de07797c1f8521f050e57496b0077ac7d35fe2a5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 53(2) exempts models released under a free and open-source licence with public parameters, unless they carry systemic risk. The record only says that art. 53 exceptions require review, although the text is in the same archived source.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State the art. 53(2) exemption and its systemic-risk limit as an exception with a quote.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47f0e78385e71ef57f9f7f98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74199e71b2caadf1a501b3ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79d56bc0bc0cb184b8fa71f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 as published (the amending act marked M1); only the consolidated text is archived"
+      ],
+      "attestation": {
+        "propositionSha256": "096bba4fc2bd6edfa2208fc9de07797c1f8521f050e57496b0077ac7d35fe2a5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Addresses providers of general-purpose AI models; a construction company is normally neither such a provider nor a downstream system provider.",
+        "blind": true
+      },
+      "notes": "Art. 53 and Annex XII read in full. \"Among minimum information\" correctly shows a partial list."
+    },
+    {
+      "propositionId": "lk-a0e931a9-797c-4080-8aa1-289a836b9dc2",
+      "inputSha256": "956da6db5698acb8fa1e23cdad2f0f5644d4f4c4b5061c7a4893afdb26fa4eee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The cited text sets application dates; it does not require operators to \"distinguish\" categories. The operative effect (sections 1 to 3 of Chapter III apply from the date for the category) is not stated in the action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Action: \"Chapter III, sections 1, 2 and 3 (except Article 6(5)) apply from the date set for the category of high-risk system.\" Add as a limitation that art. 111(2) limits the effect for systems already on the market before that date.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e428ce07092f67101cb9e4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-222f08e18c23360bf25d3be9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 as published (the amending act marked M1); only the consolidated text is archived"
+      ],
+      "attestation": {
+        "propositionSha256": "956da6db5698acb8fa1e23cdad2f0f5644d4f4c4b5061c7a4893afdb26fa4eee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The dates also fix when deployer duties of Chapter III, section 3 start for a construction company that uses a high-risk system, for example for recruitment or worker management under Annex III.",
+        "blind": true
+      },
+      "notes": "Arts. 6, 111 and 113 read. Both dates, their categories and the art. 6(5) carve-out are right."
+    },
+    {
+      "propositionId": "lk-dd1b76a7-b0d7-4937-8cb9-224e17d95a27",
+      "inputSha256": "7c90dfa419e7fae713175aa2bddf01781ee51d4ddffb9d9962932fb27211ed0b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition only repeats the article number. Art. 49(1) concerns Annex III high-risk systems other than those of point 2 (critical infrastructure, registered nationally under art. 49(5)), before placing on the market or putting into service.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Condition: \"The system is an Annex III high-risk AI system, other than one of Annex III point 2.\" Quote art. 49(1) and add that the authorised representative registers where applicable.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b18c6179fe6bcc6cecd89fe6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4503db820b44041184bcc409",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f317df9ab9c2a829dd3bb3f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 as published (the amending act marked M1); only the consolidated text is archived"
+      ],
+      "attestation": {
+        "propositionSha256": "7c90dfa419e7fae713175aa2bddf01781ee51d4ddffb9d9962932fb27211ed0b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Addresses providers of Annex III high-risk systems; a private construction company using one does not register it under section A.",
+        "blind": true
+      },
+      "notes": "Annex VIII section A, arts. 49 and 71 read. The limitations correctly mark the field list as partial and point to the art. 49 exceptions."
+    },
+    {
+      "propositionId": "lk-472c2d62-7207-4e5c-ad77-4c55ff919c13",
+      "inputSha256": "09f655e24c096aa346300786d923675e258a75d54eded610e2435a8ee82f6e26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3ff5b0d8b5b23158c49edce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0b4caf58b19318f49cd0a8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c0791efe746f563b79f3956",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "09f655e24c096aa346300786d923675e258a75d54eded610e2435a8ee82f6e26",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a developer or construction client that funds a mandatory excavation with human burials and applies for this premium; a contractor without such an application is not concerned.",
+        "blind": true
+      },
+      "notes": "Arts. 11.11.1 to 11.11.9 read, with arts. 88 and 94 of the archived amending decree of 2 September 2022: the wording is identical and in force from 1 January 2023, and the premium needs fieldwork that started after that date. The later archived heritage amendments do not mention this premium."
+    },
+    {
+      "propositionId": "lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074",
+      "inputSha256": "883e8618c3332ffe570d1be2572fc25058a4ab0635342c6441d5f5f3b0a06c88",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record states that on approval the premium is committed and paid, but art. 11.11.9, the next article, suspends commitment or payment when the premium taker is accused of taking part in a heritage infringement or offence, and ends the right after a final finding of guilt. The record does not point to it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation or relationship to lk-434a3efd-e5b0-4229-b3f0-87da9d16c8e4 (suspension) and lk-a95cbf8b-b6fa-4199-982f-5b63e1e225cf (forfeiture).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ff5b0d8b5b23158c49edce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0b4caf58b19318f49cd0a8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c0791efe746f563b79f3956",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "883e8618c3332ffe570d1be2572fc25058a4ab0635342c6441d5f5f3b0a06c88",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Tells a developer or construction client with a complete application for this premium when to expect the decision; it creates no duty for a contractor.",
+        "blind": true
+      },
+      "notes": "Term, starting day and written notice match; identical wording in the archived amending decree of 2 September 2022, in force 1 January 2023."
+    },
+    {
+      "propositionId": "lk-f07b7ae9-ea5e-4081-af38-57023baa9704",
+      "inputSha256": "065fddcbc33e7697660cfe935984318f1320b0eac5479aade9c9cbb09d801ef1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins two duties with different content and different exceptions: (a) temporary storage in suitable packaging or containers, from which inert waste and non-tar asphalt are exempt; (b) regular removal for processing without spreading waste, from which VLAREM II or the permit may deviate. In the text the exemption belongs to the first duty and the permit deviation to the second. A company can meet one duty and breach the other, and each can be amended separately.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (1) storage in suitable packaging or containers, with the hazardous-substance proviso and the inert and non-tar asphalt exemption (e1, e2, e5), and (2) regular removal for processing under art. 4.1.6.2 without spreading waste outside the installation, with the deviation by VLAREM II or the permit (e3, e4, e5). Keep this record as the source of SPLIT_FROM edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "The limitation says the proposition was \"reviewed by Fable against the saved texts\". That is a review statement about an earlier revision, not a limit of the claim.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Remove the reviewer reference from the successors and keep \"Research proposition, not validated\".",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-375f99e3241d22a107c49115",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-529b6aa4abc469f1e8bb6584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dee5b1d0e8aca36fd2252012",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e9d7bc21b66e92bc2bce96d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5d820cbdf247c4823fea65f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish government decrees that wrote the wording of art. 4.1.6.1 before 23 February 2017, including the decree of 28 November 2003"
+      ],
+      "attestation": {
+        "propositionSha256": "065fddcbc33e7697660cfe935984318f1320b0eac5479aade9c9cbb09d801ef1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company yard, depot or workshop that is a classified installation and stores waste; an unclassified yard or a building site as such is outside it.",
+        "blind": true
+      },
+      "notes": "The wording is unchanged in the archived Codex copies of 10 and 13 December 2026. The quoted passages support each claim; the only material defect is that two duties are combined."
+    },
+    {
+      "propositionId": "lk-f6373069-0c05-4f15-85f8-70adb2eac8a0",
+      "inputSha256": "5371cbed55d149018902ed671ce5e6c2918cfd5c8cd57a420ed1eba52145eaba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The words \"in fixed tanks\" are not in the quoted passages; they come from art. 5.17.3.3.1, § 1, which also limits the subsection to stores of rubric 17.1.2.2 of the classification list. The rubric is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Quote art. 5.17.3.3.1, § 1 and state the condition as \"a store of dangerous gases in fixed tanks of rubric 17.1.2.2 of the classification list, existing on 1 May 1999\".",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1634b1c944b114de6e20a7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees that set the quoted versions"
+      ],
+      "attestation": {
+        "propositionSha256": "5371cbed55d149018902ed671ce5e6c2918cfd5c8cd57a420ed1eba52145eaba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates a classified fixed gas tank already existing on 1 May 1999, for example at a yard or depot; gas in movable cylinders and newer tanks are outside it.",
+        "blind": true
+      },
+      "notes": "Point 4° matches, with \"eventuele\" rendered as \"any\". The same wording is in the archived CLP update decree of 16 May 2014; art. 394 of the archived permit decree changes only point 2°, a), so point 4° was not altered by the 2017 version. The wording is unchanged in the Codex copies of 10 and 13 December 2026."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.0,
+      "detail": "run once by the orchestrator at d05d59a98ded23ab3c39b108a4d87c505305d8d9 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 12.0,
+      "detail": "run once by the orchestrator at d05d59a98ded23ab3c39b108a4d87c505305d8d9 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

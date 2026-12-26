@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-7016b71a-2f4a-42a2-af92-000000000068",
   "kind": "reference",
-  "title": "VLAREM archived Manure processing installation cross-references",
+  "title": "VLAREM II art. 5.9.11.2: provisions of chapter 5.28 that apply to manure processing and treatment installations",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,6 +15,16 @@
       "versionStart": "2003-10-20",
       "versionEnd": "",
       "quote": "De uitbating van de mestverwerkings- en mestbewerkingsinstallaties dient te voldoen aan de bepalingen vermeld onder artikel 5.28.3.4.2, 5.28.3.5.1, 5.28.3.5.2 en 5.28.3.5.3 (ing. B.V.R. 19 september 2003, art. 19, I: 20 oktober 2003)]."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-7bbafd93063866bf37a58586",
+      "versionId": "",
+      "versionStart": "2022-11-26",
+      "versionEnd": "",
+      "quote": "Het gebruik van bedrijfseigen kippenmest als brandstof is toegestaan als aan de bepalingen uit de EU-Verordening nr. 592/2014 is voldaan en de vrijkomende energie steeds nuttig kan worden toegepast. In afwijking van artikel 5.9.11.2 dient niet voldaan te worden aan de bepalingen vermeld in artikel 5.28.3.5.1."
     }
   ],
   "actor": {
@@ -22,25 +32,23 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Apply the provisions referenced in the archived passage.",
+    "text": "Runs the installation in line with arts. 5.28.3.4.2, 5.28.3.5.1, 5.28.3.5.2 and 5.28.3.5.3.",
     "evidenceIds": ["e1"]
   },
   "conditions": [],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Use of the farm's own poultry manure as fuel, where Regulation (EU) No 592/2014 is met and the energy released can always be usefully applied: art. 5.28.3.5.1 need not be met (art. 5.9.11.3, from 26 November 2022).",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
+    "The article stands in chapter 5.9, on keeping animals. The referenced articles of chapter 5.28 are not restated here.",
     "Archived VLAREM II plain-text provision only; source includes historical versions with missing effective dates. Verify current consolidated provision, applicable classification, exemptions, permit conditions and authentic publication before use.",
+    "LR5 improvement 2026-12-26: the referenced articles named and the exception of art. 5.9.11.3 added.",
     "Research proposition only; empty arrays do not establish absence of conditions. No executable rule."
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "e05223e188b6eeecd964885bbad0a093e19c7ba0e06c322cdabb0ce2c143c933",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 5.9.11.2 governs manure processing installations; never run by such a company. Rejected as of no use to a company running Flie."
-  }
+  "review": null
 }
