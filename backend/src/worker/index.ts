@@ -5120,6 +5120,9 @@ const EXPENSE_RECEIPT_HANDLERS = {
   'expenseReceipts.repay': siteMutation((c, b) =>
     expenseReceipts.recordRepayment(c.sites, c.actor, b),
   ),
+  'expenseReceipt.withdraw': siteMutation((c, b) =>
+    expenseReceipts.withdrawReceipt(c.sites, c.actor, id(c), b),
+  ),
   'expenseReceipt.decide': siteMutation((c, b) =>
     expenseReceipts.decideReceipt(c.sites, c.actor, id(c), b),
   ),

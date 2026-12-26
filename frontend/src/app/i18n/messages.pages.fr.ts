@@ -6290,6 +6290,12 @@ export const pagesFr: PageMessages = {
   // Correcting a rejected receipt and other days (BC14, ADR 0037 amendment).
   'expenseReceipts.noSiteThatDay':
     'Vous n’étiez sur aucun chantier ce jour-là. Choisissez le jour où vous avez payé.',
+  'expenseReceipts.withdraw': 'Retirer',
+  'expenseReceipts.withdrawConfirm':
+    'Retirer le ticket du {receipt} ? Il est supprimé avec sa photo.',
+  'expenseReceipts.withdrawn': 'Ticket retiré. Il a été supprimé avec sa photo.',
+  'expenseReceipts.withdrawLate':
+    'Ce ticket n’a pas été retiré. Regardez ci-dessous : une décision est peut-être tombée entre-temps.',
   'expenseReceipts.correct': 'Corriger et renvoyer',
   'expenseReceipts.correctTitle': 'Corriger un ticket refusé',
   'expenseReceipts.correctHint':

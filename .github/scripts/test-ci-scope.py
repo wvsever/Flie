@@ -566,6 +566,50 @@ class DispatchAgainstRealGit(unittest.TestCase):
             self.dispatch("feature")
 
 
+class GuardBaseTests(unittest.TestCase):
+    """Run the guard step's own script in a real repository, with a stand-in guard that prints its base."""
+
+    def test_pull_request_guard_compares_with_the_main_commit_inside_the_tested_merge(self):
+        workflow = (Path(__file__).resolve().parents[1] / "workflows/ci.yml").read_text()
+        step = workflow.split("- name: Guard proposition revisions and append-only review history\n", 1)[1]
+        body = step.split("        run: |\n", 1)[1].split("\n      - name:", 1)[0]
+        script = "\n".join(line[10:] for line in body.split("\n"))
+        with tempfile.TemporaryDirectory() as directory:
+            env = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull}
+            for role in ("AUTHOR", "COMMITTER"):
+                env |= {f"GIT_{role}_NAME": "Test", f"GIT_{role}_EMAIL": "test@example.invalid"}
+
+            def git(*args):
+                return subprocess.run(["git", *args], cwd=directory, env=env, check=True,
+                                      capture_output=True, text=True).stdout.strip()
+
+            def guard_base(event_base, pr_head):
+                return subprocess.run(["bash", "-e", "-c", script], cwd=directory, check=True, capture_output=True,
+                                      text=True, env={**env, "BASE_SHA": event_base, "PR_HEAD_SHA": pr_head}
+                                      ).stdout.strip()
+
+            git("init", "-q", "-b", "main")
+            (Path(directory) / "scripts").mkdir()
+            (Path(directory) / "scripts/legal-factory.py").write_text("import sys; print(sys.argv[-1])\n")
+            git("add", ".")
+            git("commit", "-qm", "old main")
+            old_main = git("rev-parse", "HEAD")
+            git("commit", "-q", "--allow-empty", "-m", "current main")
+            main = git("rev-parse", "HEAD")
+            git("update-ref", "refs/remotes/origin/main", main)
+            git("checkout", "-q", "-b", "pr", old_main)
+            git("commit", "-q", "--allow-empty", "-m", "PR")
+            head = git("rev-parse", "HEAD")
+            git("checkout", "-q", "--detach", main)
+            git("merge", "-q", "--no-ff", "-m", "tested merge", "pr")
+            self.assertEqual(guard_base(old_main, head), main)
+            # Anything that is not that merge, and every push, keeps the event's base.
+            self.assertEqual(guard_base(old_main, main), old_main)
+            self.assertEqual(guard_base(old_main, ""), old_main)
+            git("update-ref", "refs/remotes/origin/main", old_main)
+            self.assertEqual(guard_base(old_main, head), old_main)
+
+
 class FormatterTests(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
